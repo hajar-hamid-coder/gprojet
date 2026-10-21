@@ -288,3 +288,12 @@
 - **2026-10-21 15:59** — NOTE P4-T03 — vérificateur OK (essai 1) : aucun écart ; ponytail-review : rien à corriger
 - **2026-10-21 15:59** — NOTE P4-T03 — commit 305d30a
 - **2026-10-21 15:59** — P4-T03 EN_COURS → A_VALIDER — preuve : dotnet test → 230/230 + 50/50 ; mutation → 2 rattachements dont 1 ouvert ; second ouvert → refus 409 ; recherche par compétence → bons agents; vérificateur OK; commit 305d30a
+- **2026-10-21 15:59** — P4-T04 NON_FAIT → EN_COURS
+- **2026-10-21 15:59** — NOTE P4-T04 — délégué à executeur-sonnet (essai 1)
+- **2026-10-21 16:10** — Hypothèse H-055 créée pour P4-T04 (bloquante : non).
+- **2026-10-21 16:10** — Hypothèse H-056 créée pour P4-T04 (bloquante : non).
+- **2026-10-21 16:10** — Hypothèse H-057 créée pour P4-T04 (bloquante : non).
+- **2026-10-21 16:10** — Hypothèse H-058 créée pour P4-T04 (bloquante : non).
+- **2026-10-21 16:10** — Hypothèse H-059 créée pour P4-T04 (bloquante : non).
+- **2026-10-21 16:10** — NOTE P4-T04 — exécuteur OK (essai 1) : 244/244 + 50/50 ; ponytail : prédicat délégation active factorisé (DelegationsActives.Recues, 3 copies → 1) ; vérification lancée
+- **2026-10-21 16:12** — NOTE P4-T04 — vérificateur OK (essai 1) : aucun écart

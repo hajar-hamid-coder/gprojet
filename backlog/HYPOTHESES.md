@@ -382,3 +382,38 @@
 **Hypothèse retenue par défaut** : Agent introuvable 404 en lecture ; agent/entité cible hors périmètre 403 en écriture ; entité cible ou fonction inconnue 400 ; compétence inconnue 404 ; doublon matricule/e-mail 409.
 **Impact si l'hypothèse est fausse** : Ajuster selon la convention d'API retenue.
 **Réponse utilisateur** : _en attente_
+
+### H-055 · P4-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:10
+**Question** : Qui peut déléguer, quoi, et qui révoque ?
+**Hypothèse retenue par défaut** : Seul le responsable actuel délègue sa propre entité (pas une sous-entité seule) ; date de fin >= aujourd'hui ; au moins un droit ; cumuls de délégations permis (pas de contrainte EXCLUDE) ; seul le délégant révoque (suppression logique).
+**Impact si l'hypothèse est fausse** : Assouplir DelegationService pour un sous-arbre plus fin ; ajouter une révocation administrative ; interdire les chevauchements.
+**Réponse utilisateur** : _en attente_
+
+### H-056 · P4-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:10
+**Question** : Comment vérifier les droits d'intérim (créer un projet, affecter, valider) ?
+**Hypothèse retenue par défaut** : IDroitsService.PeutAsync(agent, droit, cheminEntite, jour) : vrai si l'agent dirige l'entité ou un ancêtre, ou délégation active portant le droit sur l'entité ou un ancêtre ; indépendant du rôle (H-038). Utilisé par P5.
+**Impact si l'hypothèse est fausse** : Revoir si les droits doivent dépendre aussi du rôle hiérarchique.
+**Réponse utilisateur** : _en attente_
+
+### H-057 · P4-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:10
+**Question** : Types d'absence et demi-journée ?
+**Hypothèse retenue par défaut** : Pas de table org.type_absence : types = CHECK de org.absence.type (Conge, Maladie, Formation, Mission, Autre), exposés en lecture seule ; demi_journee (booléen) valable sur une seule journée et compte 0,5.
+**Impact si l'hypothèse est fausse** : Migration + table de types ; colonnes demi-journée début/fin pour des absences multi-jours.
+**Réponse utilisateur** : _en attente_
+
+### H-058 · P4-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:10
+**Question** : Règles de gestion des absences ?
+**Hypothèse retenue par défaut** : Un agent déclare/supprime les siennes ; un chef le fait pour son périmètre (délégations incluses) ; pas de modification ; chevauchement refusé (409) ; pas de statut de validation : toutes les absences comptent dans JoursOuvres.
+**Impact si l'hypothèse est fausse** : Ajouter un workflow de validation et le filtrer dans CalendrierService.
+**Réponse utilisateur** : _en attente_
+
+### H-059 · P4-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:10
+**Question** : Jours fériés et semaine ouvrée ?
+**Hypothèse retenue par défaut** : Lecture pour tout authentifié, écriture politique Administration ; pas de demi-jour férié ; date unique (409) ; semaine ouvrée lue dans le paramètre temps.jours_ouvres (ISO 1-7), repli lundi-vendredi ; JoursOuvres sans endpoint HTTP (service seulement), fin < début → 400.
+**Impact si l'hypothèse est fausse** : Ajouter un demi-jour férié ou un endpoint de calcul.
+**Réponse utilisateur** : _en attente_

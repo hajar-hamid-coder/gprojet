@@ -3,6 +3,7 @@ using Gprojet.Backend.Common;
 using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Entities.Organisation;
 using Gprojet.Backend.Repositories;
+using Gprojet.Backend.Repositories.Organisation;
 using Gprojet.Backend.Services.Organisation;
 using Microsoft.EntityFrameworkCore;
 
@@ -39,9 +40,7 @@ public sealed class ChargeurIdentiteDev(GpDbContext db, IHorloge horloge, IPerim
             claims.Add(new Claim(ClaimTypes.Role, RolesApplication.ResponsableEntite));
         }
 
-        // Mêmes conditions que le périmètre : entité active et délégant toujours responsable.
-        if (await db.Set<Delegation>().AnyAsync(d => d.DelegataireId == agent.Id && d.DateDebut <= aujourdhui && d.DateFin >= aujourdhui
-                && d.Entite.Actif && d.Entite.ResponsableId == d.DelegantId, ct))
+        if (await db.Set<Delegation>().AnyAsync(DelegationsActives.Recues(agent.Id, aujourdhui), ct))
         {
             claims.Add(new Claim(ClaimTypes.Role, RolesApplication.Delegataire));
         }

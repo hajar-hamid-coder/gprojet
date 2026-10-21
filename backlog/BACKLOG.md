@@ -286,7 +286,7 @@ _Mis à jour le 2026-10-21 15:59 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : mutation → 2 rattachements dont 1 ouvert ; tentative de second rattachement ouvert → refus ; recherche par compétence renvoie les bons agents.
 
 ### P4-T04 · Délégations, absences et calendrier : API
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P4-T01
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P4-T01
 
 **Explication** : délégations (période, droits, entité ; seul le responsable de l'entité délègue), absences (types, demi-journée), jours fériés ; service `CalendrierService.JoursOuvres(agent, période)` utilisé plus tard par le CPM et le plan de charge.
 **Test de validation** : tests : délégation active → le délégataire obtient `PeutCreerProjet` ; `JoursOuvres` exclut week-ends, fériés et absences (cas avec demi-journée = 0,5).

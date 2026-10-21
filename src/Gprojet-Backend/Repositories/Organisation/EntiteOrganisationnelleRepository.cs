@@ -11,8 +11,7 @@ internal sealed class EntiteOrganisationnelleRepository(GpDbContext db) : Reposi
 
     public async Task<IReadOnlyList<EntiteOrganisationnelle>> ListerDelegueesAsync(Guid delegataireId, DateOnly jour, CancellationToken ct = default) =>
         await Db.Set<Delegation>().AsNoTracking()
-            .Where(d => d.DelegataireId == delegataireId && d.DateDebut <= jour && d.DateFin >= jour
-                        && d.Entite.Actif && d.Entite.ResponsableId == d.DelegantId)
+            .Where(DelegationsActives.Recues(delegataireId, jour))
             .Select(d => d.Entite)
             .ToListAsync(ct);
 

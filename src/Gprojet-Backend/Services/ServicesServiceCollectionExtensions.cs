@@ -13,6 +13,10 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IPerimetreCourant>(sp => sp.GetRequiredService<PerimetreService>()); // même instance : calcul unique par requête
         services.AddScoped<IOrganigrammeService, OrganigrammeService>();
         services.AddScoped<IAgentService, AgentService>();
+        services.AddScoped<IDroitsService, DroitsService>();
+        services.AddScoped<IDelegationService, DelegationService>();
+        services.AddScoped<IAbsenceService, AbsenceService>();
+        services.AddScoped<ICalendrierService, CalendrierService>();
         return services;
     }
 }

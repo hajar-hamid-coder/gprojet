@@ -21,6 +21,9 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<ICompetenceRepository, CompetenceRepository>();
         services.AddScoped<IAgentRepository, AgentRepository>();
         services.AddScoped<IEntiteOrganisationnelleRepository, EntiteOrganisationnelleRepository>();
+        services.AddScoped<IDelegationRepository, DelegationRepository>();
+        services.AddScoped<IAbsenceRepository, AbsenceRepository>();
+        services.AddScoped<ICalendrierRepository, CalendrierRepository>();
         services.AddHealthChecks().AddDbContextCheck<GpDbContext>("base", tags: ["ready"]);
         return services;
     }

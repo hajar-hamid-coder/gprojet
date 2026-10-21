@@ -20,6 +20,12 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<DefinirCompetenceDto>, DefinirCompetenceDtoValidator>();
         services.AddSingleton<IValidator<AgentRechercheDto>, AgentRechercheDtoValidator>();
         services.AddScoped<AgentOrchestrator>();
+        services.AddSingleton<IValidator<CreerDelegationDto>, CreerDelegationDtoValidator>();
+        services.AddScoped<DelegationOrchestrator>();
+        services.AddSingleton<IValidator<DeclarerAbsenceDto>, DeclarerAbsenceDtoValidator>();
+        services.AddScoped<AbsenceOrchestrator>();
+        services.AddSingleton<IValidator<DefinirJourFerieDto>, DefinirJourFerieDtoValidator>();
+        services.AddScoped<JourFerieOrchestrator>();
         return services;
     }
 }
