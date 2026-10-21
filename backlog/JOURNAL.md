@@ -324,3 +324,5 @@
 - **2026-10-21 16:57** — Hypothèse H-067 créée pour P4-T07 (bloquante : non).
 - **2026-10-21 16:57** — NOTE P4-T07 — exécuteur OK (essai 1) : front 97/97, backend 259/259 ; vérification lancée
 - **2026-10-21 16:59** — NOTE P4-T07 — vérificateur OK (essai 1) : aucun écart bloquant (rgba du bandeau = convention existante des badges)
+- **2026-10-21 16:59** — NOTE P4-T07 — commit 55fdbb4
+- **2026-10-21 17:00** — P4-T07 EN_COURS → A_VALIDER — preuve : dotnet test → front 97/97 (bandeau délégation présent/absent, fin ≥ début), backend 259/259 ; verifier-charte OK; vérificateur OK; commit 55fdbb4
