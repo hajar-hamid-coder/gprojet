@@ -276,3 +276,13 @@
 - **2026-10-21 15:44** — NOTE P4-T02 — vérificateur OK (essai 1) : aucun écart ; ponytail-review : rien à corriger
 - **2026-10-21 15:44** — NOTE P4-T02 — commit 50b5f59
 - **2026-10-21 15:44** — P4-T02 EN_COURS → A_VALIDER — preuve : dotnet test → 212/212 + 50/50 ; déplacement division → chemins services/projets mis à jour ; service sous direction → 400 ; double responsabilité → 409; vérificateur OK; commit 50b5f59
+- **2026-10-21 15:45** — P4-T03 NON_FAIT → EN_COURS
+- **2026-10-21 15:45** — NOTE P4-T03 — délégué à executeur-sonnet (essai 1)
+- **2026-10-21 15:56** — Hypothèse H-049 créée pour P4-T03 (bloquante : non).
+- **2026-10-21 15:56** — Hypothèse H-050 créée pour P4-T03 (bloquante : non).
+- **2026-10-21 15:56** — Hypothèse H-051 créée pour P4-T03 (bloquante : non).
+- **2026-10-21 15:56** — Hypothèse H-052 créée pour P4-T03 (bloquante : non).
+- **2026-10-21 15:56** — Hypothèse H-053 créée pour P4-T03 (bloquante : non).
+- **2026-10-21 15:57** — Hypothèse H-054 créée pour P4-T03 (bloquante : non).
+- **2026-10-21 15:57** — NOTE P4-T03 — exécuteur OK (essai 1) : 230/230 + 50/50 ; orchestrateur : PageResultat → Contracts/Commun/PageDto (partageable avec le front) ; vérification lancée
+- **2026-10-21 15:59** — NOTE P4-T03 — vérificateur OK (essai 1) : aucun écart ; ponytail-review : rien à corriger

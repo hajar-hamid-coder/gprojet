@@ -340,3 +340,45 @@
 **Hypothèse retenue par défaut** : Non : seule l'entité déplacée est tracée (AuditInterceptor) ; descendants : modifie_le/modifie_par mis à jour ; projets : chemin seul, en SQL de masse.
 **Impact si l'hypothèse est fausse** : Ajouter des lignes d'historique par descendant en SQL.
 **Réponse utilisateur** : _en attente_
+
+### H-049 · P4-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:56
+**Question** : La mutation d'un agent peut-elle avoir une date d'effet choisie ?
+**Hypothèse retenue par défaut** : Non : effet aujourd'hui (IHorloge.Aujourdhui) ; ancien rattachement clos la veille, nouveau ouvert ce jour.
+**Impact si l'hypothèse est fausse** : Ajouter une date d'effet au DTO et décider quand agent.entite_id change.
+**Réponse utilisateur** : _en attente_
+
+### H-050 · P4-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:56
+**Question** : Que faire si le rattachement actuel a été ouvert aujourd'hui ?
+**Hypothèse retenue par défaut** : Mutation refusée (409, possible dès demain) car ck_rattachement_dates impose date_fin >= date_debut.
+**Impact si l'hypothèse est fausse** : Corriger une erreur de rattachement le jour même est impossible ; alternative : clore le jour même avec un jour de chevauchement.
+**Réponse utilisateur** : _en attente_
+
+### H-051 · P4-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:56
+**Question** : Un agent responsable d'une entité peut-il être muté ?
+**Hypothèse retenue par défaut** : Non : 409 tant qu'il dirige une entité (nommer d'abord un successeur).
+**Impact si l'hypothèse est fausse** : Assouplir en retirant automatiquement le responsable.
+**Réponse utilisateur** : _en attente_
+
+### H-052 · P4-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:56
+**Question** : Mutation d'un agent sans rattachement ouvert (donnée incohérente) ?
+**Hypothèse retenue par défaut** : La mutation ouvre simplement le nouveau rattachement.
+**Impact si l'hypothèse est fausse** : L'incohérence est masquée au lieu d'être refusée.
+**Réponse utilisateur** : _en attente_
+
+### H-053 · P4-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:56
+**Question** : Recherche d'agents : filtre entité exact ou sous-arbre ? accents ?
+**Hypothèse retenue par défaut** : Sous-arbre (ltree) ; nom en ILIKE « contient » (nom+prénom), sans unaccent (absent du schéma).
+**Impact si l'hypothèse est fausse** : Changer le prédicat ; ajouter l'extension unaccent pour une recherche tolérante aux accents.
+**Réponse utilisateur** : _en attente_
+
+### H-054 · P4-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:57
+**Question** : Statuts d'erreur sur les références du corps de requête (agents) ?
+**Hypothèse retenue par défaut** : Agent introuvable 404 en lecture ; agent/entité cible hors périmètre 403 en écriture ; entité cible ou fonction inconnue 400 ; compétence inconnue 404 ; doublon matricule/e-mail 409.
+**Impact si l'hypothèse est fausse** : Ajuster selon la convention d'API retenue.
+**Réponse utilisateur** : _en attente_

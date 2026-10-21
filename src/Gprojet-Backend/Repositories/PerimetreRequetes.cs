@@ -23,6 +23,14 @@ public static class PerimetreRequetes
         return requete.Where(SousChemins<EntiteOrganisationnelle>(e => e.Chemin, perimetre.Chemins));
     }
 
+    /// <summary>Agents dont l'entité de rattachement est dans le périmètre, plus l'agent courant lui-même (sa propre fiche).</summary>
+    public static IQueryable<Agent> DansPerimetre(this IQueryable<Agent> requete, Perimetre perimetre)
+    {
+        ArgumentNullException.ThrowIfNull(perimetre);
+        var agentId = perimetre.AgentId;
+        return requete.Where(Ou(a => a.Id == agentId, SousChemins<Agent>(a => a.Entite.Chemin, perimetre.Chemins)));
+    }
+
     public static IQueryable<Projet> DansPerimetre(this IQueryable<Projet> requete, Perimetre perimetre) =>
         requete.Where(ProjetVisible(perimetre));
 

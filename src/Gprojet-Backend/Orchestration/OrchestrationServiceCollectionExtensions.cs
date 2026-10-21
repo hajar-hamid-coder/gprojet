@@ -14,6 +14,12 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<DeplacerEntiteDto>, DeplacerEntiteDtoValidator>();
         services.AddSingleton<IValidator<NommerResponsableDto>, NommerResponsableDtoValidator>();
         services.AddScoped<OrganigrammeOrchestrator>();
+        services.AddSingleton<IValidator<CreerAgentDto>, CreerAgentDtoValidator>();
+        services.AddSingleton<IValidator<ModifierAgentDto>, ModifierAgentDtoValidator>();
+        services.AddSingleton<IValidator<MuterAgentDto>, MuterAgentDtoValidator>();
+        services.AddSingleton<IValidator<DefinirCompetenceDto>, DefinirCompetenceDtoValidator>();
+        services.AddSingleton<IValidator<AgentRechercheDto>, AgentRechercheDtoValidator>();
+        services.AddScoped<AgentOrchestrator>();
         return services;
     }
 }

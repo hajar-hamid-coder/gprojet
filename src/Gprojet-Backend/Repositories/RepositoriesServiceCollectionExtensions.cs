@@ -19,6 +19,7 @@ public static class RepositoriesServiceCollectionExtensions
             .AddInterceptors(sp.GetRequiredService<AuditInterceptor>()));
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<ICompetenceRepository, CompetenceRepository>();
+        services.AddScoped<IAgentRepository, AgentRepository>();
         services.AddScoped<IEntiteOrganisationnelleRepository, EntiteOrganisationnelleRepository>();
         services.AddHealthChecks().AddDbContextCheck<GpDbContext>("base", tags: ["ready"]);
         return services;
