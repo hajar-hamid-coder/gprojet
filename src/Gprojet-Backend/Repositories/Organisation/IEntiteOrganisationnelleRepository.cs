@@ -21,6 +21,12 @@ public interface IEntiteOrganisationnelleRepository
     /// <summary>Entités du périmètre, dans l'ordre des chemins (parents avant enfants).</summary>
     Task<IReadOnlyList<EntiteOrganisationnelle>> ListerAsync(Perimetre perimetre, CancellationToken ct = default);
 
+    /// <summary>Comme <see cref="ListerAsync"/>, avec nom du responsable et effectif calculés dans la même requête (sans N+1).</summary>
+    Task<IReadOnlyList<EntiteResume>> ListerResumesAsync(Perimetre perimetre, CancellationToken ct = default);
+
+    /// <summary>Une entité avec nom du responsable et effectif (lecture seule, valeurs lues en base), sinon null.</summary>
+    Task<EntiteResume?> ObtenirResumeAsync(Guid id, CancellationToken ct = default);
+
     Task<bool> CodeExisteAsync(string code, CancellationToken ct = default);
 
     /// <summary>Vrai si l'entité a au moins une sous-entité active.</summary>

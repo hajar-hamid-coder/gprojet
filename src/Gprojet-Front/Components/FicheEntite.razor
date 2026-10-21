@@ -1,0 +1,143 @@
+@using Gprojet.Front.Services
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Models.Organisation
+@using Microsoft.AspNetCore.Components.Authorization
+@inject OrganisationService Organisation
+@inject IStringLocalizer<Textes> T
+
+<section class="card-container fiche-entite" aria-labelledby="fiche-titre">
+    <div class="card-header">
+        <h2 id="fiche-titre">@Entite.Libelle</h2>
+        <span>
+            <span class="status-badge @(Entite.Actif ? "en-cours" : "archive")">@(Entite.Actif ? T["OrgActive"] : T["OrgInactive"])</span>
+        </span>
+    </div>
+    <dl class="fiche-details">
+        <div><dt>@T["OrgCode"]</dt><dd>@Entite.Code</dd></div>
+        <div><dt>@T["OrgSigle"]</dt><dd>@(Entite.Sigle ?? "-")</dd></div>
+        <div><dt>@T["OrgNiveau"]</dt><dd>@T.Niveau(Entite.Niveau)</dd></div>
+        <div><dt>@T["OrgResponsable"]</dt><dd>@(Entite.ResponsableNom ?? T["OrgSansResponsable"].Value)</dd></div>
+        <div><dt>@T["OrgEffectifLabel"]</dt><dd>@T["OrgEffectif", Entite.Effectif]</dd></div>
+    </dl>
+
+    <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+        @if (Entite.Actif)
+        {
+            <div class="explorer-toolbar fiche-actions" role="group" aria-label="@T["OrgActions"]">
+                @if (Entite.Niveau != NiveauOrganigramme.Service)
+                {
+                    <button type="button" class="toolbar-btn primary" @onclick="() => OnAction.InvokeAsync(ActionEntite.Creer)">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["OrgActionCreer"]
+                    </button>
+                }
+                @if (Entite.Niveau != NiveauOrganigramme.Direction)
+                {
+                    <button type="button" class="toolbar-btn" @onclick="() => OnAction.InvokeAsync(ActionEntite.Deplacer)">
+                        <i class="fa-solid fa-arrows-up-down-left-right" aria-hidden="true"></i> @T["OrgActionDeplacer"]
+                    </button>
+                }
+                <button type="button" class="toolbar-btn" @onclick="() => OnAction.InvokeAsync(ActionEntite.Nommer)">
+                    <i class="fa-solid fa-user-tie" aria-hidden="true"></i> @T["OrgActionNommer"]
+                </button>
+                @if (Entite.Niveau != NiveauOrganigramme.Direction)
+                {
+                    <button type="button" class="toolbar-btn" @onclick="() => OnAction.InvokeAsync(ActionEntite.Desactiver)">
+                        <i class="fa-solid fa-ban" aria-hidden="true"></i> @T["OrgActionDesactiver"]
+                    </button>
+                }
+            </div>
+        }
+    </AuthorizeView>
+
+    <div class="card-header"><h3>@T["OrgMembres"]</h3></div>
+    @if (_erreurMembres)
+    {
+        <div class="message-erreur fiche-bloc" role="alert">
+            @T["OrgMembresErreur"]
+            <button type="button" class="toolbar-btn" @onclick="() => ChargerMembresAsync(_page)">@T["Reessayer"]</button>
+        </div>
+    }
+    else if (_membres is null)
+    {
+        <p class="fiche-bloc fiche-attente" role="status">@T["ChargementEnCours"]</p>
+    }
+    else if (_membres.Total == 0)
+    {
+        <div class="empty-state"><p class="desc">@T["OrgMembresVide"]</p></div>
+    }
+    else
+    {
+        <div class="explorer-table membres-table" role="table" aria-label="@T["OrgMembres"]">
+            <div class="explorer-header" role="row">
+                <span role="columnheader">@T["OrgMatricule"]</span>
+                <span role="columnheader">@T["OrgNom"]</span>
+                <span role="columnheader">@T["OrgEntite"]</span>
+                <span role="columnheader">@T["OrgEmail"]</span>
+            </div>
+            @foreach (var a in _membres.Elements)
+            {
+                <div class="explorer-row" role="row" @key="a.Id">
+                    <span role="cell">@a.Matricule</span>
+                    <span role="cell">@a.Prenom @a.Nom</span>
+                    <span role="cell">@a.EntiteCode</span>
+                    <span role="cell">@a.Email</span>
+                </div>
+            }
+        </div>
+        @if (_membres.NombrePages > 1)
+        {
+            <nav class="fiche-pagination" aria-label="@T["OrgPagination"]">
+                <button type="button" class="toolbar-btn" disabled="@(_page <= 1)" @onclick="() => ChargerMembresAsync(_page - 1)">
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> @T["OrgPagePrecedente"]
+                </button>
+                <span role="status">@T["OrgPageInfo", _page, _membres.NombrePages]</span>
+                <button type="button" class="toolbar-btn" disabled="@(_page >= _membres.NombrePages)" @onclick="() => ChargerMembresAsync(_page + 1)">
+                    @T["OrgPageSuivante"] <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+            </nav>
+        }
+    }
+
+    <div class="card-header"><h3>@T["OrgProjets"]</h3></div>
+    <div class="empty-state">
+        <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+        <p class="title">@T["OrgProjetsVide"]</p>
+        <p class="desc">@T["OrgProjetsVideTexte"]</p>
+    </div>
+</section>
+
+@code {
+    private Guid? _idCharge;
+    private int _page = 1;
+    private PageDto<AgentDto>? _membres;
+    private bool _erreurMembres;
+
+    [Parameter, EditorRequired] public EntiteOrganisationnelleDto Entite { get; set; } = default!;
+
+    [Parameter] public EventCallback<ActionEntite> OnAction { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_idCharge != Entite.Id)
+        {
+            _idCharge = Entite.Id;
+            _membres = null;
+            await ChargerMembresAsync(1);
+        }
+    }
+
+    private async Task ChargerMembresAsync(int page)
+    {
+        _erreurMembres = false;
+        try
+        {
+            _membres = await Organisation.ListerAgentsAsync(Entite.Id, page, OrganisationService.TailleMembres);
+            _page = page;
+        }
+        catch (Exception e) when (e is Gprojet.Front.Api.ApiException or HttpRequestException)
+        {
+            _erreurMembres = true;
+        }
+    }
+}

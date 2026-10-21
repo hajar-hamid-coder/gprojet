@@ -18,6 +18,18 @@ internal sealed class EntiteOrganisationnelleRepository(GpDbContext db) : Reposi
     public async Task<IReadOnlyList<EntiteOrganisationnelle>> ListerAsync(Perimetre perimetre, CancellationToken ct = default) =>
         await Db.Set<EntiteOrganisationnelle>().AsNoTracking().DansPerimetre(perimetre).OrderBy(e => e.Chemin).ToListAsync(ct);
 
+    public async Task<IReadOnlyList<EntiteResume>> ListerResumesAsync(Perimetre perimetre, CancellationToken ct = default) =>
+        await Resumes(Db.Set<EntiteOrganisationnelle>().AsNoTracking().DansPerimetre(perimetre).OrderBy(e => e.Chemin)).ToListAsync(ct);
+
+    public Task<EntiteResume?> ObtenirResumeAsync(Guid id, CancellationToken ct = default) =>
+        Resumes(Db.Set<EntiteOrganisationnelle>().AsNoTracking().Where(e => e.Id == id)).FirstOrDefaultAsync(ct);
+
+    private IQueryable<EntiteResume> Resumes(IQueryable<EntiteOrganisationnelle> entites) =>
+        entites.Select(e => new EntiteResume(
+            e,
+            e.Responsable == null ? null : e.Responsable.Prenom + " " + e.Responsable.Nom,
+            Db.Set<Agent>().Count(a => a.EntiteId == e.Id && a.Actif)));
+
     public Task<bool> CodeExisteAsync(string code, CancellationToken ct = default) =>
         Db.Set<EntiteOrganisationnelle>().AnyAsync(e => e.Code == code, ct);
 

@@ -1,0 +1,89 @@
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Models.Organisation
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<section class="card-container formulaire-org" aria-labelledby="form-creer-titre">
+    <div class="card-header"><h3 id="form-creer-titre">@T["OrgFormCreerTitre"]</h3></div>
+    <EditForm Model="_f" OnValidSubmit="() => OnValide.InvokeAsync(_f)" class="formulaire-corps">
+        <ValidationFluent Valider="_f.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="creer-code">@T["OrgCode"]</label>
+            <InputText id="creer-code" class="form-input" @bind-Value="_f.Code" />
+            <ValidationMessage For="() => _f.Code" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="creer-libelle">@T["OrgFormLibelle"]</label>
+            <InputText id="creer-libelle" class="form-input" @bind-Value="_f.Libelle" />
+            <ValidationMessage For="() => _f.Libelle" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="creer-sigle">@T["OrgSigle"]</label>
+            <InputText id="creer-sigle" class="form-input" @bind-Value="_f.Sigle" />
+            <ValidationMessage For="() => _f.Sigle" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="creer-niveau">@T["OrgNiveau"]</label>
+            <InputSelect id="creer-niveau" class="form-input" @bind-Value="_f.Niveau">
+                <option value="@NiveauOrganigramme.Division">@T.Niveau(NiveauOrganigramme.Division)</option>
+                <option value="@NiveauOrganigramme.Service">@T.Niveau(NiveauOrganigramme.Service)</option>
+            </InputSelect>
+            <ValidationMessage For="() => _f.Niveau" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="creer-parent">@T["OrgFormParent"]</label>
+            <InputSelect id="creer-parent" class="form-input" Value="_f.ParentId" ValueExpression="() => _f.ParentId" ValueChanged="@((Guid? v) => ChoisirParent(v))">
+                <option value="">@T["OrgFormChoisir"]</option>
+                @foreach (var e in Candidats)
+                {
+                    <option value="@e.Id">@e.Libelle (@T.Niveau(e.Niveau))</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="() => _f.ParentId" role="alert" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</section>
+
+@code {
+    private readonly FormulaireEntite _f = new();
+
+    private IEnumerable<EntiteOrganisationnelleDto> Candidats => Entites.Where(e => e.Actif);
+
+    [Parameter, EditorRequired] public IReadOnlyList<EntiteOrganisationnelleDto> Entites { get; set; } = [];
+
+    /// <summary>Parent proposé d'office (l'entité affichée) ; le niveau suit par défaut.</summary>
+    [Parameter] public Guid? ParentInitialId { get; set; }
+
+    /// <summary>Erreur renvoyée par le serveur (400, 403, 409), affichée au-dessus du formulaire.</summary>
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback<FormulaireEntite> OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (ParentInitialId is { } id)
+        {
+            ChoisirParent(id);
+            if (_f.NiveauParent is { } n && RegleOrganigramme.ParentAttendu(NiveauOrganigramme.Service) == n)
+            {
+                _f.Niveau = NiveauOrganigramme.Service;
+            }
+        }
+    }
+
+    private void ChoisirParent(Guid? id)
+    {
+        _f.ParentId = id;
+        _f.NiveauParent = Entites.FirstOrDefault(e => e.Id == id)?.Niveau;
+    }
+}

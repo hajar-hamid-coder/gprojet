@@ -72,4 +72,59 @@
   <data name="ErreurTitre" xml:space="preserve"><value>Erreur inattendue</value></data>
   <data name="ErreurTexte" xml:space="preserve"><value>Une erreur inattendue est survenue. Si le problème persiste, communiquez l'identifiant ci-dessous au support.</value></data>
   <data name="IdentifiantCorrelation" xml:space="preserve"><value>Identifiant de corrélation</value></data>
+  <data name="NavOrganigramme" xml:space="preserve"><value>Organigramme</value></data>
+  <data name="OrgTitre" xml:space="preserve"><value>Organigramme</value></data>
+  <data name="OrgSousTitre" xml:space="preserve"><value>Directions, divisions et services de votre périmètre</value></data>
+  <data name="OrgVide" xml:space="preserve"><value>Aucune entité dans votre périmètre</value></data>
+  <data name="OrgVideTexte" xml:space="preserve"><value>L'organigramme est vide ou votre périmètre ne contient aucune entité.</value></data>
+  <data name="OrgInactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="OrgActive" xml:space="preserve"><value>Active</value></data>
+  <data name="OrgSansResponsable" xml:space="preserve"><value>Sans responsable</value></data>
+  <data name="OrgEffectif" xml:space="preserve"><value>{0} agent(s)</value></data>
+  <data name="OrgNiveauDirection" xml:space="preserve"><value>Direction</value></data>
+  <data name="OrgNiveauDivision" xml:space="preserve"><value>Division</value></data>
+  <data name="OrgNiveauService" xml:space="preserve"><value>Service</value></data>
+  <data name="OrgCode" xml:space="preserve"><value>Code</value></data>
+  <data name="OrgSigle" xml:space="preserve"><value>Sigle</value></data>
+  <data name="OrgNiveau" xml:space="preserve"><value>Niveau</value></data>
+  <data name="OrgResponsable" xml:space="preserve"><value>Responsable</value></data>
+  <data name="OrgEffectifLabel" xml:space="preserve"><value>Effectif direct</value></data>
+  <data name="OrgActions" xml:space="preserve"><value>Actions sur l'entité</value></data>
+  <data name="OrgActionCreer" xml:space="preserve"><value>Ajouter une sous-entité</value></data>
+  <data name="OrgActionDeplacer" xml:space="preserve"><value>Déplacer</value></data>
+  <data name="OrgActionNommer" xml:space="preserve"><value>Nommer le responsable</value></data>
+  <data name="OrgActionDesactiver" xml:space="preserve"><value>Désactiver</value></data>
+  <data name="OrgMembres" xml:space="preserve"><value>Membres</value></data>
+  <data name="OrgMembresErreur" xml:space="preserve"><value>Impossible de charger les membres.</value></data>
+  <data name="OrgMembresVide" xml:space="preserve"><value>Aucun agent rattaché à cette entité.</value></data>
+  <data name="OrgMatricule" xml:space="preserve"><value>Matricule</value></data>
+  <data name="OrgNom" xml:space="preserve"><value>Nom</value></data>
+  <data name="OrgEntite" xml:space="preserve"><value>Entité</value></data>
+  <data name="OrgEmail" xml:space="preserve"><value>Courriel</value></data>
+  <data name="OrgPagination" xml:space="preserve"><value>Pagination des membres</value></data>
+  <data name="OrgPagePrecedente" xml:space="preserve"><value>Précédente</value></data>
+  <data name="OrgPageSuivante" xml:space="preserve"><value>Suivante</value></data>
+  <data name="OrgPageInfo" xml:space="preserve"><value>Page {0} sur {1}</value></data>
+  <data name="OrgProjets" xml:space="preserve"><value>Projets portés</value></data>
+  <data name="OrgProjetsVide" xml:space="preserve"><value>Disponible avec le module Projets</value></data>
+  <data name="OrgProjetsVideTexte" xml:space="preserve"><value>Les projets portés par cette entité seront listés ici.</value></data>
+  <data name="Reessayer" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="Annuler" xml:space="preserve"><value>Annuler</value></data>
+  <data name="OrgErreur" xml:space="preserve"><value>Impossible de charger l'organigramme</value></data>
+  <data name="OrgAucuneSelection" xml:space="preserve"><value>Sélectionnez une entité pour afficher sa fiche.</value></data>
+  <data name="OrgFormCreerTitre" xml:space="preserve"><value>Nouvelle sous-entité</value></data>
+  <data name="OrgFormLibelle" xml:space="preserve"><value>Libellé</value></data>
+  <data name="OrgFormParent" xml:space="preserve"><value>Entité parente</value></data>
+  <data name="OrgFormChoisir" xml:space="preserve"><value>Choisir…</value></data>
+  <data name="OrgFormDeplacerTitre" xml:space="preserve"><value>Déplacer « {0} »</value></data>
+  <data name="OrgFormNouveauParent" xml:space="preserve"><value>Nouvelle entité parente</value></data>
+  <data name="OrgFormNommerTitre" xml:space="preserve"><value>Responsable de « {0} »</value></data>
+  <data name="OrgFormAucunResponsable" xml:space="preserve"><value>Aucun responsable (retirer)</value></data>
+  <data name="OrgEnregistrer" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="OrgConfirmerDesactiver" xml:space="preserve"><value>Désactiver « {0} » ?</value></data>
+  <data name="OrgCree" xml:space="preserve"><value>Entité créée.</value></data>
+  <data name="OrgDeplacee" xml:space="preserve"><value>Entité déplacée.</value></data>
+  <data name="OrgResponsableMaj" xml:space="preserve"><value>Responsable mis à jour.</value></data>
+  <data name="OrgDesactivee" xml:space="preserve"><value>Entité désactivée.</value></data>
+  <data name="OrgRechargee" xml:space="preserve"><value>Les données ont été rechargées, vérifiez puis recommencez.</value></data>
 </root>

@@ -72,4 +72,59 @@
   <data name="ErreurTitre" xml:space="preserve"><value>Unexpected error</value></data>
   <data name="ErreurTexte" xml:space="preserve"><value>An unexpected error occurred. If the problem persists, give the identifier below to support.</value></data>
   <data name="IdentifiantCorrelation" xml:space="preserve"><value>Correlation identifier</value></data>
+  <data name="NavOrganigramme" xml:space="preserve"><value>Organization chart</value></data>
+  <data name="OrgTitre" xml:space="preserve"><value>Organization chart</value></data>
+  <data name="OrgSousTitre" xml:space="preserve"><value>Directorates, divisions and services in your scope</value></data>
+  <data name="OrgVide" xml:space="preserve"><value>No entity in your scope</value></data>
+  <data name="OrgVideTexte" xml:space="preserve"><value>The chart is empty or your scope contains no entity.</value></data>
+  <data name="OrgInactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="OrgActive" xml:space="preserve"><value>Active</value></data>
+  <data name="OrgSansResponsable" xml:space="preserve"><value>No manager</value></data>
+  <data name="OrgEffectif" xml:space="preserve"><value>{0} staff</value></data>
+  <data name="OrgNiveauDirection" xml:space="preserve"><value>Directorate</value></data>
+  <data name="OrgNiveauDivision" xml:space="preserve"><value>Division</value></data>
+  <data name="OrgNiveauService" xml:space="preserve"><value>Service</value></data>
+  <data name="OrgCode" xml:space="preserve"><value>Code</value></data>
+  <data name="OrgSigle" xml:space="preserve"><value>Acronym</value></data>
+  <data name="OrgNiveau" xml:space="preserve"><value>Level</value></data>
+  <data name="OrgResponsable" xml:space="preserve"><value>Manager</value></data>
+  <data name="OrgEffectifLabel" xml:space="preserve"><value>Direct headcount</value></data>
+  <data name="OrgActions" xml:space="preserve"><value>Entity actions</value></data>
+  <data name="OrgActionCreer" xml:space="preserve"><value>Add a sub-entity</value></data>
+  <data name="OrgActionDeplacer" xml:space="preserve"><value>Move</value></data>
+  <data name="OrgActionNommer" xml:space="preserve"><value>Appoint manager</value></data>
+  <data name="OrgActionDesactiver" xml:space="preserve"><value>Deactivate</value></data>
+  <data name="OrgMembres" xml:space="preserve"><value>Members</value></data>
+  <data name="OrgMembresErreur" xml:space="preserve"><value>Unable to load members.</value></data>
+  <data name="OrgMembresVide" xml:space="preserve"><value>No staff attached to this entity.</value></data>
+  <data name="OrgMatricule" xml:space="preserve"><value>Staff number</value></data>
+  <data name="OrgNom" xml:space="preserve"><value>Name</value></data>
+  <data name="OrgEntite" xml:space="preserve"><value>Entity</value></data>
+  <data name="OrgEmail" xml:space="preserve"><value>Email</value></data>
+  <data name="OrgPagination" xml:space="preserve"><value>Members pagination</value></data>
+  <data name="OrgPagePrecedente" xml:space="preserve"><value>Previous</value></data>
+  <data name="OrgPageSuivante" xml:space="preserve"><value>Next</value></data>
+  <data name="OrgPageInfo" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="OrgProjets" xml:space="preserve"><value>Sponsored projects</value></data>
+  <data name="OrgProjetsVide" xml:space="preserve"><value>Available with the Projects module</value></data>
+  <data name="OrgProjetsVideTexte" xml:space="preserve"><value>Projects sponsored by this entity will be listed here.</value></data>
+  <data name="Reessayer" xml:space="preserve"><value>Retry</value></data>
+  <data name="Annuler" xml:space="preserve"><value>Cancel</value></data>
+  <data name="OrgErreur" xml:space="preserve"><value>Unable to load the organization chart</value></data>
+  <data name="OrgAucuneSelection" xml:space="preserve"><value>Select an entity to see its sheet.</value></data>
+  <data name="OrgFormCreerTitre" xml:space="preserve"><value>New sub-entity</value></data>
+  <data name="OrgFormLibelle" xml:space="preserve"><value>Label</value></data>
+  <data name="OrgFormParent" xml:space="preserve"><value>Parent entity</value></data>
+  <data name="OrgFormChoisir" xml:space="preserve"><value>Choose…</value></data>
+  <data name="OrgFormDeplacerTitre" xml:space="preserve"><value>Move “{0}”</value></data>
+  <data name="OrgFormNouveauParent" xml:space="preserve"><value>New parent entity</value></data>
+  <data name="OrgFormNommerTitre" xml:space="preserve"><value>Manager of “{0}”</value></data>
+  <data name="OrgFormAucunResponsable" xml:space="preserve"><value>No manager (remove)</value></data>
+  <data name="OrgEnregistrer" xml:space="preserve"><value>Save</value></data>
+  <data name="OrgConfirmerDesactiver" xml:space="preserve"><value>Deactivate “{0}”?</value></data>
+  <data name="OrgCree" xml:space="preserve"><value>Entity created.</value></data>
+  <data name="OrgDeplacee" xml:space="preserve"><value>Entity moved.</value></data>
+  <data name="OrgResponsableMaj" xml:space="preserve"><value>Manager updated.</value></data>
+  <data name="OrgDesactivee" xml:space="preserve"><value>Entity deactivated.</value></data>
+  <data name="OrgRechargee" xml:space="preserve"><value>Data was reloaded, check then try again.</value></data>
 </root>

@@ -1,0 +1,46 @@
+@using FluentValidation.Results
+@using Microsoft.AspNetCore.Components.Forms
+@implements IDisposable
+
+@code {
+    // Adaptateur FluentValidation -> EditContext : les erreurs (PropertyName du validateur partagé) sont posées sur les champs du modèle.
+    private ValidationMessageStore? _messages;
+
+    [CascadingParameter] private EditContext? Contexte { get; set; }
+
+    [Parameter, EditorRequired] public Func<ValidationResult> Valider { get; set; } = default!;
+
+    protected override void OnInitialized()
+    {
+        var contexte = Contexte ?? throw new InvalidOperationException("ValidationFluent doit être placé dans un EditForm.");
+        _messages = new ValidationMessageStore(contexte);
+        contexte.OnValidationRequested += SurDemande;
+        contexte.OnFieldChanged += SurChangement;
+    }
+
+    private void SurDemande(object? sender, ValidationRequestedEventArgs e)
+    {
+        _messages!.Clear();
+        foreach (var erreur in Valider().Errors)
+        {
+            _messages.Add(Contexte!.Field(erreur.PropertyName), erreur.ErrorMessage);
+        }
+
+        Contexte!.NotifyValidationStateChanged();
+    }
+
+    private void SurChangement(object? sender, FieldChangedEventArgs e)
+    {
+        _messages!.Clear(e.FieldIdentifier);
+        Contexte!.NotifyValidationStateChanged();
+    }
+
+    public void Dispose()
+    {
+        if (Contexte is { } c)
+        {
+            c.OnValidationRequested -= SurDemande;
+            c.OnFieldChanged -= SurChangement;
+        }
+    }
+}

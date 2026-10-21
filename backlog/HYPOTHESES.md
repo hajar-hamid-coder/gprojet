@@ -417,3 +417,38 @@
 **Hypothèse retenue par défaut** : Lecture pour tout authentifié, écriture politique Administration ; pas de demi-jour férié ; date unique (409) ; semaine ouvrée lue dans le paramètre temps.jours_ouvres (ISO 1-7), repli lundi-vendredi ; JoursOuvres sans endpoint HTTP (service seulement), fin < début → 400.
 **Impact si l'hypothèse est fausse** : Ajouter un demi-jour férié ou un endpoint de calcul.
 **Réponse utilisateur** : _en attente_
+
+### H-060 · P4-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:29
+**Question** : Comment partager la règle niveau/parent entre front et service, alors que Services ne peut pas dépendre de Contracts ?
+**Hypothèse retenue par défaut** : Règle unique RegleOrganigramme dans Contracts (formulaires front + orchestrateur, même message) ; OrganigrammeService.VerifierParent conservé ; un test vérifie l'alignement des deux.
+**Impact si l'hypothèse est fausse** : Deux implémentations à garder synchronisées (protégées par le test).
+**Réponse utilisateur** : _en attente_
+
+### H-061 · P4-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:29
+**Question** : Où afficher les projets portés par une entité avant P5 ?
+**Hypothèse retenue par défaut** : État vide explicite « Disponible avec le module Projets » dans la fiche entité.
+**Impact si l'hypothèse est fausse** : À brancher en P5.
+**Réponse utilisateur** : _en attente_
+
+### H-062 · P4-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:29
+**Question** : Quelles actions proposer selon le niveau dans l'UI organigramme ?
+**Hypothèse retenue par défaut** : Désactiver et Déplacer masqués pour une Direction ; Ajouter une sous-entité masqué pour un Service ; pas de création de Direction (API 403) ; actions sous politique Administration.
+**Impact si l'hypothèse est fausse** : Purement UI : le serveur reste la référence.
+**Réponse utilisateur** : _en attente_
+
+### H-063 · P4-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:29
+**Question** : Quels candidats proposer pour nommer un responsable ?
+**Hypothèse retenue par défaut** : Agents actifs de l'entité et de ses sous-entités, 200 maximum, sans recherche.
+**Impact si l'hypothèse est fausse** : Recherche nécessaire pour les grandes entités.
+**Réponse utilisateur** : _en attente_
+
+### H-064 · P4-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:29
+**Question** : Quel message afficher sur 400/409 du serveur ?
+**Hypothèse retenue par défaut** : Le detail du ProblemDetails (français, non traduit) ; à défaut un message traduit.
+**Impact si l'hypothèse est fausse** : Messages serveur non traduits en en/ar.
+**Réponse utilisateur** : _en attente_

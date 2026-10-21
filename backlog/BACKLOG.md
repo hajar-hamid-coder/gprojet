@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-21 16:12 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-21 16:13 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -292,7 +292,7 @@ _Mis à jour le 2026-10-21 16:12 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : délégation active → le délégataire obtient `PeutCreerProjet` ; `JoursOuvres` exclut week-ends, fériés et absences (cas avec demi-journée = 0,5).
 
 ### P4-T05 · Pages organigramme
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P4-T02
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P4-T02
 
 **Explication** : arbre interactif (composant maison `ArbreOrganisation` au style de la charte) avec responsable et effectif, fiche entité (membres, projets portés), formulaires création / déplacement / nomination ; écrans selon la charte HCP (`design/charte-hcp/README.md`).
 **Test de validation** : tests bUnit : l'arbre affiche 3 niveaux à partir de données simulées ; le formulaire refuse un parent incohérent (message de validation partagé) ; les actions sont masquées pour un agent.

@@ -1,0 +1,157 @@
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Models.Organisation
+@using Microsoft.AspNetCore.Components.Web
+@inject IStringLocalizer<Textes> T
+
+@if (Racines.Count == 0)
+{
+    <div class="empty-state">
+        <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
+        <p class="title">@T["OrgVide"]</p>
+        <p class="desc">@T["OrgVideTexte"]</p>
+    </div>
+}
+else
+{
+    <ul class="arbre-org" role="tree" aria-label="@T["OrgTitre"]">
+        @foreach (var racine in Racines)
+        {
+            @Noeud(racine)
+        }
+    </ul>
+}
+
+@code {
+    private readonly HashSet<Guid> _replies = [];
+    private readonly Dictionary<Guid, ElementReference> _elements = [];
+    private Guid? _actif;
+
+    [Parameter, EditorRequired] public IReadOnlyList<NoeudOrganisation> Racines { get; set; } = [];
+
+    [Parameter] public Guid? SelectionId { get; set; }
+
+    [Parameter] public EventCallback<EntiteOrganisationnelleDto> OnSelection { get; set; }
+
+    private IEnumerable<NoeudOrganisation> Tous => Racines.SelectMany(r => r.Parcourir());
+
+    // Un seul élément dans l'ordre de tabulation (tabindex itinérant) : le nœud actif, sinon la sélection, sinon la première racine.
+    private Guid? Focalisable => _actif ?? SelectionId ?? Racines.FirstOrDefault()?.Entite.Id;
+
+    private RenderFragment Noeud(NoeudOrganisation n) =>
+        @<li role="treeitem" tabindex="@(Focalisable == n.Entite.Id ? 0 : -1)" aria-level="@(n.Profondeur + 1)"
+             aria-labelledby="@IdLibelle(n)" aria-selected="@(SelectionId == n.Entite.Id ? "true" : "false")"
+             aria-expanded="@(n.Enfants.Count == 0 ? null : (EstDeplie(n) ? "true" : "false"))"
+             class="arbre-item @(n.Entite.Actif ? null : "inactive")" @key="n.Entite.Id" @ref="_elements[n.Entite.Id]"
+             @onkeydown="e => ToucheAsync(e, n)" @onkeydown:stopPropagation @onfocus="() => Activer(n)">
+            <div class="arbre-ligne @(SelectionId == n.Entite.Id ? "selectionne" : null)" @onclick="() => SelectionnerAsync(n)">
+                @if (n.Enfants.Count > 0)
+                {
+                    <span class="arbre-bascule" aria-hidden="true" @onclick="() => Basculer(n)" @onclick:stopPropagation>
+                        <i class="fa-solid @(EstDeplie(n) ? "fa-chevron-down" : "fa-chevron-right")"></i>
+                    </span>
+                }
+                else
+                {
+                    <span class="arbre-bascule" aria-hidden="true"></span>
+                }
+                <span class="arbre-libelle" id="@IdLibelle(n)">@n.Entite.Libelle</span>
+                @if (!string.IsNullOrEmpty(n.Entite.Sigle))
+                {
+                    <span class="arbre-sigle">(@n.Entite.Sigle)</span>
+                }
+                <span class="status-badge @ClasseNiveau(n.Entite.Niveau)">@T.Niveau(n.Entite.Niveau)</span>
+                @if (!n.Entite.Actif)
+                {
+                    <span class="status-badge archive">@T["OrgInactive"]</span>
+                }
+                <span class="arbre-meta">
+                    <i class="fa-solid fa-user-tie" aria-hidden="true"></i> @(n.Entite.ResponsableNom ?? T["OrgSansResponsable"].Value)
+                    <i class="fa-solid fa-users" aria-hidden="true"></i> @T["OrgEffectif", n.Entite.Effectif]
+                </span>
+            </div>
+            @if (n.Enfants.Count > 0 && EstDeplie(n))
+            {
+                <ul role="group">
+                    @foreach (var enfant in n.Enfants)
+                    {
+                        @Noeud(enfant)
+                    }
+                </ul>
+            }
+        </li>;
+
+    private static string IdLibelle(NoeudOrganisation n) => "arbre-lib-" + n.Entite.Id.ToString("N");
+
+    private static string ClasseNiveau(NiveauOrganigramme niveau) => niveau switch
+    {
+        NiveauOrganigramme.Direction => "a-valider",
+        NiveauOrganigramme.Division => "en-cours",
+        _ => "a-faire",
+    };
+
+    private bool EstDeplie(NoeudOrganisation n) => !_replies.Contains(n.Entite.Id);
+
+    private void Basculer(NoeudOrganisation n)
+    {
+        if (!_replies.Remove(n.Entite.Id))
+        {
+            _replies.Add(n.Entite.Id);
+        }
+    }
+
+    private void Activer(NoeudOrganisation n) => _actif = n.Entite.Id;
+
+    private Task SelectionnerAsync(NoeudOrganisation n)
+    {
+        _actif = n.Entite.Id;
+        return OnSelection.InvokeAsync(n.Entite);
+    }
+
+    private IReadOnlyList<NoeudOrganisation> Visibles()
+    {
+        List<NoeudOrganisation> liste = [];
+        void Ajouter(NoeudOrganisation n)
+        {
+            liste.Add(n);
+            if (EstDeplie(n))
+            {
+                n.Enfants.ForEach(Ajouter);
+            }
+        }
+
+        Racines.ToList().ForEach(Ajouter);
+        return liste;
+    }
+
+    // shortcut: pas de preventDefault sélectif (Blazor ne le décide pas par touche) ; les flèches peuvent faire défiler la page. Passer à un script de clavier si cela gêne.
+    private async Task ToucheAsync(KeyboardEventArgs e, NoeudOrganisation n)
+    {
+        var visibles = Visibles();
+        var index = visibles.ToList().IndexOf(n);
+        NoeudOrganisation? cible = null;
+        switch (e.Key)
+        {
+            case "ArrowDown": cible = index + 1 < visibles.Count ? visibles[index + 1] : null; break;
+            case "ArrowUp": cible = index > 0 ? visibles[index - 1] : null; break;
+            case "Home": cible = visibles[0]; break;
+            case "End": cible = visibles[^1]; break;
+            case "ArrowRight":
+                if (n.Enfants.Count > 0 && !EstDeplie(n)) { Basculer(n); }
+                else if (n.Enfants.Count > 0) { cible = n.Enfants[0]; }
+                break;
+            case "ArrowLeft":
+                if (n.Enfants.Count > 0 && EstDeplie(n)) { Basculer(n); }
+                else { cible = Tous.FirstOrDefault(p => p.Enfants.Contains(n)); }
+                break;
+            case "Enter" or " ":
+                await SelectionnerAsync(n);
+                break;
+        }
+
+        if (cible is not null)
+        {
+            _actif = cible.Entite.Id;
+            await _elements[cible.Entite.Id].FocusAsync();
+        }
+    }
+}

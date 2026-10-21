@@ -24,6 +24,15 @@ public class DepotEntitesFactice : IEntiteOrganisationnelleRepository
     public Task<IReadOnlyList<EntiteOrganisationnelle>> ListerAsync(Perimetre perimetre, CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<EntiteOrganisationnelle>>([.. Entites.Where(e => perimetre.Contient(e.Chemin))]);
 
+    public Task<IReadOnlyList<EntiteResume>> ListerResumesAsync(Perimetre perimetre, CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlyList<EntiteResume>>([.. Entites.Where(e => perimetre.Contient(e.Chemin)).Select(Resume)]);
+
+    public Task<EntiteResume?> ObtenirResumeAsync(Guid id, CancellationToken ct = default) =>
+        Task.FromResult(Entites.Where(e => e.Id == id).Select(Resume).Cast<EntiteResume?>().FirstOrDefault());
+
+    private EntiteResume Resume(EntiteOrganisationnelle e) =>
+        new(e, Agents.FirstOrDefault(a => a.Id == e.ResponsableId) is { } r ? r.Prenom + " " + r.Nom : null, Agents.Count(a => a.EntiteId == e.Id && a.Actif));
+
     public Task<bool> CodeExisteAsync(string code, CancellationToken ct = default) => Task.FromResult(Entites.Any(e => e.Code == code));
 
     public Task<bool> ASousEntiteActiveAsync(Guid entiteId, CancellationToken ct = default) =>

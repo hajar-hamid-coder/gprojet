@@ -245,4 +245,21 @@ public sealed class OrganigrammeApiTests(PgTestFixture pg) : IAsyncLifetime
         agent.GetArrayLength().Should().Be(0);
         anonyme.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
     }
+
+    [Fact]
+    public async Task La_liste_porte_le_responsable_et_l_effectif_direct()
+    {
+        using var f = Fabrique();
+
+        var arbre = await Client(f, "chef1").GetFromJsonAsync<EntiteOrganisationnelleDto[]>("/api/organisation/entites");
+        var v1 = arbre!.Single(e => e.Id == Id("V1"));
+        var s1 = arbre!.Single(e => e.Id == Id("S1"));
+        var s2 = arbre!.Single(e => e.Id == Id("S2"));
+
+        v1.ResponsableNom.Should().Be("P N");
+        v1.Effectif.Should().Be(1, "seuls les agents rattachés directement sont comptés");
+        s1.Effectif.Should().Be(2);
+        s2.ResponsableNom.Should().BeNull();
+        s2.Effectif.Should().Be(1);
+    }
 }

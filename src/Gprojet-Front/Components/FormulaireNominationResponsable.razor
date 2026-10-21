@@ -1,0 +1,49 @@
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Models.Organisation
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<section class="card-container formulaire-org" aria-labelledby="form-nommer-titre">
+    <div class="card-header"><h3 id="form-nommer-titre">@T["OrgFormNommerTitre", Entite.Libelle]</h3></div>
+    <EditForm Model="_f" OnValidSubmit="() => OnValide.InvokeAsync(_f)" class="formulaire-corps">
+        <ValidationFluent Valider="_f.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="nommer-agent">@T["OrgResponsable"]</label>
+            <InputSelect id="nommer-agent" class="form-input" @bind-Value="_f.ResponsableId">
+                <option value="">@T["OrgFormAucunResponsable"]</option>
+                @foreach (var a in Actifs)
+                {
+                    <option value="@a.Id">@a.Prenom @a.Nom (@a.Matricule)</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="() => _f.ResponsableId" role="alert" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</section>
+
+@code {
+    private FormulaireNomination _f = default!;
+
+    private IEnumerable<AgentDto> Actifs => Agents.Where(a => a.Actif);
+
+    [Parameter, EditorRequired] public EntiteOrganisationnelleDto Entite { get; set; } = default!;
+
+    /// <summary>Agents de l'entité et de ses sous-entités (seuls candidats acceptés par le serveur).</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<AgentDto> Agents { get; set; } = [];
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback<FormulaireNomination> OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+
+    protected override void OnInitialized() => _f = new FormulaireNomination(Entite);
+}

@@ -1,0 +1,56 @@
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Models.Organisation
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<section class="card-container formulaire-org" aria-labelledby="form-deplacer-titre">
+    <div class="card-header"><h3 id="form-deplacer-titre">@T["OrgFormDeplacerTitre", Entite.Libelle]</h3></div>
+    <EditForm Model="_f" OnValidSubmit="() => OnValide.InvokeAsync(_f)" class="formulaire-corps">
+        <ValidationFluent Valider="_f.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="deplacer-parent">@T["OrgFormNouveauParent"]</label>
+            <InputSelect id="deplacer-parent" class="form-input" Value="_f.NouveauParentId" ValueExpression="() => _f.NouveauParentId" ValueChanged="@((Guid v) => ChoisirParent(v))">
+                <option value="@Guid.Empty">@T["OrgFormChoisir"]</option>
+                @foreach (var e in Candidats)
+                {
+                    <option value="@e.Id">@e.Libelle (@T.Niveau(e.Niveau))</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="() => _f.NouveauParentId" role="alert" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</section>
+
+@code {
+    private FormulaireDeplacement _f = default!;
+
+    [Parameter, EditorRequired] public EntiteOrganisationnelleDto Entite { get; set; } = default!;
+
+    [Parameter, EditorRequired] public IReadOnlyList<EntiteOrganisationnelleDto> Entites { get; set; } = [];
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback<FormulaireDeplacement> OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+
+    // Ni l'entité ni ses descendantes (le serveur refuse le cycle) ; ni les entités inactives.
+    private IEnumerable<EntiteOrganisationnelleDto> Candidats => Entites.Where(e => e.Actif
+        && e.Chemin != Entite.Chemin && !e.Chemin.StartsWith(Entite.Chemin + ".", StringComparison.Ordinal));
+
+    protected override void OnInitialized() => _f = new FormulaireDeplacement(Entite);
+
+    private void ChoisirParent(Guid id)
+    {
+        _f.NouveauParentId = id;
+        _f.NiveauParent = Entites.FirstOrDefault(e => e.Id == id)?.Niveau;
+    }
+}

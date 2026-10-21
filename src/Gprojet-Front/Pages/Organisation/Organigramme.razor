@@ -1,0 +1,195 @@
+@page "/organisation"
+@using Gprojet.Front.Services
+@using Gprojet.Front.Components
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Organisation
+@inject OrganisationService Organisation
+@inject NotificationUiService Notifications
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["OrgTitre"]</PageTitle>
+<div class="page-header">
+    <h1>@T["OrgTitre"]</h1>
+    <span class="subtitle">@T["OrgSousTitre"]</span>
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["OrgErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="organisation-grille animate-in">
+        <section class="card-container organisation-arbre" aria-label="@T["OrgTitre"]">
+            <ArbreOrganisation Racines="_racines" SelectionId="_selection?.Id" OnSelection="SelectionnerAsync" />
+        </section>
+        <div class="organisation-detail">
+            @if (_selection is null)
+            {
+                <div class="empty-state card-container">
+                    <i class="fa-solid fa-hand-pointer" aria-hidden="true"></i>
+                    <p class="desc">@T["OrgAucuneSelection"]</p>
+                </div>
+            }
+            else
+            {
+                <FicheEntite Entite="_selection" OnAction="DemanderActionAsync" />
+                @if (_mode == ActionEntite.Creer)
+                {
+                        <FormulaireCreationEntite @key="(_selection.Id, _selection.Version)" Entites="_entites" ParentInitialId="_selection.Id" Erreur="_erreurFormulaire"
+                                                  OnValide="CreerAsync" OnAnnule="Fermer" />
+                }
+                else if (_mode == ActionEntite.Deplacer)
+                {
+                        <FormulaireDeplacementEntite @key="(_selection.Id, _selection.Version)" Entite="_selection" Entites="_entites" Erreur="_erreurFormulaire"
+                                                     OnValide="DeplacerAsync" OnAnnule="Fermer" />
+                }
+                else if (_mode == ActionEntite.Nommer && _agents is not null)
+                {
+                        <FormulaireNominationResponsable @key="(_selection.Id, _selection.Version)" Entite="_selection" Agents="_agents" Erreur="_erreurFormulaire"
+                                                         OnValide="NommerAsync" OnAnnule="Fermer" />
+                }
+                else if (_mode == ActionEntite.Desactiver)
+                {
+                        <section class="card-container formulaire-org" role="alertdialog" aria-labelledby="desactiver-titre">
+                            <div class="card-header"><h3 id="desactiver-titre">@T["OrgConfirmerDesactiver", _selection.Libelle]</h3></div>
+                            <div class="formulaire-corps">
+                                @if (_erreurFormulaire is not null)
+                                {
+                                    <div class="message-erreur" role="alert">@_erreurFormulaire</div>
+                                }
+                                <div class="formulaire-actions">
+                                    <button type="button" class="toolbar-btn primary" @onclick="DesactiverAsync">@T["OrgActionDesactiver"]</button>
+                                    <button type="button" class="toolbar-btn" @onclick="Fermer">@T["Annuler"]</button>
+                                </div>
+                            </div>
+                        </section>
+                }
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private IReadOnlyList<EntiteOrganisationnelleDto> _entites = [];
+    private IReadOnlyList<NoeudOrganisation> _racines = [];
+    private EntiteOrganisationnelleDto? _selection;
+    private ActionEntite? _mode;
+    private string? _erreurFormulaire;
+    private IReadOnlyList<AgentDto>? _agents;
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            await RechargerAsync();
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    // Relit l'organigramme et rafraîchit la sélection (nouvelle version xmin, responsable, effectif).
+    private async Task RechargerAsync(Guid? selectionId = null)
+    {
+        _entites = await Organisation.ListerAsync();
+        _racines = NoeudOrganisation.Construire(_entites);
+        var id = selectionId ?? _selection?.Id;
+        _selection = _entites.FirstOrDefault(e => e.Id == id);
+    }
+
+    private Task SelectionnerAsync(EntiteOrganisationnelleDto entite)
+    {
+        _selection = entite;
+        Fermer();
+        return Task.CompletedTask;
+    }
+
+    private void Fermer()
+    {
+        _mode = null;
+        _erreurFormulaire = null;
+    }
+
+    private async Task DemanderActionAsync(ActionEntite action)
+    {
+        _erreurFormulaire = null;
+        _agents = null;
+        _mode = action;
+        if (action == ActionEntite.Nommer)
+        {
+            try
+            {
+                _agents = (await Organisation.ListerAgentsAsync(_selection!.Id, 1, OrganisationService.TailleMax)).Elements;
+            }
+            catch (ApiException e)
+            {
+                Fermer();
+                Erreurs.Gerer(e);
+            }
+        }
+    }
+
+    private Task CreerAsync(FormulaireEntite f) =>
+        ExecuterAsync(async () => (await Organisation.CreerAsync(f))?.Id, "OrgCree");
+
+    private Task DeplacerAsync(FormulaireDeplacement f) =>
+        ExecuterAsync(async () => (await Organisation.DeplacerAsync(f))?.Id, "OrgDeplacee");
+
+    private Task NommerAsync(FormulaireNomination f) =>
+        ExecuterAsync(async () => (await Organisation.NommerAsync(f))?.Id, "OrgResponsableMaj");
+
+    private Task DesactiverAsync() =>
+        ExecuterAsync(async () => (await Organisation.DesactiverAsync(_selection!))?.Id, "OrgDesactivee");
+
+    private async Task ExecuterAsync(Func<Task<Guid?>> action, string cleSucces)
+    {
+        _erreurFormulaire = null;
+        try
+        {
+            var id = await action();
+            await RechargerAsync(cleSucces == "OrgCree" ? id : null);
+            Fermer();
+            Notifications.Succes(T[cleSucces]);
+        }
+        catch (ApiException e)
+        {
+            _erreurFormulaire = MessageFormulaire(e);
+            if (e.Statut == 409)
+            {
+                // Concurrence : les données affichées sont périmées, on les recharge ; le formulaire reste ouvert avec le message.
+                try
+                {
+                    await RechargerAsync();
+                    Notifications.Info(T["OrgRechargee"]);
+                }
+                catch (ApiException) { }
+            }
+        }
+    }
+
+    // 400 et 409 : le détail du serveur (règle violée, doublon) est plus utile que le message générique ; 403 et autres : texte traduit.
+    private string MessageFormulaire(ApiException e) =>
+        e.Statut is 400 or 409 && !string.IsNullOrWhiteSpace(e.Detail) ? e.Detail : Erreurs.Message(e);
+}

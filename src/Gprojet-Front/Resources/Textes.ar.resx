@@ -72,4 +72,59 @@
   <data name="ErreurTitre" xml:space="preserve"><value>خطأ غير متوقع</value></data>
   <data name="ErreurTexte" xml:space="preserve"><value>حدث خطأ غير متوقع. إذا استمرت المشكلة، فأرسل المعرف أدناه إلى الدعم.</value></data>
   <data name="IdentifiantCorrelation" xml:space="preserve"><value>معرف الارتباط</value></data>
+  <data name="NavOrganigramme" xml:space="preserve"><value>الهيكل التنظيمي</value></data>
+  <data name="OrgTitre" xml:space="preserve"><value>الهيكل التنظيمي</value></data>
+  <data name="OrgSousTitre" xml:space="preserve"><value>المديريات والأقسام والمصالح ضمن نطاقك</value></data>
+  <data name="OrgVide" xml:space="preserve"><value>لا توجد أي وحدة ضمن نطاقك</value></data>
+  <data name="OrgVideTexte" xml:space="preserve"><value>الهيكل التنظيمي فارغ أو أن نطاقك لا يتضمن أي وحدة.</value></data>
+  <data name="OrgInactive" xml:space="preserve"><value>غير نشطة</value></data>
+  <data name="OrgActive" xml:space="preserve"><value>نشطة</value></data>
+  <data name="OrgSansResponsable" xml:space="preserve"><value>بدون مسؤول</value></data>
+  <data name="OrgEffectif" xml:space="preserve"><value>{0} موظف</value></data>
+  <data name="OrgNiveauDirection" xml:space="preserve"><value>مديرية</value></data>
+  <data name="OrgNiveauDivision" xml:space="preserve"><value>قسم</value></data>
+  <data name="OrgNiveauService" xml:space="preserve"><value>مصلحة</value></data>
+  <data name="OrgCode" xml:space="preserve"><value>الرمز</value></data>
+  <data name="OrgSigle" xml:space="preserve"><value>الاختصار</value></data>
+  <data name="OrgNiveau" xml:space="preserve"><value>المستوى</value></data>
+  <data name="OrgResponsable" xml:space="preserve"><value>المسؤول</value></data>
+  <data name="OrgEffectifLabel" xml:space="preserve"><value>العدد المباشر</value></data>
+  <data name="OrgActions" xml:space="preserve"><value>إجراءات على الوحدة</value></data>
+  <data name="OrgActionCreer" xml:space="preserve"><value>إضافة وحدة فرعية</value></data>
+  <data name="OrgActionDeplacer" xml:space="preserve"><value>نقل</value></data>
+  <data name="OrgActionNommer" xml:space="preserve"><value>تعيين المسؤول</value></data>
+  <data name="OrgActionDesactiver" xml:space="preserve"><value>تعطيل</value></data>
+  <data name="OrgMembres" xml:space="preserve"><value>الأعضاء</value></data>
+  <data name="OrgMembresErreur" xml:space="preserve"><value>تعذر تحميل الأعضاء.</value></data>
+  <data name="OrgMembresVide" xml:space="preserve"><value>لا يوجد موظفون تابعون لهذه الوحدة.</value></data>
+  <data name="OrgMatricule" xml:space="preserve"><value>رقم التسجيل</value></data>
+  <data name="OrgNom" xml:space="preserve"><value>الاسم</value></data>
+  <data name="OrgEntite" xml:space="preserve"><value>الوحدة</value></data>
+  <data name="OrgEmail" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="OrgPagination" xml:space="preserve"><value>ترقيم صفحات الأعضاء</value></data>
+  <data name="OrgPagePrecedente" xml:space="preserve"><value>السابقة</value></data>
+  <data name="OrgPageSuivante" xml:space="preserve"><value>التالية</value></data>
+  <data name="OrgPageInfo" xml:space="preserve"><value>الصفحة {0} من {1}</value></data>
+  <data name="OrgProjets" xml:space="preserve"><value>المشاريع المحمولة</value></data>
+  <data name="OrgProjetsVide" xml:space="preserve"><value>متاح مع وحدة المشاريع</value></data>
+  <data name="OrgProjetsVideTexte" xml:space="preserve"><value>ستُعرض هنا المشاريع التي تحملها هذه الوحدة.</value></data>
+  <data name="Reessayer" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="Annuler" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="OrgErreur" xml:space="preserve"><value>تعذر تحميل الهيكل التنظيمي</value></data>
+  <data name="OrgAucuneSelection" xml:space="preserve"><value>اختر وحدة لعرض بطاقتها.</value></data>
+  <data name="OrgFormCreerTitre" xml:space="preserve"><value>وحدة فرعية جديدة</value></data>
+  <data name="OrgFormLibelle" xml:space="preserve"><value>التسمية</value></data>
+  <data name="OrgFormParent" xml:space="preserve"><value>الوحدة الأم</value></data>
+  <data name="OrgFormChoisir" xml:space="preserve"><value>اختر…</value></data>
+  <data name="OrgFormDeplacerTitre" xml:space="preserve"><value>نقل «{0}»</value></data>
+  <data name="OrgFormNouveauParent" xml:space="preserve"><value>الوحدة الأم الجديدة</value></data>
+  <data name="OrgFormNommerTitre" xml:space="preserve"><value>مسؤول «{0}»</value></data>
+  <data name="OrgFormAucunResponsable" xml:space="preserve"><value>بدون مسؤول (إزالة)</value></data>
+  <data name="OrgEnregistrer" xml:space="preserve"><value>حفظ</value></data>
+  <data name="OrgConfirmerDesactiver" xml:space="preserve"><value>تعطيل «{0}»؟</value></data>
+  <data name="OrgCree" xml:space="preserve"><value>تم إنشاء الوحدة.</value></data>
+  <data name="OrgDeplacee" xml:space="preserve"><value>تم نقل الوحدة.</value></data>
+  <data name="OrgResponsableMaj" xml:space="preserve"><value>تم تحديث المسؤول.</value></data>
+  <data name="OrgDesactivee" xml:space="preserve"><value>تم تعطيل الوحدة.</value></data>
+  <data name="OrgRechargee" xml:space="preserve"><value>تمت إعادة تحميل البيانات، تحقق ثم أعد المحاولة.</value></data>
 </root>

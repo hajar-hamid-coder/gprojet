@@ -299,3 +299,12 @@
 - **2026-10-21 16:12** — NOTE P4-T04 — vérificateur OK (essai 1) : aucun écart
 - **2026-10-21 16:12** — NOTE P4-T04 — commit bc2877f
 - **2026-10-21 16:12** — P4-T04 EN_COURS → A_VALIDER — preuve : dotnet test → 244/244 + 50/50 ; délégation active → PeutCreerProjet ; JoursOuvres → semaine avec férié + demi-journée = 3,5; vérificateur OK; commit bc2877f
+- **2026-10-21 16:13** — P4-T05 NON_FAIT → EN_COURS
+- **2026-10-21 16:13** — NOTE P4-T05 — délégué à executeur-sonnet (essai 1)
+- **2026-10-21 16:29** — Hypothèse H-060 créée pour P4-T05 (bloquante : non).
+- **2026-10-21 16:29** — Hypothèse H-061 créée pour P4-T05 (bloquante : non).
+- **2026-10-21 16:29** — Hypothèse H-062 créée pour P4-T05 (bloquante : non).
+- **2026-10-21 16:29** — Hypothèse H-063 créée pour P4-T05 (bloquante : non).
+- **2026-10-21 16:30** — Hypothèse H-064 créée pour P4-T05 (bloquante : non).
+- **2026-10-21 16:30** — NOTE P4-T05 — exécuteur OK (essai 1) : front 60/60, backend 254/254, charte OK ; vérification lancée
+- **2026-10-21 16:32** — NOTE P4-T05 — vérificateur OK (essai 1) : aucun écart
