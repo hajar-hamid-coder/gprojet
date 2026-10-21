@@ -1,4 +1,5 @@
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Infrastructure.Authentification;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -44,7 +45,16 @@ public static class InfrastructureServiceCollectionExtensions
             services.AddAuthentication(SchemaRefus.Schema).AddScheme<AuthenticationSchemeOptions, SchemaRefus>(SchemaRefus.Schema, null);
         }
 
-        services.AddAuthorization();
+        // Rôles hiérarchiques lus au login (claims, H-032) ; la visibilité des données passe toujours par IPerimetreCourant.
+        services.AddAuthorization(o =>
+        {
+            o.AddPolicy(RolesApplication.PolitiqueEstChef,
+                p => p.RequireRole(RolesApplication.Directeur, RolesApplication.ChefDivision, RolesApplication.ChefService));
+            o.AddPolicy(RolesApplication.PolitiqueEstChefDivision, p => p.RequireRole(RolesApplication.Directeur, RolesApplication.ChefDivision));
+            o.AddPolicy(RolesApplication.PolitiqueEstDirecteur, p => p.RequireRole(RolesApplication.Directeur));
+            o.AddPolicy(RolesApplication.PolitiquePortefeuilleDirection, p => p.RequireRole(RolesApplication.Directeur));
+            o.AddPolicy(RolesApplication.PolitiqueAdministration, p => p.RequireRole(RolesApplication.Directeur, RolesApplication.ResponsableEntite));
+        });
         return services;
     }
 }

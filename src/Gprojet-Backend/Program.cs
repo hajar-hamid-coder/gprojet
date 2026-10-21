@@ -1,6 +1,7 @@
 using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Infrastructure;
 using Gprojet.Backend.Repositories;
+using Gprojet.Backend.Services;
 using Gprojet.Backend.Web;
 using Gprojet.Backend.Web.Auth;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -17,6 +18,7 @@ builder.Host.UseSerilog((ctx, cfg) => cfg
 builder.Services
     .AddGpInfrastructure(builder.Environment)
     .AddGpRepositories(builder.Configuration)
+    .AddGpServices()
     .AddGpWeb();
 
 var app = builder.Build();

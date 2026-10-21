@@ -252,3 +252,13 @@
 - **2026-10-21 11:20** — Phase P3 terminée par Claude : en attente de validation utilisateur (`/valider-phase P3`).
 - **2026-10-21 11:20** — P3-T05 EN_COURS → A_VALIDER — preuve : grep sections → 5/5 (+ Migrations) ; chemins/commandes cités → tous présents ; compose config -q OK ; up --wait + /api/health 200 ; vérificateur OK; commit 92b6925
 - **2026-10-21 14:52** — Phase P3 VALIDÉE par l'utilisateur.
+- **2026-10-21 15:15** — Phase P4 lancée par l'utilisateur.
+- **2026-10-21 15:15** — P4-T01 NON_FAIT → EN_COURS
+- **2026-10-21 15:15** — NOTE P4-T01 — délégué à executeur-opus (essai 1)
+- **2026-10-21 15:28** — Hypothèse H-038 créée pour P4-T01 (bloquante : non).
+- **2026-10-21 15:28** — Hypothèse H-039 créée pour P4-T01 (bloquante : non).
+- **2026-10-21 15:28** — Hypothèse H-040 créée pour P4-T01 (bloquante : non).
+- **2026-10-21 15:28** — Hypothèse H-041 créée pour P4-T01 (bloquante : non).
+- **2026-10-21 15:28** — NOTE P4-T01 — exécuteur OK (essai 1) : 190/190 + 50/50, matrice 12/12 ; vérification lancée
+- **2026-10-21 15:32** — Hypothèse H-042 créée pour P4-T01 (bloquante : non).
+- **2026-10-21 15:32** — NOTE P4-T01 — vérificateur OK (essai 1) ; ponytail-review : claim DELEGATAIRE aligné sur le périmètre + RESPONSABLE_ENTITE déduit du périmètre (corrigé, test ajouté) ; 191/191 + 50/50, format OK

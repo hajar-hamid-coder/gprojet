@@ -263,3 +263,38 @@
 **Hypothèse retenue par défaut** : Trivy bloquant (exit-code 1, CRITICAL/HIGH, unfixed ignorés) ; environnement 'production' à créer dans les réglages GitHub avec relecteurs ; déploiement manuel lancé depuis main ; actions épinglées par SHA (checkout v4.2.2, etc.).
 **Impact si l'hypothèse est fausse** : Premier run possiblement rouge (vulnérabilité de l'image de base, version d'action) : à corriger après le premier push.
 **Réponse utilisateur** : _en attente_
+
+### H-038 · P4-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:28
+**Question** : Un délégataire hérite-t-il du rôle hiérarchique du délégant ?
+**Hypothèse retenue par défaut** : Non : la délégation élargit seulement le périmètre visible ; rôle et claims CHEF_* = entité dirigée par l'agent ; droits d'intérim (peut_creer_projet, peut_affecter, peut_valider) vérifiés par chaque cas d'usage.
+**Impact si l'hypothèse est fausse** : Un intérimaire ne passe pas EstChef/EstDirecteur ; il faudrait déduire ces politiques aussi de la délégation.
+**Réponse utilisateur** : _en attente_
+
+### H-039 · P4-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:28
+**Question** : Une délégation dont le délégant ne dirige plus l'entité donne-t-elle encore des droits ?
+**Hypothèse retenue par défaut** : Non (aucun droit), comme une délégation révoquée (suppression logique, H-027).
+**Impact si l'hypothèse est fausse** : Un intérim continuerait après un changement de chef.
+**Réponse utilisateur** : _en attente_
+
+### H-040 · P4-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:28
+**Question** : Quand un agent voit-il un projet ?
+**Hypothèse retenue par défaut** : Uniquement s'il en est membre à la date du jour (date_debut/date_fin de membre_projet) ; ni comme simple agent du service, ni comme créateur/chef de projet non inscrit comme membre.
+**Impact si l'hypothèse est fausse** : Un ancien membre perd l'accès à l'historique ; le chef de projet doit être inscrit dans membre_projet.
+**Réponse utilisateur** : _en attente_
+
+### H-041 · P4-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:28
+**Question** : Qui voit une saisie de temps ?
+**Hypothèse retenue par défaut** : Son auteur, ou tout responsable dont le périmètre contient l'entité actuelle de l'agent ou le projet de la saisie ; un membre ne voit pas les saisies des autres membres.
+**Impact si l'hypothèse est fausse** : Après mutation, l'ancien chef ne voit plus les saisies hors projet de l'agent muté.
+**Réponse utilisateur** : _en attente_
+
+### H-042 · P4-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:32
+**Question** : ChargeurIdentiteDev (Infrastructure) dépend de IPerimetreService (Services), sens inverse du schéma de 02-architecture.md (Services → Infrastructure) : acceptable ?
+**Hypothèse retenue par défaut** : Accepté : chargeur de développement remplacé par Keycloak en P18, aucune règle NetArchTest ne l'interdit ; le chargeur Keycloak de P18 réutilisera IPerimetreService pour les rôles hiérarchiques.
+**Impact si l'hypothèse est fausse** : Si le sens doit être strict, déplacer le calcul des claims dans Web/Auth ou ajouter une règle NetArchTest Infrastructure ↛ Services.
+**Réponse utilisateur** : _en attente_

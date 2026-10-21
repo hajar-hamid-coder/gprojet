@@ -25,11 +25,13 @@ public sealed class PgTestFixture : IAsyncLifetime
     private readonly string _base = "gp_it_" + Guid.NewGuid().ToString("N")[..12];
     private readonly NpgsqlConnectionStringBuilder _admin;
     private readonly bool _fournie;
+    private readonly Lazy<Task<string>> _demo;
     private bool _demarreeParNous;
     private string _script = null!;
 
     public PgTestFixture()
     {
+        _demo = new(CreerBaseDemoAsync);
         var fournie = Environment.GetEnvironmentVariable("GP_TEST_CONNECTION");
         _fournie = !string.IsNullOrWhiteSpace(fournie);
         // GP_TEST_CONNECTION = serveur fourni par la CI : seule la base jetable gp_it_* est migrée, jamais la base désignée ; Database=gprojet refusée (base de dev).
@@ -42,7 +44,7 @@ public sealed class PgTestFixture : IAsyncLifetime
         }
     }
 
-    public string Chaine => new NpgsqlConnectionStringBuilder(_admin.ConnectionString) { Database = _base }.ConnectionString;
+    public string Chaine => ChainePour(_base);
 
     /// <summary>Connexion superutilisateur à la base de test (manipulations SQL directes).</summary>
     public NpgsqlConnection Ouvrir() => new(Chaine);
@@ -56,13 +58,7 @@ public sealed class PgTestFixture : IAsyncLifetime
     {
         if (!_fournie)
         {
-            var dossier = new DirectoryInfo(AppContext.BaseDirectory);
-            while (dossier is not null && !File.Exists(Path.Combine(dossier.FullName, "scripts", "pg-test.py")))
-            {
-                dossier = dossier.Parent;
-            }
-
-            _script = Path.Combine(dossier?.FullName ?? throw new InvalidOperationException("scripts/pg-test.py introuvable."), "scripts", "pg-test.py");
+            _script = Path.Combine(RacineDepot(), "scripts", "pg-test.py");
 
             if (!await InstanceJoignableAsync())
             {
@@ -71,14 +67,49 @@ public sealed class PgTestFixture : IAsyncLifetime
             }
         }
 
+        await CreerEtMigrerAsync(_base);
+    }
+
+    /// <summary>
+    /// Seconde base jetable, migrée puis chargée avec <c>database/04-donnees-demo.sql</c> (ids et codes fixes :
+    /// isolée de la base partagée pour ne pas entrer en collision avec les autres tests). Créée au premier appel.
+    /// </summary>
+    public Task<string> ChaineDemoAsync() => _demo.Value;
+
+    private async Task<string> CreerBaseDemoAsync()
+    {
+        var chaine = ChainePour(_base + "_demo");
+        await CreerEtMigrerAsync(_base + "_demo");
+        await using var c = new NpgsqlConnection(chaine);
+        await c.OpenAsync();
+        await using var cmd = new NpgsqlCommand(await File.ReadAllTextAsync(Path.Combine(RacineDepot(), "database", "04-donnees-demo.sql")), c);
+        await cmd.ExecuteNonQueryAsync();
+        return chaine;
+    }
+
+    private string ChainePour(string nom) => new NpgsqlConnectionStringBuilder(_admin.ConnectionString) { Database = nom }.ConnectionString;
+
+    private static string RacineDepot()
+    {
+        var dossier = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dossier is not null && !File.Exists(Path.Combine(dossier.FullName, "scripts", "pg-test.py")))
+        {
+            dossier = dossier.Parent;
+        }
+
+        return dossier?.FullName ?? throw new InvalidOperationException("Racine du dépôt (scripts/pg-test.py) introuvable.");
+    }
+
+    private async Task CreerEtMigrerAsync(string nom)
+    {
         await using (var admin = new NpgsqlConnection(_admin.ConnectionString))
         {
             await admin.OpenAsync();
-            await using var cmd = new NpgsqlCommand($"CREATE DATABASE {_base}", admin);
+            await using var cmd = new NpgsqlCommand($"CREATE DATABASE {nom}", admin);
             await cmd.ExecuteNonQueryAsync();
         }
 
-        await using var db = new GpDbContext(new DbContextOptionsBuilder<GpDbContext>().UseNpgsql(Chaine).Options);
+        await using var db = new GpDbContext(new DbContextOptionsBuilder<GpDbContext>().UseNpgsql(ChainePour(nom)).Options);
         await db.Database.MigrateAsync();
     }
 
@@ -92,8 +123,11 @@ public sealed class PgTestFixture : IAsyncLifetime
         {
             using var admin = new NpgsqlConnection(_admin.ConnectionString);
             admin.Open();
-            using var cmd = new NpgsqlCommand($"DROP DATABASE IF EXISTS {_base} WITH (FORCE)", admin);
-            cmd.ExecuteNonQuery();
+            foreach (var nom in new[] { _base, _base + "_demo" })
+            {
+                using var cmd = new NpgsqlCommand($"DROP DATABASE IF EXISTS {nom} WITH (FORCE)", admin);
+                cmd.ExecuteNonQuery();
+            }
         }
 
         return Task.CompletedTask;

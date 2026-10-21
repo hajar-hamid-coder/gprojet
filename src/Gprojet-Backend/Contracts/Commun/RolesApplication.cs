@@ -12,8 +12,23 @@ public static class RolesApplication
     /// <summary>Agent bénéficiaire d'une délégation dont la période couvre aujourd'hui.</summary>
     public const string Delegataire = "DELEGATAIRE";
 
-    /// <summary>Responsable d'une entité de niveau DIRECTION. Pas encore déduit côté serveur : prévu en P4 (H-027).</summary>
+    /// <summary>Responsable d'une entité active de niveau DIRECTION.</summary>
     public const string Directeur = "DIRECTEUR";
+
+    /// <summary>Responsable d'une entité active de niveau DIVISION.</summary>
+    public const string ChefDivision = "CHEF_DIVISION";
+
+    /// <summary>Responsable d'une entité active de niveau SERVICE.</summary>
+    public const string ChefService = "CHEF_SERVICE";
+
+    /// <summary>Politique : chef hiérarchique (directeur, chef de division ou chef de service).</summary>
+    public const string PolitiqueEstChef = "EstChef";
+
+    /// <summary>Politique : directeur ou chef de division.</summary>
+    public const string PolitiqueEstChefDivision = "EstChefDivision";
+
+    /// <summary>Politique : directeur.</summary>
+    public const string PolitiqueEstDirecteur = "EstDirecteur";
 
     /// <summary>Politique : vue consolidée de la direction.</summary>
     public const string PolitiquePortefeuilleDirection = "PortefeuilleDirection";

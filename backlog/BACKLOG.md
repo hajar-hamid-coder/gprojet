@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-21 14:52 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-21 15:15 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ _Mis à jour le 2026-10-21 14:52 par scripts/backlog.py — ne pas modifier à l
 | P1 | Socle backend .NET 10 | ✅ VALIDEE | opus | 11/11 |
 | P2 | Socle frontend Blazor WebAssembly et BFF | ✅ VALIDEE | sonnet | 9/9 |
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
-| P4 | Module Organisation et périmètre hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
+| P4 | Module Organisation et périmètre hiérarchique | 🔄 EN_COURS | sonnet | 0/8 |
 | P5 | Projets et affectation en cascade | ⬜ NON_DEMARREE | opus | 0/10 |
 | P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -263,12 +263,12 @@ _Mis à jour le 2026-10-21 14:52 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P4 · Module Organisation et périmètre hiérarchique
-> **Statut phase** : NON_DEMARREE · **Modèle conseillé** : sonnet
+> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
 
 **Objectif** : organigramme, agents, délégations, absences, et le **service de périmètre** sur lequel repose toute la sécurité des données. **Livrable** : module Organisation complet (API + pages).
 
 ### P4-T01 · Service de périmètre et rôles déduits
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : `PerimetreService` : rôle hiérarchique déduit (directeur / chef de division / chef de service / agent) depuis l'entité dirigée et les délégations actives à la date du jour ; chemin `ltree` du périmètre ; `IPerimetreCourant` injectable ; extension `IQueryable<Projet>.DansPerimetre()` et équivalents Phase / Tâche / Ticket / Saisie (membre du projet inclus) ; politiques `EstChef`, `EstDirecteur`…
 **Test de validation** : tests unitaires et d'intégration (données de démo) : matrice de 12 cas (4 rôles × visibilité au-dessus / à côté / en dessous) ; délégation hors dates → aucun droit ; agent membre d'un projet d'un autre service → voit ce projet uniquement.

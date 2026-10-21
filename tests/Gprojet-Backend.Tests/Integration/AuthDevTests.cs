@@ -1,10 +1,12 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Security.Claims;
 using FluentAssertions;
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Infrastructure.Authentification;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
@@ -95,7 +97,7 @@ public sealed class AuthDevTests(PgTestFixture pg) : IAsyncLifetime
 
         r.StatusCode.Should().Be(HttpStatusCode.OK);
         var moi = (await r.Content.ReadFromJsonAsync<Moi>())!;
-        moi.Should().BeEquivalentTo(new Moi(_chef, Mat("CHEF"), _entite, [RolesApplication.ResponsableEntite]));
+        moi.Should().BeEquivalentTo(new Moi(_chef, Mat("CHEF"), _entite, [RolesApplication.ResponsableEntite, RolesApplication.ChefService]));
     }
 
     [Fact]
@@ -159,6 +161,16 @@ public sealed class AuthDevTests(PgTestFixture pg) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Delegant_qui_ne_dirige_plus_l_entite_ne_donne_pas_le_role()
+    {
+        await ExecuterAsync($"UPDATE org.entite_organisationnelle SET responsable_id = NULL WHERE id = '{_entite}'");
+        using var f = Fabrique("Development");
+        var moi = (await Client(f, Mat("AGT")).GetFromJsonAsync<Moi>("/test-erreurs/moi"))!;
+
+        moi.Roles.Should().BeEmpty();
+    }
+
+    [Fact]
     public async Task En_production_le_schema_Dev_est_absent_et_l_en_tete_ignore()
     {
         using var f = Fabrique("Production");
@@ -166,6 +178,22 @@ public sealed class AuthDevTests(PgTestFixture pg) : IAsyncLifetime
 
         (await schemas.GetSchemeAsync(DevAuthHandler.Schema)).Should().BeNull();
         (await Client(f, Mat("CHEF")).GetAsync("/test-erreurs/moi")).StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+    }
+
+    [Theory]
+    [InlineData(RolesApplication.Directeur, true, true, true)]
+    [InlineData(RolesApplication.ChefDivision, true, true, false)]
+    [InlineData(RolesApplication.ChefService, true, false, false)]
+    [InlineData(RolesApplication.Delegataire, false, false, false)]
+    public async Task Politiques_hierarchiques(string role, bool estChef, bool estChefDivision, bool estDirecteur)
+    {
+        using var f = Fabrique("Test");
+        var autorisation = f.Services.GetRequiredService<IAuthorizationService>();
+        var principal = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Role, role)], "test"));
+
+        (await autorisation.AuthorizeAsync(principal, RolesApplication.PolitiqueEstChef)).Succeeded.Should().Be(estChef);
+        (await autorisation.AuthorizeAsync(principal, RolesApplication.PolitiqueEstChefDivision)).Succeeded.Should().Be(estChefDivision);
+        (await autorisation.AuthorizeAsync(principal, RolesApplication.PolitiqueEstDirecteur)).Succeeded.Should().Be(estDirecteur);
     }
 
     [Fact]
