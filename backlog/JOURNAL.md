@@ -316,3 +316,5 @@
 - **2026-10-21 16:44** — Hypothèse H-065 créée pour P4-T06 (bloquante : non).
 - **2026-10-21 16:44** — NOTE P4-T06 — exécuteur OK (essai 2) : endpoint compétences, FonctionLibelle, EntiteLibelle ; front 74/74, backend 256/256 ; vérification lancée
 - **2026-10-21 16:47** — NOTE P4-T06 — vérificateur OK (essai 2) : aucun écart
+- **2026-10-21 16:47** — NOTE P4-T06 — commit 189442e
+- **2026-10-21 16:47** — P4-T06 EN_COURS → A_VALIDER — preuve : dotnet test → front 74/74 (filtre entité, mutation, historique), backend 256/256 ; verifier-charte OK; vérificateur OK; commit 189442e
