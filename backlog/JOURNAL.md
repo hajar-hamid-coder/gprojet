@@ -297,3 +297,5 @@
 - **2026-10-21 16:10** — Hypothèse H-059 créée pour P4-T04 (bloquante : non).
 - **2026-10-21 16:10** — NOTE P4-T04 — exécuteur OK (essai 1) : 244/244 + 50/50 ; ponytail : prédicat délégation active factorisé (DelegationsActives.Recues, 3 copies → 1) ; vérification lancée
 - **2026-10-21 16:12** — NOTE P4-T04 — vérificateur OK (essai 1) : aucun écart
+- **2026-10-21 16:12** — NOTE P4-T04 — commit bc2877f
+- **2026-10-21 16:12** — P4-T04 EN_COURS → A_VALIDER — preuve : dotnet test → 244/244 + 50/50 ; délégation active → PeutCreerProjet ; JoursOuvres → semaine avec férié + demi-journée = 3,5; vérificateur OK; commit bc2877f
