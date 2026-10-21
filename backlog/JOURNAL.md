@@ -262,3 +262,5 @@
 - **2026-10-21 15:28** — NOTE P4-T01 — exécuteur OK (essai 1) : 190/190 + 50/50, matrice 12/12 ; vérification lancée
 - **2026-10-21 15:32** — Hypothèse H-042 créée pour P4-T01 (bloquante : non).
 - **2026-10-21 15:32** — NOTE P4-T01 — vérificateur OK (essai 1) ; ponytail-review : claim DELEGATAIRE aligné sur le périmètre + RESPONSABLE_ENTITE déduit du périmètre (corrigé, test ajouté) ; 191/191 + 50/50, format OK
+- **2026-10-21 15:32** — NOTE P4-T01 — commit 75ddaee
+- **2026-10-21 15:32** — P4-T01 EN_COURS → A_VALIDER — preuve : dotnet test → 191/191 + 50/50 ; filtre Matrice_des_12_cas → 12/12 ; délégation hors dates → aucun droit ; membre d'un autre service → ce projet seul; vérificateur OK; commit 75ddaee
