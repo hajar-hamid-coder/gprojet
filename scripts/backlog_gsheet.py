@@ -69,8 +69,8 @@ def synchroniser() -> str:
         if nom not in existantes:
             existantes[nom] = classeur.add_worksheet(title=nom, rows=300, cols=12)
     plages = [f"'{nom}'!A1:Z1000" for nom in wb.sheetnames]
-    classeur.values_batch_clear(plages)
-    classeur.values_batch_update({
+    classeur.values_batch_clear(body={"ranges": plages})
+    classeur.values_batch_update(body={
         "valueInputOption": "RAW",
         "data": [{"range": f"'{nom}'!A1", "values": valeurs(wb[nom])} for nom in wb.sheetnames],
     })
