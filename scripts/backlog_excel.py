@@ -274,7 +274,8 @@ def feuille_legende(wb: Workbook) -> None:
     colorer(ws, f"B4:B{3 + len(lignes)}", {**COULEURS_STATUT, **COULEURS_MODELE})
 
 
-def exporter(sortie: Path = SORTIE) -> Path:
+def construire() -> Workbook:
+    """Classeur en mémoire (réutilisé par la synchronisation Google Sheets)."""
     lignes_md = bl.lire(bl.BACKLOG)
     phases = bl.charger_backlog(lignes_md)
     hyps = bl.charger_hypotheses(bl.lire(bl.HYPOTHESES))
@@ -284,7 +285,11 @@ def exporter(sortie: Path = SORTIE) -> Path:
         feuille_phase(wb, p, lignes_md, hyps)
     feuille_hypotheses(wb, hyps)
     feuille_legende(wb)
-    wb.save(sortie)
+    return wb
+
+
+def exporter(sortie: Path = SORTIE) -> Path:
+    construire().save(sortie)
     return sortie
 
 

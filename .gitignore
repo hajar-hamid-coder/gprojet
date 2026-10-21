@@ -21,3 +21,8 @@ obj/
 TestResults/
 *.trx
 coverage*/
+
+# --- Clés de compte de service (Google, etc.) : jamais dans le dépôt public ---
+*service-account*.json
+*serviceaccount*.json
+gsheet*.json

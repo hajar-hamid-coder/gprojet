@@ -229,6 +229,12 @@ def regenerer_excel() -> None:
               "(python scripts/backlog_excel.py après fermeture).", file=sys.stderr)
     except ImportError as e:
         print(f"AVERTISSEMENT : export Excel impossible ({e}) : pip install openpyxl.", file=sys.stderr)
+    try:  # copie en ligne (Google Sheets) : ne doit jamais annuler ni bloquer la transition
+        import backlog_gsheet
+        backlog_gsheet.synchroniser()
+    except Exception as e:  # noqa: BLE001
+        print(f"AVERTISSEMENT : Google Sheets non synchronisé ({type(e).__name__}) : "
+              "python scripts/backlog_gsheet.py pour réessayer.", file=sys.stderr)
 
 
 def journaliser(texte: str) -> None:
