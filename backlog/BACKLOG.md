@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-21 16:59 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-21 17:00 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -310,7 +310,7 @@ _Mis à jour le 2026-10-21 16:59 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests bUnit : le bandeau de délégation apparaît quand l'utilisateur agit par délégation ; validation des dates (fin ≥ début).
 
 ### P4-T08 · Documentation fonctionnelle du module
-> **Statut** : NON_FAIT · **Modèle** : haiku · **Ordre** : 8 · **Dépend de** : P4-T05, P4-T06, P4-T07
+> **Statut** : EN_COURS · **Modèle** : haiku · **Ordre** : 8 · **Dépend de** : P4-T05, P4-T06, P4-T07
 
 **Explication** : `docs/modules/organisation.md` : règles métier, rôles et droits, endpoints (lien OpenAPI), écrans.
 **Test de validation** : le document liste chaque endpoint du module (comparaison automatique avec `/openapi/v1.json` via un petit script ou test).

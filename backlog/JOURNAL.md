@@ -326,3 +326,7 @@
 - **2026-10-21 16:59** — NOTE P4-T07 — vérificateur OK (essai 1) : aucun écart bloquant (rgba du bandeau = convention existante des badges)
 - **2026-10-21 16:59** — NOTE P4-T07 — commit 55fdbb4
 - **2026-10-21 17:00** — P4-T07 EN_COURS → A_VALIDER — preuve : dotnet test → front 97/97 (bandeau délégation présent/absent, fin ≥ début), backend 259/259 ; verifier-charte OK; vérificateur OK; commit 55fdbb4
+- **2026-10-21 17:00** — P4-T08 NON_FAIT → EN_COURS
+- **2026-10-21 17:00** — NOTE P4-T08 — délégué à executeur-haiku (essai 1)
+- **2026-10-21 17:05** — NOTE P4-T08 — exécuteur OK (essai 1) : doc 26 endpoints, test OpenAPI vert, 260/260 + 97/97 ; vérification lancée
+- **2026-10-21 17:07** — NOTE P4-T08 — vérificateur OK (essai 1) : aucun écart
