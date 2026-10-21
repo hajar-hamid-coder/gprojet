@@ -1,0 +1,41 @@
+@using Gprojet.Front.Models.Organisation
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T["JfFormTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="_f" OnValidSubmit="() => OnValide.InvokeAsync(_f)" class="formulaire-corps">
+        <ValidationFluent Valider="_f.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="jf-date">@T["JfColDate"]</label>
+            <InputDate id="jf-date" class="form-input" @bind-Value="_f.DateFerie" />
+            <ValidationMessage For="() => _f.DateFerie" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="jf-libelle">@T["JfColLibelle"]</label>
+            <InputText id="jf-libelle" class="form-input" @bind-Value="_f.Libelle" maxlength="150" />
+            <ValidationMessage For="() => _f.Libelle" role="alert" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["JfActionAjouter"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    private FormulaireJourFerie _f = default!;
+
+    [Parameter] public int Annee { get; set; }
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback<FormulaireJourFerie> OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+
+    protected override void OnInitialized() => _f = new FormulaireJourFerie(Annee);
+}

@@ -35,7 +35,7 @@ public sealed class DelegationOrchestrator(
             creee = service.Creer(utilisateur.Id, entite, delegataire, dto.DateDebut, dto.DateFin, dto.Motif, dto.PeutCreerProjet, dto.PeutAffecter, dto.PeutValider);
             await unite.CommitAsync(c);
         }, ct);
-        return DelegationMapper.VersDto(creee!);
+        return DelegationMapper.VersDto((await delegations.ObtenirAvecLibellesAsync(creee!.Id, ct))!);
     }
 
     public async Task RevoquerAsync(Guid id, CancellationToken ct = default)

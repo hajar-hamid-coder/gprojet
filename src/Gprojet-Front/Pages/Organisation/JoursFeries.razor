@@ -1,0 +1,198 @@
+@page "/organisation/jours-feries"
+@using Gprojet.Front.Services
+@using Gprojet.Front.Components
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Organisation
+@using Microsoft.AspNetCore.Components.Authorization
+@inject OrganisationService Organisation
+@inject NotificationUiService Notifications
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["JfTitre"]</PageTitle>
+<div class="page-header">
+    <h1>@T["JfTitre"]</h1>
+    <span class="subtitle">@T["JfSousTitre"]</span>
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["JfErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <section class="card-container animate-in" aria-labelledby="jf-liste">
+        <div class="card-header">
+            <h2 id="jf-liste">@T["JfListe", _annee]</h2>
+            <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                <button type="button" class="toolbar-btn primary" @onclick="Ouvrir">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["JfActionAjouter"]
+                </button>
+            </AuthorizeView>
+        </div>
+        <div class="filtres-agents">
+            <div class="form-group">
+                <label for="jf-annee">@T["AbsAnnee"]</label>
+                <select id="jf-annee" class="form-input" value="@_annee" @onchange="ChangerAnneeAsync">
+                    @foreach (var a in Annees)
+                    {
+                        <option value="@a">@a</option>
+                    }
+                </select>
+            </div>
+        </div>
+        @if (_jours.Count == 0)
+        {
+            <div class="empty-state">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                <p class="title">@T["JfVide"]</p>
+            </div>
+        }
+        else
+        {
+            <table class="table-gp">
+                <caption class="sr-only">@T["JfListe", _annee]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["JfColDate"]</th>
+                        <th scope="col">@T["JfColLibelle"]</th>
+                        <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                            <th scope="col"><span class="sr-only">@T["ColActions"]</span></th>
+                        </AuthorizeView>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var j in _jours)
+                    {
+                        <tr @key="j.Id">
+                            <th scope="row">@j.DateFerie.ToString("D")</th>
+                            <td>@j.Libelle</td>
+                            <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                                <td>
+                                    <button type="button" class="toolbar-btn" aria-label="@T["JfSupprimerAria", j.Libelle]" @onclick="() => Demander(j)">
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i> @T["ActionSupprimer"]
+                                    </button>
+                                </td>
+                            </AuthorizeView>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+
+    @if (_ajout)
+    {
+        <FormulaireJourFerieDialogue Annee="_annee" Erreur="@_erreurFormulaire" OnValide="DefinirAsync" OnAnnule="Fermer" />
+    }
+
+    @if (_aSupprimer is not null)
+    {
+        <DialogueConfirmation Titre="@T["JfSupprimerTitre"]" Message="@T["JfSupprimerMessage", _aSupprimer.Libelle, _aSupprimer.DateFerie.ToString("d")]"
+                              Confirmer="@T["ActionSupprimer"]" Erreur="@_erreurFormulaire" OnConfirme="SupprimerAsync" OnAnnule="Fermer" />
+    }
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private int _annee = DateTime.Today.Year;
+    private IReadOnlyList<JourFerieDto> _jours = [];
+    private bool _ajout;
+    private JourFerieDto? _aSupprimer;
+    private string? _erreurFormulaire;
+
+    private IEnumerable<int> Annees => Enumerable.Range(DateTime.Today.Year - 1, 4);
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            await RechargerAsync();
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private async Task RechargerAsync() => _jours = await Organisation.ListerJoursFeriesAsync(_annee);
+
+    private async Task ChangerAnneeAsync(ChangeEventArgs e)
+    {
+        _annee = int.TryParse(e.Value?.ToString(), out var a) ? a : _annee;
+        try
+        {
+            await RechargerAsync();
+        }
+        catch (ApiException ex)
+        {
+            _jours = [];
+            Erreurs.Gerer(ex);
+        }
+    }
+
+    private void Ouvrir()
+    {
+        _erreurFormulaire = null;
+        _ajout = true;
+    }
+
+    private void Demander(JourFerieDto j)
+    {
+        _erreurFormulaire = null;
+        _aSupprimer = j;
+    }
+
+    private void Fermer()
+    {
+        _ajout = false;
+        _aSupprimer = null;
+        _erreurFormulaire = null;
+    }
+
+    private Task DefinirAsync(FormulaireJourFerie f) =>
+        ExecuterAsync(() => Organisation.DefinirJourFerieAsync(f), "JfAjoute");
+
+    private Task SupprimerAsync() =>
+        ExecuterAsync(() => Organisation.SupprimerJourFerieAsync(_aSupprimer!.Id), "JfSupprime");
+
+    private async Task ExecuterAsync(Func<Task> action, string cleSucces)
+    {
+        _erreurFormulaire = null;
+        try
+        {
+            await action();
+            await RechargerAsync();
+            Fermer();
+            Notifications.Succes(T[cleSucces]);
+        }
+        catch (ApiException e)
+        {
+            // 400 et 409 (date déjà définie) : le détail du serveur est plus utile que le message générique.
+            _erreurFormulaire = e.Statut is 400 or 409 && !string.IsNullOrWhiteSpace(e.Detail) ? e.Detail : Erreurs.Message(e);
+            if (e.Statut == 409)
+            {
+                try { await RechargerAsync(); } catch (ApiException) { }
+            }
+        }
+    }
+}

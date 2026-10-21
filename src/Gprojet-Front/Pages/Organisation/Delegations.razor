@@ -1,0 +1,253 @@
+@page "/organisation/delegations"
+@using Gprojet.Front.Services
+@using Gprojet.Front.Components
+@using Gprojet.Front.State
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Organisation
+@using Microsoft.AspNetCore.Components.Authorization
+@inject OrganisationService Organisation
+@inject UtilisateurCourantState Utilisateur
+@inject NotificationUiService Notifications
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["DelTitre"]</PageTitle>
+<div class="page-header">
+    <h1>@T["DelTitre"]</h1>
+    <span class="subtitle">@T["DelSousTitre"]</span>
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["DelErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="fiche-agent-grille animate-in">
+        <section class="card-container" aria-labelledby="del-donnees">
+            <div class="card-header">
+                <h2 id="del-donnees">@T["DelDonnees"]</h2>
+                <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                    @if (_entitesDirigees.Count > 0)
+                    {
+                        <button type="button" class="toolbar-btn primary" @onclick="OuvrirCreationAsync">
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["DelActionNouvelle"]
+                        </button>
+                    }
+                </AuthorizeView>
+            </div>
+            @if (Donnees.Count == 0)
+            {
+                <div class="empty-state"><p class="desc">@T["DelDonneesVide"]</p></div>
+            }
+            else
+            {
+                <table class="table-gp">
+                    <caption class="sr-only">@T["DelDonnees"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["DelDelegataire"]</th>
+                            <th scope="col">@T["OrgEntite"]</th>
+                            <th scope="col">@T["DelPeriode"]</th>
+                            <th scope="col">@T["DelDroits"]</th>
+                            <th scope="col">@T["AgColStatut"]</th>
+                            <th scope="col"><span class="sr-only">@T["ColActions"]</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var d in Donnees)
+                        {
+                            <tr @key="d.Id">
+                                <th scope="row">@d.DelegataireNom</th>
+                                <td>@d.EntiteLibelle</td>
+                                <td>@T["DelPeriodeValeur", d.DateDebut.ToString("d"), d.DateFin.ToString("d")]</td>
+                                <td>@Droits(d)</td>
+                                <td><span class="status-badge @ClasseStatut(d)">@LibelleStatut(d)</span></td>
+                                <td>
+                                    <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                                        <button type="button" class="toolbar-btn" aria-label="@T["DelRevoquerAria", d.DelegataireNom]" @onclick="() => Demander(d)">
+                                            <i class="fa-solid fa-ban" aria-hidden="true"></i> @T["DelActionRevoquer"]
+                                        </button>
+                                    </AuthorizeView>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </section>
+
+        <section class="card-container" aria-labelledby="del-recues">
+            <div class="card-header"><h2 id="del-recues">@T["DelRecues"]</h2></div>
+            @if (Recues.Count == 0)
+            {
+                <div class="empty-state"><p class="desc">@T["DelRecuesVide"]</p></div>
+            }
+            else
+            {
+                <table class="table-gp">
+                    <caption class="sr-only">@T["DelRecues"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["DelDelegant"]</th>
+                            <th scope="col">@T["OrgEntite"]</th>
+                            <th scope="col">@T["DelPeriode"]</th>
+                            <th scope="col">@T["DelDroits"]</th>
+                            <th scope="col">@T["AgColStatut"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var d in Recues)
+                        {
+                            <tr @key="d.Id">
+                                <th scope="row">@d.DelegantNom</th>
+                                <td>@d.EntiteLibelle</td>
+                                <td>@T["DelPeriodeValeur", d.DateDebut.ToString("d"), d.DateFin.ToString("d")]</td>
+                                <td>@Droits(d)</td>
+                                <td><span class="status-badge @ClasseStatut(d)">@LibelleStatut(d)</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </section>
+    </div>
+
+    @if (_creation)
+    {
+        <FormulaireCreationDelegation Entites="_entitesDirigees" Agents="_candidats" Erreur="@_erreurFormulaire" OnValide="CreerAsync" OnAnnule="Fermer" />
+    }
+
+    @if (_aRevoquer is not null)
+    {
+        <DialogueConfirmation Titre="@T["DelRevoquerTitre"]" Message="@T["DelRevoquerMessage", _aRevoquer.DelegataireNom, _aRevoquer.EntiteLibelle]"
+                              Confirmer="@T["DelActionRevoquer"]" Erreur="@_erreurFormulaire" OnConfirme="RevoquerAsync" OnAnnule="Fermer" />
+    }
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private static DateOnly Aujourdhui => DateOnly.FromDateTime(DateTime.Today);
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private Guid _moi;
+    private IReadOnlyList<DelegationDto> _delegations = [];
+    private IReadOnlyList<EntiteOrganisationnelleDto> _entitesDirigees = [];
+    private IReadOnlyList<AgentDto> _candidats = [];
+    private bool _creation;
+    private DelegationDto? _aRevoquer;
+    private string? _erreurFormulaire;
+
+    private IReadOnlyList<DelegationDto> Donnees => [.. _delegations.Where(d => d.DelegantId == _moi)];
+
+    private IReadOnlyList<DelegationDto> Recues => [.. _delegations.Where(d => d.DelegataireId == _moi)];
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _moi = (await Utilisateur.ObtenirAsync()).Id ?? Guid.Empty;
+            await RechargerAsync();
+            _entitesDirigees = [.. (await Organisation.ListerAsync()).Where(e => e.Actif && e.ResponsableId == _moi)];
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private async Task RechargerAsync() => _delegations = await Organisation.ListerDelegationsAsync();
+
+    private string Droits(DelegationDto d) => string.Join(", ", new[]
+    {
+        d.PeutCreerProjet ? T["DelDroitCreerProjet"].Value : null,
+        d.PeutAffecter ? T["DelDroitAffecter"].Value : null,
+        d.PeutValider ? T["DelDroitValider"].Value : null,
+    }.Where(x => x is not null));
+
+    private static string ClasseStatut(DelegationDto d) => d.DateFin < Aujourdhui ? "archive" : d.DateDebut > Aujourdhui ? "a-venir" : "en-cours";
+
+    private string LibelleStatut(DelegationDto d) => T[d.DateFin < Aujourdhui ? "DelStatutEchue" : d.DateDebut > Aujourdhui ? "DelStatutAVenir" : "DelStatutActive"];
+
+    private async Task OuvrirCreationAsync()
+    {
+        _erreurFormulaire = null;
+        try
+        {
+            // Candidats : agents actifs des entités dirigées (sous-entités comprises), hors délégant.
+            var agents = new Dictionary<Guid, AgentDto>();
+            foreach (var e in _entitesDirigees)
+            {
+                foreach (var a in (await Organisation.ListerAgentsAsync(e.Id, 1, OrganisationService.TailleMax)).Elements.Where(a => a.Actif && a.Id != _moi))
+                {
+                    agents[a.Id] = a;
+                }
+            }
+
+            _candidats = [.. agents.Values.OrderBy(a => a.Nom).ThenBy(a => a.Prenom)];
+            _creation = true;
+        }
+        catch (ApiException e)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private void Demander(DelegationDto d)
+    {
+        _erreurFormulaire = null;
+        _aRevoquer = d;
+    }
+
+    private void Fermer()
+    {
+        _creation = false;
+        _aRevoquer = null;
+        _erreurFormulaire = null;
+    }
+
+    private Task CreerAsync(FormulaireDelegation f) =>
+        ExecuterAsync(() => Organisation.CreerDelegationAsync(f), "DelCreee");
+
+    private Task RevoquerAsync() =>
+        ExecuterAsync(() => Organisation.RevoquerDelegationAsync(_aRevoquer!.Id), "DelRevoquee");
+
+    private async Task ExecuterAsync(Func<Task> action, string cleSucces)
+    {
+        _erreurFormulaire = null;
+        try
+        {
+            await action();
+            await RechargerAsync();
+            Fermer();
+            Notifications.Succes(T[cleSucces]);
+        }
+        catch (ApiException e)
+        {
+            // 400 et 409 : le détail du serveur (règle violée) est plus utile que le message générique.
+            _erreurFormulaire = e.Statut is 400 or 409 && !string.IsNullOrWhiteSpace(e.Detail) ? e.Detail : Erreurs.Message(e);
+            if (e.Statut == 409)
+            {
+                try { await RechargerAsync(); } catch (ApiException) { }
+            }
+        }
+    }
+}

@@ -190,4 +190,67 @@
   <data name="AgProjetsVideTexte" xml:space="preserve"><value>Projects this agent takes part in will be listed here.</value></data>
   <data name="DialogueFermer" xml:space="preserve"><value>Close dialog</value></data>
   <data name="AgFonction" xml:space="preserve"><value>Job title</value></data>
+  <data name="NavAbsences" xml:space="preserve"><value>Absences</value></data>
+  <data name="NavJoursFeries" xml:space="preserve"><value>Public holidays</value></data>
+  <data name="NavDelegations" xml:space="preserve"><value>Delegations</value></data>
+  <data name="ColActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="ActionSupprimer" xml:space="preserve"><value>Delete</value></data>
+  <data name="DelBandeauTitre" xml:space="preserve"><value>Delegation in effect</value></data>
+  <data name="DelBandeauLigne" xml:space="preserve"><value>You are acting on behalf of {0} ({1}, until {2})</value></data>
+  <data name="DelTitre" xml:space="preserve"><value>Delegations</value></data>
+  <data name="DelSousTitre" xml:space="preserve"><value>Delegate your rights to an agent in your scope for a period</value></data>
+  <data name="DelErreur" xml:space="preserve"><value>Unable to load delegations</value></data>
+  <data name="DelDonnees" xml:space="preserve"><value>Delegations granted</value></data>
+  <data name="DelRecues" xml:space="preserve"><value>Delegations received</value></data>
+  <data name="DelDonneesVide" xml:space="preserve"><value>You have not granted any delegation.</value></data>
+  <data name="DelRecuesVide" xml:space="preserve"><value>You have not received any delegation.</value></data>
+  <data name="DelActionNouvelle" xml:space="preserve"><value>New delegation</value></data>
+  <data name="DelActionCreer" xml:space="preserve"><value>Delegate</value></data>
+  <data name="DelActionRevoquer" xml:space="preserve"><value>Revoke</value></data>
+  <data name="DelRevoquerAria" xml:space="preserve"><value>Revoke the delegation to {0}</value></data>
+  <data name="DelRevoquerTitre" xml:space="preserve"><value>Revoke delegation</value></data>
+  <data name="DelRevoquerMessage" xml:space="preserve"><value>Revoke the delegation granted to {0} on "{1}"? The delegate loses their rights immediately.</value></data>
+  <data name="DelDelegataire" xml:space="preserve"><value>Delegate</value></data>
+  <data name="DelDelegant" xml:space="preserve"><value>Delegator</value></data>
+  <data name="DelPeriode" xml:space="preserve"><value>Period</value></data>
+  <data name="DelPeriodeValeur" xml:space="preserve"><value>from {0} to {1}</value></data>
+  <data name="DelDroits" xml:space="preserve"><value>Delegated rights</value></data>
+  <data name="DelDroitCreerProjet" xml:space="preserve"><value>Create projects</value></data>
+  <data name="DelDroitAffecter" xml:space="preserve"><value>Assign</value></data>
+  <data name="DelDroitValider" xml:space="preserve"><value>Validate</value></data>
+  <data name="DelStatutActive" xml:space="preserve"><value>Active</value></data>
+  <data name="DelStatutAVenir" xml:space="preserve"><value>Upcoming</value></data>
+  <data name="DelStatutEchue" xml:space="preserve"><value>Expired</value></data>
+  <data name="DelFormTitre" xml:space="preserve"><value>New delegation</value></data>
+  <data name="DelCreee" xml:space="preserve"><value>Delegation created.</value></data>
+  <data name="DelRevoquee" xml:space="preserve"><value>Delegation revoked.</value></data>
+  <data name="AbsTitre" xml:space="preserve"><value>Absences</value></data>
+  <data name="AbsSousTitre" xml:space="preserve"><value>Leave, sick days, training and missions</value></data>
+  <data name="AbsErreur" xml:space="preserve"><value>Unable to load absences</value></data>
+  <data name="AbsActionDeclarer" xml:space="preserve"><value>Declare an absence</value></data>
+  <data name="AbsAgent" xml:space="preserve"><value>Agent</value></data>
+  <data name="AbsMesAbsences" xml:space="preserve"><value>My absences</value></data>
+  <data name="AbsAnnee" xml:space="preserve"><value>Year</value></data>
+  <data name="AbsCommentaire" xml:space="preserve"><value>Comment</value></data>
+  <data name="AbsSupprimerAria" xml:space="preserve"><value>Delete the {0} absence of {1}</value></data>
+  <data name="AbsSupprimerTitre" xml:space="preserve"><value>Delete absence</value></data>
+  <data name="AbsSupprimerMessage" xml:space="preserve"><value>Delete the absence ({0}) from {1} to {2}?</value></data>
+  <data name="AbsFormTitre" xml:space="preserve"><value>Declare an absence</value></data>
+  <data name="AbsDemiJourneeLong" xml:space="preserve"><value>Half day (single day)</value></data>
+  <data name="AbsDeclaree" xml:space="preserve"><value>Absence saved.</value></data>
+  <data name="AbsSupprimee" xml:space="preserve"><value>Absence deleted.</value></data>
+  <data name="JfTitre" xml:space="preserve"><value>Public holidays</value></data>
+  <data name="JfSousTitre" xml:space="preserve"><value>Calendar of non-working days</value></data>
+  <data name="JfErreur" xml:space="preserve"><value>Unable to load public holidays</value></data>
+  <data name="JfListe" xml:space="preserve"><value>Public holidays {0}</value></data>
+  <data name="JfActionAjouter" xml:space="preserve"><value>Add a public holiday</value></data>
+  <data name="JfVide" xml:space="preserve"><value>No public holiday defined for this year.</value></data>
+  <data name="JfColDate" xml:space="preserve"><value>Date</value></data>
+  <data name="JfColLibelle" xml:space="preserve"><value>Label</value></data>
+  <data name="JfSupprimerAria" xml:space="preserve"><value>Delete the public holiday {0}</value></data>
+  <data name="JfSupprimerTitre" xml:space="preserve"><value>Delete public holiday</value></data>
+  <data name="JfSupprimerMessage" xml:space="preserve"><value>Delete "{0}" ({1})?</value></data>
+  <data name="JfFormTitre" xml:space="preserve"><value>Add a public holiday</value></data>
+  <data name="JfAjoute" xml:space="preserve"><value>Public holiday added.</value></data>
+  <data name="JfSupprime" xml:space="preserve"><value>Public holiday deleted.</value></data>
 </root>

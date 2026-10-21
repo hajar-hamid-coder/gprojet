@@ -1,0 +1,236 @@
+@page "/organisation/absences"
+@using Gprojet.Front.Services
+@using Gprojet.Front.Components
+@using Gprojet.Front.State
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Organisation
+@using Gprojet.Front.Resources
+@using Microsoft.AspNetCore.Components.Authorization
+@inject OrganisationService Organisation
+@inject UtilisateurCourantState Utilisateur
+@inject NotificationUiService Notifications
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["AbsTitre"]</PageTitle>
+<div class="page-header">
+    <h1>@T["AbsTitre"]</h1>
+    <span class="subtitle">@T["AbsSousTitre"]</span>
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["AbsErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <section class="card-container animate-in" aria-labelledby="abs-liste">
+        <div class="card-header">
+            <h2 id="abs-liste">@T["AgAbsences", _annee]</h2>
+            <button type="button" class="toolbar-btn primary" @onclick="Ouvrir">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["AbsActionDeclarer"]
+            </button>
+        </div>
+        <div class="filtres-agents">
+            <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                @if (_agents.Count > 0)
+                {
+                    <div class="form-group">
+                        <label for="abs-agent">@T["AbsAgent"]</label>
+                        <select id="abs-agent" class="form-input" value="@_agentId" @onchange="ChangerAgentAsync">
+                            <option value="@_moi">@T["AbsMesAbsences"]</option>
+                            @foreach (var a in _agents)
+                            {
+                                <option value="@a.Id">@a.Prenom @a.Nom (@a.Matricule)</option>
+                            }
+                        </select>
+                    </div>
+                }
+            </AuthorizeView>
+            <div class="form-group">
+                <label for="abs-annee">@T["AbsAnnee"]</label>
+                <select id="abs-annee" class="form-input" value="@_annee" @onchange="ChangerAnneeAsync">
+                    @foreach (var a in Annees)
+                    {
+                        <option value="@a">@a</option>
+                    }
+                </select>
+            </div>
+        </div>
+        @if (_absences.Count == 0)
+        {
+            <div class="empty-state">
+                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                <p class="title">@T["AgAbsencesVide"]</p>
+            </div>
+        }
+        else
+        {
+            <table class="table-gp">
+                <caption class="sr-only">@T["AgAbsences", _annee]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["AgColType"]</th>
+                        <th scope="col">@T["AgColDebut"]</th>
+                        <th scope="col">@T["AgColFin"]</th>
+                        <th scope="col">@T["AbsCommentaire"]</th>
+                        <th scope="col"><span class="sr-only">@T["ColActions"]</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in _absences)
+                    {
+                        <tr @key="a.Id">
+                            <th scope="row">@T.TypeAbsence(a.Type)@(a.DemiJournee ? " (" + T["AgDemiJournee"] + ")" : "")</th>
+                            <td>@a.DateDebut.ToString("d")</td>
+                            <td>@a.DateFin.ToString("d")</td>
+                            <td>@(a.Commentaire ?? "-")</td>
+                            <td>
+                                <button type="button" class="toolbar-btn" aria-label="@T["AbsSupprimerAria", T.TypeAbsence(a.Type), a.DateDebut.ToString("d")]" @onclick="() => Demander(a)">
+                                    <i class="fa-solid fa-trash" aria-hidden="true"></i> @T["ActionSupprimer"]
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+
+    @if (_declaration)
+    {
+        <FormulaireDeclarationAbsence AgentId="@(_agentId == _moi ? null : _agentId)" Erreur="@_erreurFormulaire" OnValide="DeclarerAsync" OnAnnule="Fermer" />
+    }
+
+    @if (_aSupprimer is not null)
+    {
+        <DialogueConfirmation Titre="@T["AbsSupprimerTitre"]" Message="@T["AbsSupprimerMessage", T.TypeAbsence(_aSupprimer.Type), _aSupprimer.DateDebut.ToString("d"), _aSupprimer.DateFin.ToString("d")]"
+                              Confirmer="@T["ActionSupprimer"]" Erreur="@_erreurFormulaire" OnConfirme="SupprimerAsync" OnAnnule="Fermer" />
+    }
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private Guid _moi;
+    private Guid _agentId;
+    private int _annee = DateTime.Today.Year;
+    private IReadOnlyList<AgentDto> _agents = [];
+    private IReadOnlyList<AbsenceDto> _absences = [];
+    private bool _declaration;
+    private AbsenceDto? _aSupprimer;
+    private string? _erreurFormulaire;
+
+    private IEnumerable<int> Annees => Enumerable.Range(DateTime.Today.Year - 1, 3);
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _moi = (await Utilisateur.ObtenirAsync()).Id ?? Guid.Empty;
+            _agentId = _moi;
+            // Périmètre du chef : agents actifs des entités qu'il dirige (la liste reste vide pour un simple agent).
+            var agents = new Dictionary<Guid, AgentDto>();
+            foreach (var e in (await Organisation.ListerAsync()).Where(e => e.Actif && e.ResponsableId == _moi))
+            {
+                foreach (var a in (await Organisation.ListerAgentsAsync(e.Id, 1, OrganisationService.TailleMax)).Elements.Where(a => a.Actif && a.Id != _moi))
+                {
+                    agents[a.Id] = a;
+                }
+            }
+
+            _agents = [.. agents.Values.OrderBy(a => a.Nom).ThenBy(a => a.Prenom)];
+            await RechargerAsync();
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private async Task RechargerAsync() => _absences = await Organisation.ListerAbsencesAsync(_agentId, _annee);
+
+    private Task ChangerAgentAsync(ChangeEventArgs e) =>
+        ChangerAsync(() => _agentId = Guid.TryParse(e.Value?.ToString(), out var id) ? id : _moi);
+
+    private Task ChangerAnneeAsync(ChangeEventArgs e) =>
+        ChangerAsync(() => _annee = int.TryParse(e.Value?.ToString(), out var a) ? a : _annee);
+
+    private async Task ChangerAsync(Action appliquer)
+    {
+        appliquer();
+        try
+        {
+            await RechargerAsync();
+        }
+        catch (ApiException e)
+        {
+            _absences = [];
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private void Ouvrir()
+    {
+        _erreurFormulaire = null;
+        _declaration = true;
+    }
+
+    private void Demander(AbsenceDto a)
+    {
+        _erreurFormulaire = null;
+        _aSupprimer = a;
+    }
+
+    private void Fermer()
+    {
+        _declaration = false;
+        _aSupprimer = null;
+        _erreurFormulaire = null;
+    }
+
+    private Task DeclarerAsync(FormulaireAbsence f) =>
+        ExecuterAsync(() => Organisation.DeclarerAbsenceAsync(f), "AbsDeclaree");
+
+    private Task SupprimerAsync() =>
+        ExecuterAsync(() => Organisation.SupprimerAbsenceAsync(_aSupprimer!.Id), "AbsSupprimee");
+
+    private async Task ExecuterAsync(Func<Task> action, string cleSucces)
+    {
+        _erreurFormulaire = null;
+        try
+        {
+            await action();
+            await RechargerAsync();
+            Fermer();
+            Notifications.Succes(T[cleSucces]);
+        }
+        catch (ApiException e)
+        {
+            // 400 et 409 (chevauchement) : le détail du serveur est plus utile que le message générique.
+            _erreurFormulaire = e.Statut is 400 or 409 && !string.IsNullOrWhiteSpace(e.Detail) ? e.Detail : Erreurs.Message(e);
+            if (e.Statut == 409)
+            {
+                try { await RechargerAsync(); } catch (ApiException) { }
+            }
+        }
+    }
+}

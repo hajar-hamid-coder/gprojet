@@ -190,4 +190,67 @@
   <data name="AgProjetsVideTexte" xml:space="preserve"><value>ستُدرج هنا المشاريع التي يشارك فيها هذا الموظف.</value></data>
   <data name="DialogueFermer" xml:space="preserve"><value>إغلاق النافذة</value></data>
   <data name="AgFonction" xml:space="preserve"><value>الوظيفة</value></data>
+  <data name="NavAbsences" xml:space="preserve"><value>الغيابات</value></data>
+  <data name="NavJoursFeries" xml:space="preserve"><value>الأعياد الرسمية</value></data>
+  <data name="NavDelegations" xml:space="preserve"><value>التفويضات</value></data>
+  <data name="ColActions" xml:space="preserve"><value>إجراءات</value></data>
+  <data name="ActionSupprimer" xml:space="preserve"><value>حذف</value></data>
+  <data name="DelBandeauTitre" xml:space="preserve"><value>تفويض ساري</value></data>
+  <data name="DelBandeauLigne" xml:space="preserve"><value>أنت تتصرف بتفويض من {0} ({1}، حتى {2})</value></data>
+  <data name="DelTitre" xml:space="preserve"><value>التفويضات</value></data>
+  <data name="DelSousTitre" xml:space="preserve"><value>فوّض صلاحياتك لموظف ضمن نطاقك لفترة محددة</value></data>
+  <data name="DelErreur" xml:space="preserve"><value>تعذّر تحميل التفويضات</value></data>
+  <data name="DelDonnees" xml:space="preserve"><value>التفويضات الممنوحة</value></data>
+  <data name="DelRecues" xml:space="preserve"><value>التفويضات المستلمة</value></data>
+  <data name="DelDonneesVide" xml:space="preserve"><value>لم تمنح أي تفويض.</value></data>
+  <data name="DelRecuesVide" xml:space="preserve"><value>لم تتلقَّ أي تفويض.</value></data>
+  <data name="DelActionNouvelle" xml:space="preserve"><value>تفويض جديد</value></data>
+  <data name="DelActionCreer" xml:space="preserve"><value>تفويض</value></data>
+  <data name="DelActionRevoquer" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="DelRevoquerAria" xml:space="preserve"><value>إلغاء التفويض الممنوح إلى {0}</value></data>
+  <data name="DelRevoquerTitre" xml:space="preserve"><value>إلغاء التفويض</value></data>
+  <data name="DelRevoquerMessage" xml:space="preserve"><value>إلغاء التفويض الممنوح إلى {0} على «{1}»؟ سيفقد المفوَّض صلاحياته فورًا.</value></data>
+  <data name="DelDelegataire" xml:space="preserve"><value>المفوَّض</value></data>
+  <data name="DelDelegant" xml:space="preserve"><value>المفوِّض</value></data>
+  <data name="DelPeriode" xml:space="preserve"><value>الفترة</value></data>
+  <data name="DelPeriodeValeur" xml:space="preserve"><value>من {0} إلى {1}</value></data>
+  <data name="DelDroits" xml:space="preserve"><value>الصلاحيات المفوَّضة</value></data>
+  <data name="DelDroitCreerProjet" xml:space="preserve"><value>إنشاء المشاريع</value></data>
+  <data name="DelDroitAffecter" xml:space="preserve"><value>الإسناد</value></data>
+  <data name="DelDroitValider" xml:space="preserve"><value>المصادقة</value></data>
+  <data name="DelStatutActive" xml:space="preserve"><value>ساري</value></data>
+  <data name="DelStatutAVenir" xml:space="preserve"><value>قادم</value></data>
+  <data name="DelStatutEchue" xml:space="preserve"><value>منتهٍ</value></data>
+  <data name="DelFormTitre" xml:space="preserve"><value>تفويض جديد</value></data>
+  <data name="DelCreee" xml:space="preserve"><value>تم إنشاء التفويض.</value></data>
+  <data name="DelRevoquee" xml:space="preserve"><value>تم إلغاء التفويض.</value></data>
+  <data name="AbsTitre" xml:space="preserve"><value>الغيابات</value></data>
+  <data name="AbsSousTitre" xml:space="preserve"><value>الإجازات والمرض والتكوين والمهام</value></data>
+  <data name="AbsErreur" xml:space="preserve"><value>تعذّر تحميل الغيابات</value></data>
+  <data name="AbsActionDeclarer" xml:space="preserve"><value>التصريح بغياب</value></data>
+  <data name="AbsAgent" xml:space="preserve"><value>الموظف</value></data>
+  <data name="AbsMesAbsences" xml:space="preserve"><value>غياباتي</value></data>
+  <data name="AbsAnnee" xml:space="preserve"><value>السنة</value></data>
+  <data name="AbsCommentaire" xml:space="preserve"><value>ملاحظة</value></data>
+  <data name="AbsSupprimerAria" xml:space="preserve"><value>حذف الغياب {0} بتاريخ {1}</value></data>
+  <data name="AbsSupprimerTitre" xml:space="preserve"><value>حذف الغياب</value></data>
+  <data name="AbsSupprimerMessage" xml:space="preserve"><value>حذف الغياب ({0}) من {1} إلى {2}؟</value></data>
+  <data name="AbsFormTitre" xml:space="preserve"><value>التصريح بغياب</value></data>
+  <data name="AbsDemiJourneeLong" xml:space="preserve"><value>نصف يوم (يوم واحد)</value></data>
+  <data name="AbsDeclaree" xml:space="preserve"><value>تم تسجيل الغياب.</value></data>
+  <data name="AbsSupprimee" xml:space="preserve"><value>تم حذف الغياب.</value></data>
+  <data name="JfTitre" xml:space="preserve"><value>الأعياد الرسمية</value></data>
+  <data name="JfSousTitre" xml:space="preserve"><value>تقويم أيام العطل</value></data>
+  <data name="JfErreur" xml:space="preserve"><value>تعذّر تحميل الأعياد الرسمية</value></data>
+  <data name="JfListe" xml:space="preserve"><value>الأعياد الرسمية {0}</value></data>
+  <data name="JfActionAjouter" xml:space="preserve"><value>إضافة عطلة رسمية</value></data>
+  <data name="JfVide" xml:space="preserve"><value>لا توجد عطل رسمية محددة لهذه السنة.</value></data>
+  <data name="JfColDate" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="JfColLibelle" xml:space="preserve"><value>التسمية</value></data>
+  <data name="JfSupprimerAria" xml:space="preserve"><value>حذف العطلة الرسمية {0}</value></data>
+  <data name="JfSupprimerTitre" xml:space="preserve"><value>حذف العطلة الرسمية</value></data>
+  <data name="JfSupprimerMessage" xml:space="preserve"><value>حذف «{0}» ({1})؟</value></data>
+  <data name="JfFormTitre" xml:space="preserve"><value>إضافة عطلة رسمية</value></data>
+  <data name="JfAjoute" xml:space="preserve"><value>تمت إضافة العطلة الرسمية.</value></data>
+  <data name="JfSupprime" xml:space="preserve"><value>تم حذف العطلة الرسمية.</value></data>
 </root>

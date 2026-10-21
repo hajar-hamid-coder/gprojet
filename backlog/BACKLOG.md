@@ -304,7 +304,7 @@ _Mis à jour le 2026-10-21 16:47 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests bUnit : filtre par entité ; dialogue de mutation → appel du service avec les bons paramètres ; affichage de l'historique des rattachements.
 
 ### P4-T07 · Pages délégations, absences et calendrier
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P4-T04
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P4-T04
 
 **Explication** : gestion des délégations par le chef (avec bandeau « vous agissez par délégation de … »), saisie des absences, calendrier des jours fériés (admin).
 **Test de validation** : tests bUnit : le bandeau de délégation apparaît quand l'utilisateur agit par délégation ; validation des dates (fin ≥ début).

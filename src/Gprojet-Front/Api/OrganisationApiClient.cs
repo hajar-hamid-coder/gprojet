@@ -71,4 +71,29 @@ public sealed class OrganisationApiClient(HttpClient http) : ApiClientBase(http)
 
     public async Task<IReadOnlyList<AbsenceDto>> ListerAbsencesAsync(Guid agentId, int annee, CancellationToken ct = default) =>
         await GetAsync<List<AbsenceDto>>($"api/organisation/absences?agentId={agentId}&annee={annee}", ct) ?? [];
+
+    private const string Delegations = "api/organisation/delegations";
+    private const string Absences = "api/organisation/absences";
+    private const string JoursFeries = "api/organisation/jours-feries";
+
+    public async Task<IReadOnlyList<DelegationDto>> ListerDelegationsAsync(CancellationToken ct = default) =>
+        await GetAsync<List<DelegationDto>>(Delegations, ct) ?? [];
+
+    public Task<DelegationDto?> CreerDelegationAsync(CreerDelegationDto dto, CancellationToken ct = default) =>
+        PostAsync<DelegationDto>(Delegations, dto, ct);
+
+    public Task RevoquerDelegationAsync(Guid id, CancellationToken ct = default) => DeleteAsync($"{Delegations}/{id}", ct);
+
+    public Task<AbsenceDto?> DeclarerAbsenceAsync(DeclarerAbsenceDto dto, CancellationToken ct = default) =>
+        PostAsync<AbsenceDto>(Absences, dto, ct);
+
+    public Task SupprimerAbsenceAsync(Guid id, CancellationToken ct = default) => DeleteAsync($"{Absences}/{id}", ct);
+
+    public async Task<IReadOnlyList<JourFerieDto>> ListerJoursFeriesAsync(int annee, CancellationToken ct = default) =>
+        await GetAsync<List<JourFerieDto>>($"{JoursFeries}?annee={annee}", ct) ?? [];
+
+    public Task<JourFerieDto?> DefinirJourFerieAsync(DefinirJourFerieDto dto, CancellationToken ct = default) =>
+        PostAsync<JourFerieDto>(JoursFeries, dto, ct);
+
+    public Task SupprimerJourFerieAsync(Guid id, CancellationToken ct = default) => DeleteAsync($"{JoursFeries}/{id}", ct);
 }

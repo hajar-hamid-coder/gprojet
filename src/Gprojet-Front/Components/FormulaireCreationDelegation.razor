@@ -1,0 +1,81 @@
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Models.Organisation
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T["DelFormTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="_f" OnValidSubmit="() => OnValide.InvokeAsync(_f)" class="formulaire-corps">
+        <ValidationFluent Valider="_f.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="del-entite">@T["OrgEntite"]</label>
+            <InputSelect id="del-entite" class="form-input" @bind-Value="_f.EntiteId">
+                @foreach (var e in Entites)
+                {
+                    <option value="@e.Id">@e.Libelle</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="() => _f.EntiteId" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="del-delegataire">@T["DelDelegataire"]</label>
+            <InputSelect id="del-delegataire" class="form-input" @bind-Value="_f.DelegataireId">
+                <option value="@Guid.Empty">@T["OrgFormChoisir"]</option>
+                @foreach (var a in Agents)
+                {
+                    <option value="@a.Id">@a.Prenom @a.Nom (@a.Matricule)</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="() => _f.DelegataireId" role="alert" />
+        </div>
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="del-debut">@T["AgColDebut"]</label>
+                <InputDate id="del-debut" class="form-input" @bind-Value="_f.DateDebut" />
+                <ValidationMessage For="() => _f.DateDebut" role="alert" />
+            </div>
+            <div class="form-group">
+                <label for="del-fin">@T["AgColFin"]</label>
+                <InputDate id="del-fin" class="form-input" @bind-Value="_f.DateFin" />
+                <ValidationMessage For="() => _f.DateFin" role="alert" />
+            </div>
+        </div>
+        <fieldset class="form-group droits-groupe">
+            <legend>@T["DelDroits"]</legend>
+            <label><InputCheckbox @bind-Value="_f.PeutCreerProjet" /> @T["DelDroitCreerProjet"]</label>
+            <label><InputCheckbox @bind-Value="_f.PeutAffecter" /> @T["DelDroitAffecter"]</label>
+            <label><InputCheckbox @bind-Value="_f.PeutValider" /> @T["DelDroitValider"]</label>
+            <ValidationMessage For="() => _f.PeutCreerProjet" role="alert" />
+        </fieldset>
+        <div class="form-group">
+            <label for="del-motif">@T["AgColMotif"]</label>
+            <InputText id="del-motif" class="form-input" @bind-Value="_f.Motif" maxlength="200" />
+            <ValidationMessage For="() => _f.Motif" role="alert" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["DelActionCreer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    private FormulaireDelegation _f = default!;
+
+    /// <summary>Entités dont l'utilisateur est le responsable (seules délégables).</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<EntiteOrganisationnelleDto> Entites { get; set; } = [];
+
+    /// <summary>Délégataires possibles : agents actifs du périmètre, hors délégant.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<AgentDto> Agents { get; set; } = [];
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback<FormulaireDelegation> OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+
+    protected override void OnInitialized() => _f = new FormulaireDelegation { EntiteId = Entites.Count > 0 ? Entites[0].Id : Guid.Empty };
+}

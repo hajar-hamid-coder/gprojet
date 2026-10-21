@@ -157,6 +157,10 @@ public sealed class DelegationsAbsencesApiTests(PgTestFixture pg) : IAsyncLifeti
         var recues = await Client(f, "agS1").GetFromJsonAsync<DelegationDto[]>("/api/organisation/delegations");
         var revoquee = await Client(f, "chef1").DeleteAsync($"/api/organisation/delegations/{creee.Id}");
 
+        creee.DelegantNom.Should().NotBeNullOrWhiteSpace();
+        creee.DelegataireNom.Should().NotBeNullOrWhiteSpace();
+        creee.EntiteLibelle.Should().NotBeNullOrWhiteSpace();
+        recues!.Single().Should().BeEquivalentTo(creee, o => o.Excluding(d => d.Version));
         parDelegataire.StatusCode.Should().Be(HttpStatusCode.Forbidden);
         parTiers.StatusCode.Should().Be(HttpStatusCode.NotFound);
         recues.Should().ContainSingle().Which.Id.Should().Be(creee.Id);

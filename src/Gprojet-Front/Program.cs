@@ -31,6 +31,7 @@ builder.Services.AddScoped<NotificationUiService>();
 builder.Services.AddScoped<ChargementService>();
 builder.Services.AddScoped<GestionnaireErreursUi>();
 builder.Services.AddScoped<OrganisationService>();
+builder.Services.AddScoped<DelegationsState>();
 
 var hote = builder.Build();
 

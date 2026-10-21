@@ -318,3 +318,9 @@
 - **2026-10-21 16:47** — NOTE P4-T06 — vérificateur OK (essai 2) : aucun écart
 - **2026-10-21 16:47** — NOTE P4-T06 — commit 189442e
 - **2026-10-21 16:47** — P4-T06 EN_COURS → A_VALIDER — preuve : dotnet test → front 74/74 (filtre entité, mutation, historique), backend 256/256 ; verifier-charte OK; vérificateur OK; commit 189442e
+- **2026-10-21 16:47** — P4-T07 NON_FAIT → EN_COURS
+- **2026-10-21 16:47** — NOTE P4-T07 — délégué à executeur-sonnet (essai 1)
+- **2026-10-21 16:57** — Hypothèse H-066 créée pour P4-T07 (bloquante : non).
+- **2026-10-21 16:57** — Hypothèse H-067 créée pour P4-T07 (bloquante : non).
+- **2026-10-21 16:57** — NOTE P4-T07 — exécuteur OK (essai 1) : front 97/97, backend 259/259 ; vérification lancée
+- **2026-10-21 16:59** — NOTE P4-T07 — vérificateur OK (essai 1) : aucun écart bloquant (rgba du bandeau = convention existante des badges)

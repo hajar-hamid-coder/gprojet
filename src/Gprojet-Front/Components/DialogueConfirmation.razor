@@ -1,0 +1,29 @@
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@Titre" OnFermer="OnAnnule">
+    <div class="formulaire-corps">
+        <p>@Message</p>
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="formulaire-actions">
+            <button type="button" class="toolbar-btn primary" @onclick="OnConfirme">@Confirmer</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </div>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public string Titre { get; set; } = "";
+
+    [Parameter, EditorRequired] public string Message { get; set; } = "";
+
+    [Parameter, EditorRequired] public string Confirmer { get; set; } = "";
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnConfirme { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

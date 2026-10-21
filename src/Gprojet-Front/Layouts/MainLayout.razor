@@ -21,6 +21,11 @@
             <NavigationItem Href="temps" Icone="fa-clock" Libelle="@T["NavTemps"]" />
             <NavigationItem Href="organisation" Icone="fa-sitemap" Libelle="@T["NavOrganigramme"]" Match="NavLinkMatch.All" />
             <NavigationItem Href="organisation/agents" Icone="fa-users" Libelle="@T["NavAgents"]" />
+            <NavigationItem Href="organisation/absences" Icone="fa-calendar-xmark" Libelle="@T["NavAbsences"]" />
+            <NavigationItem Href="organisation/jours-feries" Icone="fa-calendar-day" Libelle="@T["NavJoursFeries"]" />
+            <AuthorizeView Roles="@RolesDelegation">
+                <NavigationItem Href="organisation/delegations" Icone="fa-user-shield" Libelle="@T["NavDelegations"]" />
+            </AuthorizeView>
             <div class="nav-section-label">@T["SectionPilotage"]</div>
             <NavigationItem Href="reporting" Icone="fa-chart-line" Libelle="@T["NavReporting"]" />
             <AuthorizeView Policy="@RolesApplication.PolitiquePortefeuilleDirection">
@@ -65,6 +70,9 @@
             </button>
             <SelecteurLangue />
         </header>
+        <AuthorizeView Roles="@RolesApplication.Delegataire">
+            <BandeauDelegation />
+        </AuthorizeView>
         <main class="content-area" id="contenu" tabindex="-1">
             <div class="animate-in" @key="CleRoute">@Body</div>
         </main>
@@ -79,6 +87,9 @@
 
     // dir sur la racine du layout (testable) ; <html dir> est posé au démarrage par layout.js d'après le cookie de langue.
     private static string Dir => System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+
+    // Chefs (responsables d'entité) et délégataires gèrent ou consultent les délégations.
+    private const string RolesDelegation = RolesApplication.ResponsableEntite + "," + RolesApplication.Delegataire;
 
     private bool _replie;
     private bool _mobileOuvert;

@@ -97,4 +97,52 @@ public sealed class OrganisationService(OrganisationApiClient api, ChargementSer
         using var _ = chargement.Demarrer();
         return await api.DesactiverEntiteAsync(entite.Id, new VersionEntiteDto(entite.Version), ct);
     }
+
+    public async Task<IReadOnlyList<DelegationDto>> ListerDelegationsAsync(CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.ListerDelegationsAsync(ct);
+    }
+
+    public async Task<DelegationDto?> CreerDelegationAsync(FormulaireDelegation f, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.CreerDelegationAsync(f.VersDto(), ct);
+    }
+
+    public async Task RevoquerDelegationAsync(Guid id, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        await api.RevoquerDelegationAsync(id, ct);
+    }
+
+    public async Task<AbsenceDto?> DeclarerAbsenceAsync(FormulaireAbsence f, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.DeclarerAbsenceAsync(f.VersDto(), ct);
+    }
+
+    public async Task SupprimerAbsenceAsync(Guid id, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        await api.SupprimerAbsenceAsync(id, ct);
+    }
+
+    public async Task<IReadOnlyList<JourFerieDto>> ListerJoursFeriesAsync(int annee, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return [.. (await api.ListerJoursFeriesAsync(annee, ct)).OrderBy(j => j.DateFerie)];
+    }
+
+    public async Task<JourFerieDto?> DefinirJourFerieAsync(FormulaireJourFerie f, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.DefinirJourFerieAsync(f.VersDto(), ct);
+    }
+
+    public async Task SupprimerJourFerieAsync(Guid id, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        await api.SupprimerJourFerieAsync(id, ct);
+    }
 }

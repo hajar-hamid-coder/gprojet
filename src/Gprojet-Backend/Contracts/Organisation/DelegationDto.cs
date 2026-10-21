@@ -4,8 +4,11 @@ namespace Gprojet.Backend.Contracts.Organisation;
 public sealed record DelegationDto(
     Guid Id,
     Guid DelegantId,
+    string DelegantNom,
     Guid DelegataireId,
+    string DelegataireNom,
     Guid EntiteId,
+    string EntiteLibelle,
     DateOnly DateDebut,
     DateOnly DateFin,
     string? Motif,

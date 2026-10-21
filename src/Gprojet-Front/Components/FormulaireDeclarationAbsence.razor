@@ -1,0 +1,64 @@
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Models.Organisation
+@using Gprojet.Front.Resources
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T["AbsFormTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="_f" OnValidSubmit="() => OnValide.InvokeAsync(_f)" class="formulaire-corps">
+        <ValidationFluent Valider="_f.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="abs-type">@T["AgColType"]</label>
+            <InputSelect id="abs-type" class="form-input" @bind-Value="_f.Type">
+                @foreach (var t in Enum.GetValues<TypeAbsenceDto>())
+                {
+                    <option value="@t">@T.TypeAbsence(t)</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="() => _f.Type" role="alert" />
+        </div>
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="abs-debut">@T["AgColDebut"]</label>
+                <InputDate id="abs-debut" class="form-input" @bind-Value="_f.DateDebut" />
+                <ValidationMessage For="() => _f.DateDebut" role="alert" />
+            </div>
+            <div class="form-group">
+                <label for="abs-fin">@T["AgColFin"]</label>
+                <InputDate id="abs-fin" class="form-input" @bind-Value="_f.DateFin" />
+                <ValidationMessage For="() => _f.DateFin" role="alert" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label><InputCheckbox @bind-Value="_f.DemiJournee" /> @T["AbsDemiJourneeLong"]</label>
+        </div>
+        <div class="form-group">
+            <label for="abs-commentaire">@T["AbsCommentaire"]</label>
+            <InputText id="abs-commentaire" class="form-input" @bind-Value="_f.Commentaire" maxlength="300" />
+            <ValidationMessage For="() => _f.Commentaire" role="alert" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["AbsActionDeclarer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    private FormulaireAbsence _f = default!;
+
+    /// <summary>Agent concerné ; null = l'utilisateur courant.</summary>
+    [Parameter] public Guid? AgentId { get; set; }
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback<FormulaireAbsence> OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+
+    protected override void OnInitialized() => _f = new FormulaireAbsence(AgentId);
+}

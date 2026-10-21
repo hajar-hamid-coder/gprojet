@@ -1,0 +1,32 @@
+@using Gprojet.Front.State
+@implements IDisposable
+@inject DelegationsState Delegations
+@inject IStringLocalizer<Textes> T
+
+@if (Delegations.Actives.Count > 0)
+{
+    <section class="bandeau-delegation" aria-labelledby="bandeau-delegation-titre">
+        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+        <div>
+            <strong id="bandeau-delegation-titre">@T["DelBandeauTitre"]</strong>
+            <ul>
+                @foreach (var d in Delegations.Actives)
+                {
+                    <li @key="d.Id">@T["DelBandeauLigne", d.DelegantNom, d.EntiteLibelle, d.DateFin.ToString("d")]</li>
+                }
+            </ul>
+        </div>
+    </section>
+}
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        Delegations.Changed += Rafraichir;
+        await Delegations.ChargerAsync();
+    }
+
+    private void Rafraichir() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Delegations.Changed -= Rafraichir;
+}

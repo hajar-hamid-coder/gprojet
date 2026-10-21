@@ -459,3 +459,17 @@
 **Hypothèse retenue par défaut** : Filtres lus dans l'URL à l'ouverture de la page puis réécrits en replace ; Précédent entre deux recherches ne rejoue pas la recherche.
 **Impact si l'hypothèse est fausse** : Mineur : écouter LocationChanged si le besoin apparaît.
 **Réponse utilisateur** : _en attente_
+
+### H-066 · P4-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:57
+**Question** : Quand afficher le bandeau « vous agissez par délégation » ?
+**Hypothèse retenue par défaut** : Seulement si le claim DELEGATAIRE (posé au login) est présent ; délégations actives filtrées côté front sur les dates, le serveur restant l'autorité (il vérifie aussi que le délégant dirige encore l'entité).
+**Impact si l'hypothèse est fausse** : Bandeau absent pour une délégation commencée après la connexion, ou affiché à tort si le délégant n'est plus responsable ; exposer un indicateur Active calculé par le serveur si besoin.
+**Réponse utilisateur** : _en attente_
+
+### H-067 · P4-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:57
+**Question** : Qui choisit l'agent dans les pages absences et délégations ?
+**Hypothèse retenue par défaut** : Agents des entités dont l'utilisateur est responsable direct ; un délégataire n'a pas de sélecteur ; années proposées : absences N-1..N+1, fériés N-1..N+2.
+**Impact si l'hypothèse est fausse** : Un délégataire devrait pouvoir gérer les absences ou créer des délégations ; élargir les années.
+**Réponse utilisateur** : _en attente_
