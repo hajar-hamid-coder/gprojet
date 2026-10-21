@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-21 15:45 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-21 15:59 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ _Mis à jour le 2026-10-21 15:45 par scripts/backlog.py — ne pas modifier à l
 | P1 | Socle backend .NET 10 | ✅ VALIDEE | opus | 11/11 |
 | P2 | Socle frontend Blazor WebAssembly et BFF | ✅ VALIDEE | sonnet | 9/9 |
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
-| P4 | Module Organisation et périmètre hiérarchique | 🔄 EN_COURS | sonnet | 2/8 |
+| P4 | Module Organisation et périmètre hiérarchique | 🔄 EN_COURS | sonnet | 3/8 |
 | P5 | Projets et affectation en cascade | ⬜ NON_DEMARREE | opus | 0/10 |
 | P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -280,7 +280,7 @@ _Mis à jour le 2026-10-21 15:45 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests d'intégration : déplacement d'une division → chemins de ses services et projets portés mis à jour ; service rattaché à une direction → 400 ; double responsabilité → 409.
 
 ### P4-T03 · Agents, rattachements et compétences : API
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P4-T02
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P4-T02
 
 **Explication** : CRUD agents ; **mutation** (clôture du rattachement, ouverture du nouveau, mise à jour de `entite_id`) ; fonction ; compétences avec niveau ; recherche paginée (nom, matricule, entité, compétence).
 **Test de validation** : tests : mutation → 2 rattachements dont 1 ouvert ; tentative de second rattachement ouvert → refus ; recherche par compétence renvoie les bons agents.

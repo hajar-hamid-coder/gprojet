@@ -286,3 +286,5 @@
 - **2026-10-21 15:57** — Hypothèse H-054 créée pour P4-T03 (bloquante : non).
 - **2026-10-21 15:57** — NOTE P4-T03 — exécuteur OK (essai 1) : 230/230 + 50/50 ; orchestrateur : PageResultat → Contracts/Commun/PageDto (partageable avec le front) ; vérification lancée
 - **2026-10-21 15:59** — NOTE P4-T03 — vérificateur OK (essai 1) : aucun écart ; ponytail-review : rien à corriger
+- **2026-10-21 15:59** — NOTE P4-T03 — commit 305d30a
+- **2026-10-21 15:59** — P4-T03 EN_COURS → A_VALIDER — preuve : dotnet test → 230/230 + 50/50 ; mutation → 2 rattachements dont 1 ouvert ; second ouvert → refus 409 ; recherche par compétence → bons agents; vérificateur OK; commit 305d30a
