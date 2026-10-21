@@ -1,0 +1,215 @@
+@page "/organisation/agents"
+@using System.Web
+@using Gprojet.Front.Services
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Api
+@inject OrganisationService Organisation
+@inject GestionnaireErreursUi Erreurs
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["AgListeTitre"]</PageTitle>
+<div class="page-header">
+    <h1>@T["AgListeTitre"]</h1>
+    <span class="subtitle">@T["AgSousTitre"]</span>
+</div>
+
+<form class="card-container filtres-agents" role="search" aria-label="@T["AgFiltres"]" @onsubmit="RechercherAsync">
+    <div class="form-group">
+        <label for="f-nom">@T["OrgNom"]</label>
+        <input id="f-nom" class="form-input" maxlength="200" @bind="_nom" />
+    </div>
+    <div class="form-group">
+        <label for="f-matricule">@T["OrgMatricule"]</label>
+        <input id="f-matricule" class="form-input" maxlength="30" @bind="_matricule" />
+    </div>
+    <div class="form-group">
+        <label for="f-entite">@T["OrgEntite"]</label>
+        <select id="f-entite" class="form-input" @bind="_entiteId">
+            <option value="">@T["AgToutes"]</option>
+            @foreach (var e in _entites)
+            {
+                <option value="@e.Id">@e.Libelle</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="f-competence">@T["AgFiltreCompetence"]</label>
+        <select id="f-competence" class="form-input" @bind="_competenceId">
+            <option value="">@T["AgToutesCompetences"]</option>
+            @foreach (var c in _competences)
+            {
+                <option value="@c.Id">@c.Libelle</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="f-niveau">@T["AgFiltreNiveauMin"]</label>
+        <select id="f-niveau" class="form-input" disabled="@(string.IsNullOrEmpty(_competenceId))" @bind="_niveauMin">
+            <option value="">@T["AgTous"]</option>
+            @for (var n = 1; n <= 5; n++)
+            {
+                <option value="@n">@T["AgNiveauSur", n]</option>
+            }
+        </select>
+    </div>
+    <div class="formulaire-actions filtres-actions">
+        <button type="submit" class="toolbar-btn primary"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> @T["AgRechercher"]</button>
+        <button type="button" class="toolbar-btn" @onclick="ReinitialiserAsync">@T["AgReinitialiser"]</button>
+    </div>
+</form>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["AgErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="() => ChargerAsync(_page)">@T["Reessayer"]</button>
+    </div>
+}
+else if (_resultat is not null)
+{
+    @if (_resultat.Total == 0)
+    {
+        <div class="empty-state card-container">
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <p class="title">@T["AgVide"]</p>
+            <p class="desc">@T["AgVideTexte"]</p>
+        </div>
+    }
+    else
+    {
+        <section class="card-container animate-in">
+            <table class="table-gp">
+                <caption class="sr-only">@T["AgCaption"] - @T["AgResultats", _resultat.Total]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["OrgMatricule"]</th>
+                        <th scope="col">@T["OrgNom"]</th>
+                        <th scope="col">@T["OrgEntite"]</th>
+                        <th scope="col">@T["OrgEmail"]</th>
+                        <th scope="col">@T["AgColStatut"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in _resultat.Elements)
+                    {
+                        <tr @key="a.Id">
+                            <th scope="row">@a.Matricule</th>
+                            <td><a href="organisation/agents/@a.Id" aria-label="@T["AgVoirFiche", a.Prenom + " " + a.Nom]">@a.Prenom @a.Nom</a></td>
+                            <td>@a.EntiteCode</td>
+                            <td>@a.Email</td>
+                            <td><span class="status-badge @(a.Actif ? "en-cours" : "archive")">@(a.Actif ? T["AgActif"] : T["AgInactif"])</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (_resultat.NombrePages > 1)
+            {
+                <nav class="fiche-pagination" aria-label="@T["AgPagination"]">
+                    <button type="button" class="toolbar-btn" disabled="@(_page <= 1)" @onclick="() => ChargerAsync(_page - 1)">
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> @T["OrgPagePrecedente"]
+                    </button>
+                    <span role="status">@T["OrgPageInfo", _page, _resultat.NombrePages]</span>
+                    <button type="button" class="toolbar-btn" disabled="@(_page >= _resultat.NombrePages)" @onclick="() => ChargerAsync(_page + 1)">
+                        @T["OrgPageSuivante"] <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </nav>
+            }
+        </section>
+    }
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private const int Taille = 25;
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private IReadOnlyList<EntiteOrganisationnelleDto> _entites = [];
+    private IReadOnlyList<CompetenceDto> _competences = [];
+    private PageDto<AgentDto>? _resultat;
+    private int _page = 1;
+    private string? _nom, _matricule, _entiteId = "", _competenceId = "", _niveauMin = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        LireUrl();
+        try
+        {
+            _entites = [.. (await Organisation.ListerAsync()).Where(e => e.Actif).OrderBy(e => e.Chemin, StringComparer.Ordinal)];
+            _competences = await Organisation.ListerCompetencesAsync();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            // Les filtres restent utilisables sans listes de choix ; la recherche signalera l'erreur si l'API est indisponible.
+        }
+
+        await ChargerAsync(_page);
+    }
+
+    // Les filtres vivent dans l'URL (lien partageable, retour arrière).
+    private void LireUrl()
+    {
+        var q = HttpUtility.ParseQueryString(new Uri(Navigation.Uri).Query);
+        _nom = q["nom"];
+        _matricule = q["matricule"];
+        _entiteId = q["entite"] ?? "";
+        _competenceId = q["competence"] ?? "";
+        _niveauMin = q["niveau"] ?? "";
+        _page = int.TryParse(q["page"], out var p) && p > 0 ? p : 1;
+    }
+
+    private AgentRechercheDto Recherche(int page) => new()
+    {
+        Nom = string.IsNullOrWhiteSpace(_nom) ? null : _nom.Trim(),
+        Matricule = string.IsNullOrWhiteSpace(_matricule) ? null : _matricule.Trim(),
+        EntiteId = Guid.TryParse(_entiteId, out var e) ? e : null,
+        CompetenceId = Guid.TryParse(_competenceId, out var c) ? c : null,
+        NiveauMin = Guid.TryParse(_competenceId, out _) && short.TryParse(_niveauMin, out var n) ? n : null,
+        Page = page,
+        Taille = Taille,
+    };
+
+    private Task RechercherAsync() => ChargerAsync(1);
+
+    private Task ReinitialiserAsync()
+    {
+        _nom = _matricule = null;
+        _entiteId = _competenceId = _niveauMin = "";
+        return ChargerAsync(1);
+    }
+
+    private async Task ChargerAsync(int page)
+    {
+        var r = Recherche(page);
+        _etat = Etat.Chargement;
+        try
+        {
+            _resultat = await Organisation.RechercherAgentsAsync(r);
+            _page = page;
+            _etat = Etat.Pret;
+            Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(new Dictionary<string, object?>
+            {
+                ["nom"] = r.Nom,
+                ["matricule"] = r.Matricule,
+                ["entite"] = r.EntiteId?.ToString(),
+                ["competence"] = r.CompetenceId?.ToString(),
+                ["niveau"] = r.NiveauMin?.ToString(),
+                ["page"] = page > 1 ? page.ToString() : null,
+            }), replace: true);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+}

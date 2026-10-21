@@ -1,0 +1,85 @@
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Organisation
+@using Microsoft.AspNetCore.Components.Authorization
+@inject IStringLocalizer<Textes> T
+
+<div class="card-header"><h3>@T["AgCompetences"]</h3></div>
+@if (Agent.Competences.Count == 0)
+{
+    <div class="empty-state"><p class="desc">@T["AgCompetencesVide"]</p></div>
+}
+else
+{
+    <ul class="competences-liste">
+        @foreach (var c in Agent.Competences)
+        {
+            <li @key="c.CompetenceId">
+                <span class="competence-nom">@c.CompetenceLibelle</span>
+                <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                    <Authorized>
+                        <select class="form-input competence-niveau" aria-label="@T["AgCompNiveauDe", c.CompetenceLibelle]"
+                                @onchange="e => OnDefinir.InvokeAsync((c.CompetenceId, short.Parse((string)e.Value!)))">
+                            @for (short n = 1; n <= 5; n++)
+                            {
+                                <option value="@n" selected="@(n == c.Niveau)">@T["AgNiveauSur", n]</option>
+                            }
+                        </select>
+                        <button type="button" class="toolbar-btn" aria-label="@T["AgCompRetirer", c.CompetenceLibelle]" @onclick="() => OnRetirer.InvokeAsync(c.CompetenceId)">
+                            <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                        </button>
+                    </Authorized>
+                    <NotAuthorized>
+                        <span class="status-badge en-cours">@T["AgNiveauSur", c.Niveau]</span>
+                    </NotAuthorized>
+                </AuthorizeView>
+            </li>
+        }
+    </ul>
+}
+
+<AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+    @if (Ajoutables.Any())
+    {
+        <div class="competence-ajout" role="group" aria-label="@T["AgCompAjouter"]">
+            <select id="comp-ajout" class="form-input" aria-label="@T["AgCompChoisir"]" @bind="_competenceId">
+                <option value="@Guid.Empty">@T["AgCompChoisir"]</option>
+                @foreach (var c in Ajoutables)
+                {
+                    <option value="@c.Id">@c.Libelle</option>
+                }
+            </select>
+            <select id="comp-ajout-niveau" class="form-input" aria-label="@T["AgNiveau"]" @bind="_niveau">
+                @for (short n = 1; n <= 5; n++)
+                {
+                    <option value="@n">@T["AgNiveauSur", n]</option>
+                }
+            </select>
+            <button type="button" class="toolbar-btn primary" disabled="@(_competenceId == Guid.Empty)" @onclick="AjouterAsync">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["AgCompAjouter"]
+            </button>
+        </div>
+    }
+</AuthorizeView>
+
+@code {
+    private Guid _competenceId;
+    private short _niveau = 3;
+
+    [Parameter, EditorRequired] public AgentDto Agent { get; set; } = default!;
+
+    /// <summary>Référentiel des compétences attribuables.</summary>
+    [Parameter] public IReadOnlyList<CompetenceDto> Catalogue { get; set; } = [];
+
+    [Parameter] public EventCallback<(Guid CompetenceId, short Niveau)> OnDefinir { get; set; }
+
+    [Parameter] public EventCallback<Guid> OnRetirer { get; set; }
+
+    private IEnumerable<CompetenceDto> Ajoutables =>
+        Catalogue.Where(c => Agent.Competences.All(x => x.CompetenceId != c.Id));
+
+    private async Task AjouterAsync()
+    {
+        await OnDefinir.InvokeAsync((_competenceId, _niveau));
+        _competenceId = Guid.Empty;
+    }
+}

@@ -8,7 +8,7 @@ namespace Gprojet.Backend.Repositories.Organisation;
 internal sealed class AgentRepository(GpDbContext db) : RepositoryBase<Agent>(db), IAgentRepository
 {
     public Task<Agent?> ObtenirAsync(Guid id, CancellationToken ct = default) =>
-        Db.Set<Agent>().Include(a => a.Entite).Include(a => a.AgentCompetences).ThenInclude(c => c.Competence)
+        Db.Set<Agent>().Include(a => a.Entite).Include(a => a.Fonction).Include(a => a.AgentCompetences).ThenInclude(c => c.Competence)
             .FirstOrDefaultAsync(a => a.Id == id, ct);
 
     public async Task<PageResultat<Agent>> RechercherAsync(Perimetre perimetre, RechercheAgents criteres, PageRequete page, CancellationToken ct = default)
@@ -44,7 +44,7 @@ internal sealed class AgentRepository(GpDbContext db) : RepositoryBase<Agent>(db
         }
 
         var total = await requete.CountAsync(ct);
-        var elements = await requete.Include(a => a.Entite).Include(a => a.AgentCompetences).ThenInclude(c => c.Competence)
+        var elements = await requete.Include(a => a.Entite).Include(a => a.Fonction).Include(a => a.AgentCompetences).ThenInclude(c => c.Competence)
             .OrderBy(a => a.Nom).ThenBy(a => a.Prenom).ThenBy(a => a.Id)
             .Skip(page.Decalage).Take(page.Taille).ToListAsync(ct);
         return new PageResultat<Agent>(elements, total, page.Page, page.Taille);
@@ -59,8 +59,8 @@ internal sealed class AgentRepository(GpDbContext db) : RepositoryBase<Agent>(db
         return Db.Set<Agent>().AnyAsync(a => EF.Functions.ILike(a.Email, exact) && a.Id != sauf, ct);
     }
 
-    public Task<bool> FonctionExisteAsync(Guid fonctionId, CancellationToken ct = default) =>
-        Db.Set<Fonction>().AnyAsync(f => f.Id == fonctionId, ct);
+    public Task<Fonction?> ObtenirFonctionAsync(Guid fonctionId, CancellationToken ct = default) =>
+        Db.Set<Fonction>().FirstOrDefaultAsync(f => f.Id == fonctionId, ct);
 
     public Task<Rattachement?> ObtenirRattachementOuvertAsync(Guid agentId, CancellationToken ct = default) =>
         Db.Set<Rattachement>().FirstOrDefaultAsync(r => r.AgentId == agentId && r.DateFin == null, ct);

@@ -1,0 +1,49 @@
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+<div class="dialogue-fond">
+    <div class="dialogue card-container" role="dialog" aria-modal="true" aria-labelledby="@_titreId" tabindex="-1"
+         @ref="_element" @onkeydown="SurTouche">
+        <div class="card-header">
+            <h3 id="@_titreId">@Titre</h3>
+            <button type="button" class="topbar-btn" aria-label="@T["DialogueFermer"]" @onclick="() => OnFermer.InvokeAsync()">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    private readonly string _titreId = "dlg-" + Guid.NewGuid().ToString("N")[..8];
+    private ElementReference _element;
+    private bool _ouvert;
+
+    [Parameter, EditorRequired] public string Titre { get; set; } = "";
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    [Parameter] public EventCallback OnFermer { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (premier)
+        {
+            _ouvert = true;
+            await Js.InvokeVoidAsync("gpDialogue.ouvrir", _element);
+        }
+    }
+
+    private Task SurTouche(KeyboardEventArgs e) => e.Key == "Escape" ? OnFermer.InvokeAsync() : Task.CompletedTask;
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_ouvert)
+        {
+            try { await Js.InvokeVoidAsync("gpDialogue.fermer", _element); }
+            catch (Microsoft.JSInterop.JSDisconnectedException) { }
+        }
+    }
+}

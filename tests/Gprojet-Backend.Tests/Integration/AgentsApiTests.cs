@@ -31,7 +31,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
     public async Task InitializeAsync()
     {
         string[] agents = ["dir1", "chef1", "chef2", "agS1", "simple", "agS1b", "agS1c", "agS3"];
-        foreach (var k in agents.Concat(["D1", "V1", "V2", "S1", "S3", "C1", "C2"]))
+        foreach (var k in agents.Concat(["D1", "V1", "V2", "S1", "S3", "C1", "C2", "F1"]))
         {
             _ids[k] = Guid.CreateVersion7();
         }
@@ -63,6 +63,8 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
             UPDATE org.entite_organisationnelle SET responsable_id = '{Id("chef1")}' WHERE id = '{Id("V1")}';
             UPDATE org.entite_organisationnelle SET responsable_id = '{Id("chef2")}' WHERE id = '{Id("V2")}';
             INSERT INTO org.competence (id, code, libelle) VALUES ('{Id("C1")}', 'C1{_sfx}', 'Compétence 1'), ('{Id("C2")}', 'C2{_sfx}', 'Compétence 2');
+            INSERT INTO org.fonction (id, code, libelle) VALUES ('{Id("F1")}', 'F1{_sfx}', 'Analyste {_sfx}');
+            UPDATE org.agent SET fonction_id = '{Id("F1")}' WHERE id = '{Id("agS1")}';
             INSERT INTO org.agent_competence (agent_id, competence_id, niveau) VALUES
               ('{Id("agS1")}', '{Id("C1")}', 3), ('{Id("agS3")}', '{Id("C1")}', 5), ('{Id("simple")}', '{Id("C2")}', 2);
             """;
@@ -106,6 +108,35 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
 
     private static async Task<PageDto<AgentDto>> RechercherAsync(HttpClient http, string requete) =>
         (await http.GetFromJsonAsync<PageDto<AgentDto>>("/api/organisation/agents?" + requete))!;
+
+    [Fact]
+    public async Task Le_referentiel_des_competences_est_lisible_par_tout_agent_authentifie_et_trie_par_libelle()
+    {
+        using var f = Fabrique();
+        var http = Client(f, "simple");
+
+        var competences = await http.GetFromJsonAsync<CompetenceDto[]>("/api/organisation/competences");
+
+        var ids = competences!.Select(c => c.Id).ToList();
+        ids.IndexOf(Id("C1")).Should().BeLessThan(ids.IndexOf(Id("C2")));
+        competences.Should().Contain(c => c.Id == Id("C1") && c.Code == "C1" + _sfx && c.Libelle == "Compétence 1");
+        competences.Should().Contain(c => c.Id == Id("C2"));
+        (await f.CreateClient().GetAsync("/api/organisation/competences")).StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+    }
+
+    [Fact]
+    public async Task La_fiche_et_la_liste_portent_le_libelle_de_la_fonction_et_l_historique_celui_de_l_entite()
+    {
+        using var f = Fabrique();
+        var http = Client(f, "dir1");
+
+        (await ObtenirAsync(http, "agS1")).FonctionLibelle.Should().Be("Analyste " + _sfx);
+        (await ObtenirAsync(http, "simple")).FonctionLibelle.Should().BeNull();
+        var page = await RechercherAsync(http, "matricule=" + Mat("agS1"));
+        page.Elements.Should().ContainSingle().Which.FonctionLibelle.Should().Be("Analyste " + _sfx);
+        var rattachements = await http.GetFromJsonAsync<RattachementDto[]>($"/api/organisation/agents/{Id("agS1")}/rattachements");
+        rattachements.Should().ContainSingle().Which.EntiteLibelle.Should().Be("E S1");
+    }
 
     [Fact]
     public async Task Une_mutation_donne_deux_rattachements_dont_un_seul_ouvert()

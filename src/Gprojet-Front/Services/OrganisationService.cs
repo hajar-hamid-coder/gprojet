@@ -25,6 +25,55 @@ public sealed class OrganisationService(OrganisationApiClient api, ChargementSer
         return await api.RechercherAgentsAsync(entiteId, page, taille, ct);
     }
 
+    public async Task<PageDto<AgentDto>> RechercherAgentsAsync(AgentRechercheDto recherche, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.RechercherAgentsAsync(recherche, ct);
+    }
+
+    public async Task<IReadOnlyList<CompetenceDto>> ListerCompetencesAsync(CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.ListerCompetencesAsync(ct);
+    }
+
+    public async Task<AgentDto?> ObtenirAgentAsync(Guid id, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.ObtenirAgentAsync(id, ct);
+    }
+
+    /// <summary>Historique des rattachements, du plus recent au plus ancien.</summary>
+    public async Task<IReadOnlyList<RattachementDto>> ListerRattachementsAsync(Guid agentId, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return [.. (await api.ListerRattachementsAsync(agentId, ct)).OrderByDescending(r => r.DateDebut)];
+    }
+
+    public async Task<IReadOnlyList<AbsenceDto>> ListerAbsencesAsync(Guid agentId, int annee, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return [.. (await api.ListerAbsencesAsync(agentId, annee, ct)).OrderBy(a => a.DateDebut)];
+    }
+
+    public async Task<AgentDto?> MuterAsync(Guid agentId, uint version, FormulaireMutation f, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.MuterAgentAsync(agentId, f.VersDto(version), ct);
+    }
+
+    public async Task DefinirCompetenceAsync(Guid agentId, Guid competenceId, short niveau, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        await api.DefinirCompetenceAsync(agentId, competenceId, new DefinirCompetenceDto(niveau), ct);
+    }
+
+    public async Task RetirerCompetenceAsync(Guid agentId, Guid competenceId, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        await api.RetirerCompetenceAsync(agentId, competenceId, ct);
+    }
+
     public async Task<EntiteOrganisationnelleDto?> CreerAsync(FormulaireEntite f, CancellationToken ct = default)
     {
         using var _ = chargement.Demarrer();

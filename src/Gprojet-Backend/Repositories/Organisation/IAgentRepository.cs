@@ -17,7 +17,7 @@ public interface IAgentRepository
     /// <summary>Insensible à la casse (index <c>ux_agent_email</c> sur lower(email)) ; <paramref name="sauf"/> exclut l'agent en cours de modification.</summary>
     Task<bool> EmailExisteAsync(string email, Guid? sauf, CancellationToken ct = default);
 
-    Task<bool> FonctionExisteAsync(Guid fonctionId, CancellationToken ct = default);
+    Task<Fonction?> ObtenirFonctionAsync(Guid fonctionId, CancellationToken ct = default);
 
     /// <summary>Rattachement ouvert (sans date de fin) suivi par le contexte, ce qui l'ajoute à <c>Agent.Rattachements</c> ; null s'il n'y en a pas.</summary>
     Task<Rattachement?> ObtenirRattachementOuvertAsync(Guid agentId, CancellationToken ct = default);

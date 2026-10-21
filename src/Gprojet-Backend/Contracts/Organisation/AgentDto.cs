@@ -11,6 +11,7 @@ public sealed record AgentDto(
     Guid EntiteId,
     string EntiteCode,
     Guid? FonctionId,
+    string? FonctionLibelle,
     decimal CapaciteHebdoH,
     bool Actif,
     IReadOnlyList<AgentCompetenceDto> Competences,

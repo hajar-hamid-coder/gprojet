@@ -10,6 +10,9 @@ public interface ICompetenceRepository
 
     Task<PageResultat<Competence>> ListerAsync(PageRequete page, CancellationToken ct = default);
 
+    /// <summary>Référentiel complet (petit, borné par l'administration), trié par libellé.</summary>
+    Task<IReadOnlyList<Competence>> ListerToutesAsync(CancellationToken ct = default);
+
     void Ajouter(Competence competence);
 
     void Supprimer(Competence competence);

@@ -47,17 +47,17 @@ else
                 <FicheEntite Entite="_selection" OnAction="DemanderActionAsync" />
                 @if (_mode == ActionEntite.Creer)
                 {
-                        <FormulaireCreationEntite @key="(_selection.Id, _selection.Version)" Entites="_entites" ParentInitialId="_selection.Id" Erreur="_erreurFormulaire"
+                        <FormulaireCreationEntite @key="(_selection.Id, _selection.Version)" Entites="_entites" ParentInitialId="_selection.Id" Erreur="@_erreurFormulaire"
                                                   OnValide="CreerAsync" OnAnnule="Fermer" />
                 }
                 else if (_mode == ActionEntite.Deplacer)
                 {
-                        <FormulaireDeplacementEntite @key="(_selection.Id, _selection.Version)" Entite="_selection" Entites="_entites" Erreur="_erreurFormulaire"
+                        <FormulaireDeplacementEntite @key="(_selection.Id, _selection.Version)" Entite="_selection" Entites="_entites" Erreur="@_erreurFormulaire"
                                                      OnValide="DeplacerAsync" OnAnnule="Fermer" />
                 }
                 else if (_mode == ActionEntite.Nommer && _agents is not null)
                 {
-                        <FormulaireNominationResponsable @key="(_selection.Id, _selection.Version)" Entite="_selection" Agents="_agents" Erreur="_erreurFormulaire"
+                        <FormulaireNominationResponsable @key="(_selection.Id, _selection.Version)" Entite="_selection" Agents="_agents" Erreur="@_erreurFormulaire"
                                                          OnValide="NommerAsync" OnAnnule="Fermer" />
                 }
                 else if (_mode == ActionEntite.Desactiver)

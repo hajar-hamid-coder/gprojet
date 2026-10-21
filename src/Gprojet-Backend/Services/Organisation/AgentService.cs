@@ -16,7 +16,7 @@ public sealed class AgentService(IAgentRepository agents, IEntiteOrganisationnel
             throw new ConflitException($"Le matricule « {matricule} » est déjà utilisé.");
         }
 
-        await VerifierEmailEtFonctionAsync(email, null, fonctionId, ct);
+        var fonction = await VerifierEmailEtFonctionAsync(email, null, fonctionId, ct);
         var agent = new Agent
         {
             Matricule = matricule,
@@ -27,6 +27,7 @@ public sealed class AgentService(IAgentRepository agents, IEntiteOrganisationnel
             EntiteId = entite.Id,
             Entite = entite,
             FonctionId = fonctionId,
+            Fonction = fonction,
             CapaciteHebdoH = capaciteHebdoH,
         };
         agents.Ajouter(agent);
@@ -36,12 +37,13 @@ public sealed class AgentService(IAgentRepository agents, IEntiteOrganisationnel
 
     public async Task ModifierAsync(Agent agent, string nom, string prenom, string email, string? telephone, Guid? fonctionId, decimal capaciteHebdoH, CancellationToken ct = default)
     {
-        await VerifierEmailEtFonctionAsync(email, agent.Id, fonctionId, ct);
+        var fonction = await VerifierEmailEtFonctionAsync(email, agent.Id, fonctionId, ct);
         agent.Nom = nom;
         agent.Prenom = prenom;
         agent.Email = email;
         agent.Telephone = telephone;
         agent.FonctionId = fonctionId;
+        agent.Fonction = fonction;
         agent.CapaciteHebdoH = capaciteHebdoH;
     }
 
@@ -123,16 +125,18 @@ public sealed class AgentService(IAgentRepository agents, IEntiteOrganisationnel
         }
     }
 
-    private async Task VerifierEmailEtFonctionAsync(string email, Guid? sauf, Guid? fonctionId, CancellationToken ct)
+    private async Task<Fonction?> VerifierEmailEtFonctionAsync(string email, Guid? sauf, Guid? fonctionId, CancellationToken ct)
     {
         if (await agents.EmailExisteAsync(email, sauf, ct))
         {
             throw new ConflitException("Cet e-mail est déjà utilisé.");
         }
 
-        if (fonctionId is { } f && !await agents.FonctionExisteAsync(f, ct))
+        if (fonctionId is not { } f)
         {
-            throw new RequeteInvalideException("Fonction inconnue.");
+            return null;
         }
+
+        return await agents.ObtenirFonctionAsync(f, ct) ?? throw new RequeteInvalideException("Fonction inconnue.");
     }
 }

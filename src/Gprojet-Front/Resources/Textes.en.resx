@@ -127,4 +127,67 @@
   <data name="OrgResponsableMaj" xml:space="preserve"><value>Manager updated.</value></data>
   <data name="OrgDesactivee" xml:space="preserve"><value>Entity deactivated.</value></data>
   <data name="OrgRechargee" xml:space="preserve"><value>Data was reloaded, check then try again.</value></data>
+  <data name="NavAgents" xml:space="preserve"><value>Agents</value></data>
+  <data name="AgListeTitre" xml:space="preserve"><value>Agents</value></data>
+  <data name="AgTitre" xml:space="preserve"><value>Agent profile</value></data>
+  <data name="AgSousTitre" xml:space="preserve"><value>Agents in your scope</value></data>
+  <data name="AgFiltres" xml:space="preserve"><value>Search filters</value></data>
+  <data name="AgToutes" xml:space="preserve"><value>All entities</value></data>
+  <data name="AgToutesCompetences" xml:space="preserve"><value>All skills</value></data>
+  <data name="AgTous" xml:space="preserve"><value>Any</value></data>
+  <data name="AgFiltreCompetence" xml:space="preserve"><value>Skill</value></data>
+  <data name="AgFiltreNiveauMin" xml:space="preserve"><value>Minimum level</value></data>
+  <data name="AgRechercher" xml:space="preserve"><value>Search</value></data>
+  <data name="AgReinitialiser" xml:space="preserve"><value>Reset</value></data>
+  <data name="AgCaption" xml:space="preserve"><value>Agent list</value></data>
+  <data name="AgResultats" xml:space="preserve"><value>{0} agent(s)</value></data>
+  <data name="AgColStatut" xml:space="preserve"><value>Status</value></data>
+  <data name="AgVide" xml:space="preserve"><value>No agent found</value></data>
+  <data name="AgVideTexte" xml:space="preserve"><value>No agent in your scope matches these criteria.</value></data>
+  <data name="AgErreur" xml:space="preserve"><value>Unable to load agents</value></data>
+  <data name="AgActif" xml:space="preserve"><value>Active</value></data>
+  <data name="AgInactif" xml:space="preserve"><value>Inactive</value></data>
+  <data name="AgVoirFiche" xml:space="preserve"><value>Open the profile of {0}</value></data>
+  <data name="AgPagination" xml:space="preserve"><value>Agent pagination</value></data>
+  <data name="AgRetourListe" xml:space="preserve"><value>Back to the agent list</value></data>
+  <data name="AgFicheErreur" xml:space="preserve"><value>Unable to load the agent profile</value></data>
+  <data name="AgIdentite" xml:space="preserve"><value>Identity</value></data>
+  <data name="AgTelephone" xml:space="preserve"><value>Phone</value></data>
+  <data name="AgCapacite" xml:space="preserve"><value>Weekly capacity</value></data>
+  <data name="AgHeures" xml:space="preserve"><value>{0} h</value></data>
+  <data name="AgRattachements" xml:space="preserve"><value>Assignment history</value></data>
+  <data name="AgRattachementsVide" xml:space="preserve"><value>No assignment recorded.</value></data>
+  <data name="AgColDebut" xml:space="preserve"><value>Start</value></data>
+  <data name="AgColFin" xml:space="preserve"><value>End</value></data>
+  <data name="AgColMotif" xml:space="preserve"><value>Reason</value></data>
+  <data name="AgColType" xml:space="preserve"><value>Type</value></data>
+  <data name="AgEnCours" xml:space="preserve"><value>Current</value></data>
+  <data name="AgActionMuter" xml:space="preserve"><value>Transfer</value></data>
+  <data name="AgMutationTitre" xml:space="preserve"><value>Transfer {0}</value></data>
+  <data name="AgMutationEffet" xml:space="preserve"><value>The transfer takes effect today: the current assignment is closed the day before.</value></data>
+  <data name="AgMutationEntite" xml:space="preserve"><value>New entity</value></data>
+  <data name="AgMutationMotif" xml:space="preserve"><value>Reason (optional)</value></data>
+  <data name="AgMutee" xml:space="preserve"><value>Agent transferred.</value></data>
+  <data name="AgCompetences" xml:space="preserve"><value>Skills</value></data>
+  <data name="AgCompetencesVide" xml:space="preserve"><value>No skill recorded.</value></data>
+  <data name="AgNiveau" xml:space="preserve"><value>Level</value></data>
+  <data name="AgNiveauSur" xml:space="preserve"><value>{0} out of 5</value></data>
+  <data name="AgCompNiveauDe" xml:space="preserve"><value>Level of {0}</value></data>
+  <data name="AgCompRetirer" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="AgCompAjouter" xml:space="preserve"><value>Add a skill</value></data>
+  <data name="AgCompChoisir" xml:space="preserve"><value>Choose a skill</value></data>
+  <data name="AgCompEnregistree" xml:space="preserve"><value>Skill saved.</value></data>
+  <data name="AgCompRetiree" xml:space="preserve"><value>Skill removed.</value></data>
+  <data name="AgAbsences" xml:space="preserve"><value>Absences {0}</value></data>
+  <data name="AgAbsencesVide" xml:space="preserve"><value>No absence recorded this year.</value></data>
+  <data name="AgDemiJournee" xml:space="preserve"><value>half day</value></data>
+  <data name="AgAbsenceConge" xml:space="preserve"><value>Leave</value></data>
+  <data name="AgAbsenceMaladie" xml:space="preserve"><value>Sick leave</value></data>
+  <data name="AgAbsenceFormation" xml:space="preserve"><value>Training</value></data>
+  <data name="AgAbsenceMission" xml:space="preserve"><value>Mission</value></data>
+  <data name="AgAbsenceAutre" xml:space="preserve"><value>Other</value></data>
+  <data name="AgProjets" xml:space="preserve"><value>Projects</value></data>
+  <data name="AgProjetsVideTexte" xml:space="preserve"><value>Projects this agent takes part in will be listed here.</value></data>
+  <data name="DialogueFermer" xml:space="preserve"><value>Close dialog</value></data>
+  <data name="AgFonction" xml:space="preserve"><value>Job title</value></data>
 </root>

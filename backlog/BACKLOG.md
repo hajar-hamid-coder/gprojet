@@ -298,7 +298,7 @@ _Mis à jour le 2026-10-21 16:32 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests bUnit : l'arbre affiche 3 niveaux à partir de données simulées ; le formulaire refuse un parent incohérent (message de validation partagé) ; les actions sont masquées pour un agent.
 
 ### P4-T06 · Pages agents
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P4-T03
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P4-T03
 
 **Explication** : liste filtrable et paginée, fiche agent (rattachements, compétences, absences, projets), dialogue de mutation, édition des compétences.
 **Test de validation** : tests bUnit : filtre par entité ; dialogue de mutation → appel du service avec les bons paramètres ; affichage de l'historique des rattachements.

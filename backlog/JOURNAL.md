@@ -310,3 +310,9 @@
 - **2026-10-21 16:32** — NOTE P4-T05 — vérificateur OK (essai 1) : aucun écart
 - **2026-10-21 16:32** — NOTE P4-T05 — commit caf52eb
 - **2026-10-21 16:32** — P4-T05 EN_COURS → A_VALIDER — preuve : dotnet test → front 60/60 (arbre 3 niveaux, parent incohérent refusé, actions masquées pour un agent), backend 254/254 ; verifier-charte OK; vérificateur OK; commit caf52eb
+- **2026-10-21 16:32** — P4-T06 NON_FAIT → EN_COURS
+- **2026-10-21 16:32** — NOTE P4-T06 — délégué à executeur-sonnet (essai 1)
+- **2026-10-21 16:40** — NOTE P4-T06 — exécuteur OK (essai 1) : front 73/73 ; manques relevés par l'orchestrateur (catalogue compétences déduit, fonction absente, rattachement en code) → renvoyé à l'exécuteur (essai 2)
+- **2026-10-21 16:44** — Hypothèse H-065 créée pour P4-T06 (bloquante : non).
+- **2026-10-21 16:44** — NOTE P4-T06 — exécuteur OK (essai 2) : endpoint compétences, FonctionLibelle, EntiteLibelle ; front 74/74, backend 256/256 ; vérification lancée
+- **2026-10-21 16:47** — NOTE P4-T06 — vérificateur OK (essai 2) : aucun écart

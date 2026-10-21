@@ -21,7 +21,7 @@ public sealed class DepotAgentsFactice : IAgentRepository
     public Task<bool> EmailExisteAsync(string email, Guid? sauf, CancellationToken ct = default) =>
         Task.FromResult(Agents.Any(a => a.Id != sauf && string.Equals(a.Email, email, StringComparison.OrdinalIgnoreCase)));
 
-    public Task<bool> FonctionExisteAsync(Guid fonctionId, CancellationToken ct = default) => Task.FromResult(false);
+    public Task<Fonction?> ObtenirFonctionAsync(Guid fonctionId, CancellationToken ct = default) => Task.FromResult<Fonction?>(null);
 
     public Task<Rattachement?> ObtenirRattachementOuvertAsync(Guid agentId, CancellationToken ct = default) =>
         Task.FromResult(Rattachements.FirstOrDefault(r => r.AgentId == agentId && r.DateFin is null));

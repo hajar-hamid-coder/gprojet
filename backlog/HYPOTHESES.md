@@ -452,3 +452,10 @@
 **Hypothèse retenue par défaut** : Le detail du ProblemDetails (français, non traduit) ; à défaut un message traduit.
 **Impact si l'hypothèse est fausse** : Messages serveur non traduits en en/ar.
 **Réponse utilisateur** : _en attente_
+
+### H-065 · P4-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 16:44
+**Question** : Les filtres de la liste des agents doivent-ils être rejoués à chaque navigation dans l'historique du navigateur ?
+**Hypothèse retenue par défaut** : Filtres lus dans l'URL à l'ouverture de la page puis réécrits en replace ; Précédent entre deux recherches ne rejoue pas la recherche.
+**Impact si l'hypothèse est fausse** : Mineur : écouter LocationChanged si le besoin apparaît.
+**Réponse utilisateur** : _en attente_

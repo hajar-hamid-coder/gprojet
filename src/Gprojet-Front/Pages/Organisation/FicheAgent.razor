@@ -1,0 +1,249 @@
+@page "/organisation/agents/{Id:guid}"
+@using Gprojet.Front.Services
+@using Gprojet.Front.Components
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Organisation
+@using Microsoft.AspNetCore.Components.Authorization
+@inject OrganisationService Organisation
+@inject NotificationUiService Notifications
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["AgTitre"]</PageTitle>
+<div class="page-header">
+    <h1>@(_agent is null ? T["AgTitre"].Value : _agent.Prenom + " " + _agent.Nom)</h1>
+    <a class="subtitle" href="organisation/agents"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["AgRetourListe"]</a>
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["AgFicheErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else if (_agent is not null)
+{
+    <div class="fiche-agent-grille animate-in">
+        <section class="card-container" aria-labelledby="ag-identite">
+            <div class="card-header">
+                <h2 id="ag-identite">@T["AgIdentite"]</h2>
+                <span class="status-badge @(_agent.Actif ? "en-cours" : "archive")">@(_agent.Actif ? T["AgActif"] : T["AgInactif"])</span>
+            </div>
+            <dl class="fiche-details">
+                <div><dt>@T["OrgMatricule"]</dt><dd>@_agent.Matricule</dd></div>
+                <div><dt>@T["OrgEmail"]</dt><dd>@_agent.Email</dd></div>
+                <div><dt>@T["AgTelephone"]</dt><dd>@(_agent.Telephone ?? "-")</dd></div>
+                <div><dt>@T["OrgEntite"]</dt><dd>@(LibelleEntite ?? _agent.EntiteCode)</dd></div>
+                <div><dt>@T["AgFonction"]</dt><dd>@(_agent.FonctionLibelle ?? "-")</dd></div>
+                <div><dt>@T["AgCapacite"]</dt><dd>@T["AgHeures", _agent.CapaciteHebdoH]</dd></div>
+            </dl>
+            <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                @if (_agent.Actif)
+                {
+                    <div class="explorer-toolbar fiche-actions" role="group" aria-label="@T["OrgActions"]">
+                        <button type="button" class="toolbar-btn primary" @onclick="OuvrirMutation">
+                            <i class="fa-solid fa-right-left" aria-hidden="true"></i> @T["AgActionMuter"]
+                        </button>
+                    </div>
+                }
+            </AuthorizeView>
+        </section>
+
+        <section class="card-container" aria-labelledby="ag-rattachements">
+            <div class="card-header"><h2 id="ag-rattachements">@T["AgRattachements"]</h2></div>
+            @if (_rattachements.Count == 0)
+            {
+                <div class="empty-state"><p class="desc">@T["AgRattachementsVide"]</p></div>
+            }
+            else
+            {
+                <table class="table-gp">
+                    <caption class="sr-only">@T["AgRattachements"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["OrgEntite"]</th>
+                            <th scope="col">@T["AgColDebut"]</th>
+                            <th scope="col">@T["AgColFin"]</th>
+                            <th scope="col">@T["AgColMotif"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in _rattachements)
+                        {
+                            <tr @key="r.Id" class="@(r.DateFin is null ? "ligne-courante" : null)" aria-current="@(r.DateFin is null ? "true" : null)">
+                                <th scope="row">@r.EntiteLibelle <span class="arbre-sigle">(@r.EntiteCode)</span></th>
+                                <td>@r.DateDebut.ToString("d")</td>
+                                <td>
+                                    @if (r.DateFin is null)
+                                    {
+                                        <span class="status-badge en-cours">@T["AgEnCours"]</span>
+                                    }
+                                    else
+                                    {
+                                        @r.DateFin.Value.ToString("d")
+                                    }
+                                </td>
+                                <td>@(r.Motif ?? "-")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </section>
+
+        <section class="card-container" aria-label="@T["AgCompetences"]">
+            <CompetencesAgent Agent="_agent" Catalogue="_catalogue" OnDefinir="DefinirCompetenceAsync" OnRetirer="RetirerCompetenceAsync" />
+        </section>
+
+        <section class="card-container" aria-labelledby="ag-absences">
+            <div class="card-header"><h2 id="ag-absences">@T["AgAbsences", _annee]</h2></div>
+            @if (_absences.Count == 0)
+            {
+                <div class="empty-state"><p class="desc">@T["AgAbsencesVide"]</p></div>
+            }
+            else
+            {
+                <table class="table-gp">
+                    <caption class="sr-only">@T["AgAbsences", _annee]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["AgColType"]</th>
+                            <th scope="col">@T["AgColDebut"]</th>
+                            <th scope="col">@T["AgColFin"]</th>
+                            <th scope="col">@T["AgColMotif"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var a in _absences)
+                        {
+                            <tr @key="a.Id">
+                                <th scope="row">@T.TypeAbsence(a.Type)@(a.DemiJournee ? " (" + T["AgDemiJournee"] + ")" : "")</th>
+                                <td>@a.DateDebut.ToString("d")</td>
+                                <td>@a.DateFin.ToString("d")</td>
+                                <td>@(a.Commentaire ?? "-")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </section>
+
+        <section class="card-container" aria-labelledby="ag-projets">
+            <div class="card-header"><h2 id="ag-projets">@T["AgProjets"]</h2></div>
+            <div class="empty-state">
+                <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                <p class="title">@T["OrgProjetsVide"]</p>
+                <p class="desc">@T["AgProjetsVideTexte"]</p>
+            </div>
+        </section>
+    </div>
+
+    @if (_mutation)
+    {
+        <FormulaireMutationAgent Agent="_agent" Entites="_entites" Erreur="@_erreurMutation" OnValide="MuterAsync" OnAnnule="FermerMutation" />
+    }
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private readonly int _annee = DateTime.Today.Year;
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private AgentDto? _agent;
+    private IReadOnlyList<RattachementDto> _rattachements = [];
+    private IReadOnlyList<AbsenceDto> _absences = [];
+    private IReadOnlyList<EntiteOrganisationnelleDto> _entites = [];
+    private IReadOnlyList<CompetenceDto> _catalogue = [];
+    private bool _mutation;
+    private string? _erreurMutation;
+
+    [Parameter] public Guid Id { get; set; }
+
+    private string? LibelleEntite => _entites.FirstOrDefault(e => e.Id == _agent?.EntiteId)?.Libelle;
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _entites = await Organisation.ListerAsync();
+            _catalogue = await Organisation.ListerCompetencesAsync();
+            await RechargerAsync();
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    // Relit l'agent (nouvelle version xmin), l'historique et les absences.
+    private async Task RechargerAsync()
+    {
+        _agent = await Organisation.ObtenirAgentAsync(Id) ?? throw new ApiException(404);
+        _rattachements = await Organisation.ListerRattachementsAsync(Id);
+        _absences = await Organisation.ListerAbsencesAsync(Id, _annee);
+    }
+
+    private void OuvrirMutation()
+    {
+        _erreurMutation = null;
+        _mutation = true;
+    }
+
+    private void FermerMutation() => _mutation = false;
+
+    private async Task MuterAsync(FormulaireMutation f)
+    {
+        _erreurMutation = null;
+        try
+        {
+            await Organisation.MuterAsync(Id, _agent!.Version, f);
+            await RechargerAsync();
+            _mutation = false;
+            Notifications.Succes(T["AgMutee"]);
+        }
+        catch (ApiException e)
+        {
+            // 400 et 409 : le détail du serveur (rattachement du jour, agent responsable...) est plus utile que le message générique.
+            _erreurMutation = e.Statut is 400 or 409 && !string.IsNullOrWhiteSpace(e.Detail) ? e.Detail : Erreurs.Message(e);
+            if (e.Statut == 409)
+            {
+                try { await RechargerAsync(); } catch (ApiException) { }
+            }
+        }
+    }
+
+    private Task DefinirCompetenceAsync((Guid CompetenceId, short Niveau) saisie) =>
+        ModifierCompetencesAsync(() => Organisation.DefinirCompetenceAsync(Id, saisie.CompetenceId, saisie.Niveau), "AgCompEnregistree");
+
+    private Task RetirerCompetenceAsync(Guid competenceId) =>
+        ModifierCompetencesAsync(() => Organisation.RetirerCompetenceAsync(Id, competenceId), "AgCompRetiree");
+
+    private async Task ModifierCompetencesAsync(Func<Task> action, string cleSucces)
+    {
+        try
+        {
+            await action();
+            await RechargerAsync();
+            Notifications.Succes(T[cleSucces]);
+        }
+        catch (ApiException e)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+}

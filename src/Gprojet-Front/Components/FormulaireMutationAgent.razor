@@ -1,0 +1,52 @@
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Models.Organisation
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T["AgMutationTitre", Agent.Prenom + " " + Agent.Nom]" OnFermer="OnAnnule">
+    <EditForm Model="_f" OnValidSubmit="() => OnValide.InvokeAsync(_f)" class="formulaire-corps">
+        <ValidationFluent Valider="_f.Valider" />
+        <p class="fiche-attente">@T["AgMutationEffet"]</p>
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="muter-entite">@T["AgMutationEntite"]</label>
+            <InputSelect id="muter-entite" class="form-input" @bind-Value="_f.NouvelleEntiteId">
+                <option value="@Guid.Empty">@T["OrgFormChoisir"]</option>
+                @foreach (var e in Candidats)
+                {
+                    <option value="@e.Id">@e.Libelle (@T.Niveau(e.Niveau))</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="() => _f.NouvelleEntiteId" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="muter-motif">@T["AgMutationMotif"]</label>
+            <InputText id="muter-motif" class="form-input" @bind-Value="_f.Motif" maxlength="200" />
+            <ValidationMessage For="() => _f.Motif" role="alert" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["AgActionMuter"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    private readonly FormulaireMutation _f = new();
+
+    [Parameter, EditorRequired] public AgentDto Agent { get; set; } = default!;
+
+    [Parameter, EditorRequired] public IReadOnlyList<EntiteOrganisationnelleDto> Entites { get; set; } = [];
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback<FormulaireMutation> OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+
+    // Entités actives du périmètre, hors entité actuelle.
+    private IEnumerable<EntiteOrganisationnelleDto> Candidats => Entites.Where(e => e.Actif && e.Id != Agent.EntiteId);
+}
