@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-21 16:13 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-21 16:32 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ _Mis à jour le 2026-10-21 16:13 par scripts/backlog.py — ne pas modifier à l
 | P1 | Socle backend .NET 10 | ✅ VALIDEE | opus | 11/11 |
 | P2 | Socle frontend Blazor WebAssembly et BFF | ✅ VALIDEE | sonnet | 9/9 |
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
-| P4 | Module Organisation et périmètre hiérarchique | 🔄 EN_COURS | sonnet | 4/8 |
+| P4 | Module Organisation et périmètre hiérarchique | 🔄 EN_COURS | sonnet | 5/8 |
 | P5 | Projets et affectation en cascade | ⬜ NON_DEMARREE | opus | 0/10 |
 | P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -292,7 +292,7 @@ _Mis à jour le 2026-10-21 16:13 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : délégation active → le délégataire obtient `PeutCreerProjet` ; `JoursOuvres` exclut week-ends, fériés et absences (cas avec demi-journée = 0,5).
 
 ### P4-T05 · Pages organigramme
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P4-T02
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P4-T02
 
 **Explication** : arbre interactif (composant maison `ArbreOrganisation` au style de la charte) avec responsable et effectif, fiche entité (membres, projets portés), formulaires création / déplacement / nomination ; écrans selon la charte HCP (`design/charte-hcp/README.md`).
 **Test de validation** : tests bUnit : l'arbre affiche 3 niveaux à partir de données simulées ; le formulaire refuse un parent incohérent (message de validation partagé) ; les actions sont masquées pour un agent.

@@ -308,3 +308,5 @@
 - **2026-10-21 16:30** — Hypothèse H-064 créée pour P4-T05 (bloquante : non).
 - **2026-10-21 16:30** — NOTE P4-T05 — exécuteur OK (essai 1) : front 60/60, backend 254/254, charte OK ; vérification lancée
 - **2026-10-21 16:32** — NOTE P4-T05 — vérificateur OK (essai 1) : aucun écart
+- **2026-10-21 16:32** — NOTE P4-T05 — commit caf52eb
+- **2026-10-21 16:32** — P4-T05 EN_COURS → A_VALIDER — preuve : dotnet test → front 60/60 (arbre 3 niveaux, parent incohérent refusé, actions masquées pour un agent), backend 254/254 ; verifier-charte OK; vérificateur OK; commit caf52eb
