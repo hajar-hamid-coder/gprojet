@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-21 17:00 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-21 17:07 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ _Mis à jour le 2026-10-21 17:00 par scripts/backlog.py — ne pas modifier à l
 | P1 | Socle backend .NET 10 | ✅ VALIDEE | opus | 11/11 |
 | P2 | Socle frontend Blazor WebAssembly et BFF | ✅ VALIDEE | sonnet | 9/9 |
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
-| P4 | Module Organisation et périmètre hiérarchique | 🔄 EN_COURS | sonnet | 7/8 |
+| P4 | Module Organisation et périmètre hiérarchique | 🟡 A_VALIDER | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ⬜ NON_DEMARREE | opus | 0/10 |
 | P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -263,7 +263,7 @@ _Mis à jour le 2026-10-21 17:00 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P4 · Module Organisation et périmètre hiérarchique
-> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
+> **Statut phase** : A_VALIDER · **Modèle conseillé** : sonnet
 
 **Objectif** : organigramme, agents, délégations, absences, et le **service de périmètre** sur lequel repose toute la sécurité des données. **Livrable** : module Organisation complet (API + pages).
 
@@ -310,7 +310,7 @@ _Mis à jour le 2026-10-21 17:00 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests bUnit : le bandeau de délégation apparaît quand l'utilisateur agit par délégation ; validation des dates (fin ≥ début).
 
 ### P4-T08 · Documentation fonctionnelle du module
-> **Statut** : EN_COURS · **Modèle** : haiku · **Ordre** : 8 · **Dépend de** : P4-T05, P4-T06, P4-T07
+> **Statut** : A_VALIDER · **Modèle** : haiku · **Ordre** : 8 · **Dépend de** : P4-T05, P4-T06, P4-T07
 
 **Explication** : `docs/modules/organisation.md` : règles métier, rôles et droits, endpoints (lien OpenAPI), écrans.
 **Test de validation** : le document liste chaque endpoint du module (comparaison automatique avec `/openapi/v1.json` via un petit script ou test).

@@ -330,3 +330,6 @@
 - **2026-10-21 17:00** — NOTE P4-T08 — délégué à executeur-haiku (essai 1)
 - **2026-10-21 17:05** — NOTE P4-T08 — exécuteur OK (essai 1) : doc 26 endpoints, test OpenAPI vert, 260/260 + 97/97 ; vérification lancée
 - **2026-10-21 17:07** — NOTE P4-T08 — vérificateur OK (essai 1) : aucun écart
+- **2026-10-21 17:07** — NOTE P4-T08 — commit ffcffea
+- **2026-10-21 17:07** — Phase P4 terminée par Claude : en attente de validation utilisateur (`/valider-phase P4`).
+- **2026-10-21 17:07** — P4-T08 EN_COURS → A_VALIDER — preuve : DocumentationOrganisationTests → 26 endpoints = OpenAPI (1/1) ; dotnet test 260/260 + 97/97; vérificateur OK; commit ffcffea
