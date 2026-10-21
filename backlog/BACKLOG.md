@@ -274,7 +274,7 @@ _Mis à jour le 2026-10-21 15:32 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests unitaires et d'intégration (données de démo) : matrice de 12 cas (4 rôles × visibilité au-dessus / à côté / en dessous) ; délégation hors dates → aucun droit ; agent membre d'un projet d'un autre service → voit ce projet uniquement.
 
 ### P4-T02 · Organigramme : API
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P4-T01
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P4-T01
 
 **Explication** : cas d'usage complets (DTO, validateurs, orchestrateur, service, repository, contrôleur) : créer / modifier / désactiver une entité, déplacer une entité (recalcul du chemin de tout le sous-arbre en une requête), nommer un responsable. Règles : service → parent division, division → parent direction ; un agent ne dirige qu'une entité.
 **Test de validation** : tests d'intégration : déplacement d'une division → chemins de ses services et projets portés mis à jour ; service rattaché à une direction → 400 ; double responsabilité → 409.

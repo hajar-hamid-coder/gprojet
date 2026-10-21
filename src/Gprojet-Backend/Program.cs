@@ -1,5 +1,6 @@
 using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Infrastructure;
+using Gprojet.Backend.Orchestration;
 using Gprojet.Backend.Repositories;
 using Gprojet.Backend.Services;
 using Gprojet.Backend.Web;
@@ -19,6 +20,7 @@ builder.Services
     .AddGpInfrastructure(builder.Environment)
     .AddGpRepositories(builder.Configuration)
     .AddGpServices()
+    .AddGpOrchestration()
     .AddGpWeb();
 
 var app = builder.Build();

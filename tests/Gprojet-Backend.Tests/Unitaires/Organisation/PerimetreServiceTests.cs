@@ -11,11 +11,11 @@ public sealed class PerimetreServiceTests
 {
     private static readonly DateOnly Jour = new(2026, 10, 16);
 
-    private sealed class RepositoireFactice(EntiteOrganisationnelle? dirigee, params EntiteOrganisationnelle[] deleguees) : IEntiteOrganisationnelleRepository
+    private sealed class RepositoireFactice(EntiteOrganisationnelle? dirigee, params EntiteOrganisationnelle[] deleguees) : DepotEntitesFactice
     {
-        public Task<EntiteOrganisationnelle?> ObtenirDirigeeAsync(Guid agentId, CancellationToken ct = default) => Task.FromResult(dirigee);
+        public override Task<EntiteOrganisationnelle?> ObtenirDirigeeAsync(Guid agentId, CancellationToken ct = default) => Task.FromResult(dirigee);
 
-        public Task<IReadOnlyList<EntiteOrganisationnelle>> ListerDelegueesAsync(Guid delegataireId, DateOnly jour, CancellationToken ct = default) =>
+        public override Task<IReadOnlyList<EntiteOrganisationnelle>> ListerDelegueesAsync(Guid delegataireId, DateOnly jour, CancellationToken ct = default) =>
             Task.FromResult<IReadOnlyList<EntiteOrganisationnelle>>(deleguees);
     }
 

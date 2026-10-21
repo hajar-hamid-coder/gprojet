@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Entities.Organisation;
 using Gprojet.Backend.Entities.Planification;
 using Gprojet.Backend.Entities.Projets;
 using Gprojet.Backend.Entities.Temps;
@@ -15,6 +16,13 @@ namespace Gprojet.Backend.Repositories;
 /// </summary>
 public static class PerimetreRequetes
 {
+    /// <summary>Entités de l'organigramme qui descendent d'une racine du périmètre (racines comprises).</summary>
+    public static IQueryable<EntiteOrganisationnelle> DansPerimetre(this IQueryable<EntiteOrganisationnelle> requete, Perimetre perimetre)
+    {
+        ArgumentNullException.ThrowIfNull(perimetre);
+        return requete.Where(SousChemins<EntiteOrganisationnelle>(e => e.Chemin, perimetre.Chemins));
+    }
+
     public static IQueryable<Projet> DansPerimetre(this IQueryable<Projet> requete, Perimetre perimetre) =>
         requete.Where(ProjetVisible(perimetre));
 

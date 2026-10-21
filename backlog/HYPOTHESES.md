@@ -298,3 +298,45 @@
 **Hypothèse retenue par défaut** : Accepté : chargeur de développement remplacé par Keycloak en P18, aucune règle NetArchTest ne l'interdit ; le chargeur Keycloak de P18 réutilisera IPerimetreService pour les rôles hiérarchiques.
 **Impact si l'hypothèse est fausse** : Si le sens doit être strict, déplacer le calcul des claims dans Web/Auth ou ajouter une règle NetArchTest Infrastructure ↛ Services.
 **Réponse utilisateur** : _en attente_
+
+### H-043 · P4-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:42
+**Question** : Qui peut écrire sur l'organigramme ?
+**Hypothèse retenue par défaut** : Politique Administration (DIRECTEUR ou RESPONSABLE_ENTITE) ET entité cible et nouveau parent dans le périmètre.
+**Impact si l'hypothèse est fausse** : Un chef de service peut modifier son propre service (y compris en nommer le responsable) ; restreindre éventuellement à EstChefDivision.
+**Réponse utilisateur** : _en attente_
+
+### H-044 · P4-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:42
+**Question** : Qui lit l'organigramme ?
+**Hypothèse retenue par défaut** : Tout utilisateur authentifié, limité à son périmètre ; hors périmètre = 404 ; agent sans entité dirigée = liste vide.
+**Impact si l'hypothèse est fausse** : Les écrans de sélection d'entité (création de projet, affectation) auront besoin d'une lecture plus large en lecture seule.
+**Réponse utilisateur** : _en attente_
+
+### H-045 · P4-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:42
+**Question** : Peut-on créer une direction par l'API ?
+**Hypothèse retenue par défaut** : Non (403) : aucune racine neuve n'est dans un périmètre ; directions issues du seed ou d'un futur super-administrateur.
+**Impact si l'hypothèse est fausse** : Ajouter un rôle/politique dédiée.
+**Réponse utilisateur** : _en attente_
+
+### H-046 · P4-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:42
+**Question** : Quand peut-on désactiver une entité ?
+**Hypothèse retenue par défaut** : Refus (409) s'il reste des sous-entités actives ou des agents actifs rattachés ; la désactivation libère responsable_id ; les projets portés ne bloquent pas ; pas de réactivation.
+**Impact si l'hypothèse est fausse** : Bloquer aussi si des projets non clos sont portés ; ajouter la réactivation.
+**Réponse utilisateur** : _en attente_
+
+### H-047 · P4-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:42
+**Question** : Qui peut être nommé responsable d'une entité ?
+**Hypothèse retenue par défaut** : Agent actif rattaché à l'entité ou à une sous-entité (sinon 400) et ne dirigeant aucune autre entité (409).
+**Impact si l'hypothèse est fausse** : Assouplir la règle de rattachement préalable.
+**Réponse utilisateur** : _en attente_
+
+### H-048 · P4-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:42
+**Question** : Faut-il tracer dans l'historique chaque descendant et projet modifié par un déplacement ?
+**Hypothèse retenue par défaut** : Non : seule l'entité déplacée est tracée (AuditInterceptor) ; descendants : modifie_le/modifie_par mis à jour ; projets : chemin seul, en SQL de masse.
+**Impact si l'hypothèse est fausse** : Ajouter des lignes d'historique par descendant en SQL.
+**Réponse utilisateur** : _en attente_

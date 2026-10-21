@@ -11,6 +11,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<PerimetreService>();
         services.AddScoped<IPerimetreService>(sp => sp.GetRequiredService<PerimetreService>());
         services.AddScoped<IPerimetreCourant>(sp => sp.GetRequiredService<PerimetreService>()); // même instance : calcul unique par requête
+        services.AddScoped<IOrganigrammeService, OrganigrammeService>();
         return services;
     }
 }

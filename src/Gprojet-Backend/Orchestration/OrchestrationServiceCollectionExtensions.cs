@@ -1,0 +1,19 @@
+using FluentValidation;
+using Gprojet.Backend.Contracts.Organisation;
+using Gprojet.Backend.Orchestration.Organisation;
+
+namespace Gprojet.Backend.Orchestration;
+
+public static class OrchestrationServiceCollectionExtensions
+{
+    /// <summary>Orchestrateurs et validateurs de leurs DTO (portée requête / sans état).</summary>
+    public static IServiceCollection AddGpOrchestration(this IServiceCollection services)
+    {
+        services.AddSingleton<IValidator<CreerEntiteDto>, CreerEntiteDtoValidator>();
+        services.AddSingleton<IValidator<ModifierEntiteDto>, ModifierEntiteDtoValidator>();
+        services.AddSingleton<IValidator<DeplacerEntiteDto>, DeplacerEntiteDtoValidator>();
+        services.AddSingleton<IValidator<NommerResponsableDto>, NommerResponsableDtoValidator>();
+        services.AddScoped<OrganigrammeOrchestrator>();
+        return services;
+    }
+}

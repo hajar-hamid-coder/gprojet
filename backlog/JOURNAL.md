@@ -264,3 +264,13 @@
 - **2026-10-21 15:32** — NOTE P4-T01 — vérificateur OK (essai 1) ; ponytail-review : claim DELEGATAIRE aligné sur le périmètre + RESPONSABLE_ENTITE déduit du périmètre (corrigé, test ajouté) ; 191/191 + 50/50, format OK
 - **2026-10-21 15:32** — NOTE P4-T01 — commit 75ddaee
 - **2026-10-21 15:32** — P4-T01 EN_COURS → A_VALIDER — preuve : dotnet test → 191/191 + 50/50 ; filtre Matrice_des_12_cas → 12/12 ; délégation hors dates → aucun droit ; membre d'un autre service → ce projet seul; vérificateur OK; commit 75ddaee
+- **2026-10-21 15:32** — P4-T02 NON_FAIT → EN_COURS
+- **2026-10-21 15:32** — NOTE P4-T02 — délégué à executeur-sonnet (essai 1)
+- **2026-10-21 15:42** — Hypothèse H-043 créée pour P4-T02 (bloquante : non).
+- **2026-10-21 15:42** — Hypothèse H-044 créée pour P4-T02 (bloquante : non).
+- **2026-10-21 15:42** — Hypothèse H-045 créée pour P4-T02 (bloquante : non).
+- **2026-10-21 15:42** — Hypothèse H-046 créée pour P4-T02 (bloquante : non).
+- **2026-10-21 15:42** — Hypothèse H-047 créée pour P4-T02 (bloquante : non).
+- **2026-10-21 15:42** — Hypothèse H-048 créée pour P4-T02 (bloquante : non).
+- **2026-10-21 15:42** — NOTE P4-T02 — exécuteur OK (essai 1) : 212/212 + 50/50, format OK ; vérification lancée
+- **2026-10-21 15:44** — NOTE P4-T02 — vérificateur OK (essai 1) : aucun écart ; ponytail-review : rien à corriger
