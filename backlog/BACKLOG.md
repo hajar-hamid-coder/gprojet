@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-21 15:32 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-21 15:44 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ _Mis à jour le 2026-10-21 15:32 par scripts/backlog.py — ne pas modifier à l
 | P1 | Socle backend .NET 10 | ✅ VALIDEE | opus | 11/11 |
 | P2 | Socle frontend Blazor WebAssembly et BFF | ✅ VALIDEE | sonnet | 9/9 |
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
-| P4 | Module Organisation et périmètre hiérarchique | 🔄 EN_COURS | sonnet | 1/8 |
+| P4 | Module Organisation et périmètre hiérarchique | 🔄 EN_COURS | sonnet | 2/8 |
 | P5 | Projets et affectation en cascade | ⬜ NON_DEMARREE | opus | 0/10 |
 | P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -274,7 +274,7 @@ _Mis à jour le 2026-10-21 15:32 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests unitaires et d'intégration (données de démo) : matrice de 12 cas (4 rôles × visibilité au-dessus / à côté / en dessous) ; délégation hors dates → aucun droit ; agent membre d'un projet d'un autre service → voit ce projet uniquement.
 
 ### P4-T02 · Organigramme : API
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P4-T01
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P4-T01
 
 **Explication** : cas d'usage complets (DTO, validateurs, orchestrateur, service, repository, contrôleur) : créer / modifier / désactiver une entité, déplacer une entité (recalcul du chemin de tout le sous-arbre en une requête), nommer un responsable. Règles : service → parent division, division → parent direction ; un agent ne dirige qu'une entité.
 **Test de validation** : tests d'intégration : déplacement d'une division → chemins de ses services et projets portés mis à jour ; service rattaché à une direction → 400 ; double responsabilité → 409.
