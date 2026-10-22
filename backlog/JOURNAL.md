@@ -347,3 +347,6 @@
 - **2026-10-22 09:44** — NOTE P4-T05 — refus utilisateur : route de repli nonfile + test statiques ; focus/défilement des formulaires de l'organigramme ; délégué à executeur-sonnet (essai 2)
 - **2026-10-22 09:50** — NOTE P4-T05 — exécuteur OK (essai 2) : nonfile + test statiques, gpFocus titre/bouton + test bUnit ; 265/265 + 101/101 ; curl 200 css/js ; vérification lancée
 - **2026-10-22 09:53** — NOTE P4-T05 — vérificateur OK (essai 2) ; mutation : sans nonfile le test statiques échoue 2/2, correctif restauré
+- **2026-10-22 09:53** — NOTE P4-T05 — commit eacaaf1
+- **2026-10-22 09:53** — Phase P4 terminée par Claude : en attente de validation utilisateur (`/valider-phase P4`).
+- **2026-10-22 09:53** — P4-T05 EN_COURS → A_VALIDER — preuve : dotnet test → front 101/101 (focus formulaires), backend 265/265 (statiques 200 css/js, /organisation index.html ; échoue sans nonfile) ; curl 200; vérificateur OK; commits caf52eb + eacaaf1
