@@ -26,3 +26,15 @@ window.gpLangue = {
     document.documentElement.lang = c;
     document.documentElement.dir = c.startsWith('ar') ? 'rtl' : 'ltr';
 }
+
+// Formulaires en ligne : défilement (sans animation si prefers-reduced-motion) puis focus sur le titre ; retour au bouton déclencheur.
+window.gpFocus = {
+    titre: id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'start' });
+        el.focus({ preventScroll: true });
+    },
+    bouton: id => document.getElementById(id)?.focus()
+};

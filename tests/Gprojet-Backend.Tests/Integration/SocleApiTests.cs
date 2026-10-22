@@ -127,6 +127,7 @@ public sealed class HebergementFrontTests(PgTestFixture pg)
     [Theory]
     [InlineData("/")]
     [InlineData("/projets/inconnu")] // route du front : le fallback rend index.html
+    [InlineData("/organisation")]
     public async Task Le_front_est_servi_sans_authentification(string chemin)
     {
         var http = Client(out var f);
@@ -137,6 +138,20 @@ public sealed class HebergementFrontTests(PgTestFixture pg)
         reponse.StatusCode.Should().Be(HttpStatusCode.OK);
         reponse.Content.Headers.ContentType!.MediaType.Should().Be("text/html");
         (await reponse.Content.ReadAsStringAsync()).Should().Contain("blazor.webassembly");
+    }
+
+    [Theory]
+    [InlineData("/css/app.css", "text/css")]
+    [InlineData("/_framework/blazor.webassembly.js", "javascript")]
+    public async Task Les_fichiers_statiques_ne_sont_pas_remplaces_par_index_html(string chemin, string typeAttendu)
+    {
+        var http = Client(out var f);
+        using var _ = f;
+
+        var reponse = await http.GetAsync(chemin);
+
+        reponse.StatusCode.Should().Be(HttpStatusCode.OK);
+        reponse.Content.Headers.ContentType!.MediaType.Should().Contain(typeAttendu);
     }
 
     [Fact]

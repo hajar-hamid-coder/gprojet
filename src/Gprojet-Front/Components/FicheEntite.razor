@@ -27,22 +27,22 @@
             <div class="explorer-toolbar fiche-actions" role="group" aria-label="@T["OrgActions"]">
                 @if (Entite.Niveau != NiveauOrganigramme.Service)
                 {
-                    <button type="button" class="toolbar-btn primary" @onclick="() => OnAction.InvokeAsync(ActionEntite.Creer)">
+                    <button type="button" id="org-action-creer" class="toolbar-btn primary" @onclick="() => OnAction.InvokeAsync(ActionEntite.Creer)">
                         <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["OrgActionCreer"]
                     </button>
                 }
                 @if (Entite.Niveau != NiveauOrganigramme.Direction)
                 {
-                    <button type="button" class="toolbar-btn" @onclick="() => OnAction.InvokeAsync(ActionEntite.Deplacer)">
+                    <button type="button" id="org-action-deplacer" class="toolbar-btn" @onclick="() => OnAction.InvokeAsync(ActionEntite.Deplacer)">
                         <i class="fa-solid fa-arrows-up-down-left-right" aria-hidden="true"></i> @T["OrgActionDeplacer"]
                     </button>
                 }
-                <button type="button" class="toolbar-btn" @onclick="() => OnAction.InvokeAsync(ActionEntite.Nommer)">
+                <button type="button" id="org-action-nommer" class="toolbar-btn" @onclick="() => OnAction.InvokeAsync(ActionEntite.Nommer)">
                     <i class="fa-solid fa-user-tie" aria-hidden="true"></i> @T["OrgActionNommer"]
                 </button>
                 @if (Entite.Niveau != NiveauOrganigramme.Direction)
                 {
-                    <button type="button" class="toolbar-btn" @onclick="() => OnAction.InvokeAsync(ActionEntite.Desactiver)">
+                    <button type="button" id="org-action-desactiver" class="toolbar-btn" @onclick="() => OnAction.InvokeAsync(ActionEntite.Desactiver)">
                         <i class="fa-solid fa-ban" aria-hidden="true"></i> @T["OrgActionDesactiver"]
                     </button>
                 }

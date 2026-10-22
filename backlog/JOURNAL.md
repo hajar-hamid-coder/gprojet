@@ -342,3 +342,8 @@
 - **2026-10-22 09:35** — NOTE P4-T01 — commit a418bee
 - **2026-10-22 09:35** — Phase P4 terminée par Claude : en attente de validation utilisateur (`/valider-phase P4`).
 - **2026-10-22 09:35** — P4-T01 EN_COURS → A_VALIDER — preuve : H-042 appliquée : dotnet test → 262/262 + 97/97 ; Matrice_des_12_cas → 12/12 ; règle Infrastructure ↛ Services/Orchestration + garde-fou verts; vérificateur OK; commits 75ddaee + a418bee
+- **2026-10-22 09:43** — P4-T05 refusée par l'utilisateur : Route de repli (Program.cs l.54) sert index.html pour les fichiers statiques → contrainte nonfile + test d'intégration (/css/app.css 200 text/css, /_framework/blazor.webassembly.js 200 JS, /organisation → index.html). Formulaires de l'organigramme : défiler, focus sur le titre ou le premier champ, retour du focus au bouton à la fermeture (test bUnit).
+- **2026-10-22 09:44** — P4-T05 NON_FAIT → EN_COURS
+- **2026-10-22 09:44** — NOTE P4-T05 — refus utilisateur : route de repli nonfile + test statiques ; focus/défilement des formulaires de l'organigramme ; délégué à executeur-sonnet (essai 2)
+- **2026-10-22 09:50** — NOTE P4-T05 — exécuteur OK (essai 2) : nonfile + test statiques, gpFocus titre/bouton + test bUnit ; 265/265 + 101/101 ; curl 200 css/js ; vérification lancée
+- **2026-10-22 09:53** — NOTE P4-T05 — vérificateur OK (essai 2) ; mutation : sans nonfile le test statiques échoue 2/2, correctif restauré

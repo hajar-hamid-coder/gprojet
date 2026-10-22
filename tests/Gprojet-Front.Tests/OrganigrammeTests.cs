@@ -198,4 +198,28 @@ public sealed class OrganigrammeTests : BunitContext
         cut.WaitForAssertion(() => cut.Find("[role=alert].empty-state .title").TextContent.Should().Be("Impossible de charger l'organigramme"));
         cut.Find("[role=alert] button").TextContent.Should().Be("Réessayer");
     }
+
+    [Theory]
+    [InlineData("creer", "form-creer-titre")]
+    [InlineData("deplacer", "form-deplacer-titre")]
+    [InlineData("nommer", "form-nommer-titre")]
+    [InlineData("desactiver", "desactiver-titre")]
+    public void Le_formulaire_recoit_le_focus_a_l_ouverture_et_le_bouton_a_la_fermeture(string action, string titreId)
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        Preparer(r => r.RequestUri!.AbsolutePath.Contains("agents") ? Agents(r) : Json(TroisNiveaux), RolesApplication.Directeur);
+        var cut = Render<Organigramme>();
+        cut.WaitForAssertion(() => cut.FindAll("li[role=treeitem]").Should().HaveCount(3));
+        cut.FindAll("li[role=treeitem] .arbre-ligne")[1].Click(); // la division : toutes les actions y sont proposées
+
+        cut.WaitForAssertion(() => cut.Find("#org-action-" + action));
+        cut.Find("#org-action-" + action).Click();
+
+        cut.WaitForAssertion(() => JSInterop.Invocations.Should().Contain(i => i.Identifier == "gpFocus.titre" && (string?)i.Arguments[0] == titreId));
+        cut.Find("#" + titreId).GetAttribute("tabindex").Should().Be("-1");
+
+        cut.FindAll(".formulaire-actions button[type=button]")[^1].Click(); // Annuler (dernier bouton)
+
+        cut.WaitForAssertion(() => JSInterop.Invocations.Should().Contain(i => i.Identifier == "gpFocus.bouton" && (string?)i.Arguments[0] == "org-action-" + action));
+    }
 }

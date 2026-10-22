@@ -3,11 +3,13 @@
 @using Gprojet.Front.Components
 @using Gprojet.Backend.Contracts.Organisation
 @using Gprojet.Front.Api
+@using Microsoft.JSInterop
 @using Gprojet.Front.Models.Organisation
 @inject OrganisationService Organisation
 @inject NotificationUiService Notifications
 @inject GestionnaireErreursUi Erreurs
 @inject IStringLocalizer<Textes> T
+@inject Microsoft.JSInterop.IJSRuntime Js
 
 <PageTitle>@T["OrgTitre"]</PageTitle>
 <div class="page-header">
@@ -63,7 +65,7 @@ else
                 else if (_mode == ActionEntite.Desactiver)
                 {
                         <section class="card-container formulaire-org" role="alertdialog" aria-labelledby="desactiver-titre">
-                            <div class="card-header"><h3 id="desactiver-titre">@T["OrgConfirmerDesactiver", _selection.Libelle]</h3></div>
+                            <div class="card-header"><h3 id="desactiver-titre" tabindex="-1">@T["OrgConfirmerDesactiver", _selection.Libelle]</h3></div>
                             <div class="formulaire-corps">
                                 @if (_erreurFormulaire is not null)
                                 {
@@ -123,20 +125,53 @@ else
     {
         _selection = entite;
         Fermer();
+        _focusRetour = null; // le focus reste sur l'arbre
         return Task.CompletedTask;
     }
 
+    // Défilement + focus sur le titre du formulaire à l'ouverture ; retour au bouton déclencheur à la fermeture.
+    private ActionEntite? _focusOuverture;
+    private string? _focusRetour;
+
     private void Fermer()
     {
+        if (_mode is { } m)
+        {
+            _focusRetour = "org-action-" + m.ToString().ToLowerInvariant();
+        }
         _mode = null;
         _erreurFormulaire = null;
     }
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (_focusOuverture is { } m && _mode == m && (m != ActionEntite.Nommer || _agents is not null))
+        {
+            _focusOuverture = null;
+            await Js.InvokeVoidAsync("gpFocus.titre", TitreId(m));
+        }
+        else if (_focusRetour is { } id && _mode is null)
+        {
+            _focusRetour = null;
+            await Js.InvokeVoidAsync("gpFocus.bouton", id);
+        }
+    }
+
+    private static string TitreId(ActionEntite m) => m switch
+    {
+        ActionEntite.Creer => "form-creer-titre",
+        ActionEntite.Deplacer => "form-deplacer-titre",
+        ActionEntite.Nommer => "form-nommer-titre",
+        _ => "desactiver-titre",
+    };
 
     private async Task DemanderActionAsync(ActionEntite action)
     {
         _erreurFormulaire = null;
         _agents = null;
         _mode = action;
+        _focusOuverture = action;
+        _focusRetour = null;
         if (action == ActionEntite.Nommer)
         {
             try

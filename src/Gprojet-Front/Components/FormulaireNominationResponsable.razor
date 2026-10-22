@@ -4,7 +4,7 @@
 @inject IStringLocalizer<Textes> T
 
 <section class="card-container formulaire-org" aria-labelledby="form-nommer-titre">
-    <div class="card-header"><h3 id="form-nommer-titre">@T["OrgFormNommerTitre", Entite.Libelle]</h3></div>
+    <div class="card-header"><h3 id="form-nommer-titre" tabindex="-1">@T["OrgFormNommerTitre", Entite.Libelle]</h3></div>
     <EditForm Model="_f" OnValidSubmit="() => OnValide.InvokeAsync(_f)" class="formulaire-corps">
         <ValidationFluent Valider="_f.Valider" />
         @if (Erreur is not null)

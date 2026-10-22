@@ -49,9 +49,9 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = c => c
 
 app.MapGet("/api/health", () => new SanteDto("ok")).AllowAnonymous();
 
-// Le front prend tout sauf l'API et les points techniques : une route inconnue de ceux-ci reste un 404 JSON.
+// Le front prend tout sauf l'API et les points techniques : une route inconnue de ceux-ci reste un 404 JSON ; nonfile laisse les fichiers statiques (css, js, _framework) à UseStaticFiles.
 app.MapFallbackToFile("/", "index.html"); // la racine : un catch-all ne reconnaît pas le chemin vide
-app.MapFallbackToFile("{**chemin:regex(^(?!api(/|$)|bff(/|$)|health|openapi|scalar).*$)}", "index.html");
+app.MapFallbackToFile("{**chemin:nonfile:regex(^(?!api(/|$)|bff(/|$)|health|openapi|scalar).*$)}", "index.html");
 
 app.Run();
 
