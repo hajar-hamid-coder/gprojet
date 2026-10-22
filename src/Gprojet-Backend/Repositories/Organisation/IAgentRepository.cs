@@ -12,6 +12,9 @@ public interface IAgentRepository
     /// <summary>Agents du périmètre (et l'agent courant) correspondant aux critères, triés par nom, prénom puis id.</summary>
     Task<PageResultat<Agent>> RechercherAsync(Perimetre perimetre, RechercheAgents criteres, PageRequete page, CancellationToken ct = default);
 
+    /// <summary>Agent actif (non supprimé) portant ce matricule, sans suivi ; null sinon.</summary>
+    Task<Agent?> ObtenirActifParMatriculeAsync(string matricule, CancellationToken ct = default);
+
     Task<bool> MatriculeExisteAsync(string matricule, CancellationToken ct = default);
 
     /// <summary>Insensible à la casse (index <c>ux_agent_email</c> sur lower(email)) ; <paramref name="sauf"/> exclut l'agent en cours de modification.</summary>

@@ -21,7 +21,7 @@ builder.Services
     .AddGpRepositories(builder.Configuration)
     .AddGpServices()
     .AddGpOrchestration()
-    .AddGpWeb();
+    .AddGpWeb(builder.Environment);
 
 var app = builder.Build();
 

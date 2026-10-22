@@ -16,6 +16,9 @@ public sealed class DepotAgentsFactice : IAgentRepository
     public Task<PageResultat<Agent>> RechercherAsync(Perimetre perimetre, RechercheAgents criteres, PageRequete page, CancellationToken ct = default) =>
         throw new NotSupportedException();
 
+    public Task<Agent?> ObtenirActifParMatriculeAsync(string matricule, CancellationToken ct = default) =>
+        Task.FromResult(Agents.FirstOrDefault(a => a.Matricule == matricule && a.Actif));
+
     public Task<bool> MatriculeExisteAsync(string matricule, CancellationToken ct = default) => Task.FromResult(Agents.Any(a => a.Matricule == matricule));
 
     public Task<bool> EmailExisteAsync(string email, Guid? sauf, CancellationToken ct = default) =>

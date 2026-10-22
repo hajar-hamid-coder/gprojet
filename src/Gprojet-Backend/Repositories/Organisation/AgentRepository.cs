@@ -50,6 +50,9 @@ internal sealed class AgentRepository(GpDbContext db) : RepositoryBase<Agent>(db
         return new PageResultat<Agent>(elements, total, page.Page, page.Taille);
     }
 
+    public Task<Agent?> ObtenirActifParMatriculeAsync(string matricule, CancellationToken ct = default) =>
+        Db.Set<Agent>().AsNoTracking().FirstOrDefaultAsync(a => a.Matricule == matricule && a.Actif, ct);
+
     public Task<bool> MatriculeExisteAsync(string matricule, CancellationToken ct = default) =>
         Db.Set<Agent>().AnyAsync(a => a.Matricule == matricule, ct);
 

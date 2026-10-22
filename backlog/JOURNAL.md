@@ -333,3 +333,9 @@
 - **2026-10-21 17:07** — NOTE P4-T08 — commit ffcffea
 - **2026-10-21 17:07** — Phase P4 terminée par Claude : en attente de validation utilisateur (`/valider-phase P4`).
 - **2026-10-21 17:07** — P4-T08 EN_COURS → A_VALIDER — preuve : DocumentationOrganisationTests → 26 endpoints = OpenAPI (1/1) ; dotnet test 260/260 + 97/97; vérificateur OK; commit ffcffea
+- **2026-10-22 09:25** — Hypothèse H-042 répondue : Non : déplacer le calcul des rôles dans Web/Auth via un orchestrateur, et ajouter la règle NetArchTest Infrastructure ↛ Services et Orchestration
+- **2026-10-22 09:26** — P4-T01 refusée par l'utilisateur : Appliquer la réponse à H-042 : calcul des rôles dans Web/Auth via Orchestration, et nouvelle règle d'architecture Infrastructure ↛ Services/Orchestration avec son test garde-fou
+- **2026-10-22 09:26** — P4-T01 NON_FAIT → EN_COURS
+- **2026-10-22 09:26** — NOTE P4-T01 — refus utilisateur (H-042) : déplacer le calcul des rôles dans Web/Auth via Orchestration + règle NetArchTest Infrastructure ↛ Services/Orchestration avec garde-fou ; délégué à executeur-opus (essai 2)
+- **2026-10-22 09:32** — NOTE P4-T01 — exécuteur OK (essai 2) : IdentiteOrchestrator + Web/Auth/ChargeurIdentiteDev, règle Infrastructure ↛ Services/Orchestration + garde-fou ; 262/262 + 97/97, matrice 12/12 ; vérification lancée
+- **2026-10-22 09:35** — NOTE P4-T01 — vérificateur OK (essai 2) : aucun écart

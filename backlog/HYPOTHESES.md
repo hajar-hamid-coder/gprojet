@@ -293,11 +293,11 @@
 **Réponse utilisateur** : _en attente_
 
 ### H-042 · P4-T01
-> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:32
+> **Statut** : REPONDUE · **Bloquante** : non · **Date** : 2026-10-21 15:32
 **Question** : ChargeurIdentiteDev (Infrastructure) dépend de IPerimetreService (Services), sens inverse du schéma de 02-architecture.md (Services → Infrastructure) : acceptable ?
 **Hypothèse retenue par défaut** : Accepté : chargeur de développement remplacé par Keycloak en P18, aucune règle NetArchTest ne l'interdit ; le chargeur Keycloak de P18 réutilisera IPerimetreService pour les rôles hiérarchiques.
 **Impact si l'hypothèse est fausse** : Si le sens doit être strict, déplacer le calcul des claims dans Web/Auth ou ajouter une règle NetArchTest Infrastructure ↛ Services.
-**Réponse utilisateur** : _en attente_
+**Réponse utilisateur** (2026-10-22 09:25) : Non : déplacer le calcul des rôles dans Web/Auth via un orchestrateur, et ajouter la règle NetArchTest Infrastructure ↛ Services et Orchestration
 
 ### H-043 · P4-T02
 > **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-21 15:42

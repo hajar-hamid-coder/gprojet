@@ -119,6 +119,26 @@ namespace Gprojet.Backend.Tests.Architecture.Violations.Orchestration
     public sealed class ProjetsController;
 }
 
+namespace Gprojet.Backend.Tests.Architecture.Violations.Infrastructure
+{
+    public sealed class InfrastructureCorrecte
+    {
+        public Common.Horodatage? Maintenant { get; set; } // autorisé : Infrastructure -> Common
+    }
+
+    // Infrastructure -> Services : interdit
+    public sealed class InfrastructureQuiAppelleUnService
+    {
+        public Services.ProjetService? Service { get; set; }
+    }
+
+    // Infrastructure -> Orchestration : interdit
+    public sealed class InfrastructureQuiAppelleUnOrchestrateur
+    {
+        public Orchestration.OrchestrateurCorrect? Orchestrateur { get; set; }
+    }
+}
+
 namespace Gprojet.Backend.Tests.Architecture.Violations.Web
 {
     public sealed class ControleurCorrect : Microsoft.AspNetCore.Mvc.ControllerBase

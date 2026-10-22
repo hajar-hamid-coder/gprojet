@@ -27,6 +27,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<AbsenceOrchestrator>();
         services.AddSingleton<IValidator<DefinirJourFerieDto>, DefinirJourFerieDtoValidator>();
         services.AddScoped<JourFerieOrchestrator>();
+        services.AddScoped<IdentiteOrchestrator>();
         return services;
     }
 }

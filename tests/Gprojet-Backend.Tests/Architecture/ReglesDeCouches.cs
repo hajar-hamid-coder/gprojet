@@ -24,6 +24,7 @@ public static class ReglesDeCouches
         ["Services_ne_depend_pas_de_Contracts"] = (a, p) => NeDependPas(a, p, "Services", Ns(p, "Contracts")),
         ["Services_ne_depend_pas_de_Mapping"] = (a, p) => NeDependPas(a, p, "Services", Ns(p, "Mapping")),
         ["Services_ne_depend_pas_de_EF_Core"] = (a, p) => NeDependPas(a, p, "Services", "Microsoft.EntityFrameworkCore"),
+        ["Infrastructure_ne_depend_pas_de_Services_ni_Orchestration"] = (a, p) => NeDependPas(a, p, "Infrastructure", Ns(p, "Services"), Ns(p, "Orchestration")),
         ["Entities_ne_depend_que_de_Common"] = (a, p) => NeDependPas(a, p, "Entities",
             [.. new[] { "Web", "Orchestration", "Services", "Repositories", "Mapping", "Contracts", "Infrastructure" }.Select(c => Ns(p, c))]),
         ["Contracts_ne_depend_que_de_la_BCL_et_FluentValidation"] = (a, p) => Types.InAssembly(a)

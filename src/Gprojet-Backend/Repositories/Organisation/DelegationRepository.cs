@@ -19,4 +19,7 @@ internal sealed class DelegationRepository(GpDbContext db) : RepositoryBase<Dele
         await Db.Set<Delegation>().AsNoTracking().Include(d => d.Entite)
             .Where(DelegationsActives.Recues(delegataireId, jour))
             .ToListAsync(ct);
+
+    public Task<bool> ExisteActiveRecueAsync(Guid delegataireId, DateOnly jour, CancellationToken ct = default) =>
+        Db.Set<Delegation>().AnyAsync(DelegationsActives.Recues(delegataireId, jour), ct);
 }

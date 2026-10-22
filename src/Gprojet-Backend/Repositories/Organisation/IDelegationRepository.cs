@@ -16,6 +16,9 @@ public interface IDelegationRepository
     /// </summary>
     Task<IReadOnlyList<Delegation>> ListerActivesRecuesAsync(Guid delegataireId, DateOnly jour, CancellationToken ct = default);
 
+    /// <summary>Existe-t-il une délégation reçue active à <paramref name="jour"/> (<see cref="DelegationsActives.Recues"/>) ?</summary>
+    Task<bool> ExisteActiveRecueAsync(Guid delegataireId, DateOnly jour, CancellationToken ct = default);
+
     /// <summary>Délégation avec délégant, délégataire et entité chargés (pour les libellés du DTO).</summary>
     Task<Delegation?> ObtenirAvecLibellesAsync(Guid id, CancellationToken ct = default);
 

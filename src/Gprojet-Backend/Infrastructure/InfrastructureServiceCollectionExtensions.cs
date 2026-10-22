@@ -22,7 +22,7 @@ public static class InfrastructureServiceCollectionExtensions
         // Dev/Test : schéma « Gp » = en-tête X-Dev-Matricule s'il est présent (tests, outils), sinon cookie de session (login BFF).
         if (AuthentificationDevAutorisee(env))
         {
-            services.AddScoped<IChargeurIdentite, ChargeurIdentiteDev>();
+            // IChargeurIdentite : implémenté et enregistré par AddGpWeb (Web/Auth), l'Infrastructure ne dépend ni des Services ni de l'Orchestration.
             services.AddAuthentication(CookieSession.SchemaCombine)
                 .AddPolicyScheme(CookieSession.SchemaCombine, null, o => o.ForwardDefaultSelector =
                     ctx => ctx.Request.Headers.ContainsKey(DevAuthHandler.EnTete) ? DevAuthHandler.Schema : CookieAuthenticationDefaults.AuthenticationScheme)

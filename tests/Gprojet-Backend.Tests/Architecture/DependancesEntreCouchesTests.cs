@@ -34,6 +34,7 @@ public class DependancesEntreCouchesTests
     [InlineData("Services_ne_depend_pas_de_Contracts", "Services.ServiceQuiConnaitUnContrat")]
     [InlineData("Services_ne_depend_pas_de_Mapping", "Services.ServiceQuiMappe")]
     [InlineData("Services_ne_depend_pas_de_EF_Core", "Services.ServiceQuiUtiliseEfCore")]
+    [InlineData("Infrastructure_ne_depend_pas_de_Services_ni_Orchestration", "Infrastructure.InfrastructureQuiAppelleUnService", "Infrastructure.InfrastructureQuiAppelleUnOrchestrateur")]
     [InlineData("Entities_ne_depend_que_de_Common", "Entities.EntiteQuiAppelleUnService")]
     [InlineData("Contracts_ne_depend_que_de_la_BCL_et_FluentValidation", "Contracts.ContratQuiExposeUneEntite", "Contracts.ContratQuiDependDAspNet")]
     [InlineData("Dto_uniquement_dans_Contracts", "Services.ProjetEgareDto")]
