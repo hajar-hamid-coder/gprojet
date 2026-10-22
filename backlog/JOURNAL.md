@@ -339,3 +339,6 @@
 - **2026-10-22 09:26** — NOTE P4-T01 — refus utilisateur (H-042) : déplacer le calcul des rôles dans Web/Auth via Orchestration + règle NetArchTest Infrastructure ↛ Services/Orchestration avec garde-fou ; délégué à executeur-opus (essai 2)
 - **2026-10-22 09:32** — NOTE P4-T01 — exécuteur OK (essai 2) : IdentiteOrchestrator + Web/Auth/ChargeurIdentiteDev, règle Infrastructure ↛ Services/Orchestration + garde-fou ; 262/262 + 97/97, matrice 12/12 ; vérification lancée
 - **2026-10-22 09:35** — NOTE P4-T01 — vérificateur OK (essai 2) : aucun écart
+- **2026-10-22 09:35** — NOTE P4-T01 — commit a418bee
+- **2026-10-22 09:35** — Phase P4 terminée par Claude : en attente de validation utilisateur (`/valider-phase P4`).
+- **2026-10-22 09:35** — P4-T01 EN_COURS → A_VALIDER — preuve : H-042 appliquée : dotnet test → 262/262 + 97/97 ; Matrice_des_12_cas → 12/12 ; règle Infrastructure ↛ Services/Orchestration + garde-fou verts; vérificateur OK; commits 75ddaee + a418bee
