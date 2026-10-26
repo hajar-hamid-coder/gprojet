@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-26 11:17 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-26 12:22 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ _Mis à jour le 2026-10-26 11:17 par scripts/backlog.py — ne pas modifier à l
 | P2 | Socle frontend Blazor WebAssembly et BFF | ✅ VALIDEE | sonnet | 9/9 |
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
-| P5 | Projets et affectation en cascade | 🔄 EN_COURS | opus | 5/10 |
+| P5 | Projets et affectation en cascade | 🔄 EN_COURS | opus | 6/10 |
 | P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -355,7 +355,7 @@ _Mis à jour le 2026-10-26 11:17 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : un risque sans probabilité → 400 ; jalon dépassé non atteint → statut `EN_RETARD` calculé.
 
 ### P5-T06 · Politiques d'autorisation et tests anti-fuite
-> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P5-T03, P5-T04
+> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P5-T03, P5-T04
 
 **Explication** : politiques `PeutCreerProjet`, `PeutAffecterDivision`, `PeutAffecterService`, `PeutGererEquipe`, `PeutVoirProjet` appliquées à tous les contrôleurs Projets ; un projet hors périmètre renvoie **404** (pas 403, pour ne pas révéler son existence).
 **Test de validation** : suite de tests d'intégration paramétrée parcourant **tous** les endpoints Projets avec 4 profils : aucun accès hors périmètre (404), aucune liste ne contient de projet hors périmètre.

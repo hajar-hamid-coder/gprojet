@@ -400,3 +400,5 @@
 - **2026-10-26 12:11** — Hypothèse H-080 créée pour P5-T06 (bloquante : non).
 - **2026-10-26 12:11** — NOTE P5-T06 — hypothèse H-080 consignée ; vérification lancée
 - **2026-10-26 12:22** — NOTE P5-T06 — vérificateur OK (essai 1) ; ponytail : rien de bloquant
+- **2026-10-26 12:22** — NOTE P5-T06 — commit 31f5d57
+- **2026-10-26 12:23** — P5-T06 EN_COURS → A_VALIDER — preuve : dotnet test → backend 313/313 (AntiFuiteProjetsTests 14/14 : 32 endpoints, 5 profils hors périmètre → 404 identiques, listes sans fuite, contre-épreuve), front 107/107; vérificateur OK; commit 31f5d57
