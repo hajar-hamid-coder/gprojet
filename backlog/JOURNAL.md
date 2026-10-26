@@ -410,3 +410,5 @@
 - **2026-10-26 13:41** — NOTE P5-T07 — exécuteur OK (essai 2) : back 314/314, front 121/121, endpoint entites-creation
 - **2026-10-26 13:41** — Hypothèse H-082 créée pour P5-T07 (bloquante : non).
 - **2026-10-26 13:53** — NOTE P5-T07 — vérificateur OK (essai 2) ; revue orchestrateur appliquée (endpoint entites-creation)
+- **2026-10-26 13:53** — NOTE P5-T07 — commit 6fbbef7
+- **2026-10-26 13:53** — P5-T07 EN_COURS → A_VALIDER — preuve : dotnet test → front 121/121 (ProjetsTests : bouton absent pour un agent, assistant bloque les étapes invalides), backend 314/314 (anti-fuite étendu); vérificateur OK; commit 6fbbef7
