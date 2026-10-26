@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-22 09:53 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-26 08:43 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ _Mis à jour le 2026-10-22 09:53 par scripts/backlog.py — ne pas modifier à l
 | P1 | Socle backend .NET 10 | ✅ VALIDEE | opus | 11/11 |
 | P2 | Socle frontend Blazor WebAssembly et BFF | ✅ VALIDEE | sonnet | 9/9 |
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
-| P4 | Module Organisation et périmètre hiérarchique | 🟡 A_VALIDER | sonnet | 8/8 |
+| P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ⬜ NON_DEMARREE | opus | 0/10 |
 | P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -263,56 +263,56 @@ _Mis à jour le 2026-10-22 09:53 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P4 · Module Organisation et périmètre hiérarchique
-> **Statut phase** : A_VALIDER · **Modèle conseillé** : sonnet
+> **Statut phase** : VALIDEE · **Modèle conseillé** : sonnet
 
 **Objectif** : organigramme, agents, délégations, absences, et le **service de périmètre** sur lequel repose toute la sécurité des données. **Livrable** : module Organisation complet (API + pages).
 
 ### P4-T01 · Service de périmètre et rôles déduits
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
 > **Retour utilisateur (2026-10-22 09:26)** : Appliquer la réponse à H-042 : calcul des rôles dans Web/Auth via Orchestration, et nouvelle règle d'architecture Infrastructure ↛ Services/Orchestration avec son test garde-fou
 
 **Explication** : `PerimetreService` : rôle hiérarchique déduit (directeur / chef de division / chef de service / agent) depuis l'entité dirigée et les délégations actives à la date du jour ; chemin `ltree` du périmètre ; `IPerimetreCourant` injectable ; extension `IQueryable<Projet>.DansPerimetre()` et équivalents Phase / Tâche / Ticket / Saisie (membre du projet inclus) ; politiques `EstChef`, `EstDirecteur`…
 **Test de validation** : tests unitaires et d'intégration (données de démo) : matrice de 12 cas (4 rôles × visibilité au-dessus / à côté / en dessous) ; délégation hors dates → aucun droit ; agent membre d'un projet d'un autre service → voit ce projet uniquement.
 
 ### P4-T02 · Organigramme : API
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P4-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P4-T01
 
 **Explication** : cas d'usage complets (DTO, validateurs, orchestrateur, service, repository, contrôleur) : créer / modifier / désactiver une entité, déplacer une entité (recalcul du chemin de tout le sous-arbre en une requête), nommer un responsable. Règles : service → parent division, division → parent direction ; un agent ne dirige qu'une entité.
 **Test de validation** : tests d'intégration : déplacement d'une division → chemins de ses services et projets portés mis à jour ; service rattaché à une direction → 400 ; double responsabilité → 409.
 
 ### P4-T03 · Agents, rattachements et compétences : API
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P4-T02
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P4-T02
 
 **Explication** : CRUD agents ; **mutation** (clôture du rattachement, ouverture du nouveau, mise à jour de `entite_id`) ; fonction ; compétences avec niveau ; recherche paginée (nom, matricule, entité, compétence).
 **Test de validation** : tests : mutation → 2 rattachements dont 1 ouvert ; tentative de second rattachement ouvert → refus ; recherche par compétence renvoie les bons agents.
 
 ### P4-T04 · Délégations, absences et calendrier : API
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P4-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P4-T01
 
 **Explication** : délégations (période, droits, entité ; seul le responsable de l'entité délègue), absences (types, demi-journée), jours fériés ; service `CalendrierService.JoursOuvres(agent, période)` utilisé plus tard par le CPM et le plan de charge.
 **Test de validation** : tests : délégation active → le délégataire obtient `PeutCreerProjet` ; `JoursOuvres` exclut week-ends, fériés et absences (cas avec demi-journée = 0,5).
 
 ### P4-T05 · Pages organigramme
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P4-T02
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P4-T02
 > **Retour utilisateur (2026-10-22 09:43)** : Route de repli (Program.cs l.54) sert index.html pour les fichiers statiques → contrainte nonfile + test d'intégration (/css/app.css 200 text/css, /_framework/blazor.webassembly.js 200 JS, /organisation → index.html). Formulaires de l'organigramme : défiler, focus sur le titre ou le premier champ, retour du focus au bouton à la fermeture (test bUnit).
 
 **Explication** : arbre interactif (composant maison `ArbreOrganisation` au style de la charte) avec responsable et effectif, fiche entité (membres, projets portés), formulaires création / déplacement / nomination ; écrans selon la charte HCP (`design/charte-hcp/README.md`).
 **Test de validation** : tests bUnit : l'arbre affiche 3 niveaux à partir de données simulées ; le formulaire refuse un parent incohérent (message de validation partagé) ; les actions sont masquées pour un agent.
 
 ### P4-T06 · Pages agents
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P4-T03
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P4-T03
 
 **Explication** : liste filtrable et paginée, fiche agent (rattachements, compétences, absences, projets), dialogue de mutation, édition des compétences.
 **Test de validation** : tests bUnit : filtre par entité ; dialogue de mutation → appel du service avec les bons paramètres ; affichage de l'historique des rattachements.
 
 ### P4-T07 · Pages délégations, absences et calendrier
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P4-T04
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P4-T04
 
 **Explication** : gestion des délégations par le chef (avec bandeau « vous agissez par délégation de … »), saisie des absences, calendrier des jours fériés (admin).
 **Test de validation** : tests bUnit : le bandeau de délégation apparaît quand l'utilisateur agit par délégation ; validation des dates (fin ≥ début).
 
 ### P4-T08 · Documentation fonctionnelle du module
-> **Statut** : A_VALIDER · **Modèle** : haiku · **Ordre** : 8 · **Dépend de** : P4-T05, P4-T06, P4-T07
+> **Statut** : VALIDE · **Modèle** : haiku · **Ordre** : 8 · **Dépend de** : P4-T05, P4-T06, P4-T07
 
 **Explication** : `docs/modules/organisation.md` : règles métier, rôles et droits, endpoints (lien OpenAPI), écrans.
 **Test de validation** : le document liste chaque endpoint du module (comparaison automatique avec `/openapi/v1.json` via un petit script ou test).
