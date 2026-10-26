@@ -38,3 +38,14 @@ window.gpFocus = {
     },
     bouton: id => document.getElementById(id)?.focus()
 };
+
+window.gpOnglets = {
+    garder: id => {
+        const el = document.getElementById(id);
+        if (!el || el.dataset.gardeClavier) return;
+        el.dataset.gardeClavier = '1';
+        el.addEventListener('keydown', e => {
+            if (['Home', 'End', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+        });
+    }
+};

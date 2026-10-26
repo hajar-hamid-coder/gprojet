@@ -74,7 +74,7 @@ internal sealed class ProjetRepository(GpDbContext db) : RepositoryBase<Projet>(
     public void AjouterAffectation(AffectationProjet affectation) => Db.Set<AffectationProjet>().Add(affectation);
 
     public async Task<IReadOnlyList<MembreProjet>> ListerMembresAsync(Guid projetId, CancellationToken ct = default) =>
-        await Db.Set<MembreProjet>().AsNoTracking()
+        await Db.Set<MembreProjet>().AsNoTracking().Include(m => m.Agent)
             .Where(m => m.ProjetId == projetId)
             .OrderBy(m => m.RoleProjet).ThenBy(m => m.CreeLe).ThenBy(m => m.Id)
             .ToListAsync(ct);

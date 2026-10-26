@@ -19,9 +19,18 @@ public sealed class ProjetsController(ProjetOrchestrator orchestrateur) : Contro
     public async Task<ActionResult<PageDto<ProjetResumeDto>>> Rechercher([FromQuery] ProjetRechercheDto recherche, CancellationToken ct) =>
         Ok(await orchestrateur.RechercherAsync(recherche, ct));
 
+    [HttpGet("entites-creation")]
+    [Authorize(Policy = RolesApplication.PolitiquePeutCreerProjet)]
+    public async Task<ActionResult<IReadOnlyList<EntiteCreationDto>>> EntitesCreation(CancellationToken ct) =>
+        Ok(await orchestrateur.ListerEntitesCreationAsync(ct));
+
     [HttpGet("{projetId:guid}")]
     public async Task<ActionResult<ProjetDto>> Obtenir(Guid projetId, CancellationToken ct) =>
         Ok(await orchestrateur.ObtenirAsync(projetId, ct));
+
+    [HttpGet("{projetId:guid}/historique")]
+    public async Task<ActionResult<IReadOnlyList<HistoriqueProjetDto>>> Historique(Guid projetId, CancellationToken ct) =>
+        Ok(await orchestrateur.ListerHistoriqueAsync(projetId, ct));
 
     [HttpPost]
     [Authorize(Policy = RolesApplication.PolitiquePeutCreerProjet)]

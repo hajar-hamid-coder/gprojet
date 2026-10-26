@@ -564,3 +564,17 @@
 **Hypothèse retenue par défaut** : Capacités posées comme rôles DROIT_CREER_PROJET, DROIT_AFFECTER_DIVISION, DROIT_AFFECTER_SERVICE, DROIT_GERER_EQUIPE calculés par IdentiteOrchestrator (entité dirigée + délégations actives portant le droit), visibles du front via /bff/user ; comme les autres rôles, ils sont figés à la connexion pour la session cookie (une délégation accordée ou expirée après la connexion n'est prise en compte qu'à la reconnexion ; les services refont le contrôle fin à jour). Sur un projet visible, le 403 de capacité passe avant les 404/422 des sous-ressources. Jalons/RAID sans garde de capacité (membres actifs autorisés, contrôle dans le service). GET api/projets trié par code, sans tri paramétrable.
 **Impact si l'hypothèse est fausse** : Délai de prise en compte d'une nouvelle délégation côté gardes ; codes HTTP de certains refus.
 **Réponse utilisateur** : _en attente_
+
+### H-081 · P5-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 12:23
+**Question** : Que contient la fiche projet en P5-T07, alors que les onglets équipe, jalons et RAID sont détaillés en P5-T09 et l'affectation en P5-T08 ?
+**Hypothèse retenue par défaut** : P5-T07 livre le portefeuille (grille paginée filtrable sur GET api/projets, filtres dans l'URL), l'assistant de création en étapes (1 identification : intitulé, type actif, priorité, classification ; 2 cadrage : description, objectifs, périmètre, dates ; 3 entité, seulement si plusieurs entités possibles ; 4 récapitulatif avec les phases du modèle du type) et la fiche projet à onglets : Synthèse et Phases complètes ; Équipe, Jalons, RAID en lecture seule (listes simples, enrichies en P5-T09) ; Historique = journal d'audit du projet via un GET api/projets/{projetId}/historique filtré par le périmètre si l'audit le permet (ajouté à la table de cas de la suite anti-fuite), sinon la chaîne d'affectation en liste (la frise reste en P5-T08). Bouton « Nouveau projet » visible seulement avec le rôle DROIT_CREER_PROJET.
+**Impact si l'hypothèse est fausse** : Découpage des pages entre P5-T07, T08 et T09.
+**Réponse utilisateur** : _en attente_
+
+### H-082 · P5-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 13:41
+**Question** : Que couvre l'onglet Historique de la fiche projet, et quels libellés d'agents sont affichés ?
+**Hypothèse retenue par défaut** : Historique = lignes de commun.historique dont la cible est le projet lui-même (pas ses phases, membres, jalons, RAID), 200 dernières au plus, sans pagination. Libellé d'agent ajouté seulement aux membres (AgentLibelle) ; chef de projet visible dans l'onglet Équipe, responsables RAID par id jusqu'à P5-T09. Étape Entité de l'assistant pilotée par GET api/projets/entites-creation (affichée à partir de 2 entités).
+**Impact si l'hypothèse est fausse** : Portée de l'historique et lisibilité de la fiche ; à élargir si besoin.
+**Réponse utilisateur** : _en attente_

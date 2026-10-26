@@ -301,4 +301,114 @@
   <data name="MpSupprimerMessage" xml:space="preserve"><value>Delete template “{0}”? Phases of existing projects are not changed.</value></data>
   <data name="MpEnregistre" xml:space="preserve"><value>Phase template saved.</value></data>
   <data name="MpSupprime" xml:space="preserve"><value>Phase template deleted.</value></data>
+  <data name="PfTitre" xml:space="preserve"><value>Project portfolio</value></data>
+  <data name="PfSousTitre" xml:space="preserve"><value>Projects in your scope</value></data>
+  <data name="PfNouveau" xml:space="preserve"><value>New project</value></data>
+  <data name="PfFiltres" xml:space="preserve"><value>Project filters</value></data>
+  <data name="PfStatut" xml:space="preserve"><value>Status</value></data>
+  <data name="PfType" xml:space="preserve"><value>Type</value></data>
+  <data name="PfPriorite" xml:space="preserve"><value>Priority</value></data>
+  <data name="PfMeteo" xml:space="preserve"><value>Health</value></data>
+  <data name="PfErreur" xml:space="preserve"><value>Unable to load projects.</value></data>
+  <data name="PfVide" xml:space="preserve"><value>No projects.</value></data>
+  <data name="PfVideTexte" xml:space="preserve"><value>No project matches these criteria in your scope.</value></data>
+  <data name="PfResultats" xml:space="preserve"><value>{0} project(s)</value></data>
+  <data name="PfColCode" xml:space="preserve"><value>Code</value></data>
+  <data name="PfColIntitule" xml:space="preserve"><value>Title</value></data>
+  <data name="PfAvancement" xml:space="preserve"><value>Progress</value></data>
+  <data name="PjStatutBrouillon" xml:space="preserve"><value>Draft</value></data>
+  <data name="PjStatutEnAffectation" xml:space="preserve"><value>Being assigned</value></data>
+  <data name="PjStatutEnCours" xml:space="preserve"><value>In progress</value></data>
+  <data name="PjStatutSuspendu" xml:space="preserve"><value>Suspended</value></data>
+  <data name="PjStatutCloture" xml:space="preserve"><value>Closed</value></data>
+  <data name="PjStatutArchive" xml:space="preserve"><value>Archived</value></data>
+  <data name="PjPrioriteBasse" xml:space="preserve"><value>Low</value></data>
+  <data name="PjPrioriteNormale" xml:space="preserve"><value>Normal</value></data>
+  <data name="PjPrioriteHaute" xml:space="preserve"><value>High</value></data>
+  <data name="PjPrioriteCritique" xml:space="preserve"><value>Critical</value></data>
+  <data name="PjMeteoVert" xml:space="preserve"><value>Green</value></data>
+  <data name="PjMeteoOrange" xml:space="preserve"><value>Amber</value></data>
+  <data name="PjMeteoRouge" xml:space="preserve"><value>Red</value></data>
+  <data name="PjClassificationPublic" xml:space="preserve"><value>Public</value></data>
+  <data name="PjClassificationInterne" xml:space="preserve"><value>Internal</value></data>
+  <data name="PjClassificationConfidentiel" xml:space="preserve"><value>Confidential</value></data>
+  <data name="PjClassificationDiffusionRestreinte" xml:space="preserve"><value>Restricted</value></data>
+  <data name="PjRoleChefProjet" xml:space="preserve"><value>Project manager</value></data>
+  <data name="PjRoleMembre" xml:space="preserve"><value>Member</value></data>
+  <data name="PjRoleObservateur" xml:space="preserve"><value>Observer</value></data>
+  <data name="PjJalonAVenir" xml:space="preserve"><value>Upcoming</value></data>
+  <data name="PjJalonAtteint" xml:space="preserve"><value>Reached</value></data>
+  <data name="PjJalonEnRetard" xml:space="preserve"><value>Late</value></data>
+  <data name="PjJalonAnnule" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="PjRaidTypeRisque" xml:space="preserve"><value>Risk</value></data>
+  <data name="PjRaidTypeAction" xml:space="preserve"><value>Action</value></data>
+  <data name="PjRaidTypeProbleme" xml:space="preserve"><value>Issue</value></data>
+  <data name="PjRaidTypeDecision" xml:space="preserve"><value>Decision</value></data>
+  <data name="PjRaidStatutOuvert" xml:space="preserve"><value>Open</value></data>
+  <data name="PjRaidStatutEnCours" xml:space="preserve"><value>In progress</value></data>
+  <data name="PjRaidStatutClos" xml:space="preserve"><value>Closed</value></data>
+  <data name="PjRaidStatutAnnule" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="PjActionCreation" xml:space="preserve"><value>Creation</value></data>
+  <data name="PjActionModification" xml:space="preserve"><value>Change</value></data>
+  <data name="PjActionSuppression" xml:space="preserve"><value>Deletion</value></data>
+  <data name="PjActionRestauration" xml:space="preserve"><value>Restoration</value></data>
+  <data name="PjActionConsultation" xml:space="preserve"><value>Consultation</value></data>
+  <data name="NpTitre" xml:space="preserve"><value>New project</value></data>
+  <data name="NpSousTitre" xml:space="preserve"><value>Step-by-step creation wizard</value></data>
+  <data name="NpEtapes" xml:space="preserve"><value>Creation steps</value></data>
+  <data name="NpEtape0" xml:space="preserve"><value>Identification</value></data>
+  <data name="NpEtape1" xml:space="preserve"><value>Scoping</value></data>
+  <data name="NpEtape2" xml:space="preserve"><value>Entity</value></data>
+  <data name="NpEtape3" xml:space="preserve"><value>Summary</value></data>
+  <data name="NpChoisir" xml:space="preserve"><value>Choose…</value></data>
+  <data name="NpClassification" xml:space="preserve"><value>Classification</value></data>
+  <data name="NpDescription" xml:space="preserve"><value>Description</value></data>
+  <data name="NpObjectifs" xml:space="preserve"><value>Objectives</value></data>
+  <data name="NpPerimetre" xml:space="preserve"><value>Scope</value></data>
+  <data name="NpDateDebut" xml:space="preserve"><value>Planned start</value></data>
+  <data name="NpDateFin" xml:space="preserve"><value>Planned end</value></data>
+  <data name="NpPeriode" xml:space="preserve"><value>Period</value></data>
+  <data name="NpEntiteAide" xml:space="preserve"><value>You can create this project on behalf of several entities: choose which one.</value></data>
+  <data name="NpEntiteRequise" xml:space="preserve"><value>Choose the entity on whose behalf the project is created.</value></data>
+  <data name="NpPhasesPrevues" xml:space="preserve"><value>Phases defined by the type template</value></data>
+  <data name="NpAucunePhase" xml:space="preserve"><value>This project type defines no phase.</value></data>
+  <data name="NpPrecedent" xml:space="preserve"><value>Previous</value></data>
+  <data name="NpSuivant" xml:space="preserve"><value>Next</value></data>
+  <data name="NpCreer" xml:space="preserve"><value>Create project</value></data>
+  <data name="NpCree" xml:space="preserve"><value>Project created.</value></data>
+  <data name="NpInterdit" xml:space="preserve"><value>You are not allowed to create a project.</value></data>
+  <data name="NpErreurChargement" xml:space="preserve"><value>Unable to load project types.</value></data>
+  <data name="FpTitre" xml:space="preserve"><value>Project sheet</value></data>
+  <data name="FpRetour" xml:space="preserve"><value>Back to portfolio</value></data>
+  <data name="FpErreur" xml:space="preserve"><value>Unable to load this project.</value></data>
+  <data name="FpErreurOnglet" xml:space="preserve"><value>Unable to load this tab.</value></data>
+  <data name="FpOnglets" xml:space="preserve"><value>Project sections</value></data>
+  <data name="FpOngletSynthese" xml:space="preserve"><value>Summary</value></data>
+  <data name="FpOngletPhases" xml:space="preserve"><value>Phases</value></data>
+  <data name="FpOngletEquipe" xml:space="preserve"><value>Team</value></data>
+  <data name="FpOngletJalons" xml:space="preserve"><value>Milestones</value></data>
+  <data name="FpOngletRaid" xml:space="preserve"><value>RAID</value></data>
+  <data name="FpOngletHistorique" xml:space="preserve"><value>History</value></data>
+  <data name="FpEntiteCreatrice" xml:space="preserve"><value>Creating entity</value></data>
+  <data name="FpEntitePorteuse" xml:space="preserve"><value>Owning entity</value></data>
+  <data name="FpEnAttenteAffectation" xml:space="preserve"><value>Awaiting assignment</value></data>
+  <data name="FpPhasesVide" xml:space="preserve"><value>No phases.</value></data>
+  <data name="FpEquipeVide" xml:space="preserve"><value>No team member.</value></data>
+  <data name="FpJalonsVide" xml:space="preserve"><value>No milestones.</value></data>
+  <data name="FpRaidVide" xml:space="preserve"><value>No RAID item.</value></data>
+  <data name="FpHistoriqueVide" xml:space="preserve"><value>No recorded event.</value></data>
+  <data name="FpColAgent" xml:space="preserve"><value>Agent</value></data>
+  <data name="FpColRole" xml:space="preserve"><value>Role</value></data>
+  <data name="FpColQuota" xml:space="preserve"><value>Allocation</value></data>
+  <data name="FpColLibelle" xml:space="preserve"><value>Label</value></data>
+  <data name="FpColDatePrevue" xml:space="preserve"><value>Planned date</value></data>
+  <data name="FpColDateReelle" xml:space="preserve"><value>Actual date</value></data>
+  <data name="FpColCriticite" xml:space="preserve"><value>Criticality</value></data>
+  <data name="FpColEcheance" xml:space="preserve"><value>Due date</value></data>
+  <data name="FpColDate" xml:space="preserve"><value>Date</value></data>
+  <data name="FpColAction" xml:space="preserve"><value>Action</value></data>
+  <data name="FpColChamp" xml:space="preserve"><value>Field</value></data>
+  <data name="FpColAvant" xml:space="preserve"><value>Before</value></data>
+  <data name="FpColApres" xml:space="preserve"><value>After</value></data>
+  <data name="FpColAuteur" xml:space="preserve"><value>Author</value></data>
 </root>

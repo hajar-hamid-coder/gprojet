@@ -1,5 +1,7 @@
 using Gprojet.Backend.Contracts.Organisation;
 using Gprojet.Backend.Contracts.Projets;
+using Gprojet.Backend.Entities.Commun;
+using Gprojet.Backend.Entities.Organisation;
 using Gprojet.Backend.Entities.Planification;
 using Gprojet.Backend.Entities.Projets;
 using Riok.Mapperly.Abstractions;
@@ -20,6 +22,7 @@ public static partial class ProjetMapper
     public static partial AffectationDto VersDto(AffectationProjet affectation);
 
     [MapProperty(nameof(MembreProjet.VersionLigne), nameof(MembreProjetDto.Version))]
+    [MapperIgnoreTarget(nameof(MembreProjetDto.AgentLibelle))] // renseigné par la liste
     [MapperIgnoreTarget(nameof(MembreProjetDto.Avertissement))] // renseigné par l'orchestrateur après un ajout / une modification
     public static partial MembreProjetDto VersDto(MembreProjet membre);
 
@@ -28,6 +31,14 @@ public static partial class ProjetMapper
 
     [MapProperty(nameof(ElementRaid.VersionLigne), nameof(ElementRaidDto.Version))]
     public static partial ElementRaidDto VersDto(ElementRaid element);
+
+    [MapperIgnoreTarget(nameof(HistoriqueProjetDto.AgentLibelle))] // renseigné par l'orchestrateur
+    [MapProperty(nameof(Historique.CibleId), nameof(HistoriqueProjetDto.ProjetId))]
+    public static partial HistoriqueProjetDto VersDto(Historique ligne);
+
+    public static partial EntiteCreationDto VersCreation(EntiteOrganisationnelle entite);
+
+    public static partial NiveauOrganigramme VersContrat(NiveauEntite niveau);
 
     public static partial TypeElementRaid VersEntite(TypeDeRaid type);
 

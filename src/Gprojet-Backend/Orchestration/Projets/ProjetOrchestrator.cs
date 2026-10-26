@@ -5,7 +5,9 @@ using Gprojet.Backend.Contracts.Projets;
 using Gprojet.Backend.Entities.Projets;
 using Gprojet.Backend.Mapping.Projets;
 using Gprojet.Backend.Repositories;
+using Gprojet.Backend.Repositories.Audit;
 using Gprojet.Backend.Repositories.Projets;
+using Gprojet.Backend.Services.Organisation;
 using Gprojet.Backend.Services.Projets;
 
 namespace Gprojet.Backend.Orchestration.Projets;
@@ -18,7 +20,9 @@ public sealed class ProjetOrchestrator(
     ICurrentUser utilisateur,
     IHorloge horloge,
     IUnitOfWork unite,
-    IValidator<CreerProjetDto> validateurCreer)
+    IValidator<CreerProjetDto> validateurCreer,
+    IHistoriqueRepository historique,
+    IDroitsService droits)
 {
     /// <summary>Le projet existe-t-il dans le périmètre courant ? Évalué par la politique PeutVoirProjet avant toute autre (H-079).</summary>
     public async Task<bool> EstVisibleAsync(Guid id, CancellationToken ct = default) =>
@@ -38,9 +42,24 @@ public sealed class ProjetOrchestrator(
         return new PageDto<ProjetResumeDto>([.. resultat.Elements.Select(ProjetMapper.VersResume)], resultat.Total, resultat.Page, resultat.Taille);
     }
 
+    /// <summary>Entités au nom desquelles l'utilisateur courant peut créer un projet, au jour de l'horloge (vide sans droit).</summary>
+    public async Task<IReadOnlyList<EntiteCreationDto>> ListerEntitesCreationAsync(CancellationToken ct = default) =>
+        [.. (await droits.EntitesAutoriseesAsync(utilisateur.Id, DroitDelegable.CreerProjet, horloge.Aujourdhui, ct)).Select(ProjetMapper.VersCreation)];
+
     public async Task<ProjetDto> ObtenirAsync(Guid id, CancellationToken ct = default) =>
         ProjetMapper.VersDto(await projets.ObtenirAsync(id, await perimetre.ObtenirAsync(ct), ct)
                              ?? throw new IntrouvableException("Projet introuvable."));
+
+    /// <summary>Journal d'audit du projet, du plus récent au plus ancien (200 lignes au plus). Hors périmètre = 404.</summary>
+    public async Task<IReadOnlyList<HistoriqueProjetDto>> ListerHistoriqueAsync(Guid id, CancellationToken ct = default)
+    {
+        if (!await EstVisibleAsync(id, ct))
+        {
+            throw new IntrouvableException("Projet introuvable.");
+        }
+
+        return [.. (await historique.ListerProjetAsync(id, 200, ct)).Select(h => ProjetMapper.VersDto(h.Ligne) with { AgentLibelle = h.AgentLibelle })];
+    }
 
     public async Task<ProjetDto> CreerAsync(CreerProjetDto dto, CancellationToken ct = default)
     {

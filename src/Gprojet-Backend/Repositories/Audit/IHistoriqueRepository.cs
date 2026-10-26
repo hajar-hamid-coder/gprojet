@@ -1,0 +1,13 @@
+using Gprojet.Backend.Entities.Commun;
+
+namespace Gprojet.Backend.Repositories.Audit;
+
+/// <summary>Lecture seule du journal d'audit (<c>commun.historique</c>) ; l'écriture reste celle de l'<see cref="AuditInterceptor"/>.</summary>
+public interface IHistoriqueRepository
+{
+    /// <summary>Ligne du journal d'audit avec le libellé de son auteur (null si inconnu). Imbriquée : ce n'est pas une implémentation de repository.</summary>
+    public sealed record Lu(Historique Ligne, string? AgentLibelle);
+
+    /// <summary>Les <paramref name="limite"/> dernières lignes du projet (cible « projet »), de la plus récente à la plus ancienne. Le contrôle de périmètre incombe à l'appelant.</summary>
+    Task<IReadOnlyList<Lu>> ListerProjetAsync(Guid projetId, int limite, CancellationToken ct = default);
+}

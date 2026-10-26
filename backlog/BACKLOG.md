@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-26 12:22 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-26 12:23 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -361,7 +361,7 @@ _Mis à jour le 2026-10-26 12:22 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : suite de tests d'intégration paramétrée parcourant **tous** les endpoints Projets avec 4 profils : aucun accès hors périmètre (404), aucune liste ne contient de projet hors périmètre.
 
 ### P5-T07 · Pages portefeuille et création
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P5-T06
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P5-T06
 
 **Explication** : portefeuille (grille filtrable : statut, type, priorité, météo, entité), assistant de création en étapes, fiche projet à onglets (synthèse, phases, équipe, jalons, RAID, historique).
 **Test de validation** : tests bUnit : le bouton « Nouveau projet » est absent pour un agent ; l'assistant valide chaque étape avant la suivante.

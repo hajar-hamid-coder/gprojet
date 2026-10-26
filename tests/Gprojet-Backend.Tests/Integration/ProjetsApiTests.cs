@@ -119,6 +119,16 @@ public sealed partial class ProjetsApiTests(PgTestFixture pg) : IAsyncLifetime
     private static int Numero(string code) => int.Parse(FormatCode().Match(code).Groups[1].Value, CultureInfo.InvariantCulture);
 
     [Fact]
+    public async Task Les_entites_de_creation_sont_celles_dirigees_ou_deleguees_et_un_agent_recoit_403()
+    {
+        await using var f = Fabrique();
+        var deux = await Client(f, "chefS2").GetFromJsonAsync<List<EntiteCreationDto>>($"{Base}/entites-creation");
+        deux!.Select(e => e.Id).Should().BeEquivalentTo([Id("S1"), Id("S2")]);
+        (await Client(f, "chefS").GetFromJsonAsync<List<EntiteCreationDto>>($"{Base}/entites-creation"))!.Select(e => e.Id).Should().Equal(Id("S1"));
+        (await Client(f, "simple").GetAsync($"{Base}/entites-creation")).StatusCode.Should().Be(HttpStatusCode.Forbidden);
+    }
+
+    [Fact]
     public async Task Un_agent_simple_ou_un_delegataire_sans_droit_de_creation_recoit_403()
     {
         await using var f = Fabrique();

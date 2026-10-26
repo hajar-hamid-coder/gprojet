@@ -1,0 +1,388 @@
+@page "/projets/{ProjetId:guid}"
+@using System.Globalization
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Projets
+@using Gprojet.Front.Services
+@using Microsoft.JSInterop
+@inject ProjetsService Projets
+@inject TypesProjetService Types
+@inject OrganisationService Organisation
+@inject GestionnaireErreursUi Erreurs
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@(_projet?.Intitule ?? T["FpTitre"])</PageTitle>
+<p><a href="projets"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["FpRetour"]</a></p>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _projet is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["FpErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@_projet.Intitule</h1>
+        <span class="subtitle">@_projet.Code</span>
+        <span class="status-badge @ApparenceProjet.Classe(_projet.Statut)">@T["PjStatut" + _projet.Statut]</span>
+    </div>
+
+    <section class="card-container animate-in">
+        <div class="onglets" id="fp-onglets" role="tablist" aria-label="@T["FpOnglets"]" @onkeydown="SurToucheAsync">
+            @foreach (var o in Enum.GetValues<Onglet>())
+            {
+                <button type="button" role="tab" id="@IdOnglet(o)" class="onglet" aria-selected="@(o == _onglet ? "true" : "false")"
+                        aria-controls="fp-panneau" tabindex="@(o == _onglet ? 0 : -1)" @onclick="() => ActiverAsync(o)">
+                    @T["FpOnglet" + o]
+                </button>
+            }
+        </div>
+        <div id="fp-panneau" role="tabpanel" tabindex="0" aria-labelledby="@IdOnglet(_onglet)" class="onglet-panneau">
+            @if (_erreurOnglet is not null)
+            {
+                <div class="empty-state" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    <p class="title">@T["FpErreurOnglet"]</p>
+                    <p class="desc">@_erreurOnglet</p>
+                    <button type="button" class="toolbar-btn primary" @onclick="() => ActiverAsync(_onglet)">@T["Reessayer"]</button>
+                </div>
+            }
+            else if (EnAttente)
+            {
+                <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+            }
+            else
+            {
+                @if (_onglet == Onglet.Synthese)
+                {
+                    <dl class="recap">
+                        <dt>@T["PfType"]</dt><dd>@Libelle(_libellesTypes, _projet.TypeProjetId)</dd>
+                        <dt>@T["PfPriorite"]</dt><dd>@T["PjPriorite" + _projet.Priorite]</dd>
+                        <dt>@T["NpClassification"]</dt><dd>@T["PjClassification" + _projet.Classification]</dd>
+                        <dt>@T["FpEntiteCreatrice"]</dt><dd>@Libelle(_libellesEntites, _projet.EntiteCreatriceId)</dd>
+                        <dt>@T["FpEntitePorteuse"]</dt><dd>@(_projet.EntitePorteuseId is { } ep ? Libelle(_libellesEntites, ep) : T["FpEnAttenteAffectation"].Value)</dd>
+                        <dt>@T["NpPeriode"]</dt><dd>@Periode(_projet.DateDebutPrevue, _projet.DateFinPrevue)</dd>
+                        <dt>@T["NpDescription"]</dt><dd>@Texte(_projet.Description)</dd>
+                        <dt>@T["NpObjectifs"]</dt><dd>@Texte(_projet.Objectifs)</dd>
+                        <dt>@T["NpPerimetre"]</dt><dd>@Texte(_projet.Perimetre)</dd>
+                    </dl>
+                }
+                @if (_onglet == Onglet.Phases)
+                {
+                    @if (_projet.Phases.Count == 0)
+                    {
+                        <div class="empty-state"><i class="fa-solid fa-list-ol" aria-hidden="true"></i><p class="title">@T["FpPhasesVide"]</p></div>
+                    }
+                    else
+                    {
+                        <table class="table-gp">
+                            <caption class="sr-only">@T["FpOngletPhases"]</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">@T["MpColOrdre"]</th>
+                                    <th scope="col">@T["MpColNom"]</th>
+                                    <th scope="col">@T["MpColMode"]</th>
+                                    <th scope="col">@T["MpColCriteresEntree"]</th>
+                                    <th scope="col">@T["MpColCriteresSortie"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var p in _projet.Phases)
+                                {
+                                    <tr @key="p.Id">
+                                        <td>@p.Ordre</td>
+                                        <th scope="row">@p.Nom</th>
+                                        <td>@T["MpMode" + p.ModeEnchainement]@(p.PctMinChevauchement is { } pct ? $" ({pct:0.##} %)" : "")</td>
+                                        <td>@p.CriteresEntree</td>
+                                        <td>@p.CriteresSortie</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                }
+                @if (_onglet == Onglet.Equipe)
+                {
+                    @if (_membres!.Count == 0)
+                    {
+                        <div class="empty-state"><i class="fa-solid fa-users" aria-hidden="true"></i><p class="title">@T["FpEquipeVide"]</p></div>
+                    }
+                    else
+                    {
+                        <table class="table-gp">
+                            <caption class="sr-only">@T["FpOngletEquipe"]</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">@T["FpColAgent"]</th>
+                                    <th scope="col">@T["FpColRole"]</th>
+                                    <th scope="col">@T["FpColQuota"]</th>
+                                    <th scope="col">@T["NpPeriode"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var m in _membres)
+                                {
+                                    <tr @key="m.Id">
+                                        <th scope="row">@(m.AgentLibelle ?? "-")</th>
+                                        <td>@T["PjRole" + m.RoleProjet]</td>
+                                        <td>@m.QuotaPct.ToString("0.##") %</td>
+                                        <td>@Periode(m.DateDebut, m.DateFin)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                }
+                @if (_onglet == Onglet.Jalons)
+                {
+                    @if (_jalons!.Count == 0)
+                    {
+                        <div class="empty-state"><i class="fa-solid fa-flag" aria-hidden="true"></i><p class="title">@T["FpJalonsVide"]</p></div>
+                    }
+                    else
+                    {
+                        <table class="table-gp">
+                            <caption class="sr-only">@T["FpOngletJalons"]</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">@T["FpColLibelle"]</th>
+                                    <th scope="col">@T["FpColDatePrevue"]</th>
+                                    <th scope="col">@T["FpColDateReelle"]</th>
+                                    <th scope="col">@T["PfStatut"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var j in _jalons)
+                                {
+                                    <tr @key="j.Id">
+                                        <th scope="row">@j.Libelle</th>
+                                        <td>@j.DatePrevue.ToString("d")</td>
+                                        <td>@(j.DateReelle?.ToString("d") ?? "-")</td>
+                                        <td><span class="status-badge @ApparenceProjet.Classe(j.Statut)">@T["PjJalon" + j.Statut]</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                }
+                @if (_onglet == Onglet.Raid)
+                {
+                    @if (_raid!.Count == 0)
+                    {
+                        <div class="empty-state"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><p class="title">@T["FpRaidVide"]</p></div>
+                    }
+                    else
+                    {
+                        <table class="table-gp">
+                            <caption class="sr-only">@T["FpOngletRaid"]</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">@T["PfType"]</th>
+                                    <th scope="col">@T["FpColLibelle"]</th>
+                                    <th scope="col">@T["FpColCriticite"]</th>
+                                    <th scope="col">@T["PfStatut"]</th>
+                                    <th scope="col">@T["FpColEcheance"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var r in _raid)
+                                {
+                                    <tr @key="r.Id">
+                                        <td>@T["PjRaidType" + r.Type]</td>
+                                        <th scope="row">@r.Titre</th>
+                                        <td>@(r.Criticite?.ToString() ?? "-")</td>
+                                        <td>@T["PjRaidStatut" + r.Statut]</td>
+                                        <td>@(r.Echeance?.ToString("d") ?? "-")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                }
+                @if (_onglet == Onglet.Historique)
+                {
+                    @if (_historique!.Count == 0)
+                    {
+                        <div class="empty-state"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><p class="title">@T["FpHistoriqueVide"]</p></div>
+                    }
+                    else
+                    {
+                        <table class="table-gp">
+                            <caption class="sr-only">@T["FpOngletHistorique"]</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">@T["FpColDate"]</th>
+                                    <th scope="col">@T["FpColAction"]</th>
+                                    <th scope="col">@T["FpColChamp"]</th>
+                                    <th scope="col">@T["FpColAvant"]</th>
+                                    <th scope="col">@T["FpColApres"]</th>
+                                    <th scope="col">@T["FpColAuteur"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var h in _historique)
+                                {
+                                    <tr @key="h.Id">
+                                        <td>@h.DateAction.ToLocalTime().ToString("g")</td>
+                                        <td>@T["PjAction" + h.Action]</td>
+                                        <td>@(h.Champ ?? "-")</td>
+                                        <td>@(h.AncienneValeur ?? "-")</td>
+                                        <td>@(h.NouvelleValeur ?? "-")</td>
+                                        <td>@(h.AgentLibelle ?? "-")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                }
+            }
+        </div>
+    </section>
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private enum Onglet { Synthese, Phases, Equipe, Jalons, Raid, Historique }
+
+    private Etat _etat = Etat.Chargement;
+    private Onglet _onglet;
+    private string? _messageErreur;
+    private string? _erreurOnglet;
+    private bool _focusOnglet;
+    private bool _gardeClavier;
+    private ProjetDto? _projet;
+    private IReadOnlyList<MembreProjetDto>? _membres;
+    private IReadOnlyList<JalonDto>? _jalons;
+    private IReadOnlyList<ElementRaidDto>? _raid;
+    private IReadOnlyList<HistoriqueProjetDto>? _historique;
+    private Dictionary<Guid, string> _libellesTypes = [];
+    private Dictionary<Guid, string> _libellesEntites = [];
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    private bool EnAttente => _onglet switch
+    {
+        Onglet.Equipe => _membres is null,
+        Onglet.Jalons => _jalons is null,
+        Onglet.Raid => _raid is null,
+        Onglet.Historique => _historique is null,
+        _ => false,
+    };
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (_etat == Etat.Pret && !_gardeClavier)
+        {
+            _gardeClavier = true;
+            await Js.InvokeVoidAsync("gpOnglets.garder", "fp-onglets"); // empêche le défilement de Début/Fin/flèches sans bloquer Entrée ni Espace
+        }
+
+        if (_focusOnglet)
+        {
+            _focusOnglet = false;
+            await Js.InvokeVoidAsync("gpFocus.bouton", IdOnglet(_onglet));
+        }
+    }
+
+    private static string IdOnglet(Onglet o) => "fp-onglet-" + o.ToString().ToLowerInvariant();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        _gardeClavier = false;
+        _onglet = Onglet.Synthese;
+        _membres = null;
+        _jalons = null;
+        _raid = null;
+        _historique = null;
+        _erreurOnglet = null;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            try
+            {
+                _libellesTypes = (await Types.ListerAsync()).ToDictionary(t => t.Id, t => t.Libelle);
+                _libellesEntites = (await Organisation.ListerAsync()).ToDictionary(e => e.Id, e => e.Libelle);
+            }
+            catch (Exception e) when (e is ApiException or HttpRequestException)
+            {
+                // Libellés dégradés (« - ») ; le projet reste lisible.
+            }
+
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private async Task ActiverAsync(Onglet o)
+    {
+        _onglet = o;
+        _erreurOnglet = null;
+        try
+        {
+            switch (o)
+            {
+                case Onglet.Equipe when _membres is null:
+                    _membres = await Projets.ListerMembresAsync(ProjetId);
+                    break;
+                case Onglet.Jalons when _jalons is null:
+                    _jalons = await Projets.ListerJalonsAsync(ProjetId);
+                    break;
+                case Onglet.Raid when _raid is null:
+                    _raid = await Projets.ListerRaidAsync(ProjetId);
+                    break;
+                case Onglet.Historique when _historique is null:
+                    _historique = await Projets.ListerHistoriqueAsync(ProjetId);
+                    break;
+            }
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreurOnglet = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+        }
+    }
+
+    // Motif WAI-ARIA des onglets : flèches (inversées en RTL), Début et Fin ; l'onglet atteint est activé et reçoit le focus.
+    private async Task SurToucheAsync(KeyboardEventArgs e)
+    {
+        var n = Enum.GetValues<Onglet>().Length;
+        var i = (int)_onglet;
+        var rtl = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+        int? cible = e.Key switch
+        {
+            "ArrowRight" => (i + (rtl ? n - 1 : 1)) % n,
+            "ArrowLeft" => (i + (rtl ? 1 : n - 1)) % n,
+            "Home" => 0,
+            "End" => n - 1,
+            _ => null,
+        };
+        if (cible is { } c)
+        {
+            _focusOnglet = true;
+            await ActiverAsync((Onglet)c);
+        }
+    }
+
+    private string Libelle(Dictionary<Guid, string> d, Guid id) => d.TryGetValue(id, out var l) ? l : "-";
+
+    private static string Texte(string? s) => string.IsNullOrWhiteSpace(s) ? "-" : s;
+
+    private static string Periode(DateOnly? debut, DateOnly? fin) =>
+        debut is null && fin is null ? "-" : $"{debut?.ToString("d") ?? "..."} - {fin?.ToString("d") ?? "..."}";
+}

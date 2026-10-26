@@ -1,0 +1,327 @@
+@page "/projets/nouveau"
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Projets
+@using Gprojet.Front.Services
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.JSInterop
+@inject ProjetsService Projets
+@inject TypesProjetService Types
+@inject NotificationUiService Notifications
+@inject GestionnaireErreursUi Erreurs
+@inject NavigationManager Navigation
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["NpTitre"]</PageTitle>
+<div class="page-header">
+    <h1>@T["NpTitre"]</h1>
+    <span class="subtitle">@T["NpSousTitre"]</span>
+</div>
+
+<AuthorizeView Policy="@RolesApplication.PolitiquePeutCreerProjet">
+    <Authorized Context="autorise">
+        @if (_etat == Etat.Chargement)
+        {
+            <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+        }
+        else if (_etat == Etat.Erreur)
+        {
+            <div class="empty-state" role="alert">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                <p class="title">@T["NpErreurChargement"]</p>
+                <p class="desc">@_messageErreur</p>
+                <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+            </div>
+        }
+        else
+        {
+            <nav aria-label="@T["NpEtapes"]">
+                <ol class="assistant-etapes">
+                    @for (var i = 0; i < _etapes.Count; i++)
+                    {
+                        <li class="@(i == _index ? "courante" : i < _index ? "faite" : null)" aria-current="@(i == _index ? "step" : null)">
+                            <span class="assistant-numero" aria-hidden="true">@(i + 1)</span> @T["NpEtape" + _etapes[i]]
+                        </li>
+                    }
+                </ol>
+            </nav>
+            <EditForm EditContext="_contexte" OnValidSubmit="SoumettreAsync" class="card-container formulaire-corps animate-in">
+                <ValidationFluent Valider="() => _f.ValiderEtape(Etape)" />
+                <h2 id="np-etape" tabindex="-1">@T["NpEtape" + Etape]</h2>
+                @if (_erreur is not null)
+                {
+                    <div class="message-erreur" role="alert">@_erreur</div>
+                }
+                @if (Etape == FormulaireProjet.EtapeIdentification)
+                {
+                    <div class="form-group">
+                        <label for="np-intitule">@T["PfColIntitule"]</label>
+                        <InputText id="np-intitule" class="form-input" @bind-Value="_f.Intitule" maxlength="250" />
+                        <ValidationMessage For="() => _f.Intitule" role="alert" />
+                    </div>
+                    <div class="form-group">
+                        <label for="np-type">@T["PfType"]</label>
+                        <InputSelect id="np-type" class="form-input" @bind-Value="_f.TypeProjetId">
+                            <option value="">@T["NpChoisir"]</option>
+                            @foreach (var t in _types)
+                            {
+                                <option value="@t.Id">@t.Libelle</option>
+                            }
+                        </InputSelect>
+                        <ValidationMessage For="() => _f.TypeProjetId" role="alert" />
+                    </div>
+                    <div class="form-ligne">
+                        <div class="form-group">
+                            <label for="np-priorite">@T["PfPriorite"]</label>
+                            <InputSelect id="np-priorite" class="form-input" @bind-Value="_f.Priorite">
+                                @foreach (var p in Enum.GetValues<PrioriteProjet>())
+                                {
+                                    <option value="@p">@T["PjPriorite" + p]</option>
+                                }
+                            </InputSelect>
+                        </div>
+                        <div class="form-group">
+                            <label for="np-classification">@T["NpClassification"]</label>
+                            <InputSelect id="np-classification" class="form-input" @bind-Value="_f.Classification">
+                                @foreach (var c in Enum.GetValues<ClassificationProjet>())
+                                {
+                                    <option value="@c">@T["PjClassification" + c]</option>
+                                }
+                            </InputSelect>
+                        </div>
+                    </div>
+                }
+                @if (Etape == FormulaireProjet.EtapeCadrage)
+                {
+                    <div class="form-group">
+                        <label for="np-description">@T["NpDescription"]</label>
+                        <InputTextArea id="np-description" class="form-input" rows="3" @bind-Value="_f.Description" />
+                    </div>
+                    <div class="form-group">
+                        <label for="np-objectifs">@T["NpObjectifs"]</label>
+                        <InputTextArea id="np-objectifs" class="form-input" rows="3" @bind-Value="_f.Objectifs" />
+                    </div>
+                    <div class="form-group">
+                        <label for="np-perimetre">@T["NpPerimetre"]</label>
+                        <InputTextArea id="np-perimetre" class="form-input" rows="3" @bind-Value="_f.Perimetre" />
+                    </div>
+                    <div class="form-ligne">
+                        <div class="form-group">
+                            <label for="np-debut">@T["NpDateDebut"]</label>
+                            <InputDate id="np-debut" class="form-input" @bind-Value="_f.DateDebutPrevue" />
+                            <ValidationMessage For="() => _f.DateDebutPrevue" role="alert" />
+                        </div>
+                        <div class="form-group">
+                            <label for="np-fin">@T["NpDateFin"]</label>
+                            <InputDate id="np-fin" class="form-input" @bind-Value="_f.DateFinPrevue" />
+                            <ValidationMessage For="() => _f.DateFinPrevue" role="alert" />
+                        </div>
+                    </div>
+                }
+                @if (Etape == FormulaireProjet.EtapeEntite)
+                {
+                    <p>@T["NpEntiteAide"]</p>
+                    <div class="form-group">
+                        <label for="np-entite">@T["OrgEntite"]</label>
+                        <InputSelect id="np-entite" class="form-input" @bind-Value="_f.EntiteId">
+                            <option value="">@T["NpChoisir"]</option>
+                            @foreach (var e in _entites)
+                            {
+                                <option value="@e.Id">@e.Libelle</option>
+                            }
+                        </InputSelect>
+                        <ValidationMessage For="() => _f.EntiteId" role="alert" />
+                    </div>
+                }
+                @if (Etape == FormulaireProjet.EtapeRecapitulatif)
+                {
+                    <dl class="recap">
+                        <dt>@T["PfColIntitule"]</dt><dd>@_f.Intitule</dd>
+                        <dt>@T["PfType"]</dt><dd>@LibelleType</dd>
+                        <dt>@T["PfPriorite"]</dt><dd>@T["PjPriorite" + _f.Priorite]</dd>
+                        <dt>@T["NpClassification"]</dt><dd>@T["PjClassification" + _f.Classification]</dd>
+                        @if (_f.DateDebutPrevue is not null || _f.DateFinPrevue is not null)
+                        {
+                            <dt>@T["NpPeriode"]</dt><dd>@_f.DateDebutPrevue?.ToString("d") - @_f.DateFinPrevue?.ToString("d")</dd>
+                        }
+                        @if (_f.EntiteId is { } eid)
+                        {
+                            <dt>@T["OrgEntite"]</dt><dd>@LibelleEntite(eid)</dd>
+                        }
+                    </dl>
+                    <h3>@T["NpPhasesPrevues"]</h3>
+                    @if (_phases.Count == 0)
+                    {
+                        <p>@T["NpAucunePhase"]</p>
+                    }
+                    else
+                    {
+                        <ol class="phases-liste">
+                            @foreach (var p in _phases)
+                            {
+                                <li @key="p.Id">@p.Nom</li>
+                            }
+                        </ol>
+                    }
+                }
+                <div class="formulaire-actions">
+                    @if (_index > 0)
+                    {
+                        <button type="button" class="toolbar-btn" @onclick="Precedent">
+                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> @T["NpPrecedent"]
+                        </button>
+                    }
+                    @if (Etape == FormulaireProjet.EtapeRecapitulatif)
+                    {
+                        <button type="submit" class="toolbar-btn primary" disabled="@_enCours">@T["NpCreer"]</button>
+                    }
+                    else
+                    {
+                        <button type="button" class="toolbar-btn primary" @onclick="SuivantAsync">
+                            @T["NpSuivant"] <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    }
+                    <a class="toolbar-btn" href="projets">@T["Annuler"]</a>
+                </div>
+            </EditForm>
+        }
+    </Authorized>
+    <NotAuthorized>
+        <div class="empty-state" role="alert">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            <p class="title">@T["NpInterdit"]</p>
+        </div>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private readonly FormulaireProjet _f = new();
+    private readonly List<int> _etapes = [FormulaireProjet.EtapeIdentification, FormulaireProjet.EtapeCadrage, FormulaireProjet.EtapeRecapitulatif];
+    private EditContext _contexte = default!;
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private string? _erreur;
+    private IReadOnlyList<TypeProjetDto> _types = [];
+    private IReadOnlyList<EntiteCreationDto> _entites = [];
+    private IReadOnlyList<ModelePhaseDto> _phases = [];
+    private int _index;
+    private bool _focus;
+    private bool _enCours;
+
+    private int Etape => _etapes[_index];
+
+    private string? LibelleType => _types.FirstOrDefault(t => t.Id == _f.TypeProjetId)?.Libelle;
+
+    private string? LibelleEntite(Guid id) => _entites.FirstOrDefault(e => e.Id == id)?.Libelle;
+
+    protected override Task OnInitializedAsync()
+    {
+        _contexte = new EditContext(_f);
+        return ChargerAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (_focus)
+        {
+            _focus = false;
+            await Js.InvokeVoidAsync("gpFocus.titre", "np-etape");
+        }
+    }
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _types = [.. (await Types.ListerAsync()).Where(t => t.Actif)];
+            _entites = await Projets.ListerEntitesCreationAsync();
+            // Une seule entité : le serveur la déduit, EntiteId n'est pas transmis. Plusieurs : l'étape 3 est obligatoire.
+            if (_entites.Count > 1 && !_etapes.Contains(FormulaireProjet.EtapeEntite))
+            {
+                _etapes.Insert(_etapes.Count - 1, FormulaireProjet.EtapeEntite);
+            }
+
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private void Precedent()
+    {
+        _erreur = null;
+        _index--;
+        _focus = true;
+    }
+
+    // Avance seulement si l'étape courante est valide (règles partagées de CreerProjetDtoValidator).
+    private async Task SuivantAsync()
+    {
+        _erreur = null;
+        if (!_contexte.Validate())
+        {
+            return;
+        }
+
+        if (Etape == FormulaireProjet.EtapeEntite && _f.EntiteId is null)
+        {
+            _erreur = T["NpEntiteRequise"];
+            return;
+        }
+
+        _index++;
+        _focus = true;
+        if (Etape == FormulaireProjet.EtapeRecapitulatif)
+        {
+            await ChargerPhasesAsync();
+        }
+    }
+
+    private async Task ChargerPhasesAsync()
+    {
+        try
+        {
+            _phases = await Types.ListerModelesAsync(_f.TypeProjetId!.Value);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _phases = []; // le récapitulatif reste utilisable sans l'aperçu des phases
+        }
+    }
+
+    private async Task SoumettreAsync()
+    {
+        if (Etape != FormulaireProjet.EtapeRecapitulatif)
+        {
+            await SuivantAsync(); // Entrée dans un champ = étape suivante, jamais création
+            return;
+        }
+
+        _erreur = null;
+        _enCours = true;
+        try
+        {
+            var cree = await Projets.CreerAsync(_f);
+            Notifications.Succes(T["NpCree"]);
+            Navigation.NavigateTo($"projets/{cree!.Id}");
+        }
+        catch (ApiException e)
+        {
+            _erreur = e.Statut is 400 or 409 or 422 && !string.IsNullOrWhiteSpace(e.Detail) ? e.Detail : Erreurs.Message(e);
+        }
+        finally
+        {
+            _enCours = false;
+        }
+    }
+}

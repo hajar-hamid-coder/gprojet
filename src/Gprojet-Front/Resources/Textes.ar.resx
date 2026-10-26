@@ -301,4 +301,114 @@
   <data name="MpSupprimerMessage" xml:space="preserve"><value>حذف النموذج «{0}»؟ لا تتأثر مراحل المشاريع الحالية.</value></data>
   <data name="MpEnregistre" xml:space="preserve"><value>تم حفظ نموذج المرحلة.</value></data>
   <data name="MpSupprime" xml:space="preserve"><value>تم حذف نموذج المرحلة.</value></data>
+  <data name="PfTitre" xml:space="preserve"><value>محفظة المشاريع</value></data>
+  <data name="PfSousTitre" xml:space="preserve"><value>مشاريع نطاقك</value></data>
+  <data name="PfNouveau" xml:space="preserve"><value>مشروع جديد</value></data>
+  <data name="PfFiltres" xml:space="preserve"><value>مرشحات المشاريع</value></data>
+  <data name="PfStatut" xml:space="preserve"><value>الحالة</value></data>
+  <data name="PfType" xml:space="preserve"><value>النوع</value></data>
+  <data name="PfPriorite" xml:space="preserve"><value>الأولوية</value></data>
+  <data name="PfMeteo" xml:space="preserve"><value>المؤشر</value></data>
+  <data name="PfErreur" xml:space="preserve"><value>تعذر تحميل المشاريع.</value></data>
+  <data name="PfVide" xml:space="preserve"><value>لا توجد مشاريع.</value></data>
+  <data name="PfVideTexte" xml:space="preserve"><value>لا يوجد مشروع مطابق لهذه المعايير في نطاقك.</value></data>
+  <data name="PfResultats" xml:space="preserve"><value>{0} مشروع</value></data>
+  <data name="PfColCode" xml:space="preserve"><value>الرمز</value></data>
+  <data name="PfColIntitule" xml:space="preserve"><value>العنوان</value></data>
+  <data name="PfAvancement" xml:space="preserve"><value>التقدم</value></data>
+  <data name="PjStatutBrouillon" xml:space="preserve"><value>مسودة</value></data>
+  <data name="PjStatutEnAffectation" xml:space="preserve"><value>قيد الإسناد</value></data>
+  <data name="PjStatutEnCours" xml:space="preserve"><value>قيد التنفيذ</value></data>
+  <data name="PjStatutSuspendu" xml:space="preserve"><value>معلق</value></data>
+  <data name="PjStatutCloture" xml:space="preserve"><value>مغلق</value></data>
+  <data name="PjStatutArchive" xml:space="preserve"><value>مؤرشف</value></data>
+  <data name="PjPrioriteBasse" xml:space="preserve"><value>منخفضة</value></data>
+  <data name="PjPrioriteNormale" xml:space="preserve"><value>عادية</value></data>
+  <data name="PjPrioriteHaute" xml:space="preserve"><value>عالية</value></data>
+  <data name="PjPrioriteCritique" xml:space="preserve"><value>حرجة</value></data>
+  <data name="PjMeteoVert" xml:space="preserve"><value>أخضر</value></data>
+  <data name="PjMeteoOrange" xml:space="preserve"><value>برتقالي</value></data>
+  <data name="PjMeteoRouge" xml:space="preserve"><value>أحمر</value></data>
+  <data name="PjClassificationPublic" xml:space="preserve"><value>عمومي</value></data>
+  <data name="PjClassificationInterne" xml:space="preserve"><value>داخلي</value></data>
+  <data name="PjClassificationConfidentiel" xml:space="preserve"><value>سري</value></data>
+  <data name="PjClassificationDiffusionRestreinte" xml:space="preserve"><value>توزيع محدود</value></data>
+  <data name="PjRoleChefProjet" xml:space="preserve"><value>رئيس المشروع</value></data>
+  <data name="PjRoleMembre" xml:space="preserve"><value>عضو</value></data>
+  <data name="PjRoleObservateur" xml:space="preserve"><value>مراقب</value></data>
+  <data name="PjJalonAVenir" xml:space="preserve"><value>قادم</value></data>
+  <data name="PjJalonAtteint" xml:space="preserve"><value>تم بلوغه</value></data>
+  <data name="PjJalonEnRetard" xml:space="preserve"><value>متأخر</value></data>
+  <data name="PjJalonAnnule" xml:space="preserve"><value>ملغى</value></data>
+  <data name="PjRaidTypeRisque" xml:space="preserve"><value>خطر</value></data>
+  <data name="PjRaidTypeAction" xml:space="preserve"><value>إجراء</value></data>
+  <data name="PjRaidTypeProbleme" xml:space="preserve"><value>مشكلة</value></data>
+  <data name="PjRaidTypeDecision" xml:space="preserve"><value>قرار</value></data>
+  <data name="PjRaidStatutOuvert" xml:space="preserve"><value>مفتوح</value></data>
+  <data name="PjRaidStatutEnCours" xml:space="preserve"><value>قيد التنفيذ</value></data>
+  <data name="PjRaidStatutClos" xml:space="preserve"><value>مغلق</value></data>
+  <data name="PjRaidStatutAnnule" xml:space="preserve"><value>ملغى</value></data>
+  <data name="PjActionCreation" xml:space="preserve"><value>إنشاء</value></data>
+  <data name="PjActionModification" xml:space="preserve"><value>تعديل</value></data>
+  <data name="PjActionSuppression" xml:space="preserve"><value>حذف</value></data>
+  <data name="PjActionRestauration" xml:space="preserve"><value>استعادة</value></data>
+  <data name="PjActionConsultation" xml:space="preserve"><value>اطلاع</value></data>
+  <data name="NpTitre" xml:space="preserve"><value>مشروع جديد</value></data>
+  <data name="NpSousTitre" xml:space="preserve"><value>معالج الإنشاء على مراحل</value></data>
+  <data name="NpEtapes" xml:space="preserve"><value>مراحل الإنشاء</value></data>
+  <data name="NpEtape0" xml:space="preserve"><value>التعريف</value></data>
+  <data name="NpEtape1" xml:space="preserve"><value>التأطير</value></data>
+  <data name="NpEtape2" xml:space="preserve"><value>الكيان</value></data>
+  <data name="NpEtape3" xml:space="preserve"><value>الملخص</value></data>
+  <data name="NpChoisir" xml:space="preserve"><value>اختر…</value></data>
+  <data name="NpClassification" xml:space="preserve"><value>التصنيف</value></data>
+  <data name="NpDescription" xml:space="preserve"><value>الوصف</value></data>
+  <data name="NpObjectifs" xml:space="preserve"><value>الأهداف</value></data>
+  <data name="NpPerimetre" xml:space="preserve"><value>النطاق</value></data>
+  <data name="NpDateDebut" xml:space="preserve"><value>البداية المتوقعة</value></data>
+  <data name="NpDateFin" xml:space="preserve"><value>النهاية المتوقعة</value></data>
+  <data name="NpPeriode" xml:space="preserve"><value>الفترة</value></data>
+  <data name="NpEntiteAide" xml:space="preserve"><value>يمكنك إنشاء هذا المشروع باسم عدة كيانات: حدد الكيان.</value></data>
+  <data name="NpEntiteRequise" xml:space="preserve"><value>اختر الكيان الذي يُنشأ المشروع باسمه.</value></data>
+  <data name="NpPhasesPrevues" xml:space="preserve"><value>المراحل المحددة في نموذج النوع</value></data>
+  <data name="NpAucunePhase" xml:space="preserve"><value>لا يحدد هذا النوع من المشاريع أي مرحلة.</value></data>
+  <data name="NpPrecedent" xml:space="preserve"><value>السابق</value></data>
+  <data name="NpSuivant" xml:space="preserve"><value>التالي</value></data>
+  <data name="NpCreer" xml:space="preserve"><value>إنشاء المشروع</value></data>
+  <data name="NpCree" xml:space="preserve"><value>تم إنشاء المشروع.</value></data>
+  <data name="NpInterdit" xml:space="preserve"><value>ليس لديك الحق في إنشاء مشروع.</value></data>
+  <data name="NpErreurChargement" xml:space="preserve"><value>تعذر تحميل أنواع المشاريع.</value></data>
+  <data name="FpTitre" xml:space="preserve"><value>بطاقة المشروع</value></data>
+  <data name="FpRetour" xml:space="preserve"><value>العودة إلى المحفظة</value></data>
+  <data name="FpErreur" xml:space="preserve"><value>تعذر تحميل هذا المشروع.</value></data>
+  <data name="FpErreurOnglet" xml:space="preserve"><value>تعذر تحميل هذا التبويب.</value></data>
+  <data name="FpOnglets" xml:space="preserve"><value>أقسام المشروع</value></data>
+  <data name="FpOngletSynthese" xml:space="preserve"><value>الملخص</value></data>
+  <data name="FpOngletPhases" xml:space="preserve"><value>المراحل</value></data>
+  <data name="FpOngletEquipe" xml:space="preserve"><value>الفريق</value></data>
+  <data name="FpOngletJalons" xml:space="preserve"><value>المعالم</value></data>
+  <data name="FpOngletRaid" xml:space="preserve"><value>RAID</value></data>
+  <data name="FpOngletHistorique" xml:space="preserve"><value>السجل</value></data>
+  <data name="FpEntiteCreatrice" xml:space="preserve"><value>الكيان المنشئ</value></data>
+  <data name="FpEntitePorteuse" xml:space="preserve"><value>الكيان الحامل</value></data>
+  <data name="FpEnAttenteAffectation" xml:space="preserve"><value>في انتظار الإسناد</value></data>
+  <data name="FpPhasesVide" xml:space="preserve"><value>لا توجد مراحل.</value></data>
+  <data name="FpEquipeVide" xml:space="preserve"><value>لا يوجد أعضاء في الفريق.</value></data>
+  <data name="FpJalonsVide" xml:space="preserve"><value>لا توجد معالم.</value></data>
+  <data name="FpRaidVide" xml:space="preserve"><value>لا توجد عناصر RAID.</value></data>
+  <data name="FpHistoriqueVide" xml:space="preserve"><value>لا توجد أحداث مسجلة.</value></data>
+  <data name="FpColAgent" xml:space="preserve"><value>الموظف</value></data>
+  <data name="FpColRole" xml:space="preserve"><value>الدور</value></data>
+  <data name="FpColQuota" xml:space="preserve"><value>الحصة</value></data>
+  <data name="FpColLibelle" xml:space="preserve"><value>التسمية</value></data>
+  <data name="FpColDatePrevue" xml:space="preserve"><value>التاريخ المتوقع</value></data>
+  <data name="FpColDateReelle" xml:space="preserve"><value>التاريخ الفعلي</value></data>
+  <data name="FpColCriticite" xml:space="preserve"><value>الحرجية</value></data>
+  <data name="FpColEcheance" xml:space="preserve"><value>الأجل</value></data>
+  <data name="FpColDate" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="FpColAction" xml:space="preserve"><value>الإجراء</value></data>
+  <data name="FpColChamp" xml:space="preserve"><value>الحقل</value></data>
+  <data name="FpColAvant" xml:space="preserve"><value>قبل</value></data>
+  <data name="FpColApres" xml:space="preserve"><value>بعد</value></data>
+  <data name="FpColAuteur" xml:space="preserve"><value>المؤلف</value></data>
 </root>

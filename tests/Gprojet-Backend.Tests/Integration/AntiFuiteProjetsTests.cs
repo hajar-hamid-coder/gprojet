@@ -72,8 +72,10 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
     private static readonly Dictionary<string, CasEndpoint> Cas = new()
     {
         ["GET api/projets"] = new(Genre.Liste, _ => null),
+        ["GET api/projets/entites-creation"] = new(Genre.Creation, _ => null),
         ["POST api/projets"] = new(Genre.Creation, t => new CreerProjetDto("Interdit", t.Id("DEV"))),
         ["GET api/projets/{projetId:guid}"] = P(),
+        ["GET api/projets/{projetId:guid}/historique"] = P(),
         ["GET api/projets/{projetId:guid}/affectations"] = P(),
         ["POST api/projets/{projetId:guid}/affectations"] = P(t => new AffecterProjetDto(t.Id("V1"))),
         ["POST api/projets/{projetId:guid}/affectations/{affectationId:guid}/acceptation"] = P(),
@@ -289,6 +291,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         }
 
         endpoints["POST api/projets"].Should().Contain(RolesApplication.PolitiquePeutCreerProjet);
+        endpoints["GET api/projets/entites-creation"].Should().Contain(RolesApplication.PolitiquePeutCreerProjet);
         foreach (var (cle, politiques) in endpoints.Where(e => Cas[e.Key].Genre == Genre.Referentiel && !e.Key.StartsWith("GET", StringComparison.Ordinal)))
         {
             politiques.Should().Contain(RolesApplication.PolitiqueAdministration, cle);
@@ -352,7 +355,8 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
             r.StatusCode.Should().Be(HttpStatusCode.OK, $"{profil} {cle}");
             var elements = (await r.Content.ReadFromJsonAsync<JsonElement>()).EnumerateArray().ToList();
             elements.Where(e => e.GetProperty("projetId").GetGuid() != sien).Should().BeEmpty($"{profil} {cle}");
-            elements.Select(e => e.GetProperty("id").GetGuid()).Should().NotIntersectWith(deP, $"{profil} {cle}");
+            // L'historique est identifié par un bigint : seuls les ids Guid sont comparés aux sous-ressources de P.
+            elements.Select(e => e.GetProperty("id")).Where(i => i.ValueKind == JsonValueKind.String).Select(i => i.GetGuid()).Should().NotIntersectWith(deP, $"{profil} {cle}");
         }
     }
 
@@ -368,6 +372,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         var chef = Client("chefS");
         (await chef.GetFromJsonAsync<List<AffectationDto>>($"/api/projets/{Id("P")}/affectations"))!.Select(a => a.Id).Should().Contain([Id("aff1"), Id("aff2")]);
         (await chef.GetFromJsonAsync<List<MembreProjetDto>>($"/api/projets/{Id("P")}/membres"))!.Select(m => m.Id).Should().Contain(Id("mbr"));
+        (await chef.GetFromJsonAsync<List<HistoriqueProjetDto>>($"/api/projets/{Id("P")}/historique"))!.Should().NotBeEmpty().And.OnlyContain(h => h.ProjetId == Id("P"));
         (await chef.GetFromJsonAsync<List<JalonDto>>($"/api/projets/{Id("P")}/jalons"))!.Select(j => j.Id).Should().Equal(Id("jal"));
         (await chef.GetFromJsonAsync<List<ElementRaidDto>>($"/api/projets/{Id("P")}/raid"))!.Select(e => e.Id).Should().Equal(Id("raid"));
 

@@ -18,6 +18,7 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 builder.Services.AddHttpClient<SanteApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<OrganisationApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<TypesProjetApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
+builder.Services.AddHttpClient<ProjetsApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<BffApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 
 builder.Services.AddAuthorizationCore(Politiques.Enregistrer);
@@ -33,6 +34,7 @@ builder.Services.AddScoped<ChargementService>();
 builder.Services.AddScoped<GestionnaireErreursUi>();
 builder.Services.AddScoped<OrganisationService>();
 builder.Services.AddScoped<TypesProjetService>();
+builder.Services.AddScoped<ProjetsService>();
 builder.Services.AddScoped<DelegationsState>();
 
 var hote = builder.Build();

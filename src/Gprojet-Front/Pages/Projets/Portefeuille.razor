@@ -1,0 +1,242 @@
+@page "/projets"
+@using System.Web
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Projets
+@using Gprojet.Front.Services
+@using Microsoft.AspNetCore.Components.Authorization
+@inject ProjetsService Projets
+@inject TypesProjetService Types
+@inject OrganisationService Organisation
+@inject GestionnaireErreursUi Erreurs
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["PfTitre"]</PageTitle>
+<div class="page-header">
+    <h1>@T["PfTitre"]</h1>
+    <span class="subtitle">@T["PfSousTitre"]</span>
+    <AuthorizeView Policy="@RolesApplication.PolitiquePeutCreerProjet">
+        <a class="toolbar-btn primary" href="projets/nouveau"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["PfNouveau"]</a>
+    </AuthorizeView>
+</div>
+
+<form class="card-container filtres-agents" role="search" aria-label="@T["PfFiltres"]" @onsubmit="() => ChargerAsync(1)">
+    <div class="form-group">
+        <label for="f-statut">@T["PfStatut"]</label>
+        <select id="f-statut" class="form-input" @bind="_statut">
+            <option value="">@T["AgTous"]</option>
+            @foreach (var s in Enum.GetValues<StatutDeProjet>())
+            {
+                <option value="@s">@T["PjStatut" + s]</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="f-type">@T["PfType"]</label>
+        <select id="f-type" class="form-input" @bind="_type">
+            <option value="">@T["AgTous"]</option>
+            @foreach (var t in _types)
+            {
+                <option value="@t.Id">@t.Libelle</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="f-priorite">@T["PfPriorite"]</label>
+        <select id="f-priorite" class="form-input" @bind="_priorite">
+            <option value="">@T["AgToutes"]</option>
+            @foreach (var p in Enum.GetValues<PrioriteProjet>())
+            {
+                <option value="@p">@T["PjPriorite" + p]</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="f-meteo">@T["PfMeteo"]</label>
+        <select id="f-meteo" class="form-input" @bind="_meteo">
+            <option value="">@T["AgToutes"]</option>
+            @foreach (var m in Enum.GetValues<MeteoProjet>())
+            {
+                <option value="@m">@T["PjMeteo" + m]</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="f-entite">@T["OrgEntite"]</label>
+        <select id="f-entite" class="form-input" @bind="_entite">
+            <option value="">@T["AgToutes"]</option>
+            @foreach (var e in _entites)
+            {
+                <option value="@e.Id">@e.Libelle</option>
+            }
+        </select>
+    </div>
+    <div class="formulaire-actions filtres-actions">
+        <button type="submit" class="toolbar-btn primary"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> @T["AgRechercher"]</button>
+        <button type="button" class="toolbar-btn" @onclick="ReinitialiserAsync">@T["AgReinitialiser"]</button>
+    </div>
+</form>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["PfErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="() => ChargerAsync(_page)">@T["Reessayer"]</button>
+    </div>
+}
+else if (_resultat is not null)
+{
+    @if (_resultat.Total == 0)
+    {
+        <div class="empty-state card-container">
+            <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+            <p class="title">@T["PfVide"]</p>
+            <p class="desc">@T["PfVideTexte"]</p>
+        </div>
+    }
+    else
+    {
+        <section class="card-container animate-in">
+            <table class="table-gp">
+                <caption class="sr-only">@T["PfTitre"] - @T["PfResultats", _resultat.Total]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["PfColCode"]</th>
+                        <th scope="col">@T["PfColIntitule"]</th>
+                        <th scope="col">@T["PfType"]</th>
+                        <th scope="col">@T["PfStatut"]</th>
+                        <th scope="col">@T["PfPriorite"]</th>
+                        <th scope="col">@T["PfMeteo"]</th>
+                        <th scope="col">@T["OrgEntite"]</th>
+                        <th scope="col">@T["PfAvancement"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in _resultat.Elements)
+                    {
+                        <tr @key="p.Id">
+                            <th scope="row">@p.Code</th>
+                            <td><a href="projets/@p.Id">@p.Intitule</a></td>
+                            <td>@Libelle(_libellesTypes, p.TypeProjetId)</td>
+                            <td><span class="status-badge @ApparenceProjet.Classe(p.Statut)">@T["PjStatut" + p.Statut]</span></td>
+                            <td>@T["PjPriorite" + p.Priorite]</td>
+                            <td><span class="status-badge @ApparenceProjet.Classe(p.Meteo)">@T["PjMeteo" + p.Meteo]</span></td>
+                            <td>@Libelle(_libellesEntites, p.EntitePorteuseId ?? p.EntiteCreatriceId)</td>
+                            <td>@p.AvancementPct.ToString("0.#") %</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (_resultat.NombrePages > 1)
+            {
+                <nav class="fiche-pagination" aria-label="@T["AgPagination"]">
+                    <button type="button" class="toolbar-btn" disabled="@(_page <= 1)" @onclick="() => ChargerAsync(_page - 1)">
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> @T["OrgPagePrecedente"]
+                    </button>
+                    <span role="status">@T["OrgPageInfo", _page, _resultat.NombrePages]</span>
+                    <button type="button" class="toolbar-btn" disabled="@(_page >= _resultat.NombrePages)" @onclick="() => ChargerAsync(_page + 1)">
+                        @T["OrgPageSuivante"] <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </nav>
+            }
+        </section>
+    }
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private IReadOnlyList<TypeProjetDto> _types = [];
+    private IReadOnlyList<EntiteOrganisationnelleDto> _entites = [];
+    private Dictionary<Guid, string> _libellesTypes = [];
+    private Dictionary<Guid, string> _libellesEntites = [];
+    private PageDto<ProjetResumeDto>? _resultat;
+    private int _page = 1;
+    private string _statut = "", _type = "", _priorite = "", _meteo = "", _entite = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        LireUrl();
+        try
+        {
+            _types = await Types.ListerAsync();
+            _entites = [.. (await Organisation.ListerAsync()).Where(e => e.Actif).OrderBy(e => e.Chemin, StringComparer.Ordinal)];
+            _libellesTypes = _types.ToDictionary(t => t.Id, t => t.Libelle);
+            _libellesEntites = _entites.ToDictionary(e => e.Id, e => e.Libelle);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            // Filtres et libellés dégradés (identifiants non résolus) ; la recherche signalera l'erreur si l'API est indisponible.
+        }
+
+        await ChargerAsync(_page);
+    }
+
+    // Les filtres vivent dans l'URL (lien partageable, retour arrière).
+    private void LireUrl()
+    {
+        var q = HttpUtility.ParseQueryString(new Uri(Navigation.Uri).Query);
+        _statut = q["statut"] ?? "";
+        _type = q["type"] ?? "";
+        _priorite = q["priorite"] ?? "";
+        _meteo = q["meteo"] ?? "";
+        _entite = q["entite"] ?? "";
+        _page = int.TryParse(q["page"], out var p) && p > 0 ? p : 1;
+    }
+
+    private ProjetRechercheDto Recherche(int page) => new()
+    {
+        Statut = Enum.TryParse<StatutDeProjet>(_statut, out var s) ? s : null,
+        TypeProjetId = Guid.TryParse(_type, out var t) ? t : null,
+        Priorite = Enum.TryParse<PrioriteProjet>(_priorite, out var p) ? p : null,
+        Meteo = Enum.TryParse<MeteoProjet>(_meteo, out var m) ? m : null,
+        EntiteId = Guid.TryParse(_entite, out var e) ? e : null,
+        Page = page,
+        Taille = ProjetsService.TaillePage,
+    };
+
+    private Task ReinitialiserAsync()
+    {
+        _statut = _type = _priorite = _meteo = _entite = "";
+        return ChargerAsync(1);
+    }
+
+    private string Libelle(Dictionary<Guid, string> dictionnaire, Guid id) => dictionnaire.TryGetValue(id, out var l) ? l : "-";
+
+    private async Task ChargerAsync(int page)
+    {
+        var r = Recherche(page);
+        _etat = Etat.Chargement;
+        try
+        {
+            _resultat = await Projets.RechercherAsync(r);
+            _page = page;
+            _etat = Etat.Pret;
+            Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(new Dictionary<string, object?>
+            {
+                ["statut"] = r.Statut?.ToString(),
+                ["type"] = r.TypeProjetId?.ToString(),
+                ["priorite"] = r.Priorite?.ToString(),
+                ["meteo"] = r.Meteo?.ToString(),
+                ["entite"] = r.EntiteId?.ToString(),
+                ["page"] = page > 1 ? page.ToString() : null,
+            }), replace: true);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+}

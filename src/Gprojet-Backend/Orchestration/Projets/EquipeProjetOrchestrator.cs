@@ -31,7 +31,7 @@ public sealed class EquipeProjetOrchestrator(
             throw Introuvable();
         }
 
-        return [.. (await projets.ListerMembresAsync(projetId, ct)).Select(ProjetMapper.VersDto)];
+        return [.. (await projets.ListerMembresAsync(projetId, ct)).Select(m => ProjetMapper.VersDto(m) with { AgentLibelle = $"{m.Agent.Prenom} {m.Agent.Nom}" })];
     }
 
     public async Task<MembreProjetDto> AjouterAsync(Guid projetId, AjouterMembreDto dto, CancellationToken ct = default)
