@@ -18,7 +18,13 @@ internal sealed class ProjetRepository(GpDbContext db) : RepositoryBase<Projet>(
         return string.IsNullOrWhiteSpace(valeur) ? "PRJ" : valeur.Trim();
     }
 
-    public async Task<Projet?> VerrouillerPourAffectationAsync(Guid id, Perimetre perimetre, CancellationToken ct = default)
+    public Task<Projet?> VerrouillerPourAffectationAsync(Guid id, Perimetre perimetre, CancellationToken ct = default) =>
+        VerrouillerAsync(id, perimetre, q => q.Include(p => p.AffectationProjets), ct);
+
+    public Task<Projet?> VerrouillerPourEquipeAsync(Guid id, Perimetre perimetre, CancellationToken ct = default) =>
+        VerrouillerAsync(id, perimetre, q => q.Include(p => p.MembreProjets), ct);
+
+    private async Task<Projet?> VerrouillerAsync(Guid id, Perimetre perimetre, Func<IQueryable<Projet>, IQueryable<Projet>> charger, CancellationToken ct)
     {
         if (Db.Database.CurrentTransaction is null)
         {
@@ -26,8 +32,7 @@ internal sealed class ProjetRepository(GpDbContext db) : RepositoryBase<Projet>(
         }
 
         await Db.Database.ExecuteSqlAsync($"SELECT 1 FROM projet.projet WHERE id = {id} FOR UPDATE", ct);
-        return await Db.Set<Projet>().DansPerimetre(perimetre)
-            .Include(p => p.AffectationProjets)
+        return await charger(Db.Set<Projet>().DansPerimetre(perimetre))
             .FirstOrDefaultAsync(p => p.Id == id, ct);
     }
 
@@ -43,4 +48,23 @@ internal sealed class ProjetRepository(GpDbContext db) : RepositoryBase<Projet>(
             .ToListAsync(ct);
 
     public void AjouterAffectation(AffectationProjet affectation) => Db.Set<AffectationProjet>().Add(affectation);
+
+    public async Task<IReadOnlyList<MembreProjet>> ListerMembresAsync(Guid projetId, CancellationToken ct = default) =>
+        await Db.Set<MembreProjet>().AsNoTracking()
+            .Where(m => m.ProjetId == projetId)
+            .OrderBy(m => m.RoleProjet).ThenBy(m => m.CreeLe).ThenBy(m => m.Id)
+            .ToListAsync(ct);
+
+    public void AjouterMembre(MembreProjet membre) => Db.Set<MembreProjet>().Add(membre);
+
+    public void SupprimerMembre(MembreProjet membre) => Db.Set<MembreProjet>().Remove(membre);
+
+    public async Task<decimal> SommeQuotasAutresMembresAsync(Guid agentId, Guid sauf, DateOnly? debut, DateOnly? fin, CancellationToken ct = default) =>
+        await Db.Set<MembreProjet>().AsNoTracking()
+            .Where(m => m.AgentId == agentId && m.Id != sauf
+                && m.RoleProjet != RoleProjet.Observateur
+                && m.Projet.Statut != StatutProjet.Cloture && m.Projet.Statut != StatutProjet.Archive
+                && (fin == null || m.DateDebut == null || m.DateDebut <= fin)
+                && (debut == null || m.DateFin == null || m.DateFin >= debut))
+            .SumAsync(m => m.QuotaPct, ct);
 }

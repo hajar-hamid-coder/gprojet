@@ -379,3 +379,8 @@
 - **2026-10-26 09:50** — NOTE P5-T03 — vérificateur OK (essai 1) ; ponytail : rien de bloquant
 - **2026-10-26 09:50** — NOTE P5-T03 — commit 7166765
 - **2026-10-26 09:50** — P5-T03 EN_COURS → A_VALIDER — preuve : dotnet test → backend 286/286 (AffectationsApiTests 10/10 : transitions, refus 422/409/400/404/403, scénario D→V→S chemin final = service), front 107/107; vérificateur OK; commit 7166765
+- **2026-10-26 09:51** — P5-T04 NON_FAIT → EN_COURS
+- **2026-10-26 09:51** — Hypothèse H-077 créée pour P5-T04 (bloquante : non).
+- **2026-10-26 09:51** — NOTE P5-T04 — délégué à executeur-sonnet (essai 1)
+- **2026-10-26 10:02** — NOTE P5-T04 — exécuteur OK (essai 1) : back 293/293, front 107/107
+- **2026-10-26 10:59** — NOTE P5-T04 — vérificateur OK (essai 1) ; ponytail : Version non contrôlée au PUT (mineur, non appliqué)

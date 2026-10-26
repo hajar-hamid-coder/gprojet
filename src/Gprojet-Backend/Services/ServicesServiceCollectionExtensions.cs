@@ -21,6 +21,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<ITypeProjetService, TypeProjetService>();
         services.AddScoped<IProjetService, ProjetService>();
         services.AddScoped<IAffectationService, AffectationService>();
+        services.AddScoped<IEquipeProjetService, EquipeProjetService>();
         return services;
     }
 }

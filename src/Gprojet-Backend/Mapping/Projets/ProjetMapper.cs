@@ -17,8 +17,14 @@ public static partial class ProjetMapper
     /// <summary>Exige les navigations EntiteSource et EntiteCible chargées (libellés aplatis).</summary>
     public static partial AffectationDto VersDto(AffectationProjet affectation);
 
+    [MapProperty(nameof(MembreProjet.VersionLigne), nameof(MembreProjetDto.Version))]
+    [MapperIgnoreTarget(nameof(MembreProjetDto.Avertissement))] // renseigné par l'orchestrateur après un ajout / une modification
+    public static partial MembreProjetDto VersDto(MembreProjet membre);
+
     [MapperIgnoreTargetValue(NiveauOrganigramme.Direction)] // une cible n'est jamais une direction
     private static partial NiveauOrganigramme VersDto(NiveauCible niveau);
+
+    public static partial RoleProjet VersEntite(RoleDeProjet role);
 
     public static partial Priorite VersEntite(PrioriteProjet priorite);
 

@@ -343,7 +343,7 @@ _Mis à jour le 2026-10-26 09:50 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests couvrant chaque transition et chaque refus (cible non enfant, double affectation, renvoi sans motif, acteur hors périmètre) ; scénario complet directeur → division → service → acceptation : chemin final = chemin du service.
 
 ### P5-T04 · Équipe projet
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P5-T03
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P5-T03
 
 **Explication** : le chef du service porteur ajoute / retire des membres (agents de son service, prestataires et observateurs autorisés), quotas, désignation du chef de projet.
 **Test de validation** : tests : agent d'un autre service → refus ; somme des quotas d'un agent sur ses projets > 100 % → avertissement renvoyé (pas de blocage) ; chef de projet obligatoirement membre.

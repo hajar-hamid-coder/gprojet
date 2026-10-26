@@ -536,3 +536,10 @@
 **Hypothèse retenue par défaut** : Non : seul le chef de l'entité exacte ou un délégataire portant le droit Affecter sur elle agit (403 sinon). Codes : cible invalide / même cible / statut projet incompatible → 422 ; état déjà changé ou double affectation → 409 ; cible inconnue ou motif manquant → 400. Réaffectation : precedente_id de la nouvelle = celui de l'ancienne (affectation acceptée ayant amené le projet à la source). Annulation sans motif. Événements dans Services/Projets/Evenements, publiés après commit ; un gestionnaire en échec est journalisé sans faire échouer la requête.
 **Impact si l'hypothèse est fausse** : Droits d'action et codes HTTP de l'affectation ; emplacement des gestionnaires P9 (Services).
 **Réponse utilisateur** : _en attente_
+
+### H-077 · P5-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 09:51
+**Question** : Qui gère l'équipe, quels agents sont admissibles (le schéma n'a aucune notion de prestataire), et quelle période compte pour le cumul des quotas ?
+**Hypothèse retenue par défaut** : Gestion par le chef du service porteur ou son délégataire au droit Affecter, projet EN_COURS porté par un service (sinon 422 ; hors périmètre 404 ; autre acteur du périmètre 403). Admissibles : MEMBRE et CHEF_PROJET = agents actifs du service porteur ; OBSERVATEUR = tout agent actif (cas des prestataires et observateurs autorisés, faute de champ dédié). Désigner un chef de projet : doit être membre non observateur du projet ; il passe CHEF_PROJET, l'ancien redevient MEMBRE, projet.chef_projet_id mis à jour ; retirer le chef de projet le met à null. Avertissement de surcharge : somme des quota_pct des appartenances non supprimées de l'agent sur des projets non clôturés/archivés, dont la période chevauche celle du membre (dates nulles = ouvertes), > 100 → champ avertissement dans la réponse 200/201 ; les observateurs ne comptent pas. Retrait = suppression logique.
+**Impact si l'hypothèse est fausse** : Règles d'équipe et calcul de charge ; les prestataires pourront être distingués plus tard.
+**Réponse utilisateur** : _en attente_

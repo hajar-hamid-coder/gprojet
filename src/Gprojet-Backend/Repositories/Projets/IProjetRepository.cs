@@ -27,4 +27,20 @@ public interface IProjetRepository
     Task<IReadOnlyList<AffectationProjet>> ListerAffectationsAsync(Guid projetId, CancellationToken ct = default);
 
     void AjouterAffectation(AffectationProjet affectation);
+
+    /// <summary>Comme <see cref="VerrouillerPourAffectationAsync"/>, avec l'équipe du projet (membres non supprimés) au lieu des affectations.</summary>
+    Task<Projet?> VerrouillerPourEquipeAsync(Guid id, Perimetre perimetre, CancellationToken ct = default);
+
+    /// <summary>Équipe du projet (lecture seule), par rôle puis par date d'ajout.</summary>
+    Task<IReadOnlyList<MembreProjet>> ListerMembresAsync(Guid projetId, CancellationToken ct = default);
+
+    void AjouterMembre(MembreProjet membre);
+
+    void SupprimerMembre(MembreProjet membre);
+
+    /// <summary>
+    /// Somme des quotas de l'agent (rôles membre et chef de projet) sur ses autres appartenances dont le projet n'est ni
+    /// clos ni archivé et dont la période chevauche [<paramref name="debut"/>, <paramref name="fin"/>] (dates vides = ouvert).
+    /// </summary>
+    Task<decimal> SommeQuotasAutresMembresAsync(Guid agentId, Guid sauf, DateOnly? debut, DateOnly? fin, CancellationToken ct = default);
 }
