@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-26 08:55 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-26 09:08 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ _Mis à jour le 2026-10-26 08:55 par scripts/backlog.py — ne pas modifier à l
 | P2 | Socle frontend Blazor WebAssembly et BFF | ✅ VALIDEE | sonnet | 9/9 |
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
-| P5 | Projets et affectation en cascade | 🔄 EN_COURS | opus | 0/10 |
+| P5 | Projets et affectation en cascade | 🔄 EN_COURS | opus | 1/10 |
 | P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -325,7 +325,7 @@ _Mis à jour le 2026-10-26 08:55 par scripts/backlog.py — ne pas modifier à l
 **Objectif** : création réservée aux chefs, cascade Directeur → Division → Service → Personnel, portefeuille filtré. **Livrable** : module Projets complet et étanche entre périmètres.
 
 ### P5-T01 · Référentiels : types de projet et modèles de phases
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : API + pages d'administration des types de projet et de leurs modèles de phases (ordre, critères, mode d'enchaînement).
 **Test de validation** : tests : réordonnancement des modèles de phases sans trou ni doublon ; suppression d'un type utilisé → 409.

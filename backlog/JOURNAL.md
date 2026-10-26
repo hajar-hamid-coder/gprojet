@@ -358,3 +358,5 @@
 - **2026-10-26 08:55** — NOTE P5-T01 — délégué à executeur-sonnet (essai 1)
 - **2026-10-26 09:05** — NOTE P5-T01 — exécuteur OK (essai 1) : back 268/268, front 107/107
 - **2026-10-26 09:08** — NOTE P5-T01 — vérificateur OK (essai 1) ; ponytail : 1 remarque mineure (doublon de contrôle), non appliquée
+- **2026-10-26 09:08** — NOTE P5-T01 — commit 95812b1
+- **2026-10-26 09:08** — P5-T01 EN_COURS → A_VALIDER — preuve : dotnet test → backend 268/268 (TypesProjetApiTests 3/3), front 107/107; build 0 avertissement; vérificateur OK; commit 95812b1
