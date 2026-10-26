@@ -273,7 +273,8 @@ public sealed class EquipeProjetApiTests(PgTestFixture pg) : IAsyncLifetime
         (await StatutAjoutAsync(f, "delegS", p, "a1")).Should().Be(HttpStatusCode.Created); // délégataire du droit d'affecter
 
         var nonPorte = await ProjetNonAffecteAsync(f);
-        (await StatutAjoutAsync(f, "dir", nonPorte, "a1")).Should().Be(HttpStatusCode.UnprocessableEntity);
+        // H-079 : la garde PeutGererEquipe (403) précède la règle « projet non porté » (422) pour un projet visible.
+        (await StatutAjoutAsync(f, "dir", nonPorte, "a1")).Should().Be(HttpStatusCode.Forbidden);
         (await StatutAjoutAsync(f, "chefS", Guid.NewGuid(), "a1")).Should().Be(HttpStatusCode.NotFound);
 
         await Executer($"UPDATE projet.projet SET statut = 'SUSPENDU' WHERE id = '{p}'");

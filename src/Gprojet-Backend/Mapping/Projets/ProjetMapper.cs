@@ -12,6 +12,8 @@ public static partial class ProjetMapper
     [MapProperty(nameof(Projet.VersionLigne), nameof(ProjetDto.Version))]
     public static partial ProjetDto VersDto(Projet projet);
 
+    public static partial ProjetResumeDto VersResume(Projet projet);
+
     public static partial PhaseProjetDto VersDto(Phase phase);
 
     /// <summary>Exige les navigations EntiteSource et EntiteCible chargées (libellés aplatis).</summary>
@@ -39,4 +41,8 @@ public static partial class ProjetMapper
     public static partial Priorite VersEntite(PrioriteProjet priorite);
 
     public static partial Classification VersEntite(ClassificationProjet classification);
+
+    public static partial StatutProjet VersEntite(StatutDeProjet statut);
+
+    public static partial Meteo VersEntite(MeteoProjet meteo);
 }

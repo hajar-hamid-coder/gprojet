@@ -44,7 +44,7 @@ public sealed class SuiviProjetService(
     public async Task CreerRaidAsync(Projet projet, ElementRaid saisie, Guid acteurId, DateOnly jour, CancellationToken ct = default)
     {
         await ExigerEcritureAsync(projet, acteurId, jour, ct);
-        await ExigerResponsableAdmissibleAsync(projet, saisie.ResponsableId, ct);
+        await ExigerResponsableAdmissibleAsync(projet, saisie.ResponsableId, jour, ct);
         saisie.ProjetId = projet.Id;
         projets.AjouterRaid(saisie);
     }
@@ -52,7 +52,7 @@ public sealed class SuiviProjetService(
     public async Task ModifierRaidAsync(Projet projet, ElementRaid existant, ElementRaid saisie, Guid acteurId, DateOnly jour, CancellationToken ct = default)
     {
         await ExigerEcritureAsync(projet, acteurId, jour, ct);
-        await ExigerResponsableAdmissibleAsync(projet, saisie.ResponsableId, ct);
+        await ExigerResponsableAdmissibleAsync(projet, saisie.ResponsableId, jour, ct);
         existant.Type = saisie.Type;
         existant.Titre = saisie.Titre;
         existant.Description = saisie.Description;
@@ -84,8 +84,9 @@ public sealed class SuiviProjetService(
     private async Task ExigerEcritureAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct)
     {
         var detentrice = projet.EntitePorteuseId ?? projet.EntiteCreatriceId;
-        var estMembre = projet.MembreProjets.Any(m => m.AgentId == acteurId && m.RoleProjet != RoleProjet.Observateur);
-        if (!estMembre && projet.ChefProjetId != acteurId
+        // Membre actif à la date (le chef de projet est un membre de rôle CHEF_PROJET) : une appartenance échue n'écrit plus.
+        var estMembre = projet.MembreProjets.Any(m => m.AgentId == acteurId && m.RoleProjet != RoleProjet.Observateur && m.EstActifLe(jour));
+        if (!estMembre
             && !(await droits.EntitesAutoriseesAsync(acteurId, DroitDelegable.Affecter, jour, ct)).Any(e => e.Id == detentrice))
         {
             throw new AccesRefuseException("Seuls le chef de l'entité détentrice (et ses délégataires), le chef de projet et les membres de l'équipe modifient le suivi du projet.");
@@ -97,7 +98,7 @@ public sealed class SuiviProjetService(
         }
     }
 
-    private async Task ExigerResponsableAdmissibleAsync(Projet projet, Guid? responsableId, CancellationToken ct)
+    private async Task ExigerResponsableAdmissibleAsync(Projet projet, Guid? responsableId, DateOnly jour, CancellationToken ct)
     {
         if (responsableId is not { } id)
         {
@@ -106,7 +107,7 @@ public sealed class SuiviProjetService(
 
         var agent = await agents.ObtenirAsync(id, ct);
         var detentrice = projet.EntitePorteuseId is null ? projet.EntiteCreatrice : projet.EntitePorteuse;
-        if (agent is not { Actif: true } || !(projet.MembreProjets.Any(m => m.AgentId == id) || detentrice?.ResponsableId == id))
+        if (agent is not { Actif: true } || !(projet.MembreProjets.Any(m => m.AgentId == id && m.EstActifLe(jour)) || detentrice?.ResponsableId == id))
         {
             throw new RegleMetierException("Le responsable doit être un agent actif de l'équipe du projet ou le chef de l'entité détentrice.");
         }

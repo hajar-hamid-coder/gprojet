@@ -550,3 +550,17 @@
 **Hypothèse retenue par défaut** : Lecture : tout utilisateur qui voit le projet (périmètre, sinon 404). Écriture : chef du service porteur ou de l'entité détentrice (EntitesAutoriseesAsync, droit Affecter), chef de projet et membres non observateurs du projet ; projets CLOTURE/ARCHIVE en lecture seule (422). Statut de jalon calculé à la lecture : ANNULE et ATTEINT (date_reelle renseignée) sont saisis ; sinon EN_RETARD si date_prevue < aujourd'hui (IHorloge), A_VENIR sinon — la colonne stockée est mise à jour à chaque écriture, la valeur renvoyée est toujours la valeur calculée. Phase optionnelle : doit appartenir au même projet (422 sinon). RAID : probabilité et impact obligatoires pour un RISQUE (400), 1..5 ; criticité = colonne générée en lecture seule ; responsable = agent actif membre du projet ou chef de l'entité détentrice (422 sinon) ; suppression logique.
 **Impact si l'hypothèse est fausse** : Droits d'écriture du suivi projet et calcul du retard des jalons.
 **Réponse utilisateur** : _en attente_
+
+### H-079 · P5-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 11:18
+**Question** : Comment articuler les politiques nommées avec la règle « hors périmètre = 404 », et quelle liste de projets tester alors qu'aucun endpoint de liste n'existe ?
+**Hypothèse retenue par défaut** : Sur toute route portant {id} de projet, la visibilité (PeutVoirProjet, périmètre) est évaluée en premier et renvoie 404, quel que soit le profil ; les politiques de capacité (PeutCreerProjet, PeutAffecterDivision, PeutAffecterService, PeutGererEquipe) ne renvoient 403 qu'ensuite, pour un projet visible. Les politiques sont des gardes grossières par rôle hiérarchique ou délégation active portant le droit (directeur → division, chef de division → service, chef de service → équipe) ; les contrôles fins restent dans les cas d'usage. Ajout d'un GET api/projets paginé (PageDto, filtres statut/type/priorité/météo/entité) filtré par le périmètre, nécessaire au portefeuille de P5-T07 ; la suite anti-fuite parcourt tous les endpoints Projets découverts par réflexion/OpenAPI (un nouvel endpoint non couvert fait échouer le test). Appartenance à l'équipe = à la date du jour (dates de membre) pour les droits d'écriture du suivi.
+**Impact si l'hypothèse est fausse** : Codes HTTP des refus et forme de l'API de liste du portefeuille.
+**Réponse utilisateur** : _en attente_
+
+### H-080 · P5-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 12:11
+**Question** : Comment porter les capacités des politiques Projets, et dans quel ordre évaluer 403 de capacité et 404/422 des sous-ressources ?
+**Hypothèse retenue par défaut** : Capacités posées comme rôles DROIT_CREER_PROJET, DROIT_AFFECTER_DIVISION, DROIT_AFFECTER_SERVICE, DROIT_GERER_EQUIPE calculés par IdentiteOrchestrator (entité dirigée + délégations actives portant le droit), visibles du front via /bff/user ; comme les autres rôles, ils sont figés à la connexion pour la session cookie (une délégation accordée ou expirée après la connexion n'est prise en compte qu'à la reconnexion ; les services refont le contrôle fin à jour). Sur un projet visible, le 403 de capacité passe avant les 404/422 des sous-ressources. Jalons/RAID sans garde de capacité (membres actifs autorisés, contrôle dans le service). GET api/projets trié par code, sans tri paramétrable.
+**Impact si l'hypothèse est fausse** : Délai de prise en compte d'une nouvelle délégation côté gardes ; codes HTTP de certains refus.
+**Réponse utilisateur** : _en attente_

@@ -21,6 +21,39 @@ public static class RolesApplication
     /// <summary>Responsable d'une entité active de niveau SERVICE.</summary>
     public const string ChefService = "CHEF_SERVICE";
 
+    /// <summary>Droit de créer un projet : chef d'une entité, ou délégation active portant <c>peut_creer_projet</c>.</summary>
+    public const string DroitCreerProjet = "DROIT_CREER_PROJET";
+
+    /// <summary>Droit d'affecter au nom d'une direction (vers ses divisions) : directeur, ou délégation active portant <c>peut_affecter</c> sur une direction.</summary>
+    public const string DroitAffecterDivision = "DROIT_AFFECTER_DIVISION";
+
+    /// <summary>Droit d'affecter au nom d'une division (vers ses services) : chef de division, ou délégataire au droit d'affecter d'une division.</summary>
+    public const string DroitAffecterService = "DROIT_AFFECTER_SERVICE";
+
+    /// <summary>Droit de gérer l'équipe d'un projet porté par un service : chef de service, ou délégataire au droit d'affecter d'un service.</summary>
+    public const string DroitGererEquipe = "DROIT_GERER_EQUIPE";
+
+    /// <summary>Politique : visibilité du projet de la route (périmètre) ; un projet invisible ou inexistant répond 404, avant toute autre politique.</summary>
+    public const string PolitiquePeutVoirProjet = "PeutVoirProjet";
+
+    /// <summary>Politique (garde grossière) : créer un projet.</summary>
+    public const string PolitiquePeutCreerProjet = "PeutCreerProjet";
+
+    /// <summary>Politique (garde grossière) : affecter vers une division.</summary>
+    public const string PolitiquePeutAffecterDivision = "PeutAffecterDivision";
+
+    /// <summary>Politique (garde grossière) : affecter vers un service.</summary>
+    public const string PolitiquePeutAffecterService = "PeutAffecterService";
+
+    /// <summary>Politique (garde grossière) : gérer l'équipe d'un projet.</summary>
+    public const string PolitiquePeutGererEquipe = "PeutGererEquipe";
+
+    /// <summary>Politique : émettre une affectation (affecter, annuler, réaffecter) = PeutAffecterDivision OU PeutAffecterService (la source est une direction ou une division).</summary>
+    public const string PolitiquePeutAffecter = "PeutAffecter";
+
+    /// <summary>Politique : répondre à une affectation (accepter, renvoyer) = PeutAffecterService OU PeutGererEquipe (la cible est une division ou un service).</summary>
+    public const string PolitiquePeutRepondreAffectation = "PeutRepondreAffectation";
+
     /// <summary>Politique : chef hiérarchique (directeur, chef de division ou chef de service).</summary>
     public const string PolitiqueEstChef = "EstChef";
 

@@ -355,7 +355,7 @@ _Mis à jour le 2026-10-26 11:17 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : un risque sans probabilité → 400 ; jalon dépassé non atteint → statut `EN_RETARD` calculé.
 
 ### P5-T06 · Politiques d'autorisation et tests anti-fuite
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P5-T03, P5-T04
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P5-T03, P5-T04
 
 **Explication** : politiques `PeutCreerProjet`, `PeutAffecterDivision`, `PeutAffecterService`, `PeutGererEquipe`, `PeutVoirProjet` appliquées à tous les contrôleurs Projets ; un projet hors périmètre renvoie **404** (pas 403, pour ne pas révéler son existence).
 **Test de validation** : suite de tests d'intégration paramétrée parcourant **tous** les endpoints Projets avec 4 profils : aucun accès hors périmètre (404), aucune liste ne contient de projet hors périmètre.

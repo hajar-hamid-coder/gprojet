@@ -24,4 +24,7 @@ public class MembreProjet : EntiteAuditable
     public Agent Agent { get; set; } = null!;
 
     public Agent? AffectePar { get; set; }
+
+    /// <summary>Membre à la date <paramref name="jour"/> (période ouverte aux bornes vides), comme le périmètre.</summary>
+    public bool EstActifLe(DateOnly jour) => (DateDebut is null || DateDebut <= jour) && (DateFin is null || DateFin >= jour);
 }

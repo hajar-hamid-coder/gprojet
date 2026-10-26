@@ -1,5 +1,6 @@
 using FluentValidation;
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Contracts.Projets;
 using Gprojet.Backend.Entities.Projets;
 using Gprojet.Backend.Mapping.Projets;
@@ -19,6 +20,24 @@ public sealed class ProjetOrchestrator(
     IUnitOfWork unite,
     IValidator<CreerProjetDto> validateurCreer)
 {
+    /// <summary>Le projet existe-t-il dans le périmètre courant ? Évalué par la politique PeutVoirProjet avant toute autre (H-079).</summary>
+    public async Task<bool> EstVisibleAsync(Guid id, CancellationToken ct = default) =>
+        await projets.EstVisibleAsync(id, await perimetre.ObtenirAsync(ct), ct);
+
+    public async Task<PageDto<ProjetResumeDto>> RechercherAsync(ProjetRechercheDto recherche, CancellationToken ct = default)
+    {
+        var resultat = await projets.RechercherAsync(
+            await perimetre.ObtenirAsync(ct),
+            recherche.Statut is { } s ? ProjetMapper.VersEntite(s) : null,
+            recherche.TypeProjetId,
+            recherche.Priorite is { } p ? ProjetMapper.VersEntite(p) : null,
+            recherche.Meteo is { } m ? ProjetMapper.VersEntite(m) : null,
+            recherche.EntiteId,
+            new PageRequete { Page = recherche.Page, Taille = recherche.Taille },
+            ct);
+        return new PageDto<ProjetResumeDto>([.. resultat.Elements.Select(ProjetMapper.VersResume)], resultat.Total, resultat.Page, resultat.Taille);
+    }
+
     public async Task<ProjetDto> ObtenirAsync(Guid id, CancellationToken ct = default) =>
         ProjetMapper.VersDto(await projets.ObtenirAsync(id, await perimetre.ObtenirAsync(ct), ct)
                              ?? throw new IntrouvableException("Projet introuvable."));

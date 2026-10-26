@@ -68,8 +68,8 @@ public sealed class EquipeProjetService(
     public async Task<ResultatEquipe> DesignerChefAsync(Projet projet, Guid agentId, Guid acteurId, DateOnly jour, CancellationToken ct = default)
     {
         await ExigerGestionAsync(projet, acteurId, jour, ct);
-        var membre = projet.MembreProjets.FirstOrDefault(m => m.AgentId == agentId)
-                     ?? throw new RegleMetierException("Le chef de projet doit d'abord être membre de l'équipe.");
+        var membre = projet.MembreProjets.FirstOrDefault(m => m.AgentId == agentId && m.EstActifLe(jour))
+                     ?? throw new RegleMetierException("Le chef de projet doit d'abord être membre actif de l'équipe.");
         if (membre.RoleProjet == RoleProjet.Observateur)
         {
             throw new RegleMetierException("Un observateur ne peut pas être chef de projet : passez-le membre d'abord.");

@@ -1,14 +1,17 @@
+using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Contracts.Projets;
 using Gprojet.Backend.Orchestration.Projets;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Gprojet.Backend.Web.Controllers.Projets;
 
 /// <summary>
-/// Jalons et registre RAID d'un projet. Projet hors périmètre : 404 ; droit d'écriture contrôlé par le cas d'usage (403)
-/// en attendant les politiques nommées (P5-T06).
+/// Jalons et registre RAID d'un projet. Projet hors périmètre : 404 (PeutVoirProjet). Pas de garde de capacité : les membres
+/// actifs de l'équipe écrivent aussi ; le droit d'écriture est contrôlé par le cas d'usage (403).
 /// </summary>
 [ApiController]
+[Authorize(Policy = RolesApplication.PolitiquePeutVoirProjet)]
 [Route("api/projets/{projetId:guid}")]
 public sealed class SuiviProjetController(SuiviProjetOrchestrator orchestrateur) : ControllerBase
 {

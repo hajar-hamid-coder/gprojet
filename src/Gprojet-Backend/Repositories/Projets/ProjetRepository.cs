@@ -1,8 +1,10 @@
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities.Commun;
+using Gprojet.Backend.Entities.Organisation;
 using Gprojet.Backend.Entities.Planification;
 using Gprojet.Backend.Entities.Projets;
 using Microsoft.EntityFrameworkCore;
+using NpgsqlTypes;
 
 namespace Gprojet.Backend.Repositories.Projets;
 
@@ -12,6 +14,27 @@ internal sealed class ProjetRepository(GpDbContext db) : RepositoryBase<Projet>(
         Db.Set<Projet>().AsNoTracking().DansPerimetre(perimetre)
             .Include(p => p.Phases.OrderBy(ph => ph.Ordre))
             .FirstOrDefaultAsync(p => p.Id == id, ct);
+
+    public async Task<PageResultat<Projet>> RechercherAsync(Perimetre perimetre, StatutProjet? statut, Guid? typeProjetId, Priorite? priorite, Meteo? meteo, Guid? entiteId, PageRequete page, CancellationToken ct = default)
+    {
+        var requete = Db.Set<Projet>().AsNoTracking().DansPerimetre(perimetre)
+            .Where(p => (statut == null || p.Statut == statut) && (typeProjetId == null || p.TypeProjetId == typeProjetId)
+                && (priorite == null || p.Priorite == priorite) && (meteo == null || p.Meteo == meteo));
+        if (entiteId is { } id)
+        {
+            var racine = await Db.Set<EntiteOrganisationnelle>().Where(e => e.Id == id).Select(e => e.Chemin).FirstOrDefaultAsync(ct);
+            if (racine is null)
+            {
+                return new PageResultat<Projet>([], 0, page.Page, page.Taille);
+            }
+
+            requete = requete.Where(p => ((LTree)p.CheminEntite).IsDescendantOf(new LTree(racine)));
+        }
+
+        var total = await requete.CountAsync(ct);
+        var elements = await requete.OrderBy(p => p.Code).ThenBy(p => p.Id).Skip(page.Decalage).Take(page.Taille).ToListAsync(ct);
+        return new PageResultat<Projet>(elements, total, page.Page, page.Taille);
+    }
 
     public async Task<string> ObtenirPrefixeCodeAsync(CancellationToken ct = default)
     {

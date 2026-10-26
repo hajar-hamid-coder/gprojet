@@ -97,7 +97,8 @@ public sealed class AuthDevTests(PgTestFixture pg) : IAsyncLifetime
 
         r.StatusCode.Should().Be(HttpStatusCode.OK);
         var moi = (await r.Content.ReadFromJsonAsync<Moi>())!;
-        moi.Should().BeEquivalentTo(new Moi(_chef, Mat("CHEF"), _entite, [RolesApplication.ResponsableEntite, RolesApplication.ChefService]));
+        moi.Should().BeEquivalentTo(new Moi(_chef, Mat("CHEF"), _entite, [RolesApplication.ResponsableEntite, RolesApplication.ChefService,
+            RolesApplication.DroitCreerProjet, RolesApplication.DroitGererEquipe]));
     }
 
     [Fact]

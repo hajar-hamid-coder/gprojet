@@ -393,3 +393,10 @@
 - **2026-10-26 11:17** — NOTE P5-T05 — vérificateur OK (essai 1) ; ponytail : membre sans contrôle de dates (mineur, à revoir en P5-T06)
 - **2026-10-26 11:17** — NOTE P5-T05 — commit 300316f
 - **2026-10-26 11:17** — P5-T05 EN_COURS → A_VALIDER — preuve : dotnet test → backend 299/299 (SuiviProjetApiTests 6/6 : risque sans probabilité 400, jalon dépassé EN_RETARD calculé sans écriture), front 107/107; vérificateur OK; commit 300316f
+- **2026-10-26 11:18** — P5-T06 NON_FAIT → EN_COURS
+- **2026-10-26 11:18** — Hypothèse H-079 créée pour P5-T06 (bloquante : non).
+- **2026-10-26 11:18** — NOTE P5-T06 — délégué à executeur-opus (essai 1)
+- **2026-10-26 12:11** — NOTE P5-T06 — exécuteur OK (essai 1) : back 313/313, front 107/107, anti-fuite 14/14
+- **2026-10-26 12:11** — Hypothèse H-080 créée pour P5-T06 (bloquante : non).
+- **2026-10-26 12:11** — NOTE P5-T06 — hypothèse H-080 consignée ; vérification lancée
+- **2026-10-26 12:22** — NOTE P5-T06 — vérificateur OK (essai 1) ; ponytail : rien de bloquant

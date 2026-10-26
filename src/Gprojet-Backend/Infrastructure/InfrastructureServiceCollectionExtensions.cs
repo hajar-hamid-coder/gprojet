@@ -57,6 +57,16 @@ public static class InfrastructureServiceCollectionExtensions
             o.AddPolicy(RolesApplication.PolitiqueEstDirecteur, p => p.RequireRole(RolesApplication.Directeur));
             o.AddPolicy(RolesApplication.PolitiquePortefeuilleDirection, p => p.RequireRole(RolesApplication.Directeur));
             o.AddPolicy(RolesApplication.PolitiqueAdministration, p => p.RequireRole(RolesApplication.Directeur, RolesApplication.ResponsableEntite));
+
+            // Gardes grossières des projets (P5-T06, H-079) : le contrôle fin (quelle entité, quel projet) reste dans les services.
+            o.AddPolicy(RolesApplication.PolitiquePeutCreerProjet, p => p.RequireRole(RolesApplication.DroitCreerProjet));
+            o.AddPolicy(RolesApplication.PolitiquePeutAffecterDivision, p => p.RequireRole(RolesApplication.DroitAffecterDivision));
+            o.AddPolicy(RolesApplication.PolitiquePeutAffecterService, p => p.RequireRole(RolesApplication.DroitAffecterService));
+            o.AddPolicy(RolesApplication.PolitiquePeutGererEquipe, p => p.RequireRole(RolesApplication.DroitGererEquipe));
+            o.AddPolicy(RolesApplication.PolitiquePeutAffecter,
+                p => p.RequireRole(RolesApplication.DroitAffecterDivision, RolesApplication.DroitAffecterService));
+            o.AddPolicy(RolesApplication.PolitiquePeutRepondreAffectation,
+                p => p.RequireRole(RolesApplication.DroitAffecterService, RolesApplication.DroitGererEquipe));
         });
         return services;
     }

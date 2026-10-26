@@ -354,7 +354,8 @@ public sealed class AffectationsApiTests(PgTestFixture pg) : IAsyncLifetime
         (await dir.PostAsync(Url(p, versV1.Id, "acceptation"), null)).StatusCode.Should().Be(HttpStatusCode.Forbidden); // n'est pas la cible
         (await dir.PostAsJsonAsync(Url(p, versV1.Id, "renvoi"), new RenvoyerAffectationDto("Non"))).StatusCode.Should().Be(HttpStatusCode.Forbidden);
         (await Client(f, "delegVSans").PostAsync(Url(p, versV1.Id, "acceptation"), null)).StatusCode.Should().Be(HttpStatusCode.Forbidden); // délégation sans droit d'affecter
-        (await dir.PostAsync(Url(p, Guid.NewGuid(), "acceptation"), null)).StatusCode.Should().Be(HttpStatusCode.NotFound);
+        (await dir.PostAsync(Url(p, Guid.NewGuid(), "acceptation"), null)).StatusCode.Should().Be(HttpStatusCode.Forbidden); // garde PeutRepondreAffectation d'abord (H-079)
+        (await Client(f, "chefV").PostAsync(Url(p, Guid.NewGuid(), "acceptation"), null)).StatusCode.Should().Be(HttpStatusCode.NotFound);
 
         // Une acceptation ne se rejoue pas.
         await AccepterAsync(f, "chefV", p, versV1.Id);
@@ -364,7 +365,8 @@ public sealed class AffectationsApiTests(PgTestFixture pg) : IAsyncLifetime
         // Projet porté par un service (EN_COURS) : plus d'affectation.
         var r = await Client(f, "chefS").PostAsJsonAsync("/api/projets", new CreerProjetDto("Projet de service", _dev));
         var duService = (await r.Content.ReadFromJsonAsync<ProjetDto>())!.Id;
-        (await Client(f, "chefS").PostAsJsonAsync(Url(duService), new AffecterProjetDto(Id("S2")))).StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity);
+        // Un chef de service n'a pas la capacité d'affecter (garde PeutAffecter, H-079) : 403 avant la règle « projet en cours » (422).
+        (await Client(f, "chefS").PostAsJsonAsync(Url(duService), new AffecterProjetDto(Id("S2")))).StatusCode.Should().Be(HttpStatusCode.Forbidden);
     }
 
     [Fact]

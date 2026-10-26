@@ -9,6 +9,12 @@ public interface IProjetRepository
     /// <summary>Projet visible dans <paramref name="perimetre"/>, avec ses phases par ordre croissant (lecture seule), sinon null.</summary>
     Task<Projet?> ObtenirAsync(Guid id, Perimetre perimetre, CancellationToken ct = default);
 
+    /// <summary>
+    /// Page des projets visibles dans <paramref name="perimetre"/>, filtrés si demandé (<paramref name="entiteId"/> : chemin du
+    /// projet dans le sous-arbre de l'entité), triés par code (lecture seule).
+    /// </summary>
+    Task<PageResultat<Projet>> RechercherAsync(Perimetre perimetre, StatutProjet? statut, Guid? typeProjetId, Priorite? priorite, Meteo? meteo, Guid? entiteId, PageRequete page, CancellationToken ct = default);
+
     /// <summary>Paramètre <c>projet.prefixe_code</c> ; « PRJ » s'il est absent ou vide.</summary>
     Task<string> ObtenirPrefixeCodeAsync(CancellationToken ct = default);
 
