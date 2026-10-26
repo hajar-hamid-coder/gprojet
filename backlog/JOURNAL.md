@@ -352,3 +352,9 @@
 - **2026-10-22 09:53** — P4-T05 EN_COURS → A_VALIDER — preuve : dotnet test → front 101/101 (focus formulaires), backend 265/265 (statiques 200 css/js, /organisation index.html ; échoue sans nonfile) ; curl 200; vérificateur OK; commits caf52eb + eacaaf1
 - **2026-10-26 08:44** — Phase P4 VALIDÉE par l'utilisateur.
 - **2026-10-26 08:55** — Phase P5 lancée par l'utilisateur.
+- **2026-10-26 08:55** — P5-T01 NON_FAIT → EN_COURS
+- **2026-10-26 08:55** — Hypothèse H-068 créée pour P5-T01 (bloquante : non).
+- **2026-10-26 08:55** — Hypothèse H-069 créée pour P5-T01 (bloquante : non).
+- **2026-10-26 08:55** — NOTE P5-T01 — délégué à executeur-sonnet (essai 1)
+- **2026-10-26 09:05** — NOTE P5-T01 — exécuteur OK (essai 1) : back 268/268, front 107/107
+- **2026-10-26 09:08** — NOTE P5-T01 — vérificateur OK (essai 1) ; ponytail : 1 remarque mineure (doublon de contrôle), non appliquée

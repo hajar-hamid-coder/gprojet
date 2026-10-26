@@ -253,4 +253,52 @@
   <data name="JfFormTitre" xml:space="preserve"><value>إضافة عطلة رسمية</value></data>
   <data name="JfAjoute" xml:space="preserve"><value>تمت إضافة العطلة الرسمية.</value></data>
   <data name="JfSupprime" xml:space="preserve"><value>تم حذف العطلة الرسمية.</value></data>
+  <data name="NavTypesProjet" xml:space="preserve"><value>أنواع المشاريع</value></data>
+  <data name="Oui" xml:space="preserve"><value>نعم</value></data>
+  <data name="Non" xml:space="preserve"><value>لا</value></data>
+  <data name="ActionModifier" xml:space="preserve"><value>تعديل</value></data>
+  <data name="TpTitre" xml:space="preserve"><value>أنواع المشاريع</value></data>
+  <data name="TpSousTitre" xml:space="preserve"><value>مرجع أنواع المشاريع ونماذج مراحلها</value></data>
+  <data name="TpErreur" xml:space="preserve"><value>تعذر تحميل أنواع المشاريع</value></data>
+  <data name="TpListe" xml:space="preserve"><value>أنواع المشاريع</value></data>
+  <data name="TpActionAjouter" xml:space="preserve"><value>إضافة نوع</value></data>
+  <data name="TpVide" xml:space="preserve"><value>لا يوجد أي نوع مشروع.</value></data>
+  <data name="TpColCode" xml:space="preserve"><value>الرمز</value></data>
+  <data name="TpColLibelle" xml:space="preserve"><value>التسمية</value></data>
+  <data name="TpColDescription" xml:space="preserve"><value>الوصف</value></data>
+  <data name="TpColActif" xml:space="preserve"><value>نشط</value></data>
+  <data name="TpVoirPhases" xml:space="preserve"><value>المراحل</value></data>
+  <data name="TpVoirPhasesAria" xml:space="preserve"><value>عرض مراحل النوع {0}</value></data>
+  <data name="TpModifierAria" xml:space="preserve"><value>تعديل النوع {0}</value></data>
+  <data name="TpSupprimerAria" xml:space="preserve"><value>حذف النوع {0}</value></data>
+  <data name="TpFormCreerTitre" xml:space="preserve"><value>إضافة نوع مشروع</value></data>
+  <data name="TpFormModifierTitre" xml:space="preserve"><value>تعديل نوع المشروع</value></data>
+  <data name="TpSupprimerTitre" xml:space="preserve"><value>حذف نوع المشروع</value></data>
+  <data name="TpSupprimerMessage" xml:space="preserve"><value>حذف النوع «{0}» ونماذج مراحله؟ لا يمكن حذف نوع مستعمل في مشروع: قم بتعطيله.</value></data>
+  <data name="TpEnregistre" xml:space="preserve"><value>تم حفظ نوع المشروع.</value></data>
+  <data name="TpSupprime" xml:space="preserve"><value>تم حذف نوع المشروع.</value></data>
+  <data name="MpListe" xml:space="preserve"><value>نماذج المراحل: {0}</value></data>
+  <data name="MpActionAjouter" xml:space="preserve"><value>إضافة مرحلة</value></data>
+  <data name="MpVide" xml:space="preserve"><value>لا يوجد أي نموذج مرحلة لهذا النوع.</value></data>
+  <data name="MpColOrdre" xml:space="preserve"><value>الترتيب</value></data>
+  <data name="MpColNom" xml:space="preserve"><value>الاسم</value></data>
+  <data name="MpColObjectif" xml:space="preserve"><value>الهدف</value></data>
+  <data name="MpColCriteresEntree" xml:space="preserve"><value>معايير الدخول</value></data>
+  <data name="MpColCriteresSortie" xml:space="preserve"><value>معايير الخروج</value></data>
+  <data name="MpColMode" xml:space="preserve"><value>نمط التسلسل</value></data>
+  <data name="MpColPct" xml:space="preserve"><value>الحد الأدنى للتداخل (%)</value></data>
+  <data name="MpModeSequentiel" xml:space="preserve"><value>تسلسلي</value></data>
+  <data name="MpModeChevauchement" xml:space="preserve"><value>متداخل</value></data>
+  <data name="MpModeParallele" xml:space="preserve"><value>متوازٍ</value></data>
+  <data name="MpMonterAria" xml:space="preserve"><value>رفع المرحلة {0}</value></data>
+  <data name="MpDescendreAria" xml:space="preserve"><value>خفض المرحلة {0}</value></data>
+  <data name="MpModifierAria" xml:space="preserve"><value>تعديل المرحلة {0}</value></data>
+  <data name="MpSupprimerAria" xml:space="preserve"><value>حذف المرحلة {0}</value></data>
+  <data name="MpDeplace" xml:space="preserve"><value>تم نقل المرحلة {0} إلى الموضع {1}.</value></data>
+  <data name="MpFormCreerTitre" xml:space="preserve"><value>إضافة نموذج مرحلة</value></data>
+  <data name="MpFormModifierTitre" xml:space="preserve"><value>تعديل نموذج المرحلة</value></data>
+  <data name="MpSupprimerTitre" xml:space="preserve"><value>حذف نموذج المرحلة</value></data>
+  <data name="MpSupprimerMessage" xml:space="preserve"><value>حذف النموذج «{0}»؟ لا تتأثر مراحل المشاريع الحالية.</value></data>
+  <data name="MpEnregistre" xml:space="preserve"><value>تم حفظ نموذج المرحلة.</value></data>
+  <data name="MpSupprime" xml:space="preserve"><value>تم حذف نموذج المرحلة.</value></data>
 </root>

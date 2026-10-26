@@ -473,3 +473,17 @@
 **Hypothèse retenue par défaut** : Agents des entités dont l'utilisateur est responsable direct ; un délégataire n'a pas de sélecteur ; années proposées : absences N-1..N+1, fériés N-1..N+2.
 **Impact si l'hypothèse est fausse** : Un délégataire devrait pouvoir gérer les absences ou créer des délégations ; élargir les années.
 **Réponse utilisateur** : _en attente_
+
+### H-068 · P5-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 08:55
+**Question** : Qui administre les types de projet et modèles de phases, et que signifie « type utilisé » ?
+**Hypothèse retenue par défaut** : Écriture réservée à la politique Administration, lecture à tout utilisateur authentifié ; un type est utilisé s'il est référencé par au moins un projet non supprimé (409 sinon suppression logique, modèles de phases supprimés logiquement avec lui) ; un type utilisé peut être désactivé (actif=false) mais pas supprimé.
+**Impact si l'hypothèse est fausse** : Droits et règle de suppression des référentiels projet.
+**Réponse utilisateur** : _en attente_
+
+### H-069 · P5-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 08:55
+**Question** : Comment réordonner les modèles de phases et que deviennent les projets existants quand le modèle change ?
+**Hypothèse retenue par défaut** : Réordonnancement par liste complète des identifiants (PUT), ordres réattribués 1..n en une transaction ; suppression d'un modèle → renumérotation 1..n ; pct_min_chevauchement obligatoire seulement en CHEVAUCHEMENT ; les phases des projets déjà créés ne sont pas modifiées (copie à la création, P5 ultérieure).
+**Impact si l'hypothèse est fausse** : Contrat de l'API de réordonnancement et isolement des projets existants.
+**Réponse utilisateur** : _en attente_

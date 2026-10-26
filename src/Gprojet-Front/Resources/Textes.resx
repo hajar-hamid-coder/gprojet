@@ -253,4 +253,52 @@
   <data name="JfFormTitre" xml:space="preserve"><value>Ajouter un jour férié</value></data>
   <data name="JfAjoute" xml:space="preserve"><value>Jour férié ajouté.</value></data>
   <data name="JfSupprime" xml:space="preserve"><value>Jour férié supprimé.</value></data>
+  <data name="NavTypesProjet" xml:space="preserve"><value>Types de projet</value></data>
+  <data name="Oui" xml:space="preserve"><value>Oui</value></data>
+  <data name="Non" xml:space="preserve"><value>Non</value></data>
+  <data name="ActionModifier" xml:space="preserve"><value>Modifier</value></data>
+  <data name="TpTitre" xml:space="preserve"><value>Types de projet</value></data>
+  <data name="TpSousTitre" xml:space="preserve"><value>Référentiel des types de projet et de leurs modèles de phases</value></data>
+  <data name="TpErreur" xml:space="preserve"><value>Impossible de charger les types de projet</value></data>
+  <data name="TpListe" xml:space="preserve"><value>Types de projet</value></data>
+  <data name="TpActionAjouter" xml:space="preserve"><value>Ajouter un type</value></data>
+  <data name="TpVide" xml:space="preserve"><value>Aucun type de projet défini.</value></data>
+  <data name="TpColCode" xml:space="preserve"><value>Code</value></data>
+  <data name="TpColLibelle" xml:space="preserve"><value>Libellé</value></data>
+  <data name="TpColDescription" xml:space="preserve"><value>Description</value></data>
+  <data name="TpColActif" xml:space="preserve"><value>Actif</value></data>
+  <data name="TpVoirPhases" xml:space="preserve"><value>Phases</value></data>
+  <data name="TpVoirPhasesAria" xml:space="preserve"><value>Voir les phases du type {0}</value></data>
+  <data name="TpModifierAria" xml:space="preserve"><value>Modifier le type {0}</value></data>
+  <data name="TpSupprimerAria" xml:space="preserve"><value>Supprimer le type {0}</value></data>
+  <data name="TpFormCreerTitre" xml:space="preserve"><value>Ajouter un type de projet</value></data>
+  <data name="TpFormModifierTitre" xml:space="preserve"><value>Modifier le type de projet</value></data>
+  <data name="TpSupprimerTitre" xml:space="preserve"><value>Supprimer le type de projet</value></data>
+  <data name="TpSupprimerMessage" xml:space="preserve"><value>Supprimer le type « {0} » et ses modèles de phases ? Un type utilisé par un projet ne peut pas être supprimé : désactivez-le.</value></data>
+  <data name="TpEnregistre" xml:space="preserve"><value>Type de projet enregistré.</value></data>
+  <data name="TpSupprime" xml:space="preserve"><value>Type de projet supprimé.</value></data>
+  <data name="MpListe" xml:space="preserve"><value>Modèles de phases : {0}</value></data>
+  <data name="MpActionAjouter" xml:space="preserve"><value>Ajouter une phase</value></data>
+  <data name="MpVide" xml:space="preserve"><value>Aucun modèle de phase pour ce type.</value></data>
+  <data name="MpColOrdre" xml:space="preserve"><value>Ordre</value></data>
+  <data name="MpColNom" xml:space="preserve"><value>Nom</value></data>
+  <data name="MpColObjectif" xml:space="preserve"><value>Objectif</value></data>
+  <data name="MpColCriteresEntree" xml:space="preserve"><value>Critères d'entrée</value></data>
+  <data name="MpColCriteresSortie" xml:space="preserve"><value>Critères de sortie</value></data>
+  <data name="MpColMode" xml:space="preserve"><value>Mode d'enchaînement</value></data>
+  <data name="MpColPct" xml:space="preserve"><value>Chevauchement minimal (%)</value></data>
+  <data name="MpModeSequentiel" xml:space="preserve"><value>Séquentiel</value></data>
+  <data name="MpModeChevauchement" xml:space="preserve"><value>Chevauchement</value></data>
+  <data name="MpModeParallele" xml:space="preserve"><value>Parallèle</value></data>
+  <data name="MpMonterAria" xml:space="preserve"><value>Monter la phase {0}</value></data>
+  <data name="MpDescendreAria" xml:space="preserve"><value>Descendre la phase {0}</value></data>
+  <data name="MpModifierAria" xml:space="preserve"><value>Modifier la phase {0}</value></data>
+  <data name="MpSupprimerAria" xml:space="preserve"><value>Supprimer la phase {0}</value></data>
+  <data name="MpDeplace" xml:space="preserve"><value>Phase {0} déplacée en position {1}.</value></data>
+  <data name="MpFormCreerTitre" xml:space="preserve"><value>Ajouter un modèle de phase</value></data>
+  <data name="MpFormModifierTitre" xml:space="preserve"><value>Modifier le modèle de phase</value></data>
+  <data name="MpSupprimerTitre" xml:space="preserve"><value>Supprimer le modèle de phase</value></data>
+  <data name="MpSupprimerMessage" xml:space="preserve"><value>Supprimer le modèle « {0} » ? Les phases des projets existants ne sont pas modifiées.</value></data>
+  <data name="MpEnregistre" xml:space="preserve"><value>Modèle de phase enregistré.</value></data>
+  <data name="MpSupprime" xml:space="preserve"><value>Modèle de phase supprimé.</value></data>
 </root>

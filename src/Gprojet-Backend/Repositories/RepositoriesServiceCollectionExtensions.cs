@@ -1,5 +1,6 @@
 using Gprojet.Backend.Repositories.Audit;
 using Gprojet.Backend.Repositories.Organisation;
+using Gprojet.Backend.Repositories.Projets;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gprojet.Backend.Repositories;
@@ -24,6 +25,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IDelegationRepository, DelegationRepository>();
         services.AddScoped<IAbsenceRepository, AbsenceRepository>();
         services.AddScoped<ICalendrierRepository, CalendrierRepository>();
+        services.AddScoped<ITypeProjetRepository, TypeProjetRepository>();
         services.AddHealthChecks().AddDbContextCheck<GpDbContext>("base", tags: ["ready"]);
         return services;
     }

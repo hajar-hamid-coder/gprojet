@@ -33,7 +33,8 @@
             </AuthorizeView>
             <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
                 <div class="nav-section-label">@T["SectionOrganisation"]</div>
-                <NavigationItem Href="administration" Icone="fa-gear" Libelle="@T["NavAdministration"]" />
+                <NavigationItem Href="administration" Icone="fa-gear" Libelle="@T["NavAdministration"]" Match="NavLinkMatch.All" />
+                <NavigationItem Href="administration/types-projet" Icone="fa-layer-group" Libelle="@T["NavTypesProjet"]" />
             </AuthorizeView>
         </nav>
         <div class="sidebar-footer">

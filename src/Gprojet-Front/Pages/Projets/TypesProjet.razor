@@ -1,0 +1,360 @@
+@page "/administration/types-projet"
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Projets
+@using Gprojet.Front.Services
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.JSInterop
+@inject TypesProjetService Types
+@inject NotificationUiService Notifications
+@inject GestionnaireErreursUi Erreurs
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["TpTitre"]</PageTitle>
+<div class="page-header">
+    <h1>@T["TpTitre"]</h1>
+    <span class="subtitle">@T["TpSousTitre"]</span>
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["TpErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <section class="card-container animate-in" aria-labelledby="tp-liste">
+        <div class="card-header">
+            <h2 id="tp-liste">@T["TpListe"]</h2>
+            <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                <button type="button" class="toolbar-btn primary" @onclick="OuvrirCreationType">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["TpActionAjouter"]
+                </button>
+            </AuthorizeView>
+        </div>
+        @if (_types.Count == 0)
+        {
+            <div class="empty-state">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <p class="title">@T["TpVide"]</p>
+            </div>
+        }
+        else
+        {
+            <table class="table-gp">
+                <caption class="sr-only">@T["TpListe"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["TpColCode"]</th>
+                        <th scope="col">@T["TpColLibelle"]</th>
+                        <th scope="col">@T["TpColActif"]</th>
+                        <th scope="col"><span class="sr-only">@T["ColActions"]</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in _types)
+                    {
+                        <tr @key="t.Id" aria-current="@(_selection?.Id == t.Id ? "true" : null)">
+                            <th scope="row">@t.Code</th>
+                            <td>@t.Libelle</td>
+                            <td>@(t.Actif ? T["Oui"] : T["Non"])</td>
+                            <td>
+                                <button type="button" class="toolbar-btn" id="@($"tp-voir-{t.Id}")" aria-label="@T["TpVoirPhasesAria", t.Libelle]" @onclick="() => SelectionnerAsync(t)">
+                                    <i class="fa-solid fa-list-ol" aria-hidden="true"></i> @T["TpVoirPhases"]
+                                </button>
+                                <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                                    <button type="button" class="toolbar-btn" aria-label="@T["TpModifierAria", t.Libelle]" @onclick="() => OuvrirModificationType(t)">
+                                        <i class="fa-solid fa-pen" aria-hidden="true"></i> @T["ActionModifier"]
+                                    </button>
+                                    <button type="button" class="toolbar-btn" aria-label="@T["TpSupprimerAria", t.Libelle]" @onclick="() => DemanderSuppressionType(t)">
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i> @T["ActionSupprimer"]
+                                    </button>
+                                </AuthorizeView>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+
+    @if (_selection is not null)
+    {
+        <section class="card-container animate-in" aria-labelledby="tp-phases-titre">
+            <div class="card-header">
+                <h2 id="tp-phases-titre" tabindex="-1">@T["MpListe", _selection.Libelle]</h2>
+                <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                    <button type="button" class="toolbar-btn primary" @onclick="OuvrirCreationModele">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["MpActionAjouter"]
+                    </button>
+                </AuthorizeView>
+            </div>
+            @if (_modeles.Count == 0)
+            {
+                <div class="empty-state">
+                    <i class="fa-solid fa-list-ol" aria-hidden="true"></i>
+                    <p class="title">@T["MpVide"]</p>
+                </div>
+            }
+            else
+            {
+                <table class="table-gp">
+                    <caption class="sr-only">@T["MpListe", _selection.Libelle]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["MpColOrdre"]</th>
+                            <th scope="col">@T["MpColNom"]</th>
+                            <th scope="col">@T["MpColMode"]</th>
+                            <th scope="col">@T["MpColCriteresEntree"]</th>
+                            <th scope="col">@T["MpColCriteresSortie"]</th>
+                            <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                                <th scope="col"><span class="sr-only">@T["ColActions"]</span></th>
+                            </AuthorizeView>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in _modeles)
+                        {
+                            <tr @key="m.Id">
+                                <td>@m.Ordre</td>
+                                <th scope="row">@m.Nom</th>
+                                <td>@T["MpMode" + m.ModeEnchainement]@(m.PctMinChevauchement is { } p ? $" ({p:0.##} %)" : "")</td>
+                                <td>@m.CriteresEntree</td>
+                                <td>@m.CriteresSortie</td>
+                                <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
+                                    <td>
+                                        <button type="button" class="toolbar-btn" id="@($"mp-haut-{m.Id}")" disabled="@(m.Ordre == 1)" aria-label="@T["MpMonterAria", m.Nom]" @onclick="() => DeplacerAsync(m, -1)">
+                                            <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                                        </button>
+                                        <button type="button" class="toolbar-btn" id="@($"mp-bas-{m.Id}")" disabled="@(m.Ordre == _modeles.Count)" aria-label="@T["MpDescendreAria", m.Nom]" @onclick="() => DeplacerAsync(m, 1)">
+                                            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                                        </button>
+                                        <button type="button" class="toolbar-btn" aria-label="@T["MpModifierAria", m.Nom]" @onclick="() => OuvrirModificationModele(m)">
+                                            <i class="fa-solid fa-pen" aria-hidden="true"></i> @T["ActionModifier"]
+                                        </button>
+                                        <button type="button" class="toolbar-btn" aria-label="@T["MpSupprimerAria", m.Nom]" @onclick="() => DemanderSuppressionModele(m)">
+                                            <i class="fa-solid fa-trash" aria-hidden="true"></i> @T["ActionSupprimer"]
+                                        </button>
+                                    </td>
+                                </AuthorizeView>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            <p class="sr-only" role="status" aria-live="polite">@_annonce</p>
+        </section>
+    }
+
+    @if (_dialogue == Dialogue.Type)
+    {
+        <FormulaireTypeProjetDialogue Creation="_typeEdite is null" Initial="_typeEdite is null ? null : FormulaireTypeProjet.Depuis(_typeEdite)"
+                                      Erreur="@_erreurFormulaire" OnValide="EnregistrerTypeAsync" OnAnnule="Fermer" />
+    }
+    else if (_dialogue == Dialogue.Modele)
+    {
+        <FormulaireModelePhaseDialogue Creation="_modeleEdite is null" Initial="_modeleEdite is null ? null : FormulaireModelePhase.Depuis(_modeleEdite)"
+                                       Erreur="@_erreurFormulaire" OnValide="EnregistrerModeleAsync" OnAnnule="Fermer" />
+    }
+    else if (_dialogue == Dialogue.SuppressionType)
+    {
+        <DialogueConfirmation Titre="@T["TpSupprimerTitre"]" Message="@T["TpSupprimerMessage", _typeEdite!.Libelle]"
+                              Confirmer="@T["ActionSupprimer"]" Erreur="@_erreurFormulaire" OnConfirme="SupprimerTypeAsync" OnAnnule="Fermer" />
+    }
+    else if (_dialogue == Dialogue.SuppressionModele)
+    {
+        <DialogueConfirmation Titre="@T["MpSupprimerTitre"]" Message="@T["MpSupprimerMessage", _modeleEdite!.Nom]"
+                              Confirmer="@T["ActionSupprimer"]" Erreur="@_erreurFormulaire" OnConfirme="SupprimerModeleAsync" OnAnnule="Fermer" />
+    }
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private enum Dialogue { Aucun, Type, Modele, SuppressionType, SuppressionModele }
+
+    private Etat _etat = Etat.Chargement;
+    private Dialogue _dialogue = Dialogue.Aucun;
+    private string? _messageErreur;
+    private string? _erreurFormulaire;
+    private string? _annonce;
+    private IReadOnlyList<TypeProjetDto> _types = [];
+    private IReadOnlyList<ModelePhaseDto> _modeles = [];
+    private TypeProjetDto? _selection;
+    private TypeProjetDto? _typeEdite;
+    private ModelePhaseDto? _modeleEdite;
+    private bool _focusPhases;
+    private string? _focusBouton;
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (_focusPhases)
+        {
+            _focusPhases = false;
+            await Js.InvokeVoidAsync("gpFocus.titre", "tp-phases-titre");
+        }
+        else if (_focusBouton is { } id)
+        {
+            _focusBouton = null;
+            await Js.InvokeVoidAsync("gpFocus.bouton", id);
+        }
+    }
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _types = await Types.ListerAsync();
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private async Task SelectionnerAsync(TypeProjetDto t)
+    {
+        try
+        {
+            _modeles = await Types.ListerModelesAsync(t.Id);
+            _selection = t;
+            _focusPhases = true;
+        }
+        catch (ApiException e)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private void OuvrirCreationType() => Ouvrir(Dialogue.Type, null, null);
+
+    private void OuvrirModificationType(TypeProjetDto t) => Ouvrir(Dialogue.Type, t, null);
+
+    private void DemanderSuppressionType(TypeProjetDto t) => Ouvrir(Dialogue.SuppressionType, t, null);
+
+    private void OuvrirCreationModele() => Ouvrir(Dialogue.Modele, _selection, null);
+
+    private void OuvrirModificationModele(ModelePhaseDto m) => Ouvrir(Dialogue.Modele, _selection, m);
+
+    private void DemanderSuppressionModele(ModelePhaseDto m) => Ouvrir(Dialogue.SuppressionModele, _selection, m);
+
+    private void Ouvrir(Dialogue d, TypeProjetDto? type, ModelePhaseDto? modele)
+    {
+        _erreurFormulaire = null;
+        // Création d'un type : aucun type édité ; création d'un modèle : le type sélectionné reste la cible.
+        _typeEdite = d is Dialogue.Type or Dialogue.SuppressionType ? type : _selection;
+        _modeleEdite = modele;
+        _dialogue = d;
+    }
+
+    private void Fermer()
+    {
+        _dialogue = Dialogue.Aucun;
+        _erreurFormulaire = null;
+    }
+
+    private Task EnregistrerTypeAsync(FormulaireTypeProjet f) => ExecuterAsync(async () =>
+    {
+        if (_typeEdite is null)
+        {
+            await Types.CreerAsync(f);
+        }
+        else
+        {
+            var maj = await Types.ModifierAsync(_typeEdite.Id, _typeEdite.Version, f);
+            if (_selection?.Id == maj?.Id)
+            {
+                _selection = maj;
+            }
+        }
+
+        _types = await Types.ListerAsync();
+    }, "TpEnregistre");
+
+    private Task SupprimerTypeAsync() => ExecuterAsync(async () =>
+    {
+        await Types.SupprimerAsync(_typeEdite!.Id);
+        if (_selection?.Id == _typeEdite.Id)
+        {
+            _selection = null;
+            _modeles = [];
+        }
+
+        _types = await Types.ListerAsync();
+    }, "TpSupprime");
+
+    private Task EnregistrerModeleAsync(FormulaireModelePhase f) => ExecuterAsync(async () =>
+    {
+        if (_modeleEdite is null)
+        {
+            await Types.AjouterModeleAsync(_selection!.Id, f);
+        }
+        else
+        {
+            await Types.ModifierModeleAsync(_selection!.Id, _modeleEdite.Id, _modeleEdite.Version, f);
+        }
+
+        _modeles = await Types.ListerModelesAsync(_selection.Id);
+    }, "MpEnregistre");
+
+    private Task SupprimerModeleAsync() => ExecuterAsync(async () =>
+    {
+        await Types.SupprimerModeleAsync(_selection!.Id, _modeleEdite!.Id);
+        _modeles = await Types.ListerModelesAsync(_selection.Id);
+    }, "MpSupprime");
+
+    private async Task DeplacerAsync(ModelePhaseDto m, int sens)
+    {
+        try
+        {
+            _modeles = await Types.DeplacerModeleAsync(_selection!.Id, _modeles, m.Id, sens);
+            var nouveau = _modeles.First(x => x.Id == m.Id);
+            _annonce = T["MpDeplace", m.Nom, nouveau.Ordre];
+            // Le bouton peut être désactivé à l'arrivée en bout de liste : le focus passe alors à l'autre flèche.
+            _focusBouton = (sens < 0 ? nouveau.Ordre == 1 : nouveau.Ordre == _modeles.Count)
+                ? $"mp-{(sens < 0 ? "bas" : "haut")}-{m.Id}"
+                : $"mp-{(sens < 0 ? "haut" : "bas")}-{m.Id}";
+        }
+        catch (ApiException e)
+        {
+            Erreurs.Gerer(e);
+            try { _modeles = await Types.ListerModelesAsync(_selection!.Id); } catch (ApiException) { }
+        }
+    }
+
+    private async Task ExecuterAsync(Func<Task> action, string cleSucces)
+    {
+        _erreurFormulaire = null;
+        try
+        {
+            await action();
+            Fermer();
+            Notifications.Succes(T[cleSucces]);
+        }
+        catch (ApiException e)
+        {
+            // 400, 409 (code déjà pris, type utilisé, version périmée) et 422 : le détail du serveur est plus utile que le message générique.
+            _erreurFormulaire = e.Statut is 400 or 409 or 422 && !string.IsNullOrWhiteSpace(e.Detail) ? e.Detail : Erreurs.Message(e);
+            if (e.Statut == 409)
+            {
+                try { _types = await Types.ListerAsync(); } catch (ApiException) { }
+            }
+        }
+    }
+}

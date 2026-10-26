@@ -325,7 +325,7 @@ _Mis à jour le 2026-10-26 08:55 par scripts/backlog.py — ne pas modifier à l
 **Objectif** : création réservée aux chefs, cascade Directeur → Division → Service → Personnel, portefeuille filtré. **Livrable** : module Projets complet et étanche entre périmètres.
 
 ### P5-T01 · Référentiels : types de projet et modèles de phases
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : API + pages d'administration des types de projet et de leurs modèles de phases (ordre, critères, mode d'enchaînement).
 **Test de validation** : tests : réordonnancement des modèles de phases sans trou ni doublon ; suppression d'un type utilisé → 409.

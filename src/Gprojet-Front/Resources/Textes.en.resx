@@ -253,4 +253,52 @@
   <data name="JfFormTitre" xml:space="preserve"><value>Add a public holiday</value></data>
   <data name="JfAjoute" xml:space="preserve"><value>Public holiday added.</value></data>
   <data name="JfSupprime" xml:space="preserve"><value>Public holiday deleted.</value></data>
+  <data name="NavTypesProjet" xml:space="preserve"><value>Project types</value></data>
+  <data name="Oui" xml:space="preserve"><value>Yes</value></data>
+  <data name="Non" xml:space="preserve"><value>No</value></data>
+  <data name="ActionModifier" xml:space="preserve"><value>Edit</value></data>
+  <data name="TpTitre" xml:space="preserve"><value>Project types</value></data>
+  <data name="TpSousTitre" xml:space="preserve"><value>Reference list of project types and their phase templates</value></data>
+  <data name="TpErreur" xml:space="preserve"><value>Unable to load project types</value></data>
+  <data name="TpListe" xml:space="preserve"><value>Project types</value></data>
+  <data name="TpActionAjouter" xml:space="preserve"><value>Add a type</value></data>
+  <data name="TpVide" xml:space="preserve"><value>No project type defined.</value></data>
+  <data name="TpColCode" xml:space="preserve"><value>Code</value></data>
+  <data name="TpColLibelle" xml:space="preserve"><value>Label</value></data>
+  <data name="TpColDescription" xml:space="preserve"><value>Description</value></data>
+  <data name="TpColActif" xml:space="preserve"><value>Active</value></data>
+  <data name="TpVoirPhases" xml:space="preserve"><value>Phases</value></data>
+  <data name="TpVoirPhasesAria" xml:space="preserve"><value>View phases of type {0}</value></data>
+  <data name="TpModifierAria" xml:space="preserve"><value>Edit type {0}</value></data>
+  <data name="TpSupprimerAria" xml:space="preserve"><value>Delete type {0}</value></data>
+  <data name="TpFormCreerTitre" xml:space="preserve"><value>Add a project type</value></data>
+  <data name="TpFormModifierTitre" xml:space="preserve"><value>Edit project type</value></data>
+  <data name="TpSupprimerTitre" xml:space="preserve"><value>Delete project type</value></data>
+  <data name="TpSupprimerMessage" xml:space="preserve"><value>Delete type “{0}” and its phase templates? A type used by a project cannot be deleted: deactivate it instead.</value></data>
+  <data name="TpEnregistre" xml:space="preserve"><value>Project type saved.</value></data>
+  <data name="TpSupprime" xml:space="preserve"><value>Project type deleted.</value></data>
+  <data name="MpListe" xml:space="preserve"><value>Phase templates: {0}</value></data>
+  <data name="MpActionAjouter" xml:space="preserve"><value>Add a phase</value></data>
+  <data name="MpVide" xml:space="preserve"><value>No phase template for this type.</value></data>
+  <data name="MpColOrdre" xml:space="preserve"><value>Order</value></data>
+  <data name="MpColNom" xml:space="preserve"><value>Name</value></data>
+  <data name="MpColObjectif" xml:space="preserve"><value>Objective</value></data>
+  <data name="MpColCriteresEntree" xml:space="preserve"><value>Entry criteria</value></data>
+  <data name="MpColCriteresSortie" xml:space="preserve"><value>Exit criteria</value></data>
+  <data name="MpColMode" xml:space="preserve"><value>Sequencing mode</value></data>
+  <data name="MpColPct" xml:space="preserve"><value>Minimum overlap (%)</value></data>
+  <data name="MpModeSequentiel" xml:space="preserve"><value>Sequential</value></data>
+  <data name="MpModeChevauchement" xml:space="preserve"><value>Overlapping</value></data>
+  <data name="MpModeParallele" xml:space="preserve"><value>Parallel</value></data>
+  <data name="MpMonterAria" xml:space="preserve"><value>Move phase {0} up</value></data>
+  <data name="MpDescendreAria" xml:space="preserve"><value>Move phase {0} down</value></data>
+  <data name="MpModifierAria" xml:space="preserve"><value>Edit phase {0}</value></data>
+  <data name="MpSupprimerAria" xml:space="preserve"><value>Delete phase {0}</value></data>
+  <data name="MpDeplace" xml:space="preserve"><value>Phase {0} moved to position {1}.</value></data>
+  <data name="MpFormCreerTitre" xml:space="preserve"><value>Add a phase template</value></data>
+  <data name="MpFormModifierTitre" xml:space="preserve"><value>Edit phase template</value></data>
+  <data name="MpSupprimerTitre" xml:space="preserve"><value>Delete phase template</value></data>
+  <data name="MpSupprimerMessage" xml:space="preserve"><value>Delete template “{0}”? Phases of existing projects are not changed.</value></data>
+  <data name="MpEnregistre" xml:space="preserve"><value>Phase template saved.</value></data>
+  <data name="MpSupprime" xml:space="preserve"><value>Phase template deleted.</value></data>
 </root>
