@@ -391,3 +391,5 @@
 - **2026-10-26 10:59** — NOTE P5-T05 — délégué à executeur-sonnet (essai 1)
 - **2026-10-26 11:12** — NOTE P5-T05 — exécuteur OK (essai 1) : back 299/299, front 107/107
 - **2026-10-26 11:17** — NOTE P5-T05 — vérificateur OK (essai 1) ; ponytail : membre sans contrôle de dates (mineur, à revoir en P5-T06)
+- **2026-10-26 11:17** — NOTE P5-T05 — commit 300316f
+- **2026-10-26 11:17** — P5-T05 EN_COURS → A_VALIDER — preuve : dotnet test → backend 299/299 (SuiviProjetApiTests 6/6 : risque sans probabilité 400, jalon dépassé EN_RETARD calculé sans écriture), front 107/107; vérificateur OK; commit 300316f
