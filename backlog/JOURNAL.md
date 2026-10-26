@@ -377,3 +377,5 @@
 - **2026-10-26 09:46** — Hypothèse H-075 créée pour P5-T03 (bloquante : non).
 - **2026-10-26 09:46** — Hypothèse H-076 créée pour P5-T03 (bloquante : non).
 - **2026-10-26 09:50** — NOTE P5-T03 — vérificateur OK (essai 1) ; ponytail : rien de bloquant
+- **2026-10-26 09:50** — NOTE P5-T03 — commit 7166765
+- **2026-10-26 09:50** — P5-T03 EN_COURS → A_VALIDER — preuve : dotnet test → backend 286/286 (AffectationsApiTests 10/10 : transitions, refus 422/409/400/404/403, scénario D→V→S chemin final = service), front 107/107; vérificateur OK; commit 7166765
