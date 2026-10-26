@@ -418,3 +418,5 @@
 - **2026-10-26 14:52** — NOTE P5-T08 — exécuteur OK (essai 1) : back 315/315, front 131/131
 - **2026-10-26 15:14** — NOTE P5-T08 — vérificateur OK (essai 1)
 - **2026-10-26 15:15** — Hypothèse H-084 créée pour P5-T08 (bloquante : non).
+- **2026-10-26 15:15** — NOTE P5-T08 — commit b80ea26
+- **2026-10-26 15:15** — P5-T08 EN_COURS → A_VALIDER — preuve : dotnet test → front 131/131 (AffectationTests : renvoi sans motif refusé sans appel, frise chronologique), backend 315/315 (file + anti-fuite); vérificateur OK; commit b80ea26
