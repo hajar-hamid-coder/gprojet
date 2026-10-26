@@ -384,3 +384,5 @@
 - **2026-10-26 09:51** — NOTE P5-T04 — délégué à executeur-sonnet (essai 1)
 - **2026-10-26 10:02** — NOTE P5-T04 — exécuteur OK (essai 1) : back 293/293, front 107/107
 - **2026-10-26 10:59** — NOTE P5-T04 — vérificateur OK (essai 1) ; ponytail : Version non contrôlée au PUT (mineur, non appliqué)
+- **2026-10-26 10:59** — NOTE P5-T04 — commit 8a0c757
+- **2026-10-26 10:59** — P5-T04 EN_COURS → A_VALIDER — preuve : dotnet test → backend 293/293 (EquipeProjetApiTests 7/7 : autre service 422, quotas 110 % → 201 + avertissement, chef non membre 422), front 107/107; vérificateur OK; commit 8a0c757

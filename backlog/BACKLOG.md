@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-26 09:50 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-26 10:59 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ _Mis à jour le 2026-10-26 09:50 par scripts/backlog.py — ne pas modifier à l
 | P2 | Socle frontend Blazor WebAssembly et BFF | ✅ VALIDEE | sonnet | 9/9 |
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
-| P5 | Projets et affectation en cascade | 🔄 EN_COURS | opus | 3/10 |
+| P5 | Projets et affectation en cascade | 🔄 EN_COURS | opus | 4/10 |
 | P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -343,7 +343,7 @@ _Mis à jour le 2026-10-26 09:50 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests couvrant chaque transition et chaque refus (cible non enfant, double affectation, renvoi sans motif, acteur hors périmètre) ; scénario complet directeur → division → service → acceptation : chemin final = chemin du service.
 
 ### P5-T04 · Équipe projet
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P5-T03
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P5-T03
 
 **Explication** : le chef du service porteur ajoute / retire des membres (agents de son service, prestataires et observateurs autorisés), quotas, désignation du chef de projet.
 **Test de validation** : tests : agent d'un autre service → refus ; somme des quotas d'un agent sur ses projets > 100 % → avertissement renvoyé (pas de blocage) ; chef de projet obligatoirement membre.
