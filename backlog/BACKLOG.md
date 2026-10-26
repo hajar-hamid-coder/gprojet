@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-26 09:08 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-26 09:23 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ _Mis à jour le 2026-10-26 09:08 par scripts/backlog.py — ne pas modifier à l
 | P2 | Socle frontend Blazor WebAssembly et BFF | ✅ VALIDEE | sonnet | 9/9 |
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
-| P5 | Projets et affectation en cascade | 🔄 EN_COURS | opus | 1/10 |
+| P5 | Projets et affectation en cascade | 🔄 EN_COURS | opus | 2/10 |
 | P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -331,7 +331,7 @@ _Mis à jour le 2026-10-26 09:08 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : réordonnancement des modèles de phases sans trou ni doublon ; suppression d'un type utilisé → 409.
 
 ### P5-T02 · Création de projet
-> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P5-T01
+> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P5-T01
 
 **Explication** : réservée aux chefs et délégataires ; code `PRJ-AAAA-NNNN` sans collision en concurrence (séquence annuelle) ; entité créatrice, chemin initial ; instanciation des phases depuis le modèle du type ; statut `BROUILLON` → `EN_AFFECTATION` (direction / division) ou `EN_COURS` (service).
 **Test de validation** : tests : un agent → 403 ; un chef de service → projet `EN_COURS` porté par son service ; 20 créations parallèles → 20 codes distincts ; les phases du modèle DEV sont créées (7).
