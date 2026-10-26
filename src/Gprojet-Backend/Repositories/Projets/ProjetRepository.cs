@@ -1,5 +1,6 @@
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities.Commun;
+using Gprojet.Backend.Entities.Planification;
 using Gprojet.Backend.Entities.Projets;
 using Microsoft.EntityFrameworkCore;
 
@@ -67,4 +68,38 @@ internal sealed class ProjetRepository(GpDbContext db) : RepositoryBase<Projet>(
                 && (fin == null || m.DateDebut == null || m.DateDebut <= fin)
                 && (debut == null || m.DateFin == null || m.DateFin >= debut))
             .SumAsync(m => m.QuotaPct, ct);
+
+    public Task<Projet?> ObtenirPourSuiviAsync(Guid id, Perimetre perimetre, CancellationToken ct = default) =>
+        Db.Set<Projet>().DansPerimetre(perimetre)
+            .Include(p => p.MembreProjets)
+            .Include(p => p.EntitePorteuse)
+            .Include(p => p.EntiteCreatrice)
+            .FirstOrDefaultAsync(p => p.Id == id, ct);
+
+    public Task<bool> PhaseDuProjetAsync(Guid projetId, Guid phaseId, CancellationToken ct = default) =>
+        Db.Set<Phase>().AnyAsync(ph => ph.Id == phaseId && ph.ProjetId == projetId, ct);
+
+    public async Task<IReadOnlyList<Jalon>> ListerJalonsAsync(Guid projetId, CancellationToken ct = default) =>
+        await Db.Set<Jalon>().AsNoTracking().Where(j => j.ProjetId == projetId)
+            .OrderBy(j => j.DatePrevue).ThenBy(j => j.Id).ToListAsync(ct);
+
+    public Task<Jalon?> ObtenirJalonAsync(Guid projetId, Guid jalonId, CancellationToken ct = default) =>
+        Db.Set<Jalon>().FirstOrDefaultAsync(j => j.Id == jalonId && j.ProjetId == projetId, ct);
+
+    public void AjouterJalon(Jalon jalon) => Db.Set<Jalon>().Add(jalon);
+
+    public void SupprimerJalon(Jalon jalon) => Db.Set<Jalon>().Remove(jalon);
+
+    public async Task<IReadOnlyList<ElementRaid>> ListerRaidAsync(Guid projetId, TypeElementRaid? type, StatutElementRaid? statut, CancellationToken ct = default) =>
+        await Db.Set<ElementRaid>().AsNoTracking()
+            .Where(e => e.ProjetId == projetId && (type == null || e.Type == type) && (statut == null || e.Statut == statut))
+            .OrderByDescending(e => e.Criticite ?? 0).ThenBy(e => e.CreeLe).ThenBy(e => e.Id)
+            .ToListAsync(ct);
+
+    public Task<ElementRaid?> ObtenirRaidAsync(Guid projetId, Guid elementId, CancellationToken ct = default) =>
+        Db.Set<ElementRaid>().FirstOrDefaultAsync(e => e.Id == elementId && e.ProjetId == projetId, ct);
+
+    public void AjouterRaid(ElementRaid element) => Db.Set<ElementRaid>().Add(element);
+
+    public void SupprimerRaid(ElementRaid element) => Db.Set<ElementRaid>().Remove(element);
 }

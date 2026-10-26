@@ -349,7 +349,7 @@ _Mis à jour le 2026-10-26 10:59 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : agent d'un autre service → refus ; somme des quotas d'un agent sur ses projets > 100 % → avertissement renvoyé (pas de blocage) ; chef de projet obligatoirement membre.
 
 ### P5-T05 · Jalons et registre RAID
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P5-T02
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P5-T02
 
 **Explication** : CRUD jalons (lien phase optionnel, retard calculé) et éléments RAID (criticité, responsable, échéance, statut).
 **Test de validation** : tests : un risque sans probabilité → 400 ; jalon dépassé non atteint → statut `EN_RETARD` calculé.

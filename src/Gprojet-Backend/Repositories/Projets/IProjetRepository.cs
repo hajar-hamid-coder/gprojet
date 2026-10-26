@@ -43,4 +43,30 @@ public interface IProjetRepository
     /// clos ni archivé et dont la période chevauche [<paramref name="debut"/>, <paramref name="fin"/>] (dates vides = ouvert).
     /// </summary>
     Task<decimal> SommeQuotasAutresMembresAsync(Guid agentId, Guid sauf, DateOnly? debut, DateOnly? fin, CancellationToken ct = default);
+
+    /// <summary>Projet visible, suivi, avec son équipe et ses entités créatrice et porteuse (droits d'écriture du suivi), sinon null.</summary>
+    Task<Projet?> ObtenirPourSuiviAsync(Guid id, Perimetre perimetre, CancellationToken ct = default);
+
+    /// <summary>Vrai si la phase (non supprimée) appartient au projet.</summary>
+    Task<bool> PhaseDuProjetAsync(Guid projetId, Guid phaseId, CancellationToken ct = default);
+
+    /// <summary>Jalons du projet par date prévue (lecture seule).</summary>
+    Task<IReadOnlyList<Jalon>> ListerJalonsAsync(Guid projetId, CancellationToken ct = default);
+
+    /// <summary>Jalon suivi par le contexte, sinon null.</summary>
+    Task<Jalon?> ObtenirJalonAsync(Guid projetId, Guid jalonId, CancellationToken ct = default);
+
+    void AjouterJalon(Jalon jalon);
+
+    void SupprimerJalon(Jalon jalon);
+
+    /// <summary>Éléments RAID du projet, filtrés si demandé, du plus critique au moins critique (lecture seule).</summary>
+    Task<IReadOnlyList<ElementRaid>> ListerRaidAsync(Guid projetId, TypeElementRaid? type, StatutElementRaid? statut, CancellationToken ct = default);
+
+    /// <summary>Élément RAID suivi par le contexte, sinon null.</summary>
+    Task<ElementRaid?> ObtenirRaidAsync(Guid projetId, Guid elementId, CancellationToken ct = default);
+
+    void AjouterRaid(ElementRaid element);
+
+    void SupprimerRaid(ElementRaid element);
 }

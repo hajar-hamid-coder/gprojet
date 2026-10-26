@@ -45,6 +45,9 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<ModifierMembreDto>, ModifierMembreDtoValidator>();
         services.AddSingleton<IValidator<DesignerChefProjetDto>, DesignerChefProjetDtoValidator>();
         services.AddScoped<EquipeProjetOrchestrator>();
+        services.AddSingleton<IValidator<SaisieJalonDto>, SaisieJalonDtoValidator>();
+        services.AddSingleton<IValidator<SaisieRaidDto>, SaisieRaidDtoValidator>();
+        services.AddScoped<SuiviProjetOrchestrator>();
         return services;
     }
 }

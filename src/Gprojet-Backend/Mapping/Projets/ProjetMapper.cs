@@ -21,6 +21,16 @@ public static partial class ProjetMapper
     [MapperIgnoreTarget(nameof(MembreProjetDto.Avertissement))] // renseigné par l'orchestrateur après un ajout / une modification
     public static partial MembreProjetDto VersDto(MembreProjet membre);
 
+    [MapProperty(nameof(Jalon.VersionLigne), nameof(JalonDto.Version))]
+    public static partial JalonDto VersDto(Jalon jalon);
+
+    [MapProperty(nameof(ElementRaid.VersionLigne), nameof(ElementRaidDto.Version))]
+    public static partial ElementRaidDto VersDto(ElementRaid element);
+
+    public static partial TypeElementRaid VersEntite(TypeDeRaid type);
+
+    public static partial StatutElementRaid VersEntite(StatutDeRaid statut);
+
     [MapperIgnoreTargetValue(NiveauOrganigramme.Direction)] // une cible n'est jamais une direction
     private static partial NiveauOrganigramme VersDto(NiveauCible niveau);
 
