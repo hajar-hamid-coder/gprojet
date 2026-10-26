@@ -35,6 +35,8 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<DefinirModelePhaseDto>, DefinirModelePhaseDtoValidator>();
         services.AddSingleton<IValidator<ReordonnerModelesPhasesDto>, ReordonnerModelesPhasesDtoValidator>();
         services.AddScoped<TypeProjetOrchestrator>();
+        services.AddSingleton<IValidator<CreerProjetDto>, CreerProjetDtoValidator>();
+        services.AddScoped<ProjetOrchestrator>();
         return services;
     }
 }

@@ -487,3 +487,24 @@
 **Hypothèse retenue par défaut** : Réordonnancement par liste complète des identifiants (PUT), ordres réattribués 1..n en une transaction ; suppression d'un modèle → renumérotation 1..n ; pct_min_chevauchement obligatoire seulement en CHEVAUCHEMENT ; les phases des projets déjà créés ne sont pas modifiées (copie à la création, P5 ultérieure).
 **Impact si l'hypothèse est fausse** : Contrat de l'API de réordonnancement et isolement des projets existants.
 **Réponse utilisateur** : _en attente_
+
+### H-070 · P5-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 09:09
+**Question** : Comment garantir un code PRJ-AAAA-NNNN annuel sans collision ni trou, alors que le schéma de référence ne prévoit aucune table de compteur ?
+**Hypothèse retenue par défaut** : Implémenter IGenerateurCode (Infrastructure ou Repositories) par verrou transactionnel pg_advisory_xact_lock(hash du préfixe+année) puis max(NNNN)+1 sur projet.projet (codes supprimés logiquement inclus) dans la transaction de création : pas de nouvelle table, numérotation sans trou ; préfixe lu dans le paramètre projet.prefixe_code ; année = date du jour (IHorloge, fuseau Africa/Casablanca).
+**Impact si l'hypothèse est fausse** : Unicité des codes projet en concurrence ; pas d'écart avec database/01-schema.sql.
+**Réponse utilisateur** : _en attente_
+
+### H-071 · P5-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 09:09
+**Question** : Statut et entités d'un projet à sa création ; qui est le créateur quand c'est un délégataire ?
+**Hypothèse retenue par défaut** : Le passage BROUILLON → statut final est immédiat à la création : créateur chef de service → EN_COURS, entité porteuse = son service ; directeur ou chef de division → EN_AFFECTATION, entité porteuse vide jusqu'à acceptation (P5-T03). chemin_entite = chemin de l'entité créatrice. Un délégataire crée au nom de l'entité déléguée (createur_id = délégataire, entité créatrice = entité déléguée, niveau = celui de cette entité) ; si l'utilisateur peut créer pour plusieurs entités, entiteId est obligatoire dans la requête, sinon déduit. Le chef de projet n'est pas désigné à la création.
+**Impact si l'hypothèse est fausse** : Statut initial, périmètre et cascade d'affectation.
+**Réponse utilisateur** : _en attente_
+
+### H-072 · P5-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 09:20
+**Question** : Un chef peut-il créer un projet directement au nom d'une entité subordonnée (ex. directeur pour un service) ?
+**Hypothèse retenue par défaut** : Non : entités autorisées = entité dirigée + entités reçues par délégation active portant le droit peut_creer_projet ; autre EntiteId → 403 ; l'entité inférieure est atteinte par l'affectation en cascade (P5-T03).
+**Impact si l'hypothèse est fausse** : Élargir ProjetService.Choisir via IDroitsService.PeutAsync si faux.
+**Réponse utilisateur** : _en attente_

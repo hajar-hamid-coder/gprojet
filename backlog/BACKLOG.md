@@ -331,7 +331,7 @@ _Mis à jour le 2026-10-26 09:08 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : réordonnancement des modèles de phases sans trou ni doublon ; suppression d'un type utilisé → 409.
 
 ### P5-T02 · Création de projet
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P5-T01
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P5-T01
 
 **Explication** : réservée aux chefs et délégataires ; code `PRJ-AAAA-NNNN` sans collision en concurrence (séquence annuelle) ; entité créatrice, chemin initial ; instanciation des phases depuis le modèle du type ; statut `BROUILLON` → `EN_AFFECTATION` (direction / division) ou `EN_COURS` (service).
 **Test de validation** : tests : un agent → 403 ; un chef de service → projet `EN_COURS` porté par son service ; 20 créations parallèles → 20 codes distincts ; les phases du modèle DEV sont créées (7).

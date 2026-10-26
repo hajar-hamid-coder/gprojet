@@ -19,6 +19,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IAbsenceService, AbsenceService>();
         services.AddScoped<ICalendrierService, CalendrierService>();
         services.AddScoped<ITypeProjetService, TypeProjetService>();
+        services.AddScoped<IProjetService, ProjetService>();
         return services;
     }
 }
