@@ -5,6 +5,7 @@ namespace Gprojet.Backend.Contracts.Projets;
 /// <summary>
 /// Maillon de la chaîne d'affectation d'un projet. <see cref="PrecedenteId"/> désigne l'affectation acceptée qui a amené le
 /// projet à l'entité source ; <see cref="EstActive"/> marque le maillon courant (au plus un par projet).
+/// Les libellés « Prénom Nom » des agents ne sont renseignés que par la chaîne d'une affectation (frise).
 /// </summary>
 public sealed record AffectationDto(
     Guid Id,
@@ -24,4 +25,6 @@ public sealed record AffectationDto(
     Guid? ReponduParId,
     DateTimeOffset? DateReponse,
     string? MotifReponse,
-    bool EstActive);
+    bool EstActive,
+    string? AffecteParLibelle = null,
+    string? ReponduParLibelle = null);

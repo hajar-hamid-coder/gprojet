@@ -238,3 +238,18 @@ dialog[open], [role="dialog"] { animation: fadeIn 0.25s ease backwards; }
 .onglet-panneau:focus-visible, .onglet:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 @media (prefers-reduced-motion: reduce) { .onglet { transition: none; } }
 .page-header > .toolbar-btn { margin-inline-start: auto; }
+
+/* ── AFFECTATION (P5-T08) : frise verticale de la chaine, actions ── */
+.frise { list-style: none; margin: 16px 0 0; padding: 0; }
+.frise-etape { position: relative; display: flex; gap: 12px; padding-bottom: 18px; }
+.frise-etape:not(:last-child)::before { content: ""; position: absolute; inset-inline-start: 13px; top: 28px; bottom: 0; width: 2px; background: var(--border-strong); }
+.frise-pastille { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg-muted); color: var(--text-secondary); font-size: 12px; }
+.frise-etape.active .frise-pastille { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.frise-contenu { flex: 1; min-width: 0; font-size: 13px; }
+.frise-titre { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.frise-fleche { color: var(--text-secondary); font-size: 11px; }
+.frise-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+.frise-texte { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; overflow-wrap: anywhere; }
+.frise-etiquette { font-weight: 600; color: var(--text-secondary); margin-inline-end: 4px; }
+.actions-affectation { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.actions-affectation:empty { display: none; }

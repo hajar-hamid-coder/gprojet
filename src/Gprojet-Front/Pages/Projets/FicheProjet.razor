@@ -2,6 +2,7 @@
 @using System.Globalization
 @using Gprojet.Backend.Contracts.Projets
 @using Gprojet.Front.Api
+@using Gprojet.Front.Components
 @using Gprojet.Front.Models.Projets
 @using Gprojet.Front.Services
 @using Microsoft.JSInterop
@@ -208,6 +209,25 @@ else
                         </table>
                     }
                 }
+                @if (_onglet == Onglet.Affectation)
+                {
+                    <ActionsAffectation ProjetId="ProjetId" SourceAffecter="SourceAffecter" OnChange="RechargerAffectationAsync" />
+                    @if (_affectations!.Count == 0)
+                    {
+                        <div class="empty-state"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><p class="title">@T["FpAffectationVide"]</p></div>
+                    }
+                    else
+                    {
+                        <FriseAffectations Affectations="_affectations">
+                            <Actions Context="a">
+                                @if (a is { EstActive: true, Statut: StatutDAffectation.EnAttente })
+                                {
+                                    <ActionsAffectation ProjetId="ProjetId" EnAttente="a" OnChange="RechargerAffectationAsync" />
+                                }
+                            </Actions>
+                        </FriseAffectations>
+                    }
+                }
                 @if (_onglet == Onglet.Historique)
                 {
                     @if (_historique!.Count == 0)
@@ -252,7 +272,7 @@ else
 @code {
     private enum Etat { Chargement, Erreur, Pret }
 
-    private enum Onglet { Synthese, Phases, Equipe, Jalons, Raid, Historique }
+    private enum Onglet { Synthese, Phases, Equipe, Jalons, Raid, Affectation, Historique }
 
     private Etat _etat = Etat.Chargement;
     private Onglet _onglet;
@@ -264,6 +284,7 @@ else
     private IReadOnlyList<MembreProjetDto>? _membres;
     private IReadOnlyList<JalonDto>? _jalons;
     private IReadOnlyList<ElementRaidDto>? _raid;
+    private IReadOnlyList<AffectationDto>? _affectations;
     private IReadOnlyList<HistoriqueProjetDto>? _historique;
     private Dictionary<Guid, string> _libellesTypes = [];
     private Dictionary<Guid, string> _libellesEntites = [];
@@ -275,6 +296,7 @@ else
         Onglet.Equipe => _membres is null,
         Onglet.Jalons => _jalons is null,
         Onglet.Raid => _raid is null,
+        Onglet.Affectation => _affectations is null,
         Onglet.Historique => _historique is null,
         _ => false,
     };
@@ -306,6 +328,7 @@ else
         _membres = null;
         _jalons = null;
         _raid = null;
+        _affectations = null;
         _historique = null;
         _erreurOnglet = null;
         try
@@ -330,6 +353,27 @@ else
         }
     }
 
+    // Entité qui détient le projet quand il peut être affecté (EN_AFFECTATION sans affectation en attente) ; sinon null.
+    private Guid? SourceAffecter =>
+        _projet is { Statut: StatutDeProjet.EnAffectation } p && _affectations!.All(a => a.Statut != StatutDAffectation.EnAttente)
+            ? p.EntitePorteuseId ?? p.EntiteCreatriceId
+            : null;
+
+    // Après une action d'affectation : projet, chaîne et historique sont relus, l'onglet reste affiché.
+    private async Task RechargerAffectationAsync()
+    {
+        _historique = null;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            _affectations = await Projets.ListerAffectationsAsync(ProjetId);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreurOnglet = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+        }
+    }
+
     private async Task ActiverAsync(Onglet o)
     {
         _onglet = o;
@@ -346,6 +390,9 @@ else
                     break;
                 case Onglet.Raid when _raid is null:
                     _raid = await Projets.ListerRaidAsync(ProjetId);
+                    break;
+                case Onglet.Affectation when _affectations is null:
+                    _affectations = await Projets.ListerAffectationsAsync(ProjetId);
                     break;
                 case Onglet.Historique when _historique is null:
                     _historique = await Projets.ListerHistoriqueAsync(ProjetId);

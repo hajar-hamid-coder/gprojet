@@ -19,6 +19,8 @@ public static partial class ProjetMapper
     public static partial PhaseProjetDto VersDto(Phase phase);
 
     /// <summary>Exige les navigations EntiteSource et EntiteCible chargées (libellés aplatis).</summary>
+    [MapperIgnoreTarget(nameof(AffectationDto.AffecteParLibelle))] // renseigné par l'orchestrateur
+    [MapperIgnoreTarget(nameof(AffectationDto.ReponduParLibelle))]
     public static partial AffectationDto VersDto(AffectationProjet affectation);
 
     [MapProperty(nameof(MembreProjet.VersionLigne), nameof(MembreProjetDto.Version))]

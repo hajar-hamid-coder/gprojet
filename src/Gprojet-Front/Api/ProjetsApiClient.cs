@@ -38,6 +38,27 @@ public sealed class ProjetsApiClient(HttpClient http) : ApiClientBase(http)
 
     public Task<ProjetDto?> CreerAsync(CreerProjetDto dto, CancellationToken ct = default) => PostAsync<ProjetDto>(Racine, dto, ct);
 
+    public async Task<FileAffectationDto> ObtenirFileAffectationAsync(CancellationToken ct = default) =>
+        await GetAsync<FileAffectationDto>($"{Racine}/a-affecter", ct) ?? new FileAffectationDto([], []);
+
+    public async Task<IReadOnlyList<AffectationDto>> ListerAffectationsAsync(Guid id, CancellationToken ct = default) =>
+        await GetAsync<List<AffectationDto>>($"{Racine}/{id}/affectations", ct) ?? [];
+
+    public Task<AffectationDto?> AffecterAsync(Guid id, AffecterProjetDto dto, CancellationToken ct = default) =>
+        PostAsync<AffectationDto>($"{Racine}/{id}/affectations", dto, ct);
+
+    public Task<AffectationDto?> AccepterAsync(Guid id, Guid affectationId, CancellationToken ct = default) =>
+        PostAsync<AffectationDto>($"{Racine}/{id}/affectations/{affectationId}/acceptation", null, ct);
+
+    public Task<AffectationDto?> RenvoyerAsync(Guid id, Guid affectationId, RenvoyerAffectationDto dto, CancellationToken ct = default) =>
+        PostAsync<AffectationDto>($"{Racine}/{id}/affectations/{affectationId}/renvoi", dto, ct);
+
+    public Task<AffectationDto?> AnnulerAsync(Guid id, Guid affectationId, CancellationToken ct = default) =>
+        PostAsync<AffectationDto>($"{Racine}/{id}/affectations/{affectationId}/annulation", null, ct);
+
+    public Task<AffectationDto?> ReaffecterAsync(Guid id, Guid affectationId, ReaffecterProjetDto dto, CancellationToken ct = default) =>
+        PostAsync<AffectationDto>($"{Racine}/{id}/affectations/{affectationId}/reaffectation", dto, ct);
+
     public async Task<IReadOnlyList<MembreProjetDto>> ListerMembresAsync(Guid id, CancellationToken ct = default) =>
         await GetAsync<List<MembreProjetDto>>($"{Racine}/{id}/membres", ct) ?? [];
 

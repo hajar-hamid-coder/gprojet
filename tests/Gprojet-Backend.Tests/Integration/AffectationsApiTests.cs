@@ -139,6 +139,50 @@ public sealed class AffectationsApiTests(PgTestFixture pg) : IAsyncLifetime
     private async Task<string?> ActivesAsync(Guid projet) =>
         await ScalarAsync($"SELECT count(*) FROM projet.affectation_projet WHERE projet_id = '{projet}' AND est_active");
 
+    private async Task<FileAffectationDto> FileAsync(WebApplicationFactory<Program> f, string agent) =>
+        (await Client(f, agent).GetFromJsonAsync<FileAffectationDto>("/api/projets/a-affecter"))!;
+
+    [Fact]
+    public async Task File_d_affectation_chaque_chef_voit_sa_file_et_rien_hors_de_son_perimetre()
+    {
+        await using var f = Fabrique();
+        var p = await ProjetDuDirecteurAsync(f);
+        static IEnumerable<Guid> Ids(IEnumerable<ProjetAAffecterDto> l) => l.Select(x => x.Projet.Id);
+
+        var file = await FileAsync(f, "dir");
+        Ids(file.AAffecter).Should().Contain(p);
+        file.AAccepter.Should().BeEmpty();
+        foreach (var sans in new[] { "chefV", "chefV2", "chefS", "simple", "delegVSans" })
+        {
+            var autre = await FileAsync(f, sans);
+            Ids(autre.AAffecter.Concat(autre.AAccepter)).Should().NotContain(p, sans);
+        }
+
+        var aff = await AffecterAsync(f, "dir", p, "V1");
+        file = await FileAsync(f, "dir");
+        Ids(file.AAffecter.Concat(file.AAccepter)).Should().NotContain(p, "affectation en attente : plus à affecter");
+        foreach (var avecDroit in new[] { "chefV", "delegV" })
+        {
+            file = await FileAsync(f, avecDroit);
+            var a = file.AAccepter.Single(x => x.Projet.Id == p);
+            a.Affectation!.Id.Should().Be(aff.Id);
+            a.Affectation.EntiteCibleLibelle.Should().Be("E V1");
+            Ids(file.AAffecter).Should().NotContain(p, avecDroit);
+        }
+
+        foreach (var sans in new[] { "chefV2", "chefS", "delegVSans" })
+        {
+            var autre = await FileAsync(f, sans);
+            Ids(autre.AAffecter.Concat(autre.AAccepter)).Should().NotContain(p, sans);
+        }
+
+        await AccepterAsync(f, "chefV", p, aff.Id);
+        file = await FileAsync(f, "chefV");
+        Ids(file.AAffecter).Should().Contain(p);
+        Ids(file.AAccepter).Should().NotContain(p);
+        Ids((await FileAsync(f, "dir")).AAffecter).Should().NotContain(p);
+    }
+
     [Fact]
     public async Task Scenario_complet_directeur_division_service_le_chemin_final_est_celui_du_service()
     {

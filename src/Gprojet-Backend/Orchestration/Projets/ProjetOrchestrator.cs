@@ -46,6 +46,23 @@ public sealed class ProjetOrchestrator(
     public async Task<IReadOnlyList<EntiteCreationDto>> ListerEntitesCreationAsync(CancellationToken ct = default) =>
         [.. (await droits.EntitesAutoriseesAsync(utilisateur.Id, DroitDelegable.CreerProjet, horloge.Aujourdhui, ct)).Select(ProjetMapper.VersCreation)];
 
+    /// <summary>File d'affectation de l'utilisateur courant : droit d'affecter sur l'entité cible (à accepter) ou détentrice (à affecter), dans son périmètre.</summary>
+    public async Task<FileAffectationDto> ListerFileAffectationAsync(CancellationToken ct = default)
+    {
+        var entites = (await droits.EntitesAutoriseesAsync(utilisateur.Id, DroitDelegable.Affecter, horloge.Aujourdhui, ct)).Select(e => e.Id).ToArray();
+        if (entites.Length == 0)
+        {
+            return new FileAffectationDto([], []);
+        }
+
+        var visibles = await perimetre.ObtenirAsync(ct);
+        var aAccepter = await projets.ListerAAccepterAsync(visibles, entites, ct);
+        var aAffecter = await projets.ListerAAffecterAsync(visibles, entites, ct);
+        return new FileAffectationDto(
+            [.. aAccepter.Select(p => new ProjetAAffecterDto(ProjetMapper.VersResume(p), ProjetMapper.VersDto(p.AffectationProjets.Single())))],
+            [.. aAffecter.Select(p => new ProjetAAffecterDto(ProjetMapper.VersResume(p), null))]);
+    }
+
     public async Task<ProjetDto> ObtenirAsync(Guid id, CancellationToken ct = default) =>
         ProjetMapper.VersDto(await projets.ObtenirAsync(id, await perimetre.ObtenirAsync(ct), ct)
                              ?? throw new IntrouvableException("Projet introuvable."));

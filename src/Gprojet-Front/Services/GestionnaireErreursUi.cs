@@ -29,6 +29,10 @@ public sealed partial class GestionnaireErreursUi(NotificationUiService notifica
     [LoggerMessage(Level = LogLevel.Error, Message = "Erreur inattendue")]
     private partial void JournaliserInattendue(Exception e);
 
+    /// <summary>Message d'un dialogue : le détail ProblemDetails pour 400 (sans liste d'erreurs), 403, 409 et 422, sinon <see cref="Message"/>.</summary>
+    public string Detail(Exception e) =>
+        e is ApiException { Statut: 400 or 403 or 409 or 422 } a && a.Erreurs.Count == 0 && !string.IsNullOrWhiteSpace(a.Detail) ? a.Detail : Message(e);
+
     public string Message(Exception e) => e switch
     {
         ApiException { Statut: 400 } a => a.Erreurs.Count > 0

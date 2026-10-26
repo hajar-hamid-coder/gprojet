@@ -11,6 +11,10 @@ public static class Politiques
         options.AddPolicy(RolesApplication.PolitiquePortefeuilleDirection, p => p.RequireRole(RolesApplication.Directeur));
         options.AddPolicy(RolesApplication.PolitiqueAdministration,
             p => p.RequireRole(RolesApplication.Directeur, RolesApplication.ResponsableEntite));
+        options.AddPolicy(RolesApplication.PolitiquePeutAffecter,
+            p => p.RequireRole(RolesApplication.DroitAffecterDivision, RolesApplication.DroitAffecterService));
+        options.AddPolicy(RolesApplication.PolitiquePeutRepondreAffectation,
+            p => p.RequireRole(RolesApplication.DroitAffecterService, RolesApplication.DroitGererEquipe));
         options.AddPolicy(RolesApplication.PolitiquePeutCreerProjet, p => p.RequireRole(RolesApplication.DroitCreerProjet));
     }
 }

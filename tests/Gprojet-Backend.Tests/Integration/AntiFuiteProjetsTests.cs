@@ -72,6 +72,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
     private static readonly Dictionary<string, CasEndpoint> Cas = new()
     {
         ["GET api/projets"] = new(Genre.Liste, _ => null),
+        ["GET api/projets/a-affecter"] = new(Genre.Liste, _ => null),
         ["GET api/projets/entites-creation"] = new(Genre.Creation, _ => null),
         ["POST api/projets"] = new(Genre.Creation, t => new CreerProjetDto("Interdit", t.Id("DEV"))),
         ["GET api/projets/{projetId:guid}"] = P(),

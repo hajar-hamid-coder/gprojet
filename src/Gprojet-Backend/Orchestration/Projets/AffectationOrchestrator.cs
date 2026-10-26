@@ -34,7 +34,7 @@ public sealed class AffectationOrchestrator(
             throw Introuvable();
         }
 
-        return [.. (await projets.ListerAffectationsAsync(projetId, ct)).Select(ProjetMapper.VersDto)];
+        return [.. (await projets.ListerAffectationsAsync(projetId, ct)).Select(AvecAuteurs)];
     }
 
     public async Task<AffectationDto> AffecterAsync(Guid projetId, AffecterProjetDto dto, CancellationToken ct = default)
@@ -84,8 +84,14 @@ public sealed class AffectationOrchestrator(
 
         await evenements.PublierAsync(resultat!.Evenement, ct);
         var chaine = await projets.ListerAffectationsAsync(projetId, ct);
-        return ProjetMapper.VersDto(chaine.Single(a => a.Id == resultat.Affectation.Id));
+        return AvecAuteurs(chaine.Single(a => a.Id == resultat.Affectation.Id));
     }
+
+    private static AffectationDto AvecAuteurs(AffectationProjet a) => ProjetMapper.VersDto(a) with
+    {
+        AffecteParLibelle = $"{a.AffectePar.Prenom} {a.AffectePar.Nom}",
+        ReponduParLibelle = a.ReponduPar is { } r ? $"{r.Prenom} {r.Nom}" : null,
+    };
 
     private static AffectationProjet Saisie(Guid cibleId, string? instructions, DateOnly? echeance, decimal? charge) => new()
     {

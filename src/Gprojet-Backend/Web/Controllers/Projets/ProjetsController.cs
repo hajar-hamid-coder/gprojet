@@ -24,6 +24,10 @@ public sealed class ProjetsController(ProjetOrchestrator orchestrateur) : Contro
     public async Task<ActionResult<IReadOnlyList<EntiteCreationDto>>> EntitesCreation(CancellationToken ct) =>
         Ok(await orchestrateur.ListerEntitesCreationAsync(ct));
 
+    [HttpGet("a-affecter")]
+    public async Task<ActionResult<FileAffectationDto>> AAffecter(CancellationToken ct) =>
+        Ok(await orchestrateur.ListerFileAffectationAsync(ct));
+
     [HttpGet("{projetId:guid}")]
     public async Task<ActionResult<ProjetDto>> Obtenir(Guid projetId, CancellationToken ct) =>
         Ok(await orchestrateur.ObtenirAsync(projetId, ct));

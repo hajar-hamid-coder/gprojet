@@ -15,6 +15,15 @@ public interface IProjetRepository
     /// </summary>
     Task<PageResultat<Projet>> RechercherAsync(Perimetre perimetre, StatutProjet? statut, Guid? typeProjetId, Priorite? priorite, Meteo? meteo, Guid? entiteId, PageRequete page, CancellationToken ct = default);
 
+    /// <summary>
+    /// Projets visibles dont l'affectation active en attente cible l'une des <paramref name="entites"/>, avec cette affectation
+    /// et ses entités source et cible (lecture seule), par code.
+    /// </summary>
+    Task<IReadOnlyList<Projet>> ListerAAccepterAsync(Perimetre perimetre, IReadOnlyCollection<Guid> entites, CancellationToken ct = default);
+
+    /// <summary>Projets visibles EN_AFFECTATION, détenus (porteuse, sinon créatrice) par l'une des <paramref name="entites"/>, sans affectation en attente (lecture seule), par code.</summary>
+    Task<IReadOnlyList<Projet>> ListerAAffecterAsync(Perimetre perimetre, IReadOnlyCollection<Guid> entites, CancellationToken ct = default);
+
     /// <summary>Paramètre <c>projet.prefixe_code</c> ; « PRJ » s'il est absent ou vide.</summary>
     Task<string> ObtenirPrefixeCodeAsync(CancellationToken ct = default);
 

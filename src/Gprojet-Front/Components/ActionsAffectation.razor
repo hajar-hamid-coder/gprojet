@@ -1,0 +1,157 @@
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Projets
+@using Gprojet.Front.Services
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.JSInterop
+@inject ProjetsService Projets
+@inject OrganisationService Organisation
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+@* Actions contextuelles selon le rôle et le statut ; le serveur reste l'autorité (403 / 409 affichés dans le dialogue). *@
+<div class="actions-affectation">
+    @if (EnAttente is null && SourceAffecter is not null)
+    {
+        <AuthorizeView Policy="@RolesApplication.PolitiquePeutAffecter">
+            <button type="button" id="@IdBouton(Dlg.Affecter)" class="toolbar-btn primary" @onclick="() => OuvrirAffecterAsync(Dlg.Affecter)">
+                <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> @T["AffAffecter"]
+            </button>
+        </AuthorizeView>
+    }
+    @if (EnAttente is not null)
+    {
+        <AuthorizeView Policy="@RolesApplication.PolitiquePeutRepondreAffectation">
+            <button type="button" id="@IdBouton(Dlg.Accepter)" class="toolbar-btn primary" @onclick="() => Ouvrir(Dlg.Accepter)">
+                <i class="fa-solid fa-check" aria-hidden="true"></i> @T["AffAccepter"]
+            </button>
+            <button type="button" id="@IdBouton(Dlg.Renvoyer)" class="toolbar-btn" @onclick="() => Ouvrir(Dlg.Renvoyer)">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> @T["AffRenvoyer"]
+            </button>
+        </AuthorizeView>
+        <AuthorizeView Policy="@RolesApplication.PolitiquePeutAffecter">
+            <button type="button" id="@IdBouton(Dlg.Reaffecter)" class="toolbar-btn" @onclick="() => OuvrirAffecterAsync(Dlg.Reaffecter)">
+                <i class="fa-solid fa-shuffle" aria-hidden="true"></i> @T["AffReaffecter"]
+            </button>
+            <button type="button" id="@IdBouton(Dlg.Annuler)" class="toolbar-btn" @onclick="() => Ouvrir(Dlg.Annuler)">
+                <i class="fa-solid fa-ban" aria-hidden="true"></i> @T["AffAnnuler"]
+            </button>
+        </AuthorizeView>
+    }
+</div>
+
+@if (_dialogue is Dlg.Affecter or Dlg.Reaffecter)
+{
+    <FormulaireAffectationDialogue Cibles="_cibles" Reaffectation="_dialogue == Dlg.Reaffecter" Erreur="@_erreur"
+                                   OnValide="SurAffecterAsync" OnAnnule="Fermer" />
+}
+else if (_dialogue == Dlg.Accepter)
+{
+    <DialogueConfirmation Titre="@T["AffAccepterTitre"]" Message="@T["AffAccepterMessage"]" Confirmer="@T["AffAccepter"]"
+                          Erreur="@_erreur" OnConfirme="SurAccepterAsync" OnAnnule="Fermer" />
+}
+else if (_dialogue == Dlg.Annuler)
+{
+    <DialogueConfirmation Titre="@T["AffAnnulerTitre"]" Message="@T["AffAnnulerMessage"]" Confirmer="@T["AffAnnuler"]"
+                          Erreur="@_erreur" OnConfirme="SurAnnulerAsync" OnAnnule="Fermer" />
+}
+else if (_dialogue == Dlg.Renvoyer)
+{
+    <FormulaireRenvoiDialogue Erreur="@_erreur" OnAnnule="Fermer" OnValide="SurRenvoyerAsync" />
+}
+
+@code {
+    private enum Dlg { Aucun, Affecter, Reaffecter, Accepter, Renvoyer, Annuler }
+
+    private Dlg _dialogue;
+    private Dlg _declencheur;
+    private bool _focus;
+    private string? _erreur;
+    private IReadOnlyList<EntiteOrganisationnelleDto> _cibles = [];
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    /// <summary>Affectation en attente de réponse (active), sinon null.</summary>
+    [Parameter] public AffectationDto? EnAttente { get; set; }
+
+    /// <summary>Entité qui détient le projet, si celui-ci peut être affecté (EN_AFFECTATION, sans affectation en attente), sinon null.</summary>
+    [Parameter] public Guid? SourceAffecter { get; set; }
+
+    /// <summary>Appelé après chaque action réussie, pour recharger l'écran.</summary>
+    [Parameter] public EventCallback OnChange { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (_focus)
+        {
+            _focus = false;
+            await Js.InvokeVoidAsync("gpFocus.bouton", IdBouton(_declencheur));
+        }
+    }
+
+    private string IdBouton(Dlg d) => $"aff-{ProjetId:N}-{d.ToString().ToLowerInvariant()}";
+
+    private void Ouvrir(Dlg d)
+    {
+        _erreur = null;
+        _declencheur = d;
+        _dialogue = d;
+    }
+
+    private void Fermer()
+    {
+        _dialogue = Dlg.Aucun;
+        _focus = true; // le focus revient au bouton déclencheur
+    }
+
+    // Cibles = sous-entités directes actives (division ou service) de l'entité qui affecte, hors la cible actuelle en réaffectation.
+    private async Task OuvrirAffecterAsync(Dlg d)
+    {
+        var source = d == Dlg.Reaffecter ? EnAttente!.EntiteSourceId : SourceAffecter!.Value;
+        try
+        {
+            _cibles = [.. (await Organisation.ListerAsync())
+                .Where(e => e.ParentId == source && e.Actif && e.Niveau != NiveauOrganigramme.Direction && e.Id != EnAttente?.EntiteCibleId)
+                .OrderBy(e => e.Libelle)];
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+            return;
+        }
+
+        Ouvrir(d);
+    }
+
+    private Task SurAccepterAsync() => ExecuterAsync(() => Projets.AccepterAsync(ProjetId, EnAttente!.Id), "AffAccepteeOk");
+
+    private Task SurAnnulerAsync() => ExecuterAsync(() => Projets.AnnulerAsync(ProjetId, EnAttente!.Id), "AffAnnuleeOk");
+
+    private Task SurRenvoyerAsync(string motif) => ExecuterAsync(() => Projets.RenvoyerAsync(ProjetId, EnAttente!.Id, motif), "AffRenvoyeeOk");
+
+    private Task SurAffecterAsync(FormulaireAffectation f) => _dialogue == Dlg.Reaffecter
+        ? ExecuterAsync(() => Projets.ReaffecterAsync(ProjetId, EnAttente!.Id, f), "AffReaffecteeOk")
+        : ExecuterAsync(() => Projets.AffecterAsync(ProjetId, f), "AffAffecteeOk");
+
+    private async Task ExecuterAsync(Func<Task> action, string succes)
+    {
+        _erreur = null;
+        try
+        {
+            await action();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreur = Erreurs.Detail(e);
+            return;
+        }
+
+        _dialogue = Dlg.Aucun;
+        Notifications.Succes(T[succes]);
+        await OnChange.InvokeAsync();
+    }
+}

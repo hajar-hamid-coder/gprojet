@@ -36,6 +36,22 @@ internal sealed class ProjetRepository(GpDbContext db) : RepositoryBase<Projet>(
         return new PageResultat<Projet>(elements, total, page.Page, page.Taille);
     }
 
+    public async Task<IReadOnlyList<Projet>> ListerAAccepterAsync(Perimetre perimetre, IReadOnlyCollection<Guid> entites, CancellationToken ct = default) =>
+        await Db.Set<Projet>().AsNoTracking().DansPerimetre(perimetre)
+            .Where(p => p.AffectationProjets.Any(a => a.EstActive && a.Statut == StatutAffectation.EnAttente && entites.Contains(a.EntiteCibleId)))
+            .Include(p => p.AffectationProjets.Where(a => a.EstActive && a.Statut == StatutAffectation.EnAttente)).ThenInclude(a => a.EntiteSource)
+            .Include(p => p.AffectationProjets.Where(a => a.EstActive && a.Statut == StatutAffectation.EnAttente)).ThenInclude(a => a.EntiteCible)
+            .OrderBy(p => p.Code).ThenBy(p => p.Id)
+            .ToListAsync(ct);
+
+    public async Task<IReadOnlyList<Projet>> ListerAAffecterAsync(Perimetre perimetre, IReadOnlyCollection<Guid> entites, CancellationToken ct = default) =>
+        await Db.Set<Projet>().AsNoTracking().DansPerimetre(perimetre)
+            .Where(p => p.Statut == StatutProjet.EnAffectation
+                && entites.Contains(p.EntitePorteuseId ?? p.EntiteCreatriceId)
+                && !p.AffectationProjets.Any(a => a.Statut == StatutAffectation.EnAttente))
+            .OrderBy(p => p.Code).ThenBy(p => p.Id)
+            .ToListAsync(ct);
+
     public async Task<string> ObtenirPrefixeCodeAsync(CancellationToken ct = default)
     {
         var valeur = await Db.Set<Parametre>().AsNoTracking().Where(p => p.Cle == "projet.prefixe_code").Select(p => p.Valeur).FirstOrDefaultAsync(ct);
@@ -67,6 +83,8 @@ internal sealed class ProjetRepository(GpDbContext db) : RepositoryBase<Projet>(
         await Db.Set<AffectationProjet>().AsNoTracking()
             .Include(a => a.EntiteSource)
             .Include(a => a.EntiteCible)
+            .Include(a => a.AffectePar)
+            .Include(a => a.ReponduPar)
             .Where(a => a.ProjetId == projetId)
             .OrderBy(a => a.DateAffectation).ThenBy(a => a.Id)
             .ToListAsync(ct);

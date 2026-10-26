@@ -309,8 +309,8 @@ public sealed class ProjetsTests : BunitContext
 
         cut.WaitForElement("[role=tablist]");
         var onglets = cut.FindAll("[role=tab]");
-        onglets.Should().HaveCount(6);
-        onglets.Select(o => o.GetAttribute("aria-selected")).Should().Equal("true", "false", "false", "false", "false", "false");
+        onglets.Should().HaveCount(7);
+        onglets.Select(o => o.GetAttribute("aria-selected")).Should().Equal("true", "false", "false", "false", "false", "false", "false");
         cut.Find("[role=tabpanel]").GetAttribute("aria-labelledby").Should().Be(onglets[0].Id);
         cut.Markup.Should().Contain("Une description");
         _requetes.Should().NotContain(r => r.Url.EndsWith("/membres", StringComparison.Ordinal));

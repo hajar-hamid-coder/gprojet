@@ -411,4 +411,47 @@
   <data name="FpColAvant" xml:space="preserve"><value>Before</value></data>
   <data name="FpColApres" xml:space="preserve"><value>After</value></data>
   <data name="FpColAuteur" xml:space="preserve"><value>Author</value></data>
+  <data name="NavAAffecter" xml:space="preserve"><value>Projects to assign</value></data>
+  <data name="FpOngletAffectation" xml:space="preserve"><value>Assignment</value></data>
+  <data name="FpAffectationVide" xml:space="preserve"><value>This project has not been assigned yet.</value></data>
+  <data name="AffTitre" xml:space="preserve"><value>Projects to assign</value></data>
+  <data name="AffSousTitre" xml:space="preserve"><value>Projects to accept or assign within your scope</value></data>
+  <data name="AffErreur" xml:space="preserve"><value>Unable to load the assignment queue.</value></data>
+  <data name="AffAAccepter" xml:space="preserve"><value>To accept</value></data>
+  <data name="AffAAccepterVide" xml:space="preserve"><value>No project awaiting your answer.</value></data>
+  <data name="AffAAffecter" xml:space="preserve"><value>To assign</value></data>
+  <data name="AffAAffecterVide" xml:space="preserve"><value>No project to assign.</value></data>
+  <data name="AffDe" xml:space="preserve"><value>Proposed by</value></data>
+  <data name="AffEcheance" xml:space="preserve"><value>Desired deadline</value></data>
+  <data name="AffCharge" xml:space="preserve"><value>Planned workload (man-days)</value></data>
+  <data name="AffAffecter" xml:space="preserve"><value>Assign</value></data>
+  <data name="AffAffecterTitre" xml:space="preserve"><value>Assign the project</value></data>
+  <data name="AffReaffecter" xml:space="preserve"><value>Reassign</value></data>
+  <data name="AffReaffecterTitre" xml:space="preserve"><value>Reassign the project</value></data>
+  <data name="AffAccepter" xml:space="preserve"><value>Accept</value></data>
+  <data name="AffAccepterTitre" xml:space="preserve"><value>Accept the assignment</value></data>
+  <data name="AffAccepterMessage" xml:space="preserve"><value>Your unit takes over this project. Confirm acceptance?</value></data>
+  <data name="AffRenvoyer" xml:space="preserve"><value>Send back</value></data>
+  <data name="AffRenvoyerTitre" xml:space="preserve"><value>Send the assignment back</value></data>
+  <data name="AffRenvoyerAide" xml:space="preserve"><value>The project returns to the issuing unit. A reason is required.</value></data>
+  <data name="AffAnnuler" xml:space="preserve"><value>Cancel assignment</value></data>
+  <data name="AffAnnulerTitre" xml:space="preserve"><value>Cancel the assignment</value></data>
+  <data name="AffAnnulerMessage" xml:space="preserve"><value>The pending assignment will be cancelled and the project will return to you. Confirm?</value></data>
+  <data name="AffCible" xml:space="preserve"><value>Target unit</value></data>
+  <data name="AffChoisirCible" xml:space="preserve"><value>Choose a unit</value></data>
+  <data name="AffAucuneCible" xml:space="preserve"><value>No active sub-unit available.</value></data>
+  <data name="AffMotif" xml:space="preserve"><value>Reason</value></data>
+  <data name="AffInstructions" xml:space="preserve"><value>Instructions</value></data>
+  <data name="AffFrise" xml:space="preserve"><value>Assignment chain, oldest to newest</value></data>
+  <data name="AffPar" xml:space="preserve"><value>By</value></data>
+  <data name="AffRepondu" xml:space="preserve"><value>Answered by</value></data>
+  <data name="AffStatutEnAttente" xml:space="preserve"><value>Pending</value></data>
+  <data name="AffStatutAcceptee" xml:space="preserve"><value>Accepted</value></data>
+  <data name="AffStatutRenvoyee" xml:space="preserve"><value>Sent back</value></data>
+  <data name="AffStatutAnnulee" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="AffAccepteeOk" xml:space="preserve"><value>Assignment accepted.</value></data>
+  <data name="AffRenvoyeeOk" xml:space="preserve"><value>Assignment sent back.</value></data>
+  <data name="AffAnnuleeOk" xml:space="preserve"><value>Assignment cancelled.</value></data>
+  <data name="AffAffecteeOk" xml:space="preserve"><value>Project assigned.</value></data>
+  <data name="AffReaffecteeOk" xml:space="preserve"><value>Project reassigned.</value></data>
 </root>

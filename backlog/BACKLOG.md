@@ -367,7 +367,7 @@ _Mis à jour le 2026-10-26 13:53 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests bUnit : le bouton « Nouveau projet » est absent pour un agent ; l'assistant valide chaque étape avant la suivante.
 
 ### P5-T08 · Pages d'affectation
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P5-T07
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P5-T07
 
 **Explication** : file « Projets à affecter » par chef, dialogues affecter / accepter / renvoyer, frise de la chaîne d'affectation.
 **Test de validation** : tests bUnit : le renvoi exige un motif ; la frise affiche les étapes dans l'ordre chronologique.

@@ -578,3 +578,17 @@
 **Hypothèse retenue par défaut** : Historique = lignes de commun.historique dont la cible est le projet lui-même (pas ses phases, membres, jalons, RAID), 200 dernières au plus, sans pagination. Libellé d'agent ajouté seulement aux membres (AgentLibelle) ; chef de projet visible dans l'onglet Équipe, responsables RAID par id jusqu'à P5-T09. Étape Entité de l'assistant pilotée par GET api/projets/entites-creation (affichée à partir de 2 entités).
 **Impact si l'hypothèse est fausse** : Portée de l'historique et lisibilité de la fiche ; à élargir si besoin.
 **Réponse utilisateur** : _en attente_
+
+### H-083 · P5-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 13:53
+**Question** : Que contient la file « Projets à affecter » d'un chef, et où se placent les dialogues ?
+**Hypothèse retenue par défaut** : Nouvel endpoint GET api/projets/a-affecter (filtré par le périmètre, ajouté à la table anti-fuite) renvoyant deux groupes pour l'utilisateur courant : « À accepter » = projets dont une affectation active EN_ATTENTE cible une entité au nom de laquelle il a le droit Affecter (dirigée ou déléguée) ; « À affecter » = projets EN_AFFECTATION détenus par une telle entité sans affectation en attente. Page /projets/a-affecter (lien de menu pour les rôles DROIT_AFFECTER_*/DROIT_GERER_EQUIPE). Dialogues affecter (cible parmi les sous-entités directes actives de l'entité détentrice, instructions, échéance, charge), accepter, renvoyer (motif obligatoire), et réaffecter/annuler depuis l'onglet Affectation de la fiche projet, qui affiche la frise de la chaîne d'affectation en ordre chronologique.
+**Impact si l'hypothèse est fausse** : API et parcours de la file d'affectation.
+**Réponse utilisateur** : _en attente_
+
+### H-084 · P5-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 15:14
+**Question** : Quelles actions d'affectation l'interface expose-t-elle, et avec quels libellés ?
+**Hypothèse retenue par défaut** : AffectationDto expose AffecteParLibelle et ReponduParLibelle pour la frise. L'interface ne propose Réaffecter et Annuler que sur l'affectation EN_ATTENTE (le serveur accepte aussi la réaffectation d'une affectation acceptée, non exposée). Les motifs obligatoires sont signalés par un message de validation, sans bouton désactivé.
+**Impact si l'hypothèse est fausse** : Parcours de réaffectation après acceptation à ajouter si besoin.
+**Réponse utilisateur** : _en attente_

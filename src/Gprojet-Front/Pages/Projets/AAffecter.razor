@@ -1,0 +1,125 @@
+@page "/projets/a-affecter"
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Projets
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["AffTitre"]</PageTitle>
+<div class="page-header">
+    <h1>@T["AffTitre"]</h1>
+    <span class="subtitle">@T["AffSousTitre"]</span>
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _file is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["AffErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <section class="card-container animate-in" aria-labelledby="aff-h-accepter">
+        <div class="card-header"><h2 id="aff-h-accepter">@T["AffAAccepter"] (@_file.AAccepter.Count)</h2></div>
+        @if (_file.AAccepter.Count == 0)
+        {
+            <div class="empty-state"><i class="fa-solid fa-inbox" aria-hidden="true"></i><p class="title">@T["AffAAccepterVide"]</p></div>
+        }
+        else
+        {
+            <table class="table-gp">
+                <caption class="sr-only">@T["AffAAccepter"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["PfColCode"]</th>
+                        <th scope="col">@T["PfColIntitule"]</th>
+                        <th scope="col">@T["AffDe"]</th>
+                        <th scope="col">@T["AffEcheance"]</th>
+                        <th scope="col">@T["AffCharge"]</th>
+                        <th scope="col">@T["FpColAction"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var l in _file.AAccepter)
+                    {
+                        <tr @key="l.Projet.Id">
+                            <td>@l.Projet.Code</td>
+                            <th scope="row"><a href="projets/@l.Projet.Id">@l.Projet.Intitule</a></th>
+                            <td>@l.Affectation?.EntiteSourceLibelle</td>
+                            <td>@(l.Affectation?.EcheanceSouhaitee?.ToString("d") ?? "-")</td>
+                            <td>@(l.Affectation?.ChargePrevueJh?.ToString("0.##") ?? "-")</td>
+                            <td><ActionsAffectation ProjetId="l.Projet.Id" EnAttente="l.Affectation" OnChange="ChargerAsync" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+
+    <section class="card-container animate-in" aria-labelledby="aff-h-affecter">
+        <div class="card-header"><h2 id="aff-h-affecter">@T["AffAAffecter"] (@_file.AAffecter.Count)</h2></div>
+        @if (_file.AAffecter.Count == 0)
+        {
+            <div class="empty-state"><i class="fa-solid fa-inbox" aria-hidden="true"></i><p class="title">@T["AffAAffecterVide"]</p></div>
+        }
+        else
+        {
+            <table class="table-gp">
+                <caption class="sr-only">@T["AffAAffecter"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["PfColCode"]</th>
+                        <th scope="col">@T["PfColIntitule"]</th>
+                        <th scope="col">@T["PfPriorite"]</th>
+                        <th scope="col">@T["FpColAction"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var l in _file.AAffecter)
+                    {
+                        <tr @key="l.Projet.Id">
+                            <td>@l.Projet.Code</td>
+                            <th scope="row"><a href="projets/@l.Projet.Id">@l.Projet.Intitule</a></th>
+                            <td>@T["PjPriorite" + l.Projet.Priorite]</td>
+                            <td><ActionsAffectation ProjetId="l.Projet.Id" SourceAffecter="l.Projet.EntitePorteuseId ?? l.Projet.EntiteCreatriceId" OnChange="ChargerAsync" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private FileAffectationDto? _file;
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        try
+        {
+            _file = await Projets.ObtenirFileAffectationAsync();
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+}

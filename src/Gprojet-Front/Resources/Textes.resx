@@ -411,4 +411,47 @@
   <data name="FpColAvant" xml:space="preserve"><value>Avant</value></data>
   <data name="FpColApres" xml:space="preserve"><value>Après</value></data>
   <data name="FpColAuteur" xml:space="preserve"><value>Auteur</value></data>
+  <data name="NavAAffecter" xml:space="preserve"><value>Projets à affecter</value></data>
+  <data name="FpOngletAffectation" xml:space="preserve"><value>Affectation</value></data>
+  <data name="FpAffectationVide" xml:space="preserve"><value>Ce projet n'a pas encore été affecté.</value></data>
+  <data name="AffTitre" xml:space="preserve"><value>Projets à affecter</value></data>
+  <data name="AffSousTitre" xml:space="preserve"><value>Projets à accepter ou à affecter dans votre périmètre</value></data>
+  <data name="AffErreur" xml:space="preserve"><value>Impossible de charger la file d'affectation.</value></data>
+  <data name="AffAAccepter" xml:space="preserve"><value>À accepter</value></data>
+  <data name="AffAAccepterVide" xml:space="preserve"><value>Aucun projet en attente de votre réponse.</value></data>
+  <data name="AffAAffecter" xml:space="preserve"><value>À affecter</value></data>
+  <data name="AffAAffecterVide" xml:space="preserve"><value>Aucun projet à affecter.</value></data>
+  <data name="AffDe" xml:space="preserve"><value>Proposé par</value></data>
+  <data name="AffEcheance" xml:space="preserve"><value>Échéance souhaitée</value></data>
+  <data name="AffCharge" xml:space="preserve"><value>Charge prévue (j-h)</value></data>
+  <data name="AffAffecter" xml:space="preserve"><value>Affecter</value></data>
+  <data name="AffAffecterTitre" xml:space="preserve"><value>Affecter le projet</value></data>
+  <data name="AffReaffecter" xml:space="preserve"><value>Réaffecter</value></data>
+  <data name="AffReaffecterTitre" xml:space="preserve"><value>Réaffecter le projet</value></data>
+  <data name="AffAccepter" xml:space="preserve"><value>Accepter</value></data>
+  <data name="AffAccepterTitre" xml:space="preserve"><value>Accepter l'affectation</value></data>
+  <data name="AffAccepterMessage" xml:space="preserve"><value>Votre entité prend en charge ce projet. Confirmer l'acceptation ?</value></data>
+  <data name="AffRenvoyer" xml:space="preserve"><value>Renvoyer</value></data>
+  <data name="AffRenvoyerTitre" xml:space="preserve"><value>Renvoyer l'affectation</value></data>
+  <data name="AffRenvoyerAide" xml:space="preserve"><value>Le projet retourne à l'entité émettrice. Un motif est obligatoire.</value></data>
+  <data name="AffAnnuler" xml:space="preserve"><value>Annuler l'affectation</value></data>
+  <data name="AffAnnulerTitre" xml:space="preserve"><value>Annuler l'affectation</value></data>
+  <data name="AffAnnulerMessage" xml:space="preserve"><value>L'affectation en attente sera annulée et le projet vous reviendra. Confirmer ?</value></data>
+  <data name="AffCible" xml:space="preserve"><value>Entité cible</value></data>
+  <data name="AffChoisirCible" xml:space="preserve"><value>Choisir une entité</value></data>
+  <data name="AffAucuneCible" xml:space="preserve"><value>Aucune sous-entité active disponible.</value></data>
+  <data name="AffMotif" xml:space="preserve"><value>Motif</value></data>
+  <data name="AffInstructions" xml:space="preserve"><value>Instructions</value></data>
+  <data name="AffFrise" xml:space="preserve"><value>Chaîne d'affectation, de la plus ancienne à la plus récente</value></data>
+  <data name="AffPar" xml:space="preserve"><value>Par</value></data>
+  <data name="AffRepondu" xml:space="preserve"><value>Réponse de</value></data>
+  <data name="AffStatutEnAttente" xml:space="preserve"><value>En attente</value></data>
+  <data name="AffStatutAcceptee" xml:space="preserve"><value>Acceptée</value></data>
+  <data name="AffStatutRenvoyee" xml:space="preserve"><value>Renvoyée</value></data>
+  <data name="AffStatutAnnulee" xml:space="preserve"><value>Annulée</value></data>
+  <data name="AffAccepteeOk" xml:space="preserve"><value>Affectation acceptée.</value></data>
+  <data name="AffRenvoyeeOk" xml:space="preserve"><value>Affectation renvoyée.</value></data>
+  <data name="AffAnnuleeOk" xml:space="preserve"><value>Affectation annulée.</value></data>
+  <data name="AffAffecteeOk" xml:space="preserve"><value>Projet affecté.</value></data>
+  <data name="AffReaffecteeOk" xml:space="preserve"><value>Projet réaffecté.</value></data>
 </root>

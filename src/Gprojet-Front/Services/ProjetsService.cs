@@ -34,6 +34,49 @@ public sealed class ProjetsService(ProjetsApiClient api, ChargementService charg
         return await api.CreerAsync(f.VersDto(), ct);
     }
 
+    public async Task<FileAffectationDto> ObtenirFileAffectationAsync(CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.ObtenirFileAffectationAsync(ct);
+    }
+
+    /// <summary>Chaîne d'affectation en ordre chronologique (date d'affectation, puis date de réponse), quel que soit l'ordre de l'API.</summary>
+    public async Task<IReadOnlyList<AffectationDto>> ListerAffectationsAsync(Guid id, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return [.. (await api.ListerAffectationsAsync(id, ct)).OrderBy(a => a.DateAffectation).ThenBy(a => a.DateReponse ?? DateTimeOffset.MaxValue)];
+    }
+
+    public async Task AffecterAsync(Guid id, FormulaireAffectation f, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        await api.AffecterAsync(id, f.VersAffecter(), ct);
+    }
+
+    public async Task AccepterAsync(Guid id, Guid affectationId, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        await api.AccepterAsync(id, affectationId, ct);
+    }
+
+    public async Task RenvoyerAsync(Guid id, Guid affectationId, string motif, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        await api.RenvoyerAsync(id, affectationId, new RenvoyerAffectationDto(motif.Trim()), ct);
+    }
+
+    public async Task AnnulerAsync(Guid id, Guid affectationId, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        await api.AnnulerAsync(id, affectationId, ct);
+    }
+
+    public async Task ReaffecterAsync(Guid id, Guid affectationId, FormulaireAffectation f, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        await api.ReaffecterAsync(id, affectationId, f.VersReaffecter(), ct);
+    }
+
     public async Task<IReadOnlyList<MembreProjetDto>> ListerMembresAsync(Guid id, CancellationToken ct = default)
     {
         using var _ = chargement.Demarrer();

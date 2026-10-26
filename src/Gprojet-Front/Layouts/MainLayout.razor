@@ -18,6 +18,9 @@
             <div class="nav-section-label">@T["SectionTravail"]</div>
             <NavigationItem Href="taches" Icone="fa-list-check" Libelle="@T["NavTaches"]" />
             <NavigationItem Href="projets" Icone="fa-diagram-project" Libelle="@T["NavProjets"]" />
+            <AuthorizeView Roles="@RolesAffectation">
+                <NavigationItem Href="projets/a-affecter" Icone="fa-share-nodes" Libelle="@T["NavAAffecter"]" />
+            </AuthorizeView>
             <NavigationItem Href="temps" Icone="fa-clock" Libelle="@T["NavTemps"]" />
             <NavigationItem Href="organisation" Icone="fa-sitemap" Libelle="@T["NavOrganigramme"]" Match="NavLinkMatch.All" />
             <NavigationItem Href="organisation/agents" Icone="fa-users" Libelle="@T["NavAgents"]" />
@@ -90,6 +93,7 @@
     private static string Dir => System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
 
     // Chefs (responsables d'entité) et délégataires gèrent ou consultent les délégations.
+    private const string RolesAffectation = RolesApplication.DroitAffecterDivision + "," + RolesApplication.DroitAffecterService + "," + RolesApplication.DroitGererEquipe;
     private const string RolesDelegation = RolesApplication.ResponsableEntite + "," + RolesApplication.Delegataire;
 
     private bool _replie;

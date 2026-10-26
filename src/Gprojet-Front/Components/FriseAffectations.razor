@@ -1,0 +1,71 @@
+@using Gprojet.Backend.Contracts.Projets
+@inject IStringLocalizer<Textes> T
+
+<ol class="frise" aria-label="@T["AffFrise"]">
+    @foreach (var a in Chronologique)
+    {
+        <li class="frise-etape @(a.EstActive ? "active" : null)" @key="a.Id">
+            <span class="frise-pastille" aria-hidden="true"><i class="fa-solid @Icone(a.Statut)"></i></span>
+            <div class="frise-contenu">
+                <div class="frise-titre">
+                    <strong>@a.EntiteSourceLibelle</strong>
+                    <i class="fa-solid fa-arrow-right frise-fleche" aria-hidden="true"></i>
+                    <strong>@a.EntiteCibleLibelle</strong>
+                    <span class="status-badge @Classe(a.Statut)">@T["AffStatut" + a.Statut]</span>
+                </div>
+                <div class="frise-meta">
+                    <span>@T["AffPar"] @(a.AffecteParLibelle ?? "-")</span>
+                    <time datetime="@a.DateAffectation.ToString("O")">@a.DateAffectation.ToLocalTime().ToString("g")</time>
+                    @if (a.DateReponse is { } r)
+                    {
+                        <span>@T["AffRepondu"] @(a.ReponduParLibelle ?? "-")</span>
+                        <time datetime="@r.ToString("O")">@r.ToLocalTime().ToString("g")</time>
+                    }
+                </div>
+                @if (!string.IsNullOrWhiteSpace(a.Instructions))
+                {
+                    <p class="frise-texte"><span class="frise-etiquette">@T["AffInstructions"]</span> @a.Instructions</p>
+                }
+                @if (a.EcheanceSouhaitee is not null || a.ChargePrevueJh is not null)
+                {
+                    <p class="frise-texte">
+                        @if (a.EcheanceSouhaitee is { } ech) { <span><span class="frise-etiquette">@T["AffEcheance"]</span> @ech.ToString("d")</span> }
+                        @if (a.ChargePrevueJh is { } ch) { <span><span class="frise-etiquette">@T["AffCharge"]</span> @ch.ToString("0.##")</span> }
+                    </p>
+                }
+                @if (!string.IsNullOrWhiteSpace(a.MotifReponse))
+                {
+                    <p class="frise-texte"><span class="frise-etiquette">@T["AffMotif"]</span> @a.MotifReponse</p>
+                }
+                @Actions?.Invoke(a)
+            </div>
+        </li>
+    }
+</ol>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<AffectationDto> Affectations { get; set; } = [];
+
+    /// <summary>Actions contextuelles d'une étape (rendues sous son contenu).</summary>
+    [Parameter] public RenderFragment<AffectationDto>? Actions { get; set; }
+
+    // Ordre chronologique garanti ici, quel que soit l'ordre reçu : date d'affectation, puis date de réponse.
+    private IEnumerable<AffectationDto> Chronologique =>
+        Affectations.OrderBy(a => a.DateAffectation).ThenBy(a => a.DateReponse ?? DateTimeOffset.MaxValue);
+
+    private static string Classe(StatutDAffectation s) => s switch
+    {
+        StatutDAffectation.EnAttente => "en-attente",
+        StatutDAffectation.Acceptee => "termine",
+        StatutDAffectation.Renvoyee => "urgent",
+        _ => "archive",
+    };
+
+    private static string Icone(StatutDAffectation s) => s switch
+    {
+        StatutDAffectation.EnAttente => "fa-hourglass-half",
+        StatutDAffectation.Acceptee => "fa-check",
+        StatutDAffectation.Renvoyee => "fa-rotate-left",
+        _ => "fa-ban",
+    };
+}
