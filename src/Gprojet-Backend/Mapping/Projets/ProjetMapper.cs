@@ -1,3 +1,4 @@
+using Gprojet.Backend.Contracts.Organisation;
 using Gprojet.Backend.Contracts.Projets;
 using Gprojet.Backend.Entities.Planification;
 using Gprojet.Backend.Entities.Projets;
@@ -12,6 +13,12 @@ public static partial class ProjetMapper
     public static partial ProjetDto VersDto(Projet projet);
 
     public static partial PhaseProjetDto VersDto(Phase phase);
+
+    /// <summary>Exige les navigations EntiteSource et EntiteCible chargées (libellés aplatis).</summary>
+    public static partial AffectationDto VersDto(AffectationProjet affectation);
+
+    [MapperIgnoreTargetValue(NiveauOrganigramme.Direction)] // une cible n'est jamais une direction
+    private static partial NiveauOrganigramme VersDto(NiveauCible niveau);
 
     public static partial Priorite VersEntite(PrioriteProjet priorite);
 

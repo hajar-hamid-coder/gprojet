@@ -11,7 +11,8 @@ namespace Gprojet.Backend.Repositories;
 /// <summary>
 /// Filtres de périmètre (obligatoires sur toute requête de projets et de leurs éléments).
 /// Un projet est visible si son <c>chemin_entite</c> est dans un sous-arbre du périmètre (<c>&lt;@</c>, index GiST)
-/// ou si l'agent en est membre à la date du périmètre. Phase, tâche et ticket suivent leur projet.
+/// ou si l'agent en est membre à la date du périmètre, ou encore si le projet attend la réponse d'une entité du périmètre
+/// (affectation active EN_ATTENTE : son chef doit voir ce qu'il accepte ou renvoie). Phase, tâche et ticket suivent leur projet.
 /// Une saisie est visible par son auteur, ou si son agent ou son projet relève du périmètre.
 /// </summary>
 public static class PerimetreRequetes
@@ -61,7 +62,22 @@ public static class PerimetreRequetes
         return Ou(
             p => p.MembreProjets.Any(m => m.AgentId == agentId
                 && (m.DateDebut == null || m.DateDebut <= date) && (m.DateFin == null || m.DateFin >= date)),
-            SousChemins<Projet>(p => p.CheminEntite, perimetre.Chemins));
+            SousChemins<Projet>(p => p.CheminEntite, perimetre.Chemins),
+            EnAttenteDansPerimetre(perimetre.Chemins));
+    }
+
+    /// <summary>« p.AffectationProjets.Any(a => a.EstActive &amp;&amp; a.Statut == EnAttente &amp;&amp; a.EntiteCible.Chemin &lt;@ racines) ».</summary>
+    private static Expression<Func<Projet, bool>> EnAttenteDansPerimetre(IReadOnlyList<string> racines)
+    {
+        Expression<Func<AffectationProjet, bool>> enAttente = a => a.EstActive && a.Statut == StatutAffectation.EnAttente;
+        var cible = SousChemins<AffectationProjet>(a => a.EntiteCible.Chemin, racines);
+        var a = enAttente.Parameters[0];
+        var condition = Expression.Lambda<Func<AffectationProjet, bool>>(
+            Expression.AndAlso(enAttente.Body, Expression.Invoke(cible, a)), a);
+        var p = Expression.Parameter(typeof(Projet), "p");
+        var any = Expression.Call(typeof(Enumerable), nameof(Enumerable.Any), [typeof(AffectationProjet)],
+            Expression.Property(p, nameof(Projet.AffectationProjets)), condition);
+        return Expression.Lambda<Func<Projet, bool>>(any, p);
     }
 
     private static Expression<Func<T, bool>> Ou<T>(params Expression<Func<T, bool>>[] conditions)

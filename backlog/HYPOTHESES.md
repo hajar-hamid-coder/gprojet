@@ -508,3 +508,31 @@
 **Hypothèse retenue par défaut** : Non : entités autorisées = entité dirigée + entités reçues par délégation active portant le droit peut_creer_projet ; autre EntiteId → 403 ; l'entité inférieure est atteinte par l'affectation en cascade (P5-T03).
 **Impact si l'hypothèse est fausse** : Élargir ProjetService.Choisir via IDroitsService.PeutAsync si faux.
 **Réponse utilisateur** : _en attente_
+
+### H-073 · P5-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 09:24
+**Question** : Qui agit à chaque transition, et quelle affectation est « active » ?
+**Hypothèse retenue par défaut** : Entité détentrice = entité porteuse, sinon entité créatrice. Affecter : chef de l'entité détentrice ou délégataire au droit Affecter (IDroitsService), cible = enfant direct actif de type DIVISION ou SERVICE, aucune affectation EN_ATTENTE en cours ; la nouvelle affectation est active (precedente_id = affectation active précédente, désactivée). Accepter / renvoyer : chef de l'entité cible ou délégataire au droit Affecter sur elle. Accepter → entité porteuse = cible, chemin_entite = chemin de la cible, statut projet EN_COURS si la cible est un service, sinon reste EN_AFFECTATION. Renvoyer (motif obligatoire) → RENVOYEE, inactive ; le projet revient à l'entité source (porteuse/chemin de la source, ou porteuse vide et chemin créateur si la source est l'entité créatrice non encore porteuse), statut EN_AFFECTATION, et l'affectation acceptée précédente redevient active. Annuler : par l'émetteur, seulement EN_ATTENTE → ANNULEE, même retour qu'un renvoi. Réaffecter : par l'émetteur (motif obligatoire), d'une affectation EN_ATTENTE ou ACCEPTEE sans affectation descendante ultérieure : ancienne → ANNULEE, nouvelle EN_ATTENTE (precedente_id = ancienne) vers un autre enfant direct. Hors périmètre ou sans droit → 403 (404 si le projet est hors périmètre de lecture).
+**Impact si l'hypothèse est fausse** : Machine à états de l'affectation, chemin de périmètre du projet.
+**Réponse utilisateur** : _en attente_
+
+### H-074 · P5-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 09:24
+**Question** : Quel mécanisme pour les événements de domaine consommés en P9 ?
+**Hypothèse retenue par défaut** : Mécanisme minimal en mémoire : records d'événements (ProjetAffecte, AffectationAcceptee, AffectationRenvoyee, AffectationAnnulee, ProjetReaffecte) dans Common ou Services, collectés pendant le cas d'usage et publiés après le commit à des gestionnaires enregistrés en DI (aucun en P5) ; pas de table outbox (pas dans le schéma de référence) ; l'historique passe par l'audit existant (intercepteur) et la chaîne precedente_id.
+**Impact si l'hypothèse est fausse** : Contrat consommé par les notifications en P9 ; perte d'événement possible si le processus s'arrête entre commit et publication.
+**Réponse utilisateur** : _en attente_
+
+### H-075 · P5-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 09:46
+**Question** : Comment le chef de l'entité cible voit-il un projet qu'on lui propose, tant que le chemin reste celui de la source ?
+**Hypothèse retenue par défaut** : La règle de visibilité des projets (PerimetreRequetes) inclut aussi un projet ayant une affectation active EN_ATTENTE dont l'entité cible est dans le périmètre ; phases, tâches et tickets suivent. Après renvoi ou annulation, il n'est plus visible.
+**Impact si l'hypothèse est fausse** : Élargissement contrôlé du périmètre de lecture ; à couvrir par la suite anti-fuite de P5-T06.
+**Réponse utilisateur** : _en attente_
+
+### H-076 · P5-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 09:46
+**Question** : Un ancêtre (ex. directeur) peut-il agir sur une affectation à la place de l'entité détentrice ou cible ?
+**Hypothèse retenue par défaut** : Non : seul le chef de l'entité exacte ou un délégataire portant le droit Affecter sur elle agit (403 sinon). Codes : cible invalide / même cible / statut projet incompatible → 422 ; état déjà changé ou double affectation → 409 ; cible inconnue ou motif manquant → 400. Réaffectation : precedente_id de la nouvelle = celui de l'ancienne (affectation acceptée ayant amené le projet à la source). Annulation sans motif. Événements dans Services/Projets/Evenements, publiés après commit ; un gestionnaire en échec est journalisé sans faire échouer la requête.
+**Impact si l'hypothèse est fausse** : Droits d'action et codes HTTP de l'affectation ; emplacement des gestionnaires P9 (Services).
+**Réponse utilisateur** : _en attente_

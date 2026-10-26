@@ -369,3 +369,11 @@
 - **2026-10-26 09:23** — NOTE P5-T02 — vérificateur OK (essai 1) ; ponytail : rien de bloquant
 - **2026-10-26 09:23** — NOTE P5-T02 — commit 68ce7e1
 - **2026-10-26 09:23** — P5-T02 EN_COURS → A_VALIDER — preuve : dotnet test → backend 274/274 (ProjetsApiTests 6/6 : 403 agent, EN_COURS service, 20 codes distincts consécutifs, 7 phases DEV), front 107/107; vérificateur OK; commit 68ce7e1
+- **2026-10-26 09:23** — P5-T03 NON_FAIT → EN_COURS
+- **2026-10-26 09:24** — Hypothèse H-073 créée pour P5-T03 (bloquante : non).
+- **2026-10-26 09:24** — Hypothèse H-074 créée pour P5-T03 (bloquante : non).
+- **2026-10-26 09:24** — NOTE P5-T03 — délégué à executeur-opus (essai 1)
+- **2026-10-26 09:46** — NOTE P5-T03 — exécuteur OK (essai 1) : back 286/286, front 107/107
+- **2026-10-26 09:46** — Hypothèse H-075 créée pour P5-T03 (bloquante : non).
+- **2026-10-26 09:46** — Hypothèse H-076 créée pour P5-T03 (bloquante : non).
+- **2026-10-26 09:50** — NOTE P5-T03 — vérificateur OK (essai 1) ; ponytail : rien de bloquant

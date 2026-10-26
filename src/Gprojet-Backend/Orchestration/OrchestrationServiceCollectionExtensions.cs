@@ -37,6 +37,10 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<TypeProjetOrchestrator>();
         services.AddSingleton<IValidator<CreerProjetDto>, CreerProjetDtoValidator>();
         services.AddScoped<ProjetOrchestrator>();
+        services.AddSingleton<IValidator<AffecterProjetDto>, AffecterProjetDtoValidator>();
+        services.AddSingleton<IValidator<RenvoyerAffectationDto>, RenvoyerAffectationDtoValidator>();
+        services.AddSingleton<IValidator<ReaffecterProjetDto>, ReaffecterProjetDtoValidator>();
+        services.AddScoped<AffectationOrchestrator>();
         return services;
     }
 }

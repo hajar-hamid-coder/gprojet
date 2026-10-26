@@ -337,7 +337,7 @@ _Mis à jour le 2026-10-26 09:23 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : un agent → 403 ; un chef de service → projet `EN_COURS` porté par son service ; 20 créations parallèles → 20 codes distincts ; les phases du modèle DEV sont créées (7).
 
 ### P5-T03 · Affectation en cascade
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P5-T02
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P5-T02
 
 **Explication** : affecter (cible = enfant direct de la source), accepter (met à jour entité porteuse + chemin), renvoyer (motif obligatoire, revient à l'émetteur), réaffecter, annuler ; chaîne `precedente_id` ; une seule affectation active ; événements de domaine pour notifications (consommés en P9) ; historique.
 **Test de validation** : tests couvrant chaque transition et chaque refus (cible non enfant, double affectation, renvoi sans motif, acteur hors périmètre) ; scénario complet directeur → division → service → acceptation : chemin final = chemin du service.

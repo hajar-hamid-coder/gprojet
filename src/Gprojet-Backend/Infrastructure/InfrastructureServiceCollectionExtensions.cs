@@ -1,6 +1,8 @@
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Common.Evenements;
 using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Infrastructure.Authentification;
+using Gprojet.Backend.Infrastructure.Evenements;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 
@@ -17,6 +19,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddScoped<ContexteRequete>();
         services.AddHttpContextAccessor();
         services.AddScoped<ICurrentUser, UtilisateurCourant>();
+        services.AddScoped<IPublicateurEvenements, PublicateurEvenements>(); // consommateurs (P9) : AddScoped<IGestionnaireEvenement, ...>()
 
         // shortcut: authentification de développement seule ; Keycloak (OIDC) la remplace en P18. Ailleurs : « Refus » = 401 systématique.
         // Dev/Test : schéma « Gp » = en-tête X-Dev-Matricule s'il est présent (tests, outils), sinon cookie de session (login BFF).
