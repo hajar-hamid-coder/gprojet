@@ -1,8 +1,10 @@
 using FluentValidation;
 using Gprojet.Backend.Contracts.Organisation;
 using Gprojet.Backend.Contracts.Projets;
+using Gprojet.Backend.Contracts.Planification;
 using Gprojet.Backend.Orchestration.Organisation;
 using Gprojet.Backend.Orchestration.Projets;
+using Gprojet.Backend.Orchestration.Planification;
 
 namespace Gprojet.Backend.Orchestration;
 
@@ -49,6 +51,11 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisieRaidDto>, SaisieRaidDtoValidator>();
         services.AddScoped<SuiviProjetOrchestrator>();
         services.AddScoped<AlertesAffectationOrchestrator>();
+        services.AddSingleton<IValidator<CreerWorkflowDto>, CreerWorkflowDtoValidator>();
+        services.AddSingleton<IValidator<ModifierWorkflowDto>, ModifierWorkflowDtoValidator>();
+        services.AddSingleton<IValidator<SaisieStatutDto>, SaisieStatutDtoValidator>();
+        services.AddSingleton<IValidator<SaisieTransitionDto>, SaisieTransitionDtoValidator>();
+        services.AddScoped<WorkflowOrchestrator>();
         return services;
     }
 }

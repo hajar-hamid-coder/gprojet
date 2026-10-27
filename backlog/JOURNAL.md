@@ -439,3 +439,11 @@
 - **2026-10-27 10:01** — Phase P5 terminée par Claude : en attente de validation utilisateur (`/valider-phase P5`).
 - **2026-10-27 10:01** — P5-T10 EN_COURS → A_VALIDER — preuve : dotnet test -> backend 328/328 (AlerteNonAffectationTests : 6 j seuil 5 -> 1 alerte, 4 j et 5 j -> 0, statuts non EN_ATTENTE ignorés, cron 07:00 Africa/Casablanca), front 138/138; vérificateur OK; commit 540e4cc
 - **2026-10-27 10:18** — Phase P5 VALIDÉE par l'utilisateur.
+- **2026-10-27 15:38** — Phase P6 lancée par l'utilisateur.
+- **2026-10-27 15:38** — P6-T01 NON_FAIT → EN_COURS
+- **2026-10-27 15:38** — Hypothèse H-088 créée pour P6-T01 (bloquante : non).
+- **2026-10-27 15:38** — NOTE P6-T01 — délégué à executeur-sonnet (essai 1)
+- **2026-10-27 15:53** — Hypothèse H-089 créée pour P6-T01 (bloquante : non).
+- **2026-10-27 15:53** — NOTE P6-T01 — exécuteur OK (essai 1) : back 331/331, front 138/138 ; à contrôler : workflows de référence seedés valides ?
+- **2026-10-27 16:03** — Hypothèse H-090 créée pour P6-T01 (bloquante : non).
+- **2026-10-27 16:03** — NOTE P6-T01 — vérificateur OK (essai 1) : back 331/331, front 138/138 ; écart consigné en hypothèse : rôles hiérarchiques du seed non honorés

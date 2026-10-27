@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-27 10:18 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-27 15:38 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ _Mis à jour le 2026-10-27 10:18 par scripts/backlog.py — ne pas modifier à l
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
-| P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
+| P6 | Planification et ordonnancement | 🔄 EN_COURS | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -387,12 +387,12 @@ _Mis à jour le 2026-10-27 10:18 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P6 · Planification et ordonnancement
-> **Statut phase** : NON_DEMARREE · **Modèle conseillé** : opus
+> **Statut phase** : EN_COURS · **Modèle conseillé** : opus
 
 **Objectif** : phases, tâches, tickets, workflows, dépendances, chemin critique. **Livrable** : planification complète avec Gantt et Kanban.
 
 ### P6-T01 · Workflows configurables
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : administration des workflows (statuts, catégories, couleurs, statut initial, transitions et rôles autorisés) ; service `WorkflowService.PeutTransiter(element, vers, utilisateur)`.
 **Test de validation** : tests : transition non déclarée → refus ; transition réservée `CHEF_PROJET` refusée à un membre ; un workflow sans statut `TERMINE` est invalide.

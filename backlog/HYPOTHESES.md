@@ -613,3 +613,24 @@
 **Hypothèse retenue par défaut** : Quartz.NET (AdoJobStore PostgreSQL, clustering désactivé) avec ses tables officielles qrtz_* dans un schéma dédié « quartz » créé par une migration EF (script SQL officiel Quartz pour PostgreSQL), hors du schéma métier de référence ; Quartz désactivable par configuration (désactivé dans la fabrique de tests d'intégration sauf test dédié). Job quotidien (heure paramétrable, défaut 07:00 Africa/Casablanca). En attente d'affectation = affectation active EN_ATTENTE dont date_affectation est antérieure de plus de alerte.delai_affectation_jours jours à aujourd'hui (IHorloge) ; chef concerné = responsable de l'entité cible (à défaut délégataire au droit Affecter) ; un événement de domaine AlerteNonAffectation par affectation concernée et par exécution (déduplication laissée aux notifications P9). Seuil strictement supérieur (6 jours > 5 → alerte ; 5 → aucune).
 **Impact si l'hypothèse est fausse** : Schéma technique supplémentaire ; fréquence des alertes.
 **Réponse utilisateur** : _en attente_
+
+### H-088 · P6-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-27 15:38
+**Question** : Quels éléments portent un workflow, comment est-il rattaché et qui l'administre ?
+**Hypothèse retenue par défaut** : Workflows par type d'élément (TACHE, TICKET) dans le schéma planification d'après database/01-schema.sql et le MLD ; administration réservée aux chefs ; workflow valide = un statut initial unique et au moins un statut de catégorie TERMINE ; PeutTransiter(element, vers, utilisateur) vérifie transition déclarée puis rôle autorisé (rôle projet de l'utilisateur sur le projet de l'élément).
+**Impact si l'hypothèse est fausse** : Modèle de données et règles de validation des workflows à ajuster.
+**Réponse utilisateur** : _en attente_
+
+### H-089 · P6-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-27 15:53
+**Question** : Comment déterminer le rôle de l'utilisateur pour une transition réservée, et que signifie roles_autorises vide ?
+**Hypothèse retenue par défaut** : Rôle = rôle dans membre_projet actif à la date du jour ; un non-membre (même chef hiérarchique) est refusé si la transition a des rôles restreints ; roles_autorises vide = autorisé à tous (périmètre contrôlé en amont) ; valeurs CHEF_PROJET, MEMBRE, OBSERVATEUR ; un seul statut initial (le second renvoie 409).
+**Impact si l'hypothèse est fausse** : Un chef hiérarchique non membre ne pourrait pas faire une transition réservée au chef de projet.
+**Réponse utilisateur** : _en attente_
+
+### H-090 · P6-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-27 16:03
+**Question** : Les transitions seedées réservées à CHEF_SERVICE, CHEF_DIVISION, DIRECTEUR (02-donnees-reference.sql l.85-97) ne correspondent à aucun role_projet : comment les honorer ?
+**Hypothèse retenue par défaut** : Aucune modification du seed en P6-T01 ; PeutTransiter ne compare que role_projet (CHEF_PROJET, MEMBRE, OBSERVATEUR). À trancher quand les tâches et tickets branchent PeutTransiter (P6 suite) : réaligner le seed sur CHEF_PROJET ou accepter aussi les chefs hiérarchiques du périmètre.
+**Impact si l'hypothèse est fausse** : Transitions seedées réservées aux chefs hiérarchiques infranchissables (ex. WF_VULNERABILITE QUALIFIEE vers RISQUE_ACCEPTE) tant que non tranché.
+**Réponse utilisateur** : _en attente_
