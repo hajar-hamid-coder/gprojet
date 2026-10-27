@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-27 10:01 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-27 10:18 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ _Mis à jour le 2026-10-27 10:01 par scripts/backlog.py — ne pas modifier à l
 | P2 | Socle frontend Blazor WebAssembly et BFF | ✅ VALIDEE | sonnet | 9/9 |
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
-| P5 | Projets et affectation en cascade | 🟡 A_VALIDER | opus | 10/10 |
+| P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
 | P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -320,66 +320,66 @@ _Mis à jour le 2026-10-27 10:01 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P5 · Projets et affectation en cascade
-> **Statut phase** : A_VALIDER · **Modèle conseillé** : opus
+> **Statut phase** : VALIDEE · **Modèle conseillé** : opus
 
 **Objectif** : création réservée aux chefs, cascade Directeur → Division → Service → Personnel, portefeuille filtré. **Livrable** : module Projets complet et étanche entre périmètres.
 
 ### P5-T01 · Référentiels : types de projet et modèles de phases
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : API + pages d'administration des types de projet et de leurs modèles de phases (ordre, critères, mode d'enchaînement).
 **Test de validation** : tests : réordonnancement des modèles de phases sans trou ni doublon ; suppression d'un type utilisé → 409.
 
 ### P5-T02 · Création de projet
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P5-T01
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P5-T01
 
 **Explication** : réservée aux chefs et délégataires ; code `PRJ-AAAA-NNNN` sans collision en concurrence (séquence annuelle) ; entité créatrice, chemin initial ; instanciation des phases depuis le modèle du type ; statut `BROUILLON` → `EN_AFFECTATION` (direction / division) ou `EN_COURS` (service).
 **Test de validation** : tests : un agent → 403 ; un chef de service → projet `EN_COURS` porté par son service ; 20 créations parallèles → 20 codes distincts ; les phases du modèle DEV sont créées (7).
 
 ### P5-T03 · Affectation en cascade
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P5-T02
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P5-T02
 
 **Explication** : affecter (cible = enfant direct de la source), accepter (met à jour entité porteuse + chemin), renvoyer (motif obligatoire, revient à l'émetteur), réaffecter, annuler ; chaîne `precedente_id` ; une seule affectation active ; événements de domaine pour notifications (consommés en P9) ; historique.
 **Test de validation** : tests couvrant chaque transition et chaque refus (cible non enfant, double affectation, renvoi sans motif, acteur hors périmètre) ; scénario complet directeur → division → service → acceptation : chemin final = chemin du service.
 
 ### P5-T04 · Équipe projet
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P5-T03
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P5-T03
 
 **Explication** : le chef du service porteur ajoute / retire des membres (agents de son service, prestataires et observateurs autorisés), quotas, désignation du chef de projet.
 **Test de validation** : tests : agent d'un autre service → refus ; somme des quotas d'un agent sur ses projets > 100 % → avertissement renvoyé (pas de blocage) ; chef de projet obligatoirement membre.
 
 ### P5-T05 · Jalons et registre RAID
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P5-T02
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P5-T02
 
 **Explication** : CRUD jalons (lien phase optionnel, retard calculé) et éléments RAID (criticité, responsable, échéance, statut).
 **Test de validation** : tests : un risque sans probabilité → 400 ; jalon dépassé non atteint → statut `EN_RETARD` calculé.
 
 ### P5-T06 · Politiques d'autorisation et tests anti-fuite
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P5-T03, P5-T04
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P5-T03, P5-T04
 
 **Explication** : politiques `PeutCreerProjet`, `PeutAffecterDivision`, `PeutAffecterService`, `PeutGererEquipe`, `PeutVoirProjet` appliquées à tous les contrôleurs Projets ; un projet hors périmètre renvoie **404** (pas 403, pour ne pas révéler son existence).
 **Test de validation** : suite de tests d'intégration paramétrée parcourant **tous** les endpoints Projets avec 4 profils : aucun accès hors périmètre (404), aucune liste ne contient de projet hors périmètre.
 
 ### P5-T07 · Pages portefeuille et création
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P5-T06
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P5-T06
 
 **Explication** : portefeuille (grille filtrable : statut, type, priorité, météo, entité), assistant de création en étapes, fiche projet à onglets (synthèse, phases, équipe, jalons, RAID, historique).
 **Test de validation** : tests bUnit : le bouton « Nouveau projet » est absent pour un agent ; l'assistant valide chaque étape avant la suivante.
 
 ### P5-T08 · Pages d'affectation
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P5-T07
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P5-T07
 
 **Explication** : file « Projets à affecter » par chef, dialogues affecter / accepter / renvoyer, frise de la chaîne d'affectation.
 **Test de validation** : tests bUnit : le renvoi exige un motif ; la frise affiche les étapes dans l'ordre chronologique.
 
 ### P5-T09 · Pages équipe, jalons, RAID
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P5-T07
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P5-T07
 
 **Explication** : onglets de la fiche projet : gestion de l'équipe, jalons, matrice des risques (probabilité × impact).
 **Test de validation** : tests bUnit : la matrice place un risque P4×I5 dans la bonne cellule ; seuls les membres du service sont proposés dans l'ajout d'équipe.
 
 ### P5-T10 · Tâches planifiées et alerte de non-affectation
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 10 · **Dépend de** : P5-T03
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 10 · **Dépend de** : P5-T03
 
 **Explication** : infrastructure de jobs (Quartz.NET, persistance PostgreSQL) dans `Infrastructure/` ; job quotidien : projet en attente d'affectation au-delà de `alerte.delai_affectation_jours` → événement d'alerte au chef concerné.
 **Test de validation** : test avec `IHorloge` simulée : projet affecté il y a 6 jours (seuil 5) → 1 alerte ; 4 jours → 0.
