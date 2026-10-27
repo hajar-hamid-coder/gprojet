@@ -428,3 +428,5 @@
 - **2026-10-26 16:08** — NOTE P5-T09 — exécuteur OK (essai 2) : indicateurs PeutEcrireSuivi/PeutGererEquipe, back 316/316, front 138/138
 - **2026-10-27 07:56** — NOTE P5-T09 — vérificateur OK (essai 2)
 - **2026-10-27 07:56** — Hypothèse H-086 créée pour P5-T09 (bloquante : non).
+- **2026-10-27 07:56** — NOTE P5-T09 — commit 3f548be
+- **2026-10-27 07:56** — P5-T09 EN_COURS → A_VALIDER — preuve : dotnet test → front 138/138 (EquipeSuiviTests : risque P4×I5 dans la cellule (4,5) seule, ajout d'équipe limité aux agents actifs du service porteur), backend 316/316; vérificateur OK; commit 3f548be

@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-26 15:15 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-27 07:56 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ _Mis à jour le 2026-10-26 15:15 par scripts/backlog.py — ne pas modifier à l
 | P2 | Socle frontend Blazor WebAssembly et BFF | ✅ VALIDEE | sonnet | 9/9 |
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
-| P5 | Projets et affectation en cascade | 🔄 EN_COURS | opus | 8/10 |
+| P5 | Projets et affectation en cascade | 🔄 EN_COURS | opus | 9/10 |
 | P6 | Planification et ordonnancement | ⬜ NON_DEMARREE | opus | 0/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -373,7 +373,7 @@ _Mis à jour le 2026-10-26 15:15 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests bUnit : le renvoi exige un motif ; la frise affiche les étapes dans l'ordre chronologique.
 
 ### P5-T09 · Pages équipe, jalons, RAID
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P5-T07
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P5-T07
 
 **Explication** : onglets de la fiche projet : gestion de l'équipe, jalons, matrice des risques (probabilité × impact).
 **Test de validation** : tests bUnit : la matrice place un risque P4×I5 dans la bonne cellule ; seuls les membres du service sont proposés dans l'ajout d'équipe.
