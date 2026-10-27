@@ -454,4 +454,53 @@
   <data name="AffAnnuleeOk" xml:space="preserve"><value>Assignment cancelled.</value></data>
   <data name="AffAffecteeOk" xml:space="preserve"><value>Project assigned.</value></data>
   <data name="AffReaffecteeOk" xml:space="preserve"><value>Project reassigned.</value></data>
+  <data name="EqAjouter" xml:space="preserve"><value>Add a member</value></data>
+  <data name="EqAjouterTitre" xml:space="preserve"><value>Add a team member</value></data>
+  <data name="EqModifierTitre" xml:space="preserve"><value>Edit member</value></data>
+  <data name="EqModifierAria" xml:space="preserve"><value>Edit member {0}</value></data>
+  <data name="EqChef" xml:space="preserve"><value>Project lead</value></data>
+  <data name="EqChefAria" xml:space="preserve"><value>Appoint {0} as project lead</value></data>
+  <data name="EqChefTitre" xml:space="preserve"><value>Appoint the project lead</value></data>
+  <data name="EqChefMessage" xml:space="preserve"><value>{0} will become project lead.</value></data>
+  <data name="EqRetirer" xml:space="preserve"><value>Remove</value></data>
+  <data name="EqRetirerAria" xml:space="preserve"><value>Remove {0} from the team</value></data>
+  <data name="EqRetirerTitre" xml:space="preserve"><value>Remove a member</value></data>
+  <data name="EqRetirerMessage" xml:space="preserve"><value>Remove {0} from the project team?</value></data>
+  <data name="EqAucunCandidat" xml:space="preserve"><value>No active agent of the owning service is available.</value></data>
+  <data name="EqChoisirAgent" xml:space="preserve"><value>Choose an agent</value></data>
+  <data name="EqDebut" xml:space="preserve"><value>Start</value></data>
+  <data name="EqFin" xml:space="preserve"><value>End</value></data>
+  <data name="EqEnregistreOk" xml:space="preserve"><value>Team updated.</value></data>
+  <data name="EqRetireOk" xml:space="preserve"><value>Member removed.</value></data>
+  <data name="EqChefOk" xml:space="preserve"><value>Project lead appointed.</value></data>
+  <data name="JlAjouter" xml:space="preserve"><value>Add a milestone</value></data>
+  <data name="JlAjouterTitre" xml:space="preserve"><value>Add a milestone</value></data>
+  <data name="JlModifierTitre" xml:space="preserve"><value>Edit milestone</value></data>
+  <data name="JlModifierAria" xml:space="preserve"><value>Edit milestone {0}</value></data>
+  <data name="JlSupprimerAria" xml:space="preserve"><value>Delete milestone {0}</value></data>
+  <data name="JlSupprimerTitre" xml:space="preserve"><value>Delete a milestone</value></data>
+  <data name="JlSupprimerMessage" xml:space="preserve"><value>Delete milestone "{0}"?</value></data>
+  <data name="JlPhase" xml:space="preserve"><value>Phase</value></data>
+  <data name="JlAucunePhase" xml:space="preserve"><value>No phase</value></data>
+  <data name="JlAnnule" xml:space="preserve"><value>Cancelled milestone</value></data>
+  <data name="JlEnregistreOk" xml:space="preserve"><value>Milestone saved.</value></data>
+  <data name="JlSupprimeOk" xml:space="preserve"><value>Milestone deleted.</value></data>
+  <data name="RdAjouter" xml:space="preserve"><value>Add an item</value></data>
+  <data name="RdAjouterTitre" xml:space="preserve"><value>Add a RAID item</value></data>
+  <data name="RdModifierTitre" xml:space="preserve"><value>Edit RAID item</value></data>
+  <data name="RdModifierAria" xml:space="preserve"><value>Edit {0}</value></data>
+  <data name="RdSupprimerAria" xml:space="preserve"><value>Delete {0}</value></data>
+  <data name="RdSupprimerTitre" xml:space="preserve"><value>Delete a RAID item</value></data>
+  <data name="RdSupprimerMessage" xml:space="preserve"><value>Delete "{0}" from the register?</value></data>
+  <data name="RdTitre" xml:space="preserve"><value>Title</value></data>
+  <data name="RdProbabilite" xml:space="preserve"><value>Probability</value></data>
+  <data name="RdImpact" xml:space="preserve"><value>Impact</value></data>
+  <data name="RdChoisir" xml:space="preserve"><value>Choose</value></data>
+  <data name="RdPlanAction" xml:space="preserve"><value>Action plan</value></data>
+  <data name="RdResponsable" xml:space="preserve"><value>Owner</value></data>
+  <data name="RdAucunResponsable" xml:space="preserve"><value>No owner</value></data>
+  <data name="RdMatriceTitre" xml:space="preserve"><value>Active risk matrix (probability × impact)</value></data>
+  <data name="RdCelluleAria" xml:space="preserve"><value>Probability {0}, impact {1}: {2} risk(s)</value></data>
+  <data name="RdEnregistreOk" xml:space="preserve"><value>RAID item saved.</value></data>
+  <data name="RdSupprimeOk" xml:space="preserve"><value>RAID item deleted.</value></data>
 </root>

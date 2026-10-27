@@ -592,3 +592,17 @@
 **Hypothèse retenue par défaut** : AffectationDto expose AffecteParLibelle et ReponduParLibelle pour la frise. L'interface ne propose Réaffecter et Annuler que sur l'affectation EN_ATTENTE (le serveur accepte aussi la réaffectation d'une affectation acceptée, non exposée). Les motifs obligatoires sont signalés par un message de validation, sans bouton désactivé.
 **Impact si l'hypothèse est fausse** : Parcours de réaffectation après acceptation à ajouter si besoin.
 **Réponse utilisateur** : _en attente_
+
+### H-085 · P5-T09
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-26 15:15
+**Question** : Comment l'interface d'ajout d'équipe concilie « seuls les membres du service sont proposés » et les observateurs d'autres services autorisés par l'API (H-077) ?
+**Hypothèse retenue par défaut** : Le dialogue d'ajout propose uniquement les agents actifs du service porteur (API agents P4 filtrée par l'entité porteuse), non déjà membres, avec rôle MEMBRE ou OBSERVATEUR, quota et dates ; l'ajout d'un observateur externe n'est pas exposé dans l'interface en P5 (l'API le permet). Désignation du chef de projet parmi les membres non observateurs. Avertissement de surcharge affiché tel que renvoyé par l'API. Jalons : liste + dialogue (phase optionnelle parmi les phases du projet, date prévue, date réelle, annulé) avec statut calculé en badge. RAID : registre filtrable par type/statut + matrice 5×5 probabilité (lignes, 5 en haut) × impact (colonnes) comptant les risques ouverts/en cours par cellule, couleur selon la criticité via les variables de la charte. Responsables RAID affichés par libellé (ajout côté API si nécessaire).
+**Impact si l'hypothèse est fausse** : Parcours de constitution d'équipe et lisibilité de la matrice des risques.
+**Réponse utilisateur** : _en attente_
+
+### H-086 · P5-T09
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-27 07:56
+**Question** : Comment le front décide-t-il d'afficher les boutons d'écriture de l'équipe, des jalons et du RAID ?
+**Hypothèse retenue par défaut** : GET api/projets/{id} expose PeutEcrireSuivi et PeutGererEquipe calculés côté serveur par les mêmes prédicats que les services (pas de déduction par rôles). Filtre RAID côté client ; responsable RAID choisi parmi les membres et le chef de l'entité détentrice ; ajout d'observateur externe non exposé.
+**Impact si l'hypothèse est fausse** : Une lecture supplémentaire par ouverture de fiche.
+**Réponse utilisateur** : _en attente_

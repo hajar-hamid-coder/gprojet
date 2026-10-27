@@ -373,7 +373,7 @@ _Mis à jour le 2026-10-26 15:15 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests bUnit : le renvoi exige un motif ; la frise affiche les étapes dans l'ordre chronologique.
 
 ### P5-T09 · Pages équipe, jalons, RAID
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P5-T07
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P5-T07
 
 **Explication** : onglets de la fiche projet : gestion de l'équipe, jalons, matrice des risques (probabilité × impact).
 **Test de validation** : tests bUnit : la matrice place un risque P4×I5 dans la bonne cellule ; seuls les membres du service sont proposés dans l'ajout d'équipe.

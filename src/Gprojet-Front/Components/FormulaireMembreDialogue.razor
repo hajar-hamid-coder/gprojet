@@ -1,0 +1,85 @@
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Models.Projets
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T[Formulaire.Modification ? "EqModifierTitre" : "EqAjouterTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        @if (Formulaire.Modification)
+        {
+            <p><strong>@Libelle</strong></p>
+        }
+        else
+        {
+            @if (Agents.Count == 0)
+            {
+                <p class="message-erreur" role="alert">@T["EqAucunCandidat"]</p>
+            }
+            <div class="form-group">
+                <label for="eq-agent">@T["FpColAgent"]</label>
+                <InputSelect id="eq-agent" class="form-input" @bind-Value="Formulaire.AgentId" aria-required="true">
+                    <option value="">@T["EqChoisirAgent"]</option>
+                    @foreach (var a in Agents)
+                    {
+                        <option value="@a.Id">@a.Prenom @a.Nom (@a.Matricule)</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="() => Formulaire.AgentId" role="alert" />
+            </div>
+        }
+        <div class="form-group">
+            <label for="eq-role">@T["FpColRole"]</label>
+            <InputSelect id="eq-role" class="form-input" @bind-Value="Formulaire.RoleProjet" disabled="@(Formulaire.RoleProjet == RoleDeProjet.ChefProjet)">
+                @if (Formulaire.RoleProjet == RoleDeProjet.ChefProjet)
+                {
+                    <option value="@RoleDeProjet.ChefProjet">@T["PjRoleChefProjet"]</option>
+                }
+                <option value="@RoleDeProjet.Membre">@T["PjRoleMembre"]</option>
+                <option value="@RoleDeProjet.Observateur">@T["PjRoleObservateur"]</option>
+            </InputSelect>
+            <ValidationMessage For="() => Formulaire.RoleProjet" role="alert" />
+        </div>
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="eq-quota">@T["FpColQuota"] (%)</label>
+                <InputNumber id="eq-quota" class="form-input" @bind-Value="Formulaire.QuotaPct" min="0" max="100" step="5" />
+                <ValidationMessage For="() => Formulaire.QuotaPct" role="alert" />
+            </div>
+            <div class="form-group">
+                <label for="eq-debut">@T["EqDebut"]</label>
+                <InputDate id="eq-debut" class="form-input" @bind-Value="Formulaire.DateDebut" />
+                <ValidationMessage For="() => Formulaire.DateDebut" role="alert" />
+            </div>
+            <div class="form-group">
+                <label for="eq-fin">@T["EqFin"]</label>
+                <InputDate id="eq-fin" class="form-input" @bind-Value="Formulaire.DateFin" />
+                <ValidationMessage For="() => Formulaire.DateFin" role="alert" />
+            </div>
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary" disabled="@(!Formulaire.Modification && Agents.Count == 0)">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireMembre Formulaire { get; set; } = default!;
+
+    /// <summary>Candidats déjà filtrés par l'appelant (service porteur, actifs, non membres).</summary>
+    [Parameter] public IReadOnlyList<AgentDto> Agents { get; set; } = [];
+
+    [Parameter] public string? Libelle { get; set; }
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

@@ -253,3 +253,19 @@ dialog[open], [role="dialog"] { animation: fadeIn 0.25s ease backwards; }
 .frise-etiquette { font-weight: 600; color: var(--text-secondary); margin-inline-end: 4px; }
 .actions-affectation { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .actions-affectation:empty { display: none; }
+
+/* ── EQUIPE, JALONS, RAID (P5-T09) : avertissement de surcharge, matrice des risques, barre de filtres ── */
+.message-avertissement { display: flex; align-items: center; gap: 8px; margin: 8px 0; padding: 10px 14px; border-radius: var(--radius); font-size: 13px; color: var(--warning-text); background: rgba(245,158,11,0.08); }
+.raid-barre { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 16px 0 8px; }
+.raid-barre .toolbar-btn { margin-inline-start: auto; }
+.matrice-risques { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-size: 12px; margin-bottom: 8px; }
+.matrice-risques caption { text-align: start; font-weight: 600; color: var(--text-secondary); padding-bottom: 6px; }
+.matrice-risques thead th, .matrice-risques tbody th { font-weight: 600; color: var(--text-secondary); font-size: 11.5px; padding: 4px; }
+.matrice-risques tbody th { width: 96px; text-align: start; }
+.matrice-cellule { height: 64px; vertical-align: top; padding: 4px 6px; border-radius: 6px; overflow: hidden; }
+.matrice-cellule ul { margin: 2px 0 0; padding-inline-start: 14px; color: var(--text-primary); overflow-wrap: anywhere; }
+.matrice-nombre { color: var(--text-primary); }
+.matrice-cellule.crit-1 { background: color-mix(in srgb, var(--success) 14%, var(--bg)); }
+.matrice-cellule.crit-2 { background: color-mix(in srgb, var(--info) 14%, var(--bg)); }
+.matrice-cellule.crit-3 { background: color-mix(in srgb, var(--warning) 22%, var(--bg)); }
+.matrice-cellule.crit-4 { background: color-mix(in srgb, var(--danger) 22%, var(--bg)); }

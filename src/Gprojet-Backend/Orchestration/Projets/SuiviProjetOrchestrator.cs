@@ -61,7 +61,7 @@ public sealed class SuiviProjetOrchestrator(
         await ExigerVisibleAsync(projetId, ct);
         var elements = await projets.ListerRaidAsync(projetId,
             type is { } t ? ProjetMapper.VersEntite(t) : null, statut is { } s ? ProjetMapper.VersEntite(s) : null, ct);
-        return [.. elements.Select(ProjetMapper.VersDto)];
+        return [.. elements.Select(e => ProjetMapper.VersDto(e) with { ResponsableLibelle = e.Responsable is { } r ? $"{r.Prenom} {r.Nom}" : null })];
     }
 
     public async Task<ElementRaidDto> CreerRaidAsync(Guid projetId, SaisieRaidDto dto, CancellationToken ct = default)

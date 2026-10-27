@@ -314,4 +314,28 @@ public sealed class SuiviProjetApiTests(PgTestFixture pg) : IAsyncLifetime
         await Executer($"UPDATE projet.projet SET statut = 'ARCHIVE' WHERE id = '{p}'");
         (await StatutRaidAsync(f, p, "chefS", Risque())).Should().Be(HttpStatusCode.UnprocessableEntity);
     }
+
+    [Fact]
+    public async Task La_lecture_du_projet_expose_les_indicateurs_PeutEcrireSuivi_et_PeutGererEquipe()
+    {
+        await using var f = Fabrique();
+        var p = await ProjetEnCoursAsync(f); // a1 membre, a2 observateur, chefS non membre
+
+        async Task<(bool Suivi, bool Equipe)> LireAsync(string agent)
+        {
+            var r = await Client(f, agent).GetAsync($"/api/projets/{p}");
+            r.StatusCode.Should().Be(HttpStatusCode.OK, agent);
+            var dto = (await r.Content.ReadFromJsonAsync<ProjetDto>())!;
+            return (dto.PeutEcrireSuivi, dto.PeutGererEquipe);
+        }
+
+        (await LireAsync("chefS")).Should().Be((true, true));       // chef du service porteur, non membre
+        (await LireAsync("chefV")).Should().Be((false, false));     // chef de division
+        (await LireAsync("a1")).Should().Be((true, false));         // membre actif
+        (await LireAsync("a2")).Should().Be((false, false));        // observateur
+
+        await Executer($"UPDATE projet.projet SET statut = 'CLOTURE' WHERE id = '{p}'");
+        (await LireAsync("chefS")).Should().Be((false, false));
+        (await LireAsync("a1")).Should().Be((false, false));
+    }
 }

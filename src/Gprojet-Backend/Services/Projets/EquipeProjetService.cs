@@ -85,16 +85,19 @@ public sealed class EquipeProjetService(
         return new(membre, null);
     }
 
+    /// <summary>Même règle que la gestion (service porteur, droit d'affecter, statut EN_COURS), sans lever d'exception.</summary>
+    public async Task<bool> PeutGererAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct = default) =>
+        projet.Statut == StatutProjet.EnCours && await EstChefPorteuseAsync(projet, acteurId, jour, ct);
+
     /// <summary>Gestion par le chef du service porteur ou son délégataire (droit d'affecter) ; projet EN_COURS porté par un service.</summary>
     private async Task ExigerGestionAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct)
     {
-        if (projet.EntitePorteuseId is not { } porteuse)
+        if (projet.EntitePorteuseId is null)
         {
             throw new RegleMetierException("Le projet n'est pas encore porté par un service : l'équipe se constitue après l'affectation.");
         }
 
-        var autorisees = await droits.EntitesAutoriseesAsync(acteurId, DroitDelegable.Affecter, jour, ct);
-        if (!autorisees.Any(e => e.Id == porteuse))
+        if (!await EstChefPorteuseAsync(projet, acteurId, jour, ct))
         {
             throw new AccesRefuseException("Seuls le chef du service porteur et ses délégataires (droit d'affecter) gèrent l'équipe du projet.");
         }
@@ -104,6 +107,10 @@ public sealed class EquipeProjetService(
             throw new RegleMetierException("L'équipe ne se gère que sur un projet en cours.");
         }
     }
+
+    private async Task<bool> EstChefPorteuseAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct) =>
+        projet.EntitePorteuseId is { } porteuse
+        && (await droits.EntitesAutoriseesAsync(acteurId, DroitDelegable.Affecter, jour, ct)).Any(e => e.Id == porteuse);
 
     private static void ExigerAdmissible(Projet projet, Agent agent, RoleProjet role)
     {

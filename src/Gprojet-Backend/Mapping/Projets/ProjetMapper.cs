@@ -12,6 +12,8 @@ namespace Gprojet.Backend.Mapping.Projets;
 public static partial class ProjetMapper
 {
     [MapProperty(nameof(Projet.VersionLigne), nameof(ProjetDto.Version))]
+    [MapperIgnoreTarget(nameof(ProjetDto.PeutEcrireSuivi))] // calculés par l'orchestrateur à la lecture d'un projet
+    [MapperIgnoreTarget(nameof(ProjetDto.PeutGererEquipe))]
     public static partial ProjetDto VersDto(Projet projet);
 
     public static partial ProjetResumeDto VersResume(Projet projet);
@@ -32,6 +34,7 @@ public static partial class ProjetMapper
     public static partial JalonDto VersDto(Jalon jalon);
 
     [MapProperty(nameof(ElementRaid.VersionLigne), nameof(ElementRaidDto.Version))]
+    [MapperIgnoreTarget(nameof(ElementRaidDto.ResponsableLibelle))] // renseigné par la liste
     public static partial ElementRaidDto VersDto(ElementRaid element);
 
     [MapperIgnoreTarget(nameof(HistoriqueProjetDto.AgentLibelle))] // renseigné par l'orchestrateur

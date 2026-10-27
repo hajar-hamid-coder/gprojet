@@ -1,0 +1,194 @@
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Projets
+@using Gprojet.Front.Services
+@using Microsoft.JSInterop
+@inject ProjetsService Projets
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+@* Onglet RAID : matrice des risques, puis registre filtrable (type, statut). Le serveur reste l'autorité sur l'écriture. *@
+<MatriceRisques Elements="Elements" />
+
+<div class="raid-barre">
+    <div class="form-group">
+        <label for="rd-filtre-type">@T["PfType"]</label>
+        <select id="rd-filtre-type" class="form-input" @onchange="ChoisirType">
+            <option value="">@T["AgTous"]</option>
+            @foreach (var t in Enum.GetValues<TypeDeRaid>())
+            {
+                <option value="@t" selected="@(t == _type)">@T["PjRaidType" + t]</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="rd-filtre-statut">@T["PfStatut"]</label>
+        <select id="rd-filtre-statut" class="form-input" @onchange="ChoisirStatut">
+            <option value="">@T["AgTous"]</option>
+            @foreach (var s in Enum.GetValues<StatutDeRaid>())
+            {
+                <option value="@s" selected="@(s == _statut)">@T["PjRaidStatut" + s]</option>
+            }
+        </select>
+    </div>
+    @if (PeutEcrire)
+    {
+        <button type="button" id="rd-ajouter" class="toolbar-btn primary" @onclick="OuvrirCreation">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["RdAjouter"]
+        </button>
+    }
+</div>
+
+@if (Visibles.Count == 0)
+{
+    <div class="empty-state"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><p class="title">@T["FpRaidVide"]</p></div>
+}
+else
+{
+    <table class="table-gp">
+        <caption class="sr-only">@T["FpOngletRaid"]</caption>
+        <thead>
+            <tr>
+                <th scope="col">@T["PfType"]</th>
+                <th scope="col">@T["FpColLibelle"]</th>
+                <th scope="col">@T["FpColCriticite"]</th>
+                <th scope="col">@T["PfStatut"]</th>
+                <th scope="col">@T["RdResponsable"]</th>
+                <th scope="col">@T["FpColEcheance"]</th>
+                @if (PeutEcrire)
+                {
+                    <th scope="col">@T["FpColAction"]</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Visibles)
+            {
+                <tr @key="r.Id">
+                    <td>@T["PjRaidType" + r.Type]</td>
+                    <th scope="row">@r.Titre</th>
+                    <td>@(r.Criticite?.ToString() ?? "-")</td>
+                    <td>@T["PjRaidStatut" + r.Statut]</td>
+                    <td>@(r.ResponsableLibelle ?? "-")</td>
+                    <td>@(r.Echeance?.ToString("d") ?? "-")</td>
+                    @if (PeutEcrire)
+                    {
+                        <td>
+                            <button type="button" class="toolbar-btn" aria-label="@T["RdModifierAria", r.Titre]" @onclick="() => OuvrirModification(r)">
+                                <i class="fa-solid fa-pen" aria-hidden="true"></i> @T["ActionModifier"]
+                            </button>
+                            <button type="button" class="toolbar-btn" aria-label="@T["RdSupprimerAria", r.Titre]" @onclick="() => DemanderSuppression(r)">
+                                <i class="fa-solid fa-trash" aria-hidden="true"></i> @T["ActionSupprimer"]
+                            </button>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (_dialogue == Dlg.Formulaire)
+{
+    <FormulaireRaidDialogue Formulaire="_formulaire" Responsables="Responsables" Creation="_cible is null" Erreur="@_erreur"
+                            OnValide="SurEnregistrerAsync" OnAnnule="Fermer" />
+}
+else if (_dialogue == Dlg.Suppression)
+{
+    <DialogueConfirmation Titre="@T["RdSupprimerTitre"]" Message="@T["RdSupprimerMessage", _cible!.Titre]" Confirmer="@T["ActionSupprimer"]"
+                          Erreur="@_erreur" OnConfirme="SurSupprimerAsync" OnAnnule="Fermer" />
+}
+
+@code {
+    private enum Dlg { Aucun, Formulaire, Suppression }
+
+    private Dlg _dialogue;
+    private bool _focus;
+    private string? _erreur;
+    private TypeDeRaid? _type;
+    private StatutDeRaid? _statut;
+    private ElementRaidDto? _cible;
+    private FormulaireRaid _formulaire = new();
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    [Parameter, EditorRequired] public IReadOnlyList<ElementRaidDto> Elements { get; set; } = [];
+
+    /// <summary>Responsables proposés : membres de l'équipe et chef de l'entité détentrice.</summary>
+    [Parameter] public IReadOnlyList<(Guid Id, string Libelle)> Responsables { get; set; } = [];
+
+    /// <summary>Chef de l'entité détentrice ou membre non observateur actif (déduit par la page ; le serveur tranche).</summary>
+    [Parameter] public bool PeutEcrire { get; set; }
+
+    [Parameter] public EventCallback OnChange { get; set; }
+
+    private IReadOnlyList<ElementRaidDto> Visibles =>
+        [.. Elements.Where(r => (_type is null || r.Type == _type) && (_statut is null || r.Statut == _statut))];
+
+    private void ChoisirType(ChangeEventArgs e) => _type = Enum.TryParse<TypeDeRaid>(e.Value?.ToString(), out var v) ? v : null;
+
+    private void ChoisirStatut(ChangeEventArgs e) => _statut = Enum.TryParse<StatutDeRaid>(e.Value?.ToString(), out var v) ? v : null;
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (_focus)
+        {
+            _focus = false;
+            await Js.InvokeVoidAsync("gpFocus.bouton", "rd-ajouter");
+        }
+    }
+
+    private void OuvrirCreation()
+    {
+        _erreur = null;
+        _cible = null;
+        _formulaire = new FormulaireRaid();
+        _dialogue = Dlg.Formulaire;
+    }
+
+    private void OuvrirModification(ElementRaidDto r)
+    {
+        _erreur = null;
+        _cible = r;
+        _formulaire = FormulaireRaid.De(r);
+        _dialogue = Dlg.Formulaire;
+    }
+
+    private void DemanderSuppression(ElementRaidDto r)
+    {
+        _erreur = null;
+        _cible = r;
+        _dialogue = Dlg.Suppression;
+    }
+
+    private void Fermer()
+    {
+        _dialogue = Dlg.Aucun;
+        _focus = true;
+    }
+
+    private Task SurEnregistrerAsync() => ExecuterAsync(() => Projets.EnregistrerRaidAsync(ProjetId, _cible?.Id, _formulaire), "RdEnregistreOk");
+
+    private Task SurSupprimerAsync() => ExecuterAsync(() => Projets.SupprimerRaidAsync(ProjetId, _cible!.Id), "RdSupprimeOk");
+
+    private async Task ExecuterAsync(Func<Task> action, string succes)
+    {
+        _erreur = null;
+        try
+        {
+            await action();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreur = Erreurs.Detail(e);
+            return;
+        }
+
+        _dialogue = Dlg.Aucun;
+        _focus = true;
+        Notifications.Succes(T[succes]);
+        await OnChange.InvokeAsync();
+    }
+}

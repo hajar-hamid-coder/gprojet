@@ -1,6 +1,6 @@
 namespace Gprojet.Backend.Contracts.Projets;
 
-/// <summary>Élément du registre RAID ; <see cref="Criticite"/> = probabilité × impact, calculée par la base.</summary>
+/// <summary>Élément du registre RAID ; <see cref="Criticite"/> = probabilité × impact, calculée par la base. <see cref="ResponsableLibelle"/> (« Prénom Nom ») n'est renseigné que dans la liste.</summary>
 public sealed record ElementRaidDto(
     Guid Id,
     Guid ProjetId,
@@ -14,4 +14,5 @@ public sealed record ElementRaidDto(
     string? PlanAction,
     DateOnly? Echeance,
     Guid? ResponsableId,
-    uint Version);
+    uint Version,
+    string? ResponsableLibelle = null);

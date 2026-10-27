@@ -454,4 +454,53 @@
   <data name="AffAnnuleeOk" xml:space="preserve"><value>تم إلغاء الإسناد.</value></data>
   <data name="AffAffecteeOk" xml:space="preserve"><value>تم إسناد المشروع.</value></data>
   <data name="AffReaffecteeOk" xml:space="preserve"><value>تمت إعادة إسناد المشروع.</value></data>
+  <data name="EqAjouter" xml:space="preserve"><value>إضافة عضو</value></data>
+  <data name="EqAjouterTitre" xml:space="preserve"><value>إضافة عضو إلى الفريق</value></data>
+  <data name="EqModifierTitre" xml:space="preserve"><value>تعديل العضو</value></data>
+  <data name="EqModifierAria" xml:space="preserve"><value>تعديل العضو {0}</value></data>
+  <data name="EqChef" xml:space="preserve"><value>رئيس المشروع</value></data>
+  <data name="EqChefAria" xml:space="preserve"><value>تعيين {0} رئيسا للمشروع</value></data>
+  <data name="EqChefTitre" xml:space="preserve"><value>تعيين رئيس المشروع</value></data>
+  <data name="EqChefMessage" xml:space="preserve"><value>سيصبح {0} رئيسا للمشروع.</value></data>
+  <data name="EqRetirer" xml:space="preserve"><value>إزالة</value></data>
+  <data name="EqRetirerAria" xml:space="preserve"><value>إزالة {0} من الفريق</value></data>
+  <data name="EqRetirerTitre" xml:space="preserve"><value>إزالة عضو</value></data>
+  <data name="EqRetirerMessage" xml:space="preserve"><value>إزالة {0} من فريق المشروع؟</value></data>
+  <data name="EqAucunCandidat" xml:space="preserve"><value>لا يوجد عون نشط في المصلحة الحاملة.</value></data>
+  <data name="EqChoisirAgent" xml:space="preserve"><value>اختر عونا</value></data>
+  <data name="EqDebut" xml:space="preserve"><value>البداية</value></data>
+  <data name="EqFin" xml:space="preserve"><value>النهاية</value></data>
+  <data name="EqEnregistreOk" xml:space="preserve"><value>تم تحديث الفريق.</value></data>
+  <data name="EqRetireOk" xml:space="preserve"><value>تمت إزالة العضو.</value></data>
+  <data name="EqChefOk" xml:space="preserve"><value>تم تعيين رئيس المشروع.</value></data>
+  <data name="JlAjouter" xml:space="preserve"><value>إضافة معلم</value></data>
+  <data name="JlAjouterTitre" xml:space="preserve"><value>إضافة معلم</value></data>
+  <data name="JlModifierTitre" xml:space="preserve"><value>تعديل المعلم</value></data>
+  <data name="JlModifierAria" xml:space="preserve"><value>تعديل المعلم {0}</value></data>
+  <data name="JlSupprimerAria" xml:space="preserve"><value>حذف المعلم {0}</value></data>
+  <data name="JlSupprimerTitre" xml:space="preserve"><value>حذف معلم</value></data>
+  <data name="JlSupprimerMessage" xml:space="preserve"><value>حذف المعلم «{0}»؟</value></data>
+  <data name="JlPhase" xml:space="preserve"><value>المرحلة</value></data>
+  <data name="JlAucunePhase" xml:space="preserve"><value>بدون مرحلة</value></data>
+  <data name="JlAnnule" xml:space="preserve"><value>معلم ملغى</value></data>
+  <data name="JlEnregistreOk" xml:space="preserve"><value>تم حفظ المعلم.</value></data>
+  <data name="JlSupprimeOk" xml:space="preserve"><value>تم حذف المعلم.</value></data>
+  <data name="RdAjouter" xml:space="preserve"><value>إضافة عنصر</value></data>
+  <data name="RdAjouterTitre" xml:space="preserve"><value>إضافة عنصر RAID</value></data>
+  <data name="RdModifierTitre" xml:space="preserve"><value>تعديل عنصر RAID</value></data>
+  <data name="RdModifierAria" xml:space="preserve"><value>تعديل {0}</value></data>
+  <data name="RdSupprimerAria" xml:space="preserve"><value>حذف {0}</value></data>
+  <data name="RdSupprimerTitre" xml:space="preserve"><value>حذف عنصر RAID</value></data>
+  <data name="RdSupprimerMessage" xml:space="preserve"><value>حذف «{0}» من السجل؟</value></data>
+  <data name="RdTitre" xml:space="preserve"><value>العنوان</value></data>
+  <data name="RdProbabilite" xml:space="preserve"><value>الاحتمال</value></data>
+  <data name="RdImpact" xml:space="preserve"><value>الأثر</value></data>
+  <data name="RdChoisir" xml:space="preserve"><value>اختر</value></data>
+  <data name="RdPlanAction" xml:space="preserve"><value>خطة العمل</value></data>
+  <data name="RdResponsable" xml:space="preserve"><value>المسؤول</value></data>
+  <data name="RdAucunResponsable" xml:space="preserve"><value>بدون مسؤول</value></data>
+  <data name="RdMatriceTitre" xml:space="preserve"><value>مصفوفة المخاطر النشطة (الاحتمال × الأثر)</value></data>
+  <data name="RdCelluleAria" xml:space="preserve"><value>الاحتمال {0}، الأثر {1}: {2} خطر</value></data>
+  <data name="RdEnregistreOk" xml:space="preserve"><value>تم حفظ عنصر RAID.</value></data>
+  <data name="RdSupprimeOk" xml:space="preserve"><value>تم حذف عنصر RAID.</value></data>
 </root>

@@ -81,21 +81,30 @@ public sealed class SuiviProjetService(
         saisie.Statut = StatutCalcule(saisie, jour);
     }
 
+    public async Task<bool> PeutEcrireAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct = default) =>
+        EstOuvert(projet) && await EstHabiliteAsync(projet, acteurId, jour, ct);
+
     private async Task ExigerEcritureAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct)
     {
-        var detentrice = projet.EntitePorteuseId ?? projet.EntiteCreatriceId;
-        // Membre actif à la date (le chef de projet est un membre de rôle CHEF_PROJET) : une appartenance échue n'écrit plus.
-        var estMembre = projet.MembreProjets.Any(m => m.AgentId == acteurId && m.RoleProjet != RoleProjet.Observateur && m.EstActifLe(jour));
-        if (!estMembre
-            && !(await droits.EntitesAutoriseesAsync(acteurId, DroitDelegable.Affecter, jour, ct)).Any(e => e.Id == detentrice))
+        if (!await EstHabiliteAsync(projet, acteurId, jour, ct))
         {
             throw new AccesRefuseException("Seuls le chef de l'entité détentrice (et ses délégataires), le chef de projet et les membres de l'équipe modifient le suivi du projet.");
         }
 
-        if (projet.Statut is StatutProjet.Cloture or StatutProjet.Archive)
+        if (!EstOuvert(projet))
         {
             throw new RegleMetierException("Un projet clôturé ou archivé est en lecture seule.");
         }
+    }
+
+    private static bool EstOuvert(Projet projet) => projet.Statut is not (StatutProjet.Cloture or StatutProjet.Archive);
+
+    // Membre actif à la date (le chef de projet est un membre de rôle CHEF_PROJET) : une appartenance échue n'écrit plus.
+    private async Task<bool> EstHabiliteAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct)
+    {
+        var detentrice = projet.EntitePorteuseId ?? projet.EntiteCreatriceId;
+        return projet.MembreProjets.Any(m => m.AgentId == acteurId && m.RoleProjet != RoleProjet.Observateur && m.EstActifLe(jour))
+               || (await droits.EntitesAutoriseesAsync(acteurId, DroitDelegable.Affecter, jour, ct)).Any(e => e.Id == detentrice);
     }
 
     private async Task ExigerResponsableAdmissibleAsync(Projet projet, Guid? responsableId, DateOnly jour, CancellationToken ct)

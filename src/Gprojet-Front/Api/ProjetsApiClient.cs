@@ -68,6 +68,31 @@ public sealed class ProjetsApiClient(HttpClient http) : ApiClientBase(http)
     public async Task<IReadOnlyList<ElementRaidDto>> ListerRaidAsync(Guid id, CancellationToken ct = default) =>
         await GetAsync<List<ElementRaidDto>>($"{Racine}/{id}/raid", ct) ?? [];
 
+    public Task<MembreProjetDto?> AjouterMembreAsync(Guid id, AjouterMembreDto dto, CancellationToken ct = default) =>
+        PostAsync<MembreProjetDto>($"{Racine}/{id}/membres", dto, ct);
+
+    public Task<MembreProjetDto?> ModifierMembreAsync(Guid id, Guid membreId, ModifierMembreDto dto, CancellationToken ct = default) =>
+        PutAsync<MembreProjetDto>($"{Racine}/{id}/membres/{membreId}", dto, ct);
+
+    public Task RetirerMembreAsync(Guid id, Guid membreId, CancellationToken ct = default) => DeleteAsync($"{Racine}/{id}/membres/{membreId}", ct);
+
+    public Task<MembreProjetDto?> DesignerChefAsync(Guid id, DesignerChefProjetDto dto, CancellationToken ct = default) =>
+        PutAsync<MembreProjetDto>($"{Racine}/{id}/chef-projet", dto, ct);
+
+    public Task<JalonDto?> CreerJalonAsync(Guid id, SaisieJalonDto dto, CancellationToken ct = default) => PostAsync<JalonDto>($"{Racine}/{id}/jalons", dto, ct);
+
+    public Task<JalonDto?> ModifierJalonAsync(Guid id, Guid jalonId, SaisieJalonDto dto, CancellationToken ct = default) =>
+        PutAsync<JalonDto>($"{Racine}/{id}/jalons/{jalonId}", dto, ct);
+
+    public Task SupprimerJalonAsync(Guid id, Guid jalonId, CancellationToken ct = default) => DeleteAsync($"{Racine}/{id}/jalons/{jalonId}", ct);
+
+    public Task<ElementRaidDto?> CreerRaidAsync(Guid id, SaisieRaidDto dto, CancellationToken ct = default) => PostAsync<ElementRaidDto>($"{Racine}/{id}/raid", dto, ct);
+
+    public Task<ElementRaidDto?> ModifierRaidAsync(Guid id, Guid elementId, SaisieRaidDto dto, CancellationToken ct = default) =>
+        PutAsync<ElementRaidDto>($"{Racine}/{id}/raid/{elementId}", dto, ct);
+
+    public Task SupprimerRaidAsync(Guid id, Guid elementId, CancellationToken ct = default) => DeleteAsync($"{Racine}/{id}/raid/{elementId}", ct);
+
     public async Task<IReadOnlyList<HistoriqueProjetDto>> ListerHistoriqueAsync(Guid id, CancellationToken ct = default) =>
         await GetAsync<List<HistoriqueProjetDto>>($"{Racine}/{id}/historique", ct) ?? [];
 }

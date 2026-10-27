@@ -1,5 +1,6 @@
 @page "/projets/{ProjetId:guid}"
 @using System.Globalization
+@using Gprojet.Backend.Contracts.Organisation
 @using Gprojet.Backend.Contracts.Projets
 @using Gprojet.Front.Api
 @using Gprojet.Front.Components
@@ -113,101 +114,15 @@ else
                 }
                 @if (_onglet == Onglet.Equipe)
                 {
-                    @if (_membres!.Count == 0)
-                    {
-                        <div class="empty-state"><i class="fa-solid fa-users" aria-hidden="true"></i><p class="title">@T["FpEquipeVide"]</p></div>
-                    }
-                    else
-                    {
-                        <table class="table-gp">
-                            <caption class="sr-only">@T["FpOngletEquipe"]</caption>
-                            <thead>
-                                <tr>
-                                    <th scope="col">@T["FpColAgent"]</th>
-                                    <th scope="col">@T["FpColRole"]</th>
-                                    <th scope="col">@T["FpColQuota"]</th>
-                                    <th scope="col">@T["NpPeriode"]</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var m in _membres)
-                                {
-                                    <tr @key="m.Id">
-                                        <th scope="row">@(m.AgentLibelle ?? "-")</th>
-                                        <td>@T["PjRole" + m.RoleProjet]</td>
-                                        <td>@m.QuotaPct.ToString("0.##") %</td>
-                                        <td>@Periode(m.DateDebut, m.DateFin)</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    }
+                    <OngletEquipe ProjetId="ProjetId" Membres="_membres!" EntitePorteuseId="_projet.EntitePorteuseId" PeutGerer="_projet.PeutGererEquipe" OnChange="RechargerEquipeAsync" />
                 }
                 @if (_onglet == Onglet.Jalons)
                 {
-                    @if (_jalons!.Count == 0)
-                    {
-                        <div class="empty-state"><i class="fa-solid fa-flag" aria-hidden="true"></i><p class="title">@T["FpJalonsVide"]</p></div>
-                    }
-                    else
-                    {
-                        <table class="table-gp">
-                            <caption class="sr-only">@T["FpOngletJalons"]</caption>
-                            <thead>
-                                <tr>
-                                    <th scope="col">@T["FpColLibelle"]</th>
-                                    <th scope="col">@T["FpColDatePrevue"]</th>
-                                    <th scope="col">@T["FpColDateReelle"]</th>
-                                    <th scope="col">@T["PfStatut"]</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var j in _jalons)
-                                {
-                                    <tr @key="j.Id">
-                                        <th scope="row">@j.Libelle</th>
-                                        <td>@j.DatePrevue.ToString("d")</td>
-                                        <td>@(j.DateReelle?.ToString("d") ?? "-")</td>
-                                        <td><span class="status-badge @ApparenceProjet.Classe(j.Statut)">@T["PjJalon" + j.Statut]</span></td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    }
+                    <OngletJalons ProjetId="ProjetId" Jalons="_jalons!" Phases="_projet.Phases" PeutEcrire="_projet.PeutEcrireSuivi" OnChange="RechargerJalonsAsync" />
                 }
                 @if (_onglet == Onglet.Raid)
                 {
-                    @if (_raid!.Count == 0)
-                    {
-                        <div class="empty-state"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><p class="title">@T["FpRaidVide"]</p></div>
-                    }
-                    else
-                    {
-                        <table class="table-gp">
-                            <caption class="sr-only">@T["FpOngletRaid"]</caption>
-                            <thead>
-                                <tr>
-                                    <th scope="col">@T["PfType"]</th>
-                                    <th scope="col">@T["FpColLibelle"]</th>
-                                    <th scope="col">@T["FpColCriticite"]</th>
-                                    <th scope="col">@T["PfStatut"]</th>
-                                    <th scope="col">@T["FpColEcheance"]</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var r in _raid)
-                                {
-                                    <tr @key="r.Id">
-                                        <td>@T["PjRaidType" + r.Type]</td>
-                                        <th scope="row">@r.Titre</th>
-                                        <td>@(r.Criticite?.ToString() ?? "-")</td>
-                                        <td>@T["PjRaidStatut" + r.Statut]</td>
-                                        <td>@(r.Echeance?.ToString("d") ?? "-")</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    }
+                    <OngletRaid ProjetId="ProjetId" Elements="_raid!" Responsables="Responsables" PeutEcrire="_projet.PeutEcrireSuivi" OnChange="RechargerRaidAsync" />
                 }
                 @if (_onglet == Onglet.Affectation)
                 {
@@ -288,14 +203,15 @@ else
     private IReadOnlyList<HistoriqueProjetDto>? _historique;
     private Dictionary<Guid, string> _libellesTypes = [];
     private Dictionary<Guid, string> _libellesEntites = [];
+    private IReadOnlyList<EntiteOrganisationnelleDto> _entites = [];
 
     [Parameter] public Guid ProjetId { get; set; }
 
     private bool EnAttente => _onglet switch
     {
         Onglet.Equipe => _membres is null,
-        Onglet.Jalons => _jalons is null,
-        Onglet.Raid => _raid is null,
+        Onglet.Jalons => _jalons is null || _membres is null,
+        Onglet.Raid => _raid is null || _membres is null,
         Onglet.Affectation => _affectations is null,
         Onglet.Historique => _historique is null,
         _ => false,
@@ -337,7 +253,8 @@ else
             try
             {
                 _libellesTypes = (await Types.ListerAsync()).ToDictionary(t => t.Id, t => t.Libelle);
-                _libellesEntites = (await Organisation.ListerAsync()).ToDictionary(e => e.Id, e => e.Libelle);
+                _entites = await Organisation.ListerAsync();
+                _libellesEntites = _entites.ToDictionary(e => e.Id, e => e.Libelle);
             }
             catch (Exception e) when (e is ApiException or HttpRequestException)
             {
@@ -385,11 +302,17 @@ else
                 case Onglet.Equipe when _membres is null:
                     _membres = await Projets.ListerMembresAsync(ProjetId);
                     break;
-                case Onglet.Jalons when _jalons is null:
-                    _jalons = await Projets.ListerJalonsAsync(ProjetId);
-                    break;
-                case Onglet.Raid when _raid is null:
-                    _raid = await Projets.ListerRaidAsync(ProjetId);
+                case Onglet.Jalons or Onglet.Raid:
+                    _membres ??= await Projets.ListerMembresAsync(ProjetId); // droit d'écriture et responsables RAID
+                    if (o == Onglet.Jalons)
+                    {
+                        _jalons ??= await Projets.ListerJalonsAsync(ProjetId);
+                    }
+                    else
+                    {
+                        _raid ??= await Projets.ListerRaidAsync(ProjetId);
+                    }
+
                     break;
                 case Onglet.Affectation when _affectations is null:
                     _affectations = await Projets.ListerAffectationsAsync(ProjetId);
@@ -402,6 +325,46 @@ else
         catch (Exception e) when (e is ApiException or HttpRequestException)
         {
             _erreurOnglet = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+        }
+    }
+
+    private Task RechargerEquipeAsync() => RechargerAsync(async () => _membres = await Projets.ListerMembresAsync(ProjetId));
+
+    private Task RechargerJalonsAsync() => RechargerAsync(async () => _jalons = await Projets.ListerJalonsAsync(ProjetId));
+
+    private Task RechargerRaidAsync() => RechargerAsync(async () => _raid = await Projets.ListerRaidAsync(ProjetId));
+
+    // Après une écriture : la liste concernée et l'historique sont relus, l'onglet reste affiché.
+    private async Task RechargerAsync(Func<Task> relire)
+    {
+        _historique = null;
+        try
+        {
+            await relire();
+            if (_onglet == Onglet.Equipe)
+            {
+                _projet = await Projets.ObtenirAsync(ProjetId); // la désignation du chef de projet change le projet
+            }
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreurOnglet = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+        }
+    }
+
+    // Responsables RAID : membres de l'équipe et chef de l'entité détentrice.
+    private IReadOnlyList<(Guid Id, string Libelle)> Responsables
+    {
+        get
+        {
+            var liste = (_membres ?? []).Select(m => (m.AgentId, m.AgentLibelle ?? "-")).ToList();
+            var detentrice = _entites.FirstOrDefault(e => e.Id == (_projet?.EntitePorteuseId ?? _projet?.EntiteCreatriceId));
+            if (detentrice is { ResponsableId: { } chef } && liste.All(r => r.AgentId != chef))
+            {
+                liste.Add((chef, detentrice.ResponsableNom ?? "-"));
+            }
+
+            return liste;
         }
     }
 

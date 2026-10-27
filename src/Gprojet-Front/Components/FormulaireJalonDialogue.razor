@@ -1,0 +1,61 @@
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Models.Projets
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T[Creation ? "JlAjouterTitre" : "JlModifierTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="jl-libelle">@T["FpColLibelle"]</label>
+            <InputText id="jl-libelle" class="form-input" @bind-Value="Formulaire.Libelle" maxlength="200" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.Libelle" role="alert" />
+        </div>
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="jl-prevue">@T["FpColDatePrevue"]</label>
+                <InputDate id="jl-prevue" class="form-input" @bind-Value="Formulaire.DatePrevue" aria-required="true" />
+                <ValidationMessage For="() => Formulaire.DatePrevue" role="alert" />
+            </div>
+            <div class="form-group">
+                <label for="jl-reelle">@T["FpColDateReelle"]</label>
+                <InputDate id="jl-reelle" class="form-input" @bind-Value="Formulaire.DateReelle" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="jl-phase">@T["JlPhase"]</label>
+            <InputSelect id="jl-phase" class="form-input" @bind-Value="Formulaire.PhaseId">
+                <option value="">@T["JlAucunePhase"]</option>
+                @foreach (var p in Phases)
+                {
+                    <option value="@p.Id">@p.Nom</option>
+                }
+            </InputSelect>
+        </div>
+        <div class="form-group">
+            <label><InputCheckbox @bind-Value="Formulaire.Annule" /> @T["JlAnnule"]</label>
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireJalon Formulaire { get; set; } = default!;
+
+    [Parameter] public IReadOnlyList<PhaseProjetDto> Phases { get; set; } = [];
+
+    [Parameter] public bool Creation { get; set; }
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

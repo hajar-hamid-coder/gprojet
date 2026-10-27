@@ -1,0 +1,108 @@
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Models.Projets
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T[Creation ? "RdAjouterTitre" : "RdModifierTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="rd-type">@T["PfType"]</label>
+                <InputSelect id="rd-type" class="form-input" @bind-Value="Formulaire.Type">
+                    @foreach (var t in Enum.GetValues<TypeDeRaid>())
+                    {
+                        <option value="@t">@T["PjRaidType" + t]</option>
+                    }
+                </InputSelect>
+            </div>
+            <div class="form-group">
+                <label for="rd-statut">@T["PfStatut"]</label>
+                <InputSelect id="rd-statut" class="form-input" @bind-Value="Formulaire.Statut">
+                    @foreach (var s in Enum.GetValues<StatutDeRaid>())
+                    {
+                        <option value="@s">@T["PjRaidStatut" + s]</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="rd-titre">@T["RdTitre"]</label>
+            <InputText id="rd-titre" class="form-input" @bind-Value="Formulaire.Titre" maxlength="250" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.Titre" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="rd-description">@T["NpDescription"]</label>
+            <InputTextArea id="rd-description" class="form-input" @bind-Value="Formulaire.Description" rows="2" />
+        </div>
+        @if (Formulaire.Type == TypeDeRaid.Risque)
+        {
+            <div class="form-ligne">
+                <div class="form-group">
+                    <label for="rd-probabilite">@T["RdProbabilite"] (1-5)</label>
+                    <InputSelect id="rd-probabilite" class="form-input" @bind-Value="Formulaire.Probabilite" aria-required="true">
+                        <option value="">@T["RdChoisir"]</option>
+                        @for (var n = 1; n <= 5; n++)
+                        {
+                            <option value="@n">@n</option>
+                        }
+                    </InputSelect>
+                    <ValidationMessage For="() => Formulaire.Probabilite" role="alert" />
+                </div>
+                <div class="form-group">
+                    <label for="rd-impact">@T["RdImpact"] (1-5)</label>
+                    <InputSelect id="rd-impact" class="form-input" @bind-Value="Formulaire.Impact" aria-required="true">
+                        <option value="">@T["RdChoisir"]</option>
+                        @for (var n = 1; n <= 5; n++)
+                        {
+                            <option value="@n">@n</option>
+                        }
+                    </InputSelect>
+                    <ValidationMessage For="() => Formulaire.Impact" role="alert" />
+                </div>
+            </div>
+        }
+        <div class="form-group">
+            <label for="rd-plan">@T["RdPlanAction"]</label>
+            <InputTextArea id="rd-plan" class="form-input" @bind-Value="Formulaire.PlanAction" rows="2" />
+        </div>
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="rd-echeance">@T["FpColEcheance"]</label>
+                <InputDate id="rd-echeance" class="form-input" @bind-Value="Formulaire.Echeance" />
+            </div>
+            <div class="form-group">
+                <label for="rd-responsable">@T["RdResponsable"]</label>
+                <InputSelect id="rd-responsable" class="form-input" @bind-Value="Formulaire.ResponsableId">
+                    <option value="">@T["RdAucunResponsable"]</option>
+                    @foreach (var r in Responsables)
+                    {
+                        <option value="@r.Id">@r.Libelle</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireRaid Formulaire { get; set; } = default!;
+
+    [Parameter] public IReadOnlyList<(Guid Id, string Libelle)> Responsables { get; set; } = [];
+
+    [Parameter] public bool Creation { get; set; }
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

@@ -420,3 +420,11 @@
 - **2026-10-26 15:15** — Hypothèse H-084 créée pour P5-T08 (bloquante : non).
 - **2026-10-26 15:15** — NOTE P5-T08 — commit b80ea26
 - **2026-10-26 15:15** — P5-T08 EN_COURS → A_VALIDER — preuve : dotnet test → front 131/131 (AffectationTests : renvoi sans motif refusé sans appel, frise chronologique), backend 315/315 (file + anti-fuite); vérificateur OK; commit b80ea26
+- **2026-10-26 15:15** — P5-T09 NON_FAIT → EN_COURS
+- **2026-10-26 15:15** — Hypothèse H-085 créée pour P5-T09 (bloquante : non).
+- **2026-10-26 15:15** — NOTE P5-T09 — délégué à executeur-sonnet (essai 1)
+- **2026-10-26 15:46** — NOTE P5-T09 — exécuteur OK (essai 1) ; revue : capacité d'écriture jalons/RAID approchée par rôles (chef de service porteur oublié) → essai 2 avec indicateur API
+- **2026-10-26 15:46** — NOTE P5-T09 — renvoyé à executeur-sonnet (essai 2)
+- **2026-10-26 16:08** — NOTE P5-T09 — exécuteur OK (essai 2) : indicateurs PeutEcrireSuivi/PeutGererEquipe, back 316/316, front 138/138
+- **2026-10-27 07:56** — NOTE P5-T09 — vérificateur OK (essai 2)
+- **2026-10-27 07:56** — Hypothèse H-086 créée pour P5-T09 (bloquante : non).

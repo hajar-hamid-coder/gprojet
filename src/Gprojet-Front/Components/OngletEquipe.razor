@@ -1,0 +1,218 @@
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Projets
+@using Gprojet.Front.Services
+@using Microsoft.JSInterop
+@inject ProjetsService Projets
+@inject OrganisationService Organisation
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+@* Onglet Équipe. Écriture : indicateur PeutGererEquipe calculé par l'API ; le serveur reste l'autorité (400 / 403 / 409 / 422 affichés dans le dialogue). *@
+@if (PeutGerer)
+{
+    <div class="actions-affectation">
+        <button type="button" id="eq-ajouter" class="toolbar-btn primary" @onclick="OuvrirAjoutAsync">
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i> @T["EqAjouter"]
+        </button>
+    </div>
+}
+@if (_avertissement is not null)
+{
+    <div class="message-avertissement" role="status"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> @_avertissement</div>
+}
+@if (Membres.Count == 0)
+{
+    <div class="empty-state"><i class="fa-solid fa-users" aria-hidden="true"></i><p class="title">@T["FpEquipeVide"]</p></div>
+}
+else
+{
+    <table class="table-gp">
+        <caption class="sr-only">@T["FpOngletEquipe"]</caption>
+        <thead>
+            <tr>
+                <th scope="col">@T["FpColAgent"]</th>
+                <th scope="col">@T["FpColRole"]</th>
+                <th scope="col">@T["FpColQuota"]</th>
+                <th scope="col">@T["NpPeriode"]</th>
+                @if (PeutGerer)
+                {
+                    <th scope="col">@T["FpColAction"]</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Membres)
+            {
+                <tr @key="m.Id">
+                    <th scope="row">@(m.AgentLibelle ?? "-")</th>
+                    <td>@T["PjRole" + m.RoleProjet]</td>
+                    <td>@m.QuotaPct.ToString("0.##") %</td>
+                    <td>@Periode(m)</td>
+                    @if (PeutGerer)
+                    {
+                        <td>
+                            <button type="button" class="toolbar-btn" aria-label="@T["EqModifierAria", m.AgentLibelle ?? "-"]" @onclick="() => OuvrirModification(m)">
+                                <i class="fa-solid fa-pen" aria-hidden="true"></i> @T["ActionModifier"]
+                            </button>
+                            @if (m.RoleProjet == RoleDeProjet.Membre)
+                            {
+                                <button type="button" class="toolbar-btn" aria-label="@T["EqChefAria", m.AgentLibelle ?? "-"]" @onclick="() => Ouvrir(Dlg.Chef, m)">
+                                    <i class="fa-solid fa-crown" aria-hidden="true"></i> @T["EqChef"]
+                                </button>
+                            }
+                            @if (m.RoleProjet != RoleDeProjet.ChefProjet)
+                            {
+                                <button type="button" class="toolbar-btn" aria-label="@T["EqRetirerAria", m.AgentLibelle ?? "-"]" @onclick="() => Ouvrir(Dlg.Retirer, m)">
+                                    <i class="fa-solid fa-user-minus" aria-hidden="true"></i> @T["EqRetirer"]
+                                </button>
+                            }
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (_dialogue is Dlg.Ajouter or Dlg.Modifier)
+{
+    <FormulaireMembreDialogue Agents="_candidats" Formulaire="_formulaire" Libelle="@_cible?.AgentLibelle" Erreur="@_erreur"
+                              OnValide="SurEnregistrerAsync" OnAnnule="Fermer" />
+}
+else if (_dialogue == Dlg.Retirer)
+{
+    <DialogueConfirmation Titre="@T["EqRetirerTitre"]" Message="@T["EqRetirerMessage", _cible?.AgentLibelle ?? "-"]" Confirmer="@T["EqRetirer"]"
+                          Erreur="@_erreur" OnConfirme="SurRetirerAsync" OnAnnule="Fermer" />
+}
+else if (_dialogue == Dlg.Chef)
+{
+    <DialogueConfirmation Titre="@T["EqChefTitre"]" Message="@T["EqChefMessage", _cible?.AgentLibelle ?? "-"]" Confirmer="@T["EqChef"]"
+                          Erreur="@_erreur" OnConfirme="SurDesignerChefAsync" OnAnnule="Fermer" />
+}
+
+@code {
+    private enum Dlg { Aucun, Ajouter, Modifier, Retirer, Chef }
+
+    private Dlg _dialogue;
+    private bool _focus;
+    private string? _erreur;
+    private string? _avertissement;
+    private MembreProjetDto? _cible;
+    private FormulaireMembre _formulaire = new();
+    private IReadOnlyList<AgentDto> _candidats = [];
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    [Parameter, EditorRequired] public IReadOnlyList<MembreProjetDto> Membres { get; set; } = [];
+
+    /// <summary>Service porteur : seuls ses agents actifs, non déjà membres, sont proposés.</summary>
+    [Parameter] public Guid? EntitePorteuseId { get; set; }
+
+    /// <summary>Indicateur serveur : chef du service porteur (ou délégataire), projet EN_COURS.</summary>
+    [Parameter] public bool PeutGerer { get; set; }
+
+    /// <summary>Appelé après chaque écriture réussie, pour relire l'équipe.</summary>
+    [Parameter] public EventCallback OnChange { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (_focus)
+        {
+            _focus = false;
+            await Js.InvokeVoidAsync("gpFocus.bouton", "eq-ajouter");
+        }
+    }
+
+    private static string Periode(MembreProjetDto m) =>
+        m.DateDebut is null && m.DateFin is null ? "-" : $"{m.DateDebut?.ToString("d") ?? "..."} - {m.DateFin?.ToString("d") ?? "..."}";
+
+    private void Ouvrir(Dlg d, MembreProjetDto m)
+    {
+        _erreur = null;
+        _cible = m;
+        _dialogue = d;
+    }
+
+    private void Fermer()
+    {
+        _dialogue = Dlg.Aucun;
+        _focus = true;
+    }
+
+    // Candidats = agents actifs de l'entité porteuse qui ne sont pas déjà dans l'équipe.
+    private async Task OuvrirAjoutAsync()
+    {
+        _erreur = null;
+        _avertissement = null;
+        try
+        {
+            var agents = new List<AgentDto>();
+            if (EntitePorteuseId is { } entite)
+            {
+                PageDto<AgentDto> page;
+                var numero = 1;
+                do
+                {
+                    page = await Organisation.RechercherAgentsAsync(new AgentRechercheDto { EntiteId = entite, Page = numero++, Taille = 100 });
+                    agents.AddRange(page.Elements);
+                }
+                while (page.Elements.Count > 0 && agents.Count < page.Total);
+            }
+
+            var membres = Membres.Select(m => m.AgentId).ToHashSet();
+            _candidats = [.. agents.Where(a => a.Actif && a.EntiteId == EntitePorteuseId && !membres.Contains(a.Id)).OrderBy(a => a.Nom).ThenBy(a => a.Prenom)];
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+            return;
+        }
+
+        _cible = null;
+        _formulaire = new FormulaireMembre();
+        _dialogue = Dlg.Ajouter;
+    }
+
+    private void OuvrirModification(MembreProjetDto m)
+    {
+        Ouvrir(Dlg.Modifier, m);
+        _formulaire = FormulaireMembre.De(m);
+    }
+
+    private Task SurEnregistrerAsync() => ExecuterAsync(async () =>
+    {
+        var membre = _dialogue == Dlg.Modifier
+            ? await Projets.ModifierMembreAsync(ProjetId, _cible!.Id, _formulaire)
+            : await Projets.AjouterMembreAsync(ProjetId, _formulaire);
+        _avertissement = membre?.Avertissement; // surcharge : affichée telle que renvoyée, sans bloquer
+    }, "EqEnregistreOk");
+
+    private Task SurRetirerAsync() => ExecuterAsync(() => Projets.RetirerMembreAsync(ProjetId, _cible!.Id), "EqRetireOk");
+
+    private Task SurDesignerChefAsync() => ExecuterAsync(() => Projets.DesignerChefAsync(ProjetId, _cible!.AgentId), "EqChefOk");
+
+    private async Task ExecuterAsync(Func<Task> action, string succes)
+    {
+        _erreur = null;
+        _avertissement = null;
+        try
+        {
+            await action();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreur = Erreurs.Detail(e);
+            return;
+        }
+
+        _dialogue = Dlg.Aucun;
+        _focus = true;
+        Notifications.Succes(T[succes]);
+        await OnChange.InvokeAsync();
+    }
+}

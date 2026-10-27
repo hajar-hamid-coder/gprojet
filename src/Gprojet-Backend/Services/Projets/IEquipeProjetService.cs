@@ -10,6 +10,9 @@ namespace Gprojet.Backend.Services.Projets;
 /// </summary>
 public interface IEquipeProjetService
 {
+    /// <summary>Même règle que la gestion, sans lever d'exception : sert aux indicateurs de la fiche projet.</summary>
+    Task<bool> PeutGererAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct = default);
+
     Task<ResultatEquipe> AjouterAsync(Projet projet, Guid agentId, MembreProjet saisie, Guid acteurId, DateOnly jour, CancellationToken ct = default);
 
     /// <summary>Applique quota et dates ; <paramref name="role"/> vide = rôle inchangé (refusé s'il vise le chef de projet).</summary>

@@ -26,5 +26,8 @@ public interface ISuiviProjetService
     /// <summary>Applique les champs saisis de <paramref name="saisie"/> à <paramref name="existant"/> (la criticité reste calculée par la base).</summary>
     Task ModifierRaidAsync(Projet projet, ElementRaid existant, ElementRaid saisie, Guid acteurId, DateOnly jour, CancellationToken ct = default);
 
+    /// <summary>Même règle que l'écriture (habilitation et statut), sans lever d'exception : sert aux indicateurs de la fiche projet.</summary>
+    Task<bool> PeutEcrireAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct = default);
+
     Task SupprimerRaidAsync(Projet projet, ElementRaid element, Guid acteurId, DateOnly jour, CancellationToken ct = default);
 }

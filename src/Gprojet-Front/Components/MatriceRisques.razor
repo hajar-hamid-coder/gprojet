@@ -1,0 +1,54 @@
+@using Gprojet.Backend.Contracts.Projets
+@inject IStringLocalizer<Textes> T
+
+@* Matrice 5x5 des risques actifs (OUVERT, EN_COURS) : lignes = probabilité (5 en haut), colonnes = impact. Tableau accessible, jamais la couleur seule. *@
+<table class="matrice-risques">
+    <caption>@T["RdMatriceTitre"]</caption>
+    <thead>
+        <tr>
+            <td class="matrice-coin"><span class="sr-only">@T["RdProbabilite"] / @T["RdImpact"]</span></td>
+            @for (var i = 1; i <= 5; i++)
+            {
+                <th scope="col">@T["RdImpact"] @i</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @for (var p = 5; p >= 1; p--)
+        {
+            <tr>
+                <th scope="row">@T["RdProbabilite"] @p</th>
+                @for (var i = 1; i <= 5; i++)
+                {
+                    var risques = Dans(p, i);
+                    <td class="matrice-cellule crit-@Niveau(p * i)" data-probabilite="@p" data-impact="@i"
+                        aria-label="@T["RdCelluleAria", p, i, risques.Count]">
+                        @if (risques.Count > 0)
+                        {
+                            <strong class="matrice-nombre">@risques.Count</strong>
+                            <ul>
+                                @foreach (var r in risques)
+                                {
+                                    <li @key="r.Id">@r.Titre</li>
+                                }
+                            </ul>
+                        }
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<ElementRaidDto> Elements { get; set; } = [];
+
+    // Les risques clos ou annulés ne comptent pas.
+    private IEnumerable<ElementRaidDto> Actifs => Elements.Where(r =>
+        r.Type == TypeDeRaid.Risque && r.Statut is StatutDeRaid.Ouvert or StatutDeRaid.EnCours && r.Probabilite is not null && r.Impact is not null);
+
+    private List<ElementRaidDto> Dans(int probabilite, int impact) => [.. Actifs.Where(r => r.Probabilite == probabilite && r.Impact == impact)];
+
+    // Criticité = probabilité x impact : 1-4 faible, 5-9 modérée, 10-14 élevée, 15-25 critique.
+    private static int Niveau(int criticite) => criticite switch { <= 4 => 1, <= 9 => 2, <= 14 => 3, _ => 4 };
+}

@@ -132,7 +132,7 @@ internal sealed class ProjetRepository(GpDbContext db) : RepositoryBase<Projet>(
     public void SupprimerJalon(Jalon jalon) => Db.Set<Jalon>().Remove(jalon);
 
     public async Task<IReadOnlyList<ElementRaid>> ListerRaidAsync(Guid projetId, TypeElementRaid? type, StatutElementRaid? statut, CancellationToken ct = default) =>
-        await Db.Set<ElementRaid>().AsNoTracking()
+        await Db.Set<ElementRaid>().AsNoTracking().Include(e => e.Responsable)
             .Where(e => e.ProjetId == projetId && (type == null || e.Type == type) && (statut == null || e.Statut == statut))
             .OrderByDescending(e => e.Criticite ?? 0).ThenBy(e => e.CreeLe).ThenBy(e => e.Id)
             .ToListAsync(ct);

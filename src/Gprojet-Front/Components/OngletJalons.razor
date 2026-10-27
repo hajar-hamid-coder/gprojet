@@ -1,0 +1,162 @@
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Projets
+@using Gprojet.Front.Services
+@using Microsoft.JSInterop
+@inject ProjetsService Projets
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+@* Onglet Jalons, triés par date prévue. Le statut est celui calculé par l'API ; le serveur reste l'autorité sur l'écriture. *@
+@if (PeutEcrire)
+{
+    <div class="actions-affectation">
+        <button type="button" id="jl-ajouter" class="toolbar-btn primary" @onclick="OuvrirCreation">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["JlAjouter"]
+        </button>
+    </div>
+}
+@if (Jalons.Count == 0)
+{
+    <div class="empty-state"><i class="fa-solid fa-flag" aria-hidden="true"></i><p class="title">@T["FpJalonsVide"]</p></div>
+}
+else
+{
+    <table class="table-gp">
+        <caption class="sr-only">@T["FpOngletJalons"]</caption>
+        <thead>
+            <tr>
+                <th scope="col">@T["FpColLibelle"]</th>
+                <th scope="col">@T["JlPhase"]</th>
+                <th scope="col">@T["FpColDatePrevue"]</th>
+                <th scope="col">@T["FpColDateReelle"]</th>
+                <th scope="col">@T["PfStatut"]</th>
+                @if (PeutEcrire)
+                {
+                    <th scope="col">@T["FpColAction"]</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var j in Tries)
+            {
+                <tr @key="j.Id">
+                    <th scope="row">@j.Libelle</th>
+                    <td>@NomPhase(j)</td>
+                    <td>@j.DatePrevue.ToString("d")</td>
+                    <td>@(j.DateReelle?.ToString("d") ?? "-")</td>
+                    <td><span class="status-badge @ApparenceProjet.Classe(j.Statut)">@T["PjJalon" + j.Statut]</span></td>
+                    @if (PeutEcrire)
+                    {
+                        <td>
+                            <button type="button" class="toolbar-btn" aria-label="@T["JlModifierAria", j.Libelle]" @onclick="() => OuvrirModification(j)">
+                                <i class="fa-solid fa-pen" aria-hidden="true"></i> @T["ActionModifier"]
+                            </button>
+                            <button type="button" class="toolbar-btn" aria-label="@T["JlSupprimerAria", j.Libelle]" @onclick="() => DemanderSuppression(j)">
+                                <i class="fa-solid fa-trash" aria-hidden="true"></i> @T["ActionSupprimer"]
+                            </button>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (_dialogue == Dlg.Formulaire)
+{
+    <FormulaireJalonDialogue Formulaire="_formulaire" Phases="Phases" Creation="_cible is null" Erreur="@_erreur" OnValide="SurEnregistrerAsync" OnAnnule="Fermer" />
+}
+else if (_dialogue == Dlg.Suppression)
+{
+    <DialogueConfirmation Titre="@T["JlSupprimerTitre"]" Message="@T["JlSupprimerMessage", _cible!.Libelle]" Confirmer="@T["ActionSupprimer"]"
+                          Erreur="@_erreur" OnConfirme="SurSupprimerAsync" OnAnnule="Fermer" />
+}
+
+@code {
+    private enum Dlg { Aucun, Formulaire, Suppression }
+
+    private Dlg _dialogue;
+    private bool _focus;
+    private string? _erreur;
+    private JalonDto? _cible;
+    private FormulaireJalon _formulaire = new();
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    [Parameter, EditorRequired] public IReadOnlyList<JalonDto> Jalons { get; set; } = [];
+
+    [Parameter] public IReadOnlyList<PhaseProjetDto> Phases { get; set; } = [];
+
+    /// <summary>Chef de l'entité détentrice ou membre non observateur actif (déduit par la page ; le serveur tranche).</summary>
+    [Parameter] public bool PeutEcrire { get; set; }
+
+    [Parameter] public EventCallback OnChange { get; set; }
+
+    private string NomPhase(JalonDto j) => Phases.FirstOrDefault(p => p.Id == j.PhaseId)?.Nom ?? "-";
+
+    private IEnumerable<JalonDto> Tries => Jalons.OrderBy(j => j.DatePrevue).ThenBy(j => j.Libelle);
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (_focus)
+        {
+            _focus = false;
+            await Js.InvokeVoidAsync("gpFocus.bouton", "jl-ajouter");
+        }
+    }
+
+    private void OuvrirCreation()
+    {
+        _erreur = null;
+        _cible = null;
+        _formulaire = new FormulaireJalon();
+        _dialogue = Dlg.Formulaire;
+    }
+
+    private void OuvrirModification(JalonDto j)
+    {
+        _erreur = null;
+        _cible = j;
+        _formulaire = FormulaireJalon.De(j);
+        _dialogue = Dlg.Formulaire;
+    }
+
+    private void DemanderSuppression(JalonDto j)
+    {
+        _erreur = null;
+        _cible = j;
+        _dialogue = Dlg.Suppression;
+    }
+
+    private void Fermer()
+    {
+        _dialogue = Dlg.Aucun;
+        _focus = true;
+    }
+
+    private Task SurEnregistrerAsync() => ExecuterAsync(() => Projets.EnregistrerJalonAsync(ProjetId, _cible?.Id, _formulaire), "JlEnregistreOk");
+
+    private Task SurSupprimerAsync() => ExecuterAsync(() => Projets.SupprimerJalonAsync(ProjetId, _cible!.Id), "JlSupprimeOk");
+
+    private async Task ExecuterAsync(Func<Task> action, string succes)
+    {
+        _erreur = null;
+        try
+        {
+            await action();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreur = Erreurs.Detail(e);
+            return;
+        }
+
+        _dialogue = Dlg.Aucun;
+        _focus = true;
+        Notifications.Succes(T[succes]);
+        await OnChange.InvokeAsync();
+    }
+}

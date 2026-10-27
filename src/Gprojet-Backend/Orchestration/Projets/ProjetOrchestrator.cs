@@ -22,7 +22,9 @@ public sealed class ProjetOrchestrator(
     IUnitOfWork unite,
     IValidator<CreerProjetDto> validateurCreer,
     IHistoriqueRepository historique,
-    IDroitsService droits)
+    IDroitsService droits,
+    ISuiviProjetService suivi,
+    IEquipeProjetService equipe)
 {
     /// <summary>Le projet existe-t-il dans le périmètre courant ? Évalué par la politique PeutVoirProjet avant toute autre (H-079).</summary>
     public async Task<bool> EstVisibleAsync(Guid id, CancellationToken ct = default) =>
@@ -63,9 +65,18 @@ public sealed class ProjetOrchestrator(
             [.. aAffecter.Select(p => new ProjetAAffecterDto(ProjetMapper.VersResume(p), null))]);
     }
 
-    public async Task<ProjetDto> ObtenirAsync(Guid id, CancellationToken ct = default) =>
-        ProjetMapper.VersDto(await projets.ObtenirAsync(id, await perimetre.ObtenirAsync(ct), ct)
-                             ?? throw new IntrouvableException("Projet introuvable."));
+    /// <summary>Le projet et, pour l'utilisateur courant, les indicateurs d'écriture (suivi, équipe) calculés par les règles des services.</summary>
+    public async Task<ProjetDto> ObtenirAsync(Guid id, CancellationToken ct = default)
+    {
+        var visibles = await perimetre.ObtenirAsync(ct);
+        var dto = ProjetMapper.VersDto(await projets.ObtenirAsync(id, visibles, ct) ?? throw new IntrouvableException("Projet introuvable."));
+        var complet = await projets.ObtenirPourSuiviAsync(id, visibles, ct) ?? throw new IntrouvableException("Projet introuvable.");
+        return dto with
+        {
+            PeutEcrireSuivi = await suivi.PeutEcrireAsync(complet, utilisateur.Id, horloge.Aujourdhui, ct),
+            PeutGererEquipe = await equipe.PeutGererAsync(complet, utilisateur.Id, horloge.Aujourdhui, ct),
+        };
+    }
 
     /// <summary>Journal d'audit du projet, du plus récent au plus ancien (200 lignes au plus). Hors périmètre = 404.</summary>
     public async Task<IReadOnlyList<HistoriqueProjetDto>> ListerHistoriqueAsync(Guid id, CancellationToken ct = default)
