@@ -10,5 +10,7 @@ public sealed class HorlogeSysteme(TimeProvider temps, TimeZoneInfo fuseau) : IH
 
     public DateTimeOffset Maintenant => temps.GetUtcNow();
 
-    public DateOnly Aujourdhui => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(Maintenant, fuseau).DateTime);
+    public DateOnly Aujourdhui => DateDe(Maintenant);
+
+    public DateOnly DateDe(DateTimeOffset instant) => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(instant, fuseau).DateTime);
 }

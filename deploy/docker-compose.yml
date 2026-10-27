@@ -41,6 +41,7 @@ services:
       target: final
     image: gprojet-app:dev
     environment:
+      Jobs__Actif: "true" # tâches planifiées Quartz (schéma quartz, migré par le bundle)
       ConnectionStrings__Gp: Host=postgres;Port=5432;Database=gprojet;Username=gprojet;Password=${POSTGRES_PASSWORD}
     ports:
       - "${APP_HOST_PORT:-8080}:8080"

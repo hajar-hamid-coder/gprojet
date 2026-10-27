@@ -181,5 +181,7 @@ public sealed class HorlogeFactice : IHorloge
 {
     public DateTimeOffset Maintenant { get; set; } = new DateTimeOffset(2026, 10, 16, 12, 30, 45, 123, TimeSpan.Zero).AddTicks(4560);
 
-    public DateOnly Aujourdhui => DateOnly.FromDateTime(Maintenant.UtcDateTime);
+    public DateOnly Aujourdhui => DateDe(Maintenant);
+
+    public DateOnly DateDe(DateTimeOffset instant) => DateOnly.FromDateTime(instant.UtcDateTime);
 }

@@ -48,6 +48,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisieJalonDto>, SaisieJalonDtoValidator>();
         services.AddSingleton<IValidator<SaisieRaidDto>, SaisieRaidDtoValidator>();
         services.AddScoped<SuiviProjetOrchestrator>();
+        services.AddScoped<AlertesAffectationOrchestrator>();
         return services;
     }
 }

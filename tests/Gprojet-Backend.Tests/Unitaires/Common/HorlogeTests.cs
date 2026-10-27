@@ -9,7 +9,8 @@ public class HorlogeTests
     private sealed class HorlogeFactice(DateTimeOffset now) : IHorloge
     {
         public DateTimeOffset Maintenant => now;
-        public DateOnly Aujourdhui => DateOnly.FromDateTime(now.UtcDateTime);
+        public DateOnly Aujourdhui => DateDe(now);
+        public DateOnly DateDe(DateTimeOffset instant) => DateOnly.FromDateTime(instant.UtcDateTime);
     }
 
     [Fact]
@@ -17,6 +18,13 @@ public class HorlogeTests
     {
         IHorloge h = new HorlogeFactice(new DateTimeOffset(2026, 3, 1, 23, 30, 0, TimeSpan.Zero));
         h.Aujourdhui.Should().Be(new DateOnly(2026, 3, 1));
+    }
+
+    [Fact]
+    public void DateDe_convertit_dans_le_fuseau_metier()
+    {
+        var h = new HorlogeSysteme(TimeProvider.System, TimeZoneInfo.CreateCustomTimeZone("t", TimeSpan.FromHours(1), "t", "t"));
+        h.DateDe(new DateTimeOffset(2026, 3, 1, 23, 30, 0, TimeSpan.Zero)).Should().Be(new DateOnly(2026, 3, 2));
     }
 
     [Fact]

@@ -58,6 +58,19 @@ internal sealed class ProjetRepository(GpDbContext db) : RepositoryBase<Projet>(
         return string.IsNullOrWhiteSpace(valeur) ? "PRJ" : valeur.Trim();
     }
 
+    public async Task<int> ObtenirDelaiAffectationJoursAsync(CancellationToken ct = default)
+    {
+        var valeur = await Db.Set<Parametre>().AsNoTracking().Where(p => p.Cle == "alerte.delai_affectation_jours").Select(p => p.Valeur).FirstOrDefaultAsync(ct);
+        return int.TryParse(valeur, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out var jours) && jours >= 0 ? jours : 5;
+    }
+
+    // Requête système volontairement hors DansPerimetre : le job n'agit pour aucun utilisateur.
+    public async Task<IReadOnlyList<AffectationProjet>> ListerEnAttenteAvantAsync(DateTimeOffset avant, CancellationToken ct = default) =>
+        await Db.Set<AffectationProjet>().AsNoTracking().Include(a => a.EntiteCible)
+            .Where(a => a.EstActive && a.Statut == StatutAffectation.EnAttente && a.DateAffectation < avant && !a.Projet.EstSupprime)
+            .OrderBy(a => a.DateAffectation).ThenBy(a => a.Id)
+            .ToListAsync(ct);
+
     public Task<Projet?> VerrouillerPourAffectationAsync(Guid id, Perimetre perimetre, CancellationToken ct = default) =>
         VerrouillerAsync(id, perimetre, q => q.Include(p => p.AffectationProjets), ct);
 

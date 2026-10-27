@@ -27,6 +27,15 @@ public interface IProjetRepository
     /// <summary>Paramètre <c>projet.prefixe_code</c> ; « PRJ » s'il est absent ou vide.</summary>
     Task<string> ObtenirPrefixeCodeAsync(CancellationToken ct = default);
 
+    /// <summary>Paramètre <c>alerte.delai_affectation_jours</c> ; 5 s'il est absent ou invalide.</summary>
+    Task<int> ObtenirDelaiAffectationJoursAsync(CancellationToken ct = default);
+
+    /// <summary>
+    /// Lecture technique du job système, hors périmètre utilisateur (aucun utilisateur courant) : affectations actives EN_ATTENTE
+    /// de projets non supprimés, déposées avant <paramref name="avant"/>, avec leur entité cible (lecture seule).
+    /// </summary>
+    Task<IReadOnlyList<AffectationProjet>> ListerEnAttenteAvantAsync(DateTimeOffset avant, CancellationToken ct = default);
+
     void Ajouter(Projet projet);
 
     /// <summary>

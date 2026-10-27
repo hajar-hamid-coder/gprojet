@@ -1,10 +1,12 @@
 using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Infrastructure;
+using Gprojet.Backend.Infrastructure.Jobs;
 using Gprojet.Backend.Orchestration;
 using Gprojet.Backend.Repositories;
 using Gprojet.Backend.Services;
 using Gprojet.Backend.Web;
 using Gprojet.Backend.Web.Auth;
+using Gprojet.Backend.Web.Jobs;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Scalar.AspNetCore;
 using Serilog;
@@ -21,7 +23,8 @@ builder.Services
     .AddGpRepositories(builder.Configuration)
     .AddGpServices()
     .AddGpOrchestration()
-    .AddGpWeb(builder.Environment);
+    .AddGpWeb(builder.Environment)
+    .AddGpJobs(builder.Configuration, q => q.PlanifierJobsGp(builder.Configuration));
 
 var app = builder.Build();
 
