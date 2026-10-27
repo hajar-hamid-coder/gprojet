@@ -606,3 +606,10 @@
 **Hypothèse retenue par défaut** : GET api/projets/{id} expose PeutEcrireSuivi et PeutGererEquipe calculés côté serveur par les mêmes prédicats que les services (pas de déduction par rôles). Filtre RAID côté client ; responsable RAID choisi parmi les membres et le chef de l'entité détentrice ; ajout d'observateur externe non exposé.
 **Impact si l'hypothèse est fausse** : Une lecture supplémentaire par ouverture de fiche.
 **Réponse utilisateur** : _en attente_
+
+### H-087 · P5-T10
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-27 07:57
+**Question** : Où vivent les tables Quartz, qu'est-ce qu'un projet « en attente d'affectation », qui est alerté et à quelle fréquence ?
+**Hypothèse retenue par défaut** : Quartz.NET (AdoJobStore PostgreSQL, clustering désactivé) avec ses tables officielles qrtz_* dans un schéma dédié « quartz » créé par une migration EF (script SQL officiel Quartz pour PostgreSQL), hors du schéma métier de référence ; Quartz désactivable par configuration (désactivé dans la fabrique de tests d'intégration sauf test dédié). Job quotidien (heure paramétrable, défaut 07:00 Africa/Casablanca). En attente d'affectation = affectation active EN_ATTENTE dont date_affectation est antérieure de plus de alerte.delai_affectation_jours jours à aujourd'hui (IHorloge) ; chef concerné = responsable de l'entité cible (à défaut délégataire au droit Affecter) ; un événement de domaine AlerteNonAffectation par affectation concernée et par exécution (déduplication laissée aux notifications P9). Seuil strictement supérieur (6 jours > 5 → alerte ; 5 → aucune).
+**Impact si l'hypothèse est fausse** : Schéma technique supplémentaire ; fréquence des alertes.
+**Réponse utilisateur** : _en attente_

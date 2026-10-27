@@ -430,3 +430,11 @@
 - **2026-10-27 07:56** — Hypothèse H-086 créée pour P5-T09 (bloquante : non).
 - **2026-10-27 07:56** — NOTE P5-T09 — commit 3f548be
 - **2026-10-27 07:56** — P5-T09 EN_COURS → A_VALIDER — preuve : dotnet test → front 138/138 (EquipeSuiviTests : risque P4×I5 dans la cellule (4,5) seule, ajout d'équipe limité aux agents actifs du service porteur), backend 316/316; vérificateur OK; commit 3f548be
+- **2026-10-27 07:57** — P5-T10 NON_FAIT → EN_COURS
+- **2026-10-27 07:57** — Hypothèse H-087 créée pour P5-T10 (bloquante : non).
+- **2026-10-27 07:57** — NOTE P5-T10 — délégué à executeur-sonnet (essai 1)
+- **2026-10-27 09:51** — NOTE P5-T10 — Reprise de session : travail non commité cohérent (Quartz, job, AlerteNonAffectation, test) → vérificateur sur l'état actuel
+- **2026-10-27 10:01** — NOTE P5-T10 — vérificateur OK (reprise) ; écart mineur : repli délégataire (H-087) non implémenté, ResponsableId null si l'entité n'a pas de chef
+- **2026-10-27 10:01** — NOTE P5-T10 — commit 540e4cc
+- **2026-10-27 10:01** — Phase P5 terminée par Claude : en attente de validation utilisateur (`/valider-phase P5`).
+- **2026-10-27 10:01** — P5-T10 EN_COURS → A_VALIDER — preuve : dotnet test -> backend 328/328 (AlerteNonAffectationTests : 6 j seuil 5 -> 1 alerte, 4 j et 5 j -> 0, statuts non EN_ATTENTE ignorés, cron 07:00 Africa/Casablanca), front 138/138; vérificateur OK; commit 540e4cc
