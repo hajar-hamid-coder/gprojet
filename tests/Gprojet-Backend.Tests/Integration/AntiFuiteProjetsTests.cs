@@ -36,6 +36,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         "Gprojet.Backend.Web.Controllers.Planification.PhasesController",
         "Gprojet.Backend.Web.Controllers.Planification.ValidationsPhaseController",
         "Gprojet.Backend.Web.Controllers.Planification.TachesController",
+        "Gprojet.Backend.Web.Controllers.Planification.OrdonnancementController",
     ];
 
     private static readonly DateOnly Aujourdhui =DateOnly.FromDateTime(DateTime.UtcNow);
@@ -122,6 +123,12 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         ["PUT api/projets/{projetId:guid}/taches/{tacheId:guid}"] = P(_ => new SaisieTacheDto("Interdite")),
         ["PUT api/projets/{projetId:guid}/taches/{tacheId:guid}/ordre"] = P(_ => new DeplacerTacheDto(1)),
         ["DELETE api/projets/{projetId:guid}/taches/{tacheId:guid}"] = P(),
+        ["POST api/projets/{projetId:guid}/taches/{tacheId:guid}/demarrage"] = P(_ => new DemarrerTacheDto(0, "Interdit")),
+        ["GET api/projets/{projetId:guid}/taches/{tacheId:guid}/derogations"] = P(),
+        ["GET api/projets/{projetId:guid}/dependances"] = P(),
+        ["POST api/projets/{projetId:guid}/dependances"] = P(t => new SaisieDependanceDto(t.Id("tache2"), t.Id("tache"))),
+        ["PUT api/projets/{projetId:guid}/dependances/{dependanceId:guid}"] = P(t => new SaisieDependanceDto(t.Id("tache2"), t.Id("tache"))),
+        ["DELETE api/projets/{projetId:guid}/dependances/{dependanceId:guid}"] = P(),
         ["GET api/projets/types-projet"] = Ref(),
         ["GET api/projets/types-projet/{id:guid}"] = Ref(),
         ["POST api/projets/types-projet"] = Ref(),
@@ -191,6 +198,8 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
 
         _ids["phase"] = (await PosterAsync<PhaseDto>("chefS", $"/api/projets/{Id("P")}/phases", new SaisiePhaseDto("Phase P"), x => x.Id));
         _ids["tache"] = await PosterAsync<TacheDto>("chefS", $"/api/projets/{Id("P")}/taches", new SaisieTacheDto("Tâche P", Id("phase")), x => x.Id);
+        _ids["tache2"] = await PosterAsync<TacheDto>("chefS", $"/api/projets/{Id("P")}/taches", new SaisieTacheDto("Tâche P2", Id("phase")), x => x.Id);
+        _ids["dependance"] = await PosterAsync<DependanceDto>("chefS", $"/api/projets/{Id("P")}/dependances", new SaisieDependanceDto(Id("tache"), Id("tache2")), x => x.Id);
         _ids["livrable"] = await PosterAsync<LivrableDto>("chefS", $"/api/projets/{Id("P")}/phases/{Id("phase")}/livrables", new SaisieLivrableDto("Livrable P"), x => x.Id);
 
         // Projets des profils (cas positifs).
@@ -263,7 +272,8 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
             .Replace("{elementId:guid}", (sous.GetValueOrDefault("elementId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
             .Replace("{phaseId:guid}", (sous.GetValueOrDefault("phaseId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
             .Replace("{tacheId:guid}", (sous.GetValueOrDefault("tacheId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
-            .Replace("{livrableId:guid}", (sous.GetValueOrDefault("livrableId", Guid.NewGuid())).ToString(), StringComparison.Ordinal);
+            .Replace("{livrableId:guid}", (sous.GetValueOrDefault("livrableId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
+            .Replace("{dependanceId:guid}", (sous.GetValueOrDefault("dependanceId", Guid.NewGuid())).ToString(), StringComparison.Ordinal);
 
     private Dictionary<string, Guid> SousRessourcesDeP() => new()
     {
@@ -274,6 +284,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         ["phaseId"] = Id("phase"),
         ["livrableId"] = Id("livrable"),
         ["tacheId"] = Id("tache"),
+        ["dependanceId"] = Id("dependance"),
     };
 
     private async Task<HttpResponseMessage> EnvoyerAsync(string acteur, string cle, string url)
@@ -310,7 +321,9 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
               UNION ALL SELECT 'h' || id || xmin::text FROM planif.phase WHERE projet_id = '{p}'
               UNION ALL SELECT 't' || id || xmin::text FROM planif.tache WHERE projet_id = '{p}'
               UNION ALL SELECT 'l' || id || xmin::text FROM planif.livrable WHERE phase_id IN (SELECT id FROM planif.phase WHERE projet_id = '{p}')
-              UNION ALL SELECT 'v' || id || xmin::text FROM planif.validation_phase WHERE phase_id IN (SELECT id FROM planif.phase WHERE projet_id = '{p}')) e
+              UNION ALL SELECT 'v' || id || xmin::text FROM planif.validation_phase WHERE phase_id IN (SELECT id FROM planif.phase WHERE projet_id = '{p}')
+              UNION ALL SELECT 'd' || id || xmin::text FROM planif.dependance_tache WHERE successeur_id IN (SELECT id FROM planif.tache WHERE projet_id = '{p}')
+              UNION ALL SELECT 'o' || id || xmin::text FROM planif.derogation_ordre WHERE tache_id IN (SELECT id FROM planif.tache WHERE projet_id = '{p}')) e
             """);
     }
 

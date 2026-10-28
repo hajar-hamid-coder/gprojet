@@ -113,13 +113,6 @@ public sealed class TacheService(ITacheRepository taches, ISuiviProjetService su
         }
     }
 
-    private async Task ExigerEcritureAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct)
-    {
-        if (!await suivi.PeutEcrireAsync(projet, acteurId, jour, ct))
-        {
-            throw projet.Statut is StatutProjet.Cloture or StatutProjet.Archive
-                ? new RegleMetierException("Un projet clôturé ou archivé est en lecture seule.")
-                : new AccesRefuseException("Seuls le chef de l'entité détentrice (et ses délégataires), le chef de projet et les membres de l'équipe modifient les tâches.");
-        }
-    }
+    private Task ExigerEcritureAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct) =>
+        suivi.ExigerEcritureTachesAsync(projet, acteurId, jour, ct);
 }

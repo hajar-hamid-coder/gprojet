@@ -676,3 +676,17 @@
 **Hypothèse retenue par défaut** : planif.tache n'a pas de parent_id : pas de sous-tâches, WBS = ordre_phase.ordre_tache ; O et P stockés en charge_optimiste_h/charge_pessimiste_h, PERT arrondi à 0,01 h dans charge_estimee_h, M non stocké ; statut initial = statut initial du workflow TACHE par défaut (422 si absent) ; reste_a_faire_h initialisé à l'estimation ; récurrence RRULE stockée sans génération ; responsable membre actif non observateur.
 **Impact si l'hypothèse est fausse** : Sous-tâches impossibles sans migration ; M non restituable.
 **Réponse utilisateur** : _en attente_
+
+### H-097 · P6-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-28 12:34
+**Question** : Portée des dépendances, sémantique des 4 types avec délai, définition de « démarrer » et « terminé », stockage des dérogations ?
+**Hypothèse retenue par défaut** : Selon database/01-schema.sql et ../Documentation/04-mld.md (tables dependance_tache et dérogation éventuelle) : dépendances entre tâches d'un même projet (même phase ou non) ; types FD (fin→début), DD, FF, DF avec délai en jours (peut être négatif = avance) ; cycle détecté par DFS sur le graphe du projet entier à chaque ajout/modification (422 « cycle »), auto-dépendance et doublon refusés ; démarrer une tâche = passage du statut de catégorie A_FAIRE à EN_COURS via le workflow de T01 ; terminé = catégorie TERMINE ; contrôle de démarrage évalué sur les types FD et DD (prédécesseur terminé / démarré) ; mode BLOQUANT ou SOUPLE porté par la dépendance (colonne du schéma) ; dérogation SOUPLE = justification obligatoire (400 sans), enregistrée (auteur, date, motif) et consultable.
+**Impact si l'hypothèse est fausse** : Contrôle de démarrage pour FF/DF et stockage des dérogations à ajuster.
+**Réponse utilisateur** : _en attente_
+
+### H-098 · P6-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-28 12:57
+**Question** : Sémantique de FF/DF et du délai, route de démarrage, modification du mode BLOQUANT/SOUPLE ?
+**Hypothèse retenue par défaut** : FF et DF contraignent la fin du successeur : aucun effet au démarrage (contrôle à la clôture, plus tard) ; délai enregistré (négatif accepté), non contrôlé au démarrage, utilisé par le chemin critique (P6-T06) ; route dédiée POST taches/{id}/demarrage faute de changement de statut général ; mode projet.mode_ordonnancement lu mais non modifiable par un endpoint (à ajouter à la fiche projet) ; refus de transition par rôle renvoyé en 422.
+**Impact si l'hypothèse est fausse** : Cycle de vie des statuts et choix du mode par l'utilisateur à compléter.
+**Réponse utilisateur** : _en attente_

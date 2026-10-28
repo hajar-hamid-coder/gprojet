@@ -474,3 +474,11 @@
 - **2026-10-28 12:10** — Hypothèse H-096 créée pour P6-T04 (bloquante : non).
 - **2026-10-28 12:10** — NOTE P6-T04 — exécuteur OK (essai 1) : back 346/346 ; front non relancé par l'exécuteur (aucun code front) → vérificateur le rejoue
 - **2026-10-28 12:34** — NOTE P6-T04 — vérificateur OK (essai 1) : back 346/346, front 138/138 ; suites lentes (AntiFuite/PhasesApi), non liées
+- **2026-10-28 12:34** — NOTE P6-T04 — commit e8849fc
+- **2026-10-28 12:34** — P6-T04 EN_COURS → A_VALIDER — preuve : dotnet test -> backend 346/346 (TachesApiTests 4/4 : WBS 2.3 après déplacement, PERT 4/6/14 -> 7 h, responsable non membre -> 400, 8 créations parallèles sans doublon; anti-fuite 5 endpoints), front 138/138; vérificateur OK; commit e8849fc
+- **2026-10-28 12:34** — P6-T05 NON_FAIT → EN_COURS
+- **2026-10-28 12:34** — Hypothèse H-097 créée pour P6-T05 (bloquante : non).
+- **2026-10-28 12:34** — NOTE P6-T05 — délégué à executeur-opus (essai 1)
+- **2026-10-28 12:57** — Hypothèse H-098 créée pour P6-T05 (bloquante : non).
+- **2026-10-28 12:57** — NOTE P6-T05 — exécuteur OK (essai 1) : back 355/355, front 138/138 ; à contrôler : GET dependances anti-fuite passe à vide, mode BLOQUANT/SOUPLE non modifiable
+- **2026-10-28 13:12** — NOTE P6-T05 — vérificateur OK (essai 1) : back 355/355, front 138/138 ; réserve latente : boucle générique anti-fuite vacuous pour GET dependances (DependanceDto sans projetId), couvert par le test 404 identique

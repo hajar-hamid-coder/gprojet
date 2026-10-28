@@ -63,6 +63,9 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisieTacheDto>, SaisieTacheDtoValidator>();
         services.AddSingleton<IValidator<DeplacerTacheDto>, DeplacerTacheDtoValidator>();
         services.AddScoped<TacheOrchestrator>();
+        services.AddSingleton<IValidator<SaisieDependanceDto>, SaisieDependanceDtoValidator>();
+        services.AddSingleton<IValidator<DemarrerTacheDto>, DemarrerTacheDtoValidator>();
+        services.AddScoped<OrdonnancementOrchestrator>();
         services.AddSingleton<IValidator<DeciderValidationPhaseDto>, DeciderValidationPhaseDtoValidator>();
         services.AddScoped<ValidationPhaseOrchestrator>();
         return services;
