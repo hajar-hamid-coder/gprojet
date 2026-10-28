@@ -6,7 +6,7 @@ using Gprojet.Backend.Services.Projets;
 
 namespace Gprojet.Backend.Services.Planification;
 
-public sealed class PhaseService(IPhaseRepository phases, ISuiviProjetService suivi) : IPhaseService
+public sealed class PhaseService(IPhaseRepository phases, ITacheRepository taches, ISuiviProjetService suivi) : IPhaseService
 {
     public async Task CreerAsync(Projet projet, Phase saisie, short? ordre, Guid acteurId, DateOnly jour, CancellationToken ct = default)
     {
@@ -17,6 +17,7 @@ public sealed class PhaseService(IPhaseRepository phases, ISuiviProjetService su
         phases.Ajouter(saisie);
         existantes.Insert(Math.Clamp((ordre ?? short.MaxValue) - 1, 0, existantes.Count), saisie);
         Renumeroter(existantes);
+        await RecalculerWbsAsync(projet.Id, ct);
     }
 
     public async Task ModifierAsync(Projet projet, Phase existante, Phase saisie, Guid acteurId, DateOnly jour, CancellationToken ct = default)
@@ -41,6 +42,7 @@ public sealed class PhaseService(IPhaseRepository phases, ISuiviProjetService su
         liste.Remove(courante);
         liste.Insert(Math.Clamp(ordre - 1, 0, liste.Count), courante);
         Renumeroter(liste);
+        await RecalculerWbsAsync(projet.Id, ct);
     }
 
     public async Task SupprimerAsync(Projet projet, Phase phase, Guid acteurId, DateOnly jour, CancellationToken ct = default)
@@ -53,6 +55,7 @@ public sealed class PhaseService(IPhaseRepository phases, ISuiviProjetService su
 
         phases.Supprimer(phase);
         Renumeroter((await phases.ListerSuiviesAsync(projet.Id, ct)).Where(p => p.Id != phase.Id).ToList());
+        await RecalculerWbsAsync(projet.Id, ct);
     }
 
     public async Task AjouterLivrableAsync(Projet projet, Phase phase, Livrable saisie, Guid acteurId, DateOnly jour, CancellationToken ct = default)
@@ -77,6 +80,10 @@ public sealed class PhaseService(IPhaseRepository phases, ISuiviProjetService su
         await ExigerEcritureAsync(projet, acteurId, jour, ct);
         phases.SupprimerLivrable(livrable);
     }
+
+    /// <summary>L'ordre d'une phase fait partie du code WBS de ses tâches.</summary>
+    private async Task RecalculerWbsAsync(Guid projetId, CancellationToken ct) =>
+        Wbs.Recalculer(await taches.ListerSuiviesDuProjetAsync(projetId, ct));
 
     private static void Renumeroter(List<Phase> ordonnees)
     {

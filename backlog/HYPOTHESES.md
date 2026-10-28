@@ -662,3 +662,17 @@
 **Hypothèse retenue par défaut** : Statuts du schéma A_VENIR, EN_COURS, EN_VALIDATION, VALIDEE, GELEE (pas de SOUMISE) ; avancement = colonne cache planif.phase.avancement_pct (mise à jour par la remontée ticket→tâche→phase, plus tard) comparée au pourcentage de la phase N+1 ; niveau 2 (chef de division) actif si le paramètre phase.validation_chef_division vaut vrai et si la phase est détenue par un SERVICE (paramètre non seedé, à créer par migration) ; décide qui a le droit Valider sur l'entité du niveau, jamais le soumetteur de son propre tour ; entité sans chef = 422.
 **Impact si l'hypothèse est fausse** : Avancement toujours à 0 tant que la remontée n'existe pas ; niveau division inactif par défaut.
 **Réponse utilisateur** : _en attente_
+
+### H-095 · P6-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-28 11:41
+**Question** : Format du WBS, unité d'estimation, hiérarchie des tâches, récurrence et droits ?
+**Hypothèse retenue par défaut** : Selon database/01-schema.sql et ../Documentation/04-mld.md (table tache : parent, ordre, code_wbs, estimation_optimiste/probable/pessimiste, responsable, recurrence) ; WBS = ordre de la phase.position parmi les frères (« 2.3 » = phase 2, tâche 3 ; sous-tâches 2.3.1…), recalculé en transaction pour le sous-arbre à chaque création, déplacement ou suppression ; estimation PERT en heures arrondie à 0,1 h, avec O <= M <= P (400 sinon) ; responsable obligatoirement membre actif du projet (400 sinon) ; récurrence = règle simple (fréquence, intervalle, fin) stockée sans génération automatique ; mêmes droits d'écriture et verrou projet que les phases ; suppression refusée (409) si la tâche a des dépendances, tickets ou temps saisi.
+**Impact si l'hypothèse est fausse** : Format du WBS et règles d'estimation à ajuster.
+**Réponse utilisateur** : _en attente_
+
+### H-096 · P6-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-28 12:10
+**Question** : Sous-tâches, stockage de l'estimation PERT, statut initial et récurrence : conformité au schéma ?
+**Hypothèse retenue par défaut** : planif.tache n'a pas de parent_id : pas de sous-tâches, WBS = ordre_phase.ordre_tache ; O et P stockés en charge_optimiste_h/charge_pessimiste_h, PERT arrondi à 0,01 h dans charge_estimee_h, M non stocké ; statut initial = statut initial du workflow TACHE par défaut (422 si absent) ; reste_a_faire_h initialisé à l'estimation ; récurrence RRULE stockée sans génération ; responsable membre actif non observateur.
+**Impact si l'hypothèse est fausse** : Sous-tâches impossibles sans migration ; M non restituable.
+**Réponse utilisateur** : _en attente_

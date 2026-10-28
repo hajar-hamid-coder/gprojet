@@ -466,3 +466,11 @@
 - **2026-10-28 10:07** — Hypothèse H-094 créée pour P6-T03 (bloquante : non).
 - **2026-10-28 10:07** — NOTE P6-T03 — exécuteur OK (essai 1) : back 342/342, front 138/138 ; à contrôler : avancement_pct non alimenté, paramètre phase.validation_chef_division non seedé, ponytail-review non lancé
 - **2026-10-28 11:41** — NOTE P6-T03 — vérificateur OK (essai 1) : back 342/342 (rejoué), front 138/138 ; 1 échec isolé sur 4 runs (500 sur POST livrables dans AntiFuite, test de 37 min, non reproduit) à surveiller, 3e instabilité à durées anormales de la phase
+- **2026-10-28 11:41** — NOTE P6-T03 — commit 02d3bef
+- **2026-10-28 11:41** — P6-T03 EN_COURS → A_VALIDER — preuve : dotnet test -> backend 342/342 (ValidationPhaseApiTests 6/6 : séquentiel N+1 refusé tant que N non validée, chevauchement 50 % refusé à 40 % et accepté à 60 %, rejet -> tour 2 avec tour 1 conservé; anti-fuite 4 endpoints), front 138/138; vérificateur OK; commit 02d3bef
+- **2026-10-28 11:41** — P6-T04 NON_FAIT → EN_COURS
+- **2026-10-28 11:41** — Hypothèse H-095 créée pour P6-T04 (bloquante : non).
+- **2026-10-28 11:41** — NOTE P6-T04 — délégué à executeur-sonnet (essai 1)
+- **2026-10-28 12:10** — Hypothèse H-096 créée pour P6-T04 (bloquante : non).
+- **2026-10-28 12:10** — NOTE P6-T04 — exécuteur OK (essai 1) : back 346/346 ; front non relancé par l'exécuteur (aucun code front) → vérificateur le rejoue
+- **2026-10-28 12:34** — NOTE P6-T04 — vérificateur OK (essai 1) : back 346/346, front 138/138 ; suites lentes (AntiFuite/PhasesApi), non liées

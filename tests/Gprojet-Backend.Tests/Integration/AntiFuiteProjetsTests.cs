@@ -35,6 +35,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
     [
         "Gprojet.Backend.Web.Controllers.Planification.PhasesController",
         "Gprojet.Backend.Web.Controllers.Planification.ValidationsPhaseController",
+        "Gprojet.Backend.Web.Controllers.Planification.TachesController",
     ];
 
     private static readonly DateOnly Aujourdhui =DateOnly.FromDateTime(DateTime.UtcNow);
@@ -116,6 +117,11 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         ["GET api/projets/{projetId:guid}/phases/{phaseId:guid}/validations"] = P(),
         ["POST api/projets/{projetId:guid}/phases/{phaseId:guid}/soumission"] = P(),
         ["POST api/projets/{projetId:guid}/phases/{phaseId:guid}/decision"] = P(_ => new DeciderValidationPhaseDto(true)),
+        ["GET api/projets/{projetId:guid}/taches"] = P(),
+        ["POST api/projets/{projetId:guid}/taches"] = P(t => new SaisieTacheDto("Interdite", t.Id("phase"))),
+        ["PUT api/projets/{projetId:guid}/taches/{tacheId:guid}"] = P(_ => new SaisieTacheDto("Interdite")),
+        ["PUT api/projets/{projetId:guid}/taches/{tacheId:guid}/ordre"] = P(_ => new DeplacerTacheDto(1)),
+        ["DELETE api/projets/{projetId:guid}/taches/{tacheId:guid}"] = P(),
         ["GET api/projets/types-projet"] = Ref(),
         ["GET api/projets/types-projet/{id:guid}"] = Ref(),
         ["POST api/projets/types-projet"] = Ref(),
@@ -184,6 +190,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         _ids["raid"] = await PosterAsync<ElementRaidDto>("chefS", $"/api/projets/{Id("P")}/raid", new SaisieRaidDto(TypeDeRaid.Action, "Relancer"), e => e.Id);
 
         _ids["phase"] = (await PosterAsync<PhaseDto>("chefS", $"/api/projets/{Id("P")}/phases", new SaisiePhaseDto("Phase P"), x => x.Id));
+        _ids["tache"] = await PosterAsync<TacheDto>("chefS", $"/api/projets/{Id("P")}/taches", new SaisieTacheDto("Tâche P", Id("phase")), x => x.Id);
         _ids["livrable"] = await PosterAsync<LivrableDto>("chefS", $"/api/projets/{Id("P")}/phases/{Id("phase")}/livrables", new SaisieLivrableDto("Livrable P"), x => x.Id);
 
         // Projets des profils (cas positifs).
@@ -255,6 +262,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
             .Replace("{jalonId:guid}", (sous.GetValueOrDefault("jalonId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
             .Replace("{elementId:guid}", (sous.GetValueOrDefault("elementId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
             .Replace("{phaseId:guid}", (sous.GetValueOrDefault("phaseId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
+            .Replace("{tacheId:guid}", (sous.GetValueOrDefault("tacheId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
             .Replace("{livrableId:guid}", (sous.GetValueOrDefault("livrableId", Guid.NewGuid())).ToString(), StringComparison.Ordinal);
 
     private Dictionary<string, Guid> SousRessourcesDeP() => new()
@@ -265,6 +273,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         ["elementId"] = Id("raid"),
         ["phaseId"] = Id("phase"),
         ["livrableId"] = Id("livrable"),
+        ["tacheId"] = Id("tache"),
     };
 
     private async Task<HttpResponseMessage> EnvoyerAsync(string acteur, string cle, string url)
@@ -299,6 +308,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
               UNION ALL SELECT 'j' || id || xmin::text FROM projet.jalon WHERE projet_id = '{p}'
               UNION ALL SELECT 'r' || id || xmin::text FROM projet.element_raid WHERE projet_id = '{p}'
               UNION ALL SELECT 'h' || id || xmin::text FROM planif.phase WHERE projet_id = '{p}'
+              UNION ALL SELECT 't' || id || xmin::text FROM planif.tache WHERE projet_id = '{p}'
               UNION ALL SELECT 'l' || id || xmin::text FROM planif.livrable WHERE phase_id IN (SELECT id FROM planif.phase WHERE projet_id = '{p}')
               UNION ALL SELECT 'v' || id || xmin::text FROM planif.validation_phase WHERE phase_id IN (SELECT id FROM planif.phase WHERE projet_id = '{p}')) e
             """);
