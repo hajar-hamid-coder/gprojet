@@ -447,3 +447,14 @@
 - **2026-10-27 15:53** — NOTE P6-T01 — exécuteur OK (essai 1) : back 331/331, front 138/138 ; à contrôler : workflows de référence seedés valides ?
 - **2026-10-27 16:03** — Hypothèse H-090 créée pour P6-T01 (bloquante : non).
 - **2026-10-27 16:03** — NOTE P6-T01 — vérificateur OK (essai 1) : back 331/331, front 138/138 ; écart consigné en hypothèse : rôles hiérarchiques du seed non honorés
+- **2026-10-27 16:03** — NOTE P6-T01 — commit c25e31d
+- **2026-10-27 16:03** — P6-T01 EN_COURS → A_VALIDER — preuve : dotnet test -> backend 331/331 (WorkflowsApiTests 3/3 : transition non déclarée refusée, transition CHEF_PROJET refusée au membre, workflow sans TERMINE invalide), front 138/138; vérificateur OK; commit c25e31d
+- **2026-10-27 16:03** — P6-T02 NON_FAIT → EN_COURS
+- **2026-10-27 16:03** — Hypothèse H-091 créée pour P6-T02 (bloquante : non).
+- **2026-10-27 16:03** — NOTE P6-T02 — délégué à executeur-sonnet (essai 1)
+- **2026-10-28 08:56** — Hypothèse H-092 créée pour P6-T02 (bloquante : non).
+- **2026-10-28 08:56** — NOTE P6-T02 — exécuteur OK (essai 1) : back 335/335, front 138/138 ; 2 runs complets instables (1 échec non identifié, plantage hôte de test sur AffectationsApiTests) puis 335/335 → à investiguer par le vérificateur
+- **2026-10-28 09:15** — NOTE P6-T02 — vérificateur OK avec réserves (essai 1) : instabilité non reproduite en 2 runs (335/335, 138/138) ; ordres non protégés par verrou projet (doublons possibles en concurrence) ; endpoints Planification hors inventaire AntiFuiteProjetsTests → essai 2 pour corriger
+- **2026-10-28 09:15** — NOTE P6-T02 — renvoyé à executeur-sonnet (essai 2)
+- **2026-10-28 09:27** — NOTE P6-T02 — exécuteur OK (essai 2) : verrou FOR UPDATE projet + anti-fuite étendu aux phases, back 336/336, front 138/138
+- **2026-10-28 09:40** — NOTE P6-T02 — vérificateur OK (essai 2) : back 336/336, front 138/138, test concurrence 3 runs verts

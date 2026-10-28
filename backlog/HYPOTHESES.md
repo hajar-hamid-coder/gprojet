@@ -634,3 +634,17 @@
 **Hypothèse retenue par défaut** : Aucune modification du seed en P6-T01 ; PeutTransiter ne compare que role_projet (CHEF_PROJET, MEMBRE, OBSERVATEUR). À trancher quand les tâches et tickets branchent PeutTransiter (P6 suite) : réaligner le seed sur CHEF_PROJET ou accepter aussi les chefs hiérarchiques du périmètre.
 **Impact si l'hypothèse est fausse** : Transitions seedées réservées aux chefs hiérarchiques infranchissables (ex. WF_VULNERABILITE QUALIFIEE vers RISQUE_ACCEPTE) tant que non tranché.
 **Réponse utilisateur** : _en attente_
+
+### H-091 · P6-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-27 16:03
+**Question** : Qui gère les phases, que contiennent critères et livrables, et que devient une phase non vide à la suppression ?
+**Hypothèse retenue par défaut** : Chef du service porteur ou délégataire (droit d'écriture au périmètre du projet) ; critères d'acceptation et livrables sont des textes/listes portés par la phase selon database/01-schema.sql ; ordres 1..n contigus recalculés dans une transaction à chaque création, déplacement ou suppression ; CHEVAUCHEMENT exige un pourcentage de chevauchement (400 sinon) ; suppression logique refusée (409) si la phase contient des tâches.
+**Impact si l'hypothèse est fausse** : Règles d'accès et de suppression des phases à ajuster.
+**Réponse utilisateur** : _en attente_
+
+### H-092 · P6-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-28 08:56
+**Question** : Statut de phase, paramètre Ordre, pourcentage de chevauchement et livrables : comportement exact ?
+**Hypothèse retenue par défaut** : Statut A_VENIR à la création et non modifiable ici (transitions avec la validation de phase) ; Ordre de SaisiePhaseDto = position souhaitée à la création, ignoré à la modification (PUT .../ordre) ; pourcentage remis à null hors CHEVAUCHEMENT ; livrables en sous-ressource de la phase avec les mêmes droits ; contiguïté des ordres garantie par le service (pas de contrainte unique en base).
+**Impact si l'hypothèse est fausse** : Écritures concurrentes sur les ordres non sérialisées par un verrou explicite ; statut de phase à ouvrir plus tard.
+**Réponse utilisateur** : _en attente_

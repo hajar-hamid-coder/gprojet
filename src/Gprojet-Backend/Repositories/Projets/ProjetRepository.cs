@@ -77,6 +77,9 @@ internal sealed class ProjetRepository(GpDbContext db) : RepositoryBase<Projet>(
     public Task<Projet?> VerrouillerPourEquipeAsync(Guid id, Perimetre perimetre, CancellationToken ct = default) =>
         VerrouillerAsync(id, perimetre, q => q.Include(p => p.MembreProjets), ct);
 
+    public Task<Projet?> VerrouillerPourSuiviAsync(Guid id, Perimetre perimetre, CancellationToken ct = default) =>
+        VerrouillerAsync(id, perimetre, q => q.Include(p => p.MembreProjets).Include(p => p.EntitePorteuse).Include(p => p.EntiteCreatrice), ct);
+
     private async Task<Projet?> VerrouillerAsync(Guid id, Perimetre perimetre, Func<IQueryable<Projet>, IQueryable<Projet>> charger, CancellationToken ct)
     {
         if (Db.Database.CurrentTransaction is null)

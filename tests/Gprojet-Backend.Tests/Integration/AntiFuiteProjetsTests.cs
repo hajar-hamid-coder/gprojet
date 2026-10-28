@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using FluentAssertions;
 using Gprojet.Backend.Contracts.Commun;
+using Gprojet.Backend.Contracts.Planification;
 using Gprojet.Backend.Contracts.Projets;
 using Gprojet.Backend.Infrastructure.Authentification;
 using Microsoft.AspNetCore.Authorization;
@@ -29,7 +30,10 @@ namespace Gprojet.Backend.Tests.Integration;
 public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
 {
     private const string Espace = "Gprojet.Backend.Web.Controllers.Projets";
-    private static readonly DateOnly Aujourdhui = DateOnly.FromDateTime(DateTime.UtcNow);
+    /// <summary>Les phases sont une ressource de projet (api/projets/{projetId}/phases) bien que rangées dans le module Planification.</summary>
+    private const string ControleurPhases = "Gprojet.Backend.Web.Controllers.Planification.PhasesController";
+
+    private static readonly DateOnly Aujourdhui =DateOnly.FromDateTime(DateTime.UtcNow);
 
     private readonly string _sfx = Guid.NewGuid().ToString("N")[..8];
     private readonly Dictionary<string, Guid> _ids = [];
@@ -96,6 +100,14 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         ["POST api/projets/{projetId:guid}/raid"] = P(_ => new SaisieRaidDto(TypeDeRaid.Action, "Action")),
         ["PUT api/projets/{projetId:guid}/raid/{elementId:guid}"] = P(_ => new SaisieRaidDto(TypeDeRaid.Action, "Action")),
         ["DELETE api/projets/{projetId:guid}/raid/{elementId:guid}"] = P(),
+        ["GET api/projets/{projetId:guid}/phases"] = P(),
+        ["POST api/projets/{projetId:guid}/phases"] = P(_ => new SaisiePhaseDto("Interdite")),
+        ["PUT api/projets/{projetId:guid}/phases/{phaseId:guid}"] = P(_ => new SaisiePhaseDto("Interdite")),
+        ["PUT api/projets/{projetId:guid}/phases/{phaseId:guid}/ordre"] = P(_ => new DeplacerPhaseDto(1)),
+        ["DELETE api/projets/{projetId:guid}/phases/{phaseId:guid}"] = P(),
+        ["POST api/projets/{projetId:guid}/phases/{phaseId:guid}/livrables"] = P(_ => new SaisieLivrableDto("Interdit")),
+        ["PUT api/projets/{projetId:guid}/phases/{phaseId:guid}/livrables/{livrableId:guid}"] = P(_ => new SaisieLivrableDto("Interdit")),
+        ["DELETE api/projets/{projetId:guid}/phases/{phaseId:guid}/livrables/{livrableId:guid}"] = P(),
         ["GET api/projets/types-projet"] = Ref(),
         ["GET api/projets/types-projet/{id:guid}"] = Ref(),
         ["POST api/projets/types-projet"] = Ref(),
@@ -163,6 +175,9 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         _ids["jal"] = await PosterAsync<JalonDto>("chefS", $"/api/projets/{Id("P")}/jalons", new SaisieJalonDto("Recette", Aujourdhui.AddDays(20)), j => j.Id);
         _ids["raid"] = await PosterAsync<ElementRaidDto>("chefS", $"/api/projets/{Id("P")}/raid", new SaisieRaidDto(TypeDeRaid.Action, "Relancer"), e => e.Id);
 
+        _ids["phase"] = (await PosterAsync<PhaseDto>("chefS", $"/api/projets/{Id("P")}/phases", new SaisiePhaseDto("Phase P"), x => x.Id));
+        _ids["livrable"] = await PosterAsync<LivrableDto>("chefS", $"/api/projets/{Id("P")}/phases/{Id("phase")}/livrables", new SaisieLivrableDto("Livrable P"), x => x.Id);
+
         // Projets des profils (cas positifs).
         _ids["Q2"] = await CreerAsync("dir2", "Projet Q2");
         _ids["Qv2"] = await CreerAsync("chefV2", "Projet Qv2");
@@ -216,7 +231,8 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
     /// <summary>Endpoints des contrôleurs Projets, découverts par le routage : « VERBE gabarit » → politiques déclarées.</summary>
     private Dictionary<string, string[]> Endpoints() =>
         _f.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>()
-            .Where(e => e.Metadata.GetMetadata<ControllerActionDescriptor>()?.ControllerTypeInfo.Namespace == Espace)
+            .Where(e => e.Metadata.GetMetadata<ControllerActionDescriptor>()?.ControllerTypeInfo is { } t
+                && (t.Namespace == Espace || t.FullName == ControleurPhases))
             .SelectMany(e => e.Metadata.GetMetadata<HttpMethodMetadata>()!.HttpMethods.Select(v => (
                 Cle: $"{v} {e.RoutePattern.RawText}",
                 Politiques: e.Metadata.GetOrderedMetadata<IAuthorizeData>().Select(a => a.Policy).OfType<string>().ToArray())))
@@ -229,7 +245,9 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
             .Replace("{affectationId:guid}", (sous.GetValueOrDefault("affectationId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
             .Replace("{membreId:guid}", (sous.GetValueOrDefault("membreId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
             .Replace("{jalonId:guid}", (sous.GetValueOrDefault("jalonId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
-            .Replace("{elementId:guid}", (sous.GetValueOrDefault("elementId", Guid.NewGuid())).ToString(), StringComparison.Ordinal);
+            .Replace("{elementId:guid}", (sous.GetValueOrDefault("elementId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
+            .Replace("{phaseId:guid}", (sous.GetValueOrDefault("phaseId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
+            .Replace("{livrableId:guid}", (sous.GetValueOrDefault("livrableId", Guid.NewGuid())).ToString(), StringComparison.Ordinal);
 
     private Dictionary<string, Guid> SousRessourcesDeP() => new()
     {
@@ -237,6 +255,8 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         ["membreId"] = Id("mbr"),
         ["jalonId"] = Id("jal"),
         ["elementId"] = Id("raid"),
+        ["phaseId"] = Id("phase"),
+        ["livrableId"] = Id("livrable"),
     };
 
     private async Task<HttpResponseMessage> EnvoyerAsync(string acteur, string cle, string url)
@@ -269,7 +289,9 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
               UNION ALL SELECT 'a' || id || xmin::text FROM projet.affectation_projet WHERE projet_id = '{p}'
               UNION ALL SELECT 'm' || id || xmin::text FROM projet.membre_projet WHERE projet_id = '{p}'
               UNION ALL SELECT 'j' || id || xmin::text FROM projet.jalon WHERE projet_id = '{p}'
-              UNION ALL SELECT 'r' || id || xmin::text FROM projet.element_raid WHERE projet_id = '{p}') e
+              UNION ALL SELECT 'r' || id || xmin::text FROM projet.element_raid WHERE projet_id = '{p}'
+              UNION ALL SELECT 'h' || id || xmin::text FROM planif.phase WHERE projet_id = '{p}'
+              UNION ALL SELECT 'l' || id || xmin::text FROM planif.livrable WHERE phase_id IN (SELECT id FROM planif.phase WHERE projet_id = '{p}')) e
             """);
     }
 

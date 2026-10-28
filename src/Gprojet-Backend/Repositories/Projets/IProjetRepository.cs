@@ -71,6 +71,9 @@ public interface IProjetRepository
     /// <summary>Projet visible, suivi, avec son équipe et ses entités créatrice et porteuse (droits d'écriture du suivi), sinon null.</summary>
     Task<Projet?> ObtenirPourSuiviAsync(Guid id, Perimetre perimetre, CancellationToken ct = default);
 
+    /// <summary>Comme <see cref="ObtenirPourSuiviAsync"/>, après verrou de ligne (<c>FOR UPDATE</c>) : sérialise les écritures qui renumérotent les phases. Dans la transaction du cas d'usage.</summary>
+    Task<Projet?> VerrouillerPourSuiviAsync(Guid id, Perimetre perimetre, CancellationToken ct = default);
+
     /// <summary>Vrai si la phase (non supprimée) appartient au projet.</summary>
     Task<bool> PhaseDuProjetAsync(Guid projetId, Guid phaseId, CancellationToken ct = default);
 

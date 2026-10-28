@@ -22,6 +22,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<ITypeProjetService, TypeProjetService>();
         services.AddScoped<IProjetService, ProjetService>();
         services.AddScoped<IWorkflowService, WorkflowService>();
+        services.AddScoped<IPhaseService, PhaseService>();
         services.AddScoped<IAffectationService, AffectationService>();
         services.AddScoped<IEquipeProjetService, EquipeProjetService>();
         services.AddScoped<ISuiviProjetService, SuiviProjetService>();

@@ -30,6 +30,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<ITypeProjetRepository, TypeProjetRepository>();
         services.AddScoped<IProjetRepository, ProjetRepository>();
         services.AddScoped<IWorkflowRepository, WorkflowRepository>();
+        services.AddScoped<IPhaseRepository, PhaseRepository>();
         services.AddScoped<IHistoriqueRepository, HistoriqueRepository>();
         services.AddScoped<IGenerateurCode, GenerateurCodeProjet>();
         services.AddHealthChecks().AddDbContextCheck<GpDbContext>("base", tags: ["ready"]);
