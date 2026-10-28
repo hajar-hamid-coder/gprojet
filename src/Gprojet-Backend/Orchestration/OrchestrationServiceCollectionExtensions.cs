@@ -60,6 +60,8 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<DeplacerPhaseDto>, DeplacerPhaseDtoValidator>();
         services.AddSingleton<IValidator<SaisieLivrableDto>, SaisieLivrableDtoValidator>();
         services.AddScoped<PhaseOrchestrator>();
+        services.AddSingleton<IValidator<DeciderValidationPhaseDto>, DeciderValidationPhaseDtoValidator>();
+        services.AddScoped<ValidationPhaseOrchestrator>();
         return services;
     }
 }

@@ -648,3 +648,17 @@
 **Hypothèse retenue par défaut** : Statut A_VENIR à la création et non modifiable ici (transitions avec la validation de phase) ; Ordre de SaisiePhaseDto = position souhaitée à la création, ignoré à la modification (PUT .../ordre) ; pourcentage remis à null hors CHEVAUCHEMENT ; livrables en sous-ressource de la phase avec les mêmes droits ; contiguïté des ordres garantie par le service (pas de contrainte unique en base).
 **Impact si l'hypothèse est fausse** : Écritures concurrentes sur les ordres non sérialisées par un verrou explicite ; statut de phase à ouvrir plus tard.
 **Réponse utilisateur** : _en attente_
+
+### H-093 · P6-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-28 09:40
+**Question** : Quels niveaux de validation, quel paramétrage, comment mesurer l'avancement pour le chevauchement, et que devient le statut de phase ?
+**Hypothèse retenue par défaut** : Circuit selon database/01-schema.sql et ../Documentation/04-mld.md (tables de validation de phase, tours) ; niveaux paramétrables (chef de service porteur, puis chef de division si activé) par la table parametre ; un tour par soumission, historisé et jamais écrasé (rejet motivé obligatoire, nouvelle soumission = tour n+1) ; statuts de phase A_VENIR, EN_COURS, SOUMISE, VALIDEE selon le schéma ; N+1 démarrable si mode SEQUENTIEL : N VALIDEE ; si CHEVAUCHEMENT p % : avancement de N (tâches terminées / total, ou 0 sans tâche) >= p ; avancement N+1 pris en compte dès qu'il atteint le seuil (60 % >= 50 %).
+**Impact si l'hypothèse est fausse** : Règles de démarrage et de circuit à ajuster.
+**Réponse utilisateur** : _en attente_
+
+### H-094 · P6-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-28 10:07
+**Question** : Statuts de phase, avancement du chevauchement, paramètre du niveau division, qui décide ?
+**Hypothèse retenue par défaut** : Statuts du schéma A_VENIR, EN_COURS, EN_VALIDATION, VALIDEE, GELEE (pas de SOUMISE) ; avancement = colonne cache planif.phase.avancement_pct (mise à jour par la remontée ticket→tâche→phase, plus tard) comparée au pourcentage de la phase N+1 ; niveau 2 (chef de division) actif si le paramètre phase.validation_chef_division vaut vrai et si la phase est détenue par un SERVICE (paramètre non seedé, à créer par migration) ; décide qui a le droit Valider sur l'entité du niveau, jamais le soumetteur de son propre tour ; entité sans chef = 422.
+**Impact si l'hypothèse est fausse** : Avancement toujours à 0 tant que la remontée n'existe pas ; niveau division inactif par défaut.
+**Réponse utilisateur** : _en attente_

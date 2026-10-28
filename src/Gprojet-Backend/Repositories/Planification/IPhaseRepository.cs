@@ -24,6 +24,14 @@ public interface IPhaseRepository
 
     void SupprimerLivrable(Livrable livrable);
 
+    /// <summary>Tours de validation de la phase (suivis), par tour puis niveau.</summary>
+    Task<List<ValidationPhase>> ListerValidationsAsync(Guid phaseId, CancellationToken ct = default);
+
+    void AjouterValidation(ValidationPhase validation);
+
+    /// <summary>Paramètre <c>phase.validation_chef_division</c> : ajoute le chef de division après le chef de service (faux si absent).</summary>
+    Task<bool> ValidationDivisionActiveAsync(CancellationToken ct = default);
+
     void AppliquerVersionAttendue(Phase phase, uint version);
 
     void AppliquerVersionAttendue(Livrable livrable, uint version);

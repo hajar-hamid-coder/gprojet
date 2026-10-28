@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-27 16:03 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-28 09:40 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ _Mis à jour le 2026-10-27 16:03 par scripts/backlog.py — ne pas modifier à l
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
-| P6 | Planification et ordonnancement | 🔄 EN_COURS | opus | 1/12 |
+| P6 | Planification et ordonnancement | 🔄 EN_COURS | opus | 2/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -398,13 +398,13 @@ _Mis à jour le 2026-10-27 16:03 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : transition non déclarée → refus ; transition réservée `CHEF_PROJET` refusée à un membre ; un workflow sans statut `TERMINE` est invalide.
 
 ### P6-T02 · Phases : gestion et ordre
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P6-T01
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P6-T01
 
 **Explication** : CRUD phases, réordonnancement transactionnel sans trou, mode d'enchaînement, critères, livrables.
 **Test de validation** : tests : déplacer la phase 4 en position 2 → ordres 1..n continus ; mode `CHEVAUCHEMENT` sans pourcentage → 400.
 
 ### P6-T03 · Validation de fin de phase (gate)
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P6-T02
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P6-T02
 
 **Explication** : soumission d'une phase, circuit de validation multi-niveaux (chef de service puis chef de division selon paramétrage), rejet motivé → nouveau tour, règle de démarrage de N+1 selon le mode d'enchaînement.
 **Test de validation** : tests : N+1 ne démarre pas tant que N n'est pas validée (mode séquentiel) ; démarre à 60 % si chevauchement à 50 % ; rejet → tour 2 sans perdre le tour 1.

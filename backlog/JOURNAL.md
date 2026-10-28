@@ -458,3 +458,11 @@
 - **2026-10-28 09:15** — NOTE P6-T02 — renvoyé à executeur-sonnet (essai 2)
 - **2026-10-28 09:27** — NOTE P6-T02 — exécuteur OK (essai 2) : verrou FOR UPDATE projet + anti-fuite étendu aux phases, back 336/336, front 138/138
 - **2026-10-28 09:40** — NOTE P6-T02 — vérificateur OK (essai 2) : back 336/336, front 138/138, test concurrence 3 runs verts
+- **2026-10-28 09:40** — NOTE P6-T02 — commit a293003
+- **2026-10-28 09:40** — P6-T02 EN_COURS → A_VALIDER — preuve : dotnet test -> backend 336/336 (PhasesApiTests 5/5 : phase 4 en position 2 -> ordres 1..5 continus, CHEVAUCHEMENT sans pourcentage -> 400, 8 créations + 3 déplacements parallèles sans doublon; anti-fuite 8 endpoints phases), front 138/138; vérificateur OK; commit a293003
+- **2026-10-28 09:40** — P6-T03 NON_FAIT → EN_COURS
+- **2026-10-28 09:41** — Hypothèse H-093 créée pour P6-T03 (bloquante : non).
+- **2026-10-28 09:41** — NOTE P6-T03 — délégué à executeur-opus (essai 1)
+- **2026-10-28 10:07** — Hypothèse H-094 créée pour P6-T03 (bloquante : non).
+- **2026-10-28 10:07** — NOTE P6-T03 — exécuteur OK (essai 1) : back 342/342, front 138/138 ; à contrôler : avancement_pct non alimenté, paramètre phase.validation_chef_division non seedé, ponytail-review non lancé
+- **2026-10-28 11:41** — NOTE P6-T03 — vérificateur OK (essai 1) : back 342/342 (rejoué), front 138/138 ; 1 échec isolé sur 4 runs (500 sur POST livrables dans AntiFuite, test de 37 min, non reproduit) à surveiller, 3e instabilité à durées anormales de la phase

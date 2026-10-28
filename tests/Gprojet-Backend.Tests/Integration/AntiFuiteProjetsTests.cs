@@ -31,7 +31,11 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
 {
     private const string Espace = "Gprojet.Backend.Web.Controllers.Projets";
     /// <summary>Les phases sont une ressource de projet (api/projets/{projetId}/phases) bien que rangées dans le module Planification.</summary>
-    private const string ControleurPhases = "Gprojet.Backend.Web.Controllers.Planification.PhasesController";
+    private static readonly string[] ControleursPhases =
+    [
+        "Gprojet.Backend.Web.Controllers.Planification.PhasesController",
+        "Gprojet.Backend.Web.Controllers.Planification.ValidationsPhaseController",
+    ];
 
     private static readonly DateOnly Aujourdhui =DateOnly.FromDateTime(DateTime.UtcNow);
 
@@ -108,6 +112,10 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         ["POST api/projets/{projetId:guid}/phases/{phaseId:guid}/livrables"] = P(_ => new SaisieLivrableDto("Interdit")),
         ["PUT api/projets/{projetId:guid}/phases/{phaseId:guid}/livrables/{livrableId:guid}"] = P(_ => new SaisieLivrableDto("Interdit")),
         ["DELETE api/projets/{projetId:guid}/phases/{phaseId:guid}/livrables/{livrableId:guid}"] = P(),
+        ["POST api/projets/{projetId:guid}/phases/{phaseId:guid}/demarrage"] = P(),
+        ["GET api/projets/{projetId:guid}/phases/{phaseId:guid}/validations"] = P(),
+        ["POST api/projets/{projetId:guid}/phases/{phaseId:guid}/soumission"] = P(),
+        ["POST api/projets/{projetId:guid}/phases/{phaseId:guid}/decision"] = P(_ => new DeciderValidationPhaseDto(true)),
         ["GET api/projets/types-projet"] = Ref(),
         ["GET api/projets/types-projet/{id:guid}"] = Ref(),
         ["POST api/projets/types-projet"] = Ref(),
@@ -232,7 +240,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
     private Dictionary<string, string[]> Endpoints() =>
         _f.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>()
             .Where(e => e.Metadata.GetMetadata<ControllerActionDescriptor>()?.ControllerTypeInfo is { } t
-                && (t.Namespace == Espace || t.FullName == ControleurPhases))
+                && (t.Namespace == Espace || ControleursPhases.Contains(t.FullName)))
             .SelectMany(e => e.Metadata.GetMetadata<HttpMethodMetadata>()!.HttpMethods.Select(v => (
                 Cle: $"{v} {e.RoutePattern.RawText}",
                 Politiques: e.Metadata.GetOrderedMetadata<IAuthorizeData>().Select(a => a.Policy).OfType<string>().ToArray())))
@@ -291,7 +299,8 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
               UNION ALL SELECT 'j' || id || xmin::text FROM projet.jalon WHERE projet_id = '{p}'
               UNION ALL SELECT 'r' || id || xmin::text FROM projet.element_raid WHERE projet_id = '{p}'
               UNION ALL SELECT 'h' || id || xmin::text FROM planif.phase WHERE projet_id = '{p}'
-              UNION ALL SELECT 'l' || id || xmin::text FROM planif.livrable WHERE phase_id IN (SELECT id FROM planif.phase WHERE projet_id = '{p}')) e
+              UNION ALL SELECT 'l' || id || xmin::text FROM planif.livrable WHERE phase_id IN (SELECT id FROM planif.phase WHERE projet_id = '{p}')
+              UNION ALL SELECT 'v' || id || xmin::text FROM planif.validation_phase WHERE phase_id IN (SELECT id FROM planif.phase WHERE projet_id = '{p}')) e
             """);
     }
 
@@ -372,7 +381,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         (await ListerProjetsAsync(profil, $"&entiteId={Id("D1")}&statut=EnCours")).Should().NotContain(Id("P"));
 
         var deP = SousRessourcesDeP().Values.Append(Id("aff1")).ToHashSet();
-        foreach (var cle in Cas.Keys.Where(k => k.StartsWith("GET api/projets/{projetId:guid}/", StringComparison.Ordinal)))
+        foreach (var cle in Cas.Keys.Where(k => k.StartsWith("GET api/projets/{projetId:guid}/", StringComparison.Ordinal) && k.Count(ch => ch == '{') == 1))
         {
             var r = await client.GetAsync(Url(cle[4..], sien, new Dictionary<string, Guid>()));
             r.StatusCode.Should().Be(HttpStatusCode.OK, $"{profil} {cle}");

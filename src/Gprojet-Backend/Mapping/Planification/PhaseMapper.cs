@@ -12,4 +12,7 @@ public static partial class PhaseMapper
 
     [MapProperty(nameof(Livrable.VersionLigne), nameof(LivrableDto.Version))]
     public static partial LivrableDto VersDto(Livrable livrable);
+
+    [MapProperty(nameof(ValidationPhase.CreeLe), nameof(ValidationPhaseDto.DemandeeLe))]
+    public static partial ValidationPhaseDto VersDto(ValidationPhase validation);
 }
