@@ -666,4 +666,24 @@
   <data name="ChronoDemarrer" xml:space="preserve"><value>بدء المؤقت</value></data>
   <data name="ChronoDemarrerAria" xml:space="preserve"><value>بدء المؤقت على {0}</value></data>
   <data name="ChronoDemarreTicket" xml:space="preserve"><value>بدأ المؤقت على {0}.</value></data>
+  <data name="PcTitre" xml:space="preserve"><value>خطة العبء</value></data>
+  <data name="PcCaption" xml:space="preserve"><value>نسبة انشغال الموظفين حسب الأسبوع</value></data>
+  <data name="PcEntite" xml:space="preserve"><value>الوحدة</value></data>
+  <data name="PcToutes" xml:space="preserve"><value>كل نطاقي</value></data>
+  <data name="PcCompetence" xml:space="preserve"><value>الكفاءة</value></data>
+  <data name="PcToutesCompetences" xml:space="preserve"><value>كل الكفاءات</value></data>
+  <data name="PcSemaines" xml:space="preserve"><value>الأسابيع المعروضة</value></data>
+  <data name="PcPrecedent" xml:space="preserve"><value>السابق</value></data>
+  <data name="PcSuivant" xml:space="preserve"><value>التالي</value></data>
+  <data name="PcSemaineDu" xml:space="preserve"><value>أسبوع {0}</value></data>
+  <data name="PcLegende" xml:space="preserve"><value>دليل الألوان</value></data>
+  <data name="PcStatutSurcharge" xml:space="preserve"><value>عبء زائد</value></data>
+  <data name="PcStatutOk" xml:space="preserve"><value>عادي</value></data>
+  <data name="PcStatutSousCharge" xml:space="preserve"><value>عبء ناقص</value></data>
+  <data name="PcSansCapacite" xml:space="preserve"><value>بدون طاقة</value></data>
+  <data name="PcInterdit" xml:space="preserve"><value>لا تدير أي وحدة: خطة العبء غير متاحة لك.</value></data>
+  <data name="PcIntrouvable" xml:space="preserve"><value>هذه الوحدة غير موجودة أو خارج نطاقك.</value></data>
+  <data name="PcErreur" xml:space="preserve"><value>تعذر تحميل خطة العبء.</value></data>
+  <data name="PcVide" xml:space="preserve"><value>لا يوجد موظف لعرضه حسب هذه المعايير.</value></data>
+  <data name="PcEchecSemaines" xml:space="preserve"><value>تعذر تحميل الأسابيع التالية: {0}.</value></data>
 </root>

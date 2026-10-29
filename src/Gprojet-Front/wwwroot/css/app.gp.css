@@ -354,3 +354,18 @@ button.saisie-valeur:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--
 .chrono-widget { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
 .chrono-temps { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); }
 .chrono-resultat { color: var(--text-primary); text-decoration: underline; }
+
+/* ── PLAN DE CHARGE (P7-T08) : carte de chaleur agents x semaines ; le taux est toujours écrit, la couleur ne fait que renforcer ── */
+.pc-defilement { overflow-x: auto; padding: 0 12px 12px; }
+.plan-charge { border-collapse: separate; border-spacing: 3px; font-size: 12.5px; min-width: 100%; }
+.plan-charge thead th { font-weight: 600; color: var(--text-secondary); font-size: 11.5px; padding: 4px 6px; white-space: nowrap; }
+.plan-charge tbody th { text-align: start; font-weight: 600; padding: 4px 8px; white-space: nowrap; }
+.pc-cellule { min-width: 72px; text-align: center; padding: 8px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.pc-cellule.vide, .pc-cellule.sans-capacite { color: var(--text-secondary); background: var(--bg); }
+.pc-cellule.surcharge, .pc-pastille.surcharge { --pc-couleur: var(--danger); }
+.pc-cellule.normal, .pc-pastille.normal { --pc-couleur: var(--success); }
+.pc-cellule.sous-charge, .pc-pastille.sous-charge { --pc-couleur: var(--warning); }
+.pc-cellule.surcharge, .pc-cellule.normal, .pc-cellule.sous-charge { background: color-mix(in srgb, var(--pc-couleur) var(--pc-intensite, 30%), var(--bg)); }
+.pc-cellule.surcharge { font-weight: 700; }
+.pc-legende { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0 16px 12px; list-style: none; font-size: 12px; color: var(--text-secondary); }
+.pc-pastille { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: middle; background: color-mix(in srgb, var(--pc-couleur) 40%, var(--bg)); }

@@ -49,4 +49,7 @@ public sealed class TempsApiClient(HttpClient http) : ApiClientBase(http)
 
     public async Task<IReadOnlyList<LigneConsolidationTempsDto>> ConsoliderAsync(DateOnly debut, DateOnly fin, CancellationToken ct = default) =>
         await GetAsync<List<LigneConsolidationTempsDto>>($"api/temps/consolidation?debut={Jour(debut)}&fin={Jour(fin)}", ct) ?? [];
+
+    public async Task<IReadOnlyList<LignePlanChargeDto>> ObtenirPlanChargeAsync(DateOnly debut, DateOnly fin, NiveauDePlanCharge niveau, Guid? entiteId, CancellationToken ct = default) =>
+        await GetAsync<List<LignePlanChargeDto>>($"api/temps/plan-de-charge?debut={Jour(debut)}&fin={Jour(fin)}&niveau={niveau.ToString().ToLowerInvariant()}{(entiteId is { } e ? $"&entiteId={e}" : "")}", ct) ?? [];
 }

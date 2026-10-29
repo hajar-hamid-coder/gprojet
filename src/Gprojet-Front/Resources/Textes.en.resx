@@ -666,4 +666,24 @@
   <data name="ChronoDemarrer" xml:space="preserve"><value>Start the timer</value></data>
   <data name="ChronoDemarrerAria" xml:space="preserve"><value>Start the timer on {0}</value></data>
   <data name="ChronoDemarreTicket" xml:space="preserve"><value>Timer started on {0}.</value></data>
+  <data name="PcTitre" xml:space="preserve"><value>Workload plan</value></data>
+  <data name="PcCaption" xml:space="preserve"><value>Agent occupancy rate by week</value></data>
+  <data name="PcEntite" xml:space="preserve"><value>Unit</value></data>
+  <data name="PcToutes" xml:space="preserve"><value>My whole scope</value></data>
+  <data name="PcCompetence" xml:space="preserve"><value>Skill</value></data>
+  <data name="PcToutesCompetences" xml:space="preserve"><value>All skills</value></data>
+  <data name="PcSemaines" xml:space="preserve"><value>Weeks shown</value></data>
+  <data name="PcPrecedent" xml:space="preserve"><value>Previous</value></data>
+  <data name="PcSuivant" xml:space="preserve"><value>Next</value></data>
+  <data name="PcSemaineDu" xml:space="preserve"><value>Week of {0}</value></data>
+  <data name="PcLegende" xml:space="preserve"><value>Legend</value></data>
+  <data name="PcStatutSurcharge" xml:space="preserve"><value>Overload</value></data>
+  <data name="PcStatutOk" xml:space="preserve"><value>Normal</value></data>
+  <data name="PcStatutSousCharge" xml:space="preserve"><value>Underload</value></data>
+  <data name="PcSansCapacite" xml:space="preserve"><value>No capacity</value></data>
+  <data name="PcInterdit" xml:space="preserve"><value>You do not lead any unit: the workload plan is not available to you.</value></data>
+  <data name="PcIntrouvable" xml:space="preserve"><value>This unit was not found or is outside your scope.</value></data>
+  <data name="PcErreur" xml:space="preserve"><value>Unable to load the workload plan.</value></data>
+  <data name="PcVide" xml:space="preserve"><value>No agent to display for these criteria.</value></data>
+  <data name="PcEchecSemaines" xml:space="preserve"><value>The following weeks could not be loaded: {0}.</value></data>
 </root>

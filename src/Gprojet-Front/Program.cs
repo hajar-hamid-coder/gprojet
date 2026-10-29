@@ -39,6 +39,7 @@ builder.Services.AddScoped<TypesProjetService>();
 builder.Services.AddScoped<ProjetsService>();
 builder.Services.AddScoped<PlanificationService>();
 builder.Services.AddScoped<TempsService>();
+builder.Services.AddScoped<PlanChargeService>();
 builder.Services.AddScoped<ChronometreService>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<DelegationsState>();

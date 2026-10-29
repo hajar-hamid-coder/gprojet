@@ -596,3 +596,11 @@
 - **2026-10-29 17:32** — Hypothèse H-125 créée pour P7-T07 (bloquante : non).
 - **2026-10-29 17:32** — NOTE P7-T07 — exécuteur OK (essai 1) : front 168 (153+15), build 0 avertissement ; vérificateur à lancer
 - **2026-10-29 17:33** — NOTE P7-T07 — vérificateur OK (essai 1) : front 168, Architecture+Unitaires 196, backend inchangé
+- **2026-10-29 17:33** — NOTE P7-T07 — commit ea30f3f
+- **2026-10-29 17:33** — P7-T07 EN_COURS → A_VALIDER — preuve : dotnet test → front 168 (TempsTests 15 : >24 h signalé sans POST/PUT, file de validation = périmètre API, rejet sans motif sans appel), Architecture+Unitaires 196; vérificateur OK; commit ea30f3f
+- **2026-10-29 17:33** — P7-T08 NON_FAIT → EN_COURS
+- **2026-10-29 17:34** — Hypothèse H-126 créée pour P7-T08 (bloquante : non).
+- **2026-10-29 17:34** — NOTE P7-T08 — délégué à executeur-sonnet (essai 1)
+- **2026-10-29 18:33** — Hypothèse H-127 créée pour P7-T08 (bloquante : non).
+- **2026-10-29 18:33** — NOTE P7-T08 — exécuteur OK (essai 1) : front 176 (168+8) ; vérificateur à lancer
+- **2026-10-29 18:33** — NOTE P7-T08 — vérificateur OK (essai 1) : front 176, backend inchangé

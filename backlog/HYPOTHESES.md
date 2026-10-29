@@ -879,3 +879,17 @@
 **Hypothèse retenue par défaut** : Grille = lignes issues des saisies existantes + ajout par dialogue ; cibles = mes tickets et tâches des projets concernés (pas d'endpoint « mes tâches », chargement lourd possible sur gros projet) ; carte verrouillage/consolidation affichée seulement si GET consolidation ≠ 403, sans confirmation avant verrouillage ; chrono démarré sans catégorie (défaut serveur) ; contrôles client 24 h/jour, 0,01–24 h, cible obligatoire en catégorie projet (validateurs partagés non réutilisés) ; bouton chrono dans Mes tickets (pas dans fiche ticket/Kanban) ; widget silencieux si serveur injoignable
 **Impact si l'hypothèse est fausse** : Endpoint « mes tâches », confirmation de verrouillage, lignes préremplies et bouton chrono dans le Kanban à ajouter si voulus
 **Réponse utilisateur** : _en attente_
+
+### H-126 · P7-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 17:33
+**Question** : Comment obtenir agents × semaines et le filtre par compétence avec l'API de T06 ?
+**Hypothèse retenue par défaut** : Carte de chaleur = un appel plan-de-charge niveau=agent par semaine affichée (≤ 12 semaines, appels parallèles limités) ; couleur par statut renvoyé (Ok/Surcharge/SousCharge) + intensité du taux, classe « surcharge » dès taux > seuil (120 % = surcharge) ; filtre entité via entiteId, filtre compétence côté client à partir des compétences d'agents (API Organisation existante) ; alternative tabulaire accessible (taux en texte, pas couleur seule) ; aucune modification backend sauf nécessité démontrée
+**Impact si l'hypothèse est fausse** : Un paramètre competenceId et un mode multi-semaines côté API seraient plus efficaces en gros volume
+**Réponse utilisateur** : _en attente_
+
+### H-127 · P7-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 18:33
+**Question** : Seuil de surcharge côté front, filtre compétence, total par entité ?
+**Hypothèse retenue par défaut** : Classe surcharge/sous-charge/normale dérivée du Statut renvoyé par l'API (seuil serveur), pas relu côté front ; filtre compétence = recherche d'agents (pages de 200) avec competenceId puis filtrage client ; sélecteur d'entités limité au périmètre ; 4 appels parallèles max, 4/8/12 semaines ; échec partiel signalé ; ligne de total par entité non faite
+**Impact si l'hypothèse est fausse** : Pagination et total par entité à ajouter en gros volume ; un paramètre multi-semaines côté API serait plus efficace
+**Réponse utilisateur** : _en attente_

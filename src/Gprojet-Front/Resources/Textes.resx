@@ -666,4 +666,24 @@
   <data name="ChronoDemarrer" xml:space="preserve"><value>Démarrer le chronomètre</value></data>
   <data name="ChronoDemarrerAria" xml:space="preserve"><value>Démarrer le chronomètre sur {0}</value></data>
   <data name="ChronoDemarreTicket" xml:space="preserve"><value>Chronomètre démarré sur {0}.</value></data>
+  <data name="PcTitre" xml:space="preserve"><value>Plan de charge</value></data>
+  <data name="PcCaption" xml:space="preserve"><value>Taux d'occupation des agents par semaine</value></data>
+  <data name="PcEntite" xml:space="preserve"><value>Entité</value></data>
+  <data name="PcToutes" xml:space="preserve"><value>Tout mon périmètre</value></data>
+  <data name="PcCompetence" xml:space="preserve"><value>Compétence</value></data>
+  <data name="PcToutesCompetences" xml:space="preserve"><value>Toutes les compétences</value></data>
+  <data name="PcSemaines" xml:space="preserve"><value>Semaines affichées</value></data>
+  <data name="PcPrecedent" xml:space="preserve"><value>Précédent</value></data>
+  <data name="PcSuivant" xml:space="preserve"><value>Suivant</value></data>
+  <data name="PcSemaineDu" xml:space="preserve"><value>Sem. du {0}</value></data>
+  <data name="PcLegende" xml:space="preserve"><value>Légende</value></data>
+  <data name="PcStatutSurcharge" xml:space="preserve"><value>Surcharge</value></data>
+  <data name="PcStatutOk" xml:space="preserve"><value>Normal</value></data>
+  <data name="PcStatutSousCharge" xml:space="preserve"><value>Sous-charge</value></data>
+  <data name="PcSansCapacite" xml:space="preserve"><value>Sans capacité</value></data>
+  <data name="PcInterdit" xml:space="preserve"><value>Vous ne dirigez aucune entité : le plan de charge ne vous est pas accessible.</value></data>
+  <data name="PcIntrouvable" xml:space="preserve"><value>Cette entité est introuvable ou hors de votre périmètre.</value></data>
+  <data name="PcErreur" xml:space="preserve"><value>Impossible de charger le plan de charge.</value></data>
+  <data name="PcVide" xml:space="preserve"><value>Aucun agent à afficher pour ces critères.</value></data>
+  <data name="PcEchecSemaines" xml:space="preserve"><value>Les semaines suivantes n'ont pas pu être chargées : {0}.</value></data>
 </root>

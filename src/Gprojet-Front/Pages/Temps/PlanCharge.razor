@@ -1,0 +1,225 @@
+@page "/temps/plan-de-charge"
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Backend.Contracts.Temps
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Temps
+@using Gprojet.Front.Services
+@inject PlanChargeService Charge
+@inject OrganisationService Organisation
+@inject GestionnaireErreursUi Erreurs
+@inject TimeProvider Horloge
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["PcTitre"]</PageTitle>
+
+<div class="page-header">
+    <h1>@T["PcTitre"]</h1>
+    <a class="toolbar-btn" href="temps"><i class="fa-regular fa-clock" aria-hidden="true"></i> @T["NavTemps"]</a>
+</div>
+
+<div class="raid-barre">
+    <div class="form-group">
+        <label for="pc-entite">@T["PcEntite"]</label>
+        <select id="pc-entite" class="form-input" @onchange="e => ChangerEntiteAsync(e.Value?.ToString())">
+            <option value="">@T["PcToutes"]</option>
+            @foreach (var e in _entites)
+            {
+                <option value="@e.Id" selected="@(e.Id == _entiteId)">@e.Code - @e.Libelle</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="pc-competence">@T["PcCompetence"]</label>
+        <select id="pc-competence" class="form-input" @onchange="e => ChangerCompetenceAsync(e.Value?.ToString())">
+            <option value="">@T["PcToutesCompetences"]</option>
+            @foreach (var c in _competences)
+            {
+                <option value="@c.Id" selected="@(c.Id == _competenceId)">@c.Libelle</option>
+            }
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="pc-semaines">@T["PcSemaines"]</label>
+        <select id="pc-semaines" class="form-input" @onchange="e => ChangerSemainesAsync(e.Value?.ToString())">
+            @foreach (var n in Fenetres)
+            {
+                <option value="@n" selected="@(n == _nbSemaines)">@n</option>
+            }
+        </select>
+    </div>
+    <button type="button" class="toolbar-btn" id="pc-precedent" @onclick="() => DecalerAsync(-_nbSemaines)"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> @T["PcPrecedent"]</button>
+    <button type="button" class="toolbar-btn" id="pc-suivant" @onclick="() => DecalerAsync(_nbSemaines)">@T["PcSuivant"] <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat is Etat.Interdit or Etat.Introuvable)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        <p class="title">@(_etat == Etat.Interdit ? T["PcInterdit"] : T["PcIntrouvable"])</p>
+    </div>
+}
+else if (_etat == Etat.Erreur || _carte is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["PcErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    @if (_carte.SemainesEnEchec.Count > 0)
+    {
+        <p class="message-avertissement" role="alert"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> @T["PcEchecSemaines", Echecs()]</p>
+    }
+
+    <section class="card-container animate-in" aria-labelledby="pc-titre-carte">
+        <div class="card-header"><h2 id="pc-titre-carte">@T["PcCaption"]</h2></div>
+        @if (_carte.Agents.Count == 0)
+        {
+            <div class="empty-state"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><p class="title">@T["PcVide"]</p></div>
+        }
+        else
+        {
+            <div class="pc-defilement">
+                <table class="plan-charge">
+                    <caption class="sr-only">@T["PcCaption"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["TvAgent"]</th>
+                            @foreach (var s in _carte.Semaines)
+                            {
+                                <th scope="col">@T["PcSemaineDu", s.ToString("dd/MM")]</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var a in _carte.Agents)
+                        {
+                            <tr @key="a.Id" data-agent="@a.Libelle">
+                                <th scope="row">@a.Libelle</th>
+                                @foreach (var s in _carte.Semaines)
+                                {
+                                    <td class="@Classe(a, s)" style="@Style(a, s)" data-semaine="@s.ToString("yyyy-MM-dd")">@Texte(a, s)</td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <ul class="pc-legende" aria-label="@T["PcLegende"]">
+                <li><span class="pc-pastille surcharge" aria-hidden="true"></span> @T["PcStatutSurcharge"]</li>
+                <li><span class="pc-pastille normal" aria-hidden="true"></span> @T["PcStatutOk"]</li>
+                <li><span class="pc-pastille sous-charge" aria-hidden="true"></span> @T["PcStatutSousCharge"]</li>
+            </ul>
+        }
+    </section>
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Interdit, Introuvable, Pret }
+
+    private static readonly int[] Fenetres = [4, 8, 12];
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private CarteCharge? _carte;
+    private IReadOnlyList<EntiteOrganisationnelleDto> _entites = [];
+    private IReadOnlyList<CompetenceDto> _competences = [];
+    private Guid? _entiteId;
+    private Guid? _competenceId;
+    private int _nbSemaines = 8;
+    private DateOnly _lundi;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _lundi = GrilleSemaine.Lundi(DateOnly.FromDateTime(Horloge.GetLocalNow().DateTime));
+        // Les listes de choix sont un confort : leur échec n'empêche pas d'afficher la carte.
+        try
+        {
+            _entites = await Organisation.ListerAsync();
+            _competences = await Organisation.ListerCompetencesAsync();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+        }
+
+        await ChargerAsync();
+    }
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _carte = await Charge.ChargerAsync(_lundi, _nbSemaines, _entiteId, _competenceId);
+            _etat = Etat.Pret;
+        }
+        catch (ApiException e) when (e.Statut == 403)
+        {
+            _etat = Etat.Interdit;
+        }
+        catch (ApiException e) when (e.Statut == 404)
+        {
+            _etat = Etat.Introuvable;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private Task ChangerEntiteAsync(string? valeur)
+    {
+        _entiteId = Guid.TryParse(valeur, out var id) ? id : null;
+        return ChargerAsync();
+    }
+
+    private Task ChangerCompetenceAsync(string? valeur)
+    {
+        _competenceId = Guid.TryParse(valeur, out var id) ? id : null;
+        return ChargerAsync();
+    }
+
+    private Task ChangerSemainesAsync(string? valeur)
+    {
+        _nbSemaines = int.TryParse(valeur, out var n) && Fenetres.Contains(n) ? n : _nbSemaines;
+        return ChargerAsync();
+    }
+
+    private Task DecalerAsync(int semaines)
+    {
+        _lundi = _lundi.AddDays(7 * semaines);
+        return ChargerAsync();
+    }
+
+    private string Echecs() => string.Join(", ", _carte!.SemainesEnEchec.Select(s => s.ToString("d")));
+
+    private static LignePlanChargeDto? Cellule(LigneCarteCharge a, DateOnly s) => a.Cellules.GetValueOrDefault(s);
+
+    private static string Classe(LigneCarteCharge a, DateOnly s) => "pc-cellule " + Cellule(a, s) switch
+    {
+        null => "vide",
+        { TauxPct: null } => "sans-capacite",
+        { Statut: StatutDOccupation.Surcharge } => "surcharge",
+        { Statut: StatutDOccupation.SousCharge } => "sous-charge",
+        _ => "normal",
+    };
+
+    // Intensité de la teinte proportionnelle au taux (plafonnée à 150 %) ; la couleur reste portée par la classe de statut.
+    private static string? Style(LigneCarteCharge a, DateOnly s) =>
+        Cellule(a, s)?.TauxPct is { } t ? $"--pc-intensite:{Math.Clamp((int)t, 0, 150) * 60 / 150 + 10}%" : null;
+
+    private string Texte(LigneCarteCharge a, DateOnly s) => Cellule(a, s) switch
+    {
+        null => "-",
+        { TauxPct: null } => T["PcSansCapacite"],
+        { TauxPct: { } t } => t.ToString("0.#") + " %",
+    };
+}

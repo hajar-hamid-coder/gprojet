@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-29 17:23 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-29 17:33 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ _Mis à jour le 2026-10-29 17:23 par scripts/backlog.py — ne pas modifier à l
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
-| P7 | Coût en temps | 🔄 EN_COURS | sonnet | 6/8 |
+| P7 | Coût en temps | 🔄 EN_COURS | sonnet | 7/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
@@ -507,13 +507,13 @@ _Mis à jour le 2026-10-29 17:23 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests chiffrés sur les données de démo : taux d'occupation d'un service = valeur calculée à la main dans le test.
 
 ### P7-T07 · Pages saisie, chronomètre et validation
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P7-T04
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P7-T04
 
 **Explication** : grille hebdomadaire (lignes tâches / tickets, colonnes jours, totaux), widget chronomètre dans la barre d'application, file de validation des chefs.
 **Test de validation** : tests bUnit : total journalier > 24 h signalé avant envoi ; la file de validation n'affiche que les agents du périmètre.
 
 ### P7-T08 · Page plan de charge
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P7-T06
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P7-T06
 
 **Explication** : carte de chaleur agents × semaines (couleurs de surcharge du thème), filtres par entité et compétence.
 **Test de validation** : tests bUnit : une cellule à 120 % porte la classe « surcharge » ; filtre par compétence.
