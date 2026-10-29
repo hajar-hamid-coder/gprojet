@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-29 14:59 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-29 15:16 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ _Mis à jour le 2026-10-29 14:59 par scripts/backlog.py — ne pas modifier à l
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
-| P6 | Planification et ordonnancement | 🔄 EN_COURS | opus | 11/12 |
+| P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -387,78 +387,78 @@ _Mis à jour le 2026-10-29 14:59 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P6 · Planification et ordonnancement
-> **Statut phase** : EN_COURS · **Modèle conseillé** : opus
+> **Statut phase** : VALIDEE · **Modèle conseillé** : opus
 
 **Objectif** : phases, tâches, tickets, workflows, dépendances, chemin critique. **Livrable** : planification complète avec Gantt et Kanban.
 
 ### P6-T01 · Workflows configurables
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : administration des workflows (statuts, catégories, couleurs, statut initial, transitions et rôles autorisés) ; service `WorkflowService.PeutTransiter(element, vers, utilisateur)`.
 **Test de validation** : tests : transition non déclarée → refus ; transition réservée `CHEF_PROJET` refusée à un membre ; un workflow sans statut `TERMINE` est invalide.
 
 ### P6-T02 · Phases : gestion et ordre
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P6-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P6-T01
 
 **Explication** : CRUD phases, réordonnancement transactionnel sans trou, mode d'enchaînement, critères, livrables.
 **Test de validation** : tests : déplacer la phase 4 en position 2 → ordres 1..n continus ; mode `CHEVAUCHEMENT` sans pourcentage → 400.
 
 ### P6-T03 · Validation de fin de phase (gate)
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P6-T02
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P6-T02
 
 **Explication** : soumission d'une phase, circuit de validation multi-niveaux (chef de service puis chef de division selon paramétrage), rejet motivé → nouveau tour, règle de démarrage de N+1 selon le mode d'enchaînement.
 **Test de validation** : tests : N+1 ne démarre pas tant que N n'est pas validée (mode séquentiel) ; démarre à 60 % si chevauchement à 50 % ; rejet → tour 2 sans perdre le tour 1.
 
 ### P6-T04 · Tâches : gestion, WBS, estimation
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P6-T02
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P6-T02
 
 **Explication** : CRUD tâches, code WBS recalculé, ordre, mode d'exécution, responsable (membre du projet), estimation à trois points (PERT : (O + 4M + P) / 6), récurrence.
 **Test de validation** : tests : WBS « 2.3 » après déplacement ; estimation O=4, M=6, P=14 → 7 h ; responsable non membre → 400.
 
 ### P6-T05 · Dépendances, cycles et contrôle de démarrage
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 5 · **Dépend de** : P6-T04
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 5 · **Dépend de** : P6-T04
 
 **Explication** : dépendances FD / DD / FF / DF avec délai ; détection de cycle (parcours en profondeur sur le graphe du projet) ; démarrage d'une tâche : mode BLOQUANT → refus si prédécesseur non terminé ; mode SOUPLE → dérogation justifiée obligatoire.
 **Test de validation** : tests : A→B→C puis C→A → refus « cycle » ; démarrer B avant A en mode bloquant → refus ; en mode souple sans justification → 400, avec → OK et dérogation enregistrée.
 
 ### P6-T06 · Moteur de chemin critique (CPM)
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P6-T05
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P6-T05
 
 **Explication** : passes avant et arrière sur jours ouvrés (calendrier, fériés, absences du responsable, capacité), 4 types de liens et délais ; dates prévues, marges totale et libre, `est_critique` ; recalcul en cascade lors d'un glissement + alerte au chef de projet.
 **Test de validation** : tests sur 3 réseaux de référence avec résultats calculés à la main (dont un manuel de gestion de projet) : dates, marges et chemin critique exacts ; glissement de 3 jours d'une tâche critique → date de fin projet +3 jours ouvrés.
 
 ### P6-T07 · Tickets
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P6-T01, P6-T04
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P6-T01, P6-T04
 
 **Explication** : CRUD tickets, numérotation atomique (`prochain_numero_ticket`), types et workflows, rang, liens, tickets bloquants empêchant la clôture de la tâche.
 **Test de validation** : tests : 50 créations parallèles → numéros 1..50 sans trou ni doublon ; clôturer une tâche avec un ticket bloquant ouvert → 409.
 
 ### P6-T08 · Remontée d'avancement et de charge
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P6-T07
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P6-T07
 
 **Explication** : recalcul des caches ticket → tâche → phase → projet (charge estimée, reste à faire, avancement) à chaque modification, dans la même transaction.
 **Test de validation** : tests : passer un ticket en catégorie TERMINE met à jour l'avancement de la tâche, de la phase et du projet avec les valeurs attendues.
 
 ### P6-T09 · Baselines
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P6-T06
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P6-T06
 
 **Explication** : figer le planning (photo des dates et charges), comparer planifié / baseline / réel, écarts par tâche et par phase.
 **Test de validation** : tests : après glissement, la comparaison montre l'écart exact par tâche ; deux baselines coexistent.
 
 ### P6-T10 · Pages liste, Kanban et fiches
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 10 · **Dépend de** : P6-T08
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 10 · **Dépend de** : P6-T08
 
 **Explication** : vue liste hiérarchique (phase > tâche > ticket), Kanban des tickets par statut avec glisser-déposer respectant les transitions, fiches tâche et ticket, « Ma prochaine tâche » et « Mes tickets ».
 **Test de validation** : tests bUnit : un dépôt vers une colonne non autorisée est refusé visuellement et non envoyé ; « Ma prochaine tâche » affiche la tâche prête la plus prioritaire.
 
 ### P6-T11 · Gantt et réseau PERT
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 11 · **Dépend de** : P6-T06, P6-T10
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 11 · **Dépend de** : P6-T06, P6-T10
 
 **Explication** : composant Gantt (bibliothèque JS sous licence libre via JS Interop, choix consigné en hypothèse) : barres, dépendances, jalons, chemin critique en surbrillance, déplacement → recalcul ; vue PERT (graphe) ; accessibilité clavier minimale et alternative tabulaire.
 **Test de validation** : test bUnit de l'enveloppe (données transmises au module JS) ; test d'intégration : le déplacement envoie la bonne requête et le recalcul revient ; vérification manuelle décrite dans la preuve (capture).
 
 ### P6-T12 · Documentation du module
-> **Statut** : EN_COURS · **Modèle** : haiku · **Ordre** : 12 · **Dépend de** : P6-T11
+> **Statut** : VALIDE · **Modèle** : haiku · **Ordre** : 12 · **Dépend de** : P6-T11
 
 **Explication** : `docs/modules/planification.md` : règles d'ordonnancement, modes, CPM (formules), workflows par défaut.
 **Test de validation** : le document contient les sections Ordonnancement, CPM, Workflows, Écrans et un exemple chiffré.

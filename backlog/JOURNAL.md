@@ -537,3 +537,7 @@
 - **2026-10-29 14:59** — P6-T12 NON_FAIT → EN_COURS
 - **2026-10-29 14:59** — NOTE P6-T12 — délégué à executeur-haiku (essai 1)
 - **2026-10-29 15:01** — NOTE P6-T12 — contrôle direct (doc seule) : 5 titres présents, exemple chiffré identique à MoteurCpmTests.Reseau_2, aucun secret
+- **2026-10-29 15:01** — NOTE P6-T12 — commit f42aea3
+- **2026-10-29 15:01** — Phase P6 terminée par Claude : en attente de validation utilisateur (`/valider-phase P6`).
+- **2026-10-29 15:01** — P6-T12 EN_COURS → A_VALIDER — preuve : grep des 5 titres (Ordonnancement, CPM, Workflows, Écrans, Exemple chiffré) → 1 chacun; exemple 6 activités recoupé avec MoteurCpmTests (fin 10, critique A-C-F); contrôle direct de l'orchestrateur; commit f42aea3
+- **2026-10-29 15:16** — Phase P6 VALIDÉE par l'utilisateur.
