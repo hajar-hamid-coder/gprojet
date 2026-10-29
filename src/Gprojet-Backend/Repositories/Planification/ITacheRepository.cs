@@ -17,6 +17,9 @@ public interface ITacheRepository
     /// <summary>Tâches du projet suivies avec leur responsable (capacité) : le planning y écrit dates prévues, marges et criticité.</summary>
     Task<List<Tache>> ListerPourPlanningAsync(Guid projetId, CancellationToken ct = default);
 
+    /// <summary>Identifiants des tâches du projet dont le statut est de catégorie TERMINE.</summary>
+    Task<HashSet<Guid>> ListerIdsTermineesAsync(Guid projetId, CancellationToken ct = default);
+
     Task<Tache?> ObtenirAsync(Guid projetId, Guid tacheId, CancellationToken ct = default);
 
     /// <summary>Vrai si un ticket, un temps saisi ou une dépendance référence la tâche.</summary>

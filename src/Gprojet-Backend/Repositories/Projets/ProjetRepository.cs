@@ -74,6 +74,10 @@ internal sealed class ProjetRepository(GpDbContext db) : RepositoryBase<Projet>(
     public Task<Projet?> VerrouillerPourAffectationAsync(Guid id, Perimetre perimetre, CancellationToken ct = default) =>
         VerrouillerAsync(id, perimetre, q => q.Include(p => p.AffectationProjets), ct);
 
+    public Task EcrireAvancementAsync(Guid id, decimal chargeEstimeeJh, decimal avancementPct, CancellationToken ct = default) =>
+        Db.Set<Projet>().Where(p => p.Id == id).ExecuteUpdateAsync(s => s
+            .SetProperty(p => p.ChargeEstimeeJh, chargeEstimeeJh).SetProperty(p => p.AvancementPct, avancementPct), ct);
+
     public Task<Projet?> VerrouillerPourEquipeAsync(Guid id, Perimetre perimetre, CancellationToken ct = default) =>
         VerrouillerAsync(id, perimetre, q => q.Include(p => p.MembreProjets), ct);
 

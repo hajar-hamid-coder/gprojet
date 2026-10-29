@@ -30,6 +30,9 @@ public interface ITicketRepository
     /// <summary>Tickets de la tâche marqués bloquants et dont le statut n'est pas de catégorie TERMINE, par numéro (lecture seule).</summary>
     Task<IReadOnlyList<Ticket>> ListerBloquantsOuvertsAsync(Guid tacheId, CancellationToken ct = default);
 
+    /// <summary>Tickets non supprimés du projet réduits à ce qu'il faut à la remontée d'avancement : une seule requête pour tout le projet.</summary>
+    Task<IReadOnlyList<TicketAvancement>> ListerPourAvancementAsync(Guid projetId, CancellationToken ct = default);
+
     /// <summary>Liens dont le ticket est la source ou la cible (lecture seule).</summary>
     Task<IReadOnlyList<LienTicket>> ListerLiensAsync(Guid ticketId, CancellationToken ct = default);
 

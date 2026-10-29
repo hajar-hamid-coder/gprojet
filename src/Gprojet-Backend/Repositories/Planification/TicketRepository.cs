@@ -45,6 +45,10 @@ internal sealed class TicketRepository(GpDbContext db) : RepositoryBase<Ticket>(
         await Db.Set<Ticket>().AsNoTracking().Where(t => t.TacheId == tacheId && t.EstBloquant && t.Statut.Categorie != CategorieStatut.Termine)
             .OrderBy(t => t.Numero).ToListAsync(ct);
 
+    public async Task<IReadOnlyList<TicketAvancement>> ListerPourAvancementAsync(Guid projetId, CancellationToken ct = default) =>
+        await Db.Set<Ticket>().AsNoTracking().Where(t => t.ProjetId == projetId)
+            .Select(t => new TicketAvancement(t.TacheId, t.EstimationH, t.ResteAFaireH, t.Statut.Categorie == CategorieStatut.Termine)).ToListAsync(ct);
+
     public async Task<IReadOnlyList<LienTicket>> ListerLiensAsync(Guid ticketId, CancellationToken ct = default) =>
         await Db.Set<LienTicket>().AsNoTracking().Where(l => l.SourceId == ticketId || l.CibleId == ticketId)
             .OrderBy(l => l.CreeLe).ThenBy(l => l.Id).ToListAsync(ct);

@@ -13,13 +13,14 @@ namespace Gprojet.Backend.Orchestration.Planification;
 
 /// <summary>
 /// Cas d'usage des tickets (H-101). Projet hors périmètre de lecture, tâche, ticket ou lien absent (y compris d'un autre projet) = 404 ;
-/// droit d'écriture et règles : <see cref="ITicketService"/>. Les tickets ne modifient pas le planning : pas de recalcul CPM ici.
+/// droit d'écriture et règles : <see cref="ITicketService"/>. Les tickets ne modifient pas le planning (pas de recalcul CPM) mais remontent avancement et charge (<see cref="IAvancementService"/>).
 /// </summary>
 public sealed class TicketOrchestrator(
     ITicketRepository tickets,
     ITacheRepository taches,
     IProjetRepository projets,
     ITicketService service,
+    IAvancementService avancement,
     IPerimetreCourant perimetre,
     ICurrentUser utilisateur,
     IHorloge horloge,
@@ -133,6 +134,8 @@ public sealed class TicketOrchestrator(
         {
             var projet = await projets.VerrouillerPourSuiviAsync(projetId, visibles, c) ?? throw new IntrouvableException("Projet introuvable.");
             await operation(projet, c);
+            await unite.CommitAsync(c);
+            await avancement.RecalculerAsync(projet, c); // caches tâche / phase / projet, même transaction et même verrou
             await unite.CommitAsync(c);
         }, ct);
     }

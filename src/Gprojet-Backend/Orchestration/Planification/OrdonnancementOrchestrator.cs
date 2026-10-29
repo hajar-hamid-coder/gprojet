@@ -23,6 +23,7 @@ public sealed class OrdonnancementOrchestrator(
     IProjetRepository projets,
     IOrdonnancementService service,
     IPlanningService planning,
+    IAvancementService avancement,
     IPublicateurEvenements evenements,
     IPerimetreCourant perimetre,
     ICurrentUser utilisateur,
@@ -116,6 +117,7 @@ public sealed class OrdonnancementOrchestrator(
             var projet = await projets.VerrouillerPourSuiviAsync(projetId, visibles, c) ?? throw new IntrouvableException("Projet introuvable.");
             await operation(projet, c);
             await unite.CommitAsync(c);
+            await avancement.RecalculerAsync(projet, c); // la charge saisie sur la tâche (entrée du CPM) n'est pas modifiée
             glissement = await planning.AppliquerAsync(projet, utilisateur.Id, c); // recalcul en cascade, sous le même verrou
             await unite.CommitAsync(c);
         }, ct);

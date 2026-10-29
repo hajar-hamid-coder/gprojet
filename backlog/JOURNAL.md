@@ -498,3 +498,11 @@
 - **2026-10-29 09:54** — Hypothèse H-102 créée pour P6-T07 (bloquante : non).
 - **2026-10-29 09:54** — NOTE P6-T07 — exécuteur OK (essai 1) : back 366/366, front 138/138 ; à contrôler : définition du ticket bloquant, seed workflow (H-090), FF/DF à la clôture
 - **2026-10-29 10:13** — NOTE P6-T07 — vérificateur OK (essai 1) : back 366/366, front 138/138 ; mineur : UPDATE brut du compteur sans modifie_le/modifie_par ni xmin rafraîchi
+- **2026-10-29 10:13** — NOTE P6-T07 — commit a8ce03a
+- **2026-10-29 10:13** — P6-T07 EN_COURS → A_VALIDER — preuve : dotnet test -> backend 366/366 (TicketsApiTests 3/3 : 50 créations parallèles -> 50x201, numéros 1..50 sans trou ni doublon, compteur 51; clôture avec ticket bloquant ouvert -> 409, OK après REJETE; anti-fuite 10 endpoints), front 138/138; vérificateur OK; commit a8ce03a
+- **2026-10-29 10:13** — P6-T08 NON_FAIT → EN_COURS
+- **2026-10-29 10:13** — Hypothèse H-103 créée pour P6-T08 (bloquante : non).
+- **2026-10-29 10:13** — NOTE P6-T08 — délégué à executeur-sonnet (essai 1)
+- **2026-10-29 10:40** — Hypothèse H-104 créée pour P6-T08 (bloquante : non).
+- **2026-10-29 10:40** — NOTE P6-T08 — exécuteur OK (essai 1) : back 374/374, front 138/138 ; à contrôler : xmin du projet changé à chaque recalcul (impact modification projet), rejetés comptés terminés, charge propre non réécrite
+- **2026-10-29 11:00** — NOTE P6-T08 — vérificateur OK (essai 1) : back 374/374, front 138/138 ; valeurs refaites à la main ; réserve : xmin tâche/phase/projet changent avec les caches (409 possible sur édition d'une tâche/phase juste après une écriture de ticket, à surveiller pour les pages ; édition fiche projet sans contrôle de version aujourd'hui)

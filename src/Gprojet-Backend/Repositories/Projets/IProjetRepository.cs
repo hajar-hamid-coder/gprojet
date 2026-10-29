@@ -74,6 +74,9 @@ public interface IProjetRepository
     /// <summary>Comme <see cref="ObtenirPourSuiviAsync"/>, après verrou de ligne (<c>FOR UPDATE</c>) : sérialise les écritures qui renumérotent les phases. Dans la transaction du cas d'usage.</summary>
     Task<Projet?> VerrouillerPourSuiviAsync(Guid id, Perimetre perimetre, CancellationToken ct = default);
 
+    /// <summary>Écrit les caches de charge (jours-homme) et d'avancement par UPDATE direct : le compteur de tickets étant incrémenté en SQL, l'entité suivie a un xmin périmé.</summary>
+    Task EcrireAvancementAsync(Guid id, decimal chargeEstimeeJh, decimal avancementPct, CancellationToken ct = default);
+
     /// <summary>Vrai si la phase (non supprimée) appartient au projet.</summary>
     Task<bool> PhaseDuProjetAsync(Guid projetId, Guid phaseId, CancellationToken ct = default);
 
