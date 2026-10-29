@@ -14,6 +14,9 @@ public interface ITacheRepository
     /// <summary>Tâches du projet suivies avec leur phase : servent à recalculer les codes WBS quand les phases bougent.</summary>
     Task<List<Tache>> ListerSuiviesDuProjetAsync(Guid projetId, CancellationToken ct = default);
 
+    /// <summary>Tâches du projet suivies avec leur responsable (capacité) : le planning y écrit dates prévues, marges et criticité.</summary>
+    Task<List<Tache>> ListerPourPlanningAsync(Guid projetId, CancellationToken ct = default);
+
     Task<Tache?> ObtenirAsync(Guid projetId, Guid tacheId, CancellationToken ct = default);
 
     /// <summary>Vrai si un ticket, un temps saisi ou une dépendance référence la tâche.</summary>

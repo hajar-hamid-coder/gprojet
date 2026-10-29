@@ -1,5 +1,6 @@
 using FluentValidation;
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Common.Evenements;
 using Gprojet.Backend.Contracts.Planification;
 using Gprojet.Backend.Entities.Planification;
 using Gprojet.Backend.Entities.Projets;
@@ -8,6 +9,7 @@ using Gprojet.Backend.Repositories;
 using Gprojet.Backend.Repositories.Planification;
 using Gprojet.Backend.Repositories.Projets;
 using Gprojet.Backend.Services.Planification;
+using Gprojet.Backend.Services.Planification.Evenements;
 
 namespace Gprojet.Backend.Orchestration.Planification;
 
@@ -20,6 +22,8 @@ public sealed class OrdonnancementOrchestrator(
     ITacheRepository taches,
     IProjetRepository projets,
     IOrdonnancementService service,
+    IPlanningService planning,
+    IPublicateurEvenements evenements,
     IPerimetreCourant perimetre,
     ICurrentUser utilisateur,
     IHorloge horloge,
@@ -94,12 +98,19 @@ public sealed class OrdonnancementOrchestrator(
     private async Task EcrireAsync(Guid projetId, Func<Projet, CancellationToken, Task> operation, CancellationToken ct)
     {
         var visibles = await perimetre.ObtenirAsync(ct);
+        FinProjetGlissee? glissement = null;
         await unite.ExecuterDansTransactionAsync(async c =>
         {
             var projet = await projets.VerrouillerPourSuiviAsync(projetId, visibles, c) ?? throw new IntrouvableException("Projet introuvable.");
             await operation(projet, c);
             await unite.CommitAsync(c);
+            glissement = await planning.AppliquerAsync(projet, utilisateur.Id, c); // recalcul en cascade, sous le même verrou
+            await unite.CommitAsync(c);
         }, ct);
+        if (glissement is not null)
+        {
+            await evenements.PublierAsync(glissement, ct);
+        }
     }
 
     /// <summary>Les deux tâches doivent appartenir au projet : une tâche d'un autre projet est introuvable (404).</summary>

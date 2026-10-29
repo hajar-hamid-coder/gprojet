@@ -9,4 +9,6 @@ public static partial class TacheMapper
 {
     [MapProperty(nameof(Tache.VersionLigne), nameof(TacheDto.Version))]
     public static partial TacheDto VersDto(Tache tache);
+
+    public static partial PlanningTacheDto VersPlanningDto(Tache tache);
 }

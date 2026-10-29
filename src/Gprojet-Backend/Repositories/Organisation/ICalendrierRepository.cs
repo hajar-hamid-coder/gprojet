@@ -15,6 +15,9 @@ public interface ICalendrierRepository
     /// <summary>Jours ouvrés de la semaine (ISO : 1 = lundi … 7 = dimanche) ; lundi à vendredi si le paramètre est absent ou illisible.</summary>
     Task<IReadOnlyList<int>> ObtenirJoursSemaineOuvresAsync(CancellationToken ct = default);
 
+    /// <summary>Heures d'un jour ouvré (paramètre <c>temps.heures_par_jour</c>) ; 8 si le paramètre est absent ou non positif.</summary>
+    Task<decimal> ObtenirHeuresParJourAsync(CancellationToken ct = default);
+
     void Ajouter(JourFerie jour);
 
     void Supprimer(JourFerie jour);

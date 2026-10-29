@@ -482,3 +482,11 @@
 - **2026-10-28 12:57** — Hypothèse H-098 créée pour P6-T05 (bloquante : non).
 - **2026-10-28 12:57** — NOTE P6-T05 — exécuteur OK (essai 1) : back 355/355, front 138/138 ; à contrôler : GET dependances anti-fuite passe à vide, mode BLOQUANT/SOUPLE non modifiable
 - **2026-10-28 13:12** — NOTE P6-T05 — vérificateur OK (essai 1) : back 355/355, front 138/138 ; réserve latente : boucle générique anti-fuite vacuous pour GET dependances (DependanceDto sans projetId), couvert par le test 404 identique
+- **2026-10-28 13:12** — NOTE P6-T05 — commit d0d7886
+- **2026-10-28 13:12** — P6-T05 EN_COURS → A_VALIDER — preuve : dotnet test -> backend 355/355 (GrapheDependancesTests 6/6, DependancesApiTests 3/3 : A->B->C puis C->A refusé cycle 422, B avant A en bloquant refusé, souple sans justification 400 puis avec justification 200 + dérogation; anti-fuite 6 routes), front 138/138; vérificateur OK; commit d0d7886
+- **2026-10-28 13:12** — P6-T06 NON_FAIT → EN_COURS
+- **2026-10-28 13:13** — Hypothèse H-099 créée pour P6-T06 (bloquante : non).
+- **2026-10-28 13:13** — NOTE P6-T06 — délégué à executeur-opus (essai 1)
+- **2026-10-29 08:59** — Hypothèse H-100 créée pour P6-T06 (bloquante : non).
+- **2026-10-29 08:59** — NOTE P6-T06 — exécuteur OK (essai 1) : back 363/363, front 138/138 ; réseau Hillier & Lieberman, 3 réseaux, glissement +3 j ouvrés ; à contrôler : écrasement dates manuelles, xmin changeant, perf
+- **2026-10-29 09:15** — NOTE P6-T06 — vérificateur OK (essai 1) : back 363/363, front 138/138 ; calculs refaits à la main (Reliable Construction fin 44 / 47, réseau 2 fin 10), glissement +3 j ouvrés ; dates manuelles T04 écrasées (à signaler au bilan)

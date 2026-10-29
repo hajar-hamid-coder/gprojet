@@ -690,3 +690,17 @@
 **Hypothèse retenue par défaut** : FF et DF contraignent la fin du successeur : aucun effet au démarrage (contrôle à la clôture, plus tard) ; délai enregistré (négatif accepté), non contrôlé au démarrage, utilisé par le chemin critique (P6-T06) ; route dédiée POST taches/{id}/demarrage faute de changement de statut général ; mode projet.mode_ordonnancement lu mais non modifiable par un endpoint (à ajouter à la fiche projet) ; refus de transition par rôle renvoyé en 422.
 **Impact si l'hypothèse est fausse** : Cycle de vie des statuts et choix du mode par l'utilisateur à compléter.
 **Réponse utilisateur** : _en attente_
+
+### H-099 · P6-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-28 13:13
+**Question** : Unité de durée, calendrier, périmètre du calcul, persistance et déclenchement du recalcul ?
+**Hypothèse retenue par défaut** : Selon database/01-schema.sql et ../Documentation/04-mld.md (colonnes de la tâche : dates prévues, marges, est_critique ; calendrier de P4 : jours ouvrés, fériés, absences) : durée d'une tâche en jours ouvrés = ceil(charge estimée / heures par jour du responsable ou paramètre par défaut) avec minimum 1 jour, jalon de durée 0 ; calendrier = jours ouvrés et fériés de l'organisation (CalendrierService de P4) ; les absences du responsable décalent les jours travaillables de cette tâche ; capacité = heures par jour paramétrées ; passes avant/arrière sur le DAG du projet (types FD/DD/FF/DF avec délai en jours ouvrés, négatif accepté) ; début au plus tôt = date de début du projet (ou de la phase) ; marge totale = tard - tôt, libre = min(ES successeurs) - EF ; est_critique = marge totale 0 ; recalcul déclenché par un service appelé sur modification de tâche/dépendance/glissement (avancement réel) avec persistance transactionnelle des dates prévues ; alerte au chef de projet par événement de domaine (glissement de la date de fin projet), notifications en P9. Algorithme CPM pur isolé (sans base) et testé sur 3 réseaux de référence calculés à la main.
+**Impact si l'hypothèse est fausse** : Unités et règles calendaires du calcul à ajuster.
+**Réponse utilisateur** : _en attente_
+
+### H-100 · P6-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 08:58
+**Question** : Autorité du CPM sur les dates, durée, absences, événement de glissement et fin de projet : règles exactes ?
+**Hypothèse retenue par défaut** : Durée = charge estimée / temps.heures_par_jour au rythme du responsable, arrondie au jour ouvré supérieur, charge nulle = jalon de 0 jour ; absence complète = capacité 0 ce jour, demi-journée = moitié ; délai arrondi au jour ouvré entier ; origine = date de début du projet (422 au recalcul explicite sans origine, sans effet en cascade) ; le CPM écrase les dates prévues manuelles de T04 à chaque recalcul ; projet.date_fin_prevue non modifiée (cible), fin calculée = plus grande fin prévue des tâches ; événement FinProjetGlissee publié quand la fin recule (pas au premier calcul) vers le chef de projet, consommé en P9 ; FF/DF contraignent la fin du successeur (passe avant et arrière) ; déclenchement en cascade sur toute écriture de tâche/dépendance et au démarrage.
+**Impact si l'hypothèse est fausse** : Dates saisies à la main écrasées ; versions xmin des tâches changent à chaque recalcul ; coût d'un second enregistrement par écriture.
+**Réponse utilisateur** : _en attente_

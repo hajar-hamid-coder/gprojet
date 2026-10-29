@@ -16,6 +16,9 @@ internal sealed class TacheRepository(GpDbContext db) : RepositoryBase<Tache>(db
     public Task<List<Tache>> ListerSuiviesDuProjetAsync(Guid projetId, CancellationToken ct = default) =>
         Db.Set<Tache>().Include(t => t.Phase).Where(t => t.ProjetId == projetId).ToListAsync(ct);
 
+    public Task<List<Tache>> ListerPourPlanningAsync(Guid projetId, CancellationToken ct = default) =>
+        Db.Set<Tache>().Include(t => t.Responsable).Where(t => t.ProjetId == projetId).OrderBy(t => t.CodeWbs).ThenBy(t => t.Id).ToListAsync(ct);
+
     public Task<Tache?> ObtenirAsync(Guid projetId, Guid tacheId, CancellationToken ct = default) =>
         Db.Set<Tache>().Include(t => t.Phase).FirstOrDefaultAsync(t => t.Id == tacheId && t.ProjetId == projetId, ct);
 

@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using Gprojet.Backend.Entities.Commun;
 using Gprojet.Backend.Entities.Organisation;
@@ -14,6 +15,12 @@ internal sealed class CalendrierRepository(GpDbContext db) : RepositoryBase<Jour
 
     public Task<bool> DateExisteAsync(DateOnly jourFerie, CancellationToken ct = default) =>
         Db.Set<JourFerie>().AnyAsync(j => j.DateFerie == jourFerie, ct);
+
+    public async Task<decimal> ObtenirHeuresParJourAsync(CancellationToken ct = default)
+    {
+        var valeur = await Db.Set<Parametre>().AsNoTracking().Where(p => p.Cle == "temps.heures_par_jour").Select(p => p.Valeur).FirstOrDefaultAsync(ct);
+        return decimal.TryParse(valeur, NumberStyles.Number, CultureInfo.InvariantCulture, out var heures) && heures > 0 ? heures : 8m;
+    }
 
     public async Task<IReadOnlyList<int>> ObtenirJoursSemaineOuvresAsync(CancellationToken ct = default)
     {
