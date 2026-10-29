@@ -588,3 +588,11 @@
 - **2026-10-29 17:20** — Hypothèse H-123 créée pour P7-T06 (bloquante : non).
 - **2026-10-29 17:20** — NOTE P7-T06 — exécuteur OK (essai 1) : PlanChargeApiTests 7, non-régression 216 ; vérificateur à lancer
 - **2026-10-29 17:22** — NOTE P7-T06 — vérificateur OK (essai 1) : PlanCharge 7, non-régression 216 ; recalcul à la main concordant
+- **2026-10-29 17:22** — NOTE P7-T06 — commit 48e5f76
+- **2026-10-29 17:22** — P7-T06 EN_COURS → A_VALIDER — preuve : dotnet test → PlanChargeApiTests 7 (taux service S1 = 174/240 = 72,5 % calculé à la main, pondéré ≠ moyenne), non-régression 216; vérificateur OK; commit 48e5f76
+- **2026-10-29 17:23** — P7-T07 NON_FAIT → EN_COURS
+- **2026-10-29 17:23** — Hypothèse H-124 créée pour P7-T07 (bloquante : non).
+- **2026-10-29 17:23** — NOTE P7-T07 — délégué à executeur-sonnet (essai 1)
+- **2026-10-29 17:32** — Hypothèse H-125 créée pour P7-T07 (bloquante : non).
+- **2026-10-29 17:32** — NOTE P7-T07 — exécuteur OK (essai 1) : front 168 (153+15), build 0 avertissement ; vérificateur à lancer
+- **2026-10-29 17:33** — NOTE P7-T07 — vérificateur OK (essai 1) : front 168, Architecture+Unitaires 196, backend inchangé

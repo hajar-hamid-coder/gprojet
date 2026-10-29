@@ -1,0 +1,82 @@
+@using Gprojet.Backend.Contracts.Temps
+@using Gprojet.Front.Models.Temps
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T[Formulaire.SaisieId is null ? "TpAjouterTitre" : "TpModifierTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="tp-jour">@T["TpJour"]</label>
+                <InputSelect id="tp-jour" class="form-input" @bind-Value="Formulaire.Jour">
+                    @for (var i = 0; i < Jours.Count; i++)
+                    {
+                        <option value="@i">@Jours[i].ToString("dddd d MMM")</option>
+                    }
+                </InputSelect>
+            </div>
+            <div class="form-group">
+                <label for="tp-duree">@T["TpDuree"]</label>
+                <InputNumber id="tp-duree" class="form-input" @bind-Value="Formulaire.DureeH" step="0.25" min="0.25" max="24" aria-required="true" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="tp-categorie">@T["TpCategorie"]</label>
+            <InputSelect id="tp-categorie" class="form-input" @bind-Value="Formulaire.CategorieId">
+                @foreach (var c in Categories)
+                {
+                    <option value="@c.Id">@c.Libelle</option>
+                }
+            </InputSelect>
+        </div>
+        @if (CategorieProjet)
+        {
+            <div class="form-group">
+                <label for="tp-cible">@T["TpCible"]</label>
+                <InputSelect id="tp-cible" class="form-input" @bind-Value="Formulaire.Cible" aria-required="true">
+                    <option value="">@T["TpChoisirCible"]</option>
+                    @foreach (var c in Cibles)
+                    {
+                        <option value="@c.Cle">@c.Libelle</option>
+                    }
+                </InputSelect>
+            </div>
+        }
+        <div class="form-group">
+            <label for="tp-commentaire">@T["TpCommentaire"]</label>
+            <InputText id="tp-commentaire" class="form-input" @bind-Value="Formulaire.Commentaire" maxlength="500" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            @if (Formulaire.SaisieId is not null)
+            {
+                <button type="button" class="toolbar-btn" @onclick="OnSupprime">@T["TpSupprimer"]</button>
+            }
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireSaisie Formulaire { get; set; } = default!;
+
+    [Parameter, EditorRequired] public IReadOnlyList<DateOnly> Jours { get; set; } = [];
+
+    [Parameter] public IReadOnlyList<CategorieActiviteDto> Categories { get; set; } = [];
+
+    [Parameter] public IReadOnlyList<CibleSaisie> Cibles { get; set; } = [];
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnSupprime { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+
+    private bool CategorieProjet => Categories.FirstOrDefault(c => c.Id == Formulaire.CategorieId)?.EstProjet == true;
+}

@@ -593,4 +593,77 @@
   <data name="PlJours" xml:space="preserve"><value>{0} ي</value></data>
   <data name="PlReplanifieOk" xml:space="preserve"><value>تمت إعادة جدولة المهمة {0}.</value></data>
   <data name="PlReplanifieRecale" xml:space="preserve"><value>تم حفظ المهمة {0}؛ يضعها المسار الحرج من {1} إلى {2} (التبعيات والعبء).</value></data>
+  <data name="TpNavSemaine" xml:space="preserve"><value>التنقل بين الأسابيع</value></data>
+  <data name="TpSemainePrecedente" xml:space="preserve"><value>الأسبوع السابق</value></data>
+  <data name="TpSemaineSuivante" xml:space="preserve"><value>الأسبوع التالي</value></data>
+  <data name="TpCetteSemaine" xml:space="preserve"><value>هذا الأسبوع</value></data>
+  <data name="TpSemaineDu" xml:space="preserve"><value>الأسبوع من {0} إلى {1}</value></data>
+  <data name="TpFeuilleErreur" xml:space="preserve"><value>تعذر تحميل ورقة الوقت</value></data>
+  <data name="TpFeuille" xml:space="preserve"><value>ورقة الوقت</value></data>
+  <data name="TpStatutBrouillon" xml:space="preserve"><value>مسودة</value></data>
+  <data name="TpStatutSoumise" xml:space="preserve"><value>مرسلة</value></data>
+  <data name="TpStatutValidee" xml:space="preserve"><value>مصادق عليها</value></data>
+  <data name="TpStatutRejetee" xml:space="preserve"><value>مرفوضة</value></data>
+  <data name="TpStatutVerrouillee" xml:space="preserve"><value>مقفلة</value></data>
+  <data name="TpMotifRejet" xml:space="preserve"><value>سبب الرفض: {0}</value></data>
+  <data name="TpLectureSeule" xml:space="preserve"><value>لم يعد بالإمكان تعديل هذه الورقة.</value></data>
+  <data name="TpFeuilleVide" xml:space="preserve"><value>لا توجد إدخالات هذا الأسبوع</value></data>
+  <data name="TpGrilleTitre" xml:space="preserve"><value>إدخالات الأسبوع حسب اليوم</value></data>
+  <data name="TpColLigne" xml:space="preserve"><value>النشاط</value></data>
+  <data name="TpColTotal" xml:space="preserve"><value>المجموع</value></data>
+  <data name="TpModifierSaisieAria" xml:space="preserve"><value>تعديل إدخال {0}: {1}</value></data>
+  <data name="TpTotalJour" xml:space="preserve"><value>مجموع اليوم</value></data>
+  <data name="TpTotalSemaine" xml:space="preserve"><value>مجموع الأسبوع: {0}</value></data>
+  <data name="TpAjouter" xml:space="preserve"><value>إضافة إدخال</value></data>
+  <data name="TpSoumettre" xml:space="preserve"><value>إرسال الورقة</value></data>
+  <data name="TpErrCategorie" xml:space="preserve"><value>لا توجد فئة نشاط متاحة.</value></data>
+  <data name="TpErrDuree" xml:space="preserve"><value>يجب أن تتراوح المدة بين 0.01 و24 ساعة.</value></data>
+  <data name="TpErrCible" xml:space="preserve"><value>اختر المهمة أو التذكرة المعنية.</value></data>
+  <data name="TpErrJour24" xml:space="preserve"><value>سيتجاوز مجموع هذا اليوم 24 ساعة: لم يتم إرسال الإدخال.</value></data>
+  <data name="TpSaisieEnregistree" xml:space="preserve"><value>تم حفظ الإدخال.</value></data>
+  <data name="TpSaisieSupprimee" xml:space="preserve"><value>تم حذف الإدخال.</value></data>
+  <data name="TpSoumise" xml:space="preserve"><value>تم إرسال الورقة للمصادقة.</value></data>
+  <data name="TpAjouterTitre" xml:space="preserve"><value>إضافة إدخال</value></data>
+  <data name="TpModifierTitre" xml:space="preserve"><value>تعديل الإدخال</value></data>
+  <data name="TpJour" xml:space="preserve"><value>اليوم</value></data>
+  <data name="TpDuree" xml:space="preserve"><value>المدة (ساعات)</value></data>
+  <data name="TpCategorie" xml:space="preserve"><value>الفئة</value></data>
+  <data name="TpCible" xml:space="preserve"><value>المهمة أو التذكرة</value></data>
+  <data name="TpChoisirCible" xml:space="preserve"><value>اختر...</value></data>
+  <data name="TpCommentaire" xml:space="preserve"><value>تعليق</value></data>
+  <data name="TpSupprimer" xml:space="preserve"><value>حذف</value></data>
+  <data name="TvTitre" xml:space="preserve"><value>المصادقة على الأوقات</value></data>
+  <data name="TvInterdit" xml:space="preserve"><value>ليس لديك حق الوصول إلى المصادقة على الأوقات.</value></data>
+  <data name="TvErreur" xml:space="preserve"><value>تعذر تحميل قائمة المصادقة</value></data>
+  <data name="TvFile" xml:space="preserve"><value>الأوراق المطلوب المصادقة عليها</value></data>
+  <data name="TvVide" xml:space="preserve"><value>لا توجد أوراق في انتظار المصادقة</value></data>
+  <data name="TvAgent" xml:space="preserve"><value>العون</value></data>
+  <data name="TvSemaine" xml:space="preserve"><value>أسبوع</value></data>
+  <data name="TvSoumiseLe" xml:space="preserve"><value>أرسلت في</value></data>
+  <data name="TvExaminer" xml:space="preserve"><value>فحص</value></data>
+  <data name="TvExaminerAria" xml:space="preserve"><value>فحص ورقة {0}</value></data>
+  <data name="TvDetail" xml:space="preserve"><value>تفاصيل ورقة {0}، أسبوع {1}</value></data>
+  <data name="TvMotif" xml:space="preserve"><value>السبب (إلزامي عند الرفض)</value></data>
+  <data name="TvValider" xml:space="preserve"><value>مصادقة</value></data>
+  <data name="TvRejeter" xml:space="preserve"><value>رفض</value></data>
+  <data name="TvMotifObligatoire" xml:space="preserve"><value>يجب تعليل الرفض.</value></data>
+  <data name="TvValidee" xml:space="preserve"><value>تمت المصادقة على الورقة.</value></data>
+  <data name="TvRejetee" xml:space="preserve"><value>تم رفض الورقة.</value></data>
+  <data name="TvPeriode" xml:space="preserve"><value>الفترة والتجميع</value></data>
+  <data name="TvDebut" xml:space="preserve"><value>البداية</value></data>
+  <data name="TvFin" xml:space="preserve"><value>النهاية</value></data>
+  <data name="TvConsolider" xml:space="preserve"><value>تجميع</value></data>
+  <data name="TvVerrouiller" xml:space="preserve"><value>قفل الفترة</value></data>
+  <data name="TvConsolidationVide" xml:space="preserve"><value>لا توجد ساعات مصادق عليها في الفترة</value></data>
+  <data name="TvEntite" xml:space="preserve"><value>الكيان</value></data>
+  <data name="TvProjet" xml:space="preserve"><value>المشروع</value></data>
+  <data name="TvHeures" xml:space="preserve"><value>الساعات</value></data>
+  <data name="TvVerrouillees" xml:space="preserve"><value>تم قفل {0} ورقة.</value></data>
+  <data name="ChronoEnCours" xml:space="preserve"><value>المؤقت قيد التشغيل</value></data>
+  <data name="ChronoArreter" xml:space="preserve"><value>إيقاف المؤقت</value></data>
+  <data name="ChronoSaisieCreee" xml:space="preserve"><value>تم إنشاء إدخال: {0} ساعة في {1}</value></data>
+  <data name="ChronoDemarre" xml:space="preserve"><value>بدأ المؤقت</value></data>
+  <data name="ChronoDemarrer" xml:space="preserve"><value>بدء المؤقت</value></data>
+  <data name="ChronoDemarrerAria" xml:space="preserve"><value>بدء المؤقت على {0}</value></data>
+  <data name="ChronoDemarreTicket" xml:space="preserve"><value>بدأ المؤقت على {0}.</value></data>
 </root>

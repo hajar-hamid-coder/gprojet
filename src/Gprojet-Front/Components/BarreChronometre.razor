@@ -1,0 +1,62 @@
+@using Gprojet.Front.Api
+@using Gprojet.Front.Services
+@implements IDisposable
+@inject ChronometreService Chrono
+@inject TimeProvider Horloge
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<div class="chrono-widget">
+    @if (Chrono.Actif is { } a)
+    {
+        <span class="chrono-temps" role="timer" aria-live="off" aria-label="@T["ChronoEnCours"]">
+            <i class="fa-solid fa-stopwatch" aria-hidden="true"></i> @Ecoule(a.Debut)
+        </span>
+        <button type="button" class="topbar-btn" aria-label="@T["ChronoArreter"]" title="@T["ChronoArreter"]" @onclick="ArreterAsync">
+            <i class="fa-solid fa-stop" aria-hidden="true"></i>
+        </button>
+    }
+    @if (Chrono.DerniereSaisie is { } s)
+    {
+        <a class="chrono-resultat" href="temps">@T["ChronoSaisieCreee", s.DureeH.ToString("0.##"), s.DateSaisie.ToString("d")]</a>
+    }
+    <span class="sr-only" role="status">@(Chrono.Actif is null ? "" : T["ChronoDemarre"].Value)</span>
+</div>
+
+@code {
+    private ITimer? _minuterie;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Chrono.Changed += SurChangement;
+        _minuterie = Horloge.CreateTimer(_ => { if (Chrono.Actif is not null) { _ = InvokeAsync(StateHasChanged); } }, null, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
+        try
+        {
+            await Chrono.ChargerAsync();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            // Le widget est un confort : sans réponse (session expirée, serveur arrêté) il reste simplement vide.
+        }
+    }
+
+    private void SurChangement() => _ = InvokeAsync(StateHasChanged);
+
+    private string Ecoule(DateTimeOffset debut)
+    {
+        var d = Horloge.GetUtcNow() - debut;
+        return d < TimeSpan.Zero ? "00:00:00" : $"{(int)d.TotalHours:00}:{d.Minutes:00}:{d.Seconds:00}";
+    }
+
+    private async Task ArreterAsync()
+    {
+        try { await Chrono.ArreterAsync(); }
+        catch (Exception e) when (e is ApiException or HttpRequestException) { Erreurs.Gerer(e); }
+    }
+
+    public void Dispose()
+    {
+        Chrono.Changed -= SurChangement;
+        _minuterie?.Dispose();
+    }
+}

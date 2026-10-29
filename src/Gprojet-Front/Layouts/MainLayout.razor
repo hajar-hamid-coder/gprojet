@@ -21,7 +21,10 @@
             <AuthorizeView Roles="@RolesAffectation">
                 <NavigationItem Href="projets/a-affecter" Icone="fa-share-nodes" Libelle="@T["NavAAffecter"]" />
             </AuthorizeView>
-            <NavigationItem Href="temps" Icone="fa-clock" Libelle="@T["NavTemps"]" />
+            <NavigationItem Href="temps" Icone="fa-clock" Libelle="@T["NavTemps"]" Match="NavLinkMatch.All" />
+            <AuthorizeView Roles="@RolesDelegation">
+                <NavigationItem Href="temps/validation" Icone="fa-clipboard-check" Libelle="@T["TvTitre"]" />
+            </AuthorizeView>
             <NavigationItem Href="organisation" Icone="fa-sitemap" Libelle="@T["NavOrganigramme"]" Match="NavLinkMatch.All" />
             <NavigationItem Href="organisation/agents" Icone="fa-users" Libelle="@T["NavAgents"]" />
             <NavigationItem Href="organisation/absences" Icone="fa-calendar-xmark" Libelle="@T["NavAbsences"]" />
@@ -72,6 +75,9 @@
             <button type="button" class="topbar-btn" aria-label="@T["Notifications"]">
                 <i class="fa-regular fa-bell" aria-hidden="true"></i>
             </button>
+            <AuthorizeView>
+                <Authorized><BarreChronometre /></Authorized>
+            </AuthorizeView>
             <SelecteurLangue />
         </header>
         <AuthorizeView Roles="@RolesApplication.Delegataire">

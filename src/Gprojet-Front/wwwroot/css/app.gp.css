@@ -338,3 +338,19 @@ dialog[open], [role="dialog"] { animation: fadeIn 0.25s ease backwards; }
 .tableau-planning caption { text-align: start; font-size: 13px; font-weight: 600; padding: 8px 20px; color: var(--text-primary); }
 .tableau-planning .form-input { width: auto; min-width: 140px; font-size: 12.5px; }
 .tableau-planning .ligne-critique th { box-shadow: inset 3px 0 0 var(--danger); }
+
+/* ── TEMPS : grille hebdomadaire et chronomètre (P7-T07) ── */
+.semaine-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.table-defilement { overflow-x: auto; }
+.grille-temps td, .grille-temps tfoot th { white-space: nowrap; }
+.grille-temps small { font-weight: 400; color: var(--text-secondary); }
+.grille-temps tfoot th, .grille-temps tfoot td { border-top: 2px solid var(--border-strong); }
+.saisie-valeur { background: none; border: 1px solid transparent; border-radius: var(--radius); padding: 2px 6px; font: inherit; color: var(--text-primary); }
+button.saisie-valeur { cursor: pointer; color: var(--accent); border-color: var(--border-strong); margin-inline-end: 4px; transition: background 0.15s; }
+button.saisie-valeur:hover { background: var(--accent-soft); }
+button.saisie-valeur:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent-soft); }
+.total-depasse { color: var(--danger-text); font-weight: 600; }
+.grille-actions { padding: 12px 20px; }
+.chrono-widget { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+.chrono-temps { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); }
+.chrono-resultat { color: var(--text-primary); text-decoration: underline; }

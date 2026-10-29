@@ -4,7 +4,9 @@
 @using Gprojet.Front.Models.Planification
 @using Gprojet.Front.Services
 @inject PlanificationService Planification
+@inject ChronometreService Chrono
 @inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
 @inject IStringLocalizer<Textes> T
 
 <PageTitle>@T["NavTaches"]</PageTitle>
@@ -79,7 +81,12 @@ else
                             <td>@if (_travail.Statuts.GetValueOrDefault(k.StatutId) is { } s) { <span class="status-badge @PlanProjet.ClasseBadge(s.Categorie)">@s.Libelle</span> }</td>
                             <td>@T["PjPriorite" + k.Priorite]</td>
                             <td>@(k.DateEcheance?.ToString("d") ?? "-")</td>
-                            <td><a class="toolbar-btn" href="projets/@k.ProjetId/planification" aria-label="@T["MtOuvrirTicketAria", k.Numero]">@T["MtOuvrir"]</a></td>
+                            <td>
+                                <a class="toolbar-btn" href="projets/@k.ProjetId/planification" aria-label="@T["MtOuvrirTicketAria", k.Numero]">@T["MtOuvrir"]</a>
+                                <button type="button" class="toolbar-btn" aria-label="@T["ChronoDemarrerAria", k.Numero]" title="@T["ChronoDemarrer"]" @onclick="() => DemarrerChronoAsync(k)">
+                                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                                </button>
+                            </td>
                         </tr>
                     }
                 </tbody>
@@ -109,6 +116,19 @@ else
         {
             _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
             _etat = Etat.Erreur;
+        }
+    }
+
+    private async Task DemarrerChronoAsync(Gprojet.Backend.Contracts.Planification.TicketDto ticket)
+    {
+        try
+        {
+            await Chrono.DemarrerAsync(ticket.Id);
+            Notifications.Succes(T["ChronoDemarreTicket", ticket.Numero]);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
         }
     }
 

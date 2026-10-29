@@ -55,6 +55,7 @@ public sealed class PlanificationTests : BunitContext
         Services.AddSingleton(new ProjetsApiClient(Client()));
         Services.AddSingleton<PlanificationService>();
         Services.AddSingleton<ProjetsService>();
+        Services.AjouterChronometreVide();
     }
 
     private static TicketDto Ticket(string numero, Guid statutId) =>

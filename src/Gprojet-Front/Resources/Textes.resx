@@ -593,4 +593,77 @@
   <data name="PlJours" xml:space="preserve"><value>{0} j</value></data>
   <data name="PlReplanifieOk" xml:space="preserve"><value>Tâche {0} replanifiée.</value></data>
   <data name="PlReplanifieRecale" xml:space="preserve"><value>Tâche {0} enregistrée ; le chemin critique la recale du {1} au {2} (dépendances et charge).</value></data>
+  <data name="TpNavSemaine" xml:space="preserve"><value>Navigation par semaine</value></data>
+  <data name="TpSemainePrecedente" xml:space="preserve"><value>Semaine précédente</value></data>
+  <data name="TpSemaineSuivante" xml:space="preserve"><value>Semaine suivante</value></data>
+  <data name="TpCetteSemaine" xml:space="preserve"><value>Cette semaine</value></data>
+  <data name="TpSemaineDu" xml:space="preserve"><value>Semaine du {0} au {1}</value></data>
+  <data name="TpFeuilleErreur" xml:space="preserve"><value>Impossible de charger la feuille de temps</value></data>
+  <data name="TpFeuille" xml:space="preserve"><value>Feuille de temps</value></data>
+  <data name="TpStatutBrouillon" xml:space="preserve"><value>Brouillon</value></data>
+  <data name="TpStatutSoumise" xml:space="preserve"><value>Soumise</value></data>
+  <data name="TpStatutValidee" xml:space="preserve"><value>Validée</value></data>
+  <data name="TpStatutRejetee" xml:space="preserve"><value>Rejetée</value></data>
+  <data name="TpStatutVerrouillee" xml:space="preserve"><value>Verrouillée</value></data>
+  <data name="TpMotifRejet" xml:space="preserve"><value>Motif du rejet : {0}</value></data>
+  <data name="TpLectureSeule" xml:space="preserve"><value>Cette feuille n'est plus modifiable.</value></data>
+  <data name="TpFeuilleVide" xml:space="preserve"><value>Aucune saisie cette semaine</value></data>
+  <data name="TpGrilleTitre" xml:space="preserve"><value>Saisies de la semaine par jour</value></data>
+  <data name="TpColLigne" xml:space="preserve"><value>Activité</value></data>
+  <data name="TpColTotal" xml:space="preserve"><value>Total</value></data>
+  <data name="TpModifierSaisieAria" xml:space="preserve"><value>Modifier la saisie du {0} : {1}</value></data>
+  <data name="TpTotalJour" xml:space="preserve"><value>Total du jour</value></data>
+  <data name="TpTotalSemaine" xml:space="preserve"><value>Total de la semaine : {0}</value></data>
+  <data name="TpAjouter" xml:space="preserve"><value>Ajouter une saisie</value></data>
+  <data name="TpSoumettre" xml:space="preserve"><value>Soumettre la feuille</value></data>
+  <data name="TpErrCategorie" xml:space="preserve"><value>Aucune catégorie d'activité disponible.</value></data>
+  <data name="TpErrDuree" xml:space="preserve"><value>La durée doit être comprise entre 0,01 et 24 h, au centième d'heure près.</value></data>
+  <data name="TpErrCible" xml:space="preserve"><value>Choisissez la tâche ou le ticket concerné.</value></data>
+  <data name="TpErrJour24" xml:space="preserve"><value>Le total de ce jour dépasserait 24 h : saisie non envoyée.</value></data>
+  <data name="TpSaisieEnregistree" xml:space="preserve"><value>Saisie enregistrée.</value></data>
+  <data name="TpSaisieSupprimee" xml:space="preserve"><value>Saisie supprimée.</value></data>
+  <data name="TpSoumise" xml:space="preserve"><value>Feuille soumise à validation.</value></data>
+  <data name="TpAjouterTitre" xml:space="preserve"><value>Ajouter une saisie</value></data>
+  <data name="TpModifierTitre" xml:space="preserve"><value>Modifier la saisie</value></data>
+  <data name="TpJour" xml:space="preserve"><value>Jour</value></data>
+  <data name="TpDuree" xml:space="preserve"><value>Durée (heures)</value></data>
+  <data name="TpCategorie" xml:space="preserve"><value>Catégorie</value></data>
+  <data name="TpCible" xml:space="preserve"><value>Tâche ou ticket</value></data>
+  <data name="TpChoisirCible" xml:space="preserve"><value>Choisir...</value></data>
+  <data name="TpCommentaire" xml:space="preserve"><value>Commentaire</value></data>
+  <data name="TpSupprimer" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="TvTitre" xml:space="preserve"><value>Validation des temps</value></data>
+  <data name="TvInterdit" xml:space="preserve"><value>Vous n'avez pas accès à la validation des temps.</value></data>
+  <data name="TvErreur" xml:space="preserve"><value>Impossible de charger la file de validation</value></data>
+  <data name="TvFile" xml:space="preserve"><value>Feuilles à valider</value></data>
+  <data name="TvVide" xml:space="preserve"><value>Aucune feuille en attente de validation</value></data>
+  <data name="TvAgent" xml:space="preserve"><value>Agent</value></data>
+  <data name="TvSemaine" xml:space="preserve"><value>Semaine du</value></data>
+  <data name="TvSoumiseLe" xml:space="preserve"><value>Soumise le</value></data>
+  <data name="TvExaminer" xml:space="preserve"><value>Examiner</value></data>
+  <data name="TvExaminerAria" xml:space="preserve"><value>Examiner la feuille de {0}</value></data>
+  <data name="TvDetail" xml:space="preserve"><value>Détail de la feuille de {0}, semaine du {1}</value></data>
+  <data name="TvMotif" xml:space="preserve"><value>Motif (obligatoire pour un rejet)</value></data>
+  <data name="TvValider" xml:space="preserve"><value>Valider</value></data>
+  <data name="TvRejeter" xml:space="preserve"><value>Rejeter</value></data>
+  <data name="TvMotifObligatoire" xml:space="preserve"><value>Un rejet doit être motivé.</value></data>
+  <data name="TvValidee" xml:space="preserve"><value>Feuille validée.</value></data>
+  <data name="TvRejetee" xml:space="preserve"><value>Feuille rejetée.</value></data>
+  <data name="TvPeriode" xml:space="preserve"><value>Période et consolidation</value></data>
+  <data name="TvDebut" xml:space="preserve"><value>Début</value></data>
+  <data name="TvFin" xml:space="preserve"><value>Fin</value></data>
+  <data name="TvConsolider" xml:space="preserve"><value>Consolider</value></data>
+  <data name="TvVerrouiller" xml:space="preserve"><value>Verrouiller la période</value></data>
+  <data name="TvConsolidationVide" xml:space="preserve"><value>Aucune heure validée sur la période</value></data>
+  <data name="TvEntite" xml:space="preserve"><value>Entité</value></data>
+  <data name="TvProjet" xml:space="preserve"><value>Projet</value></data>
+  <data name="TvHeures" xml:space="preserve"><value>Heures</value></data>
+  <data name="TvVerrouillees" xml:space="preserve"><value>{0} feuille(s) verrouillée(s).</value></data>
+  <data name="ChronoEnCours" xml:space="preserve"><value>Chronomètre en cours</value></data>
+  <data name="ChronoArreter" xml:space="preserve"><value>Arrêter le chronomètre</value></data>
+  <data name="ChronoSaisieCreee" xml:space="preserve"><value>Saisie créée : {0} h le {1}</value></data>
+  <data name="ChronoDemarre" xml:space="preserve"><value>Chronomètre démarré</value></data>
+  <data name="ChronoDemarrer" xml:space="preserve"><value>Démarrer le chronomètre</value></data>
+  <data name="ChronoDemarrerAria" xml:space="preserve"><value>Démarrer le chronomètre sur {0}</value></data>
+  <data name="ChronoDemarreTicket" xml:space="preserve"><value>Chronomètre démarré sur {0}.</value></data>
 </root>

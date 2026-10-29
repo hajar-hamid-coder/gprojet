@@ -80,6 +80,7 @@ public sealed class DelegationsAbsencesTests : BunitContext
         { BaseAddress = new Uri("http://localhost/") }));
         Services.AddSingleton<OrganisationService>();
         Services.AddSingleton<DelegationsState>();
+        Services.AjouterChronometreVide();
     }
 
     private static HttpResponseMessage Json<T>(T corps) => new(HttpStatusCode.OK) { Content = JsonContent.Create(corps) };

@@ -1,0 +1,286 @@
+@page "/temps/validation"
+@using Gprojet.Backend.Contracts.Temps
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Temps
+@using Gprojet.Front.Services
+@inject TempsService Temps
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject TimeProvider Horloge
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["TvTitre"]</PageTitle>
+
+<div class="page-header">
+    <h1>@T["TvTitre"]</h1>
+    <a class="toolbar-btn" href="temps"><i class="fa-regular fa-clock" aria-hidden="true"></i> @T["NavTemps"]</a>
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Interdit)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        <p class="title">@T["TvInterdit"]</p>
+    </div>
+}
+else if (_etat == Etat.Erreur || _file is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["TvErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <section class="card-container animate-in" aria-labelledby="tv-file">
+        <div class="card-header"><h2 id="tv-file">@T["TvFile"]</h2></div>
+        @if (_file.Feuilles.Count == 0)
+        {
+            <div class="empty-state"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><p class="title">@T["TvVide"]</p></div>
+        }
+        else
+        {
+            <table class="table-gp">
+                <caption class="sr-only">@T["TvFile"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["TvAgent"]</th>
+                        <th scope="col">@T["TvSemaine"]</th>
+                        <th scope="col">@T["TvSoumiseLe"]</th>
+                        <th scope="col">@T["TpColTotal"]</th>
+                        <th scope="col">@T["FpColAction"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var f in _file.Feuilles)
+                    {
+                        <tr @key="f.Id" class="@(f.Id == _selection?.Id ? "ligne-courante" : null)" data-agent="@f.AgentNom">
+                            <th scope="row">@f.AgentNom</th>
+                            <td>@f.SemaineDebut.ToString("d")</td>
+                            <td>@(f.DateSoumission?.ToLocalTime().ToString("g") ?? "-")</td>
+                            <td>@f.TotalH.ToString("0.##") h</td>
+                            <td><button type="button" class="toolbar-btn" aria-label="@T["TvExaminerAria", f.AgentNom]" @onclick="() => ExaminerAsync(f)">@T["TvExaminer"]</button></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+
+    @if (_selection is not null && _detail is not null)
+    {
+        <section class="card-container animate-in" aria-labelledby="tv-detail">
+            <div class="card-header"><h2 id="tv-detail">@T["TvDetail", _selection.AgentNom, _selection.SemaineDebut.ToString("d")]</h2></div>
+            <table class="table-gp">
+                <caption class="sr-only">@T["TvDetail", _selection.AgentNom, _selection.SemaineDebut.ToString("d")]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["TpJour"]</th>
+                        <th scope="col">@T["TpCategorie"]</th>
+                        <th scope="col">@T["TpDuree"]</th>
+                        <th scope="col">@T["TpCommentaire"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in SaisiesDuDetail)
+                    {
+                        <tr @key="s.Id">
+                            <th scope="row">@s.DateSaisie.ToString("ddd d/M")</th>
+                            <td>@Categorie(s.CategorieId)</td>
+                            <td>@s.DureeH.ToString("0.##") h</td>
+                            <td>@(s.Commentaire ?? "-")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <div class="formulaire-corps">
+                @if (_erreurDecision is not null)
+                {
+                    <div class="message-erreur" role="alert">@_erreurDecision</div>
+                }
+                <div class="form-group">
+                    <label for="tv-motif">@T["TvMotif"]</label>
+                    <textarea id="tv-motif" class="form-input" rows="2" maxlength="2000" @bind="_motif" @bind:event="oninput"></textarea>
+                </div>
+                <div class="formulaire-actions">
+                    <button type="button" class="toolbar-btn primary" @onclick="() => DeciderAsync(true)">@T["TvValider"]</button>
+                    <button type="button" class="toolbar-btn" @onclick="() => DeciderAsync(false)">@T["TvRejeter"]</button>
+                </div>
+            </div>
+        </section>
+    }
+
+    @if (_consolidation is not null)
+    {
+        <section class="card-container animate-in" aria-labelledby="tv-periode">
+            <div class="card-header"><h2 id="tv-periode">@T["TvPeriode"]</h2></div>
+            <div class="formulaire-corps">
+                <div class="form-ligne">
+                    <div class="form-group">
+                        <label for="tv-debut">@T["TvDebut"]</label>
+                        <input id="tv-debut" type="date" class="form-input" @bind="_debut" />
+                    </div>
+                    <div class="form-group">
+                        <label for="tv-fin">@T["TvFin"]</label>
+                        <input id="tv-fin" type="date" class="form-input" @bind="_fin" />
+                    </div>
+                </div>
+                <div class="formulaire-actions">
+                    <button type="button" class="toolbar-btn" @onclick="ConsoliderAsync">@T["TvConsolider"]</button>
+                    <button type="button" class="toolbar-btn primary" @onclick="VerrouillerAsync">@T["TvVerrouiller"]</button>
+                </div>
+            </div>
+            @if (_consolidation.Count == 0)
+            {
+                <div class="empty-state"><p class="title">@T["TvConsolidationVide"]</p></div>
+            }
+            else
+            {
+                <table class="table-gp">
+                    <caption class="sr-only">@T["TvPeriode"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["TvAgent"]</th>
+                            <th scope="col">@T["TvEntite"]</th>
+                            <th scope="col">@T["TvProjet"]</th>
+                            <th scope="col">@T["TpCategorie"]</th>
+                            <th scope="col">@T["TvHeures"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var l in _consolidation)
+                        {
+                            <tr>
+                                <th scope="row">@l.AgentNom</th>
+                                <td>@l.EntiteLibelle</td>
+                                <td>@(l.ProjetCode ?? "-")</td>
+                                <td>@l.CategorieLibelle</td>
+                                <td>@l.Heures.ToString("0.##") h</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </section>
+    }
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Interdit, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private string? _erreurDecision;
+    private FileValidation? _file;
+    private FeuilleAValiderDto? _selection;
+    private FeuilleTempsDto? _detail;
+    private string? _motif;
+    private DateOnly _debut;
+    private DateOnly _fin;
+    private IReadOnlyList<LigneConsolidationTempsDto>? _consolidation;
+
+    protected override Task OnInitializedAsync()
+    {
+        var aujourdhui = DateOnly.FromDateTime(Horloge.GetLocalNow().DateTime);
+        _debut = new DateOnly(aujourdhui.Year, aujourdhui.Month, 1);
+        _fin = _debut.AddMonths(1).AddDays(-1);
+        return ChargerAsync();
+    }
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        _selection = null;
+        _detail = null;
+        try
+        {
+            _file = await Temps.ChargerFileAsync();
+            _etat = Etat.Pret;
+            // Verrouillage et consolidation : proposés seulement si l'API autorise la consolidation (chef de division / direction).
+            _consolidation = await Temps.ConsoliderSiAutoriseAsync(_debut, _fin);
+        }
+        catch (ApiException e) when (e.Statut == 403)
+        {
+            _etat = Etat.Interdit;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private IEnumerable<SaisieTempsDto> SaisiesDuDetail => _detail!.Saisies.OrderBy(x => x.DateSaisie);
+
+    private string Categorie(Guid id) => _file?.Categories.FirstOrDefault(c => c.Id == id)?.Libelle ?? "-";
+
+    private async Task ExaminerAsync(FeuilleAValiderDto f)
+    {
+        _erreurDecision = null;
+        _motif = null;
+        try
+        {
+            _detail = await Temps.ObtenirAValiderAsync(f.Id);
+            _selection = f;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private async Task DeciderAsync(bool valider)
+    {
+        // Un rejet sans motif n'est jamais envoyé.
+        if (!valider && string.IsNullOrWhiteSpace(_motif))
+        {
+            _erreurDecision = T["TvMotifObligatoire"];
+            return;
+        }
+
+        try
+        {
+            await Temps.DeciderAsync(_selection!.Id, valider, _motif);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreurDecision = Erreurs.Detail(e);
+            return;
+        }
+
+        Notifications.Succes(T[valider ? "TvValidee" : "TvRejetee"]);
+        await ChargerAsync();
+    }
+
+    private async Task ConsoliderAsync()
+    {
+        try
+        {
+            _consolidation = await Temps.ConsoliderSiAutoriseAsync(_debut, _fin);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private async Task VerrouillerAsync()
+    {
+        try
+        {
+            var n = await Temps.VerrouillerAsync(_debut, _fin);
+            Notifications.Succes(T["TvVerrouillees", n]);
+            _consolidation = await Temps.ConsoliderSiAutoriseAsync(_debut, _fin);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+}

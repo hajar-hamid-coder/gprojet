@@ -865,3 +865,17 @@
 **Hypothèse retenue par défaut** : Capacité = (jours ouvrés − fériés − absences, demi-journée 0,5) × capacité hebdo ÷ jours ouvrés/semaine ; capacité hebdo 0 = défaut paramétré ; quota_pct non appliqué (plafond par projet, charge en heures absolues) ; hors-projet = saisies est_projet=false des feuilles SOUMISE/VALIDEE/VERROUILLEE ; agent compté dans son rattachement actuel (pas celui de la période) ; tâches sans dates exclues et signalées par ligne ; capacité nulle → taux null ; fériés = calendrier global ; statuts sérialisés Ok/Surcharge/SousCharge ; seuils temps.seuil_sous_charge_pct (50) et temps.seuil_surcharge_pct (100) ajoutés par migration SeuilsOccupation ; pas de pagination
 **Impact si l'hypothèse est fausse** : Plan de charge faussé pour agents mutés en cours de période ; quota à reprendre si voulu
 **Réponse utilisateur** : _en attente_
+
+### H-124 · P7-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 17:23
+**Question** : Périmètre des pages temps de T07 et emplacement du widget chronomètre ?
+**Hypothèse retenue par défaut** : Pages : /temps (grille hebdomadaire lignes = tâches/tickets saisis + lignes hors projet, colonnes lun→dim, totaux jour/semaine, soumission), widget chronomètre dans la barre d'application (démarrer depuis un ticket/fiche, arrêter), /temps/validation (file des feuilles SOUMISE du périmètre du valideur, détail, valider/rejeter avec motif obligatoire, verrouillage de période et consolidation pour chef de division/direction si l'API l'autorise) ; contrôle > 24 h/jour côté client avant envoi (le serveur reste l'autorité) ; pas de page plan de charge/synthèse dans T07 (hors énoncé)
+**Impact si l'hypothèse est fausse** : Pages plan de charge, synthèse et consolidation avancée à prévoir ailleurs (P8)
+**Réponse utilisateur** : _en attente_
+
+### H-125 · P7-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 17:32
+**Question** : Lignes de grille, cibles de saisie, droits de verrouillage et catégorie du chrono côté front ?
+**Hypothèse retenue par défaut** : Grille = lignes issues des saisies existantes + ajout par dialogue ; cibles = mes tickets et tâches des projets concernés (pas d'endpoint « mes tâches », chargement lourd possible sur gros projet) ; carte verrouillage/consolidation affichée seulement si GET consolidation ≠ 403, sans confirmation avant verrouillage ; chrono démarré sans catégorie (défaut serveur) ; contrôles client 24 h/jour, 0,01–24 h, cible obligatoire en catégorie projet (validateurs partagés non réutilisés) ; bouton chrono dans Mes tickets (pas dans fiche ticket/Kanban) ; widget silencieux si serveur injoignable
+**Impact si l'hypothèse est fausse** : Endpoint « mes tâches », confirmation de verrouillage, lignes préremplies et bouton chrono dans le Kanban à ajouter si voulus
+**Réponse utilisateur** : _en attente_

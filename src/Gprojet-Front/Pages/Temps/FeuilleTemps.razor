@@ -1,0 +1,258 @@
+@page "/temps"
+@using Gprojet.Backend.Contracts.Temps
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Temps
+@using Gprojet.Front.Services
+@inject TempsService Temps
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject TimeProvider Horloge
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["NavTemps"]</PageTitle>
+
+<div class="page-header">
+    <h1>@T["NavTemps"]</h1>
+    <a class="toolbar-btn" href="temps/validation"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> @T["TvTitre"]</a>
+</div>
+
+<div class="semaine-nav" role="group" aria-label="@T["TpNavSemaine"]">
+    <button type="button" class="toolbar-btn" aria-label="@T["TpSemainePrecedente"]" @onclick="() => AllerAsync(-7)"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <strong>@T["TpSemaineDu", _lundi.ToString("d"), _lundi.AddDays(6).ToString("d")]</strong>
+    <button type="button" class="toolbar-btn" aria-label="@T["TpSemaineSuivante"]" @onclick="() => AllerAsync(7)"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    <button type="button" class="toolbar-btn" @onclick="CetteSemaineAsync">@T["TpCetteSemaine"]</button>
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _semaine is null || _grille is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["TpFeuilleErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <section class="card-container animate-in" aria-labelledby="tp-feuille">
+        <div class="card-header">
+            <h2 id="tp-feuille">@T["TpFeuille"]</h2>
+            <span class="status-badge @SemaineTemps.ClasseStatut(_semaine.Feuille.Statut)">@T["TpStatut" + _semaine.Feuille.Statut]</span>
+        </div>
+        @if (_semaine.Feuille.Statut == StatutDeFeuilleTemps.Rejetee && !string.IsNullOrWhiteSpace(_semaine.Feuille.MotifRejet))
+        {
+            <div class="message-erreur" role="alert">@T["TpMotifRejet", _semaine.Feuille.MotifRejet]</div>
+        }
+        @if (!_semaine.Modifiable)
+        {
+            <p class="desc" role="status">@T["TpLectureSeule"]</p>
+        }
+        @if (_grille.Lignes.Count == 0)
+        {
+            <div class="empty-state"><i class="fa-regular fa-clock" aria-hidden="true"></i><p class="title">@T["TpFeuilleVide"]</p></div>
+        }
+        else
+        {
+            <div class="table-defilement">
+                <table class="table-gp grille-temps">
+                    <caption class="sr-only">@T["TpGrilleTitre"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["TpColLigne"]</th>
+                            @foreach (var j in _grille.Jours)
+                            {
+                                <th scope="col">@j.ToString("ddd d/M")</th>
+                            }
+                            <th scope="col">@T["TpColTotal"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var l in _grille.Lignes)
+                        {
+                            <tr @key="@(l.CategorieId + FormulaireSaisie.CleDe(l.TacheId, l.TicketId))">
+                                <th scope="row">@_semaine.Categorie(l.CategorieId)<br /><small>@LibelleCible(l)</small></th>
+                                @foreach (var j in _grille.Jours)
+                                {
+                                    <td>
+                                        @foreach (var s in l.Du(j))
+                                        {
+                                            @if (_semaine.Modifiable)
+                                            {
+                                                <button type="button" class="saisie-valeur" aria-label="@T["TpModifierSaisieAria", j.ToString("d"), Heures(s.DureeH)]" @onclick="() => Modifier(s)">@Heures(s.DureeH)</button>
+                                            }
+                                            else
+                                            {
+                                                <span class="saisie-valeur">@Heures(s.DureeH)</span>
+                                            }
+                                        }
+                                    </td>
+                                }
+                                <td>@Heures(l.Total)</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row">@T["TpTotalJour"]</th>
+                            @foreach (var j in _grille.Jours)
+                            {
+                                <td class="@(_grille.TotalJour(j) > GrilleSemaine.LimiteJour ? "total-depasse" : null)">@Heures(_grille.TotalJour(j))</td>
+                            }
+                            <td><strong>@Heures(_grille.Total)</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <p class="sr-only" role="status">@T["TpTotalSemaine", Heures(_grille.Total)]</p>
+        }
+        @if (_semaine.Modifiable)
+        {
+            <div class="formulaire-actions grille-actions">
+                <button type="button" class="toolbar-btn" @onclick="Ajouter" disabled="@(_semaine.Categories.Count == 0)">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["TpAjouter"]
+                </button>
+                <button type="button" class="toolbar-btn primary" @onclick="SoumettreAsync" disabled="@(_grille.Saisies.Count == 0)">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> @T["TpSoumettre"]
+                </button>
+            </div>
+        }
+    </section>
+}
+
+@if (_form is not null && _semaine is not null && _grille is not null)
+{
+    <FormulaireSaisieDialogue Formulaire="_form" Jours="_grille.Jours" Categories="_semaine.Categories" Cibles="_semaine.Cibles"
+                              Erreur="@_erreurDialogue" OnValide="EnregistrerAsync" OnSupprime="SupprimerAsync" OnAnnule="FermerDialogue" />
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private string? _erreurDialogue;
+    private DateOnly _lundi;
+    private SemaineTemps? _semaine;
+    private GrilleSemaine? _grille;
+    private FormulaireSaisie? _form;
+
+    protected override Task OnInitializedAsync()
+    {
+        _lundi = GrilleSemaine.Lundi(DateOnly.FromDateTime(Horloge.GetLocalNow().DateTime));
+        return ChargerAsync();
+    }
+
+    private Task AllerAsync(int jours)
+    {
+        _lundi = _lundi.AddDays(jours);
+        return ChargerAsync();
+    }
+
+    private Task CetteSemaineAsync()
+    {
+        _lundi = GrilleSemaine.Lundi(DateOnly.FromDateTime(Horloge.GetLocalNow().DateTime));
+        return ChargerAsync();
+    }
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _semaine = await Temps.ChargerSemaineAsync(_lundi);
+            _grille = GrilleSemaine.De(_semaine.Feuille);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private void Ajouter()
+    {
+        _erreurDialogue = null;
+        _form = new FormulaireSaisie { CategorieId = _semaine!.Categories[0].Id };
+    }
+
+    private void Modifier(SaisieTempsDto s)
+    {
+        _erreurDialogue = null;
+        _form = FormulaireSaisie.De(s, _grille!);
+    }
+
+    private void FermerDialogue() => _form = null;
+
+    private async Task EnregistrerAsync()
+    {
+        var f = _form!;
+        var categorie = _semaine!.Categories.FirstOrDefault(c => c.Id == f.CategorieId);
+        var projet = categorie?.EstProjet == true;
+        var cible = _semaine.Cible(f.Cible);
+        // Contrôle avant tout envoi ; le serveur reste l'autorité (422 / 409 / 400 affichés dans le dialogue).
+        var erreur = categorie is null ? "TpErrCategorie" : f.Controler(_grille!, projet, cible);
+        if (erreur is not null)
+        {
+            _erreurDialogue = T[erreur].Value;
+            return;
+        }
+
+        try
+        {
+            await Temps.EnregistrerSaisieAsync(f.SaisieId, f.ToDto(_lundi, projet, cible));
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(e);
+            return;
+        }
+
+        _form = null;
+        Notifications.Succes(T["TpSaisieEnregistree"]);
+        await ChargerAsync();
+    }
+
+    private async Task SupprimerAsync()
+    {
+        try
+        {
+            await Temps.SupprimerSaisieAsync(_form!.SaisieId!.Value);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(e);
+            return;
+        }
+
+        _form = null;
+        Notifications.Succes(T["TpSaisieSupprimee"]);
+        await ChargerAsync();
+    }
+
+    private async Task SoumettreAsync()
+    {
+        try
+        {
+            var feuille = await Temps.SoumettreAsync(_lundi);
+            _semaine = _semaine! with { Feuille = feuille };
+            _grille = GrilleSemaine.De(feuille);
+            Notifications.Succes(T["TpSoumise"]);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private string LibelleCible(LigneGrille l) =>
+        (l.TicketId is { } k ? _semaine!.Cible("k:" + k) : null)?.Libelle
+        ?? (l.TacheId is { } t ? _semaine!.Cible("t:" + t) : null)?.Libelle ?? "";
+
+    private static string Heures(decimal h) => h.ToString("0.##") + " h";
+}

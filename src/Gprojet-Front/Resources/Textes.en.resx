@@ -593,4 +593,77 @@
   <data name="PlJours" xml:space="preserve"><value>{0} d</value></data>
   <data name="PlReplanifieOk" xml:space="preserve"><value>Task {0} rescheduled.</value></data>
   <data name="PlReplanifieRecale" xml:space="preserve"><value>Task {0} saved; the critical path places it from {1} to {2} (dependencies and workload).</value></data>
+  <data name="TpNavSemaine" xml:space="preserve"><value>Week navigation</value></data>
+  <data name="TpSemainePrecedente" xml:space="preserve"><value>Previous week</value></data>
+  <data name="TpSemaineSuivante" xml:space="preserve"><value>Next week</value></data>
+  <data name="TpCetteSemaine" xml:space="preserve"><value>This week</value></data>
+  <data name="TpSemaineDu" xml:space="preserve"><value>Week of {0} to {1}</value></data>
+  <data name="TpFeuilleErreur" xml:space="preserve"><value>Unable to load the timesheet</value></data>
+  <data name="TpFeuille" xml:space="preserve"><value>Timesheet</value></data>
+  <data name="TpStatutBrouillon" xml:space="preserve"><value>Draft</value></data>
+  <data name="TpStatutSoumise" xml:space="preserve"><value>Submitted</value></data>
+  <data name="TpStatutValidee" xml:space="preserve"><value>Approved</value></data>
+  <data name="TpStatutRejetee" xml:space="preserve"><value>Rejected</value></data>
+  <data name="TpStatutVerrouillee" xml:space="preserve"><value>Locked</value></data>
+  <data name="TpMotifRejet" xml:space="preserve"><value>Rejection reason: {0}</value></data>
+  <data name="TpLectureSeule" xml:space="preserve"><value>This timesheet can no longer be edited.</value></data>
+  <data name="TpFeuilleVide" xml:space="preserve"><value>No entries this week</value></data>
+  <data name="TpGrilleTitre" xml:space="preserve"><value>Entries of the week by day</value></data>
+  <data name="TpColLigne" xml:space="preserve"><value>Activity</value></data>
+  <data name="TpColTotal" xml:space="preserve"><value>Total</value></data>
+  <data name="TpModifierSaisieAria" xml:space="preserve"><value>Edit the entry of {0}: {1}</value></data>
+  <data name="TpTotalJour" xml:space="preserve"><value>Daily total</value></data>
+  <data name="TpTotalSemaine" xml:space="preserve"><value>Weekly total: {0}</value></data>
+  <data name="TpAjouter" xml:space="preserve"><value>Add an entry</value></data>
+  <data name="TpSoumettre" xml:space="preserve"><value>Submit the timesheet</value></data>
+  <data name="TpErrCategorie" xml:space="preserve"><value>No activity category available.</value></data>
+  <data name="TpErrDuree" xml:space="preserve"><value>The duration must be between 0.01 and 24 h, to the nearest hundredth.</value></data>
+  <data name="TpErrCible" xml:space="preserve"><value>Choose the task or ticket concerned.</value></data>
+  <data name="TpErrJour24" xml:space="preserve"><value>This day's total would exceed 24 h: entry not sent.</value></data>
+  <data name="TpSaisieEnregistree" xml:space="preserve"><value>Entry saved.</value></data>
+  <data name="TpSaisieSupprimee" xml:space="preserve"><value>Entry deleted.</value></data>
+  <data name="TpSoumise" xml:space="preserve"><value>Timesheet submitted for approval.</value></data>
+  <data name="TpAjouterTitre" xml:space="preserve"><value>Add an entry</value></data>
+  <data name="TpModifierTitre" xml:space="preserve"><value>Edit the entry</value></data>
+  <data name="TpJour" xml:space="preserve"><value>Day</value></data>
+  <data name="TpDuree" xml:space="preserve"><value>Duration (hours)</value></data>
+  <data name="TpCategorie" xml:space="preserve"><value>Category</value></data>
+  <data name="TpCible" xml:space="preserve"><value>Task or ticket</value></data>
+  <data name="TpChoisirCible" xml:space="preserve"><value>Choose...</value></data>
+  <data name="TpCommentaire" xml:space="preserve"><value>Comment</value></data>
+  <data name="TpSupprimer" xml:space="preserve"><value>Delete</value></data>
+  <data name="TvTitre" xml:space="preserve"><value>Timesheet approval</value></data>
+  <data name="TvInterdit" xml:space="preserve"><value>You do not have access to timesheet approval.</value></data>
+  <data name="TvErreur" xml:space="preserve"><value>Unable to load the approval queue</value></data>
+  <data name="TvFile" xml:space="preserve"><value>Timesheets to approve</value></data>
+  <data name="TvVide" xml:space="preserve"><value>No timesheet awaiting approval</value></data>
+  <data name="TvAgent" xml:space="preserve"><value>Agent</value></data>
+  <data name="TvSemaine" xml:space="preserve"><value>Week of</value></data>
+  <data name="TvSoumiseLe" xml:space="preserve"><value>Submitted on</value></data>
+  <data name="TvExaminer" xml:space="preserve"><value>Review</value></data>
+  <data name="TvExaminerAria" xml:space="preserve"><value>Review the timesheet of {0}</value></data>
+  <data name="TvDetail" xml:space="preserve"><value>Timesheet of {0}, week of {1}</value></data>
+  <data name="TvMotif" xml:space="preserve"><value>Reason (required for a rejection)</value></data>
+  <data name="TvValider" xml:space="preserve"><value>Approve</value></data>
+  <data name="TvRejeter" xml:space="preserve"><value>Reject</value></data>
+  <data name="TvMotifObligatoire" xml:space="preserve"><value>A rejection must be justified.</value></data>
+  <data name="TvValidee" xml:space="preserve"><value>Timesheet approved.</value></data>
+  <data name="TvRejetee" xml:space="preserve"><value>Timesheet rejected.</value></data>
+  <data name="TvPeriode" xml:space="preserve"><value>Period and consolidation</value></data>
+  <data name="TvDebut" xml:space="preserve"><value>Start</value></data>
+  <data name="TvFin" xml:space="preserve"><value>End</value></data>
+  <data name="TvConsolider" xml:space="preserve"><value>Consolidate</value></data>
+  <data name="TvVerrouiller" xml:space="preserve"><value>Lock the period</value></data>
+  <data name="TvConsolidationVide" xml:space="preserve"><value>No approved hours in the period</value></data>
+  <data name="TvEntite" xml:space="preserve"><value>Entity</value></data>
+  <data name="TvProjet" xml:space="preserve"><value>Project</value></data>
+  <data name="TvHeures" xml:space="preserve"><value>Hours</value></data>
+  <data name="TvVerrouillees" xml:space="preserve"><value>{0} timesheet(s) locked.</value></data>
+  <data name="ChronoEnCours" xml:space="preserve"><value>Timer running</value></data>
+  <data name="ChronoArreter" xml:space="preserve"><value>Stop the timer</value></data>
+  <data name="ChronoSaisieCreee" xml:space="preserve"><value>Entry created: {0} h on {1}</value></data>
+  <data name="ChronoDemarre" xml:space="preserve"><value>Timer started</value></data>
+  <data name="ChronoDemarrer" xml:space="preserve"><value>Start the timer</value></data>
+  <data name="ChronoDemarrerAria" xml:space="preserve"><value>Start the timer on {0}</value></data>
+  <data name="ChronoDemarreTicket" xml:space="preserve"><value>Timer started on {0}.</value></data>
 </root>
