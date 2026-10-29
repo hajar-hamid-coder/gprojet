@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-29 12:31 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-29 14:40 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ _Mis à jour le 2026-10-29 12:31 par scripts/backlog.py — ne pas modifier à l
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
-| P6 | Planification et ordonnancement | 🔄 EN_COURS | opus | 9/12 |
+| P6 | Planification et ordonnancement | 🔄 EN_COURS | opus | 10/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -446,13 +446,13 @@ _Mis à jour le 2026-10-29 12:31 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : après glissement, la comparaison montre l'écart exact par tâche ; deux baselines coexistent.
 
 ### P6-T10 · Pages liste, Kanban et fiches
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 10 · **Dépend de** : P6-T08
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 10 · **Dépend de** : P6-T08
 
 **Explication** : vue liste hiérarchique (phase > tâche > ticket), Kanban des tickets par statut avec glisser-déposer respectant les transitions, fiches tâche et ticket, « Ma prochaine tâche » et « Mes tickets ».
 **Test de validation** : tests bUnit : un dépôt vers une colonne non autorisée est refusé visuellement et non envoyé ; « Ma prochaine tâche » affiche la tâche prête la plus prioritaire.
 
 ### P6-T11 · Gantt et réseau PERT
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 11 · **Dépend de** : P6-T06, P6-T10
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 11 · **Dépend de** : P6-T06, P6-T10
 
 **Explication** : composant Gantt (bibliothèque JS sous licence libre via JS Interop, choix consigné en hypothèse) : barres, dépendances, jalons, chemin critique en surbrillance, déplacement → recalcul ; vue PERT (graphe) ; accessibilité clavier minimale et alternative tabulaire.
 **Test de validation** : test bUnit de l'enveloppe (données transmises au module JS) ; test d'intégration : le déplacement envoie la bonne requête et le recalcul revient ; vérification manuelle décrite dans la preuve (capture).

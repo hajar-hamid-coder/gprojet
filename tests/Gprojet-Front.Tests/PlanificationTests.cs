@@ -106,6 +106,16 @@ public sealed class PlanificationTests : BunitContext
             return Json(new[] { _ticket });
         }
 
+        if (chemin.EndsWith("/planning", StringComparison.Ordinal))
+        {
+            return Json(Array.Empty<PlanningTacheDto>());
+        }
+
+        if (chemin.EndsWith("/dependances", StringComparison.Ordinal))
+        {
+            return Json(Array.Empty<DependanceDto>());
+        }
+
         if (chemin == "/api/planification/workflows")
         {
             return Json(new[] { new WorkflowDto(WfId, "WF_TICKET", "Ticket", TypeDElement.Ticket, true, [], [_ouvert, _enCours, _termine], [], 1) });
@@ -127,7 +137,7 @@ public sealed class PlanificationTests : BunitContext
     private IRenderedComponent<PlanificationProjet> RendreKanban()
     {
         var cut = Render<PlanificationProjet>(p => p.Add(c => c.ProjetId, ProjetId));
-        cut.WaitForState(() => cut.FindAll("[role=tab]").Count == 2);
+        cut.WaitForState(() => cut.FindAll("[role=tab]").Count == 4);
         cut.FindAll("[role=tab]")[1].Click();
         return cut;
     }

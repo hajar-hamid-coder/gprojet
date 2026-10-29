@@ -559,4 +559,38 @@
   <data name="MtOuvrir" xml:space="preserve"><value>Open</value></data>
   <data name="MtOuvrirTicketAria" xml:space="preserve"><value>Open the planning for ticket {0}</value></data>
   <data name="FpPlanification" xml:space="preserve"><value>Planning</value></data>
+  <data name="PlOngletGantt" xml:space="preserve"><value>Gantt</value></data>
+  <data name="PlOngletPert" xml:space="preserve"><value>PERT network</value></data>
+  <data name="PlGanttVide" xml:space="preserve"><value>No scheduled task to display</value></data>
+  <data name="PlGanttVideDesc" xml:space="preserve"><value>Set the project's planned start date and the task workloads: the critical path then computes their dates.</value></data>
+  <data name="PlGanttEchelle" xml:space="preserve"><value>Time scale</value></data>
+  <data name="PlEchelleJour" xml:space="preserve"><value>Day</value></data>
+  <data name="PlEchelleSemaine" xml:space="preserve"><value>Week</value></data>
+  <data name="PlEchelleMois" xml:space="preserve"><value>Month</value></data>
+  <data name="PlLegende" xml:space="preserve"><value>Legend</value></data>
+  <data name="PlJalon" xml:space="preserve"><value>Milestone</value></data>
+  <data name="PlGanttAide" xml:space="preserve"><value>Drag a bar to move it or stretch it to change its dates: the schedule is recomputed by the critical path. With the keyboard, use the table below the chart.</value></data>
+  <data name="PlGanttAria" xml:space="preserve"><value>Gantt chart of {0} tasks, critical path in red; details in the following table.</value></data>
+  <data name="PlPertVide" xml:space="preserve"><value>No task in this project</value></data>
+  <data name="PlPertAria" xml:space="preserve"><value>PERT network of {0} tasks and {1} dependencies, critical path in red; details in the following table.</value></data>
+  <data name="PlMargeCourte" xml:space="preserve"><value>Float: {0} d</value></data>
+  <data name="PlLienCourtFinDebut" xml:space="preserve"><value>FS</value></data>
+  <data name="PlLienCourtDebutDebut" xml:space="preserve"><value>SS</value></data>
+  <data name="PlLienCourtFinFin" xml:space="preserve"><value>FF</value></data>
+  <data name="PlLienCourtDebutFin" xml:space="preserve"><value>SF</value></data>
+  <data name="PlTableauTitre" xml:space="preserve"><value>Task schedule (dates, float, criticality)</value></data>
+  <data name="PlColDebut" xml:space="preserve"><value>Planned start</value></data>
+  <data name="PlColFin" xml:space="preserve"><value>Planned end</value></data>
+  <data name="PlColMargeTotale" xml:space="preserve"><value>Total float</value></data>
+  <data name="PlColMargeLibre" xml:space="preserve"><value>Free float</value></data>
+  <data name="PlColPredecesseurs" xml:space="preserve"><value>Predecessors</value></data>
+  <data name="PlColActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="PlDebutAria" xml:space="preserve"><value>Planned start of {0}</value></data>
+  <data name="PlFinAria" xml:space="preserve"><value>Planned end of {0}</value></data>
+  <data name="PlFinAvantDebut" xml:space="preserve"><value>The end must follow the start.</value></data>
+  <data name="PlAppliquer" xml:space="preserve"><value>Apply</value></data>
+  <data name="PlAppliquerAria" xml:space="preserve"><value>Apply the dates of {0}</value></data>
+  <data name="PlJours" xml:space="preserve"><value>{0} d</value></data>
+  <data name="PlReplanifieOk" xml:space="preserve"><value>Task {0} rescheduled.</value></data>
+  <data name="PlReplanifieRecale" xml:space="preserve"><value>Task {0} saved; the critical path places it from {1} to {2} (dependencies and workload).</value></data>
 </root>

@@ -524,3 +524,11 @@
 - **2026-10-29 13:33** — Hypothèse H-109 créée pour P6-T10 (bloquante : non).
 - **2026-10-29 13:33** — NOTE P6-T10 — exécuteur OK (essai 2) : bUnit Planification 8, front 146, MoiApiTests 4, Architecture+Unitaires 177, AntiFuite par lots verts; vérificateur à lancer
 - **2026-10-29 14:40** — NOTE P6-T10 — vérificateur OK (essai 1) : front 146, PlanificationTests 8, MoiApiTests 4, Architecture 27, AntiFuite lots OK ; Projet_hors_perimetre plante l'hôte chez le vérificateur y compris sur 82602be (exécuteur : 5/5 verts) → instabilité d'environnement à signaler
+- **2026-10-29 14:40** — NOTE P6-T10 — commit a05a0b5
+- **2026-10-29 14:40** — P6-T10 EN_COURS → A_VALIDER — preuve : dotnet test → front 146 (PlanificationTests 8 : dépôt refusé sans POST, prochaine tâche prioritaire), MoiApiTests 4, Architecture 27, AntiFuite par lots verts; vérificateur OK; commit a05a0b5
+- **2026-10-29 14:40** — P6-T11 NON_FAIT → EN_COURS
+- **2026-10-29 14:40** — NOTE P6-T11 — délégué à executeur-opus (essai 1) ; H-005 retenue par défaut (Frappe Gantt + Cytoscape.js, auto-hébergés)
+- **2026-10-29 14:55** — Hypothèse H-110 créée pour P6-T11 (bloquante : non).
+- **2026-10-29 14:55** — Hypothèse H-111 créée pour P6-T11 (bloquante : non).
+- **2026-10-29 14:55** — NOTE P6-T11 — exécuteur OK (essai 1) : front 153, back non-intégration 177, PlanningApiTests 2, captures harnais ; vérificateur à lancer
+- **2026-10-29 14:59** — NOTE P6-T11 — vérificateur OK (essai 1) : front 153, back non-intégration 177, PlanningApiTests+Architecture 29 ; captures dans le scratchpad (hors dépôt)

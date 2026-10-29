@@ -1,0 +1,116 @@
+@using System.Globalization
+@using Gprojet.Backend.Contracts.Planification
+@using Gprojet.Front.Models.Planification
+@inject IStringLocalizer<Textes> T
+
+@* Alternative tabulaire du Gantt et du PERT : dates, marges, criticité, prédécesseurs ; déplacement au clavier par saisie des dates. *@
+<table class="table-gp tableau-planning">
+    <caption>@T["PlTableauTitre"]</caption>
+    <thead>
+        <tr>
+            <th scope="col">@T["PlColElement"]</th>
+            <th scope="col">@T["PlColDebut"]</th>
+            <th scope="col">@T["PlColFin"]</th>
+            <th scope="col">@T["PlColMargeTotale"]</th>
+            <th scope="col">@T["PlColMargeLibre"]</th>
+            <th scope="col">@T["PlColPredecesseurs"]</th>
+            @if (Modifiable)
+            {
+                <th scope="col"><span class="sr-only">@T["PlColActions"]</span></th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var (t, p, debut, fin, invalide) in Lignes())
+        {
+            <tr @key="t.Id" data-tache="@t.CodeWbs" class="@(t.EstCritique ? "ligne-critique" : "")">
+                <th scope="row">
+                    <span class="code-wbs">@t.CodeWbs</span>@t.Titre
+                    @if (t.EstCritique)
+                    {
+                        <span class="status-badge urgent">@T["PlCritique"]</span>
+                    }
+                    @if (Ordonnancement.EstJalon(t))
+                    {
+                        <span class="status-badge a-valider">@T["PlJalon"]</span>
+                    }
+                </th>
+                @if (Modifiable)
+                {
+                    <td><input type="date" class="form-input @(invalide ? "invalid" : "")" value="@Iso(debut)" aria-label="@T["PlDebutAria", t.Titre]" @onchange="e => Changer(t, e, true)" /></td>
+                    <td>
+                        <input type="date" class="form-input @(invalide ? "invalid" : "")" value="@Iso(fin)" aria-label="@T["PlFinAria", t.Titre]" aria-invalid="@(invalide ? "true" : "false")" @onchange="e => Changer(t, e, false)" />
+                        @if (invalide)
+                        {
+                            <span class="text-danger" role="alert">@T["PlFinAvantDebut"]</span>
+                        }
+                    </td>
+                }
+                else
+                {
+                    <td>@(t.DateDebutPrevue?.ToString("d") ?? "-")</td>
+                    <td>@(t.DateFinPrevue?.ToString("d") ?? "-")</td>
+                }
+                <td>@Jours(p?.MargeTotaleJ)</td>
+                <td>@Jours(p?.MargeLibreJ)</td>
+                <td>@Predecesseurs(t)</td>
+                @if (Modifiable)
+                {
+                    <td>
+                        <button type="button" class="toolbar-btn primary" disabled="@(!_saisies.ContainsKey(t.Id) || invalide || debut is null || fin is null)"
+                                aria-label="@T["PlAppliquerAria", t.Titre]" @onclick="() => AppliquerAsync(t)">@T["PlAppliquer"]</button>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private readonly Dictionary<Guid, (DateOnly? Debut, DateOnly? Fin)> _saisies = [];
+    private Ordonnancement? _donnees;
+
+    [Parameter, EditorRequired] public Ordonnancement Donnees { get; set; } = null!;
+
+    [Parameter] public bool Modifiable { get; set; }
+
+    [Parameter] public EventCallback<DeplacementTache> OnDeplacer { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (!ReferenceEquals(_donnees, Donnees))
+        {
+            _donnees = Donnees;
+            _saisies.Clear(); // planning relu : les saisies en cours sont remplacées par les dates retenues par le serveur
+        }
+    }
+
+    private (DateOnly? Debut, DateOnly? Fin) Saisie(TacheDto t) => _saisies.GetValueOrDefault(t.Id, (t.DateDebutPrevue, t.DateFinPrevue));
+
+    private void Changer(TacheDto t, ChangeEventArgs e, bool estDebut)
+    {
+        var valeur = DateOnly.TryParseExact(e.Value?.ToString(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : (DateOnly?)null;
+        var (debut, fin) = Saisie(t);
+        _saisies[t.Id] = estDebut ? (valeur, fin) : (debut, valeur);
+    }
+
+    private Task AppliquerAsync(TacheDto t) =>
+        Saisie(t) is (DateOnly debut, DateOnly fin) ? OnDeplacer.InvokeAsync(new DeplacementTache(t.Id, debut, fin)) : Task.CompletedTask;
+
+    private string Predecesseurs(TacheDto t)
+    {
+        var codes = Donnees.Entrantes(t.Id).Select(d => Donnees.Tache(d.PredecesseurId) is { } p ? $"{p.CodeWbs} ({T["PlLienCourt" + d.TypeLien]})" : null).OfType<string>().ToList();
+        return codes.Count == 0 ? "-" : string.Join(", ", codes);
+    }
+
+    private string Jours(decimal? j) => j is null ? "-" : T["PlJours", j.Value.ToString("0.#")];
+
+    private IEnumerable<(TacheDto Tache, PlanningTacheDto? Planning, DateOnly? Debut, DateOnly? Fin, bool Invalide)> Lignes() =>
+        Donnees.Taches.Select(t =>
+        {
+            var (debut, fin) = Saisie(t);
+            return (t, Donnees.Planning(t.Id), debut, fin, debut is not null && fin is not null && fin < debut);
+        });
+
+    private static string Iso(DateOnly? d) => d?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "";
+}

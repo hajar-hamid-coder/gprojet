@@ -296,3 +296,45 @@ dialog[open], [role="dialog"] { animation: fadeIn 0.25s ease backwards; }
 .kanban-deplacer .form-input { width: 100%; font-size: 12px; }
 .prochaine-corps { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .prochaine-titre { margin: 0; font-size: 15px; font-weight: 600; }
+
+/* ── GANTT ET PERT (P6-T11) : Frappe Gantt et Cytoscape.js habilles aux couleurs de la charte (H-005) ── */
+.gantt-barre-outils { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; }
+.groupe-boutons { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.gantt-legende { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; margin: 0 0 8px; padding: 0; font-size: 12.5px; color: var(--text-secondary); }
+.gantt-legende li { display: inline-flex; align-items: center; gap: 6px; }
+.legende-pastille { display: inline-block; width: 14px; height: 10px; border-radius: 2px; border: 2px solid var(--border-strong); }
+.legende-pastille.critique { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 15%, var(--bg)); }
+.legende-pastille.jalon { border-color: var(--purple); background: color-mix(in srgb, var(--purple) 20%, var(--bg)); transform: rotate(45deg); width: 10px; }
+.gp-gantt {
+    --g-arrow-color: var(--text-secondary);
+    --g-bar-color: var(--bg-muted);
+    --g-bar-border: var(--border-strong);
+    --g-row-border-color: var(--border-strong);
+    --g-progress-color: color-mix(in srgb, var(--accent) 22%, var(--bg));
+    --g-text-dark: var(--text-primary);
+    --g-text-light: var(--bg);
+    --g-text-muted: var(--text-secondary);
+    --g-header-background: var(--bg);
+    --g-row-color: var(--bg);
+    --g-border-color: var(--border-strong);
+    --g-tick-color: var(--border-light);
+    --g-tick-color-thick: var(--border-strong);
+    --g-weekend-highlight-color: var(--bg-subtle);
+    --g-today-highlight: var(--accent);
+    --g-handle-color: var(--accent);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 16px; }
+.gp-gantt .bar-label { font-family: inherit; font-size: 12px; }
+.gp-gantt .gp-critique .bar { fill: color-mix(in srgb, var(--danger) 15%, var(--bg)); outline: 2px solid var(--danger); }
+.gp-gantt .gp-critique .bar-progress { fill: color-mix(in srgb, var(--danger) 35%, var(--bg)); }
+.gp-gantt .arrow path.critique { stroke: var(--danger); stroke-width: 2.5; }
+.gp-gantt .gp-jalon .bar, .gp-gantt .gp-jalon-critique .bar { fill: color-mix(in srgb, var(--purple) 20%, var(--bg)); outline: 2px solid var(--purple); }
+.gp-gantt .gp-jalon-critique .bar { outline-color: var(--danger); }
+/* Durees de Frappe (0.3s) ramenees a celle de la charte pour les survols. */
+.gp-gantt .bar-wrapper .bar, .gp-gantt .handle, .gp-gantt .bar-wrapper:hover .bar, .gp-gantt .grid-column:hover { transition-duration: 0.15s; }
+.gp-pert { height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-subtle); margin-bottom: 16px; }
+.tableau-planning caption { text-align: start; font-size: 13px; font-weight: 600; padding: 8px 20px; color: var(--text-primary); }
+.tableau-planning .form-input { width: auto; min-width: 140px; font-size: 12.5px; }
+.tableau-planning .ligne-critique th { box-shadow: inset 3px 0 0 var(--danger); }

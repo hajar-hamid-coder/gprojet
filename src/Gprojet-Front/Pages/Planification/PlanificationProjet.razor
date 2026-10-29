@@ -49,9 +49,21 @@ else
             {
                 <ListeHierarchique Plan="_plan" OnOuvrirTache="t => _tache = t" OnOuvrirTicket="k => _ticket = k" />
             }
-            else
+            else if (_vue == Vue.Kanban)
             {
                 <KanbanTickets Plan="_plan" OnDeplacer="DeplacerAsync" OnOuvrir="k => _ticket = k" />
+            }
+            else if (_ordonnancement is not null)
+            {
+                @if (_vue == Vue.Gantt)
+                {
+                    <DiagrammeGantt Donnees="_ordonnancement" OnDeplacer="ReplanifierAsync" />
+                }
+                else
+                {
+                    <ReseauPert Donnees="_ordonnancement" />
+                }
+                <TableauPlanning Donnees="_ordonnancement" Modifiable="_vue == Vue.Gantt" OnDeplacer="ReplanifierAsync" />
             }
         </div>
     </section>
@@ -69,13 +81,14 @@ else
 @code {
     private enum Etat { Chargement, Erreur, Pret }
 
-    private enum Vue { Liste, Kanban }
+    private enum Vue { Liste, Kanban, Gantt, Pert }
 
     private Etat _etat = Etat.Chargement;
     private Vue _vue;
     private string? _messageErreur;
     private ProjetDto? _projet;
     private PlanProjet? _plan;
+    private Ordonnancement? _ordonnancement;
     private TacheDto? _tache;
     private TicketDto? _ticket;
 
@@ -92,6 +105,7 @@ else
         {
             _projet = await Projets.ObtenirAsync(ProjetId);
             _plan = await Planification.ChargerAsync(ProjetId);
+            _ordonnancement = await Planification.ChargerOrdonnancementAsync(ProjetId);
             _etat = Etat.Pret;
         }
         catch (Exception e) when (e is ApiException or HttpRequestException)
@@ -117,6 +131,44 @@ else
             try
             {
                 _plan = await Planification.ChargerAsync(ProjetId);
+            }
+            catch (Exception e2) when (e2 is ApiException or HttpRequestException)
+            {
+                Erreurs.Gerer(e2);
+            }
+        }
+    }
+
+    // Barre déplacée ou dates saisies : PUT de la tâche, recalcul du chemin critique par le serveur, puis planning relu.
+    // Refus (409 version, 422 cycle ou règle, 400 dates) : notifié, puis planning relu pour revenir à l'état réel.
+    private async Task ReplanifierAsync(DeplacementTache d)
+    {
+        if (_ordonnancement?.Tache(d.TacheId) is not { } tache)
+        {
+            return;
+        }
+
+        try
+        {
+            _ordonnancement = await Planification.DeplacerTacheAsync(ProjetId, tache, d.Debut, d.Fin);
+            var maj = _ordonnancement.Tache(d.TacheId);
+            if (maj?.DateDebutPrevue == d.Debut && maj.DateFinPrevue == d.Fin)
+            {
+                Notifications.Succes(T["PlReplanifieOk", tache.CodeWbs]);
+            }
+            else
+            {
+                Notifications.Info(T["PlReplanifieRecale", tache.CodeWbs, maj?.DateDebutPrevue?.ToString("d") ?? "-", maj?.DateFinPrevue?.ToString("d") ?? "-"]);
+            }
+
+            _plan = await Planification.ChargerAsync(ProjetId); // la liste affiche aussi les dates
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+            try
+            {
+                _ordonnancement = await Planification.ChargerOrdonnancementAsync(ProjetId);
             }
             catch (Exception e2) when (e2 is ApiException or HttpRequestException)
             {

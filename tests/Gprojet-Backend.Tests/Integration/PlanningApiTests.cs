@@ -199,6 +199,36 @@ public sealed class PlanningApiTests(PgTestFixture pg) : IAsyncLifetime
         decimal.Parse((await ScalarAsync($"SELECT marge_totale_j::text FROM planif.tache WHERE id = '{t["D"]}'"))!, CultureInfo.InvariantCulture).Should().Be(4m);
     }
 
+    /// <summary>
+    /// Contrat du Gantt (P6-T11, H-005) : une barre déplacée envoie le PUT complet de la tâche avec ses nouvelles dates prévues et sa
+    /// version ; le recalcul en cascade la recale sur le réseau (pas de contrainte de date imposée) et le planning relu le reflète.
+    /// </summary>
+    [Fact]
+    public async Task Deplacer_une_barre_du_gantt_envoie_les_dates_puis_le_planning_relu_est_recale_par_le_chemin_critique()
+    {
+        using var f = Fabrique();
+        var (p, t) = await ProjetAsync(f);
+        var chef = Client(f, "chefS");
+        await Executer($"UPDATE projet.projet SET date_debut_prevue = '{Debut:yyyy-MM-dd}' WHERE id = '{p}'");
+        await PlanningAsync(await chef.PostAsync(Url(p, "planning/recalcul"), null));
+
+        // C (critique, ven. 9) glissée au lundi 19 – mardi 20 : enregistrée puis recalée au ven. 9 par le CPM.
+        var c = (await chef.GetFromJsonAsync<List<TacheDto>>(Url(p, "taches")))!.Single(x => x.Id == t["C"]);
+        var saisie = new SaisieTacheDto(c.Titre, DateDebutPrevue: new DateOnly(2091, 3, 19), DateFinPrevue: new DateOnly(2091, 3, 20),
+            ChargeEstimeeH: c.ChargeEstimeeH, Version: c.Version);
+        var maj = await chef.PutAsJsonAsync(Url(p, $"taches/{c.Id}"), saisie);
+        maj.StatusCode.Should().Be(HttpStatusCode.OK, await maj.Content.ReadAsStringAsync());
+        var plan = await PlanningAsync(await chef.GetAsync(Url(p, "planning")));
+        Verifier(plan["C"], 9, 9, 0, 0, true);
+        (await chef.GetFromJsonAsync<List<TacheDto>>(Url(p, "taches")))!.Single(x => x.Id == c.Id).Version.Should().NotBe(c.Version);
+
+        // Ancienne version (barre déplacée sur un planning périmé) : 409 ; fin avant début : 400 ; rien n'est écrit.
+        (await chef.PutAsJsonAsync(Url(p, $"taches/{c.Id}"), saisie)).StatusCode.Should().Be(HttpStatusCode.Conflict);
+        var inversee = saisie with { DateDebutPrevue = new DateOnly(2091, 3, 20), DateFinPrevue = new DateOnly(2091, 3, 19) };
+        (await chef.PutAsJsonAsync(Url(p, $"taches/{c.Id}"), inversee)).StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        Verifier((await PlanningAsync(await chef.GetAsync(Url(p, "planning"))))["C"], 9, 9, 0, 0, true);
+    }
+
     private sealed class CapteurEvenements : IGestionnaireEvenement
     {
         public List<IEvenementDomaine> Evenements { get; } = [];

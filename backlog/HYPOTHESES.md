@@ -767,3 +767,17 @@
 **Hypothèse retenue par défaut** : transitions-autorisees ne filtre pas le droit d'écriture (403 au POST pour un observateur) ; prochaine tâche exige un projet EN_COURS, FD/DD seuls bloquants ; colonnes Kanban = statuts des workflows des tickets ; fiches en lecture seule (GUID sans libellé responsable/type), pas de création/édition de tâche ou ticket en T10
 **Impact si l'hypothèse est fausse** : Contrôle d'écriture, filtre projet, libellés et formulaires à ajouter plus tard
 **Réponse utilisateur** : _en attente_
+
+### H-110 · P6-T11
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 14:54
+**Question** : Que signifie déplacer une barre du Gantt quand les dates prévues sont calculées par le CPM ?
+**Hypothèse retenue par défaut** : Le déplacement enregistre les dates (PUT tâche) puis le recalcul en cascade les recale sur le réseau : le déplacement ne tient que pour un projet sans date de début ; message « enregistrée ; le chemin critique la recale du … au … »
+**Impact si l'hypothèse est fausse** : Pour qu'un déplacement soit conservé : contrainte « début au plus tôt » sur la tâche (colonne, évolution MoteurCpm), hors T11
+**Réponse utilisateur** : _en attente_
+
+### H-111 · P6-T11
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 14:55
+**Question** : Jalons, RTL, interactions du Gantt/PERT ?
+**Hypothèse retenue par défaut** : Jalon Gantt/PERT = tâche sans charge (les jalons de projet ne sont pas affichés) ; diagrammes toujours gauche→droite en arabe ; pas de bouton Recalculer, d'infobulle, de zoom PERT ni de clic barre → fiche ; Frappe Gantt 1.2.2 et Cytoscape 3.34.4 auto-hébergés dans wwwroot/lib
+**Impact si l'hypothèse est fausse** : Évolutions UI ultérieures ; glisser réel navigateur non testé de bout en bout
+**Réponse utilisateur** : _en attente_

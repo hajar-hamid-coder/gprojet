@@ -1,0 +1,83 @@
+@using System.Globalization
+@using Gprojet.Front.Models.Planification
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+@* Enveloppe de Frappe Gantt : la bibliothèque dessine, le glisser d'une barre remonte en DeplacementTache ; le serveur recalcule. *@
+@if (_barres.Count == 0)
+{
+    <div class="empty-state"><i class="fa-solid fa-bars-staggered" aria-hidden="true"></i><p class="title">@T["PlGanttVide"]</p><p class="desc">@T["PlGanttVideDesc"]</p></div>
+}
+else
+{
+    <div class="gantt-barre-outils">
+        <div class="groupe-boutons" role="group" aria-label="@T["PlGanttEchelle"]">
+            @foreach (var (vue, cle) in Vues)
+            {
+                <button type="button" class="toolbar-btn @(vue == _vue ? "primary" : "")" aria-pressed="@(vue == _vue ? "true" : "false")" @onclick="() => _vue = vue">@T[cle]</button>
+            }
+        </div>
+        <ul class="gantt-legende" aria-label="@T["PlLegende"]">
+            <li><span class="legende-pastille critique" aria-hidden="true"></span>@T["PlCritique"]</li>
+            <li><span class="legende-pastille jalon" aria-hidden="true"></span>@T["PlJalon"]</li>
+        </ul>
+    </div>
+    <p class="kanban-aide">@T["PlGanttAide"]</p>
+    <div class="gp-gantt" dir="ltr" role="img" aria-label="@T["PlGanttAria", _barres.Count]" @ref="_element"></div>
+}
+
+@code {
+    private static readonly (string Vue, string Cle)[] Vues = [("Day", "PlEchelleJour"), ("Week", "PlEchelleSemaine"), ("Month", "PlEchelleMois")];
+
+    private ElementReference _element;
+    private DotNetObjectReference<DiagrammeGantt>? _ref;
+    private IReadOnlyList<BarreGantt> _barres = [];
+    private Ordonnancement? _dessine;
+    private string _vue = "Day";
+    private string? _vueDessinee;
+
+    [Parameter, EditorRequired] public Ordonnancement Donnees { get; set; } = null!;
+
+    [Parameter] public EventCallback<DeplacementTache> OnDeplacer { get; set; }
+
+    protected override void OnParametersSet() => _barres = Donnees.Barres();
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (_barres.Count == 0 || (ReferenceEquals(_dessine, Donnees) && _vueDessinee == _vue))
+        {
+            return;
+        }
+
+        _dessine = Donnees;
+        _vueDessinee = _vue;
+        _ref ??= DotNetObjectReference.Create(this);
+        var langue = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        await Js.InvokeVoidAsync("gpPlanification.gantt", _element, _barres, new { vue = _vue, langue }, _ref);
+    }
+
+    [JSInvokable]
+    public async Task SurDeplacementAsync(string id, string debut, string fin)
+    {
+        var avant = Donnees;
+        await OnDeplacer.InvokeAsync(new DeplacementTache(Guid.Parse(id), DateOnly.Parse(debut, CultureInfo.InvariantCulture), DateOnly.Parse(fin, CultureInfo.InvariantCulture)));
+        if (ReferenceEquals(Donnees, avant))
+        {
+            _dessine = null; // planning non relu (refus puis échec de relecture) : la barre glissée reprend sa position enregistrée
+            StateHasChanged();
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_dessine is not null)
+        {
+            try { await Js.InvokeVoidAsync("gpPlanification.liberer", _element); }
+            catch (JSDisconnectedException) { }
+        }
+
+        _ref?.Dispose();
+    }
+}

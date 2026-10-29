@@ -24,6 +24,44 @@ public sealed class PlanificationService(PlanificationApiClient api, ChargementS
         return await api.TransiterAsync(projetId, ticket.Id, new TransiterTicketDto(statutVersId, ticket.Version), ct) ?? ticket;
     }
 
+    public async Task<Ordonnancement> ChargerOrdonnancementAsync(Guid projetId, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        var taches = api.ListerTachesAsync(projetId, ct);
+        var planning = api.ListerPlanningAsync(projetId, ct);
+        var dependances = api.ListerDependancesAsync(projetId, ct);
+        return new Ordonnancement(await taches, await planning, await dependances);
+    }
+
+    /// <summary>
+    /// Enregistre les nouvelles dates prévues (PUT de la tâche, version comprise : 409 si elle a changé) puis relit le planning que le
+    /// serveur a recalculé dans la même transaction : le chemin critique reste l'autorité et peut recaler la tâche.
+    /// </summary>
+    public async Task<Ordonnancement> DeplacerTacheAsync(Guid projetId, TacheDto tache, DateOnly debut, DateOnly fin, CancellationToken ct = default)
+    {
+        using (chargement.Demarrer())
+        {
+            await api.ModifierTacheAsync(projetId, tache.Id, Saisie(tache, debut, fin), ct);
+        }
+
+        return await ChargerOrdonnancementAsync(projetId, ct);
+    }
+
+    /// <summary>
+    /// Saisie complète reconstruite depuis la tâche lue : seules les dates changent. La charge probable n'étant pas relue, elle est
+    /// déduite de E = (O + 4M + P) / 6, bornée à [O, P] (écart d'arrondi au centième d'heure au plus).
+    /// </summary>
+    public static SaisieTacheDto Saisie(TacheDto t, DateOnly debut, DateOnly fin)
+    {
+        decimal? probable = t is { ChargeOptimisteH: { } o, ChargePessimisteH: { } p, ChargeEstimeeH: { } e }
+            ? Math.Clamp((6 * e - o - p) / 4, o, p)
+            : null;
+        return new SaisieTacheDto(
+            t.Titre, null, t.Description, t.ModeExecution, t.Priorite, t.ResponsableId, debut, fin,
+            probable is null ? null : t.ChargeOptimisteH, probable, probable is null ? null : t.ChargePessimisteH,
+            t.ChargeEstimeeH, t.EstRecurrente, t.RegleRecurrence, null, t.Version);
+    }
+
     public async Task<MonTravail> ChargerMonTravailAsync(CancellationToken ct = default)
     {
         using var _ = chargement.Demarrer();

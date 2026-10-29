@@ -1,0 +1,57 @@
+@using Gprojet.Backend.Contracts.Planification
+@using Gprojet.Front.Models.Planification
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+@* Enveloppe de Cytoscape.js : réseau des tâches (nœuds) et des dépendances (arcs), chemin critique en surbrillance. Lecture seule. *@
+@if (Donnees.Taches.Count == 0)
+{
+    <div class="empty-state"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><p class="title">@T["PlPertVide"]</p></div>
+}
+else
+{
+    <ul class="gantt-legende" aria-label="@T["PlLegende"]">
+        <li><span class="legende-pastille critique" aria-hidden="true"></span>@T["PlCritique"]</li>
+        <li><span class="legende-pastille jalon" aria-hidden="true"></span>@T["PlJalon"]</li>
+    </ul>
+    <div class="gp-pert" dir="ltr" role="img" aria-label="@T["PlPertAria", Donnees.Taches.Count, Donnees.Dependances.Count]" @ref="_element"></div>
+}
+
+@code {
+    private ElementReference _element;
+    private Ordonnancement? _dessine;
+
+    [Parameter, EditorRequired] public Ordonnancement Donnees { get; set; } = null!;
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (Donnees.Taches.Count == 0 || ReferenceEquals(_dessine, Donnees))
+        {
+            return;
+        }
+
+        _dessine = Donnees;
+        await Js.InvokeVoidAsync("gpPlanification.pert", _element, Donnees.Noeuds(Libelle), Donnees.Liens(Libelle));
+    }
+
+    private string Libelle(TacheDto t)
+    {
+        var p = Donnees.Planning(t.Id);
+        var dates = t.DateDebutPrevue is null ? "-" : $"{t.DateDebutPrevue:d} - {t.DateFinPrevue:d}";
+        return $"{t.CodeWbs} {t.Titre}\n{dates}\n{T["PlMargeCourte", p?.MargeTotaleJ?.ToString("0.#") ?? "-"]}";
+    }
+
+    private string Libelle(DependanceDto d) =>
+        T["PlLienCourt" + d.TypeLien] + (d.DelaiJ == 0 ? "" : d.DelaiJ.ToString("+0.#;-0.#"));
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_dessine is not null)
+        {
+            try { await Js.InvokeVoidAsync("gpPlanification.liberer", _element); }
+            catch (JSDisconnectedException) { }
+        }
+    }
+}

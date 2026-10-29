@@ -54,6 +54,9 @@ public sealed partial class MouvementTests
     public void Aucune_bibliotheque_n_est_ajoutee_dans_lib()
     {
         var dossiers = Directory.GetDirectories(Path.Combine(Wwwroot, "lib")).Select(d => Path.GetFileName(d));
-        dossiers.Should().BeEquivalentTo("fontawesome-free-6.7.2", "chartjs-4.5.1");
+        // Liste fermée, versions épinglées, licence MIT copiée à côté (Frappe Gantt et Cytoscape.js : P6-T11, H-005).
+        dossiers.Should().BeEquivalentTo("fontawesome-free-6.7.2", "chartjs-4.5.1", "frappe-gantt-1.2.2", "cytoscape-3.34.4");
+        File.Exists(Path.Combine(Wwwroot, "lib", "frappe-gantt-1.2.2", "LICENSE")).Should().BeTrue();
+        File.Exists(Path.Combine(Wwwroot, "lib", "cytoscape-3.34.4", "LICENSE")).Should().BeTrue();
     }
 }

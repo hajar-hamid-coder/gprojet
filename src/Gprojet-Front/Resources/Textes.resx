@@ -559,4 +559,38 @@
   <data name="MtOuvrir" xml:space="preserve"><value>Ouvrir</value></data>
   <data name="MtOuvrirTicketAria" xml:space="preserve"><value>Ouvrir la planification pour le ticket {0}</value></data>
   <data name="FpPlanification" xml:space="preserve"><value>Planification</value></data>
+  <data name="PlOngletGantt" xml:space="preserve"><value>Gantt</value></data>
+  <data name="PlOngletPert" xml:space="preserve"><value>Réseau PERT</value></data>
+  <data name="PlGanttVide" xml:space="preserve"><value>Aucune tâche datée à afficher</value></data>
+  <data name="PlGanttVideDesc" xml:space="preserve"><value>Renseignez la date de début prévue du projet et la charge des tâches : le chemin critique calcule alors leurs dates.</value></data>
+  <data name="PlGanttEchelle" xml:space="preserve"><value>Échelle de temps</value></data>
+  <data name="PlEchelleJour" xml:space="preserve"><value>Jour</value></data>
+  <data name="PlEchelleSemaine" xml:space="preserve"><value>Semaine</value></data>
+  <data name="PlEchelleMois" xml:space="preserve"><value>Mois</value></data>
+  <data name="PlLegende" xml:space="preserve"><value>Légende</value></data>
+  <data name="PlJalon" xml:space="preserve"><value>Jalon</value></data>
+  <data name="PlGanttAide" xml:space="preserve"><value>Faites glisser une barre pour la déplacer ou étirez-la pour changer ses dates : le planning est recalculé par le chemin critique. Au clavier, utilisez le tableau sous le diagramme.</value></data>
+  <data name="PlGanttAria" xml:space="preserve"><value>Diagramme de Gantt de {0} tâches, chemin critique en rouge ; détail dans le tableau qui suit.</value></data>
+  <data name="PlPertVide" xml:space="preserve"><value>Aucune tâche dans ce projet</value></data>
+  <data name="PlPertAria" xml:space="preserve"><value>Réseau PERT de {0} tâches et {1} dépendances, chemin critique en rouge ; détail dans le tableau qui suit.</value></data>
+  <data name="PlMargeCourte" xml:space="preserve"><value>Marge : {0} j</value></data>
+  <data name="PlLienCourtFinDebut" xml:space="preserve"><value>FD</value></data>
+  <data name="PlLienCourtDebutDebut" xml:space="preserve"><value>DD</value></data>
+  <data name="PlLienCourtFinFin" xml:space="preserve"><value>FF</value></data>
+  <data name="PlLienCourtDebutFin" xml:space="preserve"><value>DF</value></data>
+  <data name="PlTableauTitre" xml:space="preserve"><value>Planning des tâches (dates, marges, criticité)</value></data>
+  <data name="PlColDebut" xml:space="preserve"><value>Début prévu</value></data>
+  <data name="PlColFin" xml:space="preserve"><value>Fin prévue</value></data>
+  <data name="PlColMargeTotale" xml:space="preserve"><value>Marge totale</value></data>
+  <data name="PlColMargeLibre" xml:space="preserve"><value>Marge libre</value></data>
+  <data name="PlColPredecesseurs" xml:space="preserve"><value>Prédécesseurs</value></data>
+  <data name="PlColActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="PlDebutAria" xml:space="preserve"><value>Début prévu de {0}</value></data>
+  <data name="PlFinAria" xml:space="preserve"><value>Fin prévue de {0}</value></data>
+  <data name="PlFinAvantDebut" xml:space="preserve"><value>La fin doit suivre le début.</value></data>
+  <data name="PlAppliquer" xml:space="preserve"><value>Appliquer</value></data>
+  <data name="PlAppliquerAria" xml:space="preserve"><value>Appliquer les dates de {0}</value></data>
+  <data name="PlJours" xml:space="preserve"><value>{0} j</value></data>
+  <data name="PlReplanifieOk" xml:space="preserve"><value>Tâche {0} replanifiée.</value></data>
+  <data name="PlReplanifieRecale" xml:space="preserve"><value>Tâche {0} enregistrée ; le chemin critique la recale du {1} au {2} (dépendances et charge).</value></data>
 </root>
