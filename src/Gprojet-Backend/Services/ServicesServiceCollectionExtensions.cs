@@ -23,6 +23,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<ICategorieActiviteService, CategorieActiviteService>();
         services.AddScoped<IParametresTempsService, ParametresTempsService>();
         services.AddScoped<ISaisieTempsService, SaisieTempsService>();
+        services.AddScoped<IChronometreService, ChronometreService>();
         services.AddScoped<ITypeProjetService, TypeProjetService>();
         services.AddScoped<IProjetService, ProjetService>();
         services.AddScoped<IWorkflowService, WorkflowService>();

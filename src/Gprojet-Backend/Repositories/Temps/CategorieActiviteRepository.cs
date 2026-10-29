@@ -16,6 +16,9 @@ internal sealed class CategorieActiviteRepository(GpDbContext db) : RepositoryBa
         return await requete.OrderBy(c => c.Libelle).ThenBy(c => c.Id).ToListAsync(ct);
     }
 
+    public Task<CategorieActivite?> ObtenirParCodeAsync(string code, CancellationToken ct = default) =>
+        Db.Set<CategorieActivite>().FirstOrDefaultAsync(c => c.Code == code, ct);
+
     public Task<bool> CodeExisteAsync(string code, CancellationToken ct = default) =>
         Db.Set<CategorieActivite>().AnyAsync(c => c.Code == code, ct);
 

@@ -22,7 +22,6 @@ public sealed class SaisieTempsService(IFeuilleTempsRepository feuilles, ICatego
         await ControlerAsync(feuille, saisie, null, false, perimetre, ct);
         saisie.Feuille = feuille;
         saisie.AgentId = feuille.AgentId;
-        saisie.Source = SourceSaisie.Manuel;
         feuilles.AjouterSaisie(saisie);
     }
 
@@ -53,6 +52,9 @@ public sealed class SaisieTempsService(IFeuilleTempsRepository feuilles, ICatego
         }
     }
 
+    public Task ControlerRattachementAsync(SaisieTemps saisie, Guid agentId, Perimetre perimetre, CancellationToken ct = default) =>
+        ControlerRattachementAsync(agentId, saisie, false, perimetre, ct);
+
     /// <summary>Contrôle la saisie et renseigne <c>ProjetId</c> (déduit de la tâche). <paramref name="categorieInchangee"/> tolère une catégorie désactivée depuis.</summary>
     private async Task ControlerAsync(FeuilleTemps feuille, SaisieTemps saisie, Guid? sauf, bool categorieInchangee, Perimetre perimetre, CancellationToken ct)
     {
@@ -61,6 +63,18 @@ public sealed class SaisieTempsService(IFeuilleTempsRepository feuilles, ICatego
             throw new RegleMetierException("La date de saisie doit appartenir à la semaine de la feuille.");
         }
 
+        await ControlerRattachementAsync(feuille.AgentId, saisie, categorieInchangee, perimetre, ct);
+
+        var total = await feuilles.TotalJourAsync(feuille.AgentId, saisie.DateSaisie, sauf, ct);
+        if (total + saisie.DureeH > MaxHeuresParJour)
+        {
+            throw new RegleMetierException($"Le total du jour dépasserait {MaxHeuresParJour:0} h ({total:0.##} h déjà saisies).");
+        }
+    }
+
+    /// <summary>Catégorie, tâche, ticket, projet et appartenance à l'équipe (tout sauf le plafond horaire).</summary>
+    private async Task ControlerRattachementAsync(Guid agentId, SaisieTemps saisie, bool categorieInchangee, Perimetre perimetre, CancellationToken ct)
+    {
         var categorie = await categories.GetByIdAsync(saisie.CategorieId, ct) ?? throw new RequeteInvalideException("Catégorie d'activité inconnue.");
         if (!categorie.Actif && !categorieInchangee)
         {
@@ -77,17 +91,11 @@ public sealed class SaisieTempsService(IFeuilleTempsRepository feuilles, ICatego
         }
         else
         {
-            await ControlerProjetAsync(feuille, saisie, perimetre, ct);
-        }
-
-        var total = await feuilles.TotalJourAsync(feuille.AgentId, saisie.DateSaisie, sauf, ct);
-        if (total + saisie.DureeH > MaxHeuresParJour)
-        {
-            throw new RegleMetierException($"Le total du jour dépasserait {MaxHeuresParJour:0} h ({total:0.##} h déjà saisies).");
+            await ControlerProjetAsync(agentId, saisie, perimetre, ct);
         }
     }
 
-    private async Task ControlerProjetAsync(FeuilleTemps feuille, SaisieTemps saisie, Perimetre perimetre, CancellationToken ct)
+    private async Task ControlerProjetAsync(Guid agentId, SaisieTemps saisie, Perimetre perimetre, CancellationToken ct)
     {
         var tacheId = saisie.TacheId ?? throw new RegleMetierException("La tâche est obligatoire pour une activité de projet.");
         var tache = await feuilles.ObtenirTacheAsync(tacheId, perimetre, ct) ?? throw new IntrouvableException("Tâche introuvable.");
@@ -96,7 +104,7 @@ public sealed class SaisieTempsService(IFeuilleTempsRepository feuilles, ICatego
             throw new RegleMetierException("Le projet est clos : plus de temps saisi.");
         }
 
-        if (!await feuilles.EstMembreAsync(tache.ProjetId, feuille.AgentId, saisie.DateSaisie, ct))
+        if (!await feuilles.EstMembreAsync(tache.ProjetId, agentId, saisie.DateSaisie, ct))
         {
             throw new RegleMetierException("L'agent n'est pas membre du projet à cette date.");
         }

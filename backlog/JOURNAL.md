@@ -556,3 +556,11 @@
 - **2026-10-29 15:52** — Hypothèse H-115 créée pour P7-T02 (bloquante : non).
 - **2026-10-29 15:52** — NOTE P7-T02 — exécuteur OK (essai 1) : Saisies+Référentiel 14, Architecture+Unitaires+Documentation 178, non-régression 7 ; vérificateur à lancer
 - **2026-10-29 15:56** — NOTE P7-T02 — vérificateur OK (essai 1) : Saisies+Référentiel 14, Architecture+Unitaires+Documentation 178, Tickets+Taches 7
+- **2026-10-29 15:56** — NOTE P7-T02 — commit f209d9c
+- **2026-10-29 15:56** — P7-T02 EN_COURS → A_VALIDER — preuve : dotnet test → Saisies+Référentiel 14 (chaque règle nominal+refus, 10 POST parallèles : 20 h en base), Architecture+Unitaires+Documentation 178; vérificateur OK; commit f209d9c
+- **2026-10-29 15:56** — P7-T03 NON_FAIT → EN_COURS
+- **2026-10-29 15:57** — Hypothèse H-116 créée pour P7-T03 (bloquante : non).
+- **2026-10-29 15:57** — NOTE P7-T03 — délégué à executeur-sonnet (essai 1)
+- **2026-10-29 16:05** — Hypothèse H-117 créée pour P7-T03 (bloquante : non).
+- **2026-10-29 16:05** — NOTE P7-T03 — exécuteur OK (essai 1) : lot ciblé 203, complémentaire 13 ; nouvelle table temps.chronometre (61 tables) ; vérificateur à lancer
+- **2026-10-29 16:08** — NOTE P7-T03 — vérificateur OK (essai 1) : Chronomètre+Saisies+Référentiel+Arrondi 26, Architecture+Unitaires+Documentation 187

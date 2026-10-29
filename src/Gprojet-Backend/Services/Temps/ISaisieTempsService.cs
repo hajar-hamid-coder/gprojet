@@ -17,5 +17,8 @@ public interface ISaisieTempsService
     /// <summary>Remplace les champs de <paramref name="existante"/> (sa feuille est chargée) par ceux de <paramref name="saisie"/> après contrôle.</summary>
     Task ModifierAsync(SaisieTemps existante, SaisieTemps saisie, Perimetre perimetre, CancellationToken ct = default);
 
+    /// <summary>Contrôles de rattachement seuls (catégorie, tâche, ticket, équipe), sans feuille ni plafond ; renseigne <c>ProjetId</c>. Sert au chronomètre.</summary>
+    Task ControlerRattachementAsync(SaisieTemps saisie, Guid agentId, Perimetre perimetre, CancellationToken ct = default);
+
     void Supprimer(SaisieTemps existante);
 }

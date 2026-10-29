@@ -784,6 +784,29 @@ CREATE INDEX ix_saisie_tache         ON temps.saisie_temps (tache_id)  WHERE tac
 CREATE INDEX ix_saisie_ticket        ON temps.saisie_temps (ticket_id) WHERE ticket_id IS NOT NULL;
 CREATE INDEX ix_saisie_categorie     ON temps.saisie_temps (categorie_id);
 
+-- Chronomètre en cours (H-116) : un seul actif par agent ; l'arrêt le convertit en saisie CHRONO et le supprime.
+CREATE TABLE temps.chronometre (
+    id              uuid PRIMARY KEY DEFAULT uuidv7(),
+    agent_id        uuid NOT NULL REFERENCES org.agent(id) ON DELETE RESTRICT,
+    ticket_id       uuid NOT NULL REFERENCES planif.ticket(id) ON DELETE RESTRICT,
+    tache_id        uuid NOT NULL REFERENCES planif.tache(id) ON DELETE RESTRICT,
+    projet_id       uuid NOT NULL REFERENCES projet.projet(id) ON DELETE RESTRICT,
+    categorie_id    uuid NOT NULL REFERENCES temps.categorie_activite(id) ON DELETE RESTRICT,
+    debut           timestamptz NOT NULL,
+    cree_le         timestamptz NOT NULL DEFAULT now(),
+    cree_par        uuid,
+    modifie_le      timestamptz,
+    modifie_par     uuid,
+    est_supprime    boolean NOT NULL DEFAULT false,
+    supprime_le     timestamptz,
+    supprime_par    uuid
+);
+CREATE UNIQUE INDEX ux_chronometre_agent  ON temps.chronometre (agent_id) WHERE NOT est_supprime;
+CREATE INDEX ix_chronometre_ticket        ON temps.chronometre (ticket_id);
+CREATE INDEX ix_chronometre_tache         ON temps.chronometre (tache_id);
+CREATE INDEX ix_chronometre_projet        ON temps.chronometre (projet_id);
+CREATE INDEX ix_chronometre_categorie     ON temps.chronometre (categorie_id);
+
 -- =============================================================================
 -- SCHÉMA commun — Transverse (polymorphe), paramètres, journal d'audit
 -- =============================================================================

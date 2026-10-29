@@ -24,7 +24,7 @@ public sealed class FeuilleTempsOrchestrator(
 {
     public async Task<FeuilleTempsDto> ObtenirAsync(DateOnly jour, CancellationToken ct = default)
     {
-        var semaine = Lundi(jour);
+        var semaine = SemaineTemps.LundiDe(jour);
         var feuille = await feuilles.ObtenirAvecSaisiesAsync(utilisateur.Id, semaine, ct);
         return feuille is null ? FeuilleTempsMapper.Vide(semaine) : FeuilleTempsMapper.VersDto(feuille);
     }
@@ -36,7 +36,7 @@ public sealed class FeuilleTempsOrchestrator(
         var saisie = Saisir(dto);
         await unite.ExecuterDansTransactionAsync(async c =>
         {
-            var semaine = Lundi(dto.DateSaisie);
+            var semaine = SemaineTemps.LundiDe(dto.DateSaisie);
             var feuille = await feuilles.VerrouillerAsync(utilisateur.Id, semaine, c) ?? service.CreerFeuille(utilisateur.Id, semaine);
             await service.AjouterAsync(feuille, saisie, visibles, c);
             await unite.CommitAsync(c);
@@ -68,9 +68,6 @@ public sealed class FeuilleTempsOrchestrator(
 
     private async Task<SaisieTemps> ObtenirAsync(Guid id, CancellationToken ct) =>
         await feuilles.ObtenirVerrouilleeAsync(id, utilisateur.Id, ct) ?? throw new IntrouvableException("Saisie de temps introuvable.");
-
-    /// <summary>Lundi de la semaine ISO de <paramref name="jour"/>.</summary>
-    private static DateOnly Lundi(DateOnly jour) => jour.AddDays(-(((int)jour.DayOfWeek + 6) % 7));
 
     private static SaisieTemps Saisir(SaisirTempsDto dto) => new()
     {

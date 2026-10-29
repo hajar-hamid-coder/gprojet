@@ -809,3 +809,17 @@
 **Hypothèse retenue par défaut** : Appartenance au projet évaluée à la date de saisie (bornes membre_projet) ; GET feuille ne crée rien (brouillon virtuel), création à la première saisie ; verrou advisory (agent, semaine) ; PUT ne change pas de semaine (suppression+création) ; seules les saisies MANUEL sont écrites ; T03 doit réutiliser IFeuilleTempsRepository.VerrouillerAsync
 **Impact si l'hypothèse est fausse** : Évaluer à la date du jour si la saisie rétroactive doit être permise
 **Réponse utilisateur** : _en attente_
+
+### H-116 · P7-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 15:57
+**Question** : Où stocker le chronomètre en cours (aucune table dans le schéma) et comment arrondir ?
+**Hypothèse retenue par défaut** : Nouvelle table temps.chronometre (agent_id unique actif, ticket_id/tache_id/projet_id/categorie_id, debut) ajoutée à 01-schema.sql, 04-mld.md, config EF et migration ; arrêt = création d'une saisie source CHRONO (chrono_debut/fin) arrondie au quart d'heure SUPÉRIEUR le plus proche (1 h 08 → 1,25 h), minimum 0,25 h, plafonnée 24 h/jour ; démarrer un second chronomètre arrête automatiquement le premier (saisie créée) ; chronomètre à cheval sur deux jours rattaché au jour de début ; arrêt refusé si la feuille n'est pas modifiable
+**Impact si l'hypothèse est fausse** : Table et règle d'arrondi (supérieur vs plus proche) modifiables ; jour de rattachement à confirmer
+**Réponse utilisateur** : _en attente_
+
+### H-117 · P7-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 16:05
+**Question** : Catégorie par défaut du chronomètre et chronomètre sur plusieurs jours ?
+**Hypothèse retenue par défaut** : Catégorie par défaut = code DEVELOPPEMENT (422 si absente/inactive et aucune fournie) ; saisie rattachée au jour de début, un chronomètre > 24 h donne 422 à l'arrêt et reste actif (plafonnement/annulation à décider) ; refus d'arrêt = 422 et chronomètre conservé ; second démarrage réutilise la ligne chronomètre (index unique partiel) ; 61 tables (CLAUDE.md dit encore 60)
+**Impact si l'hypothèse est fausse** : Ajouter plafonnement ou annulation ; mise à jour de CLAUDE.md par l'utilisateur
+**Réponse utilisateur** : _en attente_

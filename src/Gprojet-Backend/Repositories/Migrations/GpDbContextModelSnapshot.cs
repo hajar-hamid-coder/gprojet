@@ -5863,6 +5863,98 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.ToTable("categorie_activite", "temps");
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Temps.Chronometre", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("agent_id");
+
+                    b.Property<Guid>("CategorieId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("categorie_id");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<DateTimeOffset>("Debut")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("debut");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<Guid>("TacheId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("tache_id");
+
+                    b.Property<Guid>("TicketId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ticket_id");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("chronometre_pkey");
+
+                    b.HasIndex(new[] { "CategorieId" }, "ix_chronometre_categorie")
+                        .HasDatabaseName("ix_chronometre_categorie");
+
+                    b.HasIndex(new[] { "ProjetId" }, "ix_chronometre_projet")
+                        .HasDatabaseName("ix_chronometre_projet");
+
+                    b.HasIndex(new[] { "TacheId" }, "ix_chronometre_tache")
+                        .HasDatabaseName("ix_chronometre_tache");
+
+                    b.HasIndex(new[] { "TicketId" }, "ix_chronometre_ticket")
+                        .HasDatabaseName("ix_chronometre_ticket");
+
+                    b.HasIndex(new[] { "AgentId" }, "ux_chronometre_agent")
+                        .IsUnique()
+                        .HasDatabaseName("ux_chronometre_agent")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("chronometre", "temps");
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Temps.FeuilleTemps", b =>
                 {
                     b.Property<Guid>("Id")
@@ -7123,6 +7215,54 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Navigation("EntitePorteuse");
 
                     b.Navigation("TypeProjet");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Temps.Chronometre", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("chronometre_agent_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Temps.CategorieActivite", "Categorie")
+                        .WithMany()
+                        .HasForeignKey("CategorieId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("chronometre_categorie_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("chronometre_projet_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Tache", "Tache")
+                        .WithMany()
+                        .HasForeignKey("TacheId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("chronometre_tache_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Ticket", "Ticket")
+                        .WithMany()
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("chronometre_ticket_id_fkey");
+
+                    b.Navigation("Agent");
+
+                    b.Navigation("Categorie");
+
+                    b.Navigation("Projet");
+
+                    b.Navigation("Tache");
+
+                    b.Navigation("Ticket");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Temps.FeuilleTemps", b =>
