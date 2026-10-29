@@ -124,7 +124,7 @@ public sealed class OrdonnancementService(
     }
 
     /// <summary>FD : prédécesseur terminé ; DD : prédécesseur démarré ; FF / DF portent sur la fin du successeur (contrôle à la clôture).</summary>
-    private static bool EstSatisfaiteAuDemarrage(DependanceTache d) => d.TypeLien switch
+    internal static bool EstSatisfaiteAuDemarrage(DependanceTache d) => d.TypeLien switch
     {
         TypeLienDependance.FinDebut => d.Predecesseur.Statut.Categorie == CategorieStatut.Termine,
         TypeLienDependance.DebutDebut => d.Predecesseur.Statut.Categorie != CategorieStatut.AFaire,

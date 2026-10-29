@@ -1,0 +1,117 @@
+@page "/taches"
+@using Gprojet.Backend.Contracts.Planification
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Planification
+@using Gprojet.Front.Services
+@inject PlanificationService Planification
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["NavTaches"]</PageTitle>
+
+<div class="page-header">
+    <h1>@T["NavTaches"]</h1>
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _travail is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["MtErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <section class="card-container animate-in prochaine-tache" aria-labelledby="mt-prochaine">
+        <div class="card-header"><h2 id="mt-prochaine">@T["MtProchaineTitre"]</h2></div>
+        @if (_travail.Prochaine is not { } p)
+        {
+            <div class="empty-state"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><p class="title">@T["MtProchaineVide"]</p></div>
+        }
+        else
+        {
+            <div class="prochaine-corps" data-tache="@p.Tache.CodeWbs">
+                <p class="prochaine-titre"><span class="code-wbs">@p.ProjetCode @p.Tache.CodeWbs</span> @p.Tache.Titre</p>
+                <dl class="recap">
+                    <dt>@T["PfPriorite"]</dt><dd>@T["PjPriorite" + p.Tache.Priorite]</dd>
+                    <dt>@T["NpPeriode"]</dt><dd>@Periode(p.Tache.DateDebutPrevue, p.Tache.DateFinPrevue)</dd>
+                    <dt>@T["PlCritique"]</dt><dd>@T[p.Tache.EstCritique ? "Oui" : "Non"]</dd>
+                </dl>
+                <a class="toolbar-btn primary" href="projets/@p.Tache.ProjetId/planification">
+                    <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> @T["MtOuvrirPlan"]
+                </a>
+            </div>
+        }
+    </section>
+
+    <section class="card-container animate-in" aria-labelledby="mt-tickets">
+        <div class="card-header"><h2 id="mt-tickets">@T["MtTicketsTitre"]</h2></div>
+        @if (_travail.Tickets.Count == 0)
+        {
+            <div class="empty-state"><i class="fa-solid fa-ticket" aria-hidden="true"></i><p class="title">@T["MtTicketsVide"]</p></div>
+        }
+        else
+        {
+            <table class="table-gp">
+                <caption class="sr-only">@T["MtTicketsTitre"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["PlColNumero"]</th>
+                        <th scope="col">@T["RdTitre"]</th>
+                        <th scope="col">@T["PfStatut"]</th>
+                        <th scope="col">@T["PfPriorite"]</th>
+                        <th scope="col">@T["PlEcheance"]</th>
+                        <th scope="col">@T["FpColAction"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var k in _travail.Tickets)
+                    {
+                        <tr @key="k.Id">
+                            <th scope="row">@k.Numero</th>
+                            <td>@k.Titre</td>
+                            <td>@if (_travail.Statuts.GetValueOrDefault(k.StatutId) is { } s) { <span class="status-badge @PlanProjet.ClasseBadge(s.Categorie)">@s.Libelle</span> }</td>
+                            <td>@T["PjPriorite" + k.Priorite]</td>
+                            <td>@(k.DateEcheance?.ToString("d") ?? "-")</td>
+                            <td><a class="toolbar-btn" href="projets/@k.ProjetId/planification" aria-label="@T["MtOuvrirTicketAria", k.Numero]">@T["MtOuvrir"]</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private MonTravail? _travail;
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _travail = await Planification.ChargerMonTravailAsync();
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private static string Periode(DateOnly? debut, DateOnly? fin) =>
+        debut is null && fin is null ? "-" : $"{debut?.ToString("d") ?? "..."} - {fin?.ToString("d") ?? "..."}";
+}

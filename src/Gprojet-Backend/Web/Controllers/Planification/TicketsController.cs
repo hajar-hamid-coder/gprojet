@@ -17,6 +17,10 @@ public sealed class TicketsController(TicketOrchestrator orchestrateur) : Contro
     public async Task<ActionResult<IReadOnlyList<TicketDto>>> Lister(Guid projetId, [FromQuery] Guid? tacheId, CancellationToken ct) =>
         Ok(await orchestrateur.ListerAsync(projetId, tacheId, ct));
 
+    [HttpGet("transitions-autorisees")]
+    public async Task<ActionResult<IReadOnlyList<TransitionAutoriseeDto>>> ListerTransitionsAutorisees(Guid projetId, CancellationToken ct) =>
+        Ok(await orchestrateur.ListerTransitionsAutoriseesAsync(projetId, ct));
+
     [HttpPost]
     public async Task<ActionResult<TicketDto>> Creer(Guid projetId, SaisieTicketDto dto, CancellationToken ct)
     {

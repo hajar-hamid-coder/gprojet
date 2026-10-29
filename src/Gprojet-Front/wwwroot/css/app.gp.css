@@ -269,3 +269,30 @@ dialog[open], [role="dialog"] { animation: fadeIn 0.25s ease backwards; }
 .matrice-cellule.crit-2 { background: color-mix(in srgb, var(--info) 14%, var(--bg)); }
 .matrice-cellule.crit-3 { background: color-mix(in srgb, var(--warning) 22%, var(--bg)); }
 .matrice-cellule.crit-4 { background: color-mix(in srgb, var(--danger) 22%, var(--bg)); }
+
+/* ── PLANIFICATION (P6-T10) : liste hierarchique, Kanban des tickets, ma prochaine tache ── */
+.liste-hierarchique .ligne-phase th { background: var(--bg-muted); }
+.liste-hierarchique .ligne-tache th { padding-inline-start: 28px; font-weight: 500; }
+.liste-hierarchique .ligne-ticket th { padding-inline-start: 56px; font-weight: 400; }
+.liste-hierarchique .ligne-vide td { padding-inline-start: 28px; color: var(--text-secondary); font-size: 12.5px; }
+.bascule { background: none; border: 0; padding: 2px 6px; margin-inline-end: 4px; color: var(--text-secondary); cursor: pointer; border-radius: var(--radius); }
+.bascule:focus-visible, .lien-fiche:focus-visible, .kanban-numero:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.code-wbs { font-variant-numeric: tabular-nums; color: var(--text-secondary); margin-inline-end: 6px; font-size: 12px; }
+.lien-fiche { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-align: start; text-decoration: underline; }
+.liste-simple { margin: 0 0 8px; padding-inline-start: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.kanban-aide { margin: 0 0 8px; font-size: 12.5px; color: var(--text-secondary); }
+.kanban { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: flex-start; }
+.kanban-col { flex: 0 0 240px; min-width: 200px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--bg-muted); padding: 8px; transition: border-color 0.15s ease, background 0.15s ease; }
+.kanban-col.autorise { border-color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--bg)); }
+.kanban-col.refuse { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--bg)); cursor: not-allowed; }
+.kanban-titre { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-size: 13px; }
+.kanban-compte { font-size: 12px; color: var(--text-secondary); }
+.kanban-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-height: 24px; }
+.kanban-carte { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius); cursor: grab; font-size: 13px; }
+.kanban-carte:active { cursor: grabbing; }
+.kanban-numero { align-self: flex-start; background: none; border: 0; padding: 0; font-size: 12px; font-weight: 600; color: var(--accent); cursor: pointer; }
+.kanban-texte { overflow-wrap: anywhere; }
+.kanban-meta { display: flex; flex-wrap: wrap; gap: 4px; }
+.kanban-deplacer .form-input { width: 100%; font-size: 12px; }
+.prochaine-corps { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.prochaine-titre { margin: 0; font-size: 15px; font-weight: 600; }

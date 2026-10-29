@@ -1,0 +1,142 @@
+@page "/projets/{ProjetId:guid}/planification"
+@using Gprojet.Backend.Contracts.Planification
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Planification
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject PlanificationService Planification
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@(_projet?.Intitule ?? T["PlTitre"])</PageTitle>
+<p><a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["PlRetourProjet"]</a></p>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _plan is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["PlErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@T["PlTitre"]</h1>
+        <span class="subtitle">@_projet?.Code @_projet?.Intitule</span>
+    </div>
+
+    <section class="card-container animate-in">
+        <div class="onglets" id="pl-onglets" role="tablist" aria-label="@T["PlOnglets"]" @onkeydown="SurTouche">
+            @foreach (var o in Enum.GetValues<Vue>())
+            {
+                <button type="button" role="tab" id="pl-onglet-@o.ToString().ToLowerInvariant()" class="onglet" aria-selected="@(o == _vue ? "true" : "false")"
+                        aria-controls="pl-panneau" tabindex="@(o == _vue ? 0 : -1)" @onclick="() => _vue = o">
+                    @T["PlOnglet" + o]
+                </button>
+            }
+        </div>
+        <div id="pl-panneau" role="tabpanel" tabindex="0" aria-labelledby="pl-onglet-@_vue.ToString().ToLowerInvariant()" class="onglet-panneau">
+            @if (_vue == Vue.Liste)
+            {
+                <ListeHierarchique Plan="_plan" OnOuvrirTache="t => _tache = t" OnOuvrirTicket="k => _ticket = k" />
+            }
+            else
+            {
+                <KanbanTickets Plan="_plan" OnDeplacer="DeplacerAsync" OnOuvrir="k => _ticket = k" />
+            }
+        </div>
+    </section>
+
+    @if (_ticket is not null)
+    {
+        <FicheTicketDialogue Ticket="_ticket" Plan="_plan" OnFermer="() => _ticket = null" />
+    }
+    else if (_tache is not null)
+    {
+        <FicheTacheDialogue Tache="_tache" Plan="_plan" OnFermer="() => _tache = null" OnOuvrirTicket="k => _ticket = k" />
+    }
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private enum Vue { Liste, Kanban }
+
+    private Etat _etat = Etat.Chargement;
+    private Vue _vue;
+    private string? _messageErreur;
+    private ProjetDto? _projet;
+    private PlanProjet? _plan;
+    private TacheDto? _tache;
+    private TicketDto? _ticket;
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        _tache = null;
+        _ticket = null;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            _plan = await Planification.ChargerAsync(ProjetId);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    // Le serveur reste l'autorité : un refus (403, 409, 422...) est notifié puis le plan est relu pour retrouver l'état réel.
+    private async Task DeplacerAsync((TicketDto Ticket, Guid StatutVersId) d)
+    {
+        try
+        {
+            var maj = await Planification.TransiterAsync(ProjetId, d.Ticket, d.StatutVersId);
+            _plan = _plan!.AvecTicket(maj);
+            _plan = await Planification.ChargerAsync(ProjetId); // avancement des tâches recalculé par le serveur
+            Notifications.Succes(T["PlTransitionOk", maj.Numero]);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+            try
+            {
+                _plan = await Planification.ChargerAsync(ProjetId);
+            }
+            catch (Exception e2) when (e2 is ApiException or HttpRequestException)
+            {
+                Erreurs.Gerer(e2);
+            }
+        }
+    }
+
+    // Motif WAI-ARIA des onglets : flèches (inversées en RTL), Début et Fin.
+    private void SurTouche(KeyboardEventArgs e)
+    {
+        var n = Enum.GetValues<Vue>().Length;
+        var rtl = System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+        _vue = e.Key switch
+        {
+            "ArrowRight" => (Vue)(((int)_vue + (rtl ? n - 1 : 1)) % n),
+            "ArrowLeft" => (Vue)(((int)_vue + (rtl ? 1 : n - 1)) % n),
+            "Home" => Vue.Liste,
+            "End" => (Vue)(n - 1),
+            _ => _vue,
+        };
+    }
+}

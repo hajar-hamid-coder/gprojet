@@ -1,0 +1,38 @@
+@using Gprojet.Backend.Contracts.Planification
+@using Gprojet.Front.Models.Planification
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@($"{Ticket.Numero} - {Ticket.Titre}")" OnFermer="OnFermer">
+    <div class="formulaire-corps">
+        <dl class="recap">
+            <dt>@T["PfStatut"]</dt>
+            <dd>@if (Plan.Statut(Ticket.StatutId) is { } s) { <span class="status-badge @PlanProjet.ClasseBadge(s.Categorie)">@s.Libelle</span> } else { @("-") }</dd>
+            <dt>@T["PlTacheParente"]</dt><dd>@(Plan.Tache(Ticket.TacheId) is { } t ? $"{t.CodeWbs} - {t.Titre}" : "-")</dd>
+            <dt>@T["PfPriorite"]</dt><dd>@T["PjPriorite" + Ticket.Priorite]</dd>
+            <dt>@T["PlSeverite"]</dt><dd>@(Ticket.Severite is { } sev ? T["PlSeverite" + sev].Value : "-")</dd>
+            <dt>@T["PlBloquant"]</dt><dd>@T[Ticket.EstBloquant ? "Oui" : "Non"]</dd>
+            <dt>@T["PlEstimation"]</dt><dd>@Heures(Ticket.EstimationH)</dd>
+            <dt>@T["PlResteAFaire"]</dt><dd>@Heures(Ticket.ResteAFaireH)</dd>
+            <dt>@T["PlEcheance"]</dt><dd>@(Ticket.DateEcheance?.ToString("d") ?? "-")</dd>
+            <dt>@T["NpDescription"]</dt><dd>@Texte(Ticket.Description)</dd>
+            <dt>@T["PlCriteres"]</dt><dd>@Texte(Ticket.CriteresAcceptation)</dd>
+            <dt>@T["PlEtapes"]</dt><dd>@Texte(Ticket.EtapesReproduction)</dd>
+            <dt>@T["PlEnvironnement"]</dt><dd>@Texte(Ticket.Environnement)</dd>
+        </dl>
+        <div class="formulaire-actions">
+            <button type="button" class="toolbar-btn" @onclick="() => OnFermer.InvokeAsync()">@T["DialogueFermer"]</button>
+        </div>
+    </div>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public TicketDto Ticket { get; set; } = null!;
+
+    [Parameter, EditorRequired] public PlanProjet Plan { get; set; } = null!;
+
+    [Parameter] public EventCallback OnFermer { get; set; }
+
+    private static string Texte(string? s) => string.IsNullOrWhiteSpace(s) ? "-" : s;
+
+    private static string Heures(decimal? h) => h is { } v ? $"{v:0.##} h" : "-";
+}

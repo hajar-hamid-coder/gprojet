@@ -503,4 +503,60 @@
   <data name="RdCelluleAria" xml:space="preserve"><value>الاحتمال {0}، الأثر {1}: {2} خطر</value></data>
   <data name="RdEnregistreOk" xml:space="preserve"><value>تم حفظ عنصر RAID.</value></data>
   <data name="RdSupprimeOk" xml:space="preserve"><value>تم حذف عنصر RAID.</value></data>
+  <data name="PlTitre" xml:space="preserve"><value>التخطيط</value></data>
+  <data name="PlRetourProjet" xml:space="preserve"><value>العودة إلى المشروع</value></data>
+  <data name="PlErreur" xml:space="preserve"><value>تعذر تحميل التخطيط</value></data>
+  <data name="PlOnglets" xml:space="preserve"><value>عروض التخطيط</value></data>
+  <data name="PlOngletListe" xml:space="preserve"><value>قائمة</value></data>
+  <data name="PlOngletKanban" xml:space="preserve"><value>كانبان</value></data>
+  <data name="PlListeVide" xml:space="preserve"><value>لا توجد مراحل لهذا المشروع.</value></data>
+  <data name="PlPhaseSansTache" xml:space="preserve"><value>لا توجد مهام في هذه المرحلة.</value></data>
+  <data name="PlColElement" xml:space="preserve"><value>العنصر</value></data>
+  <data name="PlColDates" xml:space="preserve"><value>التواريخ المتوقعة / الأجل</value></data>
+  <data name="PlColAvancement" xml:space="preserve"><value>التقدم</value></data>
+  <data name="PlColNumero" xml:space="preserve"><value>الرقم</value></data>
+  <data name="PlReplierAria" xml:space="preserve"><value>طي {0}</value></data>
+  <data name="PlDeplierAria" xml:space="preserve"><value>توسيع {0}</value></data>
+  <data name="PlCritique" xml:space="preserve"><value>حرج</value></data>
+  <data name="PlPhaseStatutAVenir" xml:space="preserve"><value>قادمة</value></data>
+  <data name="PlPhaseStatutEnCours" xml:space="preserve"><value>قيد التنفيذ</value></data>
+  <data name="PlPhaseStatutEnValidation" xml:space="preserve"><value>قيد المصادقة</value></data>
+  <data name="PlPhaseStatutValidee" xml:space="preserve"><value>مصادق عليها</value></data>
+  <data name="PlPhaseStatutGelee" xml:space="preserve"><value>مجمدة</value></data>
+  <data name="PlKanbanTitre" xml:space="preserve"><value>التذاكر حسب الحالة</value></data>
+  <data name="PlKanbanVide" xml:space="preserve"><value>لا توجد تذاكر في هذا المشروع.</value></data>
+  <data name="PlKanbanAide" xml:space="preserve"><value>اسحب البطاقة إلى عمود مسموح به، أو استخدم قائمة «نقل إلى» في البطاقة بواسطة لوحة المفاتيح.</value></data>
+  <data name="PlKanbanCompte" xml:space="preserve"><value>{0} تذكرة</value></data>
+  <data name="PlKanbanRefus" xml:space="preserve"><value>انتقال غير مسموح: لا يمكن نقل {0} إلى «{1}».</value></data>
+  <data name="PlDeplacerVers" xml:space="preserve"><value>نقل إلى...</value></data>
+  <data name="PlDeplacerAria" xml:space="preserve"><value>نقل التذكرة {0} إلى حالة أخرى</value></data>
+  <data name="PlBloquant" xml:space="preserve"><value>معيق</value></data>
+  <data name="PlTransitionOk" xml:space="preserve"><value>تم تحديث التذكرة {0}.</value></data>
+  <data name="PlMode" xml:space="preserve"><value>نمط التنفيذ</value></data>
+  <data name="PlModeExecutionSequentielle" xml:space="preserve"><value>تسلسلية</value></data>
+  <data name="PlModeExecutionParallele" xml:space="preserve"><value>متوازية</value></data>
+  <data name="PlChargeEstimee" xml:space="preserve"><value>الجهد المقدر</value></data>
+  <data name="PlResteAFaire" xml:space="preserve"><value>المتبقي</value></data>
+  <data name="PlTicketsDeLaTache" xml:space="preserve"><value>تذاكر المهمة</value></data>
+  <data name="PlAucunTicket" xml:space="preserve"><value>لا توجد تذاكر.</value></data>
+  <data name="PlTacheParente" xml:space="preserve"><value>المهمة</value></data>
+  <data name="PlSeverite" xml:space="preserve"><value>الخطورة</value></data>
+  <data name="PlSeveriteMineure" xml:space="preserve"><value>طفيفة</value></data>
+  <data name="PlSeveriteMajeure" xml:space="preserve"><value>كبيرة</value></data>
+  <data name="PlSeveriteCritique" xml:space="preserve"><value>حرجة</value></data>
+  <data name="PlSeveriteBloquante" xml:space="preserve"><value>معيقة</value></data>
+  <data name="PlEstimation" xml:space="preserve"><value>التقدير</value></data>
+  <data name="PlEcheance" xml:space="preserve"><value>الأجل</value></data>
+  <data name="PlCriteres" xml:space="preserve"><value>معايير القبول</value></data>
+  <data name="PlEtapes" xml:space="preserve"><value>خطوات إعادة الإنتاج</value></data>
+  <data name="PlEnvironnement" xml:space="preserve"><value>البيئة</value></data>
+  <data name="MtErreur" xml:space="preserve"><value>تعذر تحميل عملك</value></data>
+  <data name="MtProchaineTitre" xml:space="preserve"><value>مهمتي التالية</value></data>
+  <data name="MtProchaineVide" xml:space="preserve"><value>لا توجد مهمة جاهزة حاليا.</value></data>
+  <data name="MtOuvrirPlan" xml:space="preserve"><value>فتح تخطيط المشروع</value></data>
+  <data name="MtTicketsTitre" xml:space="preserve"><value>تذاكري</value></data>
+  <data name="MtTicketsVide" xml:space="preserve"><value>لا توجد تذاكر مفتوحة مسندة إليك.</value></data>
+  <data name="MtOuvrir" xml:space="preserve"><value>فتح</value></data>
+  <data name="MtOuvrirTicketAria" xml:space="preserve"><value>فتح التخطيط للتذكرة {0}</value></data>
+  <data name="FpPlanification" xml:space="preserve"><value>التخطيط</value></data>
 </root>

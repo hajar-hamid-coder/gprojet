@@ -1,3 +1,4 @@
+using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities.Planification;
 
 namespace Gprojet.Backend.Repositories.Planification;
@@ -16,6 +17,9 @@ public interface ITacheRepository
 
     /// <summary>Tâches du projet suivies avec leur responsable (capacité) : le planning y écrit dates prévues, marges et criticité.</summary>
     Task<List<Tache>> ListerPourPlanningAsync(Guid projetId, CancellationToken ct = default);
+
+    /// <summary>Tâches du responsable, de catégorie A_FAIRE, dans un projet EN_COURS de son périmètre, avec projet et statut (lecture seule).</summary>
+    Task<IReadOnlyList<Tache>> ListerAFaireDuResponsableAsync(Guid agentId, Perimetre perimetre, CancellationToken ct = default);
 
     /// <summary>Identifiants des tâches du projet dont le statut est de catégorie TERMINE.</summary>
     Task<HashSet<Guid>> ListerIdsTermineesAsync(Guid projetId, CancellationToken ct = default);

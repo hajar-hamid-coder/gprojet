@@ -1,4 +1,6 @@
+using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities.Planification;
+using Gprojet.Backend.Entities.Projets;
 using Gprojet.Backend.Entities.Temps;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,6 +17,11 @@ internal sealed class TacheRepository(GpDbContext db) : RepositoryBase<Tache>(db
 
     public Task<List<Tache>> ListerSuiviesDuProjetAsync(Guid projetId, CancellationToken ct = default) =>
         Db.Set<Tache>().Include(t => t.Phase).Where(t => t.ProjetId == projetId).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<Tache>> ListerAFaireDuResponsableAsync(Guid agentId, Perimetre perimetre, CancellationToken ct = default) =>
+        await Db.Set<Tache>().AsNoTracking().DansPerimetre(perimetre).Include(t => t.Projet)
+            .Where(t => t.ResponsableId == agentId && t.Statut.Categorie == CategorieStatut.AFaire && t.Projet.Statut == StatutProjet.EnCours)
+            .ToListAsync(ct);
 
     public async Task<HashSet<Guid>> ListerIdsTermineesAsync(Guid projetId, CancellationToken ct = default) =>
         [.. await Db.Set<Tache>().AsNoTracking().Where(t => t.ProjetId == projetId && t.Statut.Categorie == CategorieStatut.Termine).Select(t => t.Id).ToListAsync(ct)];

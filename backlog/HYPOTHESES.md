@@ -753,3 +753,17 @@
 **Hypothèse retenue par défaut** : Comparaison baseline vs planning actuel et réel uniquement ; écarts en jours ouvrés (CalendrierOuvre) ; la tâche est rattachée à sa phase actuelle
 **Impact si l'hypothèse est fausse** : Paramètre avec= et colonne phase_id dans baseline_tache à ajouter plus tard
 **Réponse utilisateur** : _en attente_
+
+### H-108 · P6-T10
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 12:31
+**Question** : Aucun endpoint « ma prochaine tâche » / « mes tickets » / liste des transitions autorisées d'un ticket n'existe : faut-il les ajouter ?
+**Hypothèse retenue par défaut** : Ajouter les lectures minimales côté backend (GET api/moi/prochaine-tache, GET api/moi/tickets, transitions autorisées dans le DTO ticket ou endpoint dédié) dans le périmètre de T10 ; prochaine tâche = prête (dépendances satisfaites), affectée à l'utilisateur, la plus prioritaire puis date de début prévue
+**Impact si l'hypothèse est fausse** : Petits ajouts backend avec tests anti-fuite ; règle de priorité modifiable
+**Réponse utilisateur** : _en attente_
+
+### H-109 · P6-T10
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 13:33
+**Question** : Périmètre des lectures « moi », du Kanban et des fiches ?
+**Hypothèse retenue par défaut** : transitions-autorisees ne filtre pas le droit d'écriture (403 au POST pour un observateur) ; prochaine tâche exige un projet EN_COURS, FD/DD seuls bloquants ; colonnes Kanban = statuts des workflows des tickets ; fiches en lecture seule (GUID sans libellé responsable/type), pas de création/édition de tâche ou ticket en T10
+**Impact si l'hypothèse est fausse** : Contrôle d'écriture, filtre projet, libellés et formulaires à ajouter plus tard
+**Réponse utilisateur** : _en attente_

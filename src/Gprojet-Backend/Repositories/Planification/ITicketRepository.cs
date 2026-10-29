@@ -1,3 +1,4 @@
+using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities.Planification;
 
 namespace Gprojet.Backend.Repositories.Planification;
@@ -9,6 +10,9 @@ public interface ITicketRepository
     Task<IReadOnlyList<Ticket>> ListerAsync(Guid projetId, Guid? tacheId, CancellationToken ct = default);
 
     Task<Ticket?> ObtenirAsync(Guid projetId, Guid ticketId, CancellationToken ct = default);
+
+    /// <summary>Tickets non terminés assignés à l'agent, dans son périmètre, par numéro (lecture seule).</summary>
+    Task<IReadOnlyList<Ticket>> ListerOuvertsDeLAssigneAsync(Guid agentId, Perimetre perimetre, CancellationToken ct = default);
 
     /// <summary>Tickets de la tâche suivis, par rang : servent à renuméroter.</summary>
     Task<List<Ticket>> ListerSuivisDeLaTacheAsync(Guid tacheId, CancellationToken ct = default);

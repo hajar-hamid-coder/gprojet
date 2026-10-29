@@ -130,6 +130,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         ["GET api/projets/{projetId:guid}/taches/{tacheId:guid}/derogations"] = P(),
         ["POST api/projets/{projetId:guid}/taches/{tacheId:guid}/cloture"] = P(_ => new CloreTacheDto(0)),
         ["GET api/projets/{projetId:guid}/tickets"] = P(),
+        ["GET api/projets/{projetId:guid}/tickets/transitions-autorisees"] = P(),
         ["POST api/projets/{projetId:guid}/tickets"] = P(t => new SaisieTicketDto("Interdit", t.Id("tache"), t.Id("tache"))),
         ["PUT api/projets/{projetId:guid}/tickets/{ticketId:guid}"] = P(_ => new SaisieTicketDto("Interdit")),
         ["PUT api/projets/{projetId:guid}/tickets/{ticketId:guid}/rang"] = P(_ => new DeplacerTicketDto(1)),

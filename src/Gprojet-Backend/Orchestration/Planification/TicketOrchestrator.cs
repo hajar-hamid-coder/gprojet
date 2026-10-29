@@ -21,6 +21,7 @@ public sealed class TicketOrchestrator(
     IProjetRepository projets,
     ITicketService service,
     IAvancementService avancement,
+    IWorkflowService workflows,
     IPerimetreCourant perimetre,
     ICurrentUser utilisateur,
     IHorloge horloge,
@@ -34,6 +35,13 @@ public sealed class TicketOrchestrator(
     {
         await ExigerVisibleAsync(projetId, ct);
         return [.. (await tickets.ListerAsync(projetId, tacheId, ct)).Select(TicketMapper.VersDto)];
+    }
+
+    /// <summary>Transitions de ticket permises à l'utilisateur courant dans ce projet (le Kanban refuse les autres sans appel).</summary>
+    public async Task<IReadOnlyList<TransitionAutoriseeDto>> ListerTransitionsAutoriseesAsync(Guid projetId, CancellationToken ct = default)
+    {
+        await ExigerVisibleAsync(projetId, ct);
+        return [.. (await workflows.ListerTransitionsAutoriseesAsync(projetId, utilisateur.Id, TypeElementWorkflow.Ticket, ct)).Select(t => WorkflowMapper.VersAutorisee(t, projetId))];
     }
 
     public async Task<TicketDto> CreerAsync(Guid projetId, SaisieTicketDto dto, CancellationToken ct = default)

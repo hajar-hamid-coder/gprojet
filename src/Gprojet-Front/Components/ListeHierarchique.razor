@@ -1,0 +1,120 @@
+@using Gprojet.Backend.Contracts.Planification
+@using Gprojet.Front.Models.Planification
+@inject IStringLocalizer<Textes> T
+
+@* Vue liste hiérarchique : phase > tâche > ticket. Phases et tâches se replient ; les libellés de tâche et de ticket ouvrent leur fiche. *@
+@if (Plan.Phases.Count == 0)
+{
+    <div class="empty-state"><i class="fa-solid fa-list-ol" aria-hidden="true"></i><p class="title">@T["PlListeVide"]</p></div>
+}
+else
+{
+    <table class="table-gp liste-hierarchique">
+        <caption class="sr-only">@T["PlOngletListe"]</caption>
+        <thead>
+            <tr>
+                <th scope="col">@T["PlColElement"]</th>
+                <th scope="col">@T["PfStatut"]</th>
+                <th scope="col">@T["PfPriorite"]</th>
+                <th scope="col">@T["PlColDates"]</th>
+                <th scope="col">@T["PlColAvancement"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ph in Plan.Phases)
+            {
+                <tr @key="ph.Id" class="ligne-phase" data-niveau="phase">
+                    <th scope="row">
+                        <button type="button" class="bascule" aria-expanded="@(Ouverte(ph.Id) ? "true" : "false")" aria-label="@T[Ouverte(ph.Id) ? "PlReplierAria" : "PlDeplierAria", ph.Nom]" @onclick="() => Basculer(ph.Id)">
+                            <i class="fa-solid @(Ouverte(ph.Id) ? "fa-chevron-down" : "fa-chevron-right")" aria-hidden="true"></i>
+                        </button>
+                        @ph.Nom
+                    </th>
+                    <td><span class="status-badge @ClassePhase(ph.Statut)">@T["PlPhaseStatut" + ph.Statut]</span></td>
+                    <td>-</td>
+                    <td>@Periode(ph.DateDebutPrevue, ph.DateFinPrevue)</td>
+                    <td>-</td>
+                </tr>
+                @if (Ouverte(ph.Id))
+                {
+                    @if (Plan.TachesDe(ph.Id).Count == 0)
+                    {
+                        <tr class="ligne-vide"><td colspan="5">@T["PlPhaseSansTache"]</td></tr>
+                    }
+
+                    @foreach (var t in Plan.TachesDe(ph.Id))
+                    {
+                        <tr @key="t.Id" class="ligne-tache" data-niveau="tache">
+                            <th scope="row">
+                                @if (Plan.TicketsDe(t.Id).Count > 0)
+                                {
+                                    <button type="button" class="bascule" aria-expanded="@(Ouverte(t.Id) ? "true" : "false")" aria-label="@T[Ouverte(t.Id) ? "PlReplierAria" : "PlDeplierAria", t.Titre]" @onclick="() => Basculer(t.Id)">
+                                        <i class="fa-solid @(Ouverte(t.Id) ? "fa-chevron-down" : "fa-chevron-right")" aria-hidden="true"></i>
+                                    </button>
+                                }
+                                <span class="code-wbs">@t.CodeWbs</span>
+                                <button type="button" class="lien-fiche" @onclick="() => OnOuvrirTache.InvokeAsync(t)">@t.Titre</button>
+                                @if (t.EstCritique)
+                                {
+                                    <span class="status-badge urgent">@T["PlCritique"]</span>
+                                }
+                            </th>
+                            <td>@if (Plan.Statut(t.StatutId) is { } statut) { <span class="status-badge @PlanProjet.ClasseBadge(statut.Categorie)">@statut.Libelle</span> }</td>
+                            <td>@T["PjPriorite" + t.Priorite]</td>
+                            <td>@Periode(t.DateDebutPrevue, t.DateFinPrevue)</td>
+                            <td>@t.AvancementPct.ToString("0.#") %</td>
+                        </tr>
+                        @if (Ouverte(t.Id))
+                        {
+                            @foreach (var k in Plan.TicketsDe(t.Id))
+                            {
+                                <tr @key="k.Id" class="ligne-ticket" data-niveau="ticket">
+                                    <th scope="row">
+                                        <span class="code-wbs">@k.Numero</span>
+                                        <button type="button" class="lien-fiche" @onclick="() => OnOuvrirTicket.InvokeAsync(k)">@k.Titre</button>
+                                    </th>
+                                    <td>@if (Plan.Statut(k.StatutId) is { } s) { <span class="status-badge @PlanProjet.ClasseBadge(s.Categorie)">@s.Libelle</span> }</td>
+                                    <td>@T["PjPriorite" + k.Priorite]</td>
+                                    <td>@(k.DateEcheance?.ToString("d") ?? "-")</td>
+                                    <td>-</td>
+                                </tr>
+                            }
+                        }
+                    }
+                }
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private readonly HashSet<Guid> _repliees = [];
+
+    [Parameter, EditorRequired] public PlanProjet Plan { get; set; } = null!;
+
+    [Parameter] public EventCallback<TacheDto> OnOuvrirTache { get; set; }
+
+    [Parameter] public EventCallback<TicketDto> OnOuvrirTicket { get; set; }
+
+    private bool Ouverte(Guid id) => !_repliees.Contains(id);
+
+    private void Basculer(Guid id)
+    {
+        if (!_repliees.Remove(id))
+        {
+            _repliees.Add(id);
+        }
+    }
+
+    private static string ClassePhase(StatutDePhase s) => s switch
+    {
+        StatutDePhase.EnCours => "en-cours",
+        StatutDePhase.EnValidation => "a-valider",
+        StatutDePhase.Validee => "termine",
+        StatutDePhase.Gelee => "gele",
+        _ => "a-venir",
+    };
+
+    private static string Periode(DateOnly? debut, DateOnly? fin) =>
+        debut is null && fin is null ? "-" : $"{debut?.ToString("d") ?? "..."} - {fin?.ToString("d") ?? "..."}";
+}

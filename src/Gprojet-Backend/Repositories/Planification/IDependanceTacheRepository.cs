@@ -16,6 +16,9 @@ public interface IDependanceTacheRepository
     /// <summary>Dépendances entrantes de la tâche, avec le prédécesseur et son statut (lecture seule).</summary>
     Task<IReadOnlyList<DependanceTache>> ListerPredecesseursAsync(Guid successeurId, CancellationToken ct = default);
 
+    /// <summary>Dépendances entrantes de plusieurs tâches, avec le prédécesseur et son statut (lecture seule).</summary>
+    Task<IReadOnlyList<DependanceTache>> ListerPredecesseursDeAsync(IReadOnlyCollection<Guid> successeurIds, CancellationToken ct = default);
+
     Task<IReadOnlyList<DerogationOrdre>> ListerDerogationsAsync(Guid tacheId, CancellationToken ct = default);
 
     void Ajouter(DependanceTache dependance);

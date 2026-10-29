@@ -31,6 +31,9 @@ public interface IWorkflowService
 
     void SupprimerTransition(Transition transition);
 
+    /// <summary>Transitions des workflows du type que l'agent peut effectuer dans le projet (rôle de projet actif ; liste de rôles vide = tous).</summary>
+    Task<IReadOnlyList<Transition>> ListerTransitionsAutoriseesAsync(Guid projetId, Guid agentId, TypeElementWorkflow type, CancellationToken ct = default);
+
     /// <summary>
     /// La transition de l'élément (statut actuel du projet) vers <paramref name="statutVersId"/> est-elle permise à l'agent ?
     /// Workflow valide, transition déclarée, puis rôle de projet de l'agent dans les rôles autorisés (liste vide = tous).

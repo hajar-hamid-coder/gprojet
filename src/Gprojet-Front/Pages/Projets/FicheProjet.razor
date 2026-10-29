@@ -36,6 +36,7 @@ else
         <h1>@_projet.Intitule</h1>
         <span class="subtitle">@_projet.Code</span>
         <span class="status-badge @ApparenceProjet.Classe(_projet.Statut)">@T["PjStatut" + _projet.Statut]</span>
+        <a class="toolbar-btn" href="projets/@ProjetId/planification"><i class="fa-solid fa-list-check" aria-hidden="true"></i> @T["FpPlanification"]</a>
     </div>
 
     <section class="card-container animate-in">

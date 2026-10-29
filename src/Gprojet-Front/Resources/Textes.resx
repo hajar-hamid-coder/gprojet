@@ -503,4 +503,60 @@
   <data name="RdCelluleAria" xml:space="preserve"><value>Probabilité {0}, impact {1} : {2} risque(s)</value></data>
   <data name="RdEnregistreOk" xml:space="preserve"><value>Élément RAID enregistré.</value></data>
   <data name="RdSupprimeOk" xml:space="preserve"><value>Élément RAID supprimé.</value></data>
+  <data name="PlTitre" xml:space="preserve"><value>Planification</value></data>
+  <data name="PlRetourProjet" xml:space="preserve"><value>Retour au projet</value></data>
+  <data name="PlErreur" xml:space="preserve"><value>Impossible de charger la planification</value></data>
+  <data name="PlOnglets" xml:space="preserve"><value>Vues de la planification</value></data>
+  <data name="PlOngletListe" xml:space="preserve"><value>Liste</value></data>
+  <data name="PlOngletKanban" xml:space="preserve"><value>Kanban</value></data>
+  <data name="PlListeVide" xml:space="preserve"><value>Aucune phase pour ce projet.</value></data>
+  <data name="PlPhaseSansTache" xml:space="preserve"><value>Aucune tâche dans cette phase.</value></data>
+  <data name="PlColElement" xml:space="preserve"><value>Élément</value></data>
+  <data name="PlColDates" xml:space="preserve"><value>Dates prévues / échéance</value></data>
+  <data name="PlColAvancement" xml:space="preserve"><value>Avancement</value></data>
+  <data name="PlColNumero" xml:space="preserve"><value>Numéro</value></data>
+  <data name="PlReplierAria" xml:space="preserve"><value>Replier {0}</value></data>
+  <data name="PlDeplierAria" xml:space="preserve"><value>Déplier {0}</value></data>
+  <data name="PlCritique" xml:space="preserve"><value>Critique</value></data>
+  <data name="PlPhaseStatutAVenir" xml:space="preserve"><value>À venir</value></data>
+  <data name="PlPhaseStatutEnCours" xml:space="preserve"><value>En cours</value></data>
+  <data name="PlPhaseStatutEnValidation" xml:space="preserve"><value>En validation</value></data>
+  <data name="PlPhaseStatutValidee" xml:space="preserve"><value>Validée</value></data>
+  <data name="PlPhaseStatutGelee" xml:space="preserve"><value>Gelée</value></data>
+  <data name="PlKanbanTitre" xml:space="preserve"><value>Tickets par statut</value></data>
+  <data name="PlKanbanVide" xml:space="preserve"><value>Aucun ticket dans ce projet.</value></data>
+  <data name="PlKanbanAide" xml:space="preserve"><value>Glissez une carte vers une colonne autorisée, ou utilisez la liste « Déplacer vers » de la carte au clavier.</value></data>
+  <data name="PlKanbanCompte" xml:space="preserve"><value>{0} ticket(s)</value></data>
+  <data name="PlKanbanRefus" xml:space="preserve"><value>Transition non autorisée : {0} ne peut pas passer à « {1} ».</value></data>
+  <data name="PlDeplacerVers" xml:space="preserve"><value>Déplacer vers...</value></data>
+  <data name="PlDeplacerAria" xml:space="preserve"><value>Déplacer le ticket {0} vers un autre statut</value></data>
+  <data name="PlBloquant" xml:space="preserve"><value>Bloquant</value></data>
+  <data name="PlTransitionOk" xml:space="preserve"><value>Ticket {0} mis à jour.</value></data>
+  <data name="PlMode" xml:space="preserve"><value>Mode d'exécution</value></data>
+  <data name="PlModeExecutionSequentielle" xml:space="preserve"><value>Séquentielle</value></data>
+  <data name="PlModeExecutionParallele" xml:space="preserve"><value>Parallèle</value></data>
+  <data name="PlChargeEstimee" xml:space="preserve"><value>Charge estimée</value></data>
+  <data name="PlResteAFaire" xml:space="preserve"><value>Reste à faire</value></data>
+  <data name="PlTicketsDeLaTache" xml:space="preserve"><value>Tickets de la tâche</value></data>
+  <data name="PlAucunTicket" xml:space="preserve"><value>Aucun ticket.</value></data>
+  <data name="PlTacheParente" xml:space="preserve"><value>Tâche</value></data>
+  <data name="PlSeverite" xml:space="preserve"><value>Sévérité</value></data>
+  <data name="PlSeveriteMineure" xml:space="preserve"><value>Mineure</value></data>
+  <data name="PlSeveriteMajeure" xml:space="preserve"><value>Majeure</value></data>
+  <data name="PlSeveriteCritique" xml:space="preserve"><value>Critique</value></data>
+  <data name="PlSeveriteBloquante" xml:space="preserve"><value>Bloquante</value></data>
+  <data name="PlEstimation" xml:space="preserve"><value>Estimation</value></data>
+  <data name="PlEcheance" xml:space="preserve"><value>Échéance</value></data>
+  <data name="PlCriteres" xml:space="preserve"><value>Critères d'acceptation</value></data>
+  <data name="PlEtapes" xml:space="preserve"><value>Étapes de reproduction</value></data>
+  <data name="PlEnvironnement" xml:space="preserve"><value>Environnement</value></data>
+  <data name="MtErreur" xml:space="preserve"><value>Impossible de charger votre travail</value></data>
+  <data name="MtProchaineTitre" xml:space="preserve"><value>Ma prochaine tâche</value></data>
+  <data name="MtProchaineVide" xml:space="preserve"><value>Aucune tâche prête pour le moment.</value></data>
+  <data name="MtOuvrirPlan" xml:space="preserve"><value>Ouvrir la planification du projet</value></data>
+  <data name="MtTicketsTitre" xml:space="preserve"><value>Mes tickets</value></data>
+  <data name="MtTicketsVide" xml:space="preserve"><value>Aucun ticket ouvert ne vous est assigné.</value></data>
+  <data name="MtOuvrir" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="MtOuvrirTicketAria" xml:space="preserve"><value>Ouvrir la planification pour le ticket {0}</value></data>
+  <data name="FpPlanification" xml:space="preserve"><value>Planification</value></data>
 </root>

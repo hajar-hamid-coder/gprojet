@@ -1,3 +1,4 @@
+using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities.Planification;
 using Gprojet.Backend.Entities.Temps;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +10,11 @@ internal sealed class TicketRepository(GpDbContext db) : RepositoryBase<Ticket>(
     public async Task<IReadOnlyList<Ticket>> ListerAsync(Guid projetId, Guid? tacheId, CancellationToken ct = default) =>
         await Db.Set<Ticket>().AsNoTracking().Where(t => t.ProjetId == projetId && (tacheId == null || t.TacheId == tacheId))
             .OrderBy(t => t.Tache.CodeWbs).ThenBy(t => t.Rang).ThenBy(t => t.Id).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<Ticket>> ListerOuvertsDeLAssigneAsync(Guid agentId, Perimetre perimetre, CancellationToken ct = default) =>
+        await Db.Set<Ticket>().AsNoTracking().DansPerimetre(perimetre)
+            .Where(t => t.AssigneId == agentId && t.Statut.Categorie != CategorieStatut.Termine)
+            .OrderBy(t => t.Numero).ThenBy(t => t.Id).ToListAsync(ct);
 
     public Task<Ticket?> ObtenirAsync(Guid projetId, Guid ticketId, CancellationToken ct = default) =>
         Db.Set<Ticket>().FirstOrDefaultAsync(t => t.Id == ticketId && t.ProjetId == projetId, ct);

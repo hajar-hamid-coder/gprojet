@@ -1,0 +1,140 @@
+@using Gprojet.Backend.Contracts.Planification
+@using Gprojet.Front.Models.Planification
+@inject IStringLocalizer<Textes> T
+
+@* Kanban des tickets par statut. Le dépôt n'est accepté que si le serveur a déclaré la transition permise à l'utilisateur ; sinon il est refusé visuellement et rien n'est envoyé.
+   Alternative clavier : la liste « Déplacer vers » de chaque carte, limitée aux statuts permis. *@
+@if (Plan.Tickets.Count == 0)
+{
+    <div class="empty-state"><i class="fa-solid fa-table-columns" aria-hidden="true"></i><p class="title">@T["PlKanbanVide"]</p></div>
+}
+else
+{
+    @if (_refus is not null)
+    {
+        <p class="message-avertissement" role="alert"><i class="fa-solid fa-ban" aria-hidden="true"></i> @_refus</p>
+    }
+    <p class="kanban-aide">@T["PlKanbanAide"]</p>
+    <div class="kanban" role="group" aria-label="@T["PlKanbanTitre"]">
+        @foreach (var col in Plan.Colonnes())
+        {
+            <section class="kanban-col @ClasseColonne(col)" data-statut="@col.Code" aria-labelledby="kb-@col.Id"
+                     @ondragenter="() => _survol = col.Id" @ondragleave="() => Quitter(col.Id)"
+                     @ondragover="() => { }" @ondragover:preventDefault="PeutDeposer(col)"
+                     @ondrop="() => DeposerAsync(col)" @ondrop:preventDefault>
+                <h3 id="kb-@col.Id" class="kanban-titre">
+                    <span class="status-badge @PlanProjet.ClasseBadge(col.Categorie)">@col.Libelle</span>
+                    <span class="kanban-compte" aria-label="@T["PlKanbanCompte", TicketsDe(col).Count]">@TicketsDe(col).Count</span>
+                </h3>
+                <ul class="kanban-liste">
+                    @foreach (var t in TicketsDe(col))
+                    {
+                        <li @key="t.Id" class="kanban-carte" draggable="true" data-ticket="@t.Numero"
+                            @ondragstart="() => Glisser(t)" @ondragend="Terminer">
+                            <button type="button" class="kanban-numero" @onclick="() => OnOuvrir.InvokeAsync(t)">@t.Numero</button>
+                            <span class="kanban-texte">@t.Titre</span>
+                            <span class="kanban-meta">
+                                <span class="status-badge @ClassePriorite(t.Priorite)">@T["PjPriorite" + t.Priorite]</span>
+                                @if (t.EstBloquant)
+                                {
+                                    <span class="status-badge urgent">@T["PlBloquant"]</span>
+                                }
+                            </span>
+                            @if (Plan.VersPermis(t.StatutId).Count > 0)
+                            {
+                                <label class="kanban-deplacer">
+                                    <span class="sr-only">@T["PlDeplacerAria", t.Numero]</span>
+                                    <select class="form-input" @onchange="e => DeplacerVersAsync(t, e.Value as string)">
+                                        <option value="" selected>@T["PlDeplacerVers"]</option>
+                                        @foreach (var s in Plan.VersPermis(t.StatutId))
+                                        {
+                                            <option value="@s.Id">@s.Libelle</option>
+                                        }
+                                    </select>
+                                </label>
+                            }
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+    </div>
+}
+
+@code {
+    private TicketDto? _glisse;
+    private Guid? _survol;
+    private string? _refus;
+
+    [Parameter, EditorRequired] public PlanProjet Plan { get; set; } = null!;
+
+    /// <summary>Déplacement accepté : le ticket et le statut cible (la page appelle l'API).</summary>
+    [Parameter] public EventCallback<(TicketDto Ticket, Guid StatutVersId)> OnDeplacer { get; set; }
+
+    [Parameter] public EventCallback<TicketDto> OnOuvrir { get; set; }
+
+    private List<TicketDto> TicketsDe(StatutWorkflowDto col) =>
+        [.. Plan.Tickets.Where(t => t.StatutId == col.Id).OrderBy(t => t.Numero, StringComparer.Ordinal)];
+
+    private bool PeutDeposer(StatutWorkflowDto col) => _glisse is { } t && Plan.PeutTransiter(t.StatutId, col.Id);
+
+    private string ClasseColonne(StatutWorkflowDto col) =>
+        _glisse is null || _survol != col.Id || _glisse.StatutId == col.Id ? "" : PeutDeposer(col) ? "autorise" : "refuse";
+
+    private void Glisser(TicketDto t)
+    {
+        _glisse = t;
+        _refus = null;
+    }
+
+    private void Terminer()
+    {
+        _glisse = null;
+        _survol = null;
+    }
+
+    private void Quitter(Guid colId)
+    {
+        if (_survol == colId)
+        {
+            _survol = null;
+        }
+    }
+
+    private async Task DeposerAsync(StatutWorkflowDto col)
+    {
+        var t = _glisse;
+        Terminer();
+        if (t is not null)
+        {
+            await EssayerAsync(t, col);
+        }
+    }
+
+    private Task DeplacerVersAsync(TicketDto t, string? statutId) =>
+        Guid.TryParse(statutId, out var id) && Plan.Statut(id) is { } col ? EssayerAsync(t, col) : Task.CompletedTask;
+
+    private async Task EssayerAsync(TicketDto t, StatutWorkflowDto col)
+    {
+        if (t.StatutId == col.Id)
+        {
+            return;
+        }
+
+        if (!Plan.PeutTransiter(t.StatutId, col.Id))
+        {
+            _refus = T["PlKanbanRefus", t.Numero, col.Libelle];
+            return;
+        }
+
+        _refus = null;
+        await OnDeplacer.InvokeAsync((t, col.Id));
+    }
+
+    private static string ClassePriorite(Gprojet.Backend.Contracts.Projets.PrioriteProjet p) => p switch
+    {
+        Gprojet.Backend.Contracts.Projets.PrioriteProjet.Critique => "urgent",
+        Gprojet.Backend.Contracts.Projets.PrioriteProjet.Haute => "en-attente",
+        _ => "a-faire",
+    };
+}

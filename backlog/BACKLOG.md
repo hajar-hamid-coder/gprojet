@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-29 11:00 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-29 12:31 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ _Mis à jour le 2026-10-29 11:00 par scripts/backlog.py — ne pas modifier à l
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
-| P6 | Planification et ordonnancement | 🔄 EN_COURS | opus | 8/12 |
+| P6 | Planification et ordonnancement | 🔄 EN_COURS | opus | 9/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -440,13 +440,13 @@ _Mis à jour le 2026-10-29 11:00 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : passer un ticket en catégorie TERMINE met à jour l'avancement de la tâche, de la phase et du projet avec les valeurs attendues.
 
 ### P6-T09 · Baselines
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P6-T06
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P6-T06
 
 **Explication** : figer le planning (photo des dates et charges), comparer planifié / baseline / réel, écarts par tâche et par phase.
 **Test de validation** : tests : après glissement, la comparaison montre l'écart exact par tâche ; deux baselines coexistent.
 
 ### P6-T10 · Pages liste, Kanban et fiches
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 10 · **Dépend de** : P6-T08
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 10 · **Dépend de** : P6-T08
 
 **Explication** : vue liste hiérarchique (phase > tâche > ticket), Kanban des tickets par statut avec glisser-déposer respectant les transitions, fiches tâche et ticket, « Ma prochaine tâche » et « Mes tickets ».
 **Test de validation** : tests bUnit : un dépôt vers une colonne non autorisée est refusé visuellement et non envoyé ; « Ma prochaine tâche » affiche la tâche prête la plus prioritaire.

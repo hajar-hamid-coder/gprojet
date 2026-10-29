@@ -1,0 +1,60 @@
+@using Gprojet.Backend.Contracts.Planification
+@using Gprojet.Front.Models.Planification
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@($"{Tache.CodeWbs} - {Tache.Titre}")" OnFermer="OnFermer">
+    <div class="formulaire-corps">
+        <dl class="recap">
+            <dt>@T["PfStatut"]</dt>
+            <dd>@if (Plan.Statut(Tache.StatutId) is { } s) { <span class="status-badge @PlanProjet.ClasseBadge(s.Categorie)">@s.Libelle</span> } else { @("-") }</dd>
+            <dt>@T["PfPriorite"]</dt><dd>@T["PjPriorite" + Tache.Priorite]</dd>
+            <dt>@T["PlMode"]</dt><dd>@T["PlModeExecution" + Tache.ModeExecution]</dd>
+            <dt>@T["NpPeriode"]</dt><dd>@Periode(Tache.DateDebutPrevue, Tache.DateFinPrevue)</dd>
+            <dt>@T["PlChargeEstimee"]</dt><dd>@Heures(Tache.ChargeEstimeeH)</dd>
+            <dt>@T["PlResteAFaire"]</dt><dd>@Heures(Tache.ResteAFaireH)</dd>
+            <dt>@T["PlColAvancement"]</dt><dd>@Tache.AvancementPct.ToString("0.#") %</dd>
+            <dt>@T["PlCritique"]</dt><dd>@T[Tache.EstCritique ? "Oui" : "Non"]</dd>
+            <dt>@T["NpDescription"]</dt><dd>@(string.IsNullOrWhiteSpace(Tache.Description) ? "-" : Tache.Description)</dd>
+        </dl>
+        <h4>@T["PlTicketsDeLaTache"]</h4>
+        @if (Tickets.Count == 0)
+        {
+            <p class="fiche-attente">@T["PlAucunTicket"]</p>
+        }
+        else
+        {
+            <ul class="liste-simple">
+                @foreach (var k in Tickets)
+                {
+                    <li>
+                        <button type="button" class="lien-fiche" @onclick="() => OnOuvrirTicket.InvokeAsync(k)">@k.Numero - @k.Titre</button>
+                        @if (Plan.Statut(k.StatutId) is { } sk)
+                        {
+                            <span class="status-badge @PlanProjet.ClasseBadge(sk.Categorie)">@sk.Libelle</span>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+        <div class="formulaire-actions">
+            <button type="button" class="toolbar-btn" @onclick="() => OnFermer.InvokeAsync()">@T["DialogueFermer"]</button>
+        </div>
+    </div>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public TacheDto Tache { get; set; } = null!;
+
+    [Parameter, EditorRequired] public PlanProjet Plan { get; set; } = null!;
+
+    [Parameter] public EventCallback OnFermer { get; set; }
+
+    [Parameter] public EventCallback<TicketDto> OnOuvrirTicket { get; set; }
+
+    private IReadOnlyList<TicketDto> Tickets => Plan.TicketsDe(Tache.Id);
+
+    private static string Periode(DateOnly? debut, DateOnly? fin) =>
+        debut is null && fin is null ? "-" : $"{debut?.ToString("d") ?? "..."} - {fin?.ToString("d") ?? "..."}";
+
+    private static string Heures(decimal? h) => h is { } v ? $"{v:0.##} h" : "-";
+}

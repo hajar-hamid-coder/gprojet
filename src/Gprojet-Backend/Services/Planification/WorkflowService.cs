@@ -184,6 +184,17 @@ public sealed class WorkflowService(IWorkflowRepository workflows, IProjetReposi
             : DecisionTransition.Non("Transition réservée à d'autres rôles du projet.");
     }
 
+    public async Task<IReadOnlyList<Transition>> ListerTransitionsAutoriseesAsync(Guid projetId, Guid agentId, TypeElementWorkflow type, CancellationToken ct = default)
+    {
+        var jour = horloge.Aujourdhui;
+        var role = (await projets.ListerMembresAsync(projetId, ct)).FirstOrDefault(m => m.AgentId == agentId && m.EstActifLe(jour)) is { } m
+            ? ValeurEnumSql.VersSql(m.RoleProjet)
+            : null;
+        return [.. (await workflows.ListerAsync(ct)).Where(w => w.TypeElement == type && Anomalies(w).Count == 0)
+            .SelectMany(w => w.Transitions).Where(t => t.RolesAutorises.Count == 0 || (role is not null && t.RolesAutorises.Contains(role)))
+            .OrderBy(t => t.Id)];
+    }
+
     private static void ExigerValide(IEnumerable<StatutWorkflow> statuts, string debut)
     {
         var anomalies = Anomalies(statuts);

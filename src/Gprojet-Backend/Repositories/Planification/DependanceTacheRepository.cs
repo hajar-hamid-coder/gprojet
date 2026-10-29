@@ -18,6 +18,10 @@ internal sealed class DependanceTacheRepository(GpDbContext db) : RepositoryBase
         await Db.Set<DependanceTache>().AsNoTracking().Include(d => d.Predecesseur).ThenInclude(t => t.Statut)
             .Where(d => d.SuccesseurId == successeurId).OrderBy(d => d.Predecesseur.CodeWbs).ToListAsync(ct);
 
+    public async Task<IReadOnlyList<DependanceTache>> ListerPredecesseursDeAsync(IReadOnlyCollection<Guid> successeurIds, CancellationToken ct = default) =>
+        await Db.Set<DependanceTache>().AsNoTracking().Include(d => d.Predecesseur).ThenInclude(t => t.Statut)
+            .Where(d => successeurIds.Contains(d.SuccesseurId)).ToListAsync(ct);
+
     public async Task<IReadOnlyList<DerogationOrdre>> ListerDerogationsAsync(Guid tacheId, CancellationToken ct = default) =>
         await Db.Set<DerogationOrdre>().AsNoTracking().Where(d => d.TacheId == tacheId).OrderBy(d => d.DateDerogation).ThenBy(d => d.Id).ToListAsync(ct);
 

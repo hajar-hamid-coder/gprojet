@@ -515,3 +515,12 @@
 - **2026-10-29 12:08** — Hypothèse H-107 créée pour P6-T09 (bloquante : non).
 - **2026-10-29 12:08** — NOTE P6-T09 — exécuteur OK (essai 1) : BaselinesApiTests 1, ComparateurBaselineTests 2, back par groupes vert, front 138; vérificateur à lancer
 - **2026-10-29 12:30** — NOTE P6-T09 — vérificateur OK (essai 1) : Baselines+Comparateur 3, Architecture+AntiFuite 36, front 138
+- **2026-10-29 12:30** — NOTE P6-T09 — commit 82602be
+- **2026-10-29 12:30** — P6-T09 EN_COURS → A_VALIDER — preuve : dotnet test BaselinesApiTests+ComparateurBaselineTests → 3 OK (écart exact B +3 j ouvrés/+24 h après glissement, 2 baselines coexistent), Architecture+AntiFuite 36 OK, front 138 OK; vérificateur OK; commit 82602be
+- **2026-10-29 12:31** — P6-T10 NON_FAIT → EN_COURS
+- **2026-10-29 12:31** — Hypothèse H-108 créée pour P6-T10 (bloquante : non).
+- **2026-10-29 12:31** — NOTE P6-T10 — délégué à executeur-sonnet (essai 1)
+- **2026-10-29 13:31** — NOTE P6-T10 — exécuteur interrompu par limite d'usage (essai 1) ; reprise via SendMessage
+- **2026-10-29 13:33** — Hypothèse H-109 créée pour P6-T10 (bloquante : non).
+- **2026-10-29 13:33** — NOTE P6-T10 — exécuteur OK (essai 2) : bUnit Planification 8, front 146, MoiApiTests 4, Architecture+Unitaires 177, AntiFuite par lots verts; vérificateur à lancer
+- **2026-10-29 14:40** — NOTE P6-T10 — vérificateur OK (essai 1) : front 146, PlanificationTests 8, MoiApiTests 4, Architecture 27, AntiFuite lots OK ; Projet_hors_perimetre plante l'hôte chez le vérificateur y compris sur 82602be (exécuteur : 5/5 verts) → instabilité d'environnement à signaler

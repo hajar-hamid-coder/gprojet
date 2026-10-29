@@ -56,6 +56,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisieStatutDto>, SaisieStatutDtoValidator>();
         services.AddSingleton<IValidator<SaisieTransitionDto>, SaisieTransitionDtoValidator>();
         services.AddScoped<WorkflowOrchestrator>();
+        services.AddScoped<MoiOrchestrator>();
         services.AddSingleton<IValidator<SaisiePhaseDto>, SaisiePhaseDtoValidator>();
         services.AddSingleton<IValidator<DeplacerPhaseDto>, DeplacerPhaseDtoValidator>();
         services.AddSingleton<IValidator<SaisieLivrableDto>, SaisieLivrableDtoValidator>();

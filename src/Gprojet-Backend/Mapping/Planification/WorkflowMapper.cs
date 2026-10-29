@@ -13,6 +13,9 @@ public static partial class WorkflowMapper
     [MapProperty(nameof(Transition.VersionLigne), nameof(TransitionDto.Version))]
     public static partial TransitionDto VersDto(Transition transition);
 
+    public static TransitionAutoriseeDto VersAutorisee(Transition transition, Guid projetId) =>
+        new(transition.Id, projetId, transition.StatutDepuisId, transition.StatutVersId, transition.Libelle);
+
     public static WorkflowDto VersDto(Workflow workflow, IReadOnlyList<string> anomalies) => new(
         workflow.Id,
         workflow.Code,
