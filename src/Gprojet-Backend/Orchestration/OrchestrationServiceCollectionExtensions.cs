@@ -63,6 +63,11 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisieTacheDto>, SaisieTacheDtoValidator>();
         services.AddSingleton<IValidator<DeplacerTacheDto>, DeplacerTacheDtoValidator>();
         services.AddScoped<TacheOrchestrator>();
+        services.AddSingleton<IValidator<SaisieTicketDto>, SaisieTicketDtoValidator>();
+        services.AddSingleton<IValidator<DeplacerTicketDto>, DeplacerTicketDtoValidator>();
+        services.AddSingleton<IValidator<TransiterTicketDto>, TransiterTicketDtoValidator>();
+        services.AddSingleton<IValidator<SaisieLienTicketDto>, SaisieLienTicketDtoValidator>();
+        services.AddScoped<TicketOrchestrator>();
         services.AddSingleton<IValidator<SaisieDependanceDto>, SaisieDependanceDtoValidator>();
         services.AddSingleton<IValidator<DemarrerTacheDto>, DemarrerTacheDtoValidator>();
         services.AddScoped<OrdonnancementOrchestrator>();

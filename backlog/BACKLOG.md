@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-28 13:12 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-29 09:16 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ _Mis à jour le 2026-10-28 13:12 par scripts/backlog.py — ne pas modifier à l
 | P3 | Conteneurisation et intégration continue GitHub Actions | ✅ VALIDEE | sonnet | 5/5 |
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
-| P6 | Planification et ordonnancement | 🔄 EN_COURS | opus | 5/12 |
+| P6 | Planification et ordonnancement | 🔄 EN_COURS | opus | 6/12 |
 | P7 | Coût en temps | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -422,13 +422,13 @@ _Mis à jour le 2026-10-28 13:12 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : A→B→C puis C→A → refus « cycle » ; démarrer B avant A en mode bloquant → refus ; en mode souple sans justification → 400, avec → OK et dérogation enregistrée.
 
 ### P6-T06 · Moteur de chemin critique (CPM)
-> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P6-T05
+> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P6-T05
 
 **Explication** : passes avant et arrière sur jours ouvrés (calendrier, fériés, absences du responsable, capacité), 4 types de liens et délais ; dates prévues, marges totale et libre, `est_critique` ; recalcul en cascade lors d'un glissement + alerte au chef de projet.
 **Test de validation** : tests sur 3 réseaux de référence avec résultats calculés à la main (dont un manuel de gestion de projet) : dates, marges et chemin critique exacts ; glissement de 3 jours d'une tâche critique → date de fin projet +3 jours ouvrés.
 
 ### P6-T07 · Tickets
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P6-T01, P6-T04
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P6-T01, P6-T04
 
 **Explication** : CRUD tickets, numérotation atomique (`prochain_numero_ticket`), types et workflows, rang, liens, tickets bloquants empêchant la clôture de la tâche.
 **Test de validation** : tests : 50 créations parallèles → numéros 1..50 sans trou ni doublon ; clôturer une tâche avec un ticket bloquant ouvert → 409.

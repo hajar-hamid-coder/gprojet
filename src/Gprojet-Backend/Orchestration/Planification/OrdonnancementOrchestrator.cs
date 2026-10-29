@@ -80,6 +80,18 @@ public sealed class OrdonnancementOrchestrator(
         return TacheMapper.VersDto(tache!);
     }
 
+    public async Task<TacheDto> TerminerAsync(Guid projetId, Guid tacheId, CloreTacheDto dto, CancellationToken ct = default)
+    {
+        Tache? tache = null;
+        await EcrireAsync(projetId, async (projet, c) =>
+        {
+            tache = await ObtenirTacheAsync(projetId, tacheId, c);
+            taches.AppliquerVersionAttendue(tache, dto.Version);
+            await service.TerminerAsync(projet, tache, utilisateur.Id, horloge.Maintenant, c);
+        }, ct);
+        return TacheMapper.VersDto(tache!);
+    }
+
     public async Task<IReadOnlyList<DerogationDto>> ListerDerogationsAsync(Guid projetId, Guid tacheId, CancellationToken ct = default)
     {
         await ExigerVisibleAsync(projetId, ct);

@@ -23,4 +23,10 @@ public interface IOrdonnancementService
     /// puis une dérogation par prédécesseur non prêt. FF et DF contraignent la fin du successeur : sans effet au démarrage.
     /// </summary>
     Task DemarrerAsync(Projet projet, Tache tache, string? justification, Guid acteurId, DateTimeOffset maintenant, CancellationToken ct = default);
+
+    /// <summary>
+    /// Termine la tâche : tant qu'un ticket bloquant (marqué bloquant, statut non TERMINE) est ouvert → 409 avec la liste ; sinon passe au premier statut
+    /// TERMINE atteignable de son workflow (transition permise à l'acteur, 422 sinon), pose la date de fin réelle (jour métier de <paramref name="maintenant"/>).
+    /// </summary>
+    Task TerminerAsync(Projet projet, Tache tache, Guid acteurId, DateTimeOffset maintenant, CancellationToken ct = default);
 }

@@ -490,3 +490,11 @@
 - **2026-10-29 08:59** — Hypothèse H-100 créée pour P6-T06 (bloquante : non).
 - **2026-10-29 08:59** — NOTE P6-T06 — exécuteur OK (essai 1) : back 363/363, front 138/138 ; réseau Hillier & Lieberman, 3 réseaux, glissement +3 j ouvrés ; à contrôler : écrasement dates manuelles, xmin changeant, perf
 - **2026-10-29 09:15** — NOTE P6-T06 — vérificateur OK (essai 1) : back 363/363, front 138/138 ; calculs refaits à la main (Reliable Construction fin 44 / 47, réseau 2 fin 10), glissement +3 j ouvrés ; dates manuelles T04 écrasées (à signaler au bilan)
+- **2026-10-29 09:15** — NOTE P6-T06 — commit 98340d1
+- **2026-10-29 09:16** — P6-T06 EN_COURS → A_VALIDER — preuve : dotnet test -> backend 363/363 (MoteurCpmTests 7/7 : Reliable Construction fin 44, chemin A-B-C-E-F-J-L-N, marges D4 G4 H4 I2 K1 M4, C+3 -> fin 47; réseaux FD/DD/FF/DF et calendrier; PlanningApiTests : glissement de 3 jours -> fin projet +3 jours ouvrés, 1 événement), front 138/138; calculs refaits à la main par le vérificateur; commit 98340d1
+- **2026-10-29 09:16** — P6-T07 NON_FAIT → EN_COURS
+- **2026-10-29 09:16** — Hypothèse H-101 créée pour P6-T07 (bloquante : non).
+- **2026-10-29 09:16** — NOTE P6-T07 — délégué à executeur-sonnet (essai 1)
+- **2026-10-29 09:54** — Hypothèse H-102 créée pour P6-T07 (bloquante : non).
+- **2026-10-29 09:54** — NOTE P6-T07 — exécuteur OK (essai 1) : back 366/366, front 138/138 ; à contrôler : définition du ticket bloquant, seed workflow (H-090), FF/DF à la clôture
+- **2026-10-29 10:13** — NOTE P6-T07 — vérificateur OK (essai 1) : back 366/366, front 138/138 ; mineur : UPDATE brut du compteur sans modifie_le/modifie_par ni xmin rafraîchi

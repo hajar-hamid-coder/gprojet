@@ -1,0 +1,49 @@
+using Gprojet.Backend.Entities.Planification;
+
+namespace Gprojet.Backend.Repositories.Planification;
+
+/// <summary>Repository de l'agrégat Ticket (le ticket et ses liens). Le périmètre du projet est contrôlé en amont.</summary>
+public interface ITicketRepository
+{
+    /// <summary>Tickets du projet (ceux de <paramref name="tacheId"/> si fourni), par tâche puis rang (lecture seule).</summary>
+    Task<IReadOnlyList<Ticket>> ListerAsync(Guid projetId, Guid? tacheId, CancellationToken ct = default);
+
+    Task<Ticket?> ObtenirAsync(Guid projetId, Guid ticketId, CancellationToken ct = default);
+
+    /// <summary>Tickets de la tâche suivis, par rang : servent à renuméroter.</summary>
+    Task<List<Ticket>> ListerSuivisDeLaTacheAsync(Guid tacheId, CancellationToken ct = default);
+
+    /// <summary>
+    /// Numéro suivant du projet, obtenu par <c>UPDATE … SET prochain_numero_ticket = prochain_numero_ticket + 1 RETURNING</c> : atomique,
+    /// jamais réutilisé. Doit être appelé dans la transaction du cas d'usage.
+    /// </summary>
+    Task<int> ProchainNumeroAsync(Guid projetId, CancellationToken ct = default);
+
+    Task<TypeTicket?> ObtenirTypeAsync(Guid typeTicketId, CancellationToken ct = default);
+
+    /// <summary>Statut initial du workflow, ou null s'il n'en a pas.</summary>
+    Task<Guid?> StatutInitialIdAsync(Guid workflowId, CancellationToken ct = default);
+
+    /// <summary>Vrai si du temps a été saisi sur le ticket.</summary>
+    Task<bool> ATempsSaisiAsync(Guid ticketId, CancellationToken ct = default);
+
+    /// <summary>Tickets de la tâche marqués bloquants et dont le statut n'est pas de catégorie TERMINE, par numéro (lecture seule).</summary>
+    Task<IReadOnlyList<Ticket>> ListerBloquantsOuvertsAsync(Guid tacheId, CancellationToken ct = default);
+
+    /// <summary>Liens dont le ticket est la source ou la cible (lecture seule).</summary>
+    Task<IReadOnlyList<LienTicket>> ListerLiensAsync(Guid ticketId, CancellationToken ct = default);
+
+    Task<LienTicket?> ObtenirLienAsync(Guid ticketId, Guid lienId, CancellationToken ct = default);
+
+    Task<bool> LienExisteAsync(Guid sourceId, Guid cibleId, TypeLienTicket type, CancellationToken ct = default);
+
+    void Ajouter(Ticket ticket);
+
+    void Supprimer(Ticket ticket);
+
+    void AjouterLien(LienTicket lien);
+
+    void SupprimerLien(LienTicket lien);
+
+    void AppliquerVersionAttendue(Ticket ticket, uint version);
+}

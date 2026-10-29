@@ -9,6 +9,7 @@ namespace Gprojet.Backend.Services.Planification;
 public sealed class OrdonnancementService(
     IDependanceTacheRepository dependances,
     ITacheRepository taches,
+    ITicketRepository tickets,
     IWorkflowRepository workflows,
     IWorkflowService workflowService,
     ISuiviProjetService suivi,
@@ -88,6 +89,38 @@ public sealed class OrdonnancementService(
 
         tache.StatutId = cible.Id;
         tache.DateDebutReelle ??= jour;
+    }
+
+    public async Task TerminerAsync(Projet projet, Tache tache, Guid acteurId, DateTimeOffset maintenant, CancellationToken ct = default)
+    {
+        var jour = horloge.DateDe(maintenant);
+        await suivi.ExigerEcritureTachesAsync(projet, acteurId, jour, ct);
+        var actuel = await workflows.GetStatutAsync(tache.StatutId, ct)
+            ?? throw new RegleMetierException("Statut de la tâche inconnu.");
+        if (actuel.Categorie == CategorieStatut.Termine)
+        {
+            throw new RegleMetierException("La tâche est déjà terminée.");
+        }
+
+        var bloquants = await tickets.ListerBloquantsOuvertsAsync(tache.Id, ct);
+        if (bloquants.Count > 0)
+        {
+            throw new ConflitException($"Clôture refusée : ticket(s) bloquant(s) encore ouvert(s) : {string.Join(", ", bloquants.Select(t => $"{t.Numero} « {t.Titre} »"))}.");
+        }
+
+        var workflow = (await workflows.GetDetailAsync(actuel.WorkflowId, ct))!;
+        var cible = workflow.Transitions.Where(t => t.StatutDepuisId == actuel.Id)
+            .Join(workflow.StatutWorkflows.Where(s => s.Categorie == CategorieStatut.Termine), t => t.StatutVersId, s => s.Id, (_, s) => s)
+            .OrderBy(s => s.Ordre).FirstOrDefault()
+            ?? throw new RegleMetierException($"Le workflow de la tâche ne permet pas de la terminer depuis le statut « {actuel.Libelle} ».");
+        var decision = await workflowService.PeutTransiterAsync(projet.Id, actuel.Id, cible.Id, acteurId, ct);
+        if (!decision.Autorise)
+        {
+            throw new RegleMetierException(decision.Motif!);
+        }
+
+        tache.StatutId = cible.Id;
+        tache.DateFinReelle = jour;
     }
 
     /// <summary>FD : prédécesseur terminé ; DD : prédécesseur démarré ; FF / DF portent sur la fin du successeur (contrôle à la clôture).</summary>

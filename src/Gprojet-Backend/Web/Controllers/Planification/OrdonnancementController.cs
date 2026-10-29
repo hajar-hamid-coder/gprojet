@@ -38,6 +38,11 @@ public sealed class OrdonnancementController(OrdonnancementOrchestrator orchestr
     public async Task<ActionResult<TacheDto>> Demarrer(Guid projetId, Guid tacheId, DemarrerTacheDto dto, CancellationToken ct) =>
         Ok(await orchestrateur.DemarrerAsync(projetId, tacheId, dto, ct));
 
+    /// <summary>Clôture : 409 tant qu'un ticket bloquant est ouvert, 422 si le workflow ou les droits de transition l'interdisent.</summary>
+    [HttpPost("taches/{tacheId:guid}/cloture")]
+    public async Task<ActionResult<TacheDto>> Terminer(Guid projetId, Guid tacheId, CloreTacheDto dto, CancellationToken ct) =>
+        Ok(await orchestrateur.TerminerAsync(projetId, tacheId, dto, ct));
+
     [HttpGet("taches/{tacheId:guid}/derogations")]
     public async Task<ActionResult<IReadOnlyList<DerogationDto>>> ListerDerogations(Guid projetId, Guid tacheId, CancellationToken ct) =>
         Ok(await orchestrateur.ListerDerogationsAsync(projetId, tacheId, ct));
