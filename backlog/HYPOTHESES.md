@@ -823,3 +823,17 @@
 **Hypothèse retenue par défaut** : Catégorie par défaut = code DEVELOPPEMENT (422 si absente/inactive et aucune fournie) ; saisie rattachée au jour de début, un chronomètre > 24 h donne 422 à l'arrêt et reste actif (plafonnement/annulation à décider) ; refus d'arrêt = 422 et chronomètre conservé ; second démarrage réutilise la ligne chronomètre (index unique partiel) ; 61 tables (CLAUDE.md dit encore 60)
 **Impact si l'hypothèse est fausse** : Ajouter plafonnement ou annulation ; mise à jour de CLAUDE.md par l'utilisateur
 **Réponse utilisateur** : _en attente_
+
+### H-118 · P7-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 16:08
+**Question** : Qui valide, comment verrouille-t-on une période et que consolide le chef de division ?
+**Hypothèse retenue par défaut** : Valideur = chef de l'entité de rattachement de l'agent à la date du lundi de la semaine (org.rattachement historisé, chef d'entité de type service) ou son délégataire actif à la date de l'action (org.delegation, droit de validation des temps), figé dans valideur_id à la soumission ; SOUMISE→VALIDEE|REJETEE (motif obligatoire, 400) ; REJETEE modifiable puis resoumise ; verrouillage de période = passage en VERROUILLEE de toutes les feuilles VALIDEE dont la semaine est dans [début, fin] par le chef de division/directeur du périmètre, irréversible côté API ; consolidation = lecture agrégée (heures par agent/service/projet/catégorie) des feuilles VALIDEE/VERROUILLEE du périmètre du chef de division ; un agent ne valide jamais sa propre feuille ; feuille vide non soumissible
+**Impact si l'hypothèse est fausse** : Règles d'habilitation, déverrouillage et contenu de la consolidation à confirmer
+**Réponse utilisateur** : _en attente_
+
+### H-119 · P7-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 16:28
+**Question** : Détails du circuit de validation : ancêtres, semaines charnières, périodes, traçabilité ?
+**Hypothèse retenue par défaut** : Un chef au-dessus (division/direction) ou un délégataire peut aussi valider (sémantique DroitsService.PeutAsync Valider) ; semaine d'une mutation = rattachement couvrant le lundi ; verrouillage = semaines entièrement comprises dans la période, irréversible, sans verrou advisory par feuille (xmin protège) ; valideur_id = attendu à la soumission, acteur réel dans modifie_par/historique ; consolidation affiche les projets des saisies d'agents du périmètre ; motif de rejet effacé à la validation ; décision = 204 sans corps ; pas de pagination
+**Impact si l'hypothèse est fausse** : Restreindre aux seuls chef de service+délégataire, inclure les semaines partielles, ajouter un déverrouillage ou une pagination si besoin
+**Réponse utilisateur** : _en attente_

@@ -14,6 +14,11 @@ public sealed class FeuillesTempsController(FeuilleTempsOrchestrator orchestrate
     public async Task<ActionResult<FeuilleTempsDto>> Obtenir(DateOnly semaine, CancellationToken ct) =>
         Ok(await orchestrateur.ObtenirAsync(semaine, ct));
 
+    /// <summary>Soumet la feuille de la semaine contenant <paramref name="semaine"/> à son valideur.</summary>
+    [HttpPost("feuilles/{semaine}/soumission")]
+    public async Task<ActionResult<FeuilleTempsDto>> Soumettre(DateOnly semaine, CancellationToken ct) =>
+        Ok(await orchestrateur.SoumettreAsync(semaine, ct));
+
     [HttpPost("saisies")]
     public async Task<ActionResult<SaisieTempsDto>> Creer(SaisirTempsDto dto, CancellationToken ct)
     {

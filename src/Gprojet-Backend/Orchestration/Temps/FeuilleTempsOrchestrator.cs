@@ -17,8 +17,10 @@ namespace Gprojet.Backend.Orchestration.Temps;
 public sealed class FeuilleTempsOrchestrator(
     IFeuilleTempsRepository feuilles,
     ISaisieTempsService service,
+    IValidationTempsService validation,
     IPerimetreCourant perimetre,
     ICurrentUser utilisateur,
+    IHorloge horloge,
     IUnitOfWork unite,
     IValidator<SaisirTempsDto> validateur)
 {
@@ -27,6 +29,18 @@ public sealed class FeuilleTempsOrchestrator(
         var semaine = SemaineTemps.LundiDe(jour);
         var feuille = await feuilles.ObtenirAvecSaisiesAsync(utilisateur.Id, semaine, ct);
         return feuille is null ? FeuilleTempsMapper.Vide(semaine) : FeuilleTempsMapper.VersDto(feuille);
+    }
+
+    /// <summary>Soumet la feuille de la semaine contenant <paramref name="jour"/> (sous le verrou de la feuille, comme les saisies).</summary>
+    public async Task<FeuilleTempsDto> SoumettreAsync(DateOnly jour, CancellationToken ct = default)
+    {
+        var semaine = SemaineTemps.LundiDe(jour);
+        await unite.ExecuterDansTransactionAsync(async c =>
+        {
+            await validation.SoumettreAsync(await feuilles.VerrouillerAsync(utilisateur.Id, semaine, c), horloge.Maintenant, c);
+            await unite.CommitAsync(c);
+        }, ct);
+        return await ObtenirAsync(semaine, ct);
     }
 
     public async Task<SaisieTempsDto> CreerAsync(SaisirTempsDto dto, CancellationToken ct = default)

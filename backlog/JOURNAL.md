@@ -564,3 +564,11 @@
 - **2026-10-29 16:05** — Hypothèse H-117 créée pour P7-T03 (bloquante : non).
 - **2026-10-29 16:05** — NOTE P7-T03 — exécuteur OK (essai 1) : lot ciblé 203, complémentaire 13 ; nouvelle table temps.chronometre (61 tables) ; vérificateur à lancer
 - **2026-10-29 16:08** — NOTE P7-T03 — vérificateur OK (essai 1) : Chronomètre+Saisies+Référentiel+Arrondi 26, Architecture+Unitaires+Documentation 187
+- **2026-10-29 16:08** — NOTE P7-T03 — commit 12c5959
+- **2026-10-29 16:08** — P7-T03 EN_COURS → A_VALIDER — preuve : dotnet test → Chronomètre+Saisies+Référentiel+Arrondi 26 (09:00→10:08 = 1,25 h ; second démarrage arrête le premier), Architecture+Unitaires+Documentation 187 (schéma EF = 01-schema.sql, 61 tables); vérificateur OK; commit 12c5959
+- **2026-10-29 16:08** — P7-T04 NON_FAIT → EN_COURS
+- **2026-10-29 16:08** — Hypothèse H-118 créée pour P7-T04 (bloquante : non).
+- **2026-10-29 16:08** — NOTE P7-T04 — délégué à executeur-opus (essai 1)
+- **2026-10-29 16:28** — Hypothèse H-119 créée pour P7-T04 (bloquante : non).
+- **2026-10-29 16:28** — NOTE P7-T04 — exécuteur OK (essai 1) : ciblé 11, lot élargi 224 ; vérificateur à lancer
+- **2026-10-29 16:34** — NOTE P7-T04 — vérificateur OK (essai 1) : ValidationTemps+Chronometre 11, lot élargi 224

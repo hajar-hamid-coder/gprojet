@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-29 15:56 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-29 16:08 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ _Mis à jour le 2026-10-29 15:56 par scripts/backlog.py — ne pas modifier à l
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
-| P7 | Coût en temps | 🔄 EN_COURS | sonnet | 2/8 |
+| P7 | Coût en temps | 🔄 EN_COURS | sonnet | 3/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
@@ -483,13 +483,13 @@ _Mis à jour le 2026-10-29 15:56 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests pour chaque règle (cas nominal + refus) ; saisie hors projet acceptée sans tâche.
 
 ### P7-T03 · Chronomètre
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P7-T02
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P7-T02
 
 **Explication** : démarrer / arrêter un chronomètre depuis un ticket (un seul actif par agent), conversion en saisie arrondie au quart d'heure.
 **Test de validation** : tests : 1 h 08 → 1,25 h ; second chronomètre → arrêt automatique du premier.
 
 ### P7-T04 · Circuit de validation des temps
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : P7-T02
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : P7-T02
 
 **Explication** : soumettre, valider / rejeter (motif) par le chef du service de rattachement **à la date de la semaine** (historique des rattachements, délégations), verrouillage de période, consolidation par le chef de division.
 **Test de validation** : tests : agent muté en cours de mois → la semaine antérieure est validée par l'ancien chef ; rejet sans motif → 400 ; période verrouillée → modification refusée.

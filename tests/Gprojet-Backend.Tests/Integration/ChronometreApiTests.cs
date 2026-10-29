@@ -213,4 +213,28 @@ public sealed class ChronometreApiTests(PgTestFixture pg) : IAsyncLifetime
         (await a1.GetFromJsonAsync<ChronometreDto>(Chrono))!.TicketId.Should().Be(ticket);
         (await ScalarAsync($"SELECT count(*) FROM temps.saisie_temps WHERE agent_id = '{Id("a1")}'")).Should().Be("0");
     }
+
+    [Fact]
+    public async Task Arret_refuse_quand_la_periode_est_verrouillee_par_le_circuit_de_validation()
+    {
+        await using var f = Fabrique();
+        var (_, ticket, _) = await ProjetAsync(f);
+        var a1 = Client(f, "a1");
+        var lundi = Mardi.AddDays(-1);
+        var categorie = Guid.CreateVersion7();
+        await Executer($"INSERT INTO temps.categorie_activite (id, code, libelle, est_projet) VALUES ('{categorie}', 'H{_sfx}', 'Hors projet', false)");
+        (await a1.PostAsJsonAsync("/api/temps/saisies", new SaisirTempsDto(lundi, 2m, categorie, null, null, null, 0))).StatusCode.Should().Be(HttpStatusCode.Created);
+        var soumise = await a1.PostAsync($"/api/temps/feuilles/{lundi:yyyy-MM-dd}/soumission", null);
+        var feuille = (await soumise.Content.ReadFromJsonAsync<FeuilleTempsDto>())!.Id!.Value;
+        (await Client(f, "chefS").PostAsJsonAsync($"/api/temps/validations/{feuille}/decision", new DeciderFeuilleTempsDto(true))).StatusCode.Should().Be(HttpStatusCode.NoContent);
+        (await Client(f, "chefV").PostAsJsonAsync("/api/temps/verrouillages", new VerrouillerPeriodeDto(lundi, lundi.AddDays(6)))).StatusCode.Should().Be(HttpStatusCode.OK);
+        (await ScalarAsync($"SELECT statut FROM temps.feuille_temps WHERE id = '{feuille}'")).Should().Be("VERROUILLEE");
+
+        A(9, 0);
+        await DemarrerOkAsync(a1, ticket);
+        A(10, 0);
+        (await a1.PostAsync(Chrono + "/arreter", null)).StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity);
+        (await a1.GetFromJsonAsync<ChronometreDto>(Chrono))!.TicketId.Should().Be(ticket);
+        (await ScalarAsync($"SELECT count(*) FROM temps.saisie_temps WHERE agent_id = '{Id("a1")}' AND source = 'CHRONO'")).Should().Be("0");
+    }
 }

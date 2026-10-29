@@ -43,6 +43,9 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<FeuilleTempsOrchestrator>();
         services.AddSingleton<IValidator<DemarrerChronometreDto>, DemarrerChronometreDtoValidator>();
         services.AddScoped<ChronometreOrchestrator>();
+        services.AddSingleton<IValidator<DeciderFeuilleTempsDto>, DeciderFeuilleTempsDtoValidator>();
+        services.AddSingleton<IValidator<VerrouillerPeriodeDto>, VerrouillerPeriodeDtoValidator>();
+        services.AddScoped<ValidationTempsOrchestrator>();
         services.AddSingleton<IValidator<CreerTypeProjetDto>, CreerTypeProjetDtoValidator>();
         services.AddSingleton<IValidator<ModifierTypeProjetDto>, ModifierTypeProjetDtoValidator>();
         services.AddSingleton<IValidator<DefinirModelePhaseDto>, DefinirModelePhaseDtoValidator>();

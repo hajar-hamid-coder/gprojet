@@ -1,4 +1,5 @@
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Entities.Organisation;
 using Gprojet.Backend.Entities.Planification;
 using Gprojet.Backend.Entities.Projets;
 using Gprojet.Backend.Entities.Temps;
@@ -51,6 +52,90 @@ internal sealed class FeuilleTempsRepository(GpDbContext db) : RepositoryBase<Fe
     public async Task<bool> EstMembreAsync(Guid projetId, Guid agentId, DateOnly jour, CancellationToken ct = default) =>
         await Db.Set<MembreProjet>().AnyAsync(m => m.ProjetId == projetId && m.AgentId == agentId
             && (m.DateDebut == null || m.DateDebut <= jour) && (m.DateFin == null || m.DateFin >= jour), ct);
+
+    public Task<FeuilleTemps?> ObtenirAvecSaisiesAsync(Guid feuilleId, CancellationToken ct = default) =>
+        Db.Set<FeuilleTemps>().AsNoTracking()
+            .Include(f => f.SaisieTemps.OrderBy(s => s.DateSaisie).ThenBy(s => s.Id))
+            .FirstOrDefaultAsync(f => f.Id == feuilleId, ct);
+
+    public async Task<FeuilleTemps?> VerrouillerParIdAsync(Guid feuilleId, CancellationToken ct = default)
+    {
+        var cle = await Db.Set<FeuilleTemps>().AsNoTracking().Where(f => f.Id == feuilleId)
+            .Select(f => new { f.AgentId, f.SemaineDebut }).FirstOrDefaultAsync(ct);
+        return cle is null ? null : await VerrouillerAsync(cle.AgentId, cle.SemaineDebut, ct);
+    }
+
+    public Task<bool> ASaisieAsync(Guid feuilleId, CancellationToken ct = default) =>
+        Db.Set<SaisieTemps>().AnyAsync(s => s.FeuilleId == feuilleId, ct);
+
+    public Task<EntiteOrganisationnelle?> ObtenirEntiteDeRattachementAsync(Guid agentId, DateOnly semaine, CancellationToken ct = default)
+    {
+        var dimanche = semaine.AddDays(6);
+        return Db.Set<Rattachement>().AsNoTracking()
+            .Where(r => r.AgentId == agentId && r.DateDebut <= dimanche && (r.DateFin == null || r.DateFin >= semaine))
+            .OrderBy(r => r.DateDebut).Select(r => r.Entite).FirstOrDefaultAsync(ct);
+    }
+
+    public async Task<IReadOnlyList<FeuilleAValider>> ListerAValiderAsync(IReadOnlyList<string> chemins, Guid sauf, CancellationToken ct = default) =>
+        await (from fe in FeuillesSous(chemins)
+               join f in Db.Set<FeuilleTemps>() on fe.FeuilleId equals f.Id
+               where f.Statut == StatutFeuilleTemps.Soumise && f.AgentId != sauf
+               orderby f.SemaineDebut, f.Agent.Nom, f.Agent.Prenom, f.Id
+               select new FeuilleAValider(f.Id, f.AgentId, f.Agent.Nom + " " + f.Agent.Prenom, f.SemaineDebut, f.DateSoumission, f.ValideurId,
+                   f.SaisieTemps.Sum(s => s.DureeH)))
+            .AsNoTracking().ToListAsync(ct);
+
+    public async Task<IReadOnlyList<FeuilleTemps>> ListerValideesAsync(IReadOnlyList<string> chemins, DateOnly premierLundi, DateOnly dernierLundi, CancellationToken ct = default) =>
+        await (from fe in FeuillesSous(chemins)
+               join f in Db.Set<FeuilleTemps>() on fe.FeuilleId equals f.Id
+               where f.Statut == StatutFeuilleTemps.Validee && f.SemaineDebut >= premierLundi && f.SemaineDebut <= dernierLundi
+               select f)
+            .ToListAsync(ct);
+
+    public async Task<IReadOnlyList<LigneConsolidationTemps>> ConsoliderAsync(IReadOnlyList<string> chemins, DateOnly debut, DateOnly fin, CancellationToken ct = default) =>
+        await (from fe in FeuillesSous(chemins)
+               join s in Db.Set<SaisieTemps>() on fe.FeuilleId equals s.FeuilleId
+               join e in Db.Set<EntiteOrganisationnelle>() on fe.EntiteId equals e.Id
+               where (s.Feuille.Statut == StatutFeuilleTemps.Validee || s.Feuille.Statut == StatutFeuilleTemps.Verrouillee)
+                     && s.DateSaisie >= debut && s.DateSaisie <= fin
+               group s.DureeH by new
+               {
+                   s.AgentId,
+                   s.Agent.Nom,
+                   s.Agent.Prenom,
+                   EntiteId = e.Id,
+                   e.Libelle,
+                   s.ProjetId,
+                   ProjetCode = s.Projet!.Code,
+                   s.CategorieId,
+                   CategorieLibelle = s.Categorie.Libelle,
+               } into g
+               orderby g.Key.Libelle, g.Key.Nom, g.Key.Prenom, g.Key.AgentId, g.Key.ProjetCode, g.Key.CategorieLibelle
+               select new LigneConsolidationTemps(g.Key.AgentId, g.Key.Nom + " " + g.Key.Prenom, g.Key.EntiteId, g.Key.Libelle,
+                   g.Key.ProjetId, g.Key.ProjetCode, g.Key.CategorieId, g.Key.CategorieLibelle, g.Sum()))
+            .AsNoTracking().ToListAsync(ct);
+
+    /// <summary>
+    /// Feuilles dont l'entité de rattachement de la semaine (même règle que <see cref="ObtenirEntiteDeRattachementAsync"/>) est sous un des
+    /// chemins. SQL pour le LATERAL et « &lt;@ ANY », composé ensuite en LINQ.
+    /// </summary>
+    private IQueryable<FeuilleEntite> FeuillesSous(IReadOnlyList<string> chemins)
+    {
+        var racines = chemins.ToArray();
+        return Db.Database.SqlQuery<FeuilleEntite>($"""
+            SELECT f.id AS "FeuilleId", ra.entite_id AS "EntiteId"
+            FROM temps.feuille_temps f
+            CROSS JOIN LATERAL (
+                SELECT r.entite_id, e.chemin
+                FROM org.rattachement r
+                JOIN org.entite_organisationnelle e ON e.id = r.entite_id AND NOT e.est_supprime
+                WHERE r.agent_id = f.agent_id AND NOT r.est_supprime
+                  AND r.date_debut <= f.semaine_debut + 6 AND (r.date_fin IS NULL OR r.date_fin >= f.semaine_debut)
+                ORDER BY r.date_debut
+                LIMIT 1) ra
+            WHERE NOT f.est_supprime AND ra.chemin <@ ANY ({racines}::ltree[])
+            """);
+    }
 
     public void AjouterSaisie(SaisieTemps saisie) => Db.Set<SaisieTemps>().Add(saisie);
 
