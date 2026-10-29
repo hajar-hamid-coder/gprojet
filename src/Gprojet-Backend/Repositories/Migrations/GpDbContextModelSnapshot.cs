@@ -5785,6 +5785,82 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.ToTable("type_projet", "projet");
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Temps.AlerteCharge", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<Guid>("ElementId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("element_id");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("TypeElement")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("type_element");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("alerte_charge_pkey");
+
+                    b.HasIndex(new[] { "ProjetId" }, "ix_alerte_charge_projet")
+                        .HasDatabaseName("ix_alerte_charge_projet");
+
+                    b.HasIndex(new[] { "TypeElement", "ElementId" }, "ux_alerte_charge_element")
+                        .IsUnique()
+                        .HasDatabaseName("ux_alerte_charge_element")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("alerte_charge", "temps", t =>
+                        {
+                            t.HasCheckConstraint("alerte_charge_type_element_check", "type_element IN ('PROJET','PHASE','TACHE')");
+                        });
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Temps.CategorieActivite", b =>
                 {
                     b.Property<Guid>("Id")
@@ -7215,6 +7291,18 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Navigation("EntitePorteuse");
 
                     b.Navigation("TypeProjet");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Temps.AlerteCharge", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("alerte_charge_projet_id_fkey");
+
+                    b.Navigation("Projet");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Temps.Chronometre", b =>

@@ -807,6 +807,24 @@ CREATE INDEX ix_chronometre_tache         ON temps.chronometre (tache_id);
 CREATE INDEX ix_chronometre_projet        ON temps.chronometre (projet_id);
 CREATE INDEX ix_chronometre_categorie     ON temps.chronometre (categorie_id);
 
+-- Trace des alertes de charge consommée (H-120) : une ligne tant que l'élément reste au-delà du seuil ; supprimée logiquement
+-- quand il repasse en dessous, ce qui réarme l'alerte (une alerte par franchissement, pas une par exécution du job).
+CREATE TABLE temps.alerte_charge (
+    id              uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id       uuid NOT NULL REFERENCES projet.projet(id) ON DELETE RESTRICT,
+    type_element    varchar(10) NOT NULL CHECK (type_element IN ('PROJET','PHASE','TACHE')),
+    element_id      uuid NOT NULL,              -- projet, phase ou tâche selon type_element (polymorphe, sans FK)
+    cree_le         timestamptz NOT NULL DEFAULT now(),
+    cree_par        uuid,
+    modifie_le      timestamptz,
+    modifie_par     uuid,
+    est_supprime    boolean NOT NULL DEFAULT false,
+    supprime_le     timestamptz,
+    supprime_par    uuid
+);
+CREATE UNIQUE INDEX ux_alerte_charge_element ON temps.alerte_charge (type_element, element_id) WHERE NOT est_supprime;
+CREATE INDEX ix_alerte_charge_projet         ON temps.alerte_charge (projet_id);
+
 -- =============================================================================
 -- SCHÉMA commun — Transverse (polymorphe), paramètres, journal d'audit
 -- =============================================================================

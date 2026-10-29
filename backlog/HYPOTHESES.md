@@ -837,3 +837,17 @@
 **Hypothèse retenue par défaut** : Un chef au-dessus (division/direction) ou un délégataire peut aussi valider (sémantique DroitsService.PeutAsync Valider) ; semaine d'une mutation = rattachement couvrant le lundi ; verrouillage = semaines entièrement comprises dans la période, irréversible, sans verrou advisory par feuille (xmin protège) ; valideur_id = attendu à la soumission, acteur réel dans modifie_par/historique ; consolidation affiche les projets des saisies d'agents du périmètre ; motif de rejet effacé à la validation ; décision = 204 sans corps ; pas de pagination
 **Impact si l'hypothèse est fausse** : Restreindre aux seuls chef de service+délégataire, inclure les semaines partielles, ajouter un déverrouillage ou une pagination si besoin
 **Réponse utilisateur** : _en attente_
+
+### H-120 · P7-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 16:34
+**Question** : Formules : consommé, jour-homme, seuil d'alerte, reprévision de fin ?
+**Hypothèse retenue par défaut** : Consommé = somme des saisies des feuilles VALIDEE+VERROUILLEE (projet/tâche/ticket) converties en jours-homme via temps.heures_par_jour ; estimé = charge estimée (heures) /heures_par_jour ; écart jours = consommé − estimé, % = consommé/estimé ; alerte quand consommé/estimé ≥ seuil (paramètre temps.seuil_alerte_consommation_pct, défaut 80, ajouté au seed) une seule fois par franchissement (pas de doublon), notification via le mécanisme d'alertes existant (P5-T10, Quartz) ; reprévision = date de fin projet recalculée par vélocité = consommé/avancement : reste_prévu = reste_à_faire / vélocité_réelle où vélocité = jours-homme d'avancement obtenus par jour ouvré écoulé depuis le début ; formule documentée dans le code et le test
+**Impact si l'hypothèse est fausse** : Formule de reprévision et seuil par défaut modifiables ; tâches sans estimation exclues du %
+**Réponse utilisateur** : _en attente_
+
+### H-121 · P7-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 16:56
+**Question** : Déduplication des alertes de charge, périmètre du calcul et planification du job ?
+**Hypothèse retenue par défaut** : Nouvelle table temps.alerte_charge (type_element, element_id, active tant que le seuil est dépassé, supprimée logiquement au retour sous le seuil) pour une alerte par franchissement (62 tables) ; seuil = alerte.seuil_charge_consommee_pct (défaut 80) lu via le repository ; estimé/reste = tâches (phase/projet = somme), consommé projet inclut saisies sans tâche ; job quotidien 07:30 Africa/Casablanca (Jobs:HeureAlerteCharge) sur projets EN_COURS (N requêtes) ; reprévision: vélocité = réalisé/jours ouvrés écoulés, fin = aujourd'hui + reste/vélocité jours ouvrés, null si données insuffisantes ; destinataires : chef de projet + chef de l'entité détentrice, notification branchée en P9
+**Impact si l'hypothèse est fausse** : Optimisation du job en gros volume, branchement notification (P9), formule de reprévision modifiable ; CLAUDE.md dit encore 60 tables (62 maintenant)
+**Réponse utilisateur** : _en attente_

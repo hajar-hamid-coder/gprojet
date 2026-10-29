@@ -572,3 +572,11 @@
 - **2026-10-29 16:28** — Hypothèse H-119 créée pour P7-T04 (bloquante : non).
 - **2026-10-29 16:28** — NOTE P7-T04 — exécuteur OK (essai 1) : ciblé 11, lot élargi 224 ; vérificateur à lancer
 - **2026-10-29 16:34** — NOTE P7-T04 — vérificateur OK (essai 1) : ValidationTemps+Chronometre 11, lot élargi 224
+- **2026-10-29 16:34** — NOTE P7-T04 — commit 4abe9ab
+- **2026-10-29 16:34** — P7-T04 EN_COURS → A_VALIDER — preuve : dotnet test → ValidationTemps+Chronometre 11 (mutation : ancien chef valide la semaine antérieure ; rejet sans motif 400 ; période verrouillée → modification 422 ; consolidation exacte), lot élargi 224; vérificateur OK; commit 4abe9ab
+- **2026-10-29 16:34** — P7-T05 NON_FAIT → EN_COURS
+- **2026-10-29 16:34** — Hypothèse H-120 créée pour P7-T05 (bloquante : non).
+- **2026-10-29 16:34** — NOTE P7-T05 — délégué à executeur-sonnet (essai 1)
+- **2026-10-29 16:56** — Hypothèse H-121 créée pour P7-T05 (bloquante : non).
+- **2026-10-29 16:56** — NOTE P7-T05 — exécuteur OK (essai 1) : Synthèse+Alerte+couverture 20, Projet_hors_perimetre 5/5, Unitaires+Architecture+ModeleEf+Documentation verts ; vérificateur à lancer
+- **2026-10-29 17:09** — NOTE P7-T05 — vérificateur OK (essai 1) : Synthèse+Alerte+Calcul 28, Archi+Unitaires+ModeleEf+Doc 197, non-régression 32, Projet_hors_perimetre 5/5

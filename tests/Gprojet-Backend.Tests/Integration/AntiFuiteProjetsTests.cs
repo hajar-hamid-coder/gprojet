@@ -40,6 +40,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         "Gprojet.Backend.Web.Controllers.Planification.OrdonnancementController",
         "Gprojet.Backend.Web.Controllers.Planification.PlanningController",
         "Gprojet.Backend.Web.Controllers.Planification.BaselinesController",
+        "Gprojet.Backend.Web.Controllers.Temps.SyntheseTempsController",
     ];
 
     private static readonly DateOnly Aujourdhui =DateOnly.FromDateTime(DateTime.UtcNow);
@@ -149,6 +150,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         ["POST api/projets/{projetId:guid}/baselines"] = P(_ => new SaisieBaselineDto("Interdite")),
         ["GET api/projets/{projetId:guid}/baselines/{baselineId:guid}"] = P(),
         ["GET api/projets/{projetId:guid}/baselines/{baselineId:guid}/comparaison"] = P(),
+        ["GET api/projets/{projetId:guid}/temps/synthese"] = P(),
         ["GET api/projets/types-projet"] = Ref(),
         ["GET api/projets/types-projet/{id:guid}"] = Ref(),
         ["POST api/projets/types-projet"] = Ref(),

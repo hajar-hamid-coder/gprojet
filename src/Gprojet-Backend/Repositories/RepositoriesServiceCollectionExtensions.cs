@@ -32,6 +32,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<ICategorieActiviteRepository, CategorieActiviteRepository>();
         services.AddScoped<IFeuilleTempsRepository, FeuilleTempsRepository>();
         services.AddScoped<IChronometreRepository, ChronometreRepository>();
+        services.AddScoped<IChargeTempsRepository, ChargeTempsRepository>();
         services.AddScoped<IParametreRepository, ParametreRepository>();
         services.AddScoped<ITypeProjetRepository, TypeProjetRepository>();
         services.AddScoped<IProjetRepository, ProjetRepository>();
