@@ -580,3 +580,11 @@
 - **2026-10-29 16:56** — Hypothèse H-121 créée pour P7-T05 (bloquante : non).
 - **2026-10-29 16:56** — NOTE P7-T05 — exécuteur OK (essai 1) : Synthèse+Alerte+couverture 20, Projet_hors_perimetre 5/5, Unitaires+Architecture+ModeleEf+Documentation verts ; vérificateur à lancer
 - **2026-10-29 17:09** — NOTE P7-T05 — vérificateur OK (essai 1) : Synthèse+Alerte+Calcul 28, Archi+Unitaires+ModeleEf+Doc 197, non-régression 32, Projet_hors_perimetre 5/5
+- **2026-10-29 17:09** — NOTE P7-T05 — commit c6b5fbb
+- **2026-10-29 17:09** — P7-T05 EN_COURS → A_VALIDER — preuve : dotnet test → Synthèse+Alerte+Calcul 28 (10 j estimés, 8,5 j consommés = 85 % → alerte, 7,5 j non ; reprévision recoupée à la main), Archi+Unitaires+ModeleEf+Doc 197, non-régression 32, Projet_hors_perimetre 5/5; vérificateur OK; commit c6b5fbb
+- **2026-10-29 17:09** — P7-T06 NON_FAIT → EN_COURS
+- **2026-10-29 17:10** — Hypothèse H-122 créée pour P7-T06 (bloquante : non).
+- **2026-10-29 17:10** — NOTE P7-T06 — délégué à executeur-sonnet (essai 1)
+- **2026-10-29 17:20** — Hypothèse H-123 créée pour P7-T06 (bloquante : non).
+- **2026-10-29 17:20** — NOTE P7-T06 — exécuteur OK (essai 1) : PlanChargeApiTests 7, non-régression 216 ; vérificateur à lancer
+- **2026-10-29 17:22** — NOTE P7-T06 — vérificateur OK (essai 1) : PlanCharge 7, non-régression 216 ; recalcul à la main concordant

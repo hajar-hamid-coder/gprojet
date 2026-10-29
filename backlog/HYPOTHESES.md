@@ -851,3 +851,17 @@
 **Hypothèse retenue par défaut** : Nouvelle table temps.alerte_charge (type_element, element_id, active tant que le seuil est dépassé, supprimée logiquement au retour sous le seuil) pour une alerte par franchissement (62 tables) ; seuil = alerte.seuil_charge_consommee_pct (défaut 80) lu via le repository ; estimé/reste = tâches (phase/projet = somme), consommé projet inclut saisies sans tâche ; job quotidien 07:30 Africa/Casablanca (Jobs:HeureAlerteCharge) sur projets EN_COURS (N requêtes) ; reprévision: vélocité = réalisé/jours ouvrés écoulés, fin = aujourd'hui + reste/vélocité jours ouvrés, null si données insuffisantes ; destinataires : chef de projet + chef de l'entité détentrice, notification branchée en P9
 **Impact si l'hypothèse est fausse** : Optimisation du job en gros volume, branchement notification (P9), formule de reprévision modifiable ; CLAUDE.md dit encore 60 tables (62 maintenant)
 **Réponse utilisateur** : _en attente_
+
+### H-122 · P7-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 17:10
+**Question** : Définition de la charge affectée, de la capacité et des seuils de sur/sous-charge ?
+**Hypothèse retenue par défaut** : Capacité d'un agent sur une période = jours ouvrés (CalendrierOuvre, fériés) − absences, × heures_par_jour (ou capacité hebdo de l'agent si définie, défaut temps.capacite_hebdo_defaut_h) ; charge affectée = reste à faire des tâches affectées (quota d'affectation si défini) répartie sur leurs dates prévues ; taux d'occupation = (charge affectée projet + temps hors projet saisi/validé) / capacité ; surcharge > 100 %, sous-charge < seuil paramétrable (défaut 50 %, alerte.* ou temps.*) ; agrégation service/division/direction par somme des charges et capacités (taux pondéré, pas moyenne des taux), limitée au périmètre hiérarchique
+**Impact si l'hypothèse est fausse** : Seuils et pondération modifiables ; paramètres à ajouter au seed
+**Réponse utilisateur** : _en attente_
+
+### H-123 · P7-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 17:20
+**Question** : Détails de la capacité, du hors-projet et du rattachement dans le plan de charge ?
+**Hypothèse retenue par défaut** : Capacité = (jours ouvrés − fériés − absences, demi-journée 0,5) × capacité hebdo ÷ jours ouvrés/semaine ; capacité hebdo 0 = défaut paramétré ; quota_pct non appliqué (plafond par projet, charge en heures absolues) ; hors-projet = saisies est_projet=false des feuilles SOUMISE/VALIDEE/VERROUILLEE ; agent compté dans son rattachement actuel (pas celui de la période) ; tâches sans dates exclues et signalées par ligne ; capacité nulle → taux null ; fériés = calendrier global ; statuts sérialisés Ok/Surcharge/SousCharge ; seuils temps.seuil_sous_charge_pct (50) et temps.seuil_surcharge_pct (100) ajoutés par migration SeuilsOccupation ; pas de pagination
+**Impact si l'hypothèse est fausse** : Plan de charge faussé pour agents mutés en cours de période ; quota à reprendre si voulu
+**Réponse utilisateur** : _en attente_

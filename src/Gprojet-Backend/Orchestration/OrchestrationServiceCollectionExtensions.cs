@@ -67,6 +67,8 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<AlertesAffectationOrchestrator>();
         services.AddScoped<AlertesChargeOrchestrator>();
         services.AddScoped<SyntheseTempsOrchestrator>();
+        services.AddSingleton<IValidator<DemandePlanChargeDto>, DemandePlanChargeDtoValidator>();
+        services.AddScoped<PlanChargeOrchestrator>();
         services.AddSingleton<IValidator<CreerWorkflowDto>, CreerWorkflowDtoValidator>();
         services.AddSingleton<IValidator<ModifierWorkflowDto>, ModifierWorkflowDtoValidator>();
         services.AddSingleton<IValidator<SaisieStatutDto>, SaisieStatutDtoValidator>();

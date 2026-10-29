@@ -10,6 +10,8 @@ INSERT INTO commun.parametre (cle, valeur, type_valeur, description) VALUES
  ('temps.heures_par_jour',              '8',         'DECIMAL', 'Conversion heures → jours-homme'),
  ('temps.jours_ouvres',                 '[1,2,3,4,5]','JSON',   'Jours ouvrés ISO (1 = lundi)'),
  ('temps.capacite_hebdo_defaut_h',      '40',        'DECIMAL', 'Capacité hebdomadaire par défaut d''un agent'),
+ ('temps.seuil_sous_charge_pct',         '50',        'ENTIER',  'Taux d''occupation sous lequel on est en sous-charge'),
+ ('temps.seuil_surcharge_pct',           '100',       'ENTIER',  'Taux d''occupation au-dessus duquel on est en surcharge'),
  ('alerte.seuil_charge_consommee_pct',  '80',        'ENTIER',  'Alerte quand la charge consommée dépasse ce % de l''estimé'),
  ('alerte.delai_affectation_jours',     '5',         'ENTIER',  'Alerte si un projet reste non affecté au-delà de ce délai'),
  ('alerte.delai_ticket_bloque_jours',   '3',         'ENTIER',  'Escalade d''un ticket bloqué depuis ce nombre de jours'),

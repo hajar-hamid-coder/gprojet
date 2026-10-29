@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-29 16:34 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-29 17:09 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ _Mis à jour le 2026-10-29 16:34 par scripts/backlog.py — ne pas modifier à l
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
-| P7 | Coût en temps | 🔄 EN_COURS | sonnet | 4/8 |
+| P7 | Coût en temps | 🔄 EN_COURS | sonnet | 5/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
@@ -495,13 +495,13 @@ _Mis à jour le 2026-10-29 16:34 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : agent muté en cours de mois → la semaine antérieure est validée par l'ancien chef ; rejet sans motif → 400 ; période verrouillée → modification refusée.
 
 ### P7-T05 · Prévu, consommé, reste à faire et alertes
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P7-T04
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P7-T04
 
 **Explication** : agrégation des temps validés en jours-homme par tâche / phase / projet, écarts (jours, %), reprévision de la date de fin selon la vélocité réelle, job d'alerte au-delà du seuil de charge consommée.
 **Test de validation** : tests chiffrés : estimé 10 j, consommé 8,5 j → 85 % → alerte (seuil 80) ; reprévision conforme à la formule documentée.
 
 ### P7-T06 · Plan de charge et taux d'occupation
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P7-T05
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P7-T05
 
 **Explication** : charge affectée vs capacité par agent, service, division, direction (jours ouvrés, absences, quotas) ; taux d'occupation incluant le hors-projet ; surcharge / sous-charge.
 **Test de validation** : tests chiffrés sur les données de démo : taux d'occupation d'un service = valeur calculée à la main dans le test.

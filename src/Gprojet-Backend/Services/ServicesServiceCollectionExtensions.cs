@@ -25,6 +25,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<ISaisieTempsService, SaisieTempsService>();
         services.AddScoped<IChronometreService, ChronometreService>();
         services.AddScoped<ISyntheseChargeService, SyntheseChargeService>();
+        services.AddScoped<IPlanChargeService, PlanChargeService>();
         services.AddScoped<IValidationTempsService, ValidationTempsService>();
         services.AddScoped<ITypeProjetService, TypeProjetService>();
         services.AddScoped<IProjetService, ProjetService>();
