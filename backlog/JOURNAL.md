@@ -532,3 +532,8 @@
 - **2026-10-29 14:55** — Hypothèse H-111 créée pour P6-T11 (bloquante : non).
 - **2026-10-29 14:55** — NOTE P6-T11 — exécuteur OK (essai 1) : front 153, back non-intégration 177, PlanningApiTests 2, captures harnais ; vérificateur à lancer
 - **2026-10-29 14:59** — NOTE P6-T11 — vérificateur OK (essai 1) : front 153, back non-intégration 177, PlanningApiTests+Architecture 29 ; captures dans le scratchpad (hors dépôt)
+- **2026-10-29 14:59** — NOTE P6-T11 — commit 237945c
+- **2026-10-29 14:59** — P6-T11 EN_COURS → A_VALIDER — preuve : dotnet test → front 153 (GanttPertTests 7 : données au module JS, PUT de déplacement, 409), back non-intégration 177, PlanningApiTests+Architecture 29 (déplacement → PUT → planning recalé); captures du rendu Gantt/PERT (scratchpad harnais/capture.png, capture-gantt.png) ; vérificateur OK; commit 237945c
+- **2026-10-29 14:59** — P6-T12 NON_FAIT → EN_COURS
+- **2026-10-29 14:59** — NOTE P6-T12 — délégué à executeur-haiku (essai 1)
+- **2026-10-29 15:01** — NOTE P6-T12 — contrôle direct (doc seule) : 5 titres présents, exemple chiffré identique à MoteurCpmTests.Reseau_2, aucun secret
