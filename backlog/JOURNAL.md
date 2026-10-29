@@ -548,3 +548,11 @@
 - **2026-10-29 15:42** — Hypothèse H-113 créée pour P7-T01 (bloquante : non).
 - **2026-10-29 15:42** — NOTE P7-T01 — exécuteur OK (essai 1) : TempsReferentielApiTests 3, Architecture+Unitaires 178, non-régression 11 ; vérificateur à lancer
 - **2026-10-29 15:43** — NOTE P7-T01 — vérificateur OK (essai 1) : TempsReferentielApiTests 3, Architecture+Unitaires+Documentation 178
+- **2026-10-29 15:43** — NOTE P7-T01 — commit 8db695f
+- **2026-10-29 15:43** — P7-T01 EN_COURS → A_VALIDER — preuve : dotnet test → TempsReferentielApiTests 3 (catégorie désactivée masquée à la saisie, historique intact), Architecture+Unitaires+Documentation 178; vérificateur OK; commit 8db695f
+- **2026-10-29 15:43** — P7-T02 NON_FAIT → EN_COURS
+- **2026-10-29 15:43** — Hypothèse H-114 créée pour P7-T02 (bloquante : non).
+- **2026-10-29 15:43** — NOTE P7-T02 — délégué à executeur-sonnet (essai 1)
+- **2026-10-29 15:52** — Hypothèse H-115 créée pour P7-T02 (bloquante : non).
+- **2026-10-29 15:52** — NOTE P7-T02 — exécuteur OK (essai 1) : Saisies+Référentiel 14, Architecture+Unitaires+Documentation 178, non-régression 7 ; vérificateur à lancer
+- **2026-10-29 15:56** — NOTE P7-T02 — vérificateur OK (essai 1) : Saisies+Référentiel 14, Architecture+Unitaires+Documentation 178, Tickets+Taches 7

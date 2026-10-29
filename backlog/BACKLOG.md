@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-29 15:35 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-29 15:43 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ _Mis à jour le 2026-10-29 15:35 par scripts/backlog.py — ne pas modifier à l
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
-| P7 | Coût en temps | 🔄 EN_COURS | sonnet | 0/8 |
+| P7 | Coût en temps | 🔄 EN_COURS | sonnet | 1/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
@@ -471,13 +471,13 @@ _Mis à jour le 2026-10-29 15:35 par scripts/backlog.py — ne pas modifier à l
 **Objectif** : saisie, validation hiérarchique, prévu / consommé / reste à faire, plan de charge. **Livrable** : module Temps complet.
 
 ### P7-T01 · Référentiels et paramètres du temps
-> **Statut** : EN_COURS · **Modèle** : haiku · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : A_VALIDER · **Modèle** : haiku · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : administration des catégories d'activité (projet / hors projet) et des paramètres (heures par jour, seuils).
 **Test de validation** : tests : désactiver une catégorie utilisée la masque à la saisie sans casser l'historique.
 
 ### P7-T02 · Feuilles de temps et saisies
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P7-T01
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P7-T01
 
 **Explication** : feuille hebdomadaire (créée à la demande), saisies avec règles : catégorie projet ⇒ tâche obligatoire, ticket appartenant à la tâche, total ≤ 24 h par jour, agent membre du projet, lecture seule si feuille validée ou verrouillée.
 **Test de validation** : tests pour chaque règle (cas nominal + refus) ; saisie hors projet acceptée sans tâche.

@@ -795,3 +795,17 @@
 **Hypothèse retenue par défaut** : Seul temps.heures_par_jour est exposé (aucune clé de seuil au seed) ; code et est_projet immuables après création ; paramètres sans jeton de concurrence (dernier écrivain gagne)
 **Impact si l'hypothèse est fausse** : Seuils (capacité hebdo, jours ouvrés) à exposer en P7-T02 si attendus
 **Réponse utilisateur** : _en attente_
+
+### H-114 · P7-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 15:43
+**Question** : Règles de saisie de temps : qui saisit, quelles dates, concurrence et 24 h ?
+**Hypothèse retenue par défaut** : Un agent saisit uniquement sur sa propre feuille (jamais pour autrui) ; feuille créée à la demande pour la semaine (lundi) de la date saisie ; date dans la semaine de la feuille ; agent = membre actif du projet (membre_projet) ; total/jour ≤ 24 h sous verrou de la feuille (concurrence) ; ticket doit appartenir à la tâche ; feuille SOUMISE/VALIDEE/VERROUILLEE en lecture seule, BROUILLON et REJETEE modifiables ; saisie sur projet clos refusée (422) ; périmètre : lecture de sa propre feuille seulement dans cette tâche
+**Impact si l'hypothèse est fausse** : Règles ajustables ; soumission/validation traitées en T03, saisie pour autrui hors périmètre
+**Réponse utilisateur** : _en attente_
+
+### H-115 · P7-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 15:52
+**Question** : Membre du projet évalué à quelle date ? Une saisie peut-elle changer de semaine ?
+**Hypothèse retenue par défaut** : Appartenance au projet évaluée à la date de saisie (bornes membre_projet) ; GET feuille ne crée rien (brouillon virtuel), création à la première saisie ; verrou advisory (agent, semaine) ; PUT ne change pas de semaine (suppression+création) ; seules les saisies MANUEL sont écrites ; T03 doit réutiliser IFeuilleTempsRepository.VerrouillerAsync
+**Impact si l'hypothèse est fausse** : Évaluer à la date du jour si la saisie rétroactive doit être permise
+**Réponse utilisateur** : _en attente_
