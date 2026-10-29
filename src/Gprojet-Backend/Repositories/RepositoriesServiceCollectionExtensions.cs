@@ -1,8 +1,10 @@
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Repositories.Audit;
+using Gprojet.Backend.Repositories.Commun;
 using Gprojet.Backend.Repositories.Organisation;
 using Gprojet.Backend.Repositories.Planification;
 using Gprojet.Backend.Repositories.Projets;
+using Gprojet.Backend.Repositories.Temps;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gprojet.Backend.Repositories;
@@ -27,6 +29,8 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IDelegationRepository, DelegationRepository>();
         services.AddScoped<IAbsenceRepository, AbsenceRepository>();
         services.AddScoped<ICalendrierRepository, CalendrierRepository>();
+        services.AddScoped<ICategorieActiviteRepository, CategorieActiviteRepository>();
+        services.AddScoped<IParametreRepository, ParametreRepository>();
         services.AddScoped<ITypeProjetRepository, TypeProjetRepository>();
         services.AddScoped<IProjetRepository, ProjetRepository>();
         services.AddScoped<IWorkflowRepository, WorkflowRepository>();

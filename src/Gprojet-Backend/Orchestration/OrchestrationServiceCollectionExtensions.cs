@@ -2,9 +2,11 @@ using FluentValidation;
 using Gprojet.Backend.Contracts.Organisation;
 using Gprojet.Backend.Contracts.Projets;
 using Gprojet.Backend.Contracts.Planification;
+using Gprojet.Backend.Contracts.Temps;
 using Gprojet.Backend.Orchestration.Organisation;
 using Gprojet.Backend.Orchestration.Projets;
 using Gprojet.Backend.Orchestration.Planification;
+using Gprojet.Backend.Orchestration.Temps;
 
 namespace Gprojet.Backend.Orchestration;
 
@@ -32,6 +34,11 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<DefinirJourFerieDto>, DefinirJourFerieDtoValidator>();
         services.AddScoped<JourFerieOrchestrator>();
         services.AddScoped<IdentiteOrchestrator>();
+        services.AddSingleton<IValidator<CreerCategorieActiviteDto>, CreerCategorieActiviteDtoValidator>();
+        services.AddSingleton<IValidator<ModifierCategorieActiviteDto>, ModifierCategorieActiviteDtoValidator>();
+        services.AddScoped<CategorieActiviteOrchestrator>();
+        services.AddSingleton<IValidator<ParametresTempsDto>, ParametresTempsDtoValidator>();
+        services.AddScoped<ParametresTempsOrchestrator>();
         services.AddSingleton<IValidator<CreerTypeProjetDto>, CreerTypeProjetDtoValidator>();
         services.AddSingleton<IValidator<ModifierTypeProjetDto>, ModifierTypeProjetDtoValidator>();
         services.AddSingleton<IValidator<DefinirModelePhaseDto>, DefinirModelePhaseDtoValidator>();

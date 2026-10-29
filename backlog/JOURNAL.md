@@ -541,3 +541,10 @@
 - **2026-10-29 15:01** — Phase P6 terminée par Claude : en attente de validation utilisateur (`/valider-phase P6`).
 - **2026-10-29 15:01** — P6-T12 EN_COURS → A_VALIDER — preuve : grep des 5 titres (Ordonnancement, CPM, Workflows, Écrans, Exemple chiffré) → 1 chacun; exemple 6 activités recoupé avec MoteurCpmTests (fin 10, critique A-C-F); contrôle direct de l'orchestrateur; commit f42aea3
 - **2026-10-29 15:16** — Phase P6 VALIDÉE par l'utilisateur.
+- **2026-10-29 15:35** — Phase P7 lancée par l'utilisateur.
+- **2026-10-29 15:35** — P7-T01 NON_FAIT → EN_COURS
+- **2026-10-29 15:35** — Hypothèse H-112 créée pour P7-T01 (bloquante : non).
+- **2026-10-29 15:35** — NOTE P7-T01 — délégué à executeur-haiku (essai 1)
+- **2026-10-29 15:42** — Hypothèse H-113 créée pour P7-T01 (bloquante : non).
+- **2026-10-29 15:42** — NOTE P7-T01 — exécuteur OK (essai 1) : TempsReferentielApiTests 3, Architecture+Unitaires 178, non-régression 11 ; vérificateur à lancer
+- **2026-10-29 15:43** — NOTE P7-T01 — vérificateur OK (essai 1) : TempsReferentielApiTests 3, Architecture+Unitaires+Documentation 178

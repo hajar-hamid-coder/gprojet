@@ -2,6 +2,7 @@ using Gprojet.Backend.Common;
 using Gprojet.Backend.Services.Organisation;
 using Gprojet.Backend.Services.Planification;
 using Gprojet.Backend.Services.Projets;
+using Gprojet.Backend.Services.Temps;
 
 namespace Gprojet.Backend.Services;
 
@@ -19,6 +20,8 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IDelegationService, DelegationService>();
         services.AddScoped<IAbsenceService, AbsenceService>();
         services.AddScoped<ICalendrierService, CalendrierService>();
+        services.AddScoped<ICategorieActiviteService, CategorieActiviteService>();
+        services.AddScoped<IParametresTempsService, ParametresTempsService>();
         services.AddScoped<ITypeProjetService, TypeProjetService>();
         services.AddScoped<IProjetService, ProjetService>();
         services.AddScoped<IWorkflowService, WorkflowService>();

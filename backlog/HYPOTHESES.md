@@ -781,3 +781,17 @@
 **Hypothèse retenue par défaut** : Jalon Gantt/PERT = tâche sans charge (les jalons de projet ne sont pas affichés) ; diagrammes toujours gauche→droite en arabe ; pas de bouton Recalculer, d'infobulle, de zoom PERT ni de clic barre → fiche ; Frappe Gantt 1.2.2 et Cytoscape 3.34.4 auto-hébergés dans wwwroot/lib
 **Impact si l'hypothèse est fausse** : Évolutions UI ultérieures ; glisser réel navigateur non testé de bout en bout
 **Réponse utilisateur** : _en attente_
+
+### H-112 · P7-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 15:35
+**Question** : Quels paramètres du temps et qui peut les administrer ?
+**Hypothèse retenue par défaut** : Catégories d'activité (code, libellé, projet/hors projet, actif) et paramètres temps.heures_par_jour, seuils de saisie, administrés par le rôle admin existant ; désactivation = masquage à la saisie, historique intact (jamais de suppression physique)
+**Impact si l'hypothèse est fausse** : Liste des paramètres et droits d'administration modifiables ensuite
+**Réponse utilisateur** : _en attente_
+
+### H-113 · P7-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 15:41
+**Question** : Seuils de saisie et immutabilité des catégories ?
+**Hypothèse retenue par défaut** : Seul temps.heures_par_jour est exposé (aucune clé de seuil au seed) ; code et est_projet immuables après création ; paramètres sans jeton de concurrence (dernier écrivain gagne)
+**Impact si l'hypothèse est fausse** : Seuils (capacité hebdo, jours ouvrés) à exposer en P7-T02 si attendus
+**Réponse utilisateur** : _en attente_
