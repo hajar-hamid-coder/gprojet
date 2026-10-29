@@ -506,3 +506,12 @@
 - **2026-10-29 10:40** — Hypothèse H-104 créée pour P6-T08 (bloquante : non).
 - **2026-10-29 10:40** — NOTE P6-T08 — exécuteur OK (essai 1) : back 374/374, front 138/138 ; à contrôler : xmin du projet changé à chaque recalcul (impact modification projet), rejetés comptés terminés, charge propre non réécrite
 - **2026-10-29 11:00** — NOTE P6-T08 — vérificateur OK (essai 1) : back 374/374, front 138/138 ; valeurs refaites à la main ; réserve : xmin tâche/phase/projet changent avec les caches (409 possible sur édition d'une tâche/phase juste après une écriture de ticket, à surveiller pour les pages ; édition fiche projet sans contrôle de version aujourd'hui)
+- **2026-10-29 11:00** — NOTE P6-T08 — commit 2a6d4c8
+- **2026-10-29 11:00** — P6-T08 EN_COURS → A_VALIDER — preuve : dotnet test -> backend 374/374 (CalculAvancementTests 6/6, AvancementApiTests 2/2 : ticket 6 h terminé -> tâche 60 %, phase 30 %, projet 30 % et 2,5 j-h; second ticket -> phase 50 %; chevauchement débloqué à 60 %), front 138/138; valeurs refaites à la main par le vérificateur; commit 2a6d4c8
+- **2026-10-29 11:00** — P6-T09 NON_FAIT → EN_COURS
+- **2026-10-29 11:00** — Hypothèse H-105 créée pour P6-T09 (bloquante : non).
+- **2026-10-29 11:00** — NOTE P6-T09 — délégué à executeur-sonnet (essai 1)
+- **2026-10-29 12:08** — Hypothèse H-106 créée pour P6-T09 (bloquante : non).
+- **2026-10-29 12:08** — Hypothèse H-107 créée pour P6-T09 (bloquante : non).
+- **2026-10-29 12:08** — NOTE P6-T09 — exécuteur OK (essai 1) : BaselinesApiTests 1, ComparateurBaselineTests 2, back par groupes vert, front 138; vérificateur à lancer
+- **2026-10-29 12:30** — NOTE P6-T09 — vérificateur OK (essai 1) : Baselines+Comparateur 3, Architecture+AntiFuite 36, front 138

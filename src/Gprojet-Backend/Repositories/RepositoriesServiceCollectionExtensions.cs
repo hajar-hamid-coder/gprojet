@@ -33,6 +33,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IPhaseRepository, PhaseRepository>();
         services.AddScoped<ITacheRepository, TacheRepository>();
         services.AddScoped<ITicketRepository, TicketRepository>();
+        services.AddScoped<IBaselineRepository, BaselineRepository>();
         services.AddScoped<IDependanceTacheRepository, DependanceTacheRepository>();
         services.AddScoped<IHistoriqueRepository, HistoriqueRepository>();
         services.AddScoped<IGenerateurCode, GenerateurCodeProjet>();

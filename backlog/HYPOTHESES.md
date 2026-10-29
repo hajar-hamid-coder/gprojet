@@ -732,3 +732,24 @@
 **Hypothèse retenue par défaut** : Le schéma ne définit aucune formule. tache.charge_estimee_h (entrée du PERT/CPM) n'est jamais réécrit : seuls reste_a_faire_h et avancement_pct de la tâche sont écrits, la charge effective (tickets si présents) vit dans phase.charge_estimee_h et projet.charge_estimee_jh (heures / temps.heures_par_jour) ; tâche terminée = 100 % ; tâche sans ticket 0 % ; avec tickets (charge - reste) / charge, ou part de tickets terminés si aucune estimation ; phase et projet pondérés par la charge ; arrondi 0,01 ; les tickets rejetés (catégorie TERMINE) comptent comme terminés et gardent leur estimation ; cache du projet écrit par ExecuteUpdate (modifie_le/modifie_par et xmin du projet non maintenus par ce recalcul).
 **Impact si l'hypothèse est fausse** : xmin du projet périmé après toute écriture de ticket/tâche (409 possible sur modification du projet par un client qui a lu avant) ; rejetés comptés comme terminés.
 **Réponse utilisateur** : _en attente_
+
+### H-105 · P6-T09
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 11:00
+**Question** : Contenu d'une baseline, droits, limites, et définition de planifié / baseline / réel et des écarts ?
+**Hypothèse retenue par défaut** : Selon database/01-schema.sql et ../Documentation/04-mld.md (tables baseline, baseline_tache ou équivalent) : une baseline = photo immuable d'un projet (libellé, date, auteur) avec, par tâche, dates prévues début/fin, charge estimée, marges, est_critique ; plusieurs baselines coexistent (pas d'unicité, éventuel plafond du schéma) ; immuable après création (seuls libellé/commentaire éditables, suppression logique réservée) ; création réservée aux droits d'écriture du suivi (comme phases/tâches) ; comparaison : par tâche écart de début, de fin (en jours ouvrés du calendrier) et de charge entre baseline et planifié (colonnes actuelles), réel = dates réelles et reste à faire ; agrégation par phase (écart de fin = max des fins, charge = somme) ; tâche créée ou supprimée depuis la baseline signalée (AJOUTEE / SUPPRIMEE) ; lecture ouverte à tout ce qui voit le projet.
+**Impact si l'hypothèse est fausse** : Contenu figé et mode de calcul des écarts à ajuster.
+**Réponse utilisateur** : _en attente_
+
+### H-106 · P6-T09
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 12:07
+**Question** : Que fige une baseline et peut-on la modifier ?
+**Hypothèse retenue par défaut** : Dates prévues et charge par tâche seulement (schéma baseline_tache : marges/criticité non figées) ; baseline immuable, libellé compris (pas de PUT) ; création 422 si une tâche n'a pas de dates ou s'il n'y a aucune tâche
+**Impact si l'hypothèse est fausse** : Marges/criticité dans la photo = 2 colonnes (schéma, MLD, EF, migration) ; PUT libellé à ajouter si voulu
+**Réponse utilisateur** : _en attente_
+
+### H-107 · P6-T09
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-29 12:08
+**Question** : Comparer deux baselines entre elles ? Phase d'une tâche figée ?
+**Hypothèse retenue par défaut** : Comparaison baseline vs planning actuel et réel uniquement ; écarts en jours ouvrés (CalendrierOuvre) ; la tâche est rattachée à sa phase actuelle
+**Impact si l'hypothèse est fausse** : Paramètre avec= et colonne phase_id dans baseline_tache à ajouter plus tard
+**Réponse utilisateur** : _en attente_

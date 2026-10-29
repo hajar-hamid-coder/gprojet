@@ -39,6 +39,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         "Gprojet.Backend.Web.Controllers.Planification.TicketsController",
         "Gprojet.Backend.Web.Controllers.Planification.OrdonnancementController",
         "Gprojet.Backend.Web.Controllers.Planification.PlanningController",
+        "Gprojet.Backend.Web.Controllers.Planification.BaselinesController",
     ];
 
     private static readonly DateOnly Aujourdhui =DateOnly.FromDateTime(DateTime.UtcNow);
@@ -143,6 +144,10 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         ["DELETE api/projets/{projetId:guid}/dependances/{dependanceId:guid}"] = P(),
         ["GET api/projets/{projetId:guid}/planning"] = P(),
         ["POST api/projets/{projetId:guid}/planning/recalcul"] = P(),
+        ["GET api/projets/{projetId:guid}/baselines"] = P(),
+        ["POST api/projets/{projetId:guid}/baselines"] = P(_ => new SaisieBaselineDto("Interdite")),
+        ["GET api/projets/{projetId:guid}/baselines/{baselineId:guid}"] = P(),
+        ["GET api/projets/{projetId:guid}/baselines/{baselineId:guid}/comparaison"] = P(),
         ["GET api/projets/types-projet"] = Ref(),
         ["GET api/projets/types-projet/{id:guid}"] = Ref(),
         ["POST api/projets/types-projet"] = Ref(),
@@ -218,6 +223,8 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         _ids["ticket2"] = await PosterAsync<TicketDto>("chefS", $"/api/projets/{Id("P")}/tickets", new SaisieTicketDto("Ticket P2", Id("tache"), typeBug), x => x.Id);
         _ids["lien"] = await PosterAsync<LienTicketDto>("chefS", $"/api/projets/{Id("P")}/tickets/{Id("ticket")}/liens", new SaisieLienTicketDto(Id("ticket2"), TypeDeLienTicket.Bloque), x => x.Id);
         _ids["dependance"] = await PosterAsync<DependanceDto>("chefS", $"/api/projets/{Id("P")}/dependances", new SaisieDependanceDto(Id("tache"), Id("tache2")), x => x.Id);
+        _ids["baseline"] = Guid.CreateVersion7();
+        await Executer($"INSERT INTO planif.baseline (id, projet_id, libelle) VALUES ('{Id("baseline")}', '{Id("P")}', 'Baseline P'); INSERT INTO planif.baseline_tache (baseline_id, tache_id) VALUES ('{Id("baseline")}', '{Id("tache")}');");
         _ids["livrable"] = await PosterAsync<LivrableDto>("chefS", $"/api/projets/{Id("P")}/phases/{Id("phase")}/livrables", new SaisieLivrableDto("Livrable P"), x => x.Id);
 
         // Projets des profils (cas positifs).
@@ -293,6 +300,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
             .Replace("{livrableId:guid}", (sous.GetValueOrDefault("livrableId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
             .Replace("{ticketId:guid}", (sous.GetValueOrDefault("ticketId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
             .Replace("{lienId:guid}", (sous.GetValueOrDefault("lienId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
+            .Replace("{baselineId:guid}", (sous.GetValueOrDefault("baselineId", Guid.NewGuid())).ToString(), StringComparison.Ordinal)
             .Replace("{dependanceId:guid}", (sous.GetValueOrDefault("dependanceId", Guid.NewGuid())).ToString(), StringComparison.Ordinal);
 
     private Dictionary<string, Guid> SousRessourcesDeP() => new()
@@ -307,6 +315,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         ["dependanceId"] = Id("dependance"),
         ["ticketId"] = Id("ticket"),
         ["lienId"] = Id("lien"),
+        ["baselineId"] = Id("baseline"),
     };
 
     private async Task<HttpResponseMessage> EnvoyerAsync(string acteur, string cle, string url)
@@ -347,6 +356,8 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
               UNION ALL SELECT 'k' || id || xmin::text FROM planif.ticket WHERE projet_id = '{p}'
               UNION ALL SELECT 'n' || id || xmin::text FROM planif.lien_ticket WHERE source_id IN (SELECT id FROM planif.ticket WHERE projet_id = '{p}')
               UNION ALL SELECT 'd' || id || xmin::text FROM planif.dependance_tache WHERE successeur_id IN (SELECT id FROM planif.tache WHERE projet_id = '{p}')
+              UNION ALL SELECT 'b' || id || xmin::text FROM planif.baseline WHERE projet_id = '{p}'
+              UNION ALL SELECT 'q' || id || xmin::text FROM planif.baseline_tache WHERE baseline_id IN (SELECT id FROM planif.baseline WHERE projet_id = '{p}')
               UNION ALL SELECT 'o' || id || xmin::text FROM planif.derogation_ordre WHERE tache_id IN (SELECT id FROM planif.tache WHERE projet_id = '{p}')) e
             """);
     }
