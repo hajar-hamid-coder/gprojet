@@ -1054,3 +1054,17 @@
 **Hypothèse retenue par défaut** : échec journalisé (id du chef et type d'exception, sans adresse) et ignoré, sans nouvelle tentative avant la prochaine échéance ; aucun envoi SMTP réel testé
 **Impact si l'hypothèse est fausse** : ajouter une reprise
 **Réponse utilisateur** : _en attente_
+
+### H-151 · P9-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 09:33
+**Question** : Éléments commentables et mentions ?
+**Hypothèse retenue par défaut** : projet, phase, tâche, ticket (DIAGRAMME ajouté avec la modélisation) ; mention = @matricule analysé dans le texte, sans table ; mention d'un agent non membre = simple texte sans événement ni erreur ; événement AgentMentionne seulement pour un agent actif membre du projet, hors auteur
+**Impact si l'hypothèse est fausse** : une table commun.mention serait un changement de schéma ; 422 si mention invalide
+**Réponse utilisateur** : _en attente_
+
+### H-152 · P9-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 09:33
+**Question** : Droits et concurrence sur les commentaires ?
+**Hypothèse retenue par défaut** : seul l'auteur modifie ou supprime (403) ; suppression logique en cascade des réponses ; dernier écrit gagne (pas de Version) ; Profondeur = 0 dans les réponses POST/PUT, calculée seulement au GET ; hors périmètre ou absent = 404 indistinguable
+**Impact si l'hypothèse est fausse** : ajouter modération ou jeton de concurrence
+**Réponse utilisateur** : _en attente_

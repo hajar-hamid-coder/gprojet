@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 09:26 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 09:27 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ _Mis à jour le 2026-10-30 09:26 par scripts/backlog.py — ne pas modifier à l
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
-| P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
+| P9 | Collaboration et services transverses | 🔄 EN_COURS | sonnet | 0/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -576,12 +576,12 @@ _Mis à jour le 2026-10-30 09:26 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P9 · Collaboration et services transverses
-> **Statut phase** : NON_DEMARREE · **Modèle conseillé** : sonnet
+> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
 
 **Objectif** : commentaires, pièces jointes, notifications temps réel, historique consultable. **Livrable** : collaboration sur tout élément.
 
 ### P9-T01 · Commentaires et mentions
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : commentaires polymorphes (projet, phase, tâche, ticket, diagramme…), fils de discussion, `@mention` d'un agent du projet, édition marquée, droits selon le périmètre de l'élément commenté.
 **Test de validation** : tests : commenter un ticket hors périmètre → 404 ; une mention crée un événement de notification ; un fil de 3 niveaux est restitué dans l'ordre.

@@ -1,8 +1,10 @@
 using FluentValidation;
+using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Contracts.Organisation;
 using Gprojet.Backend.Contracts.Projets;
 using Gprojet.Backend.Contracts.Planification;
 using Gprojet.Backend.Contracts.Temps;
+using Gprojet.Backend.Orchestration.Commun;
 using Gprojet.Backend.Orchestration.Organisation;
 using Gprojet.Backend.Orchestration.Projets;
 using Gprojet.Backend.Orchestration.Planification;
@@ -98,6 +100,9 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<ValidationPhaseOrchestrator>();
         services.AddScoped<ReportingOrchestrator>();
         services.AddScoped<RapportsPlanifiesOrchestrator>();
+        services.AddSingleton<IValidator<SaisieCommentaireDto>, SaisieCommentaireDtoValidator>();
+        services.AddSingleton<IValidator<ModifierCommentaireDto>, ModifierCommentaireDtoValidator>();
+        services.AddScoped<CommentaireOrchestrator>();
         return services;
     }
 }

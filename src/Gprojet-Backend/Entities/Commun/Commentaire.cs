@@ -5,7 +5,7 @@ namespace Gprojet.Backend.Entities.Commun;
 /// <summary>Table commun.commentaire.</summary>
 public class Commentaire : EntiteAuditable
 {
-    public string TypeCible { get; set; } = null!;
+    public TypeCibleCommentaire TypeCible { get; set; }
 
     public Guid CibleId { get; set; }
 

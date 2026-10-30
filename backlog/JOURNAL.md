@@ -682,3 +682,11 @@
 - **2026-10-30 09:21** — Phase P8 terminée par Claude : en attente de validation utilisateur (`/valider-phase P8`).
 - **2026-10-30 09:21** — P8-T08 EN_COURS → A_VALIDER — preuve : dotnet test RapportsPlanifies|Architecture → 30/30 (un .eml par chef : chefS1 PS1 seul, chefV1 PS1+PV1, chefV2 PV2 seul, directeur PS1+PV1+PV2, autre direction PD2 seul); vérificateur OK; commit d8de7b8
 - **2026-10-30 09:26** — Phase P8 VALIDÉE par l'utilisateur.
+- **2026-10-30 09:27** — Phase P9 lancée par l'utilisateur.
+- **2026-10-30 09:27** — P9-T01 NON_FAIT → EN_COURS
+- **2026-10-30 09:27** — NOTE P9-T01 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 09:33** — Hypothèse H-151 créée pour P9-T01 (bloquante : non).
+- **2026-10-30 09:33** — Hypothèse H-152 créée pour P9-T01 (bloquante : non).
+- **2026-10-30 09:33** — NOTE P9-T01 — exécuteur OK (essai 1) : CommentairesApiTests 3/3, Architecture+Unitaires+Documentation 205/205
+- **2026-10-30 09:34** — NOTE P9-T01 — vérificateur OK avec écart (essai 1) : test ticket hors périmètre sur id inexistant → renvoi essai 2 pour un vrai ticket d'un autre périmètre + casse de TypeCible
+- **2026-10-30 09:35** — NOTE P9-T01 — exécuteur OK (essai 2) : vrai ticket/tâche/phase hors périmètre → 404, casse type_cible PHASE/TACHE/TICKET ; rejoué par l'orchestrateur 36/36 ; vérificateur OK (code inchangé depuis essai 1)
