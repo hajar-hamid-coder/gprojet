@@ -1,3 +1,4 @@
+using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities.Commun;
 using Gprojet.Backend.Entities.Organisation;
 using Microsoft.EntityFrameworkCore;

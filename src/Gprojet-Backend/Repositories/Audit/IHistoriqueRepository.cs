@@ -1,3 +1,4 @@
+using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities.Commun;
 
 namespace Gprojet.Backend.Repositories.Audit;
