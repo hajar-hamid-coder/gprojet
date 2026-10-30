@@ -183,6 +183,26 @@ public sealed class ReportingRequetesTests(PgTestFixture pg) : IAsyncLifetime
             $"INSERT INTO planif.ticket (id, tache_id, projet_id, numero, type_ticket_id, statut_id, titre, severite, rapporteur_id, assigne_id, cree_le) " +
             $"VALUES ('{Id(t.Cle)}', '{Id(t.Tache)}', '{Id(t.Projet)}', '{Code(t.Cle)}', (SELECT id FROM planif.type_ticket WHERE code = '{t.Type}'), {Statut(t.Wf, t.Statut)}, '{t.Cle}', '{t.Severite}', '{Id("dir")}', {(t.Cle == "Vd" ? $"'{Id("a2")}'" : "NULL")}, '{Instant(t.Le)}');\n"));
 
+        // Tableau du chef de service (P8-T04) : t1 critique et confiée à a1 (reste 30 h), Bg bloquant en retard de 2 j ; Vd (P4, autre division) en retard de 1 j ;
+        // Va n'est pas échu ; P2 a un membre (P1 et P4 n'en ont pas) ; feuilles soumises de a1 (8 h, il y a 4 j), de a2 (autre division) et de chefS11 (la sienne).
+        var soumise = Guid.CreateVersion7();
+        sql += $"""
+            UPDATE planif.tache SET est_critique = true, responsable_id = '{Id("a1")}' WHERE id = '{Id("t1")}';
+            UPDATE planif.tache SET est_critique = true WHERE id = '{Id("t4")}';
+            UPDATE planif.ticket SET est_bloquant = true, date_echeance = '{Jour(-2)}' WHERE id = '{Id("Bg")}';
+            UPDATE planif.ticket SET date_echeance = '{Jour(-1)}' WHERE id = '{Id("Vd")}';
+            UPDATE planif.ticket SET date_echeance = '{Jour(1)}' WHERE id = '{Id("Va")}';
+            INSERT INTO projet.membre_projet (projet_id, agent_id) VALUES ('{Id("P2")}', '{Id("a1")}');
+            INSERT INTO temps.feuille_temps (id, agent_id, semaine_debut, statut, date_soumission) VALUES
+              ('{soumise}', '{Id("a1")}', '{lundi.AddDays(-21):yyyy-MM-dd}', 'SOUMISE', '{Instant(-4)}'),
+              ('{Guid.CreateVersion7()}', '{Id("a2")}', '{lundi.AddDays(-14):yyyy-MM-dd}', 'SOUMISE', '{Instant(-3)}'),
+              ('{Guid.CreateVersion7()}', '{Id("chefS11")}', '{lundi.AddDays(-14):yyyy-MM-dd}', 'SOUMISE', '{Instant(-2)}');
+            INSERT INTO temps.saisie_temps (feuille_id, agent_id, date_saisie, duree_h, categorie_id, projet_id, tache_id)
+              VALUES ('{soumise}', '{Id("a1")}', '{lundi.AddDays(-21):yyyy-MM-dd}', 8, '{Id("cat")}', '{Id("P1")}', '{Id("t1")}');
+
+            """;
+        _ids["feuilleA1"] = soumise;
+
         await using var c = pg.Ouvrir();
         await c.OpenAsync();
         await new NpgsqlCommand(sql, c).ExecuteNonQueryAsync();
@@ -193,6 +213,8 @@ public sealed class ReportingRequetesTests(PgTestFixture pg) : IAsyncLifetime
     private Perimetre Directeur => new(Id("dir"), RoleHierarchique.Directeur, [Chemin("D")], J);
 
     private Perimetre ChefV1 => new(Id("chefV1"), RoleHierarchique.ChefDivision, [Chemin("D", "V1")], J);
+
+    private Perimetre ChefS11 => new(Id("chefS11"), RoleHierarchique.ChefService, [Chemin("D", "V1", "S11")], J);
 
     private Perimetre ChefV2 => new(Id("chefV2"), RoleHierarchique.ChefDivision, [Chemin("D", "V2")], J);
 
@@ -369,6 +391,35 @@ public sealed class ReportingRequetesTests(PgTestFixture pg) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Tableau_du_chef_de_service_ne_voit_que_son_service()
+    {
+        var (db, repo) = Ouvrir();
+        await using var _ = db;
+
+        (await repo.EquipesAConstituerAsync(ChefS11)).Select(e => e.ProjetId).Should().Equal(Id("P1"));
+        // P2 a un membre ; P3, P5 et P7 ne sont pas en cours.
+        (await repo.EquipesAConstituerAsync(Directeur)).Select(e => e.ProjetId).Should().Equal(Id("P1"), Id("P4"));
+
+        // a1 : t1 (reste 30 h) ; t2 est terminée. chefS11 n'a aucune tâche. a2 (S21) n'apparaît pas.
+        (await repo.ChargeParAgentAsync(ChefS11)).Select(c => (c.AgentId, c.NbTaches, c.ResteH)).Should().BeEquivalentTo(
+            [(Id("a1"), 1, 30m), (Id("chefS11"), 0, 0m)]);
+
+        var feuilles = await repo.FeuillesAValiderAsync(ChefS11);
+        feuilles.Should().ContainSingle("la feuille de a2 est hors service et celle du chef n'est pas à lui de la valider");
+        (feuilles[0].FeuilleId, feuilles[0].AgentId, feuilles[0].TotalH, feuilles[0].JoursDAttente).Should().Be((Id("feuilleA1"), Id("a1"), 8m, 4));
+        (await repo.FeuillesAValiderAsync(ChefV2)).Select(f => f.AgentId).Should().Equal(Id("a2"));
+
+        var taches = await repo.TachesBloqueesOuCritiquesAsync(ChefS11);
+        taches.Select(t => (t.TacheId, t.EstCritique, t.NbTicketsBloquants, t.ResponsableNom)).Should().Equal((Id("t1"), true, 1, "Noma1 P"));
+        (await repo.TachesBloqueesOuCritiquesAsync(Directeur)).Select(t => t.TacheId).Should().Equal(Id("t1"), Id("t4"));
+
+        var tickets = await repo.TicketsEnRetardAsync(ChefS11);
+        tickets.Select(t => (t.TicketId, t.JoursDeRetard)).Should().Equal((Id("Bg"), 2));
+        (await repo.TicketsEnRetardAsync(Directeur)).Select(t => (t.TicketId, t.JoursDeRetard)).Should().Equal((Id("Bg"), 2), (Id("Vd"), 1));
+        (await repo.TicketsEnRetardAsync(ChefV2)).Select(t => t.TicketId).Should().Equal(Id("Vd"));
+    }
+
+    [Fact]
     public async Task Chaque_requete_repond_en_moins_de_300_ms()
     {
         var (db, repo) = Ouvrir();
@@ -385,6 +436,11 @@ public sealed class ReportingRequetesTests(PgTestFixture pg) : IAsyncLifetime
             ["jalons"] = () => repo.JalonsAEcheanceAsync(Directeur),
             ["risques"] = () => repo.RisquesCritiquesAsync(Directeur),
             ["vulnérabilités"] = () => repo.VulnerabilitesCritiquesAsync(Directeur),
+            ["équipes"] = () => repo.EquipesAConstituerAsync(Directeur),
+            ["charge agents"] = () => repo.ChargeParAgentAsync(Directeur),
+            ["feuilles"] = () => repo.FeuillesAValiderAsync(Directeur),
+            ["tâches"] = () => repo.TachesBloqueesOuCritiquesAsync(Directeur),
+            ["tickets"] = () => repo.TicketsEnRetardAsync(Directeur),
         };
 
         foreach (var (nom, requete) in requetes)

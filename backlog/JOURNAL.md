@@ -635,3 +635,12 @@
 - **2026-10-30 08:41** — Hypothèse H-137 créée pour P8-T03 (bloquante : non).
 - **2026-10-30 08:41** — NOTE P8-T03 — exécuteur OK (essai 1) : front 186/186, back ciblé 30/30
 - **2026-10-30 08:42** — NOTE P8-T03 — vérificateur OK (essai 1)
+- **2026-10-30 08:42** — NOTE P8-T03 — commit 59ef0b9
+- **2026-10-30 08:42** — P8-T03 EN_COURS → A_VALIDER — preuve : dotnet test → front 186/186 (ReportingDivisionTests 4 : services, vide, erreur, 403), back Architecture+TableauDeBord 30/30 (Directeur, ChefService, Agent refusés); vérificateur OK; commit 59ef0b9
+- **2026-10-30 08:42** — P8-T04 NON_FAIT → EN_COURS
+- **2026-10-30 08:42** — NOTE P8-T04 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 08:49** — Hypothèse H-138 créée pour P8-T04 (bloquante : non).
+- **2026-10-30 08:49** — Hypothèse H-139 créée pour P8-T04 (bloquante : non).
+- **2026-10-30 08:49** — Hypothèse H-140 créée pour P8-T04 (bloquante : non).
+- **2026-10-30 08:49** — NOTE P8-T04 — exécuteur OK (essai 1) : back Architecture|Reporting 39/39, front 190/190
+- **2026-10-30 08:50** — NOTE P8-T04 — vérificateur OK (essai 1)

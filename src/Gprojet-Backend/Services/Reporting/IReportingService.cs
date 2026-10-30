@@ -11,4 +11,7 @@ public interface IReportingService
 
     /// <summary>Tableau de bord du chef de division (même forme ; « Divisions » = ses services) ; <see cref="AccesRefuseException"/> pour tout autre rôle.</summary>
     Task<TableauDeBordDirecteur> TableauDeBordDivisionAsync(Perimetre perimetre, CancellationToken ct = default);
+
+    /// <summary>Tableau de bord du chef de service ; <see cref="AccesRefuseException"/> pour tout autre rôle.</summary>
+    Task<TableauDeBordService> TableauDeBordServiceAsync(Perimetre perimetre, CancellationToken ct = default);
 }

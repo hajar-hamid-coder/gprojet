@@ -745,4 +745,38 @@
   <data name="RpServicesVide" xml:space="preserve"><value>لا توجد مصلحة بها مشاريع.</value></data>
   <data name="RpService" xml:space="preserve"><value>المصلحة</value></data>
   <data name="NavTableauDivision" xml:space="preserve"><value>لوحة قيادة القسم</value></data>
+  <data name="RpSvTitre" xml:space="preserve"><value>لوحة قيادة المصلحة</value></data>
+  <data name="RpSvSousTitre" xml:space="preserve"><value>المشاريع والفرق وعبء الأعوان ونقاط الانتباه في مصلحتك</value></data>
+  <data name="RpSvInterdit" xml:space="preserve"><value>لوحة القيادة هذه مخصصة لرئيس المصلحة.</value></data>
+  <data name="NavTableauService" xml:space="preserve"><value>لوحة قيادة المصلحة</value></data>
+  <data name="RpSvStatEquipes" xml:space="preserve"><value>فرق قيد التكوين</value></data>
+  <data name="RpSvStatFeuilles" xml:space="preserve"><value>جداول زمنية للمصادقة</value></data>
+  <data name="RpSvStatTaches" xml:space="preserve"><value>مهام للمتابعة</value></data>
+  <data name="RpSvStatTickets" xml:space="preserve"><value>تذاكر متأخرة</value></data>
+  <data name="RpSvProjets" xml:space="preserve"><value>مشاريع المصلحة</value></data>
+  <data name="RpSvProjetsVide" xml:space="preserve"><value>لا يوجد مشروع نشط في المصلحة.</value></data>
+  <data name="RpSvEquipes" xml:space="preserve"><value>فرق قيد التكوين</value></data>
+  <data name="RpSvEquipesVide" xml:space="preserve"><value>جميع المشاريع الجارية لها فريق.</value></data>
+  <data name="RpSvCharges" xml:space="preserve"><value>العبء حسب العون</value></data>
+  <data name="RpSvChargesVide" xml:space="preserve"><value>لا يوجد عون نشط في المصلحة.</value></data>
+  <data name="RpSvFeuilles" xml:space="preserve"><value>جداول زمنية للمصادقة</value></data>
+  <data name="RpSvFeuillesVide" xml:space="preserve"><value>لا يوجد جدول زمني بانتظار المصادقة.</value></data>
+  <data name="RpSvTaches" xml:space="preserve"><value>المهام المعطلة والحرجة</value></data>
+  <data name="RpSvTachesVide" xml:space="preserve"><value>لا توجد مهام معطلة أو حرجة.</value></data>
+  <data name="RpSvTickets" xml:space="preserve"><value>تذاكر متأخرة</value></data>
+  <data name="RpSvTicketsVide" xml:space="preserve"><value>لا توجد تذاكر متأخرة.</value></data>
+  <data name="RpSvOui" xml:space="preserve"><value>نعم</value></data>
+  <data name="RpSvNon" xml:space="preserve"><value>لا</value></data>
+  <data name="RpColAgent" xml:space="preserve"><value>العون</value></data>
+  <data name="RpColTaches" xml:space="preserve"><value>المهام</value></data>
+  <data name="RpColCapacite" xml:space="preserve"><value>الطاقة الأسبوعية</value></data>
+  <data name="RpColSemaine" xml:space="preserve"><value>أسبوع</value></data>
+  <data name="RpColHeures" xml:space="preserve"><value>الساعات</value></data>
+  <data name="RpColTache" xml:space="preserve"><value>المهمة</value></data>
+  <data name="RpColCritique" xml:space="preserve"><value>حرجة</value></data>
+  <data name="RpColBloquants" xml:space="preserve"><value>تذاكر معطِّلة</value></data>
+  <data name="RpColTicket" xml:space="preserve"><value>التذكرة</value></data>
+  <data name="RpColPriorite" xml:space="preserve"><value>الأولوية</value></data>
+  <data name="RpColAssigne" xml:space="preserve"><value>مسند إلى</value></data>
+  <data name="RpColFinPrevue" xml:space="preserve"><value>النهاية المتوقعة</value></data>
 </root>

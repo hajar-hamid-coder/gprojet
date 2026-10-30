@@ -14,6 +14,25 @@ public sealed class ReportingService(IReportingRepository reporting, IEntiteOrga
     public Task<TableauDeBordDirecteur> TableauDeBordDivisionAsync(Perimetre perimetre, CancellationToken ct = default) =>
         AssemblerAsync(perimetre, RoleHierarchique.ChefDivision, "Le tableau de bord de la division est réservé au Chef de division.", ct);
 
+    public async Task<TableauDeBordService> TableauDeBordServiceAsync(Perimetre perimetre, CancellationToken ct = default)
+    {
+        if (perimetre.Role != RoleHierarchique.ChefService)
+        {
+            throw new AccesRefuseException("Le tableau de bord du service est réservé au Chef de service.");
+        }
+
+        // Requêtes en série : un DbContext n'est pas thread-safe.
+        return new TableauDeBordService(
+            perimetre.Date,
+            await calendrier.ObtenirHeuresParJourAsync(ct),
+            await reporting.ChargesEtEcartsAsync(perimetre, ct),
+            await reporting.EquipesAConstituerAsync(perimetre, ct),
+            await reporting.ChargeParAgentAsync(perimetre, ct),
+            await reporting.FeuillesAValiderAsync(perimetre, ct),
+            await reporting.TachesBloqueesOuCritiquesAsync(perimetre, ct),
+            await reporting.TicketsEnRetardAsync(perimetre, ct));
+    }
+
     // Un chef ne voit que l'entité qu'il dirige : le comparatif porte sur ses sous-entités directes (divisions ou services).
     private async Task<TableauDeBordDirecteur> AssemblerAsync(Perimetre perimetre, RoleHierarchique role, string refus, CancellationToken ct)
     {

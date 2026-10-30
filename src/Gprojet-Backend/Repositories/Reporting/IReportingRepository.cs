@@ -41,4 +41,19 @@ public interface IReportingRepository
 
     /// <summary>Vulnérabilités critiques ou bloquantes non corrigées des projets visibles, les bloquantes d'abord.</summary>
     Task<IReadOnlyList<VulnerabiliteCritique>> VulnerabilitesCritiquesAsync(Perimetre perimetre, CancellationToken ct = default);
+
+    /// <summary>Projets en cours du périmètre sans membre actif, par code.</summary>
+    Task<IReadOnlyList<EquipeAConstituer>> EquipesAConstituerAsync(Perimetre perimetre, CancellationToken ct = default);
+
+    /// <summary>Reste à faire des tâches non terminées de chaque agent actif du périmètre, par nom.</summary>
+    Task<IReadOnlyList<ChargeAgent>> ChargeParAgentAsync(Perimetre perimetre, CancellationToken ct = default);
+
+    /// <summary>Feuilles soumises des agents du périmètre (hors celles de l'agent courant), la plus ancienne d'abord.</summary>
+    Task<IReadOnlyList<FeuilleEnAttente>> FeuillesAValiderAsync(Perimetre perimetre, CancellationToken ct = default);
+
+    /// <summary>Tâches non terminées des projets visibles qui sont critiques ou ont un ticket bloquant ouvert, par code projet puis WBS.</summary>
+    Task<IReadOnlyList<TacheASurveiller>> TachesBloqueesOuCritiquesAsync(Perimetre perimetre, CancellationToken ct = default);
+
+    /// <summary>Tickets non terminés des projets visibles dont l'échéance est passée, le plus en retard d'abord.</summary>
+    Task<IReadOnlyList<TicketEnRetard>> TicketsEnRetardAsync(Perimetre perimetre, CancellationToken ct = default);
 }

@@ -11,4 +11,7 @@ public sealed class ReportingApiClient(HttpClient http) : ApiClientBase(http)
     /// <summary>Même forme que le tableau du Directeur : la liste « Divisions » porte alors les services de la division.</summary>
     public Task<TableauDeBordDirecteurDto?> ObtenirTableauDivisionAsync(CancellationToken ct = default) =>
         GetAsync<TableauDeBordDirecteurDto>("api/reporting/division", ct);
+
+    public Task<TableauDeBordServiceDto?> ObtenirTableauServiceAsync(CancellationToken ct = default) =>
+        GetAsync<TableauDeBordServiceDto>("api/reporting/service", ct);
 }

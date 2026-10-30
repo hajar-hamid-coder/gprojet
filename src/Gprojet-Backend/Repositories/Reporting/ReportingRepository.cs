@@ -152,6 +152,71 @@ internal sealed class ReportingRepository(GpDbContext db, IHorloge horloge) : IR
                 t.Assigne == null ? null : t.Assigne.Nom + " " + t.Assigne.Prenom))
             .ToListAsync(ct);
 
+    public async Task<IReadOnlyList<EquipeAConstituer>> EquipesAConstituerAsync(Perimetre perimetre, CancellationToken ct = default)
+    {
+        var jour = perimetre.Date;
+        return await Projets(perimetre)
+            .Where(p => p.Statut == StatutProjet.EnCours
+                        && !p.MembreProjets.Any(m => (m.DateDebut == null || m.DateDebut <= jour) && (m.DateFin == null || m.DateFin >= jour)))
+            .OrderBy(p => p.Code)
+            .Select(p => new EquipeAConstituer(p.Id, p.Code, p.Intitule, p.Priorite, p.DateFinPrevue))
+            .ToListAsync(ct);
+    }
+
+    public async Task<IReadOnlyList<ChargeAgent>> ChargeParAgentAsync(Perimetre perimetre, CancellationToken ct = default)
+    {
+        // Même règle de reste à faire que le plan de charge : valeur saisie, sinon estimé × (1 - avancement).
+        var agents = await db.Set<Agent>().AsNoTracking().DansPerimetre(perimetre).Where(a => a.Actif)
+            .OrderBy(a => a.Nom).ThenBy(a => a.Prenom).ThenBy(a => a.Id)
+            .Select(a => new { a.Id, Nom = a.Nom + " " + a.Prenom, a.CapaciteHebdoH }).ToListAsync(ct);
+        var ids = agents.Select(a => a.Id).ToList();
+        var taches = (await db.Set<Tache>().AsNoTracking()
+                .Where(t => t.ResponsableId != null && ids.Contains(t.ResponsableId.Value) && t.Statut.Categorie != CategorieStatut.Termine)
+                .Select(t => new { Agent = t.ResponsableId!.Value, Reste = t.ResteAFaireH ?? (t.ChargeEstimeeH ?? 0m) * (100m - t.AvancementPct) / 100m })
+                .ToListAsync(ct))
+            .GroupBy(t => t.Agent).ToDictionary(g => g.Key, g => (Nb: g.Count(), Reste: g.Sum(t => t.Reste)));
+        return [.. agents.Select(a => taches.TryGetValue(a.Id, out var t)
+            ? new ChargeAgent(a.Id, a.Nom, a.CapaciteHebdoH, t.Nb, t.Reste)
+            : new ChargeAgent(a.Id, a.Nom, a.CapaciteHebdoH, 0, 0m))];
+    }
+
+    public async Task<IReadOnlyList<FeuilleEnAttente>> FeuillesAValiderAsync(Perimetre perimetre, CancellationToken ct = default)
+    {
+        var agents = db.Set<Agent>().DansPerimetre(perimetre).Where(a => a.Id != perimetre.AgentId).Select(a => a.Id);
+        var lignes = await db.Set<FeuilleTemps>().AsNoTracking()
+            .Where(f => f.Statut == StatutFeuilleTemps.Soumise && agents.Contains(f.AgentId))
+            .OrderBy(f => f.DateSoumission).ThenBy(f => f.SemaineDebut).ThenBy(f => f.Id)
+            .Select(f => new { f.Id, f.AgentId, Nom = f.Agent.Nom + " " + f.Agent.Prenom, f.SemaineDebut, f.DateSoumission, Total = f.SaisieTemps.Sum(s => s.DureeH) })
+            .ToListAsync(ct);
+        return [.. lignes.Select(f => new FeuilleEnAttente(f.Id, f.AgentId, f.Nom, f.SemaineDebut, f.Total,
+            f.DateSoumission is { } d ? Jours(horloge.DateDe(d), perimetre.Date) : 0))];
+    }
+
+    public async Task<IReadOnlyList<TacheASurveiller>> TachesBloqueesOuCritiquesAsync(Perimetre perimetre, CancellationToken ct = default) =>
+        await db.Set<Tache>().AsNoTracking().DansPerimetre(perimetre)
+            .Where(t => t.Statut.Categorie != CategorieStatut.Termine
+                        && (t.EstCritique || t.Tickets.Any(k => k.EstBloquant && k.Statut.Categorie != CategorieStatut.Termine)))
+            .OrderBy(t => t.Projet.Code).ThenBy(t => t.CodeWbs).ThenBy(t => t.Id)
+            .Select(t => new TacheASurveiller(t.Id, t.ProjetId, t.Projet.Code, t.CodeWbs, t.Titre, t.EstCritique,
+                t.Tickets.Count(k => k.EstBloquant && k.Statut.Categorie != CategorieStatut.Termine), t.DateFinPrevue,
+                t.Responsable == null ? null : t.Responsable.Nom + " " + t.Responsable.Prenom))
+            .ToListAsync(ct);
+
+    public async Task<IReadOnlyList<TicketEnRetard>> TicketsEnRetardAsync(Perimetre perimetre, CancellationToken ct = default)
+    {
+        var jour = perimetre.Date;
+        var lignes = await db.Set<Ticket>().AsNoTracking().DansPerimetre(perimetre)
+            .Where(t => t.DateEcheance < jour && t.Statut.Categorie != CategorieStatut.Termine)
+            .OrderBy(t => t.DateEcheance).ThenBy(t => t.Numero).ThenBy(t => t.Id)
+            .Select(t => new
+            {
+                t.Id, t.ProjetId, t.Projet.Code, t.Numero, t.Titre, t.Priorite, Echeance = t.DateEcheance!.Value,
+                Assigne = t.Assigne == null ? null : t.Assigne.Nom + " " + t.Assigne.Prenom,
+            })
+            .ToListAsync(ct);
+        return [.. lignes.Select(t => new TicketEnRetard(t.Id, t.ProjetId, t.Code, t.Numero, t.Titre, t.Priorite, t.Echeance, Jours(t.Echeance, jour), t.Assigne))];
+    }
+
     private IQueryable<Projet> Projets(Perimetre perimetre) => db.Set<Projet>().AsNoTracking().DansPerimetre(perimetre);
 
     /// <summary>Affectations dont l'entité cible est dans le périmètre (jamais celles adressées à une autre branche).</summary>

@@ -22,6 +22,16 @@ public static partial class TableauDeBordMapper
         [.. t.Jalons.Select(VersDto)],
         [.. t.Risques.Select(VersDto)]);
 
+    public static TableauDeBordServiceDto VersDto(TableauDeBordService t) => new(
+        t.Date,
+        [.. t.Projets.Where(p => p.EstActif).Select(p => Retard(p, t.Date))],
+        [.. t.Equipes.Select(VersDto)],
+        [.. t.Charges.Select(c => new ChargeAgentDto(c.AgentId, c.AgentNom, c.NbTaches,
+            CalculCharge.Jours(c.ResteH, t.HeuresParJour), CalculCharge.Jours(c.CapaciteHebdoH, t.HeuresParJour)))],
+        [.. t.Feuilles.Select(VersDto)],
+        [.. t.Taches.Select(VersDto)],
+        [.. t.Tickets.Select(VersDto)]);
+
     // Heures -> jours-homme et arrondi : mêmes règles que la synthèse de charge (H-120).
     private static ComparatifDivisionDto Division(ComparatifEntite d, decimal heuresParJour) => new(
         d.EntiteId, d.Libelle, d.NbProjets, d.NbEnRetard, d.AvancementMoyenPct,
@@ -42,4 +52,12 @@ public static partial class TableauDeBordMapper
     private static partial JalonProcheDto VersDto(JalonAEcheance j);
 
     private static partial RisqueCritiqueDto VersDto(RisqueCritique r);
+
+    private static partial EquipeAConstituerDto VersDto(EquipeAConstituer e);
+
+    private static partial FeuilleAValiderDto VersDto(FeuilleEnAttente f);
+
+    private static partial TacheASurveillerDto VersDto(TacheASurveiller t);
+
+    private static partial TicketEnRetardDto VersDto(TicketEnRetard t);
 }

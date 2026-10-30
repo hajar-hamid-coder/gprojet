@@ -745,4 +745,38 @@
   <data name="RpServicesVide" xml:space="preserve"><value>Aucun service avec des projets.</value></data>
   <data name="RpService" xml:space="preserve"><value>Service</value></data>
   <data name="NavTableauDivision" xml:space="preserve"><value>Tableau de la division</value></data>
+  <data name="RpSvTitre" xml:space="preserve"><value>Tableau de bord du service</value></data>
+  <data name="RpSvSousTitre" xml:space="preserve"><value>Projets, équipes, charge des agents et points d'attention de votre service</value></data>
+  <data name="RpSvInterdit" xml:space="preserve"><value>Ce tableau de bord est réservé au Chef de service.</value></data>
+  <data name="NavTableauService" xml:space="preserve"><value>Tableau du service</value></data>
+  <data name="RpSvStatEquipes" xml:space="preserve"><value>Équipes à constituer</value></data>
+  <data name="RpSvStatFeuilles" xml:space="preserve"><value>Feuilles à valider</value></data>
+  <data name="RpSvStatTaches" xml:space="preserve"><value>Tâches à surveiller</value></data>
+  <data name="RpSvStatTickets" xml:space="preserve"><value>Tickets en retard</value></data>
+  <data name="RpSvProjets" xml:space="preserve"><value>Projets du service</value></data>
+  <data name="RpSvProjetsVide" xml:space="preserve"><value>Aucun projet actif dans le service.</value></data>
+  <data name="RpSvEquipes" xml:space="preserve"><value>Équipes à constituer</value></data>
+  <data name="RpSvEquipesVide" xml:space="preserve"><value>Tous les projets en cours ont une équipe.</value></data>
+  <data name="RpSvCharges" xml:space="preserve"><value>Charge par agent</value></data>
+  <data name="RpSvChargesVide" xml:space="preserve"><value>Aucun agent actif dans le service.</value></data>
+  <data name="RpSvFeuilles" xml:space="preserve"><value>Feuilles de temps à valider</value></data>
+  <data name="RpSvFeuillesVide" xml:space="preserve"><value>Aucune feuille en attente de validation.</value></data>
+  <data name="RpSvTaches" xml:space="preserve"><value>Tâches bloquées et critiques</value></data>
+  <data name="RpSvTachesVide" xml:space="preserve"><value>Aucune tâche bloquée ou critique.</value></data>
+  <data name="RpSvTickets" xml:space="preserve"><value>Tickets en retard</value></data>
+  <data name="RpSvTicketsVide" xml:space="preserve"><value>Aucun ticket en retard.</value></data>
+  <data name="RpSvOui" xml:space="preserve"><value>Oui</value></data>
+  <data name="RpSvNon" xml:space="preserve"><value>Non</value></data>
+  <data name="RpColAgent" xml:space="preserve"><value>Agent</value></data>
+  <data name="RpColTaches" xml:space="preserve"><value>Tâches</value></data>
+  <data name="RpColCapacite" xml:space="preserve"><value>Capacité hebdo.</value></data>
+  <data name="RpColSemaine" xml:space="preserve"><value>Semaine du</value></data>
+  <data name="RpColHeures" xml:space="preserve"><value>Heures</value></data>
+  <data name="RpColTache" xml:space="preserve"><value>Tâche</value></data>
+  <data name="RpColCritique" xml:space="preserve"><value>Critique</value></data>
+  <data name="RpColBloquants" xml:space="preserve"><value>Tickets bloquants</value></data>
+  <data name="RpColTicket" xml:space="preserve"><value>Ticket</value></data>
+  <data name="RpColPriorite" xml:space="preserve"><value>Priorité</value></data>
+  <data name="RpColAssigne" xml:space="preserve"><value>Assigné à</value></data>
+  <data name="RpColFinPrevue" xml:space="preserve"><value>Fin prévue</value></data>
 </root>

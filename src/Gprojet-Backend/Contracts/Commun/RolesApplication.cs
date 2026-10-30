@@ -69,6 +69,9 @@ public static class RolesApplication
     /// <summary>Politique : tableau de bord du chef de division.</summary>
     public const string PolitiqueTableauDivision = "TableauDivision";
 
+    /// <summary>Politique : tableau de bord du chef de service.</summary>
+    public const string PolitiqueTableauService = "TableauService";
+
     /// <summary>Politique : administration de l'organisation (les chefs).</summary>
     public const string PolitiqueAdministration = "Administration";
 }

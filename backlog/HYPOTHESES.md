@@ -963,3 +963,24 @@
 **Hypothèse retenue par défaut** : non, politique réservée à CHEF_DIVISION (le Directeur a son tableau) ; traductions ar/en des 8 clés à relire
 **Impact si l'hypothèse est fausse** : ajouter le rôle Directeur et choisir la division
 **Réponse utilisateur** : _en attente_
+
+### H-138 · P8-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:49
+**Question** : Tâche bloquée / critique ?
+**Hypothèse retenue par défaut** : bloquée = au moins un ticket EstBloquant non terminé ; critique = EstCritique (chemin critique) ; liste = union
+**Impact si l'hypothèse est fausse** : changer le prédicat de TachesBloqueesOuCritiquesAsync
+**Réponse utilisateur** : _en attente_
+
+### H-139 · P8-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:49
+**Question** : Équipe à constituer ?
+**Hypothèse retenue par défaut** : projet EnCours sans MembreProjet actif à la date de référence ; Brouillon et EnAffectation exclus
+**Impact si l'hypothèse est fausse** : ajuster le filtre sur Statut
+**Réponse utilisateur** : _en attente_
+
+### H-140 · P8-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:49
+**Question** : Charge par agent et feuilles à valider ?
+**Hypothèse retenue par défaut** : charge = reste à faire (j-h) des tâches non terminées dont l'agent est responsable, agents actifs du service chef inclus, sans comparaison à la capacité ; feuilles = Soumise des agents du périmètre hors celles de l'acteur, attente depuis la soumission
+**Impact si l'hypothèse est fausse** : ajouter la comparaison à la capacité
+**Réponse utilisateur** : _en attente_

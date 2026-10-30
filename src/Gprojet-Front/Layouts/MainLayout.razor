@@ -41,6 +41,9 @@
             <AuthorizeView Policy="@RolesApplication.PolitiqueTableauDivision">
                 <NavigationItem Href="division/tableau" Icone="fa-building" Libelle="@T["NavTableauDivision"]" />
             </AuthorizeView>
+            <AuthorizeView Policy="@RolesApplication.PolitiqueTableauService">
+                <NavigationItem Href="service/tableau" Icone="fa-people-group" Libelle="@T["NavTableauService"]" />
+            </AuthorizeView>
             <AuthorizeView Policy="@RolesApplication.PolitiqueAdministration">
                 <div class="nav-section-label">@T["SectionOrganisation"]</div>
                 <NavigationItem Href="administration" Icone="fa-gear" Libelle="@T["NavAdministration"]" Match="NavLinkMatch.All" />
