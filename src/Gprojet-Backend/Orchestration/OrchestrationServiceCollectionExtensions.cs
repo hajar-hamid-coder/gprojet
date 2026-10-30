@@ -109,6 +109,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<IndexOrchestrator>();
         services.AddScoped<MethodeOrchestrator>();
         services.AddScoped<AssociationOrchestrator>();
+        services.AddScoped<MldOrchestrator>();
         services.AddSingleton<IValidator<SaisieTacheDto>, SaisieTacheDtoValidator>();
         services.AddSingleton<IValidator<DeplacerTacheDto>, DeplacerTacheDtoValidator>();
         services.AddScoped<TacheOrchestrator>();

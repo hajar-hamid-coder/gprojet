@@ -1187,3 +1187,17 @@
 **Hypothèse retenue par défaut** : seuls card_min hors {0,1} et binaire (1,1)-(1,1) signalés (la base rend les cardinalités manquantes impossibles) ; cycle d'héritage refusé en 422 par l'API donc injecté en SQL dans le test ; aucune définition du modèle de la plateforme dans le dépôt : modèle représentatif construit dans le test via l'API T01 (agent, entité organisationnelle réflexive, projet, membre_projet N-N porteuse, phase, tâche, ticket) ; à rejouer sur le vrai modèle saisi au bootstrapping ; route coherence non couverte par l'anti-fuite (H-166) ; Mapping dépend désormais de Services (record DefautCoherence)
 **Impact si l'hypothèse est fausse** : règles à ajouter ; rejouer le contrôle sur le vrai modèle
 **Réponse utilisateur** : _en attente_
+
+### H-170 · P10-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 14:39
+**Question** : Règles R8, R10 et R1 de la transformation ?
+**Hypothèse retenue par défaut** : R8 : composition = CASCADE, agrégation = SET NULL, simple/polymorphe = association.regle_suppression (RESTRICT par défaut), SET NULL sur colonne NOT NULL devient RESTRICT ; R10 TPH : colonne discriminant varchar(63) NOT NULL + CHECK IN des entités concrètes, créée seulement si la racine a des sous-entités, colonnes des sous-entités toujours nullables ; TPT : sous-table = id (PK, FK CASCADE) + ses attributs/FK, audit et suppression logique dans la racine ; TPC : colonnes techniques selon l'entité concrète ; R1 : id UUID = PK, autre identifiant NOT NULL UNIQUE, avec_concurrence sans colonne (xmin), noms de contraintes fk_/ux_/ck_ coupés à 63 caractères ; ENUM = varchar(30) alors qu'un code peut faire 50
+**Impact si l'hypothèse est fausse** : revoir les ON DELETE, le discriminant, la longueur des ENUM
+**Réponse utilisateur** : _en attente_
+
+### H-171 · P10-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 14:39
+**Question** : Persistance et régénération du MLD ?
+**Hypothèse retenue par défaut** : UNIQUE et CHECK non enregistrés (pas de table dédiée) : recalculés à chaque GET/POST depuis le MCD, noms recalculés (une table/colonne renommée à la main n'y apparaît pas) ; régénération retrouve chaque élément par sa source MCD puis par son nom ; surchargé dont la source a disparu = conservé avec conflit 'source' ; cle_etrangere sans est_surchargee donc FK toujours recalculées ; colonne technique renommée à la main non reconnue (une colonne recalculée est ajoutée à côté) ; conflits sortis seulement au POST ; échange de noms entre deux colonnes = 409 ; FK vers entité sans table = colonne sans contrainte ; index saisis (INDEX_ENTITE) non traités, prévus P11 ; génération = droit de modifier le modèle, BROUILLON uniquement ; dérivation de noms unique TransformationMcdMld.Calculer, ControleCoherence la lit (légers changements de comportement du contrôle : discriminant TPH, colonnes d'audit TPT, ordre TPH)
+**Impact si l'hypothèse est fausse** : G P11 doit appeler TransformationMcdMld.Calculer ; ouvrir la génération aux modèles EN_VALIDATION/VALIDE
+**Réponse utilisateur** : _en attente_

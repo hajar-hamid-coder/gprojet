@@ -740,4 +740,170 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
 
         (await ListerAsync<DefautCoherenceDto>(c.Chef, $"{racine}/coherence")).Should().BeEmpty();
     }
+
+    /// <summary>Modèle cohérent du MLD (P10-T03) : client (code, libelle) ← commande (code, libelle, note) par « passe » (1,1)—(0,N).</summary>
+    private static async Task<(ModeleDto M, EntiteDto Client, EntiteDto Commande, AssociationDto Passe)> ModeleMldAsync(Ctx c)
+    {
+        var m = await NouveauModeleAsync(c);
+        var mod = await NouveauModuleAsync(c, m, "vente");
+        var client = await EntiteCompleteAsync(c, m, mod, "client");
+        var commande = await EntiteCompleteAsync(c, m, mod, "commande");
+        await CreerAsync<AttributDto>(c.Chef, $"{c.Racine}/{m.Id}/entites/{commande.Id}/attributs", new SaisieAttributDto("note", "note", TypeLogiqueDto.TexteLong, Ordre: 3));
+        var passe = await AssociationAsync(c, m, "passe", (commande, 1, CardinaliteMaxDto.Un, null), (client, 0, CardinaliteMaxDto.N, null));
+        return (m, client, commande, passe);
+    }
+
+    private static async Task<MldDto> GenererMldAsync(HttpClient client, string racine)
+    {
+        var r = await client.PostAsync($"{racine}/mld/generer", null);
+        r.StatusCode.Should().Be(HttpStatusCode.OK, await r.Content.ReadAsStringAsync());
+        return (await r.Content.ReadFromJsonAsync<MldDto>())!;
+    }
+
+    private static string[] Colonnes(MldDto mld, string table) =>
+        [.. mld.Tables.Single(t => t.Nom == table).Colonnes.Select(c => $"{c.Nom} {c.TypePhysique}{(c.EstNullable ? "" : " NOT NULL")}")];
+
+    [Fact]
+    public async Task Mld_cycle_generer_lire_regenerer_idempotent_puis_modifier_le_mcd_et_suppression_logique()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var (m, client, commande, passe) = await ModeleMldAsync(c);
+        var racine = $"{c.Racine}/{m.Id}";
+
+        // Jamais généré : MLD vide.
+        (await c.Chef.GetFromJsonAsync<MldDto>($"{racine}/mld"))!.Tables.Should().BeEmpty();
+
+        var mld = await GenererMldAsync(c.Chef, racine);
+        string[] techniques = ["id uuid NOT NULL", "cree_le timestamptz NOT NULL", "cree_par uuid", "modifie_le timestamptz", "modifie_par uuid",
+            "est_supprime boolean NOT NULL", "supprime_le timestamptz", "supprime_par uuid"];
+        mld.Tables.Select(t => $"{t.SchemaBd}.{t.Nom}").Should().Equal("vente.client", "vente.commande");
+        Colonnes(mld, "client").Should().Equal([.. techniques, "code varchar NOT NULL", "libelle varchar"]);
+        Colonnes(mld, "commande").Should().Equal([.. techniques, "code varchar NOT NULL", "libelle varchar", "note text", "client_id uuid NOT NULL"]);
+        var tableCommande = mld.Tables.Single(t => t.Nom == "commande");
+        tableCommande.EntiteSourceId.Should().Be(commande.Id);
+        tableCommande.ClesEtrangeres.Should().ContainSingle().Which.Should().Be(new CleEtrangereDto(tableCommande.ClesEtrangeres[0].Id, "fk_commande_client_id",
+            "client_id", "vente", "client", "id", RegleSuppressionDto.Restrict, passe.Pattes.Single(p => p.EntiteId == client.Id).Id));
+        mld.Contraintes.Select(x => $"{x.Table} {x.Type} {x.Nom}").Should().Equal("client Unique ux_client_code", "commande Unique ux_commande_code");
+        mld.Conflits.Should().BeEmpty();
+
+        // Lecture (observateur compris) = MLD généré.
+        (await c.Observateur.GetFromJsonAsync<MldDto>($"{racine}/mld")).Should().BeEquivalentTo(mld);
+
+        // Régénération d'un modèle inchangé : mêmes enregistrements, aucune mise à jour, aucun doublon.
+        var compte = $"SELECT (SELECT count(*) FROM modelisation.table_bd WHERE modele_id = '{m.Id}') || '/' || "
+            + $"(SELECT count(*) FROM modelisation.colonne x JOIN modelisation.table_bd t ON t.id = x.table_id WHERE t.modele_id = '{m.Id}') || '/' || "
+            + $"(SELECT count(*) FROM modelisation.cle_etrangere x JOIN modelisation.table_bd t ON t.id = x.table_id WHERE t.modele_id = '{m.Id}') || '/' || "
+            + $"(SELECT count(*) FROM modelisation.colonne x JOIN modelisation.table_bd t ON t.id = x.table_id WHERE t.modele_id = '{m.Id}' AND (x.modifie_le IS NOT NULL OR t.modifie_le IS NOT NULL))";
+        (await ScalarAsync(compte)).Should().Be("2/22/1/0");
+        (await GenererMldAsync(c.Chef, racine)).Should().BeEquivalentTo(mld);
+        (await ScalarAsync(compte)).Should().Be("2/22/1/0");
+
+        // Le MCD change : un attribut ajouté, un supprimé, l'association supprimée, une entité ajoutée.
+        await CreerAsync<AttributDto>(c.Chef, $"{racine}/entites/{client.Id}/attributs",
+            new SaisieAttributDto("email", "email", TypeLogiqueDto.Texte, Longueur: 120, EstUnique: true, Ordre: 5));
+        var note = (await ListerAsync<AttributDto>(c.Chef, $"{racine}/entites/{commande.Id}/attributs")).Single(a => a.NomTechnique == "note");
+        await Attendre(c.Chef.DeleteAsync($"{racine}/entites/{commande.Id}/attributs/{note.Id}"), HttpStatusCode.NoContent);
+        await Attendre(c.Chef.DeleteAsync($"{racine}/associations/{passe.Id}"), HttpStatusCode.NoContent);
+        var mod = (await ListerAsync<ModuleDto>(c.Chef, $"{racine}/modules")).Single();
+        await EntiteCompleteAsync(c, m, mod, "produit", identifiant: "id", libelle: null);
+
+        var apres = await GenererMldAsync(c.Chef, racine);
+        apres.Tables.Select(t => t.Nom).Should().Equal("client", "commande", "produit");
+        Colonnes(apres, "client").Should().Equal([.. techniques, "code varchar NOT NULL", "libelle varchar", "email varchar(120)"]);
+        Colonnes(apres, "commande").Should().Equal([.. techniques, "code varchar NOT NULL", "libelle varchar"]);
+        Colonnes(apres, "produit").Should().Equal(techniques);
+        apres.Tables.Single(t => t.Nom == "commande").ClesEtrangeres.Should().BeEmpty();
+        apres.Tables.Single(t => t.Nom == "client").Id.Should().Be(mld.Tables.Single(t => t.Nom == "client").Id, "une table conservée garde son identifiant");
+        apres.Contraintes.Should().Contain(x => x.Nom == "ux_client_email");
+
+        // Disparus du MCD : supprimés logiquement (mêmes lignes, est_supprime), pas effacés.
+        var anciennes = mld.Tables.Single(t => t.Nom == "commande").Colonnes.Where(x => x.Nom is "note" or "client_id").Select(x => $"'{x.Id}'");
+        (await ScalarAsync($"SELECT count(*) FROM modelisation.colonne WHERE est_supprime AND id IN ({string.Join(",", anciennes)})")).Should().Be("2");
+        (await ScalarAsync($"SELECT est_supprime FROM modelisation.cle_etrangere WHERE id = '{tableCommande.ClesEtrangeres[0].Id}'")).Should().Be("True");
+    }
+
+    [Fact]
+    public async Task Mld_regeneration_apres_surcharge_conserve_la_surcharge_et_signale_le_conflit()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var (m, client, _, _) = await ModeleMldAsync(c);
+        var racine = $"{c.Racine}/{m.Id}";
+        var mld = await GenererMldAsync(c.Chef, racine);
+        var tableClient = mld.Tables.Single(t => t.Nom == "client");
+        var libelle = tableClient.Colonnes.Single(x => x.Nom == "libelle");
+
+        // Surcharges manuelles : table renommée, colonne renommée et retypée.
+        await Executer($"UPDATE modelisation.table_bd SET nom = 'clients', est_surchargee = true WHERE id = '{tableClient.Id}';"
+            + $"UPDATE modelisation.colonne SET nom = 'libelle_court', type_physique = 'varchar(20)', est_surchargee = true WHERE id = '{libelle.Id}';");
+
+        // Le MCD change sous la surcharge : le libellé passe à 80 caractères.
+        var attribut = (await ListerAsync<AttributDto>(c.Chef, $"{racine}/entites/{client.Id}/attributs")).Single(a => a.NomTechnique == "libelle");
+        await ModifierAsync<AttributDto>(c.Chef, $"{racine}/entites/{client.Id}/attributs/{attribut.Id}",
+            new SaisieAttributDto("libelle", "libelle", TypeLogiqueDto.Texte, Longueur: 80, Ordre: attribut.Ordre, Version: attribut.Version));
+
+        var apres = await GenererMldAsync(c.Chef, racine);
+        var clients = apres.Tables.Single(t => t.Id == tableClient.Id);
+        clients.Nom.Should().Be("clients");
+        clients.EstSurchargee.Should().BeTrue();
+        clients.Colonnes.Single(x => x.Id == libelle.Id).Should().Match<ColonneDto>(x => x.Nom == "libelle_court" && x.TypePhysique == "varchar(20)" && x.EstSurchargee);
+        apres.Conflits.Select(x => (x.Element, x.ElementId, x.Champ, x.ValeurSurchargee, x.ValeurRecalculee)).Should().BeEquivalentTo(new[]
+        {
+            ("TABLE", tableClient.Id, "nom", "clients", "client"),
+            ("COLONNE", libelle.Id, "nom", "libelle_court", "libelle"),
+            ("COLONNE", libelle.Id, "type_physique", "varchar(20)", "varchar(80)"),
+        });
+
+        // La FK de commande vise toujours la table surchargée (même ligne), sans doublon de table ni de colonne.
+        apres.Tables.Single(t => t.Nom == "commande").ClesEtrangeres.Single().TableReferenceeNom.Should().Be("clients");
+        apres.Tables.Should().HaveCount(2);
+        clients.Colonnes.Should().HaveCount(tableClient.Colonnes.Count);
+
+        // Seconde régénération : surcharge toujours conservée, mêmes conflits.
+        (await GenererMldAsync(c.Chef, racine)).Conflits.Should().BeEquivalentTo(apres.Conflits);
+    }
+
+    [Fact]
+    public async Task Mld_generation_refusee_si_erreur_de_coherence_droits_et_perimetre()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var (m, _, _, _) = await ModeleMldAsync(c);
+        var racine = $"{c.Racine}/{m.Id}";
+
+        // Défaut ERREUR (entité sans identifiant) : 422 avec le rapport, rien n'est écrit.
+        var mod = (await ListerAsync<ModuleDto>(c.Chef, $"{racine}/modules")).Single();
+        var sansId = await EntiteCompleteAsync(c, m, mod, "sans_id", identifiant: null, libelle: null);
+        var r = await c.Chef.PostAsync($"{racine}/mld/generer", null);
+        r.StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity);
+        var corps = System.Text.Json.JsonDocument.Parse(await r.Content.ReadAsStringAsync()).RootElement;
+        var defaut = corps.GetProperty("defauts").EnumerateArray().Should().ContainSingle().Subject;
+        defaut.GetProperty("code").GetString().Should().Be("COH_ENTITE_SANS_IDENTIFIANT");
+        defaut.GetProperty("elementId").GetGuid().Should().Be(sansId.Id);
+        (await ScalarAsync($"SELECT count(*) FROM modelisation.table_bd WHERE modele_id = '{m.Id}'")).Should().Be("0");
+        await Attendre(c.Chef.DeleteAsync($"{racine}/entites/{sansId.Id}"), HttpStatusCode.NoContent);
+
+        // Un avertissement seul ne bloque pas ; l'observateur lit mais ne génère pas (403).
+        await EntiteCompleteAsync(c, m, mod, "pays", libelle: null, stereotype: StereotypeDto.Referentiel);
+        await Attendre(c.Observateur.PostAsync($"{racine}/mld/generer", null), HttpStatusCode.Forbidden);
+        await GenererMldAsync(c.Chef, racine);
+        (await c.Observateur.GetFromJsonAsync<MldDto>($"{racine}/mld"))!.Tables.Should().HaveCount(3);
+
+        // Hors périmètre (dir2) : 404 en lecture et en génération, y compris par son propre projet ; modèle inconnu : 404.
+        var dehors = Client(f, "dir2");
+        await Attendre(dehors.GetAsync($"{racine}/mld"), HttpStatusCode.NotFound);
+        await Attendre(dehors.PostAsync($"{racine}/mld/generer", null), HttpStatusCode.NotFound);
+        var q = await dehors.PostAsJsonAsync("/api/projets", new CreerProjetDto("Projet Q", _dev));
+        q.StatusCode.Should().Be(HttpStatusCode.Created, await q.Content.ReadAsStringAsync());
+        var racineQ = $"/api/projets/{(await q.Content.ReadFromJsonAsync<ProjetDto>())!.Id}/modeles/{m.Id}";
+        await Attendre(dehors.GetAsync($"{racineQ}/mld"), HttpStatusCode.NotFound);
+        await Attendre(dehors.PostAsync($"{racineQ}/mld/generer", null), HttpStatusCode.NotFound);
+        await Attendre(c.Chef.PostAsync($"{c.Racine}/{Guid.NewGuid()}/mld/generer", null), HttpStatusCode.NotFound);
+
+        // Modèle validé : génération refusée (422), lecture possible.
+        await Executer($"UPDATE modelisation.modele_domaine SET statut = 'VALIDE' WHERE id = '{m.Id}'");
+        await Attendre(c.Chef.PostAsync($"{racine}/mld/generer", null), HttpStatusCode.UnprocessableEntity);
+        (await c.Chef.GetFromJsonAsync<MldDto>($"{racine}/mld"))!.Tables.Should().HaveCount(3);
+    }
 }

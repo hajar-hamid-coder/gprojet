@@ -746,3 +746,11 @@
 - **2026-10-30 14:11** — Hypothèse H-169 créée pour P10-T02 (bloquante : non).
 - **2026-10-30 14:11** — NOTE P10-T02 — exécuteur OK (essai 1) : ModelisationApi|ControleCoherence|Architecture 55/55
 - **2026-10-30 14:16** — NOTE P10-T02 — vérificateur OK (essai 1) ; 404 hors périmètre de /coherence confirmé (tests l.561, l.582)
+- **2026-10-30 14:16** — NOTE P10-T02 — commit acff746
+- **2026-10-30 14:16** — P10-T02 EN_COURS → A_VALIDER — preuve : dotnet test ModelisationApiTests|ControleCoherenceTests|Architecture → 55/55 (modèle à 7 défauts → rapport exact de 7 : association 1 patte, cardinalité (1,1)-(1,1), conflit de colonne, entité sans identifiant, énumération vide, cycle d'héritage de 3, libellé absent ; modèle représentatif de la plateforme → 0 défaut ; hors périmètre 404); vérificateur OK; commit acff746
+- **2026-10-30 14:16** — P10-T03 NON_FAIT → EN_COURS
+- **2026-10-30 14:16** — NOTE P10-T03 — délégué à executeur-opus (essai 1)
+- **2026-10-30 14:39** — Hypothèse H-170 créée pour P10-T03 (bloquante : non).
+- **2026-10-30 14:39** — Hypothèse H-171 créée pour P10-T03 (bloquante : non).
+- **2026-10-30 14:39** — NOTE P10-T03 — exécuteur OK (essai 1) : TransformationMcdMld 14 tests, ModelisationApi 15/15, TransformationMcdMld|ControleCoherence|Architecture 56/56 ; EntitesTests.Soixante_quatre_types_entites KO (66 trouvées) signalé préexistant
+- **2026-10-30 14:45** — NOTE P10-T03 — vérificateur OK (essai 1) ; EntitesTests KO = régression P9-T05 (2 records dans Entities/Commun), correctif à part

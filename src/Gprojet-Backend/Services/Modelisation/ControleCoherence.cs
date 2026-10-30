@@ -1,5 +1,4 @@
 using Gprojet.Backend.Entities.Modelisation;
-using ColonneDerivee = (string Nom, Gprojet.Backend.Services.Modelisation.TypeElementModele? Type, System.Guid Id, string Element);
 
 namespace Gprojet.Backend.Services.Modelisation;
 
@@ -11,40 +10,41 @@ namespace Gprojet.Backend.Services.Modelisation;
 /// <item>Association incomplète : moins de 2 pattes.</item>
 /// <item>Cardinalités : <c>card_min</c> hors {0, 1} ; binaire (1,1)—(1,1), irréalisable (deux FK NOT NULL croisées).</item>
 /// <item>Héritage cyclique, de longueur quelconque (un défaut par cycle, sur son membre de plus petit nom) ; les entités du cycle sont exclues des autres règles.</item>
-/// <item>Noms en conflit, avec la dérivation MCD → MLD (R1-R7, 03-mcd.md §8) : deux sources → même table <c>schema.nom</c> ; deux colonnes de même nom dans une table
-/// (colonnes techniques, système PostgreSQL, attributs non calculés, FK dérivées des pattes).</item>
+/// <item>Noms en conflit, sur le MLD de <see cref="TransformationMcdMld"/> (seule dérivation des noms, R1-R10) : deux sources → même table <c>schema.nom</c> ;
+/// deux colonnes de même nom dans une table (colonnes techniques et système PostgreSQL, attributs non calculés, FK dérivées des pattes).</item>
 /// <item>Libellé absent : une entité REFERENTIEL, ou référencée par une FK ou une table d'association (liste déroulante <c>{X}Libelle</c>), sans attribut libellé (hérité accepté).</item>
 /// <item>Énumération sans valeur.</item>
 /// </list>
-/// Dérivation des noms (à reprendre telle quelle par le générateur P11) — table d'entité : <c>module.schema_bd . entite.nom_technique</c> ; héritage selon la stratégie
-/// de la racine (TPH par défaut : sous-entités dans la table racine ; TPT : une table par entité ; TPC : une table par entité concrète avec les colonnes héritées) ;
-/// colonnes : <c>id</c>, système (<c>xmin</c>…), audit et suppression logique selon les options, attributs non calculés (un identifiant UUID nommé <c>id</c> est la PK),
-/// FK <c>(rôle de la patte référencée ?? nom technique de l'entité référencée)_id</c> côté patte de cardinalité max 1 (deux max 1 : côté min 1, sinon seconde patte) ;
-/// table d'association (n-aire, porteuse ou N—N) : <c>schema de l'entité de la 1re patte . association.nom_technique</c>, une FK par patte, ses attributs.
 /// </summary>
 internal sealed class ControleCoherence
 {
-    private static readonly string[] ColonnesSysteme = ["id", "tableoid", "xmin", "cmin", "xmax", "cmax", "ctid"];
-    private static readonly string[] ColonnesAudit = ["cree_le", "cree_par", "modifie_le", "modifie_par"];
-    private static readonly string[] ColonnesSuppression = ["est_supprime", "supprime_le", "supprime_par"];
+    /// <summary>Colonnes système PostgreSQL de toute table (hors MLD) : un attribut ne peut pas porter ces noms.</summary>
+    private static readonly string[] ColonnesSysteme = ["tableoid", "xmin", "cmin", "xmax", "cmax", "ctid"];
 
-    private readonly Dictionary<Guid, Module> _modules;
     private readonly List<Entite> _entites;
     private readonly Dictionary<Guid, Entite> _parId;
     private readonly List<Association> _associations;
     private readonly List<DefautCoherence> _defauts = [];
     private readonly HashSet<Guid> _cycliques = [];
     private readonly HashSet<Guid> _referencees = [];
-    private readonly Dictionary<Guid, List<ColonneDerivee>> _clesEtrangeres = [];
-    private readonly List<(string Schema, string Nom, TypeElementModele Type, Guid Id, string Element, List<ColonneDerivee> Colonnes)> _tables = [];
+    private readonly Dictionary<Guid, (Association Association, Patte Patte)> _pattes = [];
+    private readonly ModeleDomaine _modele;
+    private IReadOnlyList<TableCalculee> _tables = [];
 
     private ControleCoherence(ModeleDomaine modele)
     {
-        _modules = modele.Modules.ToDictionary(m => m.Id);
         _entites = [.. modele.Modules.OrderBy(m => m.Ordre).ThenBy(m => m.Code, StringComparer.Ordinal).ThenBy(m => m.Id)
             .SelectMany(m => m.Entites.OrderBy(e => e.NomTechnique, StringComparer.Ordinal).ThenBy(e => e.Id))];
         _parId = _entites.ToDictionary(e => e.Id);
         _associations = [.. modele.Associations.OrderBy(a => a.NomTechnique, StringComparer.Ordinal).ThenBy(a => a.Id)];
+        _modele = modele;
+        foreach (var a in _associations)
+        {
+            foreach (var p in a.Pattes)
+            {
+                _pattes[p.Id] = (a, p);
+            }
+        }
     }
 
     /// <summary>Défauts du modèle, triés par gravité, code, nom technique puis identifiant de l'élément.</summary>
@@ -54,6 +54,7 @@ internal sealed class ControleCoherence
         var c = new ControleCoherence(modele);
         c.ControlerHeritage();
         c.ControlerAssociations();
+        c.Transformer();
         c.ControlerEntites();
         c.ControlerNoms();
         c.ControlerEnumerations(modele);
@@ -133,40 +134,15 @@ internal sealed class ControleCoherence
                 Ajouter(CodesDefautCoherence.Cardinalite, TypeElementModele.Association, a.Id, a.NomTechnique,
                     $"L'association {a.NomTechnique} est (1,1)—(1,1) : chaque côté exigerait l'autre, une des pattes doit être (0,1) ou (x,N).");
             }
-
-            DeriverCles(a, pattes);
         }
     }
 
-    /// <summary>FK d'une binaire (R2, R5, R7) ou table d'association (R3, R4, R6) ; note les entités référencées.</summary>
-    private void DeriverCles(Association a, List<Patte> pattes)
+    /// <summary>MLD dérivé hors entités d'un cycle d'héritage ; entités référencées par une FK (liste déroulante).</summary>
+    private void Transformer()
     {
-        if (pattes.Any(p => !_parId.ContainsKey(p.EntiteId)))
-        {
-            return;
-        }
-
-        if (pattes.Count > 2 || a.Attributs.Count > 0 || pattes.All(p => p.CardMax == CardinaliteMax.N))
-        {
-            var premiere = _parId[pattes[0].EntiteId];
-            var colonnes = Techniques(avecAudit: true, avecSuppression: true);
-            colonnes.AddRange(pattes.Select(p => (ColonneFk(p), (TypeElementModele?)TypeElementModele.Patte, p.Id, NomPatte(a, p))));
-            colonnes.AddRange(ColonnesAttributs(a.Attributs));
-            _tables.Add((Schema(premiere), a.NomTechnique, TypeElementModele.Association, a.Id, a.NomTechnique, colonnes));
-            _referencees.UnionWith(pattes.Select(p => p.EntiteId));
-            return;
-        }
-
-        var maxUn = pattes.Where(p => p.CardMax == CardinaliteMax.Un).ToList();
-        var porteuse = maxUn.Count == 1 ? maxUn[0] : maxUn.Count(p => p.CardMin == 1) == 1 ? maxUn.Single(p => p.CardMin == 1) : pattes[1];
-        var referencee = pattes.Single(p => p != porteuse);
-        _referencees.Add(referencee.EntiteId);
-        if (!_clesEtrangeres.TryGetValue(porteuse.EntiteId, out var cles))
-        {
-            _clesEtrangeres[porteuse.EntiteId] = cles = [];
-        }
-
-        cles.Add((ColonneFk(referencee), TypeElementModele.Patte, referencee.Id, NomPatte(a, referencee)));
+        _tables = TransformationMcdMld.Calculer(_modele, exclues: _cycliques);
+        _referencees.UnionWith(_tables.SelectMany(t => t.Colonnes)
+            .Select(c => c.PatteSourceId is { } p && _pattes.TryGetValue(p, out var x) ? x.Patte.EntiteId : Guid.Empty));
     }
 
     private void ControlerEntites()
@@ -192,47 +168,22 @@ internal sealed class ControleCoherence
 
     private void ControlerNoms()
     {
-        var entitesTables = new List<(string Schema, string Nom, TypeElementModele Type, Guid Id, string Element, List<ColonneDerivee> Colonnes)>();
-        var saines = EntitesSaines.ToList();
-        foreach (var e in saines)
+        foreach (var groupe in _tables.GroupBy(t => (t.Schema, t.Nom)))
         {
-            var lignee = Lignee(e);
-            var racine = lignee[^1];
-            var strategie = racine.StrategieHeritage ?? StrategieHeritage.Tph;
-            if ((strategie == StrategieHeritage.Tph && racine != e) || (strategie == StrategieHeritage.Tpc && e.EstAbstraite))
-            {
-                continue;
-            }
-
-            IEnumerable<Entite> contributrices = strategie switch
-            {
-                StrategieHeritage.Tph => saines.Where(x => Lignee(x)[^1] == e),
-                StrategieHeritage.Tpc => Enumerable.Reverse(lignee),
-                _ => [e],
-            };
-            var colonnes = Techniques(e.AvecAudit, e.AvecSuppressionLogique);
-            foreach (var x in contributrices)
-            {
-                colonnes.AddRange(ColonnesAttributs(x.Attributs.Where(a => !(a is { NomTechnique: "id", EstIdentifiant: true, TypeLogique: TypeLogique.Uuid }))));
-                colonnes.AddRange(_clesEtrangeres.GetValueOrDefault(x.Id) ?? []);
-            }
-
-            entitesTables.Add((Schema(e), e.NomTechnique, TypeElementModele.Entite, e.Id, e.NomTechnique, colonnes));
-        }
-
-        foreach (var groupe in entitesTables.Concat(_tables).GroupBy(t => (t.Schema, t.Nom)))
-        {
-            var premiere = groupe.First();
+            var premiere = groupe.First().Nom;
             foreach (var t in groupe.Skip(1))
             {
-                Ajouter(CodesDefautCoherence.ConflitTable, t.Type, t.Id, t.Element,
-                    $"La table {t.Schema}.{t.Nom} générée pour {t.Element} est déjà générée pour {premiere.Element}.");
+                var (type, id) = (t.EntiteSourceId is not null ? TypeElementModele.Entite : TypeElementModele.Association, t.EntiteSourceId ?? t.AssociationSourceId!.Value);
+                Ajouter(CodesDefautCoherence.ConflitTable, type, id, t.Nom,
+                    $"La table {t.Schema}.{t.Nom} générée pour {t.Nom} est déjà générée pour {premiere}.");
             }
         }
 
-        foreach (var t in entitesTables.Concat(_tables))
+        foreach (var t in _tables)
         {
-            foreach (var groupe in t.Colonnes.GroupBy(c => c.Nom, StringComparer.Ordinal))
+            var colonnes = ColonnesSysteme.Select(n => (Nom: n, Type: (TypeElementModele?)null, Id: Guid.Empty, Element: n))
+                .Concat(t.Colonnes.Select(Source));
+            foreach (var groupe in colonnes.GroupBy(c => c.Nom, StringComparer.Ordinal))
             {
                 var premiere = groupe.First();
                 foreach (var c in groupe.Skip(1).Where(c => c.Type is not null))
@@ -245,6 +196,12 @@ internal sealed class ControleCoherence
         }
     }
 
+    /// <summary>Élément source d'une colonne : attribut, patte (FK) ou aucun (colonne technique).</summary>
+    private (string Nom, TypeElementModele? Type, Guid Id, string Element) Source(ColonneCalculee c) =>
+        c.AttributSourceId is { } a ? (c.Nom, TypeElementModele.Attribut, a, c.Nom)
+        : c.PatteSourceId is { } p && _pattes.TryGetValue(p, out var x) ? (c.Nom, TypeElementModele.Patte, p, NomPatte(x.Association, x.Patte))
+        : (c.Nom, null, Guid.Empty, c.Nom);
+
     private void ControlerEnumerations(ModeleDomaine modele)
     {
         foreach (var e in modele.Modules.SelectMany(m => m.Enumerations).Where(e => e.ValeurEnumerations.Count == 0))
@@ -253,18 +210,6 @@ internal sealed class ControleCoherence
                 $"L'énumération {e.NomTechnique} n'a aucune valeur.");
         }
     }
-
-    private static List<ColonneDerivee> Techniques(bool avecAudit, bool avecSuppression) =>
-        [.. ColonnesSysteme.Concat(avecAudit ? ColonnesAudit : []).Concat(avecSuppression ? ColonnesSuppression : [])
-            .Select(n => (n, (TypeElementModele?)null, Guid.Empty, n))];
-
-    private static IEnumerable<ColonneDerivee> ColonnesAttributs(IEnumerable<Attribut> attributs) =>
-        attributs.Where(a => !a.EstCalcule).OrderBy(a => a.Ordre).ThenBy(a => a.NomTechnique, StringComparer.Ordinal).ThenBy(a => a.Id)
-            .Select(a => (a.NomTechnique, (TypeElementModele?)TypeElementModele.Attribut, a.Id, a.NomTechnique));
-
-    private string Schema(Entite e) => _modules.TryGetValue(e.ModuleId, out var m) ? m.SchemaBd : "";
-
-    private string ColonneFk(Patte p) => (p.Role ?? _parId[p.EntiteId].NomTechnique) + "_id";
 
     private string NomPatte(Association a, Patte p) =>
         $"{a.NomTechnique}.{p.Role ?? (_parId.TryGetValue(p.EntiteId, out var e) ? e.NomTechnique : p.EntiteId.ToString())}";

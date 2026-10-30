@@ -50,4 +50,25 @@ public static partial class ModelisationMapper
     public static partial ParametreMethodeDto VersDto(ParametreMethode parametre);
 
     public static partial DefautCoherenceDto VersDto(DefautCoherence defaut);
+
+    public static partial ConflitMldDto VersDto(ConflitSurcharge conflit);
+
+    public static partial ColonneDto VersDto(Colonne colonne);
+
+    public static partial CleEtrangereDto VersDto(CleEtrangere cle);
+
+    private static partial TypeContrainteDto VersDto(TypeContrainte type);
+
+    /// <summary>MLD persisté (tables par schéma puis nom, colonnes par ordre), contraintes recalculées depuis le MCD courant et conflits.</summary>
+    public static MldDto VersDto(IEnumerable<TableBd> tables, IEnumerable<CleEtrangere> cles, IEnumerable<TableCalculee> calcule, IEnumerable<ConflitSurcharge> conflits)
+    {
+        var parTable = cles.ToLookup(c => c.TableId);
+        return new MldDto(
+            [.. tables.OrderBy(t => t.SchemaBd, StringComparer.Ordinal).ThenBy(t => t.Nom, StringComparer.Ordinal).Select(t => new TableBdDto(
+                t.Id, t.SchemaBd, t.Nom, t.EntiteSourceId, t.AssociationSourceId, t.EstTableAssociation, t.EstSurchargee,
+                [.. t.Colonnes.OrderBy(c => c.Ordre).ThenBy(c => c.Nom, StringComparer.Ordinal).Select(VersDto)],
+                [.. parTable[t.Id].OrderBy(c => c.Nom, StringComparer.Ordinal).Select(VersDto)]))],
+            [.. calcule.SelectMany(t => t.Contraintes.Select(c => new ContrainteDto(t.Schema, t.Nom, c.Nom, VersDto(c.Type), c.Colonnes, c.Expression)))],
+            [.. conflits.Select(VersDto)]);
+    }
 }

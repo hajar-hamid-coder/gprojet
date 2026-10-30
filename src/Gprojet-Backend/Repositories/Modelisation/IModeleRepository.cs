@@ -94,4 +94,13 @@ public interface IModeleRepository
 
     /// <summary>Méthode de l'entité avec ses paramètres (suivie).</summary>
     Task<Methode?> ObtenirMethodeAsync(Guid entiteId, Guid methodeId, CancellationToken ct = default);
+
+    /// <summary>Types physiques PostgreSQL par type logique (<c>modelisation.correspondance_type</c>, cible POSTGRESQL).</summary>
+    Task<IReadOnlyDictionary<TypeLogique, string>> TypesPhysiquesAsync(CancellationToken ct = default);
+
+    /// <summary>MLD persisté du modèle : tables avec leurs colonnes (suivies si <paramref name="suivi"/>, pour la régénération).</summary>
+    Task<IReadOnlyList<TableBd>> ChargerMldAsync(Guid modeleId, bool suivi, CancellationToken ct = default);
+
+    /// <summary>Clés étrangères du MLD persisté, avec colonne, table et colonne référencées (suivies si <paramref name="suivi"/>).</summary>
+    Task<IReadOnlyList<CleEtrangere>> ChargerClesEtrangeresAsync(Guid modeleId, bool suivi, CancellationToken ct = default);
 }

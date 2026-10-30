@@ -1,3 +1,4 @@
+using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities;
 using Gprojet.Backend.Entities.Modelisation;
 using Microsoft.EntityFrameworkCore;
@@ -126,4 +127,21 @@ internal sealed class ModeleRepository(GpDbContext db) : IModeleRepository
 
     public Task<Methode?> ObtenirMethodeAsync(Guid entiteId, Guid methodeId, CancellationToken ct = default) =>
         db.Set<Methode>().Include(m => m.ParametreMethodes.OrderBy(p => p.Ordre)).FirstOrDefaultAsync(m => m.Id == methodeId && m.EntiteId == entiteId, ct);
+
+    public async Task<IReadOnlyDictionary<TypeLogique, string>> TypesPhysiquesAsync(CancellationToken ct = default) =>
+        (await db.Set<CorrespondanceType>().AsNoTracking().Where(c => c.Cible == CibleCorrespondance.Postgresql).ToListAsync(ct))
+            .ToDictionary(c => ValeurEnumSql.DepuisSql<TypeLogique>(c.TypeLogique), c => c.TypePhysique);
+
+    public async Task<IReadOnlyList<TableBd>> ChargerMldAsync(Guid modeleId, bool suivi, CancellationToken ct = default)
+    {
+        var requete = db.Set<TableBd>().Include(t => t.Colonnes).AsSplitQuery().Where(t => t.ModeleId == modeleId);
+        return await (suivi ? requete : requete.AsNoTracking()).ToListAsync(ct);
+    }
+
+    public async Task<IReadOnlyList<CleEtrangere>> ChargerClesEtrangeresAsync(Guid modeleId, bool suivi, CancellationToken ct = default)
+    {
+        var requete = db.Set<CleEtrangere>().Include(c => c.Colonne).Include(c => c.TableReferencee).Include(c => c.ColonneReferencee)
+            .Where(c => c.Table.ModeleId == modeleId);
+        return await (suivi ? requete : requete.AsNoTracking()).ToListAsync(ct);
+    }
 }
