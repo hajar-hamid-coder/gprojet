@@ -660,3 +660,12 @@
 - **2026-10-30 09:05** — Hypothèse H-144 créée pour P8-T06 (bloquante : non).
 - **2026-10-30 09:05** — NOTE P8-T06 — exécuteur OK (essai 1) : front 200/200, back Reporting 19/19, hors intégration 202/202
 - **2026-10-30 09:06** — NOTE P8-T06 — vérificateur OK (essai 1)
+- **2026-10-30 09:06** — NOTE P8-T06 — commit 18323bb
+- **2026-10-30 09:06** — P8-T06 EN_COURS → A_VALIDER — preuve : dotnet test → front 200/200 (ReportingDrillDownTests 6 : clic division → +1 niveau et URL ?entite=<id>), back Reporting+Architecture 46/46 (division sœur, autre direction, entité inconnue refusées); vérificateur OK; commit 18323bb
+- **2026-10-30 09:06** — P8-T07 NON_FAIT → EN_COURS
+- **2026-10-30 09:06** — NOTE P8-T07 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 09:12** — Hypothèse H-145 créée pour P8-T07 (bloquante : non).
+- **2026-10-30 09:13** — Hypothèse H-146 créée pour P8-T07 (bloquante : non).
+- **2026-10-30 09:13** — Hypothèse H-147 créée pour P8-T07 (bloquante : non).
+- **2026-10-30 09:13** — NOTE P8-T07 — exécuteur OK (essai 1) : back Unitaires|Architecture 35/35, front 202/202
+- **2026-10-30 09:13** — NOTE P8-T07 — vérificateur OK (essai 1)

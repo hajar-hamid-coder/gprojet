@@ -383,3 +383,4 @@ button.saisie-valeur:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--
 .fil-ariane { flex-wrap: wrap; }
 .fil-ariane a.crumb { text-decoration: none; }
 .fil-ariane a.crumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.actions-export { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }

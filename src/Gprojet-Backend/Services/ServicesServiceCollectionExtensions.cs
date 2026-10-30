@@ -44,6 +44,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IEquipeProjetService, EquipeProjetService>();
         services.AddScoped<ISuiviProjetService, SuiviProjetService>();
         services.AddScoped<IReportingService, ReportingService>();
+        services.AddSingleton<IExportRapportService, ExportRapportService>();
         return services;
     }
 }

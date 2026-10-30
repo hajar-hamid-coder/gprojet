@@ -33,4 +33,18 @@ public sealed class ReportingController(ReportingOrchestrator orchestrateur) : C
     [Authorize(Policy = RolesApplication.PolitiqueTableauAgent)]
     public async Task<ActionResult<TableauDeBordAgentDto>> TableauDeBordAgent(CancellationToken ct) =>
         Ok(await orchestrateur.TableauDeBordAgentAsync(ct));
+
+    /// <summary>Export Excel (<c>xlsx</c>) ou PDF d'un tableau de bord ; rôle et périmètre contrôlés comme pour l'écran (403 hors rôle).</summary>
+    [HttpGet("export/{rapport}")]
+    [Authorize]
+    public async Task<IActionResult> Exporter(string rapport, [FromQuery] string? format, [FromQuery] Guid? entite, CancellationToken ct)
+    {
+        if (format is not ("xlsx" or "pdf"))
+        {
+            return Problem(statusCode: StatusCodes.Status400BadRequest, title: "Format d'export invalide (xlsx ou pdf).");
+        }
+
+        var f = await orchestrateur.ExporterAsync(rapport, format == "pdf", entite, ct);
+        return File(f.Contenu, f.TypeMime, f.Nom);
+    }
 }

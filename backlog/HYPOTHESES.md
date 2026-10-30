@@ -1012,3 +1012,24 @@
 **Hypothèse retenue par défaut** : le tableau s'arrête à Direction → Division → Service ; Projet, Phase, Tâche, Ticket, Agent fournis par le composant générique FilAriane mais non branchés (pages sans fil)
 **Impact si l'hypothèse est fausse** : brancher les liens projets et agents, hors périmètre de la tâche
 **Réponse utilisateur** : _en attente_
+
+### H-145 · P8-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 09:12
+**Question** : Versions des bibliothèques d'export et licences ?
+**Hypothèse retenue par défaut** : ClosedXML 0.105.0 (MIT) + PDFsharp-MigraDoc 6.2.4 (MIT, net10.0) ; PdfPig 0.1.16 (Apache 2.0) dans le projet de test seulement ; ClosedXML tire SixLabors.Fonts 1.0.0 sous Six Labors Split License (Apache 2.0 pour usage open source) : licence à faire valider ; System.Security.Cryptography.Pkcs transitif (CVE NU1902/NU1903) relevé en référence directe 10.0.13
+**Impact si l'hypothèse est fausse** : changer les versions dans Directory.Packages.props ; retirer la référence Pkcs quand PDFsharp sera corrigé
+**Réponse utilisateur** : _en attente_
+
+### H-146 · P8-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 09:12
+**Question** : Polices du PDF ?
+**Hypothèse retenue par défaut** : PDFsharp core n'a pas de police par défaut : polices système sous Windows, sinon Liberation Sans/DejaVu Sans lues dans /usr/share/fonts (Geist woff2 illisible) ; non testé sous Linux, l'image Docker devra installer fonts-liberation ou fonts-dejavu-core, sans police l'export PDF échoue avec erreur explicite
+**Impact si l'hypothèse est fausse** : export PDF indisponible sous Docker sans police
+**Réponse utilisateur** : _en attente_
+
+### H-147 · P8-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 09:13
+**Question** : Langue, logo et nom de fichier des exports ?
+**Hypothèse retenue par défaut** : titres et colonnes en français côté serveur (boutons front en 3 langues) ; logo générique = sigle de l'entité (3 initiales max) sur fond bleu, entité = dernier élément du fil (Directeur/Division) ou 'Service'/'Agent' ; fichier nommé rapport-{type}.{ext} par le front
+**Impact si l'hypothèse est fausse** : paramètre de culture au mapper ; logos officiels à remplacer (H-007)
+**Réponse utilisateur** : _en attente_

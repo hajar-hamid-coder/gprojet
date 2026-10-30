@@ -21,6 +21,18 @@ public abstract class ApiClientBase(HttpClient http)
     protected Task DeleteAsync(string url, CancellationToken ct = default) =>
         EnvoyerAsync<object>(new HttpRequestMessage(HttpMethod.Delete, url), ct);
 
+    /// <summary>Télécharge un fichier binaire (export) ; les erreurs ProblemDetails deviennent des <see cref="ApiException"/>.</summary>
+    protected async Task<byte[]> TelechargerAsync(string url, CancellationToken ct = default)
+    {
+        using var reponse = await http.GetAsync(url, ct);
+        if (!reponse.IsSuccessStatusCode)
+        {
+            throw await LireErreurAsync(reponse, ct);
+        }
+
+        return await reponse.Content.ReadAsByteArrayAsync(ct);
+    }
+
     private static HttpRequestMessage Avec(HttpMethod methode, string url, object? corps) =>
         new(methode, url) { Content = JsonContent.Create(corps, options: Json) };
 

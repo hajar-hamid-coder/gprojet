@@ -1,0 +1,52 @@
+@using Gprojet.Front.Api
+@using Gprojet.Front.Services
+@using Microsoft.JSInterop
+@inject ReportingService Reporting
+@inject GestionnaireErreursUi Erreurs
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+@* Export Excel / PDF du tableau affiché : le serveur applique le même périmètre que l'écran. *@
+<div class="actions-export">
+    <button type="button" id="export-xlsx" class="toolbar-btn" disabled="@_enCours" @onclick='() => ExporterAsync("xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")'>
+        <i class="fa-solid fa-file-excel" aria-hidden="true"></i> @T["RpExportExcel"]
+    </button>
+    <button type="button" id="export-pdf" class="toolbar-btn" disabled="@_enCours" @onclick='() => ExporterAsync("pdf", "application/pdf")'>
+        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> @T["RpExportPdf"]
+    </button>
+    @if (_enCours)
+    {
+        <span class="texte-secondaire" role="status">@T["RpExportEnCours"]</span>
+    }
+    @if (_erreur is not null)
+    {
+        <span class="texte-secondaire" role="alert">@_erreur</span>
+    }
+</div>
+
+@code {
+    private bool _enCours;
+    private string? _erreur;
+
+    [Parameter, EditorRequired] public string Rapport { get; set; } = "";
+    [Parameter] public Guid? Entite { get; set; }
+
+    private async Task ExporterAsync(string format, string type)
+    {
+        _enCours = true;
+        _erreur = null;
+        try
+        {
+            var octets = await Reporting.ExporterAsync(Rapport, format, Entite);
+            await Js.InvokeVoidAsync("gpTelecharger", $"rapport-{Rapport}.{format}", type, Convert.ToBase64String(octets));
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreur = e is ApiException a ? Erreurs.Message(a) : T["RpExportErreur"].Value;
+        }
+        finally
+        {
+            _enCours = false;
+        }
+    }
+}

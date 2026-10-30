@@ -19,6 +19,7 @@
 </div>
 
 <FilAriane Elements="_fil" />
+<ExportRapport Rapport="@Rapport" Entite="_courante" />
 
 @if (_etat == Etat.Interdit)
 {
@@ -243,6 +244,7 @@ else
     /// <summary>Textes propres au niveau affiché : le comparatif porte sur les divisions (Directeur) ou les services (chef de division).</summary>
     public sealed record TextesComparatif(string Titre, string Graphique, string Vide, string Colonne);
 
+    [Parameter, EditorRequired] public string Rapport { get; set; } = "";
     [Parameter, EditorRequired] public string Titre { get; set; } = "";
     [Parameter, EditorRequired] public string SousTitre { get; set; } = "";
     [Parameter, EditorRequired] public string Interdit { get; set; } = "";

@@ -803,4 +803,8 @@
   <data name="RpAgAujourdhui" xml:space="preserve"><value>اليوم</value></data>
   <data name="RpAgDans" xml:space="preserve"><value>خلال {0} يوم</value></data>
   <data name="RpVoirDetail" xml:space="preserve"><value>عرض تفاصيل {0}</value></data>
+  <data name="RpExportExcel" xml:space="preserve"><value>تصدير إلى Excel</value></data>
+  <data name="RpExportPdf" xml:space="preserve"><value>تصدير إلى PDF</value></data>
+  <data name="RpExportEnCours" xml:space="preserve"><value>جارٍ التصدير...</value></data>
+  <data name="RpExportErreur" xml:space="preserve"><value>تعذر التصدير، يرجى المحاولة مرة أخرى.</value></data>
 </root>

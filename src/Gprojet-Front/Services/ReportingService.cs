@@ -29,4 +29,10 @@ public sealed class ReportingService(ReportingApiClient api, ChargementService c
         using var _ = chargement.Demarrer();
         return await api.ObtenirTableauAgentAsync(ct) ?? throw new ApiException(500);
     }
+
+    public async Task<byte[]> ExporterAsync(string rapport, string format, Guid? entite = null, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.ExporterAsync(rapport, format, entite, ct);
+    }
 }
