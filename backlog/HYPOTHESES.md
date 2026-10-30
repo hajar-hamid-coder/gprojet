@@ -1033,3 +1033,24 @@
 **Hypothèse retenue par défaut** : titres et colonnes en français côté serveur (boutons front en 3 langues) ; logo générique = sigle de l'entité (3 initiales max) sur fond bleu, entité = dernier élément du fil (Directeur/Division) ou 'Service'/'Agent' ; fichier nommé rapport-{type}.{ext} par le front
 **Impact si l'hypothèse est fausse** : paramètre de culture au mapper ; logos officiels à remplacer (H-007)
 **Réponse utilisateur** : _en attente_
+
+### H-148 · P8-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 09:20
+**Question** : Destinataires des rapports planifiés ?
+**Hypothèse retenue par défaut** : responsable actif de chaque entité seulement (ni délégataires ni intérimaires), périmètre calculé pour lui avec ses délégations actives ; rapport selon le niveau de l'entité
+**Impact si l'hypothèse est fausse** : ajouter les délégataires : une requête de plus
+**Réponse utilisateur** : _en attente_
+
+### H-149 · P8-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 09:20
+**Question** : Contenu, cadence et configuration SMTP ?
+**Hypothèse retenue par défaut** : corps HTML = sections du tableau de bord du rôle + Excel en pièce jointe (pas de PDF) ; cron Jobs:CronRapportHebdomadaire (0 0 8 ? * MON) et Jobs:CronRapportMensuel (0 0 8 1 * ?) à 08:00 Africa/Casablanca ; Courriel:DossierEml en développement sinon SMTP BCL (Courriel:Hote/Port/Ssl/Utilisateur/MotDePasse/Expediteur via variables Courriel__*), rien configuré par défaut ; clés à reporter dans la documentation de déploiement
+**Impact si l'hypothèse est fausse** : sans Courriel:Hote en production aucun rapport ne part
+**Réponse utilisateur** : _en attente_
+
+### H-150 · P8-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 09:20
+**Question** : Chef sans e-mail ou en erreur SMTP ?
+**Hypothèse retenue par défaut** : échec journalisé (id du chef et type d'exception, sans adresse) et ignoré, sans nouvelle tentative avant la prochaine échéance ; aucun envoi SMTP réel testé
+**Impact si l'hypothèse est fausse** : ajouter une reprise
+**Réponse utilisateur** : _en attente_

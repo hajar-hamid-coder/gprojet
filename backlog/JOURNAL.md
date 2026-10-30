@@ -669,3 +669,12 @@
 - **2026-10-30 09:13** — Hypothèse H-147 créée pour P8-T07 (bloquante : non).
 - **2026-10-30 09:13** — NOTE P8-T07 — exécuteur OK (essai 1) : back Unitaires|Architecture 35/35, front 202/202
 - **2026-10-30 09:13** — NOTE P8-T07 — vérificateur OK (essai 1)
+- **2026-10-30 09:13** — NOTE P8-T07 — commit 54c99de
+- **2026-10-30 09:13** — P8-T07 EN_COURS → A_VALIDER — preuve : dotnet test → back ExportRapport|Architecture 29/29 (Excel 6 feuilles, en-têtes et 3 lignes attendus ; PDF : texte extrait contient le titre du rapport), front 202/202; vérificateur OK; commit 54c99de
+- **2026-10-30 09:14** — P8-T08 NON_FAIT → EN_COURS
+- **2026-10-30 09:14** — NOTE P8-T08 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 09:20** — Hypothèse H-148 créée pour P8-T08 (bloquante : non).
+- **2026-10-30 09:20** — Hypothèse H-149 créée pour P8-T08 (bloquante : non).
+- **2026-10-30 09:20** — Hypothèse H-150 créée pour P8-T08 (bloquante : non).
+- **2026-10-30 09:20** — NOTE P8-T08 — exécuteur OK (essai 1) : RapportsPlanifies 3/3, Architecture+Reporting+Unitaires 217/217
+- **2026-10-30 09:21** — NOTE P8-T08 — vérificateur OK (essai 1)

@@ -16,6 +16,9 @@ public class DepotEntitesFactice : IEntiteOrganisationnelleRepository
     public virtual Task<EntiteOrganisationnelle?> ObtenirDirigeeAsync(Guid agentId, CancellationToken ct = default) =>
         Task.FromResult(Entites.FirstOrDefault(e => e.ResponsableId == agentId && e.Actif));
 
+    public virtual Task<IReadOnlyList<EntiteOrganisationnelle>> ListerAvecResponsableAsync(CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlyList<EntiteOrganisationnelle>>([]);
+
     public virtual Task<IReadOnlyList<EntiteOrganisationnelle>> ListerDelegueesAsync(Guid delegataireId, DateOnly jour, CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<EntiteOrganisationnelle>>([]);
 

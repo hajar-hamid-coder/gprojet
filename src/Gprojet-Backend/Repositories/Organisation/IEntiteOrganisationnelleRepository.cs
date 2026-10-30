@@ -15,6 +15,9 @@ public interface IEntiteOrganisationnelleRepository
     /// </summary>
     Task<IReadOnlyList<EntiteOrganisationnelle>> ListerDelegueesAsync(Guid delegataireId, DateOnly jour, CancellationToken ct = default);
 
+    /// <summary>Entités actives qui ont un responsable actif (avec son <c>Responsable</c> chargé), sans suivi : les chefs destinataires des rapports planifiés.</summary>
+    Task<IReadOnlyList<EntiteOrganisationnelle>> ListerAvecResponsableAsync(CancellationToken ct = default);
+
     /// <summary>Entité suivie par le contexte (modifiable), sinon null.</summary>
     Task<EntiteOrganisationnelle?> GetByIdAsync(Guid id, CancellationToken ct = default);
 

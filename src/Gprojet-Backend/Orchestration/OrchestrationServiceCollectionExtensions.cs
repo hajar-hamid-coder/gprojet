@@ -97,6 +97,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<DeciderValidationPhaseDto>, DeciderValidationPhaseDtoValidator>();
         services.AddScoped<ValidationPhaseOrchestrator>();
         services.AddScoped<ReportingOrchestrator>();
+        services.AddScoped<RapportsPlanifiesOrchestrator>();
         return services;
     }
 }

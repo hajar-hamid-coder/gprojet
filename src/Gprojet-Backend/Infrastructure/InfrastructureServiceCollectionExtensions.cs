@@ -2,6 +2,7 @@ using Gprojet.Backend.Common;
 using Gprojet.Backend.Common.Evenements;
 using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Infrastructure.Authentification;
+using Gprojet.Backend.Infrastructure.Courriel;
 using Gprojet.Backend.Infrastructure.Evenements;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -15,6 +16,7 @@ public static class InfrastructureServiceCollectionExtensions
 
     public static IServiceCollection AddGpInfrastructure(this IServiceCollection services, IHostEnvironment env)
     {
+        services.AddSingleton<IEnvoiCourriel, EnvoiCourriel>();
         services.AddSingleton<IHorloge, HorlogeSysteme>();
         services.AddScoped<ContexteRequete>();
         services.AddHttpContextAccessor();

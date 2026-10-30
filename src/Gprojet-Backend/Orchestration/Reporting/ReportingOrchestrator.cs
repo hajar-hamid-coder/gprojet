@@ -25,15 +25,17 @@ public sealed class ReportingOrchestrator(IReportingService service, IPerimetreC
     /// <exception cref="RequeteInvalideException">Rapport inconnu.</exception>
     public async Task<FichierExport> ExporterAsync(string rapport, bool pdf, Guid? entiteId = null, CancellationToken ct = default)
     {
-        var p = await perimetre.ObtenirAsync(ct);
-        var donnees = rapport switch
-        {
-            "directeur" => RapportExportMapper.VersRapport(TableauDeBordMapper.VersDto(await service.TableauDeBordDirecteurAsync(p, entiteId, ct)), "Tableau de bord du Directeur", "Division"),
-            "division" => RapportExportMapper.VersRapport(TableauDeBordMapper.VersDto(await service.TableauDeBordDivisionAsync(p, entiteId, ct)), "Tableau de bord de la division", "Service"),
-            "service" => RapportExportMapper.VersRapport(TableauDeBordMapper.VersDto(await service.TableauDeBordServiceAsync(p, ct)), "Tableau de bord du service"),
-            "agent" => RapportExportMapper.VersRapport(TableauDeBordMapper.VersDto(await service.TableauDeBordAgentAsync(p, ct)), "Tableau de bord de l'agent"),
-            _ => throw new RequeteInvalideException($"Rapport inconnu : {rapport}."),
-        };
+        var donnees = await RapportPourAsync(await perimetre.ObtenirAsync(ct), rapport, entiteId, ct);
         return pdf ? export.Pdf(donnees) : export.Excel(donnees);
     }
+
+    /// <summary>Rapport tabulaire d'un tableau de bord pour un périmètre donné (celui de l'appelant, ou celui d'un chef pour les rapports planifiés).</summary>
+    public async Task<RapportExport> RapportPourAsync(Perimetre p, string rapport, Guid? entiteId = null, CancellationToken ct = default) => rapport switch
+    {
+        "directeur" => RapportExportMapper.VersRapport(TableauDeBordMapper.VersDto(await service.TableauDeBordDirecteurAsync(p, entiteId, ct)), "Tableau de bord du Directeur", "Division"),
+        "division" => RapportExportMapper.VersRapport(TableauDeBordMapper.VersDto(await service.TableauDeBordDivisionAsync(p, entiteId, ct)), "Tableau de bord de la division", "Service"),
+        "service" => RapportExportMapper.VersRapport(TableauDeBordMapper.VersDto(await service.TableauDeBordServiceAsync(p, ct)), "Tableau de bord du service"),
+        "agent" => RapportExportMapper.VersRapport(TableauDeBordMapper.VersDto(await service.TableauDeBordAgentAsync(p, ct)), "Tableau de bord de l'agent"),
+        _ => throw new RequeteInvalideException($"Rapport inconnu : {rapport}."),
+    };
 }

@@ -7,6 +7,12 @@ public static class PlanificationJobs
     public const string CleHeure = "Jobs:HeureAlerteAffectation";
     public const string CleHeureCharge = "Jobs:HeureAlerteCharge";
 
+    /// <summary>Cron Quartz du rapport hebdomadaire aux chefs (défaut : lundi 08:00, Africa/Casablanca).</summary>
+    public const string CleCronRapportHebdo = "Jobs:CronRapportHebdomadaire";
+
+    /// <summary>Cron Quartz du rapport mensuel aux chefs (défaut : le 1er du mois à 08:00, Africa/Casablanca).</summary>
+    public const string CleCronRapportMensuel = "Jobs:CronRapportMensuel";
+
     /// <summary>Planification quotidienne (défaut 07:00 pour les affectations, 07:30 pour la charge consommée, fuseau Africa/Casablanca). Heure invalide : démarrage refusé.</summary>
     public static void PlanifierJobsGp(this IQuartzBuilder q, IConfiguration configuration)
     {
@@ -25,5 +31,18 @@ public static class PlanificationJobs
             .WithCronSchedule(
                 $"0 {heureCharge.Minute} {heureCharge.Hour} * * ?",
                 c => c.InTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Africa/Casablanca"))));
+
+        var cleRapport = new JobKey("rapport-planifie", "gprojet");
+        q.AddJob<RapportPlanifieJob>(j => j.WithIdentity(cleRapport).StoreDurably());
+        foreach (var (periodicite, cleCron, defaut) in new[]
+        {
+            ("hebdomadaire", CleCronRapportHebdo, "0 0 8 ? * MON"),
+            ("mensuel", CleCronRapportMensuel, "0 0 8 1 * ?"),
+        })
+        {
+            q.AddTrigger(t => t.WithIdentity($"rapport-planifie-{periodicite}", "gprojet").ForJob(cleRapport)
+                .UsingJobData(RapportPlanifieJob.ClePeriodicite, periodicite)
+                .WithCronSchedule(configuration[cleCron] ?? defaut, c => c.InTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Africa/Casablanca"))));
+        }
     }
 }

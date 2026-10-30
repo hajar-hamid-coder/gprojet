@@ -9,6 +9,10 @@ internal sealed class EntiteOrganisationnelleRepository(GpDbContext db) : Reposi
     public Task<EntiteOrganisationnelle?> ObtenirDirigeeAsync(Guid agentId, CancellationToken ct = default) =>
         Db.Set<EntiteOrganisationnelle>().AsNoTracking().FirstOrDefaultAsync(e => e.ResponsableId == agentId && e.Actif, ct);
 
+    public async Task<IReadOnlyList<EntiteOrganisationnelle>> ListerAvecResponsableAsync(CancellationToken ct = default) =>
+        await Db.Set<EntiteOrganisationnelle>().AsNoTracking().Include(e => e.Responsable)
+            .Where(e => e.Actif && e.Responsable != null && e.Responsable.Actif).OrderBy(e => e.Chemin).ToListAsync(ct);
+
     public async Task<IReadOnlyList<EntiteOrganisationnelle>> ListerDelegueesAsync(Guid delegataireId, DateOnly jour, CancellationToken ct = default) =>
         await Db.Set<Delegation>().AsNoTracking()
             .Where(DelegationsActives.Recues(delegataireId, jour))
