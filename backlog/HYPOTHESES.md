@@ -1201,3 +1201,24 @@
 **Hypothèse retenue par défaut** : UNIQUE et CHECK non enregistrés (pas de table dédiée) : recalculés à chaque GET/POST depuis le MCD, noms recalculés (une table/colonne renommée à la main n'y apparaît pas) ; régénération retrouve chaque élément par sa source MCD puis par son nom ; surchargé dont la source a disparu = conservé avec conflit 'source' ; cle_etrangere sans est_surchargee donc FK toujours recalculées ; colonne technique renommée à la main non reconnue (une colonne recalculée est ajoutée à côté) ; conflits sortis seulement au POST ; échange de noms entre deux colonnes = 409 ; FK vers entité sans table = colonne sans contrainte ; index saisis (INDEX_ENTITE) non traités, prévus P11 ; génération = droit de modifier le modèle, BROUILLON uniquement ; dérivation de noms unique TransformationMcdMld.Calculer, ControleCoherence la lit (légers changements de comportement du contrôle : discriminant TPH, colonnes d'audit TPT, ordre TPH)
 **Impact si l'hypothèse est fausse** : G P11 doit appeler TransformationMcdMld.Calculer ; ouvrir la génération aux modèles EN_VALIDATION/VALIDE
 **Réponse utilisateur** : _en attente_
+
+### H-172 · P10-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 15:10
+**Question** : Source du SQL et ré-exécution du script ?
+**Hypothèse retenue par défaut** : le DDL part du MLD persisté (état après T03 et surcharges) complété des UNIQUE/CHECK recalculés, rapprochés par source (attribut, patte, nom) ; si le MCD a changé depuis la dernière génération du MLD, le SQL reflète l'ancien MLD (pas d'avertissement de péremption) ; script ré-exécutable sans erreur (IF NOT EXISTS, FK en drop puis add) mais ce n'est pas une migration : une table existante n'est pas modifiée
+**Impact si l'hypothèse est fausse** : avertissement de péremption à ajouter ; migrations de schéma = tâche séparée
+**Réponse utilisateur** : _en attente_
+
+### H-173 · P10-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 15:10
+**Question** : Valeurs par défaut, index et noms de contraintes du DDL ?
+**Hypothèse retenue par défaut** : valeur par défaut = expression SQL copiée telle quelle (seuls ;, -- et /* refusés en 422), donc un défaut texte non quoté (ACTIF) donne du SQL invalide ; PK au nom PostgreSQL par défaut (<table>_pkey) ; UNIQUE toujours émis en index uniques (partiels si suppression logique) ; index non uniques ou composites de index_entite non générés (T03 ne les met pas dans le MLD) ; CHECK d'énumération triés par code ; identifiants quotés si non snake_case ou mot réservé (pg_get_keywords R et T) ; R5 avec deux côtés (0,1) place la FK sur la 2e patte
+**Impact si l'hypothèse est fausse** : scinder littéral/expression dans le métamodèle ; étendre T03 aux index
+**Réponse utilisateur** : _en attente_
+
+### H-174 · P10-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 15:27
+**Question** : Valeurs par défaut et types physiques : liste blanche ?
+**Hypothèse retenue par défaut** : attribut.valeur_defaut limité à : nombre signé, true/false/null, texte entre apostrophes (apostrophes doublées), now(), current_date, current_timestamp, uuidv7(), gen_random_uuid() — refus en 400 à la saisie et 422 à la génération ; types physiques limités à integer, bigint, smallint, numeric[(p[,s])], varchar[(n)], text, boolean, date, time, timestamp [with|without time zone], timestamptz, uuid, jsonb, bytea, double precision, real, suffixe [] optionnel (couvre correspondance_type) ; motif dupliqué entre ReglesModelisation et GenerateurMpdPostgres (couches), un test garantit l'identité ; un défaut texte non quoté (ACTIF) est refusé ; le générateur P11 devra traduire ces littéraux SQL en C#
+**Impact si l'hypothèse est fausse** : élargir la liste (char(n), json, interval, inet…) ; modèles existants avec un défaut hors liste = 422 jusqu'à correction
+**Réponse utilisateur** : _en attente_

@@ -754,3 +754,13 @@
 - **2026-10-30 14:39** — Hypothèse H-171 créée pour P10-T03 (bloquante : non).
 - **2026-10-30 14:39** — NOTE P10-T03 — exécuteur OK (essai 1) : TransformationMcdMld 14 tests, ModelisationApi 15/15, TransformationMcdMld|ControleCoherence|Architecture 56/56 ; EntitesTests.Soixante_quatre_types_entites KO (66 trouvées) signalé préexistant
 - **2026-10-30 14:45** — NOTE P10-T03 — vérificateur OK (essai 1) ; EntitesTests KO = régression P9-T05 (2 records dans Entities/Commun), correctif à part
+- **2026-10-30 14:45** — NOTE P10-T03 — commit 7953bb4
+- **2026-10-30 14:45** — P10-T03 EN_COURS → A_VALIDER — preuve : dotnet test TransformationMcdMld|ControleCoherence|Architecture|ModelisationApi → 71/71 (14 tests de transformation R1..R10 avec MLD attendu complet ; régénération idempotente 2/22/1/0 sans mise à jour ; surcharge conservée et 3 conflits signalés ; défaut de cohérence → 422 sans table écrite ; hors périmètre 404); vérificateur OK; commit 7953bb4
+- **2026-10-30 14:49** — P10-T04 NON_FAIT → EN_COURS
+- **2026-10-30 14:49** — NOTE P10-T04 — délégué à executeur-opus (essai 1)
+- **2026-10-30 15:10** — Hypothèse H-172 créée pour P10-T04 (bloquante : non).
+- **2026-10-30 15:10** — Hypothèse H-173 créée pour P10-T04 (bloquante : non).
+- **2026-10-30 15:10** — NOTE P10-T04 — exécuteur OK (essai 1) : GenerateurMpdPostgres 15/15, ModelisationApi|Unitaires.Modelisation|Architecture 88/88
+- **2026-10-30 15:18** — NOTE P10-T04 — vérificateur OK avec réserves de sécurité (essai 1) : valeur par défaut = expression SQL libre (injection de clause/colonne possible), type physique accepte des mots-clés multiples → renvoi essai 2 pour durcir
+- **2026-10-30 15:28** — Hypothèse H-174 créée pour P10-T04 (bloquante : non).
+- **2026-10-30 15:28** — NOTE P10-T04 — exécuteur OK (essai 2) : liste blanche défauts/types, GenerateurMpd|TransformationMcdMld|ValidateursModelisation 120/120, ModelisationApi|Architecture 44/44 ; rejoué par l'orchestrateur (unitaires+Architecture+Entites 205/205) ; vérificateur OK (essai 1, correctif de validation seul en essai 2)

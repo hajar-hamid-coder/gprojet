@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using FluentValidation;
 
 namespace Gprojet.Backend.Contracts.Modelisation;
@@ -12,7 +13,10 @@ public sealed class SaisieAttributDtoValidator : AbstractValidator<SaisieAttribu
         RuleFor(x => x.TypeLogique).IsInEnum();
         RuleFor(x => x.Visibilite).IsInEnum();
         RuleFor(x => x.ControleUi).IsInEnum();
-        RuleFor(x => x.ValeurDefaut).MaximumLength(200);
+        RuleFor(x => x.ValeurDefaut).MaximumLength(200)
+            .Matches(ReglesModelisation.MotifValeurDefautSql, RegexOptions.IgnoreCase).When(x => x.ValeurDefaut is not null)
+            .WithMessage("La valeur par défaut doit être un nombre, true, false, null, un texte entre apostrophes ('…', apostrophe interne doublée) "
+                         + "ou now(), current_date, current_timestamp, uuidv7(), gen_random_uuid().");
         RuleFor(x => x.RegexValidation).MaximumLength(300);
         RuleFor(x => x.ValeurMin).MaximumLength(50);
         RuleFor(x => x.ValeurMax).MaximumLength(50);

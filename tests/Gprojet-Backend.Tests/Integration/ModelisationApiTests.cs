@@ -706,6 +706,13 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     {
         await using var f = Fabrique();
         var c = await ContexteAsync(f);
+        var (m, _) = await ModeleRepresentatifAsync(c);
+        (await ListerAsync<DefautCoherenceDto>(c.Chef, $"{c.Racine}/{m.Id}/coherence")).Should().BeEmpty();
+    }
+
+    /// <summary>Modèle représentatif de la plateforme (modules org, projet, planif) ; rend le modèle et le module planif.</summary>
+    private static async Task<(ModeleDto M, ModuleDto Planif)> ModeleRepresentatifAsync(Ctx c)
+    {
         var m = await NouveauModeleAsync(c, "GestionProjet");
         var org = await NouveauModuleAsync(c, m, "org");
         var prj = await NouveauModuleAsync(c, m, "projet");
@@ -737,8 +744,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
         await AssociationAsync(c, m, "ticket_tache", (ticket, 1, CardinaliteMaxDto.Un, null), (tache, 0, CardinaliteMaxDto.N, null));
         await AssociationAsync(c, m, "assigne_ticket", (ticket, 0, CardinaliteMaxDto.Un, null), (agent, 0, CardinaliteMaxDto.N, "assigne"));
         await AssociationAsync(c, m, "rapporteur_ticket", (ticket, 1, CardinaliteMaxDto.Un, null), (agent, 0, CardinaliteMaxDto.N, "rapporteur"));
-
-        (await ListerAsync<DefautCoherenceDto>(c.Chef, $"{racine}/coherence")).Should().BeEmpty();
+        return (m, planif);
     }
 
     /// <summary>Modèle cohérent du MLD (P10-T03) : client (code, libelle) ← commande (code, libelle, note) par « passe » (1,1)—(0,N).</summary>
@@ -905,5 +911,182 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
         await Executer($"UPDATE modelisation.modele_domaine SET statut = 'VALIDE' WHERE id = '{m.Id}'");
         await Attendre(c.Chef.PostAsync($"{racine}/mld/generer", null), HttpStatusCode.UnprocessableEntity);
         (await c.Chef.GetFromJsonAsync<MldDto>($"{racine}/mld"))!.Tables.Should().HaveCount(3);
+    }
+
+    private static async Task<string> SqlAsync(HttpClient client, string racine)
+    {
+        var r = await client.GetAsync($"{racine}/mpd/sql");
+        r.StatusCode.Should().Be(HttpStatusCode.OK, await r.Content.ReadAsStringAsync());
+        r.Content.Headers.ContentType!.MediaType.Should().Be("text/plain");
+        return await r.Content.ReadAsStringAsync();
+    }
+
+    /// <summary>Exécute <paramref name="action"/> sur une base vierge dédiée de l'instance de test, supprimée ensuite.</summary>
+    private async Task SurBaseViergeAsync(Func<NpgsqlConnection, Task> action)
+    {
+        var nom = "gp_mpd_" + Guid.NewGuid().ToString("N")[..12];
+        var admin = new NpgsqlConnectionStringBuilder(pg.Chaine) { Database = "postgres", Pooling = false };
+        await using (var c = new NpgsqlConnection(admin.ConnectionString))
+        {
+            await c.OpenAsync();
+            await new NpgsqlCommand($"CREATE DATABASE {nom}", c).ExecuteNonQueryAsync();
+        }
+
+        try
+        {
+            await using var c = new NpgsqlConnection(new NpgsqlConnectionStringBuilder(admin.ConnectionString) { Database = nom }.ConnectionString);
+            await c.OpenAsync();
+            await action(c);
+        }
+        finally
+        {
+            await using var c = new NpgsqlConnection(admin.ConnectionString);
+            await c.OpenAsync();
+            await new NpgsqlCommand($"DROP DATABASE IF EXISTS {nom} WITH (FORCE)", c).ExecuteNonQueryAsync();
+        }
+    }
+
+    private static async Task<List<string>> LignesAsync(NpgsqlConnection c, string sql)
+    {
+        var lignes = new List<string>();
+        await using var lecteur = await new NpgsqlCommand(sql, c).ExecuteReaderAsync();
+        while (await lecteur.ReadAsync())
+        {
+            lignes.Add(lecteur.GetString(0));
+        }
+
+        return lignes;
+    }
+
+    /// <summary>
+    /// MPD (P10-T04) du modèle représentatif + héritage TPH et TPT : 422 tant que le MLD n'est pas généré, puis script identique d'un appel à l'autre,
+    /// exécuté deux fois sans erreur sur une base vierge, et vérifié par information_schema (tables, colonnes, types, PK, FK, index, CHECK).
+    /// </summary>
+    [Fact]
+    public async Task Mpd_script_sql_s_execute_sur_base_vierge_deux_fois_et_produit_le_schema_attendu()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var (m, planif) = await ModeleRepresentatifAsync(c);
+        var racine = $"{c.Racine}/{m.Id}";
+        var livrable = await EntiteCompleteAsync(c, m, planif, "livrable", "code", "titre");
+        await NouvelAttributAsync(c, m, await NouvelleEntiteAsync(c, m, planif, "livrable_document", livrable.Id), "url");
+        var evenement = await CreerAsync<EntiteDto>(c.Chef, $"{racine}/entites",
+            new SaisieEntiteDto(planif.Id, "evenement", "evenement", "evenements", StrategieHeritage: StrategieHeritageDto.Tpt));
+        await CreerAsync<AttributDto>(c.Chef, $"{racine}/entites/{evenement.Id}/attributs", new SaisieAttributDto("code", "code", TypeLogiqueDto.Texte, EstIdentifiant: true));
+        await NouvelAttributAsync(c, m, await NouvelleEntiteAsync(c, m, planif, "reunion", evenement.Id), "lieu");
+
+        // MLD jamais généré : 422.
+        await Attendre(c.Chef.GetAsync($"{racine}/mpd/sql"), HttpStatusCode.UnprocessableEntity);
+        await GenererMldAsync(c.Chef, racine);
+
+        // Idempotence textuelle ; l'observateur lit le même script ; ?telecharger=true : pièce jointe, même contenu.
+        var sql = await SqlAsync(c.Chef, racine);
+        (await SqlAsync(c.Chef, racine)).Should().Be(sql);
+        (await SqlAsync(c.Observateur, racine)).Should().Be(sql);
+        var piece = await c.Chef.GetAsync($"{racine}/mpd/sql?telecharger=true");
+        piece.Content.Headers.ContentDisposition!.DispositionType.Should().Be("attachment");
+        piece.Content.Headers.ContentDisposition.FileName.Should().Be("mpd-v1.sql");
+        (await piece.Content.ReadAsStringAsync()).Should().Be(sql);
+
+        await SurBaseViergeAsync(async b =>
+        {
+            await new NpgsqlCommand(sql, b).ExecuteNonQueryAsync();
+            await new NpgsqlCommand(sql, b).ExecuteNonQueryAsync();
+
+            const string Schemas = "table_schema IN ('org', 'projet', 'planif')";
+            (await LignesAsync(b, $"SELECT table_schema || '.' || table_name FROM information_schema.tables WHERE {Schemas} ORDER BY 1")).Should().Equal(
+                "org.agent", "org.entite_organisationnelle", "planif.evenement", "planif.livrable", "planif.phase", "planif.reunion", "planif.tache",
+                "planif.ticket", "projet.membre_projet", "projet.projet");
+            string[] techniques = ["id uuid NOT NULL uuidv7()", "cree_le timestamptz NOT NULL now()", "cree_par uuid", "modifie_le timestamptz", "modifie_par uuid",
+                "est_supprime bool NOT NULL false", "supprime_le timestamptz", "supprime_par uuid"];
+            var colonnes = "SELECT column_name || ' ' || udt_name || coalesce('(' || character_maximum_length || ')', '') || CASE WHEN is_nullable = 'NO' THEN ' NOT NULL' ELSE '' END"
+                           + " || coalesce(' ' || column_default, '') FROM information_schema.columns WHERE table_schema = '{0}' AND table_name = '{1}' ORDER BY ordinal_position";
+            (await LignesAsync(b, string.Format(CultureInfo.InvariantCulture, colonnes, "planif", "tache"))).Should().Equal(
+                [.. techniques, "code_wbs varchar NOT NULL", "priorite varchar(30)", "titre varchar", "responsable_id uuid", "phase_id uuid NOT NULL"]);
+            (await LignesAsync(b, string.Format(CultureInfo.InvariantCulture, colonnes, "projet", "membre_projet"))).Should().Equal(
+                [.. techniques, "projet_id uuid NOT NULL", "agent_id uuid NOT NULL", "role varchar"]);
+            (await LignesAsync(b, string.Format(CultureInfo.InvariantCulture, colonnes, "planif", "livrable"))).Should().Equal(
+                [.. techniques, "discriminant varchar(63) NOT NULL", "code varchar NOT NULL", "titre varchar", "url varchar"]);
+            (await LignesAsync(b, string.Format(CultureInfo.InvariantCulture, colonnes, "planif", "reunion"))).Should().Equal("id uuid NOT NULL", "lieu varchar");
+
+            // PK : id de chaque table.
+            (await LignesAsync(b, "SELECT DISTINCT k.column_name FROM information_schema.table_constraints t JOIN information_schema.key_column_usage k "
+                                  + $"ON k.constraint_schema = t.constraint_schema AND k.constraint_name = t.constraint_name WHERE t.constraint_type = 'PRIMARY KEY' AND t.{Schemas}")).Should().Equal("id");
+            (await LignesAsync(b, $"SELECT count(*)::text FROM information_schema.table_constraints WHERE constraint_type = 'PRIMARY KEY' AND {Schemas}")).Should().Equal("10");
+
+            // FK : colonne → table référencée, règle de suppression.
+            (await LignesAsync(b, "SELECT k.table_schema || '.' || k.table_name || '.' || k.column_name || ' -> ' || u.table_schema || '.' || u.table_name || '.' || u.column_name "
+                                  + "|| ' ' || r.delete_rule FROM information_schema.referential_constraints r "
+                                  + "JOIN information_schema.key_column_usage k ON k.constraint_schema = r.constraint_schema AND k.constraint_name = r.constraint_name "
+                                  + "JOIN information_schema.constraint_column_usage u ON u.constraint_schema = r.constraint_schema AND u.constraint_name = r.constraint_name "
+                                  + "ORDER BY 1")).Should().Equal(
+                "org.agent.entite_id -> org.entite_organisationnelle.id RESTRICT",
+                "org.agent.entite_organisationnelle_id -> org.entite_organisationnelle.id RESTRICT",
+                "org.entite_organisationnelle.parent_id -> org.entite_organisationnelle.id RESTRICT",
+                "planif.phase.projet_id -> projet.projet.id RESTRICT",
+                "planif.reunion.id -> planif.evenement.id CASCADE",
+                "planif.tache.phase_id -> planif.phase.id RESTRICT",
+                "planif.tache.responsable_id -> org.agent.id RESTRICT",
+                "planif.ticket.assigne_id -> org.agent.id RESTRICT",
+                "planif.ticket.rapporteur_id -> org.agent.id RESTRICT",
+                "planif.ticket.tache_id -> planif.tache.id RESTRICT",
+                "projet.membre_projet.agent_id -> org.agent.id RESTRICT",
+                "projet.membre_projet.projet_id -> projet.projet.id RESTRICT",
+                "projet.projet.chef_projet_id -> org.agent.id RESTRICT");
+
+            // Index uniques partiels (WHERE NOT est_supprime) et CHECK d'énumération (valeurs saisies au même ordre : triées par code, règle R9).
+            (await LignesAsync(b, $"SELECT indexname || substring(indexdef FROM ' USING .*$') FROM pg_indexes WHERE schemaname = 'org' AND indexname LIKE 'ux%' ORDER BY 1"))
+                .Should().Equal(
+                    "ux_agent_entite_organisationnelle_id USING btree (entite_organisationnelle_id) WHERE (NOT est_supprime)",
+                    "ux_agent_matricule USING btree (matricule) WHERE (NOT est_supprime)",
+                    "ux_entite_organisationnelle_code USING btree (code) WHERE (NOT est_supprime)");
+            (await LignesAsync(b, "SELECT count(*)::text FROM pg_indexes WHERE indexname = 'ux_membre_projet_projet_id_agent_id'")).Should().Equal("1");
+            (await LignesAsync(b, "SELECT c.constraint_name || ' ' || c.check_clause FROM information_schema.check_constraints c JOIN information_schema.table_constraints t "
+                                  + "ON t.constraint_schema = c.constraint_schema AND t.constraint_name = c.constraint_name WHERE c.constraint_name LIKE 'ck%' ORDER BY 1")).Should().Equal(
+                "ck_livrable_discriminant ((discriminant)::text = ANY ((ARRAY['livrable'::character varying, 'livrable_document'::character varying])::text[]))",
+                "ck_projet_statut ((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'CLOTURE'::character varying, 'EN_COURS'::character varying])::text[]))",
+                "ck_tache_priorite ((priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'CRITIQUE'::character varying, 'HAUTE'::character varying, 'NORMALE'::character varying])::text[]))",
+                "ck_ticket_priorite ((priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'CRITIQUE'::character varying, 'HAUTE'::character varying, 'NORMALE'::character varying])::text[]))");
+
+            // La liste des mots réservés du générateur couvre ceux de ce serveur (catégories R et T).
+            (await LignesAsync(b, "SELECT word FROM pg_get_keywords() WHERE catcode IN ('R', 'T')")).Should().OnlyContain(w => Backend.Services.Modelisation.GenerateurMpdPostgres.Reserves.Contains(w));
+        });
+    }
+
+    [Fact]
+    public async Task Mpd_surcharge_reprise_refus_si_erreur_de_coherence_et_perimetre()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var (m, _, _, _) = await ModeleMldAsync(c);
+        var racine = $"{c.Racine}/{m.Id}";
+        var mld = await GenererMldAsync(c.Chef, racine);
+
+        // Surcharge persistée (table et colonne renommées, colonne retypée) : le script part du MLD persisté, l'index unique suit le nom surchargé.
+        var client = mld.Tables.Single(t => t.Nom == "client");
+        await Executer($"UPDATE modelisation.table_bd SET nom = 'clients', est_surchargee = true WHERE id = '{client.Id}';"
+                       + $"UPDATE modelisation.colonne SET nom = 'code_client', type_physique = 'varchar(20)', est_surchargee = true WHERE id = '{client.Colonnes.Single(x => x.Nom == "code").Id}';");
+        var sql = await SqlAsync(c.Chef, racine);
+        sql.Should().Contain("CREATE TABLE IF NOT EXISTS vente.clients (").And.Contain("    code_client varchar(20) NOT NULL,\n")
+            .And.Contain("CREATE UNIQUE INDEX IF NOT EXISTS ux_client_code ON vente.clients (code_client) WHERE NOT est_supprime;")
+            .And.Contain("FOREIGN KEY (client_id) REFERENCES vente.clients (id) ON DELETE RESTRICT;");
+        await SurBaseViergeAsync(async b => await new NpgsqlCommand(sql, b).ExecuteNonQueryAsync());
+
+        // Défaut ERREUR : 422 avec le rapport.
+        var mod = (await ListerAsync<ModuleDto>(c.Chef, $"{racine}/modules")).Single();
+        var sansId = await EntiteCompleteAsync(c, m, mod, "sans_id", identifiant: null, libelle: null);
+        var r = await c.Chef.GetAsync($"{racine}/mpd/sql");
+        r.StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity);
+        var corps = System.Text.Json.JsonDocument.Parse(await r.Content.ReadAsStringAsync()).RootElement;
+        corps.GetProperty("defauts").EnumerateArray().Should().ContainSingle().Which.GetProperty("elementId").GetGuid().Should().Be(sansId.Id);
+
+        // Hors périmètre (dir2), y compris par son propre projet, et modèle inconnu : 404.
+        var dehors = Client(f, "dir2");
+        await Attendre(dehors.GetAsync($"{racine}/mpd/sql"), HttpStatusCode.NotFound);
+        var q = await dehors.PostAsJsonAsync("/api/projets", new CreerProjetDto("Projet Q", _dev));
+        q.StatusCode.Should().Be(HttpStatusCode.Created, await q.Content.ReadAsStringAsync());
+        await Attendre(dehors.GetAsync($"/api/projets/{(await q.Content.ReadFromJsonAsync<ProjetDto>())!.Id}/modeles/{m.Id}/mpd/sql"), HttpStatusCode.NotFound);
+        await Attendre(c.Chef.GetAsync($"{c.Racine}/{Guid.NewGuid()}/mpd/sql"), HttpStatusCode.NotFound);
     }
 }

@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 14:16 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 14:49 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ _Mis à jour le 2026-10-30 14:16 par scripts/backlog.py — ne pas modifier à l
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
-| P10 | Modélisation et diagrammes | 🔄 EN_COURS | opus | 2/9 |
+| P10 | Modélisation et diagrammes | 🔄 EN_COURS | opus | 3/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -630,13 +630,13 @@ _Mis à jour le 2026-10-30 14:16 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : un modèle de test contenant volontairement 7 défauts → rapport listant exactement ces 7 défauts ; le modèle de la plateforme → 0 défaut.
 
 ### P10-T03 · Transformation MCD → MLD (règles R1 à R10)
-> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P10-T02
+> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P10-T02
 
 **Explication** : générer `table_bd`, `colonne`, `cle_etrangere` à partir du modèle selon R1…R10 (`../Documentation/03-mcd.md` §8), avec traçabilité vers la source et conservation des surcharges manuelles (`est_surchargee`) signalées en cas de conflit.
 **Test de validation** : un test par règle (10 tests minimum) avec MLD attendu explicite ; régénération après surcharge → surcharge conservée et conflit signalé.
 
 ### P10-T04 · Génération SQL (MPD) PostgreSQL
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : P10-T03
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : P10-T03
 
 **Explication** : produire le script DDL (schémas, tables, colonnes typées via `correspondance_type`, PK, FK, CHECK d'énumérations, index uniques partiels, colonnes techniques selon options) dans l'ordre des dépendances.
 **Test de validation** : le SQL généré pour un modèle de test s'exécute sans erreur sur l'instance `pg-test` ; idempotence textuelle (deux générations identiques).

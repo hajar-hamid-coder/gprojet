@@ -8,6 +8,13 @@ public static class ReglesModelisation
     /// <summary>Nom technique : snake_case ASCII (\z et non $, qui accepterait un saut de ligne final).</summary>
     public const string MotifNomTechnique = @"^[a-z][a-z0-9_]*\z";
 
+    /// <summary>
+    /// Valeur par défaut d'un attribut, reprise dans le DDL (P10-T04) : nombre signé, true, false, null, texte entre apostrophes (apostrophes internes
+    /// doublées), now(), current_date, current_timestamp, uuidv7(), gen_random_uuid() ; insensible à la casse. Même motif que GenerateurMpdPostgres.
+    /// </summary>
+    public const string MotifValeurDefautSql =
+        @"^([+-]?[0-9]+(\.[0-9]+)?|true|false|null|'([^']|'')*'|now\(\)|current_date|current_timestamp|uuidv7\(\)|gen_random_uuid\(\))\z";
+
     private const string MotifIdentifiant = @"^[A-Za-z_][A-Za-z0-9_]*\z";
 
     private const string MotifEspace = @"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*\z";
