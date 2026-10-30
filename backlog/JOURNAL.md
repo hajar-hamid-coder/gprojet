@@ -604,3 +604,7 @@
 - **2026-10-29 18:33** — Hypothèse H-127 créée pour P7-T08 (bloquante : non).
 - **2026-10-29 18:33** — NOTE P7-T08 — exécuteur OK (essai 1) : front 176 (168+8) ; vérificateur à lancer
 - **2026-10-29 18:33** — NOTE P7-T08 — vérificateur OK (essai 1) : front 176, backend inchangé
+- **2026-10-29 18:33** — NOTE P7-T08 — commit 28d12be
+- **2026-10-29 18:33** — Phase P7 terminée par Claude : en attente de validation utilisateur (`/valider-phase P7`).
+- **2026-10-29 18:34** — P7-T08 EN_COURS → A_VALIDER — preuve : dotnet test → front 176 (PlanChargeTests 8 : cellule 120 % = classe surcharge, filtre compétence = competenceId envoyé et lignes filtrées, 403/404, échec partiel); vérificateur OK; commit 28d12be
+- **2026-10-30 08:17** — Phase P7 VALIDÉE par l'utilisateur.

@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-29 17:33 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 08:17 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ _Mis à jour le 2026-10-29 17:33 par scripts/backlog.py — ne pas modifier à l
 | P4 | Module Organisation et périmètre hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
-| P7 | Coût en temps | 🔄 EN_COURS | sonnet | 7/8 |
+| P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
@@ -466,54 +466,54 @@ _Mis à jour le 2026-10-29 17:33 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P7 · Coût en temps
-> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
+> **Statut phase** : VALIDEE · **Modèle conseillé** : sonnet
 
 **Objectif** : saisie, validation hiérarchique, prévu / consommé / reste à faire, plan de charge. **Livrable** : module Temps complet.
 
 ### P7-T01 · Référentiels et paramètres du temps
-> **Statut** : A_VALIDER · **Modèle** : haiku · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : haiku · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : administration des catégories d'activité (projet / hors projet) et des paramètres (heures par jour, seuils).
 **Test de validation** : tests : désactiver une catégorie utilisée la masque à la saisie sans casser l'historique.
 
 ### P7-T02 · Feuilles de temps et saisies
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P7-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P7-T01
 
 **Explication** : feuille hebdomadaire (créée à la demande), saisies avec règles : catégorie projet ⇒ tâche obligatoire, ticket appartenant à la tâche, total ≤ 24 h par jour, agent membre du projet, lecture seule si feuille validée ou verrouillée.
 **Test de validation** : tests pour chaque règle (cas nominal + refus) ; saisie hors projet acceptée sans tâche.
 
 ### P7-T03 · Chronomètre
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P7-T02
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P7-T02
 
 **Explication** : démarrer / arrêter un chronomètre depuis un ticket (un seul actif par agent), conversion en saisie arrondie au quart d'heure.
 **Test de validation** : tests : 1 h 08 → 1,25 h ; second chronomètre → arrêt automatique du premier.
 
 ### P7-T04 · Circuit de validation des temps
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : P7-T02
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : P7-T02
 
 **Explication** : soumettre, valider / rejeter (motif) par le chef du service de rattachement **à la date de la semaine** (historique des rattachements, délégations), verrouillage de période, consolidation par le chef de division.
 **Test de validation** : tests : agent muté en cours de mois → la semaine antérieure est validée par l'ancien chef ; rejet sans motif → 400 ; période verrouillée → modification refusée.
 
 ### P7-T05 · Prévu, consommé, reste à faire et alertes
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P7-T04
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P7-T04
 
 **Explication** : agrégation des temps validés en jours-homme par tâche / phase / projet, écarts (jours, %), reprévision de la date de fin selon la vélocité réelle, job d'alerte au-delà du seuil de charge consommée.
 **Test de validation** : tests chiffrés : estimé 10 j, consommé 8,5 j → 85 % → alerte (seuil 80) ; reprévision conforme à la formule documentée.
 
 ### P7-T06 · Plan de charge et taux d'occupation
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P7-T05
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P7-T05
 
 **Explication** : charge affectée vs capacité par agent, service, division, direction (jours ouvrés, absences, quotas) ; taux d'occupation incluant le hors-projet ; surcharge / sous-charge.
 **Test de validation** : tests chiffrés sur les données de démo : taux d'occupation d'un service = valeur calculée à la main dans le test.
 
 ### P7-T07 · Pages saisie, chronomètre et validation
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P7-T04
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P7-T04
 
 **Explication** : grille hebdomadaire (lignes tâches / tickets, colonnes jours, totaux), widget chronomètre dans la barre d'application, file de validation des chefs.
 **Test de validation** : tests bUnit : total journalier > 24 h signalé avant envoi ; la file de validation n'affiche que les agents du périmètre.
 
 ### P7-T08 · Page plan de charge
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P7-T06
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P7-T06
 
 **Explication** : carte de chaleur agents × semaines (couleurs de surcharge du thème), filtres par entité et compétence.
 **Test de validation** : tests bUnit : une cellule à 120 % porte la classe « surcharge » ; filtre par compétence.
