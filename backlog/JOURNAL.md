@@ -681,3 +681,4 @@
 - **2026-10-30 09:21** — NOTE P8-T08 — commit d8de7b8
 - **2026-10-30 09:21** — Phase P8 terminée par Claude : en attente de validation utilisateur (`/valider-phase P8`).
 - **2026-10-30 09:21** — P8-T08 EN_COURS → A_VALIDER — preuve : dotnet test RapportsPlanifies|Architecture → 30/30 (un .eml par chef : chefS1 PS1 seul, chefV1 PS1+PV1, chefV2 PV2 seul, directeur PS1+PV1+PV2, autre direction PD2 seul); vérificateur OK; commit d8de7b8
+- **2026-10-30 09:26** — Phase P8 VALIDÉE par l'utilisateur.

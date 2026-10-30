@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 09:21 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 09:26 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ _Mis à jour le 2026-10-30 09:21 par scripts/backlog.py — ne pas modifier à l
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
-| P8 | Reporting par niveau hiérarchique | 🟡 A_VALIDER | sonnet | 8/8 |
+| P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
@@ -521,54 +521,54 @@ _Mis à jour le 2026-10-30 09:21 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P8 · Reporting par niveau hiérarchique
-> **Statut phase** : A_VALIDER · **Modèle conseillé** : sonnet
+> **Statut phase** : VALIDEE · **Modèle conseillé** : sonnet
 
 **Objectif** : tableaux de bord Directeur / Division / Service / Agent avec drill-down et exports. **Livrable** : reporting complet, rapide et étanche.
 
 ### P8-T01 · Requêtes de reporting
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : requêtes de lecture dédiées (projections ou SQL) **filtrées par périmètre** : synthèse portefeuille (statut, type, priorité, météo), comparatifs divisions / services, charges et écarts, retards, affectations en attente et délais d'affectation, validations en attente, jalons à 30/60/90 jours, risques et vulnérabilités critiques.
 **Test de validation** : tests chiffrés sur un jeu de données dédié (valeurs attendues écrites dans le test) ; un chef de division ne reçoit aucune ligne d'une autre division ; chaque requête < 300 ms sur ce jeu (mesure dans le test).
 
 ### P8-T02 · Tableau de bord Directeur
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P8-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P8-T01
 
 **Explication** : indicateurs de synthèse, comparatif des divisions (graphiques), projets non affectés, retards, validations en attente, jalons, risques ; cartes `.stat-card`, graphiques Chart.js aux couleurs de la charte, ergonomie via ui-ux-pro-max.
 **Test de validation** : tests bUnit : chaque widget gère les états vide / chargement / erreur ; les valeurs affichées correspondent au DTO fourni.
 
 ### P8-T03 · Tableau de bord Chef de division
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P8-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P8-T01
 
 **Explication** : mêmes indicateurs sur la division, comparatif des services, projets à affecter, charge par service.
 **Test de validation** : tests bUnit analogues à P8-T02.
 
 ### P8-T04 · Tableau de bord Chef de service
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P8-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P8-T01
 
 **Explication** : projets du service, équipes à constituer, charge par agent, feuilles à valider, tâches bloquées et critiques, tickets en retard.
 **Test de validation** : tests bUnit analogues à P8-T02.
 
 ### P8-T05 · Tableau de bord Agent
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P8-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P8-T01
 
 **Explication** : ma prochaine tâche, mes tickets par priorité et ordre, temps de la semaine, échéances.
 **Test de validation** : tests bUnit analogues à P8-T02.
 
 ### P8-T06 · Navigation de drill-down
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P8-T02, P8-T03, P8-T04
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P8-T02, P8-T03, P8-T04
 
 **Explication** : composant fil d'Ariane Direction → Division → Service → Projet → Phase → Tâche → Ticket → Agent, conservation des filtres dans l'URL, retour arrière cohérent.
 **Test de validation** : tests bUnit : cliquer sur une division filtre le tableau de bord et ajoute un niveau au fil d'Ariane ; l'URL contient les filtres.
 
 ### P8-T07 · Exports Excel et PDF
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P8-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : P8-T01
 
 **Explication** : export Excel (bibliothèque libre) et PDF au format officiel (en-tête, logo de l'entité) des rapports standard ; choix des bibliothèques et licences consigné en hypothèse.
 **Test de validation** : tests : le fichier Excel contient les colonnes et le nombre de lignes attendus ; le PDF est lisible (extraction du texte contient le titre du rapport).
 
 ### P8-T08 · Rapports planifiés par e-mail
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P8-T07
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P8-T07
 
 **Explication** : job hebdomadaire / mensuel envoyant à chaque chef le rapport de son périmètre ; envoi SMTP via `Infrastructure/` (en développement : dépôt dans un dossier de fichiers `.eml`).
 **Test de validation** : test : exécution du job en développement → un `.eml` par chef, contenant uniquement les projets de son périmètre.
