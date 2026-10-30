@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 13:03 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 13:27 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ _Mis à jour le 2026-10-30 13:03 par scripts/backlog.py — ne pas modifier à l
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
-| P9 | Collaboration et services transverses | 🟡 A_VALIDER | sonnet | 5/5 |
+| P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -576,36 +576,36 @@ _Mis à jour le 2026-10-30 13:03 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P9 · Collaboration et services transverses
-> **Statut phase** : A_VALIDER · **Modèle conseillé** : sonnet
+> **Statut phase** : VALIDEE · **Modèle conseillé** : sonnet
 
 **Objectif** : commentaires, pièces jointes, notifications temps réel, historique consultable. **Livrable** : collaboration sur tout élément.
 
 ### P9-T01 · Commentaires et mentions
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : commentaires polymorphes (projet, phase, tâche, ticket, diagramme…), fils de discussion, `@mention` d'un agent du projet, édition marquée, droits selon le périmètre de l'élément commenté.
 **Test de validation** : tests : commenter un ticket hors périmètre → 404 ; une mention crée un événement de notification ; un fil de 3 niveaux est restitué dans l'ordre.
 
 ### P9-T02 · Pièces jointes
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : —
 
 **Explication** : téléversement en flux (taille max et types autorisés paramétrés), stockage disque configurable hors racine web, empreinte SHA-256, téléchargement contrôlé par le périmètre ; point d'extension pour un antivirus (hypothèse).
 **Test de validation** : tests : fichier > taille max → 413 ; extension interdite → 400 ; l'empreinte stockée correspond au fichier ; téléchargement hors périmètre → 404.
 
 ### P9-T03 · Notifications temps réel
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P9-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P9-T01
 
 **Explication** : consommation des événements de domaine (affectation, mention, validation, échéance…) → notifications en base, diffusion SignalR, centre de notifications côté front, préférences par type, résumé quotidien par e-mail.
 **Test de validation** : test d'intégration SignalR : une affectation provoque la réception du message par le client du chef ciblé et pas par un autre ; test bUnit du compteur non lu.
 
 ### P9-T04 · Abonnements (observateurs)
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P9-T03
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P9-T03
 
 **Explication** : nouvelle table `commun.abonnement` (migration + mise à jour du MLD), s'abonner / se désabonner d'un élément, notifications aux abonnés.
 **Test de validation** : `python scripts/comparer-schema.py` toujours à 0 écart après mise à jour de `database/01-schema.sql` ; un abonné reçoit la notification d'un changement de statut.
 
 ### P9-T05 · Historique et vérification d'intégrité
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : —
 
 **Explication** : frise d'historique par élément (qui, quoi, quand, avant / après), endpoint d'administration qui vérifie la chaîne d'empreintes et signale la première rupture.
 **Test de validation** : tests : la frise d'un ticket modifié 3 fois contient 3 entrées ; une altération SQL directe est détectée à la bonne ligne.

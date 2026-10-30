@@ -727,3 +727,4 @@
 - **2026-10-30 13:03** — NOTE P9-T05 — commit 7853ad9
 - **2026-10-30 13:03** — Phase P9 terminée par Claude : en attente de validation utilisateur (`/valider-phase P9`).
 - **2026-10-30 13:03** — P9-T05 EN_COURS → A_VALIDER — preuve : dotnet test HistoriqueApiTests|AuditInterceptorTests|Architecture|Documentation|ModeleEf → 43/43 (ticket modifié 3 fois : création + 3 modifications Un→Deux, Deux→Trois, Trois→Quatre ; UPDATE direct détecté exactement à la ligne altérée, chaîne intègre après restauration ; non-admin 403 ; vrai ticket hors périmètre 404); vérificateur OK; commit 7853ad9
+- **2026-10-30 13:27** — Phase P9 VALIDÉE par l'utilisateur.
