@@ -686,4 +686,55 @@
   <data name="PcErreur" xml:space="preserve"><value>Impossible de charger le plan de charge.</value></data>
   <data name="PcVide" xml:space="preserve"><value>Aucun agent à afficher pour ces critères.</value></data>
   <data name="PcEchecSemaines" xml:space="preserve"><value>Les semaines suivantes n'ont pas pu être chargées : {0}.</value></data>
+  <data name="RpWidgetErreur" xml:space="preserve"><value>Impossible de charger cet indicateur.</value></data>
+  <data name="RpWidgetVide" xml:space="preserve"><value>Aucune donnée à afficher.</value></data>
+  <data name="RpDirTitre" xml:space="preserve"><value>Tableau de bord du Directeur</value></data>
+  <data name="RpDirSousTitre" xml:space="preserve"><value>Synthèse de tous les projets de votre direction</value></data>
+  <data name="RpDirInterdit" xml:space="preserve"><value>Ce tableau de bord est réservé au Directeur.</value></data>
+  <data name="RpStatProjets" xml:space="preserve"><value>Projets</value></data>
+  <data name="RpStatRetards" xml:space="preserve"><value>Projets en retard</value></data>
+  <data name="RpStatNonAffectes" xml:space="preserve"><value>Projets non affectés</value></data>
+  <data name="RpStatValidations" xml:space="preserve"><value>Validations en attente</value></data>
+  <data name="RpStatJalons" xml:space="preserve"><value>Jalons à 90 jours</value></data>
+  <data name="RpStatRisques" xml:space="preserve"><value>Risques critiques</value></data>
+  <data name="RpRepartitionStatut" xml:space="preserve"><value>Projets par statut</value></data>
+  <data name="RpRepartitionMeteo" xml:space="preserve"><value>Projets par météo</value></data>
+  <data name="RpDivisions" xml:space="preserve"><value>Comparatif des divisions</value></data>
+  <data name="RpDivisionsGraphique" xml:space="preserve"><value>Charges par division en jours-homme : estimé, consommé et reste à faire</value></data>
+  <data name="RpDivisionsVide" xml:space="preserve"><value>Aucune division avec des projets.</value></data>
+  <data name="RpDivision" xml:space="preserve"><value>Division</value></data>
+  <data name="RpColProjets" xml:space="preserve"><value>Projets</value></data>
+  <data name="RpColEnRetard" xml:space="preserve"><value>En retard</value></data>
+  <data name="RpColAvancement" xml:space="preserve"><value>Avancement</value></data>
+  <data name="RpColEstime" xml:space="preserve"><value>Estimé</value></data>
+  <data name="RpColConsomme" xml:space="preserve"><value>Consommé</value></data>
+  <data name="RpColReste" xml:space="preserve"><value>Reste à faire</value></data>
+  <data name="RpColEcart" xml:space="preserve"><value>Écart</value></data>
+  <data name="RpJh" xml:space="preserve"><value>{0} j-h</value></data>
+  <data name="RpJours" xml:space="preserve"><value>{0} j</value></data>
+  <data name="RpHorizon" xml:space="preserve"><value>{0} jours</value></data>
+  <data name="RpNonAffectes" xml:space="preserve"><value>Projets non affectés</value></data>
+  <data name="RpNonAffectesVide" xml:space="preserve"><value>Aucune affectation en attente.</value></data>
+  <data name="RpRetards" xml:space="preserve"><value>Projets en retard</value></data>
+  <data name="RpRetardsVide" xml:space="preserve"><value>Aucun projet en retard.</value></data>
+  <data name="RpValidations" xml:space="preserve"><value>Validations en attente</value></data>
+  <data name="RpValidationsVide" xml:space="preserve"><value>Aucune validation en attente.</value></data>
+  <data name="RpJalons" xml:space="preserve"><value>Jalons à venir</value></data>
+  <data name="RpJalonsVide" xml:space="preserve"><value>Aucun jalon dans les 90 jours.</value></data>
+  <data name="RpRisques" xml:space="preserve"><value>Risques critiques</value></data>
+  <data name="RpRisquesVide" xml:space="preserve"><value>Aucun risque critique ouvert.</value></data>
+  <data name="RpColProjet" xml:space="preserve"><value>Projet</value></data>
+  <data name="RpColEntiteCible" xml:space="preserve"><value>Entité cible</value></data>
+  <data name="RpColAttente" xml:space="preserve"><value>Attente</value></data>
+  <data name="RpColRetard" xml:space="preserve"><value>Retard</value></data>
+  <data name="RpColTachesRetard" xml:space="preserve"><value>Tâches en retard</value></data>
+  <data name="RpDepassement" xml:space="preserve"><value>Dépassement de charge</value></data>
+  <data name="RpColPhase" xml:space="preserve"><value>Phase</value></data>
+  <data name="RpColValideur" xml:space="preserve"><value>Valideur</value></data>
+  <data name="RpColJalon" xml:space="preserve"><value>Jalon</value></data>
+  <data name="RpColDate" xml:space="preserve"><value>Date prévue</value></data>
+  <data name="RpColHorizon" xml:space="preserve"><value>Horizon</value></data>
+  <data name="RpColRisque" xml:space="preserve"><value>Risque</value></data>
+  <data name="RpColCriticite" xml:space="preserve"><value>Criticité</value></data>
+  <data name="RpColResponsable" xml:space="preserve"><value>Responsable</value></data>
 </root>

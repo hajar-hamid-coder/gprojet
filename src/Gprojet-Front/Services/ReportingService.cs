@@ -1,0 +1,14 @@
+using Gprojet.Backend.Contracts.Reporting;
+using Gprojet.Front.Api;
+
+namespace Gprojet.Front.Services;
+
+/// <summary>Logique d'écran des tableaux de bord de reporting. Les erreurs d'API (<see cref="ApiException"/>) remontent à la page.</summary>
+public sealed class ReportingService(ReportingApiClient api, ChargementService chargement)
+{
+    public async Task<TableauDeBordDirecteurDto> ObtenirTableauDirecteurAsync(CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.ObtenirTableauDirecteurAsync(ct) ?? throw new ApiException(500);
+    }
+}

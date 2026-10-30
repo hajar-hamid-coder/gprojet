@@ -1,0 +1,319 @@
+@page "/portefeuille"
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Backend.Contracts.Reporting
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Projets
+@using Gprojet.Front.Models.Reporting
+@using Gprojet.Front.Services
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Policy = RolesApplication.PolitiquePortefeuilleDirection)]
+@inject ReportingService Reporting
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["RpDirTitre"]</PageTitle>
+
+<div class="page-header">
+    <h1>@T["RpDirTitre"]</h1>
+    <span class="subtitle">@T["RpDirSousTitre"]</span>
+</div>
+
+@if (_etat == Etat.Interdit)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        <p class="title">@T["RpDirInterdit"]</p>
+    </div>
+}
+else
+{
+    <div class="stats-grid reporting-stats">
+        <div class="stat-card" id="rp-stat-projets">
+            <div class="stat-top"><span class="stat-label">@T["RpStatProjets"]</span></div>
+            <div class="stat-value">@Valeur(_dto?.NbProjets)</div>
+        </div>
+        <div class="stat-card" id="rp-stat-retards">
+            <div class="stat-top"><span class="stat-label">@T["RpStatRetards"]</span></div>
+            <div class="stat-value">@Valeur(_dto?.Retards.Count(r => r.JoursDeRetard > 0 || r.TachesEnRetard > 0))</div>
+        </div>
+        <div class="stat-card" id="rp-stat-non-affectes">
+            <div class="stat-top"><span class="stat-label">@T["RpStatNonAffectes"]</span></div>
+            <div class="stat-value">@Valeur(_dto?.NonAffectes.Count)</div>
+        </div>
+        <div class="stat-card" id="rp-stat-validations">
+            <div class="stat-top"><span class="stat-label">@T["RpStatValidations"]</span></div>
+            <div class="stat-value">@Valeur(_dto?.Validations.Count)</div>
+        </div>
+        <div class="stat-card" id="rp-stat-jalons">
+            <div class="stat-top"><span class="stat-label">@T["RpStatJalons"]</span></div>
+            <div class="stat-value">@Valeur(_dto?.Jalons.Count)</div>
+        </div>
+        <div class="stat-card" id="rp-stat-risques">
+            <div class="stat-top"><span class="stat-label">@T["RpStatRisques"]</span></div>
+            <div class="stat-value">@Valeur(_dto?.Risques.Count)</div>
+        </div>
+    </div>
+
+    <div class="reporting-grille">
+        <WidgetReporting Id="statut" Titre="@T["RpRepartitionStatut"]" Etat="@EtatDe(_dto?.ParStatut.Count)" Message="@_message" OnReessayer="ChargerAsync">
+            <GraphiqueReporting Type="doughnut" Description="@T["RpRepartitionStatut"]" Libelles="_libellesStatut" Series="_seriesStatut" />
+        </WidgetReporting>
+
+        <WidgetReporting Id="meteo" Titre="@T["RpRepartitionMeteo"]" Etat="@EtatDe(_dto?.ParMeteo.Count)" Message="@_message" OnReessayer="ChargerAsync">
+            <GraphiqueReporting Type="doughnut" Description="@T["RpRepartitionMeteo"]" Libelles="_libellesMeteo" Series="_seriesMeteo" />
+        </WidgetReporting>
+
+        <div class="reporting-large">
+            <WidgetReporting Id="divisions" Titre="@T["RpDivisions"]" Etat="@EtatDe(_dto?.Divisions.Count)" Message="@_message" OnReessayer="ChargerAsync" VideTexte="@T["RpDivisionsVide"]">
+                <div class="reporting-divisions">
+                    <GraphiqueReporting Type="bar" Description="@T["RpDivisionsGraphique"]" Libelles="_libellesDivisions" Series="_seriesDivisions" />
+                </div>
+                <table class="table-gp" id="rp-divisions">
+                    <caption class="sr-only">@T["RpDivisions"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["RpDivision"]</th>
+                            <th scope="col">@T["RpColProjets"]</th>
+                            <th scope="col">@T["RpColEnRetard"]</th>
+                            <th scope="col">@T["RpColAvancement"]</th>
+                            <th scope="col">@T["RpColEstime"]</th>
+                            <th scope="col">@T["RpColConsomme"]</th>
+                            <th scope="col">@T["RpColReste"]</th>
+                            <th scope="col">@T["RpColEcart"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var d in _dto?.Divisions ?? [])
+                        {
+                            <tr @key="d.EntiteId" data-division="@d.Libelle">
+                                <th scope="row">@d.Libelle</th>
+                                <td>@d.NbProjets</td>
+                                <td>@d.NbEnRetard</td>
+                                <td>@d.AvancementMoyenPct.ToString("0.#") %</td>
+                                <td>@Jours(d.EstimeJ)</td>
+                                <td>@Jours(d.ConsommeJ)</td>
+                                <td>@Jours(d.ResteJ)</td>
+                                <td>@Jours(d.EcartJ)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </WidgetReporting>
+        </div>
+
+        <WidgetReporting Id="non-affectes" Titre="@T["RpNonAffectes"]" Etat="@EtatDe(_dto?.NonAffectes.Count)" Message="@_message" OnReessayer="ChargerAsync" VideTexte="@T["RpNonAffectesVide"]">
+            <table class="table-gp" id="rp-non-affectes">
+                <caption class="sr-only">@T["RpNonAffectes"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["RpColProjet"]</th>
+                        <th scope="col">@T["RpColEntiteCible"]</th>
+                        <th scope="col">@T["RpColAttente"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in _dto?.NonAffectes ?? [])
+                    {
+                        <tr @key="a.ProjetId">
+                            <th scope="row"><a href="projets/@a.ProjetId">@a.ProjetCode</a> <span class="texte-secondaire">@a.ProjetIntitule</span></th>
+                            <td>@a.EntiteCible</td>
+                            <td>@T["RpJours", a.JoursDAttente]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </WidgetReporting>
+
+        <WidgetReporting Id="retards" Titre="@T["RpRetards"]" Etat="@EtatDe(_dto?.Retards.Count)" Message="@_message" OnReessayer="ChargerAsync" VideTexte="@T["RpRetardsVide"]">
+            <table class="table-gp" id="rp-retards">
+                <caption class="sr-only">@T["RpRetards"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["RpColProjet"]</th>
+                        <th scope="col">@T["PfMeteo"]</th>
+                        <th scope="col">@T["RpColAvancement"]</th>
+                        <th scope="col">@T["RpColRetard"]</th>
+                        <th scope="col">@T["RpColTachesRetard"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in _dto?.Retards ?? [])
+                    {
+                        <tr @key="p.Id">
+                            <th scope="row"><a href="projets/@p.Id">@p.Code</a> <span class="texte-secondaire">@p.Intitule</span></th>
+                            <td><span class="status-badge @ApparenceProjet.Classe(p.Meteo)">@T["PjMeteo" + p.Meteo]</span></td>
+                            <td>@p.AvancementPct.ToString("0.#") %</td>
+                            <td>@Retard(p)</td>
+                            <td>@p.TachesEnRetard</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </WidgetReporting>
+
+        <WidgetReporting Id="validations" Titre="@T["RpValidations"]" Etat="@EtatDe(_dto?.Validations.Count)" Message="@_message" OnReessayer="ChargerAsync" VideTexte="@T["RpValidationsVide"]">
+            <table class="table-gp" id="rp-validations">
+                <caption class="sr-only">@T["RpValidations"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["RpColProjet"]</th>
+                        <th scope="col">@T["RpColPhase"]</th>
+                        <th scope="col">@T["RpColValideur"]</th>
+                        <th scope="col">@T["RpColAttente"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var v in _dto?.Validations ?? [])
+                    {
+                        <tr @key="v.ValidationId">
+                            <th scope="row"><a href="projets/@v.ProjetId">@v.ProjetCode</a></th>
+                            <td>@v.PhaseNom</td>
+                            <td>@v.ValideurNom</td>
+                            <td>@T["RpJours", v.JoursDAttente]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </WidgetReporting>
+
+        <WidgetReporting Id="jalons" Titre="@T["RpJalons"]" Etat="@EtatDe(_dto?.Jalons.Count)" Message="@_message" OnReessayer="ChargerAsync" VideTexte="@T["RpJalonsVide"]">
+            <table class="table-gp" id="rp-jalons">
+                <caption class="sr-only">@T["RpJalons"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["RpColJalon"]</th>
+                        <th scope="col">@T["RpColProjet"]</th>
+                        <th scope="col">@T["RpColDate"]</th>
+                        <th scope="col">@T["RpColHorizon"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var j in _dto?.Jalons ?? [])
+                    {
+                        <tr @key="j.JalonId">
+                            <th scope="row">@j.Libelle</th>
+                            <td><a href="projets/@j.ProjetId">@j.ProjetCode</a></td>
+                            <td>@j.DatePrevue.ToString("d")</td>
+                            <td>@T["RpHorizon", j.Horizon]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </WidgetReporting>
+
+        <WidgetReporting Id="risques" Titre="@T["RpRisques"]" Etat="@EtatDe(_dto?.Risques.Count)" Message="@_message" OnReessayer="ChargerAsync" VideTexte="@T["RpRisquesVide"]">
+            <table class="table-gp" id="rp-risques">
+                <caption class="sr-only">@T["RpRisques"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["RpColRisque"]</th>
+                        <th scope="col">@T["RpColProjet"]</th>
+                        <th scope="col">@T["RpColCriticite"]</th>
+                        <th scope="col">@T["RpColResponsable"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in _dto?.Risques ?? [])
+                    {
+                        <tr @key="r.RisqueId">
+                            <th scope="row">@r.Titre</th>
+                            <td><a href="projets/@r.ProjetId">@r.ProjetCode</a></td>
+                            <td>@r.Criticite</td>
+                            <td>@(r.ResponsableNom ?? "-")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </WidgetReporting>
+    </div>
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Interdit, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _message;
+    private TableauDeBordDirecteurDto? _dto;
+    private IReadOnlyList<string> _libellesStatut = [];
+    private IReadOnlyList<SerieGraphique> _seriesStatut = [];
+    private IReadOnlyList<string> _libellesMeteo = [];
+    private IReadOnlyList<SerieGraphique> _seriesMeteo = [];
+    private IReadOnlyList<string> _libellesDivisions = [];
+    private IReadOnlyList<SerieGraphique> _seriesDivisions = [];
+
+    // Couleurs = variables de la charte (lues par graphiques.js).
+    private static string CouleurStatut(StatutDeProjet s) => s switch
+    {
+        StatutDeProjet.Brouillon => "--text-tertiary",
+        StatutDeProjet.EnAffectation => "--warning",
+        StatutDeProjet.EnCours => "--blue",
+        StatutDeProjet.Suspendu => "--purple",
+        StatutDeProjet.Cloture => "--success",
+        _ => "--border-strong",
+    };
+
+    private static string CouleurMeteo(MeteoProjet m) => m switch
+    {
+        MeteoProjet.Vert => "--success",
+        MeteoProjet.Orange => "--warning",
+        _ => "--danger",
+    };
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _dto = await Reporting.ObtenirTableauDirecteurAsync();
+            PreparerGraphiques(_dto);
+            _etat = Etat.Pret;
+        }
+        catch (ApiException e) when (e.Statut == 403)
+        {
+            _etat = Etat.Interdit;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _message = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private void PreparerGraphiques(TableauDeBordDirecteurDto dto)
+    {
+        var statuts = dto.ParStatut.OrderBy(x => x.Key).ToList();
+        _libellesStatut = [.. statuts.Select(x => T["PjStatut" + x.Key].Value)];
+        _seriesStatut = [new(T["RpStatProjets"].Value, [.. statuts.Select(x => (decimal)x.Value)], [.. statuts.Select(x => CouleurStatut(x.Key))])];
+
+        var meteos = dto.ParMeteo.OrderBy(x => x.Key).ToList();
+        _libellesMeteo = [.. meteos.Select(x => T["PjMeteo" + x.Key].Value)];
+        _seriesMeteo = [new(T["RpStatProjets"].Value, [.. meteos.Select(x => (decimal)x.Value)], [.. meteos.Select(x => CouleurMeteo(x.Key))])];
+
+        var n = dto.Divisions.Count;
+        _libellesDivisions = [.. dto.Divisions.Select(d => d.Libelle)];
+        _seriesDivisions =
+        [
+            new(T["RpColEstime"].Value, [.. dto.Divisions.Select(d => d.EstimeJ)], [.. Enumerable.Repeat("--blue", n)]),
+            new(T["RpColConsomme"].Value, [.. dto.Divisions.Select(d => d.ConsommeJ)], [.. Enumerable.Repeat("--accent", n)]),
+            new(T["RpColReste"].Value, [.. dto.Divisions.Select(d => d.ResteJ)], [.. Enumerable.Repeat("--warning", n)]),
+        ];
+    }
+
+    private EtatWidget EtatDe(int? nombre) => _etat switch
+    {
+        Etat.Chargement => EtatWidget.Chargement,
+        Etat.Erreur => EtatWidget.Erreur,
+        _ => nombre is > 0 ? EtatWidget.Pret : EtatWidget.Vide,
+    };
+
+    private string Valeur(int? n) => _etat == Etat.Pret && n is { } v ? v.ToString() : "-";
+
+    private string Retard(ProjetEnRetardDto p) =>
+        p.JoursDeRetard > 0 ? T["RpJours", p.JoursDeRetard] : p.EnDepassement ? T["RpDepassement"] : "-";
+
+    private string Jours(decimal j) => T["RpJh", j.ToString("0.##")];
+}

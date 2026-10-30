@@ -6,6 +6,7 @@ using Gprojet.Backend.Contracts.Temps;
 using Gprojet.Backend.Orchestration.Organisation;
 using Gprojet.Backend.Orchestration.Projets;
 using Gprojet.Backend.Orchestration.Planification;
+using Gprojet.Backend.Orchestration.Reporting;
 using Gprojet.Backend.Orchestration.Temps;
 
 namespace Gprojet.Backend.Orchestration;
@@ -95,6 +96,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<BaselineOrchestrator>();
         services.AddSingleton<IValidator<DeciderValidationPhaseDto>, DeciderValidationPhaseDtoValidator>();
         services.AddScoped<ValidationPhaseOrchestrator>();
+        services.AddScoped<ReportingOrchestrator>();
         return services;
     }
 }

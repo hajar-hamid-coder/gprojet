@@ -21,6 +21,7 @@ builder.Services.AddHttpClient<TypesProjetApiClient>(c => c.BaseAddress = new Ur
 builder.Services.AddHttpClient<ProjetsApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<PlanificationApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<TempsApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
+builder.Services.AddHttpClient<ReportingApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<BffApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 
 builder.Services.AddAuthorizationCore(Politiques.Enregistrer);
@@ -40,6 +41,7 @@ builder.Services.AddScoped<ProjetsService>();
 builder.Services.AddScoped<PlanificationService>();
 builder.Services.AddScoped<TempsService>();
 builder.Services.AddScoped<PlanChargeService>();
+builder.Services.AddScoped<ReportingService>();
 builder.Services.AddScoped<ChronometreService>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<DelegationsState>();

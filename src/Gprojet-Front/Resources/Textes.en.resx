@@ -686,4 +686,55 @@
   <data name="PcErreur" xml:space="preserve"><value>Unable to load the workload plan.</value></data>
   <data name="PcVide" xml:space="preserve"><value>No agent to display for these criteria.</value></data>
   <data name="PcEchecSemaines" xml:space="preserve"><value>The following weeks could not be loaded: {0}.</value></data>
+  <data name="RpWidgetErreur" xml:space="preserve"><value>This indicator could not be loaded.</value></data>
+  <data name="RpWidgetVide" xml:space="preserve"><value>No data to display.</value></data>
+  <data name="RpDirTitre" xml:space="preserve"><value>Director dashboard</value></data>
+  <data name="RpDirSousTitre" xml:space="preserve"><value>Summary of all projects in your directorate</value></data>
+  <data name="RpDirInterdit" xml:space="preserve"><value>This dashboard is reserved for the Director.</value></data>
+  <data name="RpStatProjets" xml:space="preserve"><value>Projects</value></data>
+  <data name="RpStatRetards" xml:space="preserve"><value>Late projects</value></data>
+  <data name="RpStatNonAffectes" xml:space="preserve"><value>Unassigned projects</value></data>
+  <data name="RpStatValidations" xml:space="preserve"><value>Pending validations</value></data>
+  <data name="RpStatJalons" xml:space="preserve"><value>Milestones within 90 days</value></data>
+  <data name="RpStatRisques" xml:space="preserve"><value>Critical risks</value></data>
+  <data name="RpRepartitionStatut" xml:space="preserve"><value>Projects by status</value></data>
+  <data name="RpRepartitionMeteo" xml:space="preserve"><value>Projects by health</value></data>
+  <data name="RpDivisions" xml:space="preserve"><value>Division comparison</value></data>
+  <data name="RpDivisionsGraphique" xml:space="preserve"><value>Workload per division in man-days: estimated, spent and remaining</value></data>
+  <data name="RpDivisionsVide" xml:space="preserve"><value>No division with projects.</value></data>
+  <data name="RpDivision" xml:space="preserve"><value>Division</value></data>
+  <data name="RpColProjets" xml:space="preserve"><value>Projects</value></data>
+  <data name="RpColEnRetard" xml:space="preserve"><value>Late</value></data>
+  <data name="RpColAvancement" xml:space="preserve"><value>Progress</value></data>
+  <data name="RpColEstime" xml:space="preserve"><value>Estimated</value></data>
+  <data name="RpColConsomme" xml:space="preserve"><value>Spent</value></data>
+  <data name="RpColReste" xml:space="preserve"><value>Remaining</value></data>
+  <data name="RpColEcart" xml:space="preserve"><value>Variance</value></data>
+  <data name="RpJh" xml:space="preserve"><value>{0} md</value></data>
+  <data name="RpJours" xml:space="preserve"><value>{0} d</value></data>
+  <data name="RpHorizon" xml:space="preserve"><value>{0} days</value></data>
+  <data name="RpNonAffectes" xml:space="preserve"><value>Unassigned projects</value></data>
+  <data name="RpNonAffectesVide" xml:space="preserve"><value>No pending assignment.</value></data>
+  <data name="RpRetards" xml:space="preserve"><value>Late projects</value></data>
+  <data name="RpRetardsVide" xml:space="preserve"><value>No late project.</value></data>
+  <data name="RpValidations" xml:space="preserve"><value>Pending validations</value></data>
+  <data name="RpValidationsVide" xml:space="preserve"><value>No pending validation.</value></data>
+  <data name="RpJalons" xml:space="preserve"><value>Upcoming milestones</value></data>
+  <data name="RpJalonsVide" xml:space="preserve"><value>No milestone within 90 days.</value></data>
+  <data name="RpRisques" xml:space="preserve"><value>Critical risks</value></data>
+  <data name="RpRisquesVide" xml:space="preserve"><value>No open critical risk.</value></data>
+  <data name="RpColProjet" xml:space="preserve"><value>Project</value></data>
+  <data name="RpColEntiteCible" xml:space="preserve"><value>Target entity</value></data>
+  <data name="RpColAttente" xml:space="preserve"><value>Waiting</value></data>
+  <data name="RpColRetard" xml:space="preserve"><value>Delay</value></data>
+  <data name="RpColTachesRetard" xml:space="preserve"><value>Late tasks</value></data>
+  <data name="RpDepassement" xml:space="preserve"><value>Workload overrun</value></data>
+  <data name="RpColPhase" xml:space="preserve"><value>Phase</value></data>
+  <data name="RpColValideur" xml:space="preserve"><value>Approver</value></data>
+  <data name="RpColJalon" xml:space="preserve"><value>Milestone</value></data>
+  <data name="RpColDate" xml:space="preserve"><value>Planned date</value></data>
+  <data name="RpColHorizon" xml:space="preserve"><value>Horizon</value></data>
+  <data name="RpColRisque" xml:space="preserve"><value>Risk</value></data>
+  <data name="RpColCriticite" xml:space="preserve"><value>Severity</value></data>
+  <data name="RpColResponsable" xml:space="preserve"><value>Owner</value></data>
 </root>

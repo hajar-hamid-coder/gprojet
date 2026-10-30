@@ -921,3 +921,31 @@
 **Hypothèse retenue par défaut** : occupation reprise du plan de charge P7-T06 (non recalculée) ; projets non affectés couverts par les affectations en attente et la file P5 ; déploiements récents reportés à P13 ; DTO/orchestrateurs/contrôleurs /api/reporting laissés à P8-T02..T05
 **Impact si l'hypothèse est fausse** : ajouter une requête ou commencer P8-T02 par ces couches
 **Réponse utilisateur** : _en attente_
+
+### H-132 · P8-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:38
+**Question** : Projets non affectés du tableau de bord ?
+**Hypothèse retenue par défaut** : affectations en attente de réponse (entité cible, jours d'attente), brouillons exclus
+**Impact si l'hypothèse est fausse** : changer la requête et le DTO
+**Réponse utilisateur** : _en attente_
+
+### H-133 · P8-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:38
+**Question** : Entité racine du comparatif Directeur ?
+**Hypothèse retenue par défaut** : direction dirigée par le Directeur, divisions = sous-entités directes ; autre rôle → 403 (un Directeur par délégation serait refusé)
+**Impact si l'hypothèse est fausse** : ouvrir aux délégataires
+**Réponse utilisateur** : _en attente_
+
+### H-134 · P8-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:38
+**Question** : Jalons du tableau de bord ?
+**Hypothèse retenue par défaut** : carte = tous les jalons à 90 jours ; liste filtrée sur l'horizon 30/60/90
+**Impact si l'hypothèse est fausse** : filtrage à déplacer dans le service
+**Réponse utilisateur** : _en attente_
+
+### H-135 · P8-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:38
+**Question** : Charges et route ?
+**Hypothèse retenue par défaut** : conversion heures → jours-homme dans le mapper (heures_par_jour) ; cumul des retards sans les dépassements de charge ; route /portefeuille (entrée de menu existante)
+**Impact si l'hypothèse est fausse** : modifier mapper ou route
+**Réponse utilisateur** : _en attente_

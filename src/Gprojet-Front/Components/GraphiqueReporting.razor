@@ -1,0 +1,73 @@
+@using Microsoft.JSInterop
+@using Gprojet.Front.Models.Reporting
+@implements IAsyncDisposable
+@inject IJSRuntime Js
+
+<div class="graphique-reporting">
+    <canvas @ref="_canvas" role="img" aria-label="@Description"></canvas>
+</div>
+@* Alternative textuelle du graphique : mêmes valeurs, pour les lecteurs d'écran. *@
+<table class="sr-only">
+    <caption>@Description</caption>
+    <thead>
+        <tr>
+            <th scope="col"></th>
+            @foreach (var s in Series)
+            {
+                <th scope="col">@s.Libelle</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @for (var i = 0; i < Libelles.Count; i++)
+        {
+            var ligne = i;
+            <tr>
+                <th scope="row">@Libelles[ligne]</th>
+                @foreach (var s in Series)
+                {
+                    <td>@s.Valeurs[ligne].ToString("0.##")</td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private ElementReference _canvas;
+    private bool _trace;
+    private IReadOnlyList<SerieGraphique>? _serieTracee;
+
+    /// <summary>"bar" ou "doughnut".</summary>
+    [Parameter] public string Type { get; set; } = "bar";
+    [Parameter, EditorRequired] public string Description { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<string> Libelles { get; set; } = [];
+    [Parameter, EditorRequired] public IReadOnlyList<SerieGraphique> Series { get; set; } = [];
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        // Les séries sont construites une fois par chargement : même référence = rien à retracer (pas de rejeu d'animation).
+        if (ReferenceEquals(_serieTracee, Series))
+        {
+            return;
+        }
+
+        _serieTracee = Series;
+        await Js.InvokeVoidAsync("gpGraphiques.tracer", _canvas, new { type = Type, libelles = Libelles, series = Series.Select(s => new { libelle = s.Libelle, valeurs = s.Valeurs, couleurs = s.Couleurs }) });
+        _trace = true;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_trace)
+        {
+            try
+            {
+                await Js.InvokeVoidAsync("gpGraphiques.detruire", _canvas);
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+    }
+}

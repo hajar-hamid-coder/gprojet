@@ -617,3 +617,13 @@
 - **2026-10-30 08:28** — Hypothèse H-131 créée pour P8-T01 (bloquante : non).
 - **2026-10-30 08:28** — NOTE P8-T01 — exécuteur OK (essai 1) : ReportingRequetesTests 8/8, lot ciblé 58/58
 - **2026-10-30 08:29** — NOTE P8-T01 — vérificateur OK (essai 1)
+- **2026-10-30 08:29** — NOTE P8-T01 — commit 3b24ab7
+- **2026-10-30 08:29** — P8-T01 EN_COURS → A_VALIDER — preuve : dotnet test ReportingRequetesTests|Architecture → 35/35 (comparatif V1 : 4 projets, 1 en retard ; aucune ligne d'une autre division ; chaque requête < 300 ms); vérificateur OK; commit 3b24ab7
+- **2026-10-30 08:29** — P8-T02 NON_FAIT → EN_COURS
+- **2026-10-30 08:30** — NOTE P8-T02 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 08:38** — Hypothèse H-132 créée pour P8-T02 (bloquante : non).
+- **2026-10-30 08:38** — Hypothèse H-133 créée pour P8-T02 (bloquante : non).
+- **2026-10-30 08:38** — Hypothèse H-134 créée pour P8-T02 (bloquante : non).
+- **2026-10-30 08:38** — Hypothèse H-135 créée pour P8-T02 (bloquante : non).
+- **2026-10-30 08:38** — NOTE P8-T02 — exécuteur OK (essai 1) : front 182/182, back ciblé 29/29
+- **2026-10-30 08:39** — NOTE P8-T02 — vérificateur OK (essai 1)

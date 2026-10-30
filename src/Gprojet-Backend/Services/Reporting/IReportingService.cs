@@ -1,0 +1,11 @@
+using Gprojet.Backend.Common;
+using Gprojet.Backend.Common.Reporting;
+
+namespace Gprojet.Backend.Services.Reporting;
+
+/// <summary>Indicateurs de reporting par rôle, toujours bornés au périmètre fourni.</summary>
+public interface IReportingService
+{
+    /// <summary>Tableau de bord du Directeur ; <see cref="AccesRefuseException"/> pour tout autre rôle.</summary>
+    Task<TableauDeBordDirecteur> TableauDeBordDirecteurAsync(Perimetre perimetre, CancellationToken ct = default);
+}

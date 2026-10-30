@@ -1,0 +1,48 @@
+@using Gprojet.Front.Models.Reporting
+@inject IStringLocalizer<Textes> T
+
+<section class="card-container animate-in widget-reporting" aria-labelledby="@IdTitre" data-etat="@Etat.ToString().ToLowerInvariant()">
+    <div class="card-header"><h2 id="@IdTitre">@Titre</h2></div>
+    @if (Etat == EtatWidget.Chargement)
+    {
+        <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+    }
+    else if (Etat == EtatWidget.Erreur)
+    {
+        <div class="empty-state" role="alert">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <p class="title">@T["RpWidgetErreur"]</p>
+            @if (!string.IsNullOrEmpty(Message))
+            {
+                <p class="desc">@Message</p>
+            }
+            @if (OnReessayer.HasDelegate)
+            {
+                <button type="button" class="toolbar-btn primary" @onclick="OnReessayer">@T["Reessayer"]</button>
+            }
+        </div>
+    }
+    else if (Etat == EtatWidget.Vide)
+    {
+        <div class="empty-state">
+            <i class="fa-solid fa-inbox" aria-hidden="true"></i>
+            <p class="title">@(VideTexte ?? T["RpWidgetVide"])</p>
+        </div>
+    }
+    else
+    {
+        @ChildContent
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter, EditorRequired] public string Titre { get; set; } = "";
+    [Parameter] public EtatWidget Etat { get; set; } = EtatWidget.Pret;
+    [Parameter] public string? Message { get; set; }
+    [Parameter] public string? VideTexte { get; set; }
+    [Parameter] public EventCallback OnReessayer { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string IdTitre => "rp-t-" + Id;
+}

@@ -686,4 +686,55 @@
   <data name="PcErreur" xml:space="preserve"><value>تعذر تحميل خطة العبء.</value></data>
   <data name="PcVide" xml:space="preserve"><value>لا يوجد موظف لعرضه حسب هذه المعايير.</value></data>
   <data name="PcEchecSemaines" xml:space="preserve"><value>تعذر تحميل الأسابيع التالية: {0}.</value></data>
+  <data name="RpWidgetErreur" xml:space="preserve"><value>تعذر تحميل هذا المؤشر.</value></data>
+  <data name="RpWidgetVide" xml:space="preserve"><value>لا توجد بيانات للعرض.</value></data>
+  <data name="RpDirTitre" xml:space="preserve"><value>لوحة قيادة المدير</value></data>
+  <data name="RpDirSousTitre" xml:space="preserve"><value>ملخص جميع مشاريع مديريتك</value></data>
+  <data name="RpDirInterdit" xml:space="preserve"><value>لوحة القيادة هذه مخصصة للمدير.</value></data>
+  <data name="RpStatProjets" xml:space="preserve"><value>المشاريع</value></data>
+  <data name="RpStatRetards" xml:space="preserve"><value>المشاريع المتأخرة</value></data>
+  <data name="RpStatNonAffectes" xml:space="preserve"><value>المشاريع غير المسندة</value></data>
+  <data name="RpStatValidations" xml:space="preserve"><value>التصديقات المعلقة</value></data>
+  <data name="RpStatJalons" xml:space="preserve"><value>المعالم خلال 90 يوما</value></data>
+  <data name="RpStatRisques" xml:space="preserve"><value>المخاطر الحرجة</value></data>
+  <data name="RpRepartitionStatut" xml:space="preserve"><value>المشاريع حسب الحالة</value></data>
+  <data name="RpRepartitionMeteo" xml:space="preserve"><value>المشاريع حسب الوضع</value></data>
+  <data name="RpDivisions" xml:space="preserve"><value>مقارنة الأقسام</value></data>
+  <data name="RpDivisionsGraphique" xml:space="preserve"><value>العبء لكل قسم بأيام العمل: المقدر والمستهلك والمتبقي</value></data>
+  <data name="RpDivisionsVide" xml:space="preserve"><value>لا يوجد قسم يضم مشاريع.</value></data>
+  <data name="RpDivision" xml:space="preserve"><value>القسم</value></data>
+  <data name="RpColProjets" xml:space="preserve"><value>المشاريع</value></data>
+  <data name="RpColEnRetard" xml:space="preserve"><value>متأخر</value></data>
+  <data name="RpColAvancement" xml:space="preserve"><value>التقدم</value></data>
+  <data name="RpColEstime" xml:space="preserve"><value>المقدر</value></data>
+  <data name="RpColConsomme" xml:space="preserve"><value>المستهلك</value></data>
+  <data name="RpColReste" xml:space="preserve"><value>المتبقي</value></data>
+  <data name="RpColEcart" xml:space="preserve"><value>الفارق</value></data>
+  <data name="RpJh" xml:space="preserve"><value>{0} ي-ع</value></data>
+  <data name="RpJours" xml:space="preserve"><value>{0} ي</value></data>
+  <data name="RpHorizon" xml:space="preserve"><value>{0} يوما</value></data>
+  <data name="RpNonAffectes" xml:space="preserve"><value>المشاريع غير المسندة</value></data>
+  <data name="RpNonAffectesVide" xml:space="preserve"><value>لا يوجد إسناد معلق.</value></data>
+  <data name="RpRetards" xml:space="preserve"><value>المشاريع المتأخرة</value></data>
+  <data name="RpRetardsVide" xml:space="preserve"><value>لا يوجد مشروع متأخر.</value></data>
+  <data name="RpValidations" xml:space="preserve"><value>التصديقات المعلقة</value></data>
+  <data name="RpValidationsVide" xml:space="preserve"><value>لا يوجد تصديق معلق.</value></data>
+  <data name="RpJalons" xml:space="preserve"><value>المعالم القادمة</value></data>
+  <data name="RpJalonsVide" xml:space="preserve"><value>لا يوجد معلم خلال 90 يوما.</value></data>
+  <data name="RpRisques" xml:space="preserve"><value>المخاطر الحرجة</value></data>
+  <data name="RpRisquesVide" xml:space="preserve"><value>لا توجد مخاطر حرجة مفتوحة.</value></data>
+  <data name="RpColProjet" xml:space="preserve"><value>المشروع</value></data>
+  <data name="RpColEntiteCible" xml:space="preserve"><value>الوحدة المستهدفة</value></data>
+  <data name="RpColAttente" xml:space="preserve"><value>الانتظار</value></data>
+  <data name="RpColRetard" xml:space="preserve"><value>التأخر</value></data>
+  <data name="RpColTachesRetard" xml:space="preserve"><value>المهام المتأخرة</value></data>
+  <data name="RpDepassement" xml:space="preserve"><value>تجاوز العبء</value></data>
+  <data name="RpColPhase" xml:space="preserve"><value>المرحلة</value></data>
+  <data name="RpColValideur" xml:space="preserve"><value>المصادق</value></data>
+  <data name="RpColJalon" xml:space="preserve"><value>المعلم</value></data>
+  <data name="RpColDate" xml:space="preserve"><value>التاريخ المتوقع</value></data>
+  <data name="RpColHorizon" xml:space="preserve"><value>الأفق</value></data>
+  <data name="RpColRisque" xml:space="preserve"><value>الخطر</value></data>
+  <data name="RpColCriticite" xml:space="preserve"><value>الحدة</value></data>
+  <data name="RpColResponsable" xml:space="preserve"><value>المسؤول</value></data>
 </root>
