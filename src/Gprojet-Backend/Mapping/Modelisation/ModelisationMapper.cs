@@ -1,5 +1,6 @@
 using Gprojet.Backend.Contracts.Modelisation;
 using Gprojet.Backend.Entities.Modelisation;
+using Gprojet.Backend.Services.Modelisation;
 using Riok.Mapperly.Abstractions;
 
 namespace Gprojet.Backend.Mapping.Modelisation;
@@ -47,4 +48,6 @@ public static partial class ModelisationMapper
 
     [MapProperty(nameof(ParametreMethode.VersionLigne), nameof(ParametreMethodeDto.Version))]
     public static partial ParametreMethodeDto VersDto(ParametreMethode parametre);
+
+    public static partial DefautCoherenceDto VersDto(DefautCoherence defaut);
 }

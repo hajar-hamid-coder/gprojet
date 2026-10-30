@@ -20,6 +20,11 @@ public sealed class ModelesController(ModeleOrchestrator orchestrateur) : Contro
     public async Task<ActionResult<ModeleDto>> Obtenir(Guid projetId, Guid modeleId, CancellationToken ct) =>
         Ok(await orchestrateur.ObtenirAsync(projetId, modeleId, ct));
 
+    /// <summary>Rapport de cohérence du modèle (défauts triés par gravité, code puis élément ; vide si le modèle est cohérent).</summary>
+    [HttpGet("{modeleId:guid}/coherence")]
+    public async Task<ActionResult<IReadOnlyList<DefautCoherenceDto>>> Coherence(Guid projetId, Guid modeleId, CancellationToken ct) =>
+        Ok(await orchestrateur.ControlerCoherenceAsync(projetId, modeleId, ct));
+
     /// <summary>Crée la version suivante du modèle du projet.</summary>
     [HttpPost]
     public async Task<ActionResult<ModeleDto>> Creer(Guid projetId, SaisieModeleDto dto, CancellationToken ct)

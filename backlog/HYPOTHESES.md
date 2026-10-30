@@ -1166,3 +1166,24 @@
 **Hypothèse retenue par défaut** : non : AntiFuiteProjetsTests.Endpoints() ne retient que le namespace Controllers.Projets et la liste ControleursPhases ; les routes api/projets/{projetId}/modeles/... sont protégées par PeutVoirProjet et par ModelisationApiTests.Perimetre_ (404 sur 14 URL de lecture et en écriture avec un vrai modèle) mais échappent à la table de profils ; à ajouter à l'anti-fuite dans une tâche ultérieure de P10
 **Impact si l'hypothèse est fausse** : une régression de périmètre sur ces routes ne serait attrapée que par ModelisationApiTests
 **Réponse utilisateur** : _en attente_
+
+### H-167 · P10-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 14:11
+**Question** : Sens de identifiant et de libellé requis ?
+**Hypothèse retenue par défaut** : règle 1 : au moins un attribut est_identifiant sur la racine de la hiérarchie (entités ENTITE/REFERENTIEL ; VALEUR et INTERFACE exclues ; un identifiant UUID nommé id se confond avec la clé primaire) ; règle 6 (AVERTISSEMENT) : libellé requis pour une entité REFERENTIEL ou référencée par une FK ou une table d'association, libellé hérité accepté
+**Impact si l'hypothèse est fausse** : règle 1 sans objet si l'id technique implicite suffit ; gravité ou périmètre de la règle 6 à ajuster
+**Réponse utilisateur** : _en attente_
+
+### H-168 · P10-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 14:11
+**Question** : Dérivation des noms MLD du contrôle de conflits ?
+**Hypothèse retenue par défaut** : tables schema_bd.nom_technique, héritage selon la stratégie de la racine (TPH par défaut, TPT, TPC), colonnes techniques id/xmin/audit/suppression logique, FK = (rôle de la patte référencée ou nom de l'entité)_id placée côté patte max 1 (en 1-1 côté min 1 sinon 2e patte), table d'association dans le schéma de l'entité de la 1re patte, attributs calculés sans colonne ; le générateur P11 devra reprendre exactement cette dérivation
+**Impact si l'hypothèse est fausse** : faux positifs ou conflits manqués
+**Réponse utilisateur** : _en attente_
+
+### H-169 · P10-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 14:11
+**Question** : Cardinalités, cycles et modèle de la plateforme ?
+**Hypothèse retenue par défaut** : seuls card_min hors {0,1} et binaire (1,1)-(1,1) signalés (la base rend les cardinalités manquantes impossibles) ; cycle d'héritage refusé en 422 par l'API donc injecté en SQL dans le test ; aucune définition du modèle de la plateforme dans le dépôt : modèle représentatif construit dans le test via l'API T01 (agent, entité organisationnelle réflexive, projet, membre_projet N-N porteuse, phase, tâche, ticket) ; à rejouer sur le vrai modèle saisi au bootstrapping ; route coherence non couverte par l'anti-fuite (H-166) ; Mapping dépend désormais de Services (record DefautCoherence)
+**Impact si l'hypothèse est fausse** : règles à ajouter ; rejouer le contrôle sur le vrai modèle
+**Réponse utilisateur** : _en attente_

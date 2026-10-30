@@ -558,6 +558,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
             c.Racine, racine, $"{racine}/modules", $"{racine}/modules/{mod.Id}", $"{racine}/enumerations", $"{racine}/enumerations/{enumeration.Id}",
             $"{racine}/entites", $"{racine}/entites/{e.Id}", $"{racine}/entites/{e.Id}/attributs", $"{racine}/entites/{e.Id}/index",
             $"{racine}/entites/{e.Id}/methodes", $"{racine}/associations", $"{racine}/associations/{association.Id}", $"{racine}/associations/{association.Id}/attributs",
+            $"{racine}/coherence",
         ];
         foreach (var url in lectures)
         {
@@ -578,6 +579,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
         (await ListerAsync<ModeleDto>(dehors, racineQ)).Should().BeEmpty();
         await Attendre(dehors.GetAsync($"{racineQ}/{m.Id}"), HttpStatusCode.NotFound);
         await Attendre(dehors.GetAsync($"{racineQ}/{m.Id}/entites"), HttpStatusCode.NotFound);
+        await Attendre(dehors.GetAsync($"{racineQ}/{m.Id}/coherence"), HttpStatusCode.NotFound);
         await Attendre(dehors.DeleteAsync($"{racineQ}/{m.Id}"), HttpStatusCode.NotFound);
 
         // Dans le même projet, une ressource d'un autre modèle n'est pas adressable par un modèle voisin.
@@ -590,5 +592,152 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
         await Attendre(c.Chef.GetAsync($"{c.Racine}/{voisin.Id}/entites/{e.Id}/attributs"), HttpStatusCode.NotFound);
         await Attendre(c.Chef.DeleteAsync($"{c.Racine}/{voisin.Id}/entites/{e.Id}"), HttpStatusCode.NotFound);
         modVoisin.ModeleId.Should().Be(voisin.Id);
+    }
+
+    /// <summary>Entité avec identifiant (<c>id</c> : UUID, sinon TEXTE ; null : aucun) et attribut libellé (null : aucun).</summary>
+    private static async Task<EntiteDto> EntiteCompleteAsync(Ctx c, ModeleDto m, ModuleDto mod, string nom, string? identifiant = "code", string? libelle = "libelle",
+        StereotypeDto stereotype = StereotypeDto.Entite)
+    {
+        var url = $"{c.Racine}/{m.Id}/entites";
+        var e = await CreerAsync<EntiteDto>(c.Chef, url, new SaisieEntiteDto(mod.Id, nom, nom, nom + "s", Stereotype: stereotype));
+        if (identifiant is not null)
+        {
+            await CreerAsync<AttributDto>(c.Chef, $"{url}/{e.Id}/attributs",
+                new SaisieAttributDto(identifiant, identifiant, identifiant == "id" ? TypeLogiqueDto.Uuid : TypeLogiqueDto.Texte, EstIdentifiant: true));
+        }
+
+        if (libelle is null)
+        {
+            return e;
+        }
+
+        var lib = await CreerAsync<AttributDto>(c.Chef, $"{url}/{e.Id}/attributs", new SaisieAttributDto(libelle, libelle, TypeLogiqueDto.Texte));
+        var courante = (await c.Chef.GetFromJsonAsync<EntiteDto>($"{url}/{e.Id}"))!;
+        return await ModifierAsync<EntiteDto>(c.Chef, $"{url}/{e.Id}",
+            new SaisieEntiteDto(mod.Id, nom, nom, nom + "s", Stereotype: stereotype, AttributLibelleId: lib.Id, Version: courante.Version));
+    }
+
+    /// <summary>Association et ses pattes (dans l'ordre), relue avec ses pattes.</summary>
+    private static async Task<AssociationDto> AssociationAsync(Ctx c, ModeleDto m, string nom, params (EntiteDto E, short Min, CardinaliteMaxDto Max, string? Role)[] pattes)
+    {
+        var url = $"{c.Racine}/{m.Id}/associations";
+        var a = await CreerAsync<AssociationDto>(c.Chef, url, new SaisieAssociationDto(nom, nom));
+        short ordre = 1;
+        foreach (var (e, min, max, role) in pattes)
+        {
+            await CreerAsync<PatteDto>(c.Chef, $"{url}/{a.Id}/pattes", new SaisiePatteDto(e.Id, min, max, role, Ordre: ordre++));
+        }
+
+        return (await c.Chef.GetFromJsonAsync<AssociationDto>($"{url}/{a.Id}"))!;
+    }
+
+    private static async Task<EnumerationDto> EnumerationAsync(Ctx c, ModeleDto m, ModuleDto mod, string nom, params string[] valeurs)
+    {
+        var url = $"{c.Racine}/{m.Id}/enumerations";
+        var e = await CreerAsync<EnumerationDto>(c.Chef, url, new SaisieEnumerationDto(mod.Id, nom, nom));
+        foreach (var v in valeurs)
+        {
+            await CreerAsync<ValeurEnumerationDto>(c.Chef, $"{url}/{e.Id}/valeurs", new SaisieValeurEnumerationDto(v, v));
+        }
+
+        return e;
+    }
+
+    [Fact]
+    public async Task Coherence_modele_a_sept_defauts_rapport_exact()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var m = await NouveauModeleAsync(c);
+        var mod = await NouveauModuleAsync(c, m, "ref");
+        var racine = $"{c.Racine}/{m.Id}";
+
+        // (1) entité sans identifiant
+        var sansId = await EntiteCompleteAsync(c, m, mod, "sans_id", identifiant: null, libelle: null);
+        var alpha = await EntiteCompleteAsync(c, m, mod, "alpha");
+        var beta = await EntiteCompleteAsync(c, m, mod, "beta");
+
+        // (2) association à une seule patte ; (3) binaire (1,1)—(1,1)
+        var orpheline = await AssociationAsync(c, m, "orpheline", (alpha, 0, CardinaliteMaxDto.N, null));
+        var jumelle = await AssociationAsync(c, m, "jumelle", (alpha, 1, CardinaliteMaxDto.Un, null), (beta, 1, CardinaliteMaxDto.Un, null));
+
+        // (4) héritage cyclique de longueur 3 : refusé par l'API, injecté en base (données héritées ou écritures concurrentes).
+        var cycleA = await EntiteCompleteAsync(c, m, mod, "cycle_a");
+        var cycleB = await NouvelleEntiteAsync(c, m, mod, "cycle_b", cycleA.Id);
+        var cycleC = await NouvelleEntiteAsync(c, m, mod, "cycle_c", cycleB.Id);
+        await Attendre(c.Chef.PutAsJsonAsync($"{racine}/entites/{cycleA.Id}", new SaisieEntiteDto(mod.Id, "cycle_a", "cycle_a", "cycle_as",
+            EntiteParentId: cycleC.Id, AttributLibelleId: cycleA.AttributLibelleId, Version: cycleA.Version)), HttpStatusCode.UnprocessableEntity);
+        await Executer($"UPDATE modelisation.entite SET entite_parent_id = '{cycleC.Id}' WHERE id = '{cycleA.Id}'");
+
+        // (5) colonne en conflit : l'attribut client_id et la FK dérivée de la patte vers client
+        var client = await EntiteCompleteAsync(c, m, mod, "client");
+        var commande = await EntiteCompleteAsync(c, m, mod, "commande", libelle: null);
+        await CreerAsync<AttributDto>(c.Chef, $"{racine}/entites/{commande.Id}/attributs", new SaisieAttributDto("client_id", "client_id", TypeLogiqueDto.Uuid));
+        var passe = await AssociationAsync(c, m, "passe", (commande, 1, CardinaliteMaxDto.Un, null), (client, 0, CardinaliteMaxDto.N, null));
+
+        // (6) référentiel sans libellé ; (7) énumération vide (une énumération garnie à côté ne compte pas)
+        var pays = await EntiteCompleteAsync(c, m, mod, "pays", libelle: null, stereotype: StereotypeDto.Referentiel);
+        var vide = await EnumerationAsync(c, m, mod, "vide");
+        await EnumerationAsync(c, m, mod, "statut", "ACTIF", "INACTIF");
+
+        var rapport = await ListerAsync<DefautCoherenceDto>(c.Chef, $"{racine}/coherence");
+        rapport.Select(d => (d.Code, d.Gravite, d.TypeElement, d.ElementId, d.NomTechnique)).Should().Equal(
+            ("COH_ASSOCIATION_INCOMPLETE", GraviteDefautDto.Erreur, TypeElementModeleDto.Association, orpheline.Id, "orpheline"),
+            ("COH_CARDINALITE", GraviteDefautDto.Erreur, TypeElementModeleDto.Association, jumelle.Id, "jumelle"),
+            ("COH_CONFLIT_COLONNE", GraviteDefautDto.Erreur, TypeElementModeleDto.Patte, passe.Pattes.Single(p => p.EntiteId == client.Id).Id, "passe.client"),
+            ("COH_ENTITE_SANS_IDENTIFIANT", GraviteDefautDto.Erreur, TypeElementModeleDto.Entite, sansId.Id, "sans_id"),
+            ("COH_ENUMERATION_VIDE", GraviteDefautDto.Erreur, TypeElementModeleDto.Enumeration, vide.Id, "vide"),
+            ("COH_HERITAGE_CYCLIQUE", GraviteDefautDto.Erreur, TypeElementModeleDto.Entite, cycleA.Id, "cycle_a"),
+            ("COH_LIBELLE_ABSENT", GraviteDefautDto.Avertissement, TypeElementModeleDto.Entite, pays.Id, "pays"));
+        rapport.Should().OnlyContain(d => d.Message.Length > 0);
+        rapport.Single(d => d.Code == "COH_HERITAGE_CYCLIQUE").Message.Should().Contain("cycle_a → cycle_c → cycle_b → cycle_a");
+
+        // Lecture : l'observateur lit le même rapport ; un modèle inconnu est introuvable.
+        (await ListerAsync<DefautCoherenceDto>(c.Observateur, $"{racine}/coherence")).Should().Equal(rapport);
+        await Attendre(c.Chef.GetAsync($"{c.Racine}/{Guid.NewGuid()}/coherence"), HttpStatusCode.NotFound);
+    }
+
+    /// <summary>
+    /// Modèle représentatif de la plateforme (aucune définition du vrai modèle n'existe encore dans le dépôt) : organigramme réflexif, agents,
+    /// projets, membres (N—N porteuse), phases, tâches, tickets, énumérations, à l'image des tables de 01-schema.sql → 0 défaut.
+    /// </summary>
+    [Fact]
+    public async Task Coherence_modele_representatif_de_la_plateforme_zero_defaut()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var m = await NouveauModeleAsync(c, "GestionProjet");
+        var org = await NouveauModuleAsync(c, m, "org");
+        var prj = await NouveauModuleAsync(c, m, "projet");
+        var planif = await NouveauModuleAsync(c, m, "planif");
+        var racine = $"{c.Racine}/{m.Id}";
+
+        var agent = await EntiteCompleteAsync(c, m, org, "agent", "matricule", "nom");
+        var entite = await EntiteCompleteAsync(c, m, org, "entite_organisationnelle", "code", "libelle");
+        await AssociationAsync(c, m, "hierarchie_entite", (entite, 0, CardinaliteMaxDto.Un, "enfant"), (entite, 0, CardinaliteMaxDto.N, "parent"));
+        await AssociationAsync(c, m, "rattachement_agent", (agent, 1, CardinaliteMaxDto.Un, null), (entite, 0, CardinaliteMaxDto.N, "entite"));
+        await AssociationAsync(c, m, "responsable_entite", (entite, 0, CardinaliteMaxDto.Un, null), (agent, 0, CardinaliteMaxDto.Un, "responsable"));
+
+        var projet = await EntiteCompleteAsync(c, m, prj, "projet", "code", "intitule");
+        var statut = await EnumerationAsync(c, m, prj, "statut_projet", "BROUILLON", "EN_COURS", "CLOTURE");
+        await CreerAsync<AttributDto>(c.Chef, $"{racine}/entites/{projet.Id}/attributs", new SaisieAttributDto("statut", "statut", TypeLogiqueDto.Enum, EnumerationId: statut.Id));
+        await AssociationAsync(c, m, "chef_projet", (projet, 0, CardinaliteMaxDto.Un, null), (agent, 0, CardinaliteMaxDto.N, "chef_projet"));
+        var membre = await AssociationAsync(c, m, "membre_projet", (projet, 0, CardinaliteMaxDto.N, null), (agent, 0, CardinaliteMaxDto.N, null));
+        await CreerAsync<AttributDto>(c.Chef, $"{racine}/associations/{membre.Id}/attributs", new SaisieAttributDto("role", "role", TypeLogiqueDto.Texte));
+
+        var phase = await EntiteCompleteAsync(c, m, planif, "phase", "id", "nom");
+        await AssociationAsync(c, m, "phase_projet", (phase, 1, CardinaliteMaxDto.Un, null), (projet, 0, CardinaliteMaxDto.N, null));
+        var tache = await EntiteCompleteAsync(c, m, planif, "tache", "code_wbs", "titre");
+        var priorite = await EnumerationAsync(c, m, planif, "priorite", "BASSE", "NORMALE", "HAUTE", "CRITIQUE");
+        await CreerAsync<AttributDto>(c.Chef, $"{racine}/entites/{tache.Id}/attributs", new SaisieAttributDto("priorite", "priorite", TypeLogiqueDto.Enum, EnumerationId: priorite.Id));
+        await AssociationAsync(c, m, "tache_phase", (tache, 1, CardinaliteMaxDto.Un, null), (phase, 0, CardinaliteMaxDto.N, null));
+        await AssociationAsync(c, m, "responsable_tache", (tache, 0, CardinaliteMaxDto.Un, null), (agent, 0, CardinaliteMaxDto.N, "responsable"));
+        var ticket = await EntiteCompleteAsync(c, m, planif, "ticket", "numero", "titre");
+        await CreerAsync<AttributDto>(c.Chef, $"{racine}/entites/{ticket.Id}/attributs", new SaisieAttributDto("priorite", "priorite", TypeLogiqueDto.Enum, EnumerationId: priorite.Id));
+        await AssociationAsync(c, m, "ticket_tache", (ticket, 1, CardinaliteMaxDto.Un, null), (tache, 0, CardinaliteMaxDto.N, null));
+        await AssociationAsync(c, m, "assigne_ticket", (ticket, 0, CardinaliteMaxDto.Un, null), (agent, 0, CardinaliteMaxDto.N, "assigne"));
+        await AssociationAsync(c, m, "rapporteur_ticket", (ticket, 1, CardinaliteMaxDto.Un, null), (agent, 0, CardinaliteMaxDto.N, "rapporteur"));
+
+        (await ListerAsync<DefautCoherenceDto>(c.Chef, $"{racine}/coherence")).Should().BeEmpty();
     }
 }

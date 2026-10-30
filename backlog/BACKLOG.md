@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 13:27 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 13:56 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ _Mis à jour le 2026-10-30 13:27 par scripts/backlog.py — ne pas modifier à l
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
-| P10 | Modélisation et diagrammes | 🔄 EN_COURS | opus | 0/9 |
+| P10 | Modélisation et diagrammes | 🔄 EN_COURS | opus | 1/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -618,13 +618,13 @@ _Mis à jour le 2026-10-30 13:27 par scripts/backlog.py — ne pas modifier à l
 **Objectif** : métamodèle éditable, cohérence, transformation MCD → MLD → SQL, éditeurs de diagrammes. **Livrable** : module Modélisation, capable de reproduire le MLD de la plateforme.
 
 ### P10-T01 · API du métamodèle
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : CRUD modèles (versions), modules, entités, attributs, énumérations et valeurs, associations et pattes, index, méthodes et paramètres ; validations (noms techniques `snake_case`, rôle obligatoire sur une association réflexive, propriétaire unique d'un attribut).
 **Test de validation** : tests d'intégration couvrant chaque ressource et chaque règle de validation.
 
 ### P10-T02 · Contrôle de cohérence d'un modèle
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P10-T01
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P10-T01
 
 **Explication** : rapport de cohérence : entité sans identifiant, association à moins de 2 pattes, cardinalités manquantes, héritage cyclique, noms en conflit (table / colonne générée), attribut libellé absent, énumération vide.
 **Test de validation** : un modèle de test contenant volontairement 7 défauts → rapport listant exactement ces 7 défauts ; le modèle de la plateforme → 0 défaut.

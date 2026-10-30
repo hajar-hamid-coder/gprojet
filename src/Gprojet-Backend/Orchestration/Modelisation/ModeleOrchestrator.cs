@@ -32,6 +32,14 @@ public sealed class ModeleOrchestrator(
     public async Task<ModeleDto> ObtenirAsync(Guid projetId, Guid modeleId, CancellationToken ct = default) =>
         ModelisationMapper.VersDto(await LireModeleAsync(projetId, modeleId, ct));
 
+    /// <summary>Rapport de cohérence du modèle (lecture seule), trié par gravité, code puis élément.</summary>
+    public async Task<IReadOnlyList<DefautCoherenceDto>> ControlerCoherenceAsync(Guid projetId, Guid modeleId, CancellationToken ct = default)
+    {
+        await ExigerProjetVisibleAsync(projetId, ct);
+        var modele = await Modeles.ChargerModeleCompletAsync(projetId, modeleId, ct) ?? throw new IntrouvableException("Modèle introuvable.");
+        return [.. ControleCoherence.Controler(modele).Select(ModelisationMapper.VersDto)];
+    }
+
     /// <summary>Crée la version suivante du modèle du projet.</summary>
     public async Task<ModeleDto> CreerAsync(Guid projetId, SaisieModeleDto dto, CancellationToken ct = default)
     {

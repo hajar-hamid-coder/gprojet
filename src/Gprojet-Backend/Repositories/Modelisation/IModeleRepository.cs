@@ -22,6 +22,12 @@ public interface IModeleRepository
 
     Task<ModeleDomaine?> ObtenirModeleAsync(Guid projetId, Guid modeleId, CancellationToken ct = default);
 
+    /// <summary>
+    /// Modèle du projet en entier, non suivi : modules → entités → attributs, modules → énumérations → valeurs, associations → pattes et attributs
+    /// (contrôle de cohérence).
+    /// </summary>
+    Task<ModeleDomaine?> ChargerModeleCompletAsync(Guid projetId, Guid modeleId, CancellationToken ct = default);
+
     /// <summary>Plus grand numéro de version des modèles non supprimés du projet (0 si aucun).</summary>
     Task<int> DerniereVersionAsync(Guid projetId, CancellationToken ct = default);
 

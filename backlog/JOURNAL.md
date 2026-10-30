@@ -737,3 +737,12 @@
 - **2026-10-30 13:51** — NOTE P10-T01 — exécuteur OK (essai 1) : ValidateursModelisation|ModelisationApi|Architecture 73/73
 - **2026-10-30 13:55** — Hypothèse H-166 créée pour P10-T01 (bloquante : non).
 - **2026-10-30 13:55** — NOTE P10-T01 — vérificateur OK (essai 1), réserve anti-fuite consignée en hypothèse
+- **2026-10-30 13:55** — NOTE P10-T01 — commit 7d30770
+- **2026-10-30 13:56** — P10-T01 EN_COURS → A_VALIDER — preuve : dotnet test ValidateursModelisation|ModelisationApi|Architecture → 73/73 (CRUD de chaque ressource, snake_case valide/invalide, association réflexive sans rôle 422, concurrence 409, observateur 403, modèle VALIDE 422, agent d'une autre direction 404 sur 14 URL); vérificateur OK; commit 7d30770
+- **2026-10-30 13:56** — P10-T02 NON_FAIT → EN_COURS
+- **2026-10-30 13:56** — NOTE P10-T02 — délégué à executeur-opus (essai 1)
+- **2026-10-30 14:11** — Hypothèse H-167 créée pour P10-T02 (bloquante : non).
+- **2026-10-30 14:11** — Hypothèse H-168 créée pour P10-T02 (bloquante : non).
+- **2026-10-30 14:11** — Hypothèse H-169 créée pour P10-T02 (bloquante : non).
+- **2026-10-30 14:11** — NOTE P10-T02 — exécuteur OK (essai 1) : ModelisationApi|ControleCoherence|Architecture 55/55
+- **2026-10-30 14:16** — NOTE P10-T02 — vérificateur OK (essai 1) ; 404 hors périmètre de /coherence confirmé (tests l.561, l.582)

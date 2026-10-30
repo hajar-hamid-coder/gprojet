@@ -19,6 +19,14 @@ internal sealed class ModeleRepository(GpDbContext db) : IModeleRepository
     public Task<ModeleDomaine?> ObtenirModeleAsync(Guid projetId, Guid modeleId, CancellationToken ct = default) =>
         db.Set<ModeleDomaine>().FirstOrDefaultAsync(m => m.Id == modeleId && m.ProjetId == projetId, ct);
 
+    public Task<ModeleDomaine?> ChargerModeleCompletAsync(Guid projetId, Guid modeleId, CancellationToken ct = default) =>
+        db.Set<ModeleDomaine>()
+            .Include(m => m.Modules).ThenInclude(mo => mo.Entites).ThenInclude(e => e.Attributs)
+            .Include(m => m.Modules).ThenInclude(mo => mo.Enumerations).ThenInclude(e => e.ValeurEnumerations)
+            .Include(m => m.Associations).ThenInclude(a => a.Pattes)
+            .Include(m => m.Associations).ThenInclude(a => a.Attributs)
+            .AsSplitQuery().AsNoTracking().FirstOrDefaultAsync(m => m.Id == modeleId && m.ProjetId == projetId, ct);
+
     public async Task<int> DerniereVersionAsync(Guid projetId, CancellationToken ct = default) =>
         await db.Set<ModeleDomaine>().Where(m => m.ProjetId == projetId).MaxAsync(m => (int?)m.Version, ct) ?? 0;
 
