@@ -1103,3 +1103,24 @@
 **Hypothèse retenue par défaut** : une seule personne concernée par notification (titulaire, pas le délégataire), acteur jamais notifié, type désactivé = ni diffusion ni mail ; textes stockés en français, libellés de type localisés ; liens /projets/a-affecter ou /projets/{id}[/planification] à vérifier ; résumé quotidien 07:45 Africa/Casablanca (Jobs:HeureResumeNotifications), 20 lignes max, tous les non lus sans limite de date ; pas de déduplication des AlerteNonAffectation
 **Impact si l'hypothèse est fausse** : rédaction côté front, délégataires, filtre de date du résumé
 **Réponse utilisateur** : _en attente_
+
+### H-158 · P9-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 12:52
+**Question** : Bouton S'abonner dans le front ?
+**Hypothèse retenue par défaut** : non, front laissé en suivi : il faudrait AbonnementsApiClient, service, composant, textes 3 langues et tests bUnit (back prêt : GET /api/abonnements, PUT/DELETE /api/abonnements/{Projet|Phase|Tache|Ticket}/{cibleId})
+**Impact si l'hypothèse est fausse** : environ une demi-journée de front restant
+**Réponse utilisateur** : _en attente_
+
+### H-159 · P9-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 12:52
+**Question** : Quels changements de statut notifient les abonnés ?
+**Hypothèse retenue par défaut** : phase validée/rejetée, ticket transité, tâche démarrée/terminée (nouvel événement StatutElementModifie), projet seulement sur AffectationAcceptee ; renvois, annulations et réaffectations ne notifient pas ; abonné déjà destinataire direct non doublé ; si le destinataire direct a désactivé son type l'abonné ne reçoit pas non plus ; recalcul du périmètre par abonné à chaque événement
+**Impact si l'hypothèse est fausse** : ajouter des cas dans ChangementDeStatut ; optimisation si beaucoup d'abonnés
+**Réponse utilisateur** : _en attente_
+
+### H-160 · P9-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 12:52
+**Question** : Abonnements d'un élément supprimé et comparateur de schéma ?
+**Hypothèse retenue par défaut** : abonnements non purgés (cible_id sans FK, ligne orpheline inoffensive) ; scripts/comparer-schema.py modifié pour exclure le schéma quartz (315 écarts préexistants depuis P5-T10, tables absentes de 01-schema.sql) afin d'obtenir 0 écart ; alternative : ajouter les tables quartz à 01-schema.sql
+**Impact si l'hypothèse est fausse** : à valider par l'utilisateur ; 03-tests-integrite.sql ne couvre pas le schéma commun
+**Réponse utilisateur** : _en attente_

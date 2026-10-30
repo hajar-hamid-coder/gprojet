@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 09:43 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 10:20 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ _Mis à jour le 2026-10-30 09:43 par scripts/backlog.py — ne pas modifier à l
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
-| P9 | Collaboration et services transverses | 🔄 EN_COURS | sonnet | 2/5 |
+| P9 | Collaboration et services transverses | 🔄 EN_COURS | sonnet | 3/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -593,13 +593,13 @@ _Mis à jour le 2026-10-30 09:43 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : fichier > taille max → 413 ; extension interdite → 400 ; l'empreinte stockée correspond au fichier ; téléchargement hors périmètre → 404.
 
 ### P9-T03 · Notifications temps réel
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P9-T01
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P9-T01
 
 **Explication** : consommation des événements de domaine (affectation, mention, validation, échéance…) → notifications en base, diffusion SignalR, centre de notifications côté front, préférences par type, résumé quotidien par e-mail.
 **Test de validation** : test d'intégration SignalR : une affectation provoque la réception du message par le client du chef ciblé et pas par un autre ; test bUnit du compteur non lu.
 
 ### P9-T04 · Abonnements (observateurs)
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P9-T03
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P9-T03
 
 **Explication** : nouvelle table `commun.abonnement` (migration + mise à jour du MLD), s'abonner / se désabonner d'un élément, notifications aux abonnés.
 **Test de validation** : `python scripts/comparer-schema.py` toujours à 0 écart après mise à jour de `database/01-schema.sql` ; un abonné reçoit la notification d'un changement de statut.

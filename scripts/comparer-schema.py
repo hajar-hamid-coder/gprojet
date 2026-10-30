@@ -25,7 +25,8 @@ spec.loader.exec_module(pg)
 EXCLUSION = "__EFMigrationsHistory"
 SEP = "\x1f"
 # Objets propres à l'application : hors catalogues système et hors membres d'extension (ltree).
-NS = "n.nspname NOT IN ('pg_catalog','information_schema','pg_toast') AND n.nspname NOT LIKE 'pg_temp%'"
+NS = "n.nspname NOT IN ('pg_catalog','information_schema','pg_toast') AND n.nspname NOT LIKE 'pg_temp%' AND n.nspname <> 'quartz'"
+# Le schéma quartz (migration SchemaQuartz, H-087) est de l'infrastructure, comme __EFMigrationsHistory : hors du schéma métier de référence.
 HORS_EXT = "NOT EXISTS (SELECT 1 FROM pg_depend d WHERE d.objid = {oid} AND d.deptype = 'e')"
 REL = f"{NS} AND c.relname <> '{EXCLUSION}' AND " + HORS_EXT.format(oid="c.oid")
 

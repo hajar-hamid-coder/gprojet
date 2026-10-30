@@ -2,12 +2,14 @@ using FluentValidation;
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Common.Evenements;
 using Gprojet.Backend.Contracts.Planification;
+using Gprojet.Backend.Entities.Commun;
 using Gprojet.Backend.Entities.Planification;
 using Gprojet.Backend.Entities.Projets;
 using Gprojet.Backend.Mapping.Planification;
 using Gprojet.Backend.Repositories;
 using Gprojet.Backend.Repositories.Planification;
 using Gprojet.Backend.Repositories.Projets;
+using Gprojet.Backend.Services.Commun.Evenements;
 using Gprojet.Backend.Services.Planification;
 using Gprojet.Backend.Services.Planification.Evenements;
 
@@ -78,6 +80,7 @@ public sealed class OrdonnancementOrchestrator(
             taches.AppliquerVersionAttendue(tache, dto.Version);
             await service.DemarrerAsync(projet, tache, dto.Justification, utilisateur.Id, horloge.Maintenant, c);
         }, ct);
+        await evenements.PublierAsync(new StatutElementModifie(TypeCibleCommentaire.Tache, tacheId, projetId, utilisateur.Id), ct);
         return TacheMapper.VersDto(tache!);
     }
 
@@ -90,6 +93,7 @@ public sealed class OrdonnancementOrchestrator(
             taches.AppliquerVersionAttendue(tache, dto.Version);
             await service.TerminerAsync(projet, tache, utilisateur.Id, horloge.Maintenant, c);
         }, ct);
+        await evenements.PublierAsync(new StatutElementModifie(TypeCibleCommentaire.Tache, tacheId, projetId, utilisateur.Id), ct);
         return TacheMapper.VersDto(tache!);
     }
 

@@ -921,6 +921,23 @@ CREATE TABLE commun.preference_notification (
 );
 CREATE UNIQUE INDEX ux_preference_notification ON commun.preference_notification (agent_id, type) WHERE NOT est_supprime;
 
+-- Abonnements (P9-T04) : un agent suit un élément (PROJET, PHASE, TACHE, TICKET) et est notifié de ses changements de statut.
+CREATE TABLE commun.abonnement (
+    id               uuid PRIMARY KEY DEFAULT uuidv7(),
+    agent_id         uuid NOT NULL REFERENCES org.agent(id) ON DELETE CASCADE,
+    type_cible       varchar(30) NOT NULL,
+    cible_id         uuid NOT NULL,
+    cree_le          timestamptz NOT NULL DEFAULT now(),
+    cree_par         uuid,
+    modifie_le       timestamptz,
+    modifie_par      uuid,
+    est_supprime     boolean NOT NULL DEFAULT false,
+    supprime_le      timestamptz,
+    supprime_par     uuid
+);
+CREATE UNIQUE INDEX ux_abonnement ON commun.abonnement (agent_id, type_cible, cible_id) WHERE NOT est_supprime;
+CREATE INDEX ix_abonnement_cible ON commun.abonnement (type_cible, cible_id) WHERE NOT est_supprime;
+
 -- Journal d'audit : append-only, chaîné par empreinte (infalsifiable).
 CREATE TABLE commun.historique (
     id                    bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

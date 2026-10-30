@@ -25,6 +25,80 @@ namespace Gprojet.Backend.Repositories.Migrations
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "ltree");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Commun.Abonnement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("agent_id");
+
+                    b.Property<Guid>("CibleId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cible_id");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("TypeCible")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("type_cible");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("abonnement_pkey");
+
+                    b.HasIndex(new[] { "TypeCible", "CibleId" }, "ix_abonnement_cible")
+                        .HasDatabaseName("ix_abonnement_cible")
+                        .HasFilter("NOT est_supprime");
+
+                    b.HasIndex(new[] { "AgentId", "TypeCible", "CibleId" }, "ux_abonnement")
+                        .IsUnique()
+                        .HasDatabaseName("ux_abonnement")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("abonnement", "commun");
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Commun.Commentaire", b =>
                 {
                     b.Property<Guid>("Id")
@@ -6338,6 +6412,18 @@ namespace Gprojet.Backend.Repositories.Migrations
 
                             t.HasCheckConstraint("saisie_temps_source_check", "source IN ('MANUEL','CHRONO','GITLAB')");
                         });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Commun.Abonnement", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("abonnement_agent_id_fkey");
+
+                    b.Navigation("Agent");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Commun.Commentaire", b =>

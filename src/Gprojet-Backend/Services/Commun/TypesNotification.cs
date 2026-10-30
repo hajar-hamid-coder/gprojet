@@ -11,9 +11,10 @@ public static class TypesNotification
     public const string AlerteNonAffectation = "ALERTE_NON_AFFECTATION";
     public const string AlerteCharge = "ALERTE_CHARGE";
     public const string FinProjetGlissee = "FIN_PROJET_GLISSEE";
+    public const string StatutSuivi = "STATUT_ELEMENT_SUIVI";
 
     public static readonly IReadOnlyList<string> Tous =
     [
-        AffectationRecue, AffectationReponse, Mention, ValidationDemandee, ValidationResultat, AlerteNonAffectation, AlerteCharge, FinProjetGlissee,
+        AffectationRecue, AffectationReponse, Mention, ValidationDemandee, ValidationResultat, AlerteNonAffectation, AlerteCharge, FinProjetGlissee, StatutSuivi,
     ];
 }

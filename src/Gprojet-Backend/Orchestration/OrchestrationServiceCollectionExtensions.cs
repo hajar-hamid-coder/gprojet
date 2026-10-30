@@ -26,6 +26,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<OrganigrammeOrchestrator>();
         services.AddScoped<IGestionnaireEvenement, NotificationEvenementsHandler>();
         services.AddScoped<NotificationOrchestrator>();
+        services.AddScoped<AbonnementOrchestrator>();
         services.AddScoped<ResumeNotificationsOrchestrator>();
         services.AddSingleton<IValidator<CreerAgentDto>, CreerAgentDtoValidator>();
         services.AddSingleton<IValidator<ModifierAgentDto>, ModifierAgentDtoValidator>();

@@ -29,9 +29,9 @@ public class ModeleEfTests
     private static string Normalise(string? sql) => Regex.Replace(sql ?? "", @"\s+", " ").Trim();
 
     [Fact]
-    public void Soixante_trois_tables_dans_les_six_schemas_identiques_au_sql()
+    public void Soixante_quatre_tables_dans_les_six_schemas_identiques_au_sql()
     {
-        Entites.Should().HaveCount(63);
+        Entites.Should().HaveCount(64);
         Entites.Select(e => e.GetSchema()).Distinct().Should().BeEquivalentTo(SchemaSql.Modules.Keys);
         Entites.Select(Nom).Should().BeEquivalentTo(SchemaSql.Tables().Select(t => $"{t.Schema}.{t.Table}"));
     }

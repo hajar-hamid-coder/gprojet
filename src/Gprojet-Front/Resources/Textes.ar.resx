@@ -826,4 +826,5 @@
   <data name="NotifType_ALERTE_NON_AFFECTATION" xml:space="preserve"><value>مشروع ينتظر الرد منذ فترة طويلة</value></data>
   <data name="NotifType_ALERTE_CHARGE" xml:space="preserve"><value>بلوغ عتبة الحمل المستهلك</value></data>
   <data name="NotifType_FIN_PROJET_GLISSEE" xml:space="preserve"><value>تأخر نهاية المشروع</value></data>
+  <data name="NotifType_STATUT_ELEMENT_SUIVI" xml:space="preserve"><value>تغيير حالة عنصر متابَع</value></data>
 </root>

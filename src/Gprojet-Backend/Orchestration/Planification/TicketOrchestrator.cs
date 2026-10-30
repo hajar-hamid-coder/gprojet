@@ -1,5 +1,7 @@
 using FluentValidation;
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Common.Evenements;
+using Gprojet.Backend.Entities.Commun;
 using Gprojet.Backend.Contracts.Planification;
 using Gprojet.Backend.Entities.Planification;
 using Gprojet.Backend.Entities.Projets;
@@ -7,6 +9,7 @@ using Gprojet.Backend.Mapping.Planification;
 using Gprojet.Backend.Repositories;
 using Gprojet.Backend.Repositories.Planification;
 using Gprojet.Backend.Repositories.Projets;
+using Gprojet.Backend.Services.Commun.Evenements;
 using Gprojet.Backend.Services.Planification;
 
 namespace Gprojet.Backend.Orchestration.Planification;
@@ -26,6 +29,7 @@ public sealed class TicketOrchestrator(
     ICurrentUser utilisateur,
     IHorloge horloge,
     IUnitOfWork unite,
+    IPublicateurEvenements evenements,
     IValidator<SaisieTicketDto> validateur,
     IValidator<DeplacerTicketDto> validateurDeplacement,
     IValidator<TransiterTicketDto> validateurTransition,
@@ -93,6 +97,7 @@ public sealed class TicketOrchestrator(
             tickets.AppliquerVersionAttendue(ticket, dto.Version);
             await service.TransiterAsync(projet, ticket, dto.StatutVersId, utilisateur.Id, horloge.Aujourdhui, c);
         }, ct);
+        await evenements.PublierAsync(new StatutElementModifie(TypeCibleCommentaire.Ticket, ticketId, projetId, utilisateur.Id), ct);
         return TicketMapper.VersDto(ticket!);
     }
 

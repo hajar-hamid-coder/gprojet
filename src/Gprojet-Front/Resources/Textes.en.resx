@@ -826,4 +826,5 @@
   <data name="NotifType_ALERTE_NON_AFFECTATION" xml:space="preserve"><value>Project awaiting an answer for too long</value></data>
   <data name="NotifType_ALERTE_CHARGE" xml:space="preserve"><value>Consumed workload threshold reached</value></data>
   <data name="NotifType_FIN_PROJET_GLISSEE" xml:space="preserve"><value>Project end date slipped</value></data>
+  <data name="NotifType_STATUT_ELEMENT_SUIVI" xml:space="preserve"><value>Status change on a followed item</value></data>
 </root>

@@ -707,3 +707,12 @@
 - **2026-10-30 10:15** — Hypothèse H-157 créée pour P9-T03 (bloquante : non).
 - **2026-10-30 10:15** — NOTE P9-T03 — exécuteur OK (essai 1) : Notifications API 4/4, bUnit 5/5, front 207/207, Unitaires+Architecture 204/204 ; échec AntiFuite préexistant signalé (synthese temps objet vs tableau) à traiter
 - **2026-10-30 10:17** — NOTE P9-T03 — vérificateur OK (essai 1) ; échec AntiFuite confirmé préexistant (P7-T05), correctif test à part
+- **2026-10-30 10:17** — NOTE P9-T03 — commit 6efddcd
+- **2026-10-30 10:17** — P9-T03 EN_COURS → A_VALIDER — preuve : dotnet test NotificationsApiTests|Architecture|Documentation|ModeleEf|Entites|Commentaires|PiecesJointes → 104/104 (affectation reçue par chefV : 1 message, chefV2 : 0 ; hub anonyme 401 ; notification d'un autre agent 404), front 207/207 (NotificationsTests 5 : compteur non lu aria-live, incrément sur push); vérificateur OK; commit 6efddcd
+- **2026-10-30 10:21** — P9-T04 NON_FAIT → EN_COURS
+- **2026-10-30 10:21** — NOTE P9-T04 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 12:52** — Hypothèse H-158 créée pour P9-T04 (bloquante : non).
+- **2026-10-30 12:52** — Hypothèse H-159 créée pour P9-T04 (bloquante : non).
+- **2026-10-30 12:52** — Hypothèse H-160 créée pour P9-T04 (bloquante : non).
+- **2026-10-30 12:52** — NOTE P9-T04 — exécuteur OK (essai 1) : comparer-schema 0 écart (après exclusion de quartz), ciblé 113/113 ; front bouton laissé en suivi (H)
+- **2026-10-30 12:56** — NOTE P9-T04 — vérificateur OK (essai 1)

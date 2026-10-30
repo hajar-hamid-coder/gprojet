@@ -40,6 +40,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<ICommentaireRepository, CommentaireRepository>();
         services.AddScoped<IPieceJointeRepository, PieceJointeRepository>();
         services.AddScoped<INotificationRepository, NotificationRepository>();
+        services.AddScoped<IAbonnementRepository, AbonnementRepository>();
         services.AddScoped<ITypeProjetRepository, TypeProjetRepository>();
         services.AddScoped<IProjetRepository, ProjetRepository>();
         services.AddScoped<IWorkflowRepository, WorkflowRepository>();

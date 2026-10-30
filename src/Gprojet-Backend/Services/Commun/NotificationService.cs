@@ -2,6 +2,7 @@ using Gprojet.Backend.Common;
 using Gprojet.Backend.Common.Evenements;
 using Gprojet.Backend.Entities.Commun;
 using Gprojet.Backend.Repositories.Commun;
+using Gprojet.Backend.Services.Organisation;
 using Gprojet.Backend.Services.Commun.Evenements;
 using Gprojet.Backend.Services.Planification.Evenements;
 using Gprojet.Backend.Services.Projets.Evenements;
@@ -9,16 +10,25 @@ using Gprojet.Backend.Services.Temps.Evenements;
 
 namespace Gprojet.Backend.Services.Commun;
 
-public sealed class NotificationService(INotificationRepository repository) : INotificationService
+public sealed class NotificationService(
+    INotificationRepository repository,
+    IAbonnementRepository abonnements,
+    ICommentaireRepository cibles,
+    IPerimetreService perimetres,
+    IHorloge horloge) : INotificationService
 {
     private const string LienAffectations = "/projets/a-affecter";
 
     private sealed record Brouillon(Guid? Destinataire, Guid? Acteur, string Type, string Titre, string? Message, string Lien);
 
+    private sealed record ChangementStatut(TypeCibleCommentaire Type, Guid CibleId, Guid ProjetId, Guid ActeurId, string Texte);
+
     public async Task<IReadOnlyList<Notification>> CreerPourAsync(IEvenementDomaine evenement, CancellationToken ct = default)
     {
         var creees = new List<Notification>();
-        foreach (var b in await RedigerAsync(evenement, ct))
+        var brouillons = new List<Brouillon>(await RedigerAsync(evenement, ct));
+        brouillons.AddRange(await AbonnesAsync(evenement, brouillons, ct));
+        foreach (var b in brouillons)
         {
             if (b.Destinataire is not { } destinataire || destinataire == b.Acteur || !await repository.TypeActifAsync(destinataire, b.Type, ct))
             {
@@ -71,6 +81,53 @@ public sealed class NotificationService(INotificationRepository repository) : IN
                 return [];
         }
     }
+
+    /// <summary>
+    /// Abonnés de l'élément dont le statut change : agents actifs qui le voient encore dans leur périmètre, hors acteur et hors
+    /// destinataires directs de l'événement (une seule notification par personne).
+    /// </summary>
+    private async Task<IReadOnlyList<Brouillon>> AbonnesAsync(IEvenementDomaine evenement, IReadOnlyList<Brouillon> directs, CancellationToken ct)
+    {
+        if (ChangementDeStatut(evenement) is not { } c)
+        {
+            return [];
+        }
+
+        var exclus = directs.Select(d => d.Destinataire).Where(d => d is not null).ToHashSet();
+        var resultat = new List<Brouillon>();
+        foreach (var agentId in (await abonnements.ListerAbonnesActifsAsync(c.Type, c.CibleId, ct)).Distinct())
+        {
+            if (agentId == c.ActeurId || exclus.Contains(agentId))
+            {
+                continue;
+            }
+
+            var perimetre = await perimetres.CalculerAsync(agentId, horloge.Aujourdhui, ct);
+            if (await cibles.ProjetIdDeLaCibleAsync(c.Type, c.CibleId, perimetre, ct) is not null)
+            {
+                resultat.Add(new(agentId, c.ActeurId, TypesNotification.StatutSuivi, "Un élément que vous suivez a changé de statut", c.Texte, $"/projets/{c.ProjetId}"));
+            }
+        }
+
+        return resultat;
+    }
+
+    private static ChangementStatut? ChangementDeStatut(IEvenementDomaine evenement) => evenement switch
+    {
+        PhaseValidee e => new(TypeCibleCommentaire.Phase, e.PhaseId, e.ProjetId, e.ActeurId, "La phase a été validée."),
+        PhaseRejetee e => new(TypeCibleCommentaire.Phase, e.PhaseId, e.ProjetId, e.ActeurId, "La phase a été rejetée."),
+        AffectationAcceptee e => new(TypeCibleCommentaire.Projet, e.ProjetId, e.ProjetId, e.ActeurId, "Le projet a été pris en charge par l'entité cible."),
+        StatutElementModifie e => new(e.TypeCible, e.CibleId, e.ProjetId, e.ActeurId, $"{Nature(e.TypeCible)} : le statut a changé."),
+        _ => null,
+    };
+
+    private static string Nature(TypeCibleCommentaire type) => type switch
+    {
+        TypeCibleCommentaire.Ticket => "Ticket",
+        TypeCibleCommentaire.Tache => "Tâche",
+        TypeCibleCommentaire.Phase => "Phase",
+        _ => "Projet",
+    };
 
     private Task<Guid?> Chef(Guid entiteId, CancellationToken ct) => repository.ResponsableActifAsync(entiteId, ct);
 
