@@ -13,4 +13,5 @@ public sealed record TableauDeBordDirecteur(
     IReadOnlyList<ProjetReporting> Retards,
     IReadOnlyList<ValidationEnAttente> Validations,
     IReadOnlyList<JalonAEcheance> Jalons,
-    IReadOnlyList<RisqueCritique> Risques);
+    IReadOnlyList<RisqueCritique> Risques,
+    IReadOnlyList<ElementFil>? Fil = null);

@@ -802,4 +802,5 @@
   <data name="RpAgEnRetard" xml:space="preserve"><value>En retard de {0} j</value></data>
   <data name="RpAgAujourdhui" xml:space="preserve"><value>Aujourd'hui</value></data>
   <data name="RpAgDans" xml:space="preserve"><value>Dans {0} j</value></data>
+  <data name="RpVoirDetail" xml:space="preserve"><value>Voir le détail de {0}</value></data>
 </root>

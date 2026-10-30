@@ -13,14 +13,14 @@ public sealed class ReportingController(ReportingOrchestrator orchestrateur) : C
 {
     [HttpGet("directeur")]
     [Authorize(Policy = RolesApplication.PolitiquePortefeuilleDirection)]
-    public async Task<ActionResult<TableauDeBordDirecteurDto>> TableauDeBordDirecteur(CancellationToken ct) =>
-        Ok(await orchestrateur.TableauDeBordDirecteurAsync(ct));
+    public async Task<ActionResult<TableauDeBordDirecteurDto>> TableauDeBordDirecteur([FromQuery] Guid? entite, CancellationToken ct) =>
+        Ok(await orchestrateur.TableauDeBordDirecteurAsync(entite, ct));
 
     /// <summary>Même forme que le tableau du Directeur ; la liste « Divisions » porte les services de la division.</summary>
     [HttpGet("division")]
     [Authorize(Policy = RolesApplication.PolitiqueTableauDivision)]
-    public async Task<ActionResult<TableauDeBordDirecteurDto>> TableauDeBordDivision(CancellationToken ct) =>
-        Ok(await orchestrateur.TableauDeBordDivisionAsync(ct));
+    public async Task<ActionResult<TableauDeBordDirecteurDto>> TableauDeBordDivision([FromQuery] Guid? entite, CancellationToken ct) =>
+        Ok(await orchestrateur.TableauDeBordDivisionAsync(entite, ct));
 
     /// <summary>Projets, équipes à constituer, charge par agent, feuilles à valider, tâches à surveiller et tickets en retard du service.</summary>
     [HttpGet("service")]

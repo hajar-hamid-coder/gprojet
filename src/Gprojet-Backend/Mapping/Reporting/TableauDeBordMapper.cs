@@ -20,7 +20,8 @@ public static partial class TableauDeBordMapper
         [.. t.Retards.Select(p => Retard(p, t.Date))],
         [.. t.Validations.Select(VersDto)],
         [.. t.Jalons.Select(VersDto)],
-        [.. t.Risques.Select(VersDto)]);
+        [.. t.Risques.Select(VersDto)],
+        [.. (t.Fil ?? []).Select(f => new ElementFilArianeDto(f.EntiteId, f.Libelle))]);
 
     public static TableauDeBordServiceDto VersDto(TableauDeBordService t) => new(
         t.Date,

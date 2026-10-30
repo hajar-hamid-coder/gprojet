@@ -9,4 +9,4 @@
 
 <TableauDeBordReporting Titre="@T["RpDirTitre"]" SousTitre="@T["RpDirSousTitre"]" Interdit="@T["RpDirInterdit"]"
                         Libelles="@(new(T["RpDivisions"], T["RpDivisionsGraphique"], T["RpDivisionsVide"], T["RpDivision"]))"
-                        Charger="() => Reporting.ObtenirTableauDirecteurAsync()" />
+                        Charger="e => Reporting.ObtenirTableauDirecteurAsync(e)" />

@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 08:50 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 08:59 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ _Mis à jour le 2026-10-30 08:50 par scripts/backlog.py — ne pas modifier à l
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
-| P8 | Reporting par niveau hiérarchique | 🔄 EN_COURS | sonnet | 4/8 |
+| P8 | Reporting par niveau hiérarchique | 🔄 EN_COURS | sonnet | 5/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
@@ -550,13 +550,13 @@ _Mis à jour le 2026-10-30 08:50 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests bUnit analogues à P8-T02.
 
 ### P8-T05 · Tableau de bord Agent
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P8-T01
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P8-T01
 
 **Explication** : ma prochaine tâche, mes tickets par priorité et ordre, temps de la semaine, échéances.
 **Test de validation** : tests bUnit analogues à P8-T02.
 
 ### P8-T06 · Navigation de drill-down
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P8-T02, P8-T03, P8-T04
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P8-T02, P8-T03, P8-T04
 
 **Explication** : composant fil d'Ariane Direction → Division → Service → Projet → Phase → Tâche → Ticket → Agent, conservation des filtres dans l'URL, retour arrière cohérent.
 **Test de validation** : tests bUnit : cliquer sur une division filtre le tableau de bord et ajoute un niveau au fil d'Ariane ; l'URL contient les filtres.

@@ -16,4 +16,5 @@ public sealed record TableauDeBordDirecteurDto(
     IReadOnlyList<ProjetEnRetardDto> Retards,
     IReadOnlyList<ValidationAttendueDto> Validations,
     IReadOnlyList<JalonProcheDto> Jalons,
-    IReadOnlyList<RisqueCritiqueDto> Risques);
+    IReadOnlyList<RisqueCritiqueDto> Risques,
+    IReadOnlyList<ElementFilArianeDto>? Fil = null);

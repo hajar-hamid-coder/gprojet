@@ -802,4 +802,5 @@
   <data name="RpAgEnRetard" xml:space="preserve"><value>{0} d overdue</value></data>
   <data name="RpAgAujourdhui" xml:space="preserve"><value>Today</value></data>
   <data name="RpAgDans" xml:space="preserve"><value>In {0} d</value></data>
+  <data name="RpVoirDetail" xml:space="preserve"><value>Show details for {0}</value></data>
 </root>

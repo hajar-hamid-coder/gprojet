@@ -6,7 +6,9 @@ using Gprojet.Backend.Entities.Organisation;
 using Gprojet.Backend.Entities.Planification;
 using Gprojet.Backend.Entities.Projets;
 using Gprojet.Backend.Repositories;
+using Gprojet.Backend.Repositories.Organisation;
 using Gprojet.Backend.Repositories.Reporting;
+using Gprojet.Backend.Services.Reporting;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
@@ -279,6 +281,32 @@ public sealed class ReportingRequetesTests(PgTestFixture pg) : IAsyncLifetime
         (await repo.ComparerSousEntitesAsync(ChefV1, Id("D"))).Should().BeEmpty("au-dessus du périmètre");
         (await repo.ComparerSousEntitesAsync(ChefV1, Id("V2"))).Should().BeEmpty("division sœur");
         (await repo.ComparerSousEntitesAsync(Directeur, Id("D2"))).Should().BeEmpty("autre direction");
+    }
+
+    [Fact]
+    public async Task Drill_down_filtre_par_entite_sans_jamais_elargir_le_perimetre()
+    {
+        var (db, repo) = Ouvrir();
+        await using var _ = db;
+        var service = new ReportingService(repo, new EntiteOrganisationnelleRepository(db), new CalendrierRepository(db));
+
+        var tout = await service.TableauDeBordDirecteurAsync(Directeur);
+        var v1 = await service.TableauDeBordDirecteurAsync(Directeur, Id("V1"));
+
+        tout.Fil.Should().Equal(new ElementFil(Id("D"), "E D"));
+        v1.Fil.Should().Equal(new ElementFil(Id("D"), "E D"), new ElementFil(Id("V1"), "E V1"));
+        v1.Divisions.Select(d => d.EntiteId).Should().Equal(Id("S11"), Id("S12"), Id("V1"));
+        v1.Synthese.Total.Should().Be(5, "P1, P2, P3, P7 + P5 affecté à V1");
+        tout.Synthese.Total.Should().BeGreaterThan(v1.Synthese.Total);
+
+        var act = () => service.TableauDeBordDirecteurAsync(Directeur, Id("D2"));
+        await act.Should().ThrowAsync<AccesRefuseException>("autre direction");
+        var inconnue = () => service.TableauDeBordDirecteurAsync(Directeur, Guid.NewGuid());
+        await inconnue.Should().ThrowAsync<AccesRefuseException>();
+        var sœur = () => service.TableauDeBordDivisionAsync(ChefV1, Id("V2"));
+        await sœur.Should().ThrowAsync<AccesRefuseException>("division sœur");
+        var dessus = () => service.TableauDeBordDivisionAsync(ChefV1, Id("D"));
+        await dessus.Should().ThrowAsync<AccesRefuseException>("au-dessus du périmètre");
     }
 
     [Fact]

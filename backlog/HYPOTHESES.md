@@ -998,3 +998,17 @@
 **Hypothèse retenue par défaut** : prochaine = première tâche ouverte triée par priorité décroissante puis fin prévue puis WBS ; échéances = tâches et tickets en retard ou à 14 jours max ; temps de la semaine = toutes saisies lundi-dimanche quel que soit le statut de feuille ; tri de priorité en mémoire (priorité stockée en texte)
 **Impact si l'hypothèse est fausse** : paramétrage ou tri à ajuster
 **Réponse utilisateur** : _en attente_
+
+### H-143 · P8-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 09:05
+**Question** : Portée du filtre ?entite ?
+**Hypothèse retenue par défaut** : le filtre s'applique à tout le tableau (projets, alertes, comparatif), périmètre réduit à l'entité sans jamais l'élargir ; entité inconnue ou hors périmètre → 403 au message identique ; chef de division sur sa propre division = vue sans filtre
+**Impact si l'hypothèse est fausse** : filtrer le comparatif seul demande un changement mineur
+**Réponse utilisateur** : _en attente_
+
+### H-144 · P8-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 09:05
+**Question** : Niveaux du fil d'Ariane ?
+**Hypothèse retenue par défaut** : le tableau s'arrête à Direction → Division → Service ; Projet, Phase, Tâche, Ticket, Agent fournis par le composant générique FilAriane mais non branchés (pages sans fil)
+**Impact si l'hypothèse est fausse** : brancher les liens projets et agents, hors périmètre de la tâche
+**Réponse utilisateur** : _en attente_

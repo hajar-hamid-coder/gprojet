@@ -380,3 +380,6 @@ button.saisie-valeur:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--
 .reporting-divisions .graphique-reporting { height: 300px; }
 .texte-secondaire { color: var(--text-secondary); font-weight: 400; }
 @media (max-width: 900px) { .reporting-grille { grid-template-columns: minmax(0, 1fr); } }
+.fil-ariane { flex-wrap: wrap; }
+.fil-ariane a.crumb { text-decoration: none; }
+.fil-ariane a.crumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

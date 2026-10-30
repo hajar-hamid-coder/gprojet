@@ -652,3 +652,11 @@
 - **2026-10-30 08:58** — Hypothèse H-142 créée pour P8-T05 (bloquante : non).
 - **2026-10-30 08:58** — NOTE P8-T05 — exécuteur OK (essai 1) : back Reporting|Architecture|AuthDev|MoiApi 65/65, front 194/194
 - **2026-10-30 08:59** — NOTE P8-T05 — vérificateur OK (essai 1)
+- **2026-10-30 08:59** — NOTE P8-T05 — commit 8917a1d
+- **2026-10-30 08:59** — P8-T05 EN_COURS → A_VALIDER — preuve : dotnet test → back Reporting|Architecture|AuthDev|MoiApi 65/65 (mes lignes seules, sans terminées), front 194/194 (TableauDeBordAgentTests 4 : liste, vide, erreur, 403); vérificateur OK; commit 8917a1d
+- **2026-10-30 08:59** — P8-T06 NON_FAIT → EN_COURS
+- **2026-10-30 08:59** — NOTE P8-T06 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 09:05** — Hypothèse H-143 créée pour P8-T06 (bloquante : non).
+- **2026-10-30 09:05** — Hypothèse H-144 créée pour P8-T06 (bloquante : non).
+- **2026-10-30 09:05** — NOTE P8-T06 — exécuteur OK (essai 1) : front 200/200, back Reporting 19/19, hors intégration 202/202
+- **2026-10-30 09:06** — NOTE P8-T06 — vérificateur OK (essai 1)

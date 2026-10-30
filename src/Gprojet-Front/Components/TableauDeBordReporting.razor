@@ -5,7 +5,10 @@
 @using Gprojet.Front.Models.Projets
 @using Gprojet.Front.Models.Reporting
 @using Gprojet.Front.Services
+@using System.Web
+@implements IDisposable
 @inject GestionnaireErreursUi Erreurs
+@inject NavigationManager Nav
 @inject IStringLocalizer<Textes> T
 
 <PageTitle>@Titre</PageTitle>
@@ -14,6 +17,8 @@
     <h1>@Titre</h1>
     <span class="subtitle">@SousTitre</span>
 </div>
+
+<FilAriane Elements="_fil" />
 
 @if (_etat == Etat.Interdit)
 {
@@ -83,7 +88,16 @@ else
                         @foreach (var d in _dto?.Divisions ?? [])
                         {
                             <tr @key="d.EntiteId" data-division="@d.Libelle">
-                                <th scope="row">@d.Libelle</th>
+                                <th scope="row">
+                                    @if (d.EntiteId == _courante)
+                                    {
+                                        @d.Libelle
+                                    }
+                                    else
+                                    {
+                                        <button type="button" class="lien-fiche" title="@T["RpVoirDetail", d.Libelle]" @onclick="() => Detailler(d.EntiteId)">@d.Libelle</button>
+                                    }
+                                </th>
                                 <td>@d.NbProjets</td>
                                 <td>@d.NbEnRetard</td>
                                 <td>@d.AvancementMoyenPct.ToString("0.#") %</td>
@@ -233,11 +247,15 @@ else
     [Parameter, EditorRequired] public string SousTitre { get; set; } = "";
     [Parameter, EditorRequired] public string Interdit { get; set; } = "";
     [Parameter, EditorRequired] public TextesComparatif Libelles { get; set; } = null!;
-    [Parameter, EditorRequired] public Func<Task<TableauDeBordDirecteurDto>> Charger { get; set; } = null!;
+    [Parameter, EditorRequired] public Func<Guid?, Task<TableauDeBordDirecteurDto>> Charger { get; set; } = null!;
 
     private enum Etat { Chargement, Erreur, Interdit, Pret }
 
     private Etat _etat = Etat.Chargement;
+    private Guid? _entite;
+    private Guid? _courante;
+    private string _chemin = "";
+    private IReadOnlyList<ElementFilAriane> _fil = [];
     private string? _message;
     private TableauDeBordDirecteurDto? _dto;
     private IReadOnlyList<string> _libellesStatut = [];
@@ -265,14 +283,48 @@ else
         _ => "--danger",
     };
 
-    protected override Task OnInitializedAsync() => ChargerAsync();
+    protected override Task OnInitializedAsync()
+    {
+        _chemin = new Uri(Nav.Uri).AbsolutePath;
+        _entite = LireEntite();
+        Nav.LocationChanged += OnLocationChanged;
+        return ChargerAsync();
+    }
+
+    public void Dispose() => Nav.LocationChanged -= OnLocationChanged;
+
+    // Le filtre d'entité vit dans l'URL (?entite=<id>) : retour arrière, rechargement et partage restituent la même vue.
+    private Guid? LireEntite() =>
+        Guid.TryParse(HttpUtility.ParseQueryString(new Uri(Nav.Uri).Query)["entite"], out var id) ? id : null;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) =>
+        _ = InvokeAsync(async () =>
+        {
+            // Une navigation vers une autre page ne doit pas recharger celle-ci.
+            if (new Uri(e.Location).AbsolutePath != _chemin || LireEntite() == _entite)
+            {
+                return;
+            }
+
+            _entite = LireEntite();
+            await ChargerAsync();
+            StateHasChanged();
+        });
+
+    private void Detailler(Guid entiteId) => Nav.NavigateTo(Nav.GetUriWithQueryParameter("entite", entiteId));
+
+    private IReadOnlyList<ElementFilAriane> ConstruireFil(TableauDeBordDirecteurDto dto) =>
+        [.. (dto.Fil ?? []).Select((f, i) => new ElementFilAriane(f.Libelle,
+            i == dto.Fil!.Count - 1 ? null : Nav.GetUriWithQueryParameter("entite", i == 0 ? (Guid?)null : f.EntiteId)))];
 
     private async Task ChargerAsync()
     {
         _etat = Etat.Chargement;
         try
         {
-            _dto = await Charger();
+            _dto = await Charger(_entite);
+            _courante = _dto.Fil is { Count: > 0 } f ? f[^1].EntiteId : null;
+            _fil = ConstruireFil(_dto);
             PreparerGraphiques(_dto);
             _etat = Etat.Pret;
         }

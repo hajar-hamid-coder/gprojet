@@ -802,4 +802,5 @@
   <data name="RpAgEnRetard" xml:space="preserve"><value>متأخر بـ {0} يوم</value></data>
   <data name="RpAgAujourdhui" xml:space="preserve"><value>اليوم</value></data>
   <data name="RpAgDans" xml:space="preserve"><value>خلال {0} يوم</value></data>
+  <data name="RpVoirDetail" xml:space="preserve"><value>عرض تفاصيل {0}</value></data>
 </root>
