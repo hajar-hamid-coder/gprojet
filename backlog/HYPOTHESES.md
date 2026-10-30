@@ -893,3 +893,31 @@
 **Hypothèse retenue par défaut** : Classe surcharge/sous-charge/normale dérivée du Statut renvoyé par l'API (seuil serveur), pas relu côté front ; filtre compétence = recherche d'agents (pages de 200) avec competenceId puis filtrage client ; sélecteur d'entités limité au périmètre ; 4 appels parallèles max, 4/8/12 semaines ; échec partiel signalé ; ligne de total par entité non faite
 **Impact si l'hypothèse est fausse** : Pagination et total par entité à ajouter en gros volume ; un paramètre multi-semaines côté API serait plus efficace
 **Réponse utilisateur** : _en attente_
+
+### H-128 · P8-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:28
+**Question** : Seuil de risque critique ?
+**Hypothèse retenue par défaut** : criticité (probabilité × impact) ≥ 15 sur 25, constante dans le code
+**Impact si l'hypothèse est fausse** : changer une constante ou en faire un paramètre
+**Réponse utilisateur** : _en attente_
+
+### H-129 · P8-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:28
+**Question** : Définition de retard et dépassement ?
+**Hypothèse retenue par défaut** : retard = projet non clos/archivé dont la fin prévue est passée sans fin réelle, ou ayant une tâche non terminée échue ; dépassement = consommé > estimé (>0), écart = consommé − estimé
+**Impact si l'hypothèse est fausse** : la liste des retards change
+**Réponse utilisateur** : _en attente_
+
+### H-130 · P8-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:28
+**Question** : Affectations en attente et délais ?
+**Hypothèse retenue par défaut** : projet visible et entité cible dans le périmètre ; délais agrégés par entité cible en jours calendaires, ANNULEE exclues ; un projet renvoyé compte pour l'entité qui l'a renvoyé
+**Impact si l'hypothèse est fausse** : les délais changent
+**Réponse utilisateur** : _en attente_
+
+### H-131 · P8-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:28
+**Question** : Occupation et projets non affectés ?
+**Hypothèse retenue par défaut** : occupation reprise du plan de charge P7-T06 (non recalculée) ; projets non affectés couverts par les affectations en attente et la file P5 ; déploiements récents reportés à P13 ; DTO/orchestrateurs/contrôleurs /api/reporting laissés à P8-T02..T05
+**Impact si l'hypothèse est fausse** : ajouter une requête ou commencer P8-T02 par ces couches
+**Réponse utilisateur** : _en attente_

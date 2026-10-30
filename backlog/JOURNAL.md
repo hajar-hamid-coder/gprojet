@@ -608,3 +608,12 @@
 - **2026-10-29 18:33** — Phase P7 terminée par Claude : en attente de validation utilisateur (`/valider-phase P7`).
 - **2026-10-29 18:34** — P7-T08 EN_COURS → A_VALIDER — preuve : dotnet test → front 176 (PlanChargeTests 8 : cellule 120 % = classe surcharge, filtre compétence = competenceId envoyé et lignes filtrées, 403/404, échec partiel); vérificateur OK; commit 28d12be
 - **2026-10-30 08:17** — Phase P7 VALIDÉE par l'utilisateur.
+- **2026-10-30 08:18** — Phase P8 lancée par l'utilisateur.
+- **2026-10-30 08:18** — P8-T01 NON_FAIT → EN_COURS
+- **2026-10-30 08:18** — NOTE P8-T01 — délégué à executeur-opus (essai 1)
+- **2026-10-30 08:28** — Hypothèse H-128 créée pour P8-T01 (bloquante : non).
+- **2026-10-30 08:28** — Hypothèse H-129 créée pour P8-T01 (bloquante : non).
+- **2026-10-30 08:28** — Hypothèse H-130 créée pour P8-T01 (bloquante : non).
+- **2026-10-30 08:28** — Hypothèse H-131 créée pour P8-T01 (bloquante : non).
+- **2026-10-30 08:28** — NOTE P8-T01 — exécuteur OK (essai 1) : ReportingRequetesTests 8/8, lot ciblé 58/58
+- **2026-10-30 08:29** — NOTE P8-T01 — vérificateur OK (essai 1)

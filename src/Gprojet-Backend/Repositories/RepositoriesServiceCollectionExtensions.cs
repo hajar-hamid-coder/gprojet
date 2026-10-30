@@ -4,6 +4,7 @@ using Gprojet.Backend.Repositories.Commun;
 using Gprojet.Backend.Repositories.Organisation;
 using Gprojet.Backend.Repositories.Planification;
 using Gprojet.Backend.Repositories.Projets;
+using Gprojet.Backend.Repositories.Reporting;
 using Gprojet.Backend.Repositories.Temps;
 using Microsoft.EntityFrameworkCore;
 
@@ -34,6 +35,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IChronometreRepository, ChronometreRepository>();
         services.AddScoped<IChargeTempsRepository, ChargeTempsRepository>();
         services.AddScoped<IPlanChargeRepository, PlanChargeRepository>();
+        services.AddScoped<IReportingRepository, ReportingRepository>();
         services.AddScoped<IParametreRepository, ParametreRepository>();
         services.AddScoped<ITypeProjetRepository, TypeProjetRepository>();
         services.AddScoped<IProjetRepository, ProjetRepository>();

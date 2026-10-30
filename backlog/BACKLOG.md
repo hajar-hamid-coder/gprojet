@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 08:17 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 08:18 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ _Mis à jour le 2026-10-30 08:17 par scripts/backlog.py — ne pas modifier à l
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
-| P8 | Reporting par niveau hiérarchique | ⬜ NON_DEMARREE | sonnet | 0/8 |
+| P8 | Reporting par niveau hiérarchique | 🔄 EN_COURS | sonnet | 0/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
@@ -521,12 +521,12 @@ _Mis à jour le 2026-10-30 08:17 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P8 · Reporting par niveau hiérarchique
-> **Statut phase** : NON_DEMARREE · **Modèle conseillé** : sonnet
+> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
 
 **Objectif** : tableaux de bord Directeur / Division / Service / Agent avec drill-down et exports. **Livrable** : reporting complet, rapide et étanche.
 
 ### P8-T01 · Requêtes de reporting
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : requêtes de lecture dédiées (projections ou SQL) **filtrées par périmètre** : synthèse portefeuille (statut, type, priorité, météo), comparatifs divisions / services, charges et écarts, retards, affectations en attente et délais d'affectation, validations en attente, jalons à 30/60/90 jours, risques et vulnérabilités critiques.
 **Test de validation** : tests chiffrés sur un jeu de données dédié (valeurs attendues écrites dans le test) ; un chef de division ne reçoit aucune ligne d'une autre division ; chaque requête < 300 ms sur ce jeu (mesure dans le test).
