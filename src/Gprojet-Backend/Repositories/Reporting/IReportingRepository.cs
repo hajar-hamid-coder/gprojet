@@ -54,6 +54,15 @@ public interface IReportingRepository
     /// <summary>Tâches non terminées des projets visibles qui sont critiques ou ont un ticket bloquant ouvert, par code projet puis WBS.</summary>
     Task<IReadOnlyList<TacheASurveiller>> TachesBloqueesOuCritiquesAsync(Perimetre perimetre, CancellationToken ct = default);
 
+    /// <summary>Tâches non terminées dont l'agent courant est responsable (projets visibles), priorité décroissante puis échéance puis WBS.</summary>
+    Task<IReadOnlyList<MaTache>> MesTachesAsync(Perimetre perimetre, CancellationToken ct = default);
+
+    /// <summary>Tickets non terminés assignés à l'agent courant (projets visibles), priorité décroissante puis rang puis échéance.</summary>
+    Task<IReadOnlyList<MonTicket>> MesTicketsAsync(Perimetre perimetre, CancellationToken ct = default);
+
+    /// <summary>Heures saisies par l'agent courant du lundi au dimanche de la semaine de <see cref="Perimetre.Date"/>, quel que soit le statut de la feuille.</summary>
+    Task<TempsSemaine> TempsDeLaSemaineAsync(Perimetre perimetre, CancellationToken ct = default);
+
     /// <summary>Tickets non terminés des projets visibles dont l'échéance est passée, le plus en retard d'abord.</summary>
     Task<IReadOnlyList<TicketEnRetard>> TicketsEnRetardAsync(Perimetre perimetre, CancellationToken ct = default);
 }

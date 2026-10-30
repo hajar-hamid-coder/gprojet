@@ -779,4 +779,27 @@
   <data name="RpColPriorite" xml:space="preserve"><value>Priorité</value></data>
   <data name="RpColAssigne" xml:space="preserve"><value>Assigné à</value></data>
   <data name="RpColFinPrevue" xml:space="preserve"><value>Fin prévue</value></data>
+  <data name="RpAgTitre" xml:space="preserve"><value>Mon tableau de bord</value></data>
+  <data name="RpAgSousTitre" xml:space="preserve"><value>Ma prochaine tâche, mes tickets, mon temps de la semaine et mes échéances</value></data>
+  <data name="RpAgInterdit" xml:space="preserve"><value>Ce tableau de bord est réservé aux agents.</value></data>
+  <data name="NavTableauAgent" xml:space="preserve"><value>Mon tableau de bord</value></data>
+  <data name="RpAgStatTaches" xml:space="preserve"><value>Mes tâches ouvertes</value></data>
+  <data name="RpAgStatTickets" xml:space="preserve"><value>Mes tickets ouverts</value></data>
+  <data name="RpAgStatEcheances" xml:space="preserve"><value>Échéances proches</value></data>
+  <data name="RpAgStatTemps" xml:space="preserve"><value>Temps saisi cette semaine</value></data>
+  <data name="RpAgTaches" xml:space="preserve"><value>Mes tâches (la première est la prochaine)</value></data>
+  <data name="RpAgTachesVide" xml:space="preserve"><value>Aucune tâche ouverte ne vous est confiée.</value></data>
+  <data name="RpAgTickets" xml:space="preserve"><value>Mes tickets par priorité</value></data>
+  <data name="RpAgTicketsVide" xml:space="preserve"><value>Aucun ticket ouvert ne vous est assigné.</value></data>
+  <data name="RpAgTemps" xml:space="preserve"><value>Mon temps de la semaine</value></data>
+  <data name="RpAgTempsDetail" xml:space="preserve"><value>Semaine du {0} : {1} saisis sur {2} de capacité.</value></data>
+  <data name="RpAgEcheances" xml:space="preserve"><value>Mes échéances (14 jours et retards)</value></data>
+  <data name="RpAgEcheancesVide" xml:space="preserve"><value>Aucune échéance proche.</value></data>
+  <data name="RpAgProchaine" xml:space="preserve"><value>Prochaine</value></data>
+  <data name="RpAgBloquant" xml:space="preserve"><value>Bloquant</value></data>
+  <data name="RpAgColStatut" xml:space="preserve"><value>Statut</value></data>
+  <data name="RpAgColElement" xml:space="preserve"><value>Tâche ou ticket</value></data>
+  <data name="RpAgEnRetard" xml:space="preserve"><value>En retard de {0} j</value></data>
+  <data name="RpAgAujourdhui" xml:space="preserve"><value>Aujourd'hui</value></data>
+  <data name="RpAgDans" xml:space="preserve"><value>Dans {0} j</value></data>
 </root>

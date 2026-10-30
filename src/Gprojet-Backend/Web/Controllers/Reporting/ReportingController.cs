@@ -27,4 +27,10 @@ public sealed class ReportingController(ReportingOrchestrator orchestrateur) : C
     [Authorize(Policy = RolesApplication.PolitiqueTableauService)]
     public async Task<ActionResult<TableauDeBordServiceDto>> TableauDeBordService(CancellationToken ct) =>
         Ok(await orchestrateur.TableauDeBordServiceAsync(ct));
+
+    /// <summary>Ses tâches (la première est la prochaine), ses tickets par priorité, son temps de la semaine et ses échéances.</summary>
+    [HttpGet("agent")]
+    [Authorize(Policy = RolesApplication.PolitiqueTableauAgent)]
+    public async Task<ActionResult<TableauDeBordAgentDto>> TableauDeBordAgent(CancellationToken ct) =>
+        Ok(await orchestrateur.TableauDeBordAgentAsync(ct));
 }

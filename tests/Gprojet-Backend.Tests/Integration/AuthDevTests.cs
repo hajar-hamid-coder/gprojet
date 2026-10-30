@@ -108,7 +108,7 @@ public sealed class AuthDevTests(PgTestFixture pg) : IAsyncLifetime
         var moi = (await Client(f, Mat("AGT")).GetFromJsonAsync<Moi>("/test-erreurs/moi"))!;
 
         moi.Id.Should().Be(_agent);
-        moi.Roles.Should().BeEquivalentTo([RolesApplication.Delegataire]);
+        moi.Roles.Should().BeEquivalentTo([RolesApplication.Delegataire, RolesApplication.Agent]);
     }
 
     [Fact]
@@ -123,7 +123,7 @@ public sealed class AuthDevTests(PgTestFixture pg) : IAsyncLifetime
         using var f = Fabrique("Development");
         var moi = (await Client(f, Mat("AGT")).GetFromJsonAsync<Moi>("/test-erreurs/moi"))!;
 
-        moi.Roles.Should().BeEmpty();
+        moi.Roles.Should().BeEquivalentTo([RolesApplication.Agent]);
     }
 
     private async Task ExecuterAsync(string sql)
@@ -148,7 +148,7 @@ public sealed class AuthDevTests(PgTestFixture pg) : IAsyncLifetime
         using var f = Fabrique("Development");
         var moi = (await Client(f, Mat("CHEF")).GetFromJsonAsync<Moi>("/test-erreurs/moi"))!;
 
-        moi.Roles.Should().BeEmpty();
+        moi.Roles.Should().BeEquivalentTo([RolesApplication.Agent]);
     }
 
     [Fact]
@@ -158,7 +158,7 @@ public sealed class AuthDevTests(PgTestFixture pg) : IAsyncLifetime
         using var f = Fabrique("Development");
         var moi = (await Client(f, Mat("AGT")).GetFromJsonAsync<Moi>("/test-erreurs/moi"))!;
 
-        moi.Roles.Should().BeEmpty();
+        moi.Roles.Should().BeEquivalentTo([RolesApplication.Agent]);
     }
 
     [Fact]
@@ -168,7 +168,7 @@ public sealed class AuthDevTests(PgTestFixture pg) : IAsyncLifetime
         using var f = Fabrique("Development");
         var moi = (await Client(f, Mat("AGT")).GetFromJsonAsync<Moi>("/test-erreurs/moi"))!;
 
-        moi.Roles.Should().BeEmpty();
+        moi.Roles.Should().BeEquivalentTo([RolesApplication.Agent]);
     }
 
     [Fact]

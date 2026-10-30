@@ -644,3 +644,11 @@
 - **2026-10-30 08:49** — Hypothèse H-140 créée pour P8-T04 (bloquante : non).
 - **2026-10-30 08:49** — NOTE P8-T04 — exécuteur OK (essai 1) : back Architecture|Reporting 39/39, front 190/190
 - **2026-10-30 08:50** — NOTE P8-T04 — vérificateur OK (essai 1)
+- **2026-10-30 08:50** — NOTE P8-T04 — commit e7acb6f
+- **2026-10-30 08:50** — P8-T04 EN_COURS → A_VALIDER — preuve : dotnet test → back Architecture|Reporting 39/39 (feuilles à valider chef S11 : a1 8 h, 4 j d'attente ; tickets en retard Bg 2 j), front 190/190 (ReportingServiceTests 4); vérificateur OK; commit e7acb6f
+- **2026-10-30 08:50** — P8-T05 NON_FAIT → EN_COURS
+- **2026-10-30 08:50** — NOTE P8-T05 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 08:58** — Hypothèse H-141 créée pour P8-T05 (bloquante : non).
+- **2026-10-30 08:58** — Hypothèse H-142 créée pour P8-T05 (bloquante : non).
+- **2026-10-30 08:58** — NOTE P8-T05 — exécuteur OK (essai 1) : back Reporting|Architecture|AuthDev|MoiApi 65/65, front 194/194
+- **2026-10-30 08:59** — NOTE P8-T05 — vérificateur OK (essai 1)

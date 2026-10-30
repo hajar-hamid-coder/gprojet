@@ -21,6 +21,9 @@ public static class RolesApplication
     /// <summary>Responsable d'une entité active de niveau SERVICE.</summary>
     public const string ChefService = "CHEF_SERVICE";
 
+    /// <summary>Agent sans entité dirigée (simple agent, délégataire ou non).</summary>
+    public const string Agent = "AGENT";
+
     /// <summary>Droit de créer un projet : chef d'une entité, ou délégation active portant <c>peut_creer_projet</c>.</summary>
     public const string DroitCreerProjet = "DROIT_CREER_PROJET";
 
@@ -71,6 +74,9 @@ public static class RolesApplication
 
     /// <summary>Politique : tableau de bord du chef de service.</summary>
     public const string PolitiqueTableauService = "TableauService";
+
+    /// <summary>Politique : tableau de bord de l'agent.</summary>
+    public const string PolitiqueTableauAgent = "TableauAgent";
 
     /// <summary>Politique : administration de l'organisation (les chefs).</summary>
     public const string PolitiqueAdministration = "Administration";

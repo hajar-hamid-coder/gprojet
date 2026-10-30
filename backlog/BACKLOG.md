@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 08:42 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 08:50 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ _Mis à jour le 2026-10-30 08:42 par scripts/backlog.py — ne pas modifier à l
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
-| P8 | Reporting par niveau hiérarchique | 🔄 EN_COURS | sonnet | 3/8 |
+| P8 | Reporting par niveau hiérarchique | 🔄 EN_COURS | sonnet | 4/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
@@ -544,13 +544,13 @@ _Mis à jour le 2026-10-30 08:42 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests bUnit analogues à P8-T02.
 
 ### P8-T04 · Tableau de bord Chef de service
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P8-T01
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P8-T01
 
 **Explication** : projets du service, équipes à constituer, charge par agent, feuilles à valider, tâches bloquées et critiques, tickets en retard.
 **Test de validation** : tests bUnit analogues à P8-T02.
 
 ### P8-T05 · Tableau de bord Agent
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P8-T01
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P8-T01
 
 **Explication** : ma prochaine tâche, mes tickets par priorité et ordre, temps de la semaine, échéances.
 **Test de validation** : tests bUnit analogues à P8-T02.

@@ -42,12 +42,9 @@ public sealed class IdentiteOrchestrator(
             RoleHierarchique.Directeur => RolesApplication.Directeur,
             RoleHierarchique.ChefDivision => RolesApplication.ChefDivision,
             RoleHierarchique.ChefService => RolesApplication.ChefService,
-            _ => null,
+            _ => RolesApplication.Agent,
         };
-        if (role is not null)
-        {
-            roles.Add(role);
-        }
+        roles.Add(role);
 
         if ((await droits.EntitesAutoriseesAsync(agent.Id, DroitDelegable.CreerProjet, aujourdhui, ct)).Count > 0)
         {

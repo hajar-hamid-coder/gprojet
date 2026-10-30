@@ -779,4 +779,27 @@
   <data name="RpColPriorite" xml:space="preserve"><value>الأولوية</value></data>
   <data name="RpColAssigne" xml:space="preserve"><value>مسند إلى</value></data>
   <data name="RpColFinPrevue" xml:space="preserve"><value>النهاية المتوقعة</value></data>
+  <data name="RpAgTitre" xml:space="preserve"><value>لوحة قيادتي</value></data>
+  <data name="RpAgSousTitre" xml:space="preserve"><value>مهمتي القادمة وتذاكري ووقتي هذا الأسبوع وآجالي</value></data>
+  <data name="RpAgInterdit" xml:space="preserve"><value>لوحة القيادة هذه مخصصة للأعوان.</value></data>
+  <data name="NavTableauAgent" xml:space="preserve"><value>لوحة قيادتي</value></data>
+  <data name="RpAgStatTaches" xml:space="preserve"><value>مهامي المفتوحة</value></data>
+  <data name="RpAgStatTickets" xml:space="preserve"><value>تذاكري المفتوحة</value></data>
+  <data name="RpAgStatEcheances" xml:space="preserve"><value>آجال قريبة</value></data>
+  <data name="RpAgStatTemps" xml:space="preserve"><value>الوقت المسجل هذا الأسبوع</value></data>
+  <data name="RpAgTaches" xml:space="preserve"><value>مهامي (الأولى هي القادمة)</value></data>
+  <data name="RpAgTachesVide" xml:space="preserve"><value>لا توجد مهمة مفتوحة مسندة إليك.</value></data>
+  <data name="RpAgTickets" xml:space="preserve"><value>تذاكري حسب الأولوية</value></data>
+  <data name="RpAgTicketsVide" xml:space="preserve"><value>لا توجد تذكرة مفتوحة مسندة إليك.</value></data>
+  <data name="RpAgTemps" xml:space="preserve"><value>وقتي هذا الأسبوع</value></data>
+  <data name="RpAgTempsDetail" xml:space="preserve"><value>أسبوع {0} : {1} مسجلة من أصل {2} طاقة.</value></data>
+  <data name="RpAgEcheances" xml:space="preserve"><value>آجالي (14 يومًا والمتأخرة)</value></data>
+  <data name="RpAgEcheancesVide" xml:space="preserve"><value>لا يوجد أجل قريب.</value></data>
+  <data name="RpAgProchaine" xml:space="preserve"><value>القادمة</value></data>
+  <data name="RpAgBloquant" xml:space="preserve"><value>معطِّل</value></data>
+  <data name="RpAgColStatut" xml:space="preserve"><value>الحالة</value></data>
+  <data name="RpAgColElement" xml:space="preserve"><value>مهمة أو تذكرة</value></data>
+  <data name="RpAgEnRetard" xml:space="preserve"><value>متأخر بـ {0} يوم</value></data>
+  <data name="RpAgAujourdhui" xml:space="preserve"><value>اليوم</value></data>
+  <data name="RpAgDans" xml:space="preserve"><value>خلال {0} يوم</value></data>
 </root>

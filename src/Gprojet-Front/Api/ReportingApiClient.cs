@@ -14,4 +14,7 @@ public sealed class ReportingApiClient(HttpClient http) : ApiClientBase(http)
 
     public Task<TableauDeBordServiceDto?> ObtenirTableauServiceAsync(CancellationToken ct = default) =>
         GetAsync<TableauDeBordServiceDto>("api/reporting/service", ct);
+
+    public Task<TableauDeBordAgentDto?> ObtenirTableauAgentAsync(CancellationToken ct = default) =>
+        GetAsync<TableauDeBordAgentDto>("api/reporting/agent", ct);
 }

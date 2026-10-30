@@ -32,6 +32,14 @@ public static partial class TableauDeBordMapper
         [.. t.Taches.Select(VersDto)],
         [.. t.Tickets.Select(VersDto)]);
 
+    public static TableauDeBordAgentDto VersDto(TableauDeBordAgent t) => new(
+        t.Date,
+        new TempsSemaineDto(t.Temps.Debut, CalculCharge.Jours(t.Temps.SaisiH, t.HeuresParJour), CalculCharge.Jours(t.Temps.CapaciteHebdoH, t.HeuresParJour)),
+        [.. t.Taches.Select(x => new MaTacheDto(x.TacheId, x.ProjetId, x.ProjetCode, x.CodeWbs, x.Titre, VersDto(x.Priorite), x.AvancementPct,
+            CalculCharge.Jours(x.ResteH, t.HeuresParJour), x.DateFinPrevue))],
+        [.. t.Tickets.Select(VersDto)],
+        [.. t.Echeances.Select(VersDto)]);
+
     // Heures -> jours-homme et arrondi : mêmes règles que la synthèse de charge (H-120).
     private static ComparatifDivisionDto Division(ComparatifEntite d, decimal heuresParJour) => new(
         d.EntiteId, d.Libelle, d.NbProjets, d.NbEnRetard, d.AvancementMoyenPct,
@@ -60,4 +68,10 @@ public static partial class TableauDeBordMapper
     private static partial TacheASurveillerDto VersDto(TacheASurveiller t);
 
     private static partial TicketEnRetardDto VersDto(TicketEnRetard t);
+
+    private static partial PrioriteProjet VersDto(Priorite priorite);
+
+    private static partial MonTicketDto VersDto(MonTicket t);
+
+    private static partial EcheanceAgentDto VersDto(EcheanceAgent e);
 }

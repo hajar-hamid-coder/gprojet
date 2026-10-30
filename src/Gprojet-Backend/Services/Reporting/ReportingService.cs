@@ -33,6 +33,21 @@ public sealed class ReportingService(IReportingRepository reporting, IEntiteOrga
             await reporting.TicketsEnRetardAsync(perimetre, ct));
     }
 
+    public async Task<TableauDeBordAgent> TableauDeBordAgentAsync(Perimetre perimetre, CancellationToken ct = default)
+    {
+        if (perimetre.Role != RoleHierarchique.Agent)
+        {
+            throw new AccesRefuseException("Le tableau de bord de l'agent est réservé aux agents.");
+        }
+
+        return new TableauDeBordAgent(
+            perimetre.Date,
+            await calendrier.ObtenirHeuresParJourAsync(ct),
+            await reporting.TempsDeLaSemaineAsync(perimetre, ct),
+            await reporting.MesTachesAsync(perimetre, ct),
+            await reporting.MesTicketsAsync(perimetre, ct));
+    }
+
     // Un chef ne voit que l'entité qu'il dirige : le comparatif porte sur ses sous-entités directes (divisions ou services).
     private async Task<TableauDeBordDirecteur> AssemblerAsync(Perimetre perimetre, RoleHierarchique role, string refus, CancellationToken ct)
     {

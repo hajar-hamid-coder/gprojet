@@ -984,3 +984,17 @@
 **Hypothèse retenue par défaut** : charge = reste à faire (j-h) des tâches non terminées dont l'agent est responsable, agents actifs du service chef inclus, sans comparaison à la capacité ; feuilles = Soumise des agents du périmètre hors celles de l'acteur, attente depuis la soumission
 **Impact si l'hypothèse est fausse** : ajouter la comparaison à la capacité
 **Réponse utilisateur** : _en attente_
+
+### H-141 · P8-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:57
+**Question** : Quel rôle porte la politique du tableau Agent ?
+**Hypothèse retenue par défaut** : rôle AGENT ajouté au claim de tout agent sans entité dirigée (délégataire ou non) ; Moi.Roles n'est plus vide pour un simple agent (4 assertions AuthDevTests adaptées) ; les chefs n'ont pas ce menu et reçoivent 403
+**Impact si l'hypothèse est fausse** : revoir tout contrôle supposant 'aucun rôle = agent simple'
+**Réponse utilisateur** : _en attente_
+
+### H-142 · P8-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:58
+**Question** : Prochaine tâche, échéances, temps de la semaine ?
+**Hypothèse retenue par défaut** : prochaine = première tâche ouverte triée par priorité décroissante puis fin prévue puis WBS ; échéances = tâches et tickets en retard ou à 14 jours max ; temps de la semaine = toutes saisies lundi-dimanche quel que soit le statut de feuille ; tri de priorité en mémoire (priorité stockée en texte)
+**Impact si l'hypothèse est fausse** : paramétrage ou tri à ajuster
+**Réponse utilisateur** : _en attente_

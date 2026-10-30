@@ -1,0 +1,203 @@
+@page "/mon/tableau"
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Reporting
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Reporting
+@using Gprojet.Front.Services
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Policy = RolesApplication.PolitiqueTableauAgent)]
+@inject ReportingService Reporting
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["RpAgTitre"]</PageTitle>
+
+<div class="page-header">
+    <h1>@T["RpAgTitre"]</h1>
+    <span class="subtitle">@T["RpAgSousTitre"]</span>
+</div>
+
+@if (_etat == Etat.Interdit)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        <p class="title">@T["RpAgInterdit"]</p>
+    </div>
+}
+else
+{
+    <div class="stats-grid reporting-stats">
+        <div class="stat-card" id="rp-stat-taches">
+            <div class="stat-top"><span class="stat-label">@T["RpAgStatTaches"]</span></div>
+            <div class="stat-value">@Valeur(_dto?.Taches.Count)</div>
+        </div>
+        <div class="stat-card" id="rp-stat-tickets">
+            <div class="stat-top"><span class="stat-label">@T["RpAgStatTickets"]</span></div>
+            <div class="stat-value">@Valeur(_dto?.Tickets.Count)</div>
+        </div>
+        <div class="stat-card" id="rp-stat-echeances">
+            <div class="stat-top"><span class="stat-label">@T["RpAgStatEcheances"]</span></div>
+            <div class="stat-value">@Valeur(_dto?.Echeances.Count)</div>
+        </div>
+        <div class="stat-card" id="rp-stat-temps">
+            <div class="stat-top"><span class="stat-label">@T["RpAgStatTemps"]</span></div>
+            <div class="stat-value">@(_etat == Etat.Pret && _dto is { } dt ? Jours(dt.Temps.SaisiJ) : "-")</div>
+        </div>
+    </div>
+
+    <div class="reporting-grille">
+        <div class="reporting-large">
+            <WidgetReporting Id="taches" Titre="@T["RpAgTaches"]" Etat="@EtatDe(_dto?.Taches.Count)" Message="@_message" OnReessayer="ChargerAsync" VideTexte="@T["RpAgTachesVide"]">
+                <table class="table-gp" id="rp-taches">
+                    <caption class="sr-only">@T["RpAgTaches"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["RpColTache"]</th>
+                            <th scope="col">@T["RpColProjet"]</th>
+                            <th scope="col">@T["RpColPriorite"]</th>
+                            <th scope="col">@T["RpColAvancement"]</th>
+                            <th scope="col">@T["RpColReste"]</th>
+                            <th scope="col">@T["RpColFinPrevue"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var (t, i) in (_dto?.Taches ?? []).Select((t, i) => (t, i)))
+                        {
+                            <tr @key="t.TacheId" data-prochaine="@(i == 0 ? "oui" : "non")">
+                                <th scope="row">
+                                    @t.CodeWbs <span class="texte-secondaire">@t.Titre</span>
+                                    @if (i == 0)
+                                    {
+                                        <span class="status-badge">@T["RpAgProchaine"]</span>
+                                    }
+                                </th>
+                                <td><a href="projets/@t.ProjetId">@t.ProjetCode</a></td>
+                                <td>@T["PjPriorite" + t.Priorite]</td>
+                                <td>@t.AvancementPct.ToString("0.#") %</td>
+                                <td>@Jours(t.ResteJ)</td>
+                                <td>@(t.DateFinPrevue?.ToString("d") ?? "-")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </WidgetReporting>
+        </div>
+
+        <WidgetReporting Id="tickets" Titre="@T["RpAgTickets"]" Etat="@EtatDe(_dto?.Tickets.Count)" Message="@_message" OnReessayer="ChargerAsync" VideTexte="@T["RpAgTicketsVide"]">
+            <table class="table-gp" id="rp-tickets">
+                <caption class="sr-only">@T["RpAgTickets"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["RpColTicket"]</th>
+                        <th scope="col">@T["RpColProjet"]</th>
+                        <th scope="col">@T["RpColPriorite"]</th>
+                        <th scope="col">@T["RpAgColStatut"]</th>
+                        <th scope="col">@T["RpColDate"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var k in _dto?.Tickets ?? [])
+                    {
+                        <tr @key="k.TicketId">
+                            <th scope="row">
+                                @k.Numero <span class="texte-secondaire">@k.Titre</span>
+                                @if (k.EstBloquant)
+                                {
+                                    <span class="status-badge">@T["RpAgBloquant"]</span>
+                                }
+                            </th>
+                            <td><a href="projets/@k.ProjetId">@k.ProjetCode</a></td>
+                            <td>@T["PjPriorite" + k.Priorite]</td>
+                            <td>@k.Statut</td>
+                            <td>@(k.DateEcheance?.ToString("d") ?? "-")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </WidgetReporting>
+
+        <WidgetReporting Id="temps" Titre="@T["RpAgTemps"]" Etat="@(_etat == Etat.Pret ? EtatWidget.Pret : EtatDe(null))" Message="@_message" OnReessayer="ChargerAsync">
+            @if (_dto is { } d)
+            {
+                <p id="rp-temps">
+                    @T["RpAgTempsDetail", d.Temps.Debut.ToString("d"), Jours(d.Temps.SaisiJ), Jours(d.Temps.CapaciteJ)]
+                </p>
+                <progress max="@d.Temps.CapaciteJ.ToString(System.Globalization.CultureInfo.InvariantCulture)" value="@Math.Min(d.Temps.SaisiJ, d.Temps.CapaciteJ).ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                          aria-label="@T["RpAgTemps"]"></progress>
+            }
+        </WidgetReporting>
+
+        <WidgetReporting Id="echeances" Titre="@T["RpAgEcheances"]" Etat="@EtatDe(_dto?.Echeances.Count)" Message="@_message" OnReessayer="ChargerAsync" VideTexte="@T["RpAgEcheancesVide"]">
+            <table class="table-gp" id="rp-echeances">
+                <caption class="sr-only">@T["RpAgEcheances"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["RpColDate"]</th>
+                        <th scope="col">@T["RpAgColElement"]</th>
+                        <th scope="col">@T["RpColProjet"]</th>
+                        <th scope="col">@T["RpColHorizon"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var e in _dto?.Echeances ?? [])
+                    {
+                        <tr @key="e.Id">
+                            <td>@e.Date.ToString("d")</td>
+                            <th scope="row">@e.Reference <span class="texte-secondaire">@e.Libelle</span></th>
+                            <td><a href="projets/@e.ProjetId">@e.ProjetCode</a></td>
+                            <td>@Delai(e.JoursRestants)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </WidgetReporting>
+    </div>
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Interdit, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _message;
+    private TableauDeBordAgentDto? _dto;
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _dto = await Reporting.ObtenirTableauAgentAsync();
+            _etat = Etat.Pret;
+        }
+        catch (ApiException e) when (e.Statut == 403)
+        {
+            _etat = Etat.Interdit;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _message = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private EtatWidget EtatDe(int? nombre) => _etat switch
+    {
+        Etat.Chargement => EtatWidget.Chargement,
+        Etat.Erreur => EtatWidget.Erreur,
+        _ => nombre is > 0 ? EtatWidget.Pret : EtatWidget.Vide,
+    };
+
+    private string Valeur(int? n) => _etat == Etat.Pret && n is { } v ? v.ToString() : "-";
+
+    private string Jours(decimal j) => T["RpJh", j.ToString("0.##")];
+
+    private string Delai(int jours) => jours switch
+    {
+        < 0 => T["RpAgEnRetard", -jours],
+        0 => T["RpAgAujourdhui"],
+        _ => T["RpAgDans", jours],
+    };
+}

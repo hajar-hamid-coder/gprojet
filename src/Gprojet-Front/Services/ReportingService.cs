@@ -23,4 +23,10 @@ public sealed class ReportingService(ReportingApiClient api, ChargementService c
         using var _ = chargement.Demarrer();
         return await api.ObtenirTableauServiceAsync(ct) ?? throw new ApiException(500);
     }
+
+    public async Task<TableauDeBordAgentDto> ObtenirTableauAgentAsync(CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.ObtenirTableauAgentAsync(ct) ?? throw new ApiException(500);
+    }
 }
