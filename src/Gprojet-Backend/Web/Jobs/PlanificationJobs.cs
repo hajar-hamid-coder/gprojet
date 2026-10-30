@@ -6,6 +6,7 @@ public static class PlanificationJobs
 {
     public const string CleHeure = "Jobs:HeureAlerteAffectation";
     public const string CleHeureCharge = "Jobs:HeureAlerteCharge";
+    public const string CleHeureResumeNotifications = "Jobs:HeureResumeNotifications";
 
     /// <summary>Cron Quartz du rapport hebdomadaire aux chefs (défaut : lundi 08:00, Africa/Casablanca).</summary>
     public const string CleCronRapportHebdo = "Jobs:CronRapportHebdomadaire";
@@ -30,6 +31,14 @@ public static class PlanificationJobs
         q.AddTrigger(t => t.WithIdentity("alerte-charge-consommee-quotidien", "gprojet").ForJob(cleCharge)
             .WithCronSchedule(
                 $"0 {heureCharge.Minute} {heureCharge.Hour} * * ?",
+                c => c.InTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Africa/Casablanca"))));
+
+        var heureResume = TimeOnly.Parse(configuration[CleHeureResumeNotifications] ?? "07:45", System.Globalization.CultureInfo.InvariantCulture);
+        var cleResume = new JobKey("resume-notifications", "gprojet");
+        q.AddJob<ResumeNotificationsJob>(j => j.WithIdentity(cleResume).StoreDurably());
+        q.AddTrigger(t => t.WithIdentity("resume-notifications-quotidien", "gprojet").ForJob(cleResume)
+            .WithCronSchedule(
+                $"0 {heureResume.Minute} {heureResume.Hour} * * ?",
                 c => c.InTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Africa/Casablanca"))));
 
         var cleRapport = new JobKey("rapport-planifie", "gprojet");

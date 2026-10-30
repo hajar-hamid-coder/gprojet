@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 09:35 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 09:43 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ _Mis à jour le 2026-10-30 09:35 par scripts/backlog.py — ne pas modifier à l
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
-| P9 | Collaboration et services transverses | 🔄 EN_COURS | sonnet | 1/5 |
+| P9 | Collaboration et services transverses | 🔄 EN_COURS | sonnet | 2/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -587,13 +587,13 @@ _Mis à jour le 2026-10-30 09:35 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : commenter un ticket hors périmètre → 404 ; une mention crée un événement de notification ; un fil de 3 niveaux est restitué dans l'ordre.
 
 ### P9-T02 · Pièces jointes
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : —
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : —
 
 **Explication** : téléversement en flux (taille max et types autorisés paramétrés), stockage disque configurable hors racine web, empreinte SHA-256, téléchargement contrôlé par le périmètre ; point d'extension pour un antivirus (hypothèse).
 **Test de validation** : tests : fichier > taille max → 413 ; extension interdite → 400 ; l'empreinte stockée correspond au fichier ; téléchargement hors périmètre → 404.
 
 ### P9-T03 · Notifications temps réel
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P9-T01
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P9-T01
 
 **Explication** : consommation des événements de domaine (affectation, mention, validation, échéance…) → notifications en base, diffusion SignalR, centre de notifications côté front, préférences par type, résumé quotidien par e-mail.
 **Test de validation** : test d'intégration SignalR : une affectation provoque la réception du message par le client du chef ciblé et pas par un autre ; test bUnit du compteur non lu.

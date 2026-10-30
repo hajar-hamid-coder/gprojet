@@ -698,3 +698,12 @@
 - **2026-10-30 09:42** — Hypothèse H-154 créée pour P9-T02 (bloquante : non).
 - **2026-10-30 09:42** — NOTE P9-T02 — exécuteur OK (essai 1) : PiecesJointes|Architecture|CommentairesApi 34/34
 - **2026-10-30 09:43** — NOTE P9-T02 — vérificateur OK (essai 1)
+- **2026-10-30 09:43** — NOTE P9-T02 — commit 14f0b03
+- **2026-10-30 09:43** — P9-T02 EN_COURS → A_VALIDER — preuve : dotnet test PiecesJointes|Architecture|CommentairesApi|ModeleEf|Documentation → 40/40 (taille max+1 → 413 sans fichier restant, .exe/.ps1/.pdf.exe → 400, SHA-256 base = réponse = fichier disque, vrai projet hors périmètre → 404 sur 4 opérations); vérificateur OK; commit 14f0b03
+- **2026-10-30 09:43** — P9-T03 NON_FAIT → EN_COURS
+- **2026-10-30 09:43** — NOTE P9-T03 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 10:15** — Hypothèse H-155 créée pour P9-T03 (bloquante : non).
+- **2026-10-30 10:15** — Hypothèse H-156 créée pour P9-T03 (bloquante : non).
+- **2026-10-30 10:15** — Hypothèse H-157 créée pour P9-T03 (bloquante : non).
+- **2026-10-30 10:15** — NOTE P9-T03 — exécuteur OK (essai 1) : Notifications API 4/4, bUnit 5/5, front 207/207, Unitaires+Architecture 204/204 ; échec AntiFuite préexistant signalé (synthese temps objet vs tableau) à traiter
+- **2026-10-30 10:17** — NOTE P9-T03 — vérificateur OK (essai 1) ; échec AntiFuite confirmé préexistant (P7-T05), correctif test à part

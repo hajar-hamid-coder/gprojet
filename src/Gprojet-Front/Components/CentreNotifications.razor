@@ -1,0 +1,162 @@
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Front.Api
+@using Gprojet.Front.Services
+@implements IDisposable
+@inject NotificationsService Notifications
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<div class="notif-centre" @onkeydown="SurTouche">
+    <button type="button" class="topbar-btn" aria-label="@T["Notifications"]" aria-expanded="@(_ouvert ? "true" : "false")"
+            aria-controls="panneau-notifications" aria-haspopup="true" @onclick="BasculerAsync">
+        <i class="fa-regular fa-bell" aria-hidden="true"></i>
+        @if (Notifications.NonLues > 0)
+        {
+            <span class="notif-badge" aria-hidden="true">@Compteur</span>
+        }
+    </button>
+    <span class="sr-only" role="status" aria-live="polite" aria-atomic="true">@TexteCompteur</span>
+    @if (_ouvert)
+    {
+        <section id="panneau-notifications" class="notif-panneau animate-in" aria-label="@T["NotifPanneau"]">
+            <header class="notif-entete">
+                <h2 class="notif-titre">@(_preferences ? T["NotifPreferences"] : T["NotifPanneau"])</h2>
+                @if (!_preferences)
+                {
+                    <button type="button" class="topbar-btn" aria-label="@T["NotifToutLire"]" title="@T["NotifToutLire"]"
+                            disabled="@(Notifications.NonLues == 0)" @onclick="ToutLireAsync">
+                        <i class="fa-solid fa-check-double" aria-hidden="true"></i>
+                    </button>
+                }
+                <button type="button" class="topbar-btn" aria-label="@(_preferences ? T["NotifRetour"] : T["NotifPreferences"])"
+                        title="@(_preferences ? T["NotifRetour"] : T["NotifPreferences"])" @onclick="BasculerPreferencesAsync">
+                    <i class="fa-solid @(_preferences ? "fa-arrow-left" : "fa-sliders")" aria-hidden="true"></i>
+                </button>
+            </header>
+            @if (_preferences)
+            {
+                <p class="notif-intro">@T["NotifPrefIntro"]</p>
+                <ul class="notif-liste">
+                    @foreach (var p in Notifications.Preferences)
+                    {
+                        <li class="notif-pref">
+                            <label>
+                                <input type="checkbox" checked="@p.EstActive" @onchange="e => DefinirAsync(p.Type, (bool)e.Value!)" />
+                                <span>@Libelle(p.Type)</span>
+                            </label>
+                        </li>
+                    }
+                </ul>
+            }
+            else if (Notifications.Etat is EtatNotifications.Chargement or EtatNotifications.Initial)
+            {
+                <p class="notif-etat" role="status">@T["ChargementEnCours"]</p>
+            }
+            else if (Notifications.Etat == EtatNotifications.Erreur)
+            {
+                <div class="notif-etat message-erreur" role="alert">
+                    <span>@T["NotifErreur"]</span>
+                    <button type="button" class="toolbar-btn" @onclick="() => Notifications.ChargerAsync()">@T["NotifReessayer"]</button>
+                </div>
+            }
+            else if (Notifications.Liste.Count == 0)
+            {
+                <p class="notif-etat">@T["NotifVide"]</p>
+            }
+            else
+            {
+                <ul class="notif-liste">
+                    @foreach (var n in Notifications.Liste)
+                    {
+                        <li class="notif-item @(n.EstLue ? null : "non-lue")" @key="n.Id">
+                            @if (!string.IsNullOrEmpty(n.Lien))
+                            {
+                                <a href="@n.Lien!.TrimStart('/')" @onclick="() => LireAsync(n.Id)">
+                                    <span class="notif-type">@Libelle(n.Type)</span>
+                                    @if (!n.EstLue) { <span class="sr-only">@T["NotifNonLue"]</span> }
+                                    @if (!string.IsNullOrEmpty(n.Message)) { <span class="notif-message">@n.Message</span> }
+                                    <time class="notif-date" datetime="@n.CreeLe.ToString("o")">@n.CreeLe.ToLocalTime().ToString("g")</time>
+                                </a>
+                            }
+                            else
+                            {
+                                <button type="button" class="notif-bouton" @onclick="() => LireAsync(n.Id)">
+                                    <span class="notif-type">@Libelle(n.Type)</span>
+                                    @if (!n.EstLue) { <span class="sr-only">@T["NotifNonLue"]</span> }
+                                    @if (!string.IsNullOrEmpty(n.Message)) { <span class="notif-message">@n.Message</span> }
+                                    <time class="notif-date" datetime="@n.CreeLe.ToString("o")">@n.CreeLe.ToLocalTime().ToString("g")</time>
+                                </button>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    }
+</div>
+
+@code {
+    private const int MaxAffiche = 99;
+
+    private bool _ouvert;
+    private bool _preferences;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Notifications.Changed += Rafraichir;
+        await Notifications.DemarrerAsync();
+    }
+
+    private string TexteCompteur => Notifications.NonLues > 0 ? T["NotifCompteur", Notifications.NonLues].Value : T["NotifAucuneNonLue"].Value;
+
+    private string Compteur => Notifications.NonLues > MaxAffiche ? $"{MaxAffiche}+" : Notifications.NonLues.ToString();
+
+    private string Libelle(string type)
+    {
+        var texte = T["NotifType_" + type];
+        return texte.ResourceNotFound ? type : texte.Value;
+    }
+
+    private async Task BasculerAsync()
+    {
+        _ouvert = !_ouvert;
+        _preferences = false;
+        if (_ouvert && Notifications.Etat == EtatNotifications.Erreur)
+        {
+            await Notifications.ChargerAsync();
+        }
+    }
+
+    private async Task BasculerPreferencesAsync()
+    {
+        _preferences = !_preferences;
+        if (_preferences)
+        {
+            await Appeler(() => Notifications.ChargerPreferencesAsync());
+        }
+    }
+
+    private Task LireAsync(Guid id) => Appeler(() => Notifications.MarquerLueAsync(id));
+
+    private Task ToutLireAsync() => Appeler(() => Notifications.MarquerToutLuAsync());
+
+    private Task DefinirAsync(string type, bool active) => Appeler(() => Notifications.DefinirPreferenceAsync(type, active));
+
+    private async Task Appeler(Func<Task> action)
+    {
+        try { await action(); }
+        catch (Exception e) when (e is ApiException or HttpRequestException) { Erreurs.Gerer(e); }
+    }
+
+    private void SurTouche(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape" && _ouvert)
+        {
+            _ouvert = false;
+        }
+    }
+
+    private void Rafraichir() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Notifications.Changed -= Rafraichir;
+}

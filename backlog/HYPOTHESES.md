@@ -1082,3 +1082,24 @@
 **Hypothèse retenue par défaut** : liste blanche par défaut pdf, doc(x), xls(x), ppt(x), odt, ods, txt, csv, png, jpg, jpeg, gif, zip, md ; 25 Mo ; section PiecesJointes (PiecesJointes__*), dossier par défaut LocalApplicationData/Gprojet/pieces-jointes hors wwwroot ; type MIME déduit de l'extension ; extension seule contrôlée (pas de magic bytes) ; seule la première partie fichier est lue ; IAnalyseurFichier neutre par défaut (H-008, risque en production sans antivirus)
 **Impact si l'hypothèse est fausse** : changer la configuration ou brancher ClamAV
 **Réponse utilisateur** : _en attente_
+
+### H-155 · P9-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 10:15
+**Question** : Table des préférences de notification ?
+**Hypothèse retenue par défaut** : ajout de commun.preference_notification (agent_id, type, est_active, audit, unique partiel (agent_id,type)), défaut tout actif ; schéma passé à 63 tables : database/01-schema.sql, 04-mld.md, migration 20261030094537_NotificationPreferences, et CLAUDE.md modifié par l'exécuteur (60 → 63 tables, à relire)
+**Impact si l'hypothèse est fausse** : changement de schéma et de documentation
+**Réponse utilisateur** : _en attente_
+
+### H-156 · P9-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 10:15
+**Question** : Package SignalR client ?
+**Hypothèse retenue par défaut** : Microsoft.AspNetCore.SignalR.Client 10.0.13 (MIT) dans Directory.Packages.props pour le front et les tests ; test SignalR en long polling (le serveur de test n'ouvre pas de WebSocket)
+**Impact si l'hypothèse est fausse** : retirer le package et passer au polling
+**Réponse utilisateur** : _en attente_
+
+### H-157 · P9-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 10:15
+**Question** : Destinataires, textes, liens, résumé ?
+**Hypothèse retenue par défaut** : une seule personne concernée par notification (titulaire, pas le délégataire), acteur jamais notifié, type désactivé = ni diffusion ni mail ; textes stockés en français, libellés de type localisés ; liens /projets/a-affecter ou /projets/{id}[/planification] à vérifier ; résumé quotidien 07:45 Africa/Casablanca (Jobs:HeureResumeNotifications), 20 lignes max, tous les non lus sans limite de date ; pas de déduplication des AlerteNonAffectation
+**Impact si l'hypothèse est fausse** : rédaction côté front, délégataires, filtre de date du résumé
+**Réponse utilisateur** : _en attente_

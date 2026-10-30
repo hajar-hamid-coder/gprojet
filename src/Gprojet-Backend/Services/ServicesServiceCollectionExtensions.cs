@@ -46,6 +46,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<ISuiviProjetService, SuiviProjetService>();
         services.AddScoped<IReportingService, ReportingService>();
         services.AddScoped<ICommentaireService, CommentaireService>();
+        services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<IPieceJointeService, PieceJointeService>();
         services.AddSingleton<IExportRapportService, ExportRapportService>();
         return services;

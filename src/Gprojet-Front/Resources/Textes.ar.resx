@@ -807,4 +807,23 @@
   <data name="RpExportPdf" xml:space="preserve"><value>تصدير إلى PDF</value></data>
   <data name="RpExportEnCours" xml:space="preserve"><value>جارٍ التصدير...</value></data>
   <data name="RpExportErreur" xml:space="preserve"><value>تعذر التصدير، يرجى المحاولة مرة أخرى.</value></data>
+  <data name="NotifPanneau" xml:space="preserve"><value>مركز الإشعارات</value></data>
+  <data name="NotifCompteur" xml:space="preserve"><value>{0} إشعار(ات) غير مقروءة</value></data>
+  <data name="NotifAucuneNonLue" xml:space="preserve"><value>لا توجد إشعارات غير مقروءة</value></data>
+  <data name="NotifVide" xml:space="preserve"><value>ليست لديك أي إشعارات.</value></data>
+  <data name="NotifErreur" xml:space="preserve"><value>تعذر تحميل الإشعارات.</value></data>
+  <data name="NotifReessayer" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="NotifToutLire" xml:space="preserve"><value>تعليم الكل كمقروء</value></data>
+  <data name="NotifNonLue" xml:space="preserve"><value>(غير مقروءة)</value></data>
+  <data name="NotifPreferences" xml:space="preserve"><value>تفضيلات الإشعارات</value></data>
+  <data name="NotifRetour" xml:space="preserve"><value>العودة إلى الإشعارات</value></data>
+  <data name="NotifPrefIntro" xml:space="preserve"><value>حدد أنواع الإشعارات التي ترغب في تلقيها (المركز والملخص اليومي).</value></data>
+  <data name="NotifType_AFFECTATION_RECUE" xml:space="preserve"><value>مشروع ينتظر ردك</value></data>
+  <data name="NotifType_AFFECTATION_REPONSE" xml:space="preserve"><value>رد على إسناد أو سحبه</value></data>
+  <data name="NotifType_MENTION" xml:space="preserve"><value>إشارة في تعليق</value></data>
+  <data name="NotifType_VALIDATION_DEMANDEE" xml:space="preserve"><value>طلب المصادقة على مرحلة</value></data>
+  <data name="NotifType_VALIDATION_RESULTAT" xml:space="preserve"><value>نتيجة المصادقة على مرحلة</value></data>
+  <data name="NotifType_ALERTE_NON_AFFECTATION" xml:space="preserve"><value>مشروع ينتظر الرد منذ فترة طويلة</value></data>
+  <data name="NotifType_ALERTE_CHARGE" xml:space="preserve"><value>بلوغ عتبة الحمل المستهلك</value></data>
+  <data name="NotifType_FIN_PROJET_GLISSEE" xml:space="preserve"><value>تأخر نهاية المشروع</value></data>
 </root>

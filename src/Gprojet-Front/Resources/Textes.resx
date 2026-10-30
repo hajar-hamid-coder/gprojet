@@ -807,4 +807,23 @@
   <data name="RpExportPdf" xml:space="preserve"><value>Exporter en PDF</value></data>
   <data name="RpExportEnCours" xml:space="preserve"><value>Export en cours...</value></data>
   <data name="RpExportErreur" xml:space="preserve"><value>Export impossible, veuillez réessayer.</value></data>
+  <data name="NotifPanneau" xml:space="preserve"><value>Centre de notifications</value></data>
+  <data name="NotifCompteur" xml:space="preserve"><value>{0} notification(s) non lue(s)</value></data>
+  <data name="NotifAucuneNonLue" xml:space="preserve"><value>Aucune notification non lue</value></data>
+  <data name="NotifVide" xml:space="preserve"><value>Vous n'avez aucune notification.</value></data>
+  <data name="NotifErreur" xml:space="preserve"><value>Impossible de charger les notifications.</value></data>
+  <data name="NotifReessayer" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="NotifToutLire" xml:space="preserve"><value>Tout marquer comme lu</value></data>
+  <data name="NotifNonLue" xml:space="preserve"><value>(non lue)</value></data>
+  <data name="NotifPreferences" xml:space="preserve"><value>Préférences de notification</value></data>
+  <data name="NotifRetour" xml:space="preserve"><value>Retour aux notifications</value></data>
+  <data name="NotifPrefIntro" xml:space="preserve"><value>Cochez les types de notification que vous souhaitez recevoir (centre et résumé quotidien).</value></data>
+  <data name="NotifType_AFFECTATION_RECUE" xml:space="preserve"><value>Projet à accepter ou refuser</value></data>
+  <data name="NotifType_AFFECTATION_REPONSE" xml:space="preserve"><value>Réponse ou retrait d'une affectation</value></data>
+  <data name="NotifType_MENTION" xml:space="preserve"><value>Mention dans un commentaire</value></data>
+  <data name="NotifType_VALIDATION_DEMANDEE" xml:space="preserve"><value>Validation de phase demandée</value></data>
+  <data name="NotifType_VALIDATION_RESULTAT" xml:space="preserve"><value>Résultat de validation de phase</value></data>
+  <data name="NotifType_ALERTE_NON_AFFECTATION" xml:space="preserve"><value>Projet en attente de réponse trop longtemps</value></data>
+  <data name="NotifType_ALERTE_CHARGE" xml:space="preserve"><value>Seuil de charge consommée atteint</value></data>
+  <data name="NotifType_FIN_PROJET_GLISSEE" xml:space="preserve"><value>Fin de projet repoussée</value></data>
 </root>

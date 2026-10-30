@@ -905,6 +905,22 @@ CREATE TABLE commun.notification (
 );
 CREATE INDEX ix_notification_non_lues ON commun.notification (destinataire_id, cree_le DESC) WHERE NOT est_lue AND NOT est_supprime;
 
+-- Préférences de notification (P9-T03) : une ligne par agent et par type où l'agent s'écarte du défaut (type actif).
+CREATE TABLE commun.preference_notification (
+    id               uuid PRIMARY KEY DEFAULT uuidv7(),
+    agent_id         uuid NOT NULL REFERENCES org.agent(id) ON DELETE CASCADE,
+    type             varchar(50)  NOT NULL,
+    est_active       boolean NOT NULL DEFAULT true,
+    cree_le          timestamptz NOT NULL DEFAULT now(),
+    cree_par         uuid,
+    modifie_le       timestamptz,
+    modifie_par      uuid,
+    est_supprime     boolean NOT NULL DEFAULT false,
+    supprime_le      timestamptz,
+    supprime_par     uuid
+);
+CREATE UNIQUE INDEX ux_preference_notification ON commun.preference_notification (agent_id, type) WHERE NOT est_supprime;
+
 -- Journal d'audit : append-only, chaîné par empreinte (infalsifiable).
 CREATE TABLE commun.historique (
     id                    bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

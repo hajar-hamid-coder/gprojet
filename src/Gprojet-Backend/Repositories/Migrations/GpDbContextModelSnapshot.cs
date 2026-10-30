@@ -471,6 +471,77 @@ namespace Gprojet.Backend.Repositories.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Commun.PreferenceNotification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("agent_id");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<bool>("EstActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_active")
+                        .HasDefaultValueSql("true");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("type");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("preference_notification_pkey");
+
+                    b.HasIndex(new[] { "AgentId", "Type" }, "ux_preference_notification")
+                        .IsUnique()
+                        .HasDatabaseName("ux_preference_notification")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("preference_notification", "commun");
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Modelisation.Association", b =>
                 {
                     b.Property<Guid>("Id")
@@ -6311,6 +6382,18 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasConstraintName("piece_jointe_televerse_par_id_fkey");
 
                     b.Navigation("TeleversePar");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Commun.PreferenceNotification", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("preference_notification_agent_id_fkey");
+
+                    b.Navigation("Agent");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Modelisation.Association", b =>

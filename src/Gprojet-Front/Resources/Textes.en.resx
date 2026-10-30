@@ -807,4 +807,23 @@
   <data name="RpExportPdf" xml:space="preserve"><value>Export to PDF</value></data>
   <data name="RpExportEnCours" xml:space="preserve"><value>Exporting...</value></data>
   <data name="RpExportErreur" xml:space="preserve"><value>Export failed, please try again.</value></data>
+  <data name="NotifPanneau" xml:space="preserve"><value>Notification center</value></data>
+  <data name="NotifCompteur" xml:space="preserve"><value>{0} unread notification(s)</value></data>
+  <data name="NotifAucuneNonLue" xml:space="preserve"><value>No unread notifications</value></data>
+  <data name="NotifVide" xml:space="preserve"><value>You have no notifications.</value></data>
+  <data name="NotifErreur" xml:space="preserve"><value>Unable to load notifications.</value></data>
+  <data name="NotifReessayer" xml:space="preserve"><value>Retry</value></data>
+  <data name="NotifToutLire" xml:space="preserve"><value>Mark all as read</value></data>
+  <data name="NotifNonLue" xml:space="preserve"><value>(unread)</value></data>
+  <data name="NotifPreferences" xml:space="preserve"><value>Notification preferences</value></data>
+  <data name="NotifRetour" xml:space="preserve"><value>Back to notifications</value></data>
+  <data name="NotifPrefIntro" xml:space="preserve"><value>Tick the notification types you want to receive (center and daily digest).</value></data>
+  <data name="NotifType_AFFECTATION_RECUE" xml:space="preserve"><value>Project awaiting your answer</value></data>
+  <data name="NotifType_AFFECTATION_REPONSE" xml:space="preserve"><value>Assignment answered or withdrawn</value></data>
+  <data name="NotifType_MENTION" xml:space="preserve"><value>Mentioned in a comment</value></data>
+  <data name="NotifType_VALIDATION_DEMANDEE" xml:space="preserve"><value>Phase validation requested</value></data>
+  <data name="NotifType_VALIDATION_RESULTAT" xml:space="preserve"><value>Phase validation result</value></data>
+  <data name="NotifType_ALERTE_NON_AFFECTATION" xml:space="preserve"><value>Project awaiting an answer for too long</value></data>
+  <data name="NotifType_ALERTE_CHARGE" xml:space="preserve"><value>Consumed workload threshold reached</value></data>
+  <data name="NotifType_FIN_PROJET_GLISSEE" xml:space="preserve"><value>Project end date slipped</value></data>
 </root>

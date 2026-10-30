@@ -1,4 +1,5 @@
 using FluentValidation;
+using Gprojet.Backend.Common.Evenements;
 using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Contracts.Organisation;
 using Gprojet.Backend.Contracts.Projets;
@@ -23,6 +24,9 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<DeplacerEntiteDto>, DeplacerEntiteDtoValidator>();
         services.AddSingleton<IValidator<NommerResponsableDto>, NommerResponsableDtoValidator>();
         services.AddScoped<OrganigrammeOrchestrator>();
+        services.AddScoped<IGestionnaireEvenement, NotificationEvenementsHandler>();
+        services.AddScoped<NotificationOrchestrator>();
+        services.AddScoped<ResumeNotificationsOrchestrator>();
         services.AddSingleton<IValidator<CreerAgentDto>, CreerAgentDtoValidator>();
         services.AddSingleton<IValidator<ModifierAgentDto>, ModifierAgentDtoValidator>();
         services.AddSingleton<IValidator<MuterAgentDto>, MuterAgentDtoValidator>();

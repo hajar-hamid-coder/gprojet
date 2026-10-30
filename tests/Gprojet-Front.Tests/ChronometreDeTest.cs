@@ -23,5 +23,20 @@ internal static class ChronometreDeTest
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton(new TempsApiClient(new HttpClient(new SansContenu()) { BaseAddress = new Uri("http://localhost/") }));
         services.AddSingleton<ChronometreService>();
+        services.AddSingleton<IFluxNotifications, FluxNotificationsDeTest>();
+        services.AddSingleton(new NotificationsApiClient(new HttpClient(new CentreVide()) { BaseAddress = new Uri("http://localhost/") }));
+        services.AddSingleton<NotificationsService>();
+    }
+
+    /// <summary>Centre de notifications vide : liste et compteur sans contenu.</summary>
+    private sealed class CentreVide : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage r, CancellationToken ct)
+        {
+            var json = r.RequestUri!.AbsolutePath.EndsWith("compteur", StringComparison.Ordinal)
+                ? "{\"nonLues\":0}"
+                : "{\"elements\":[],\"total\":0,\"page\":1,\"taille\":20}";
+            return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json") });
+        }
     }
 }

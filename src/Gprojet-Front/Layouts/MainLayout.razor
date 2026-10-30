@@ -82,11 +82,8 @@
                 <input id="recherche-globale" type="search" placeholder="@T["Rechercher"]" aria-label="@T["RechercherAria"]" aria-keyshortcuts="Control+K" />
                 <span class="search-shortcut" aria-hidden="true">Ctrl+K</span>
             </div>
-            <button type="button" class="topbar-btn" aria-label="@T["Notifications"]">
-                <i class="fa-regular fa-bell" aria-hidden="true"></i>
-            </button>
             <AuthorizeView>
-                <Authorized><BarreChronometre /></Authorized>
+                <Authorized><CentreNotifications /><BarreChronometre /></Authorized>
             </AuthorizeView>
             <SelecteurLangue />
         </header>
