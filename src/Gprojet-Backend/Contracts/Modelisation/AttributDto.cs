@@ -1,0 +1,30 @@
+namespace Gprojet.Backend.Contracts.Modelisation;
+
+/// <summary>Exactement un de <see cref="EntiteId"/> et <see cref="AssociationId"/> est renseigné.</summary>
+public sealed record AttributDto(
+    Guid Id,
+    Guid? EntiteId,
+    Guid? AssociationId,
+    Guid? EnumerationId,
+    string Nom,
+    string NomTechnique,
+    string? LibelleUi,
+    TypeLogiqueDto TypeLogique,
+    int? Longueur,
+    short? PrecisionNum,
+    short? Echelle,
+    bool EstIdentifiant,
+    bool EstObligatoire,
+    bool EstUnique,
+    bool EstCalcule,
+    string? ValeurDefaut,
+    VisibiliteDto Visibilite,
+    string? RegexValidation,
+    string? ValeurMin,
+    string? ValeurMax,
+    ControleUiDto? ControleUi,
+    bool AfficherDansListe,
+    bool EstFiltrable,
+    bool EstTriable,
+    short Ordre,
+    uint Version);

@@ -728,3 +728,12 @@
 - **2026-10-30 13:03** — Phase P9 terminée par Claude : en attente de validation utilisateur (`/valider-phase P9`).
 - **2026-10-30 13:03** — P9-T05 EN_COURS → A_VALIDER — preuve : dotnet test HistoriqueApiTests|AuditInterceptorTests|Architecture|Documentation|ModeleEf → 43/43 (ticket modifié 3 fois : création + 3 modifications Un→Deux, Deux→Trois, Trois→Quatre ; UPDATE direct détecté exactement à la ligne altérée, chaîne intègre après restauration ; non-admin 403 ; vrai ticket hors périmètre 404); vérificateur OK; commit 7853ad9
 - **2026-10-30 13:27** — Phase P9 VALIDÉE par l'utilisateur.
+- **2026-10-30 13:27** — Phase P10 lancée par l'utilisateur.
+- **2026-10-30 13:28** — P10-T01 NON_FAIT → EN_COURS
+- **2026-10-30 13:28** — NOTE P10-T01 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 13:51** — Hypothèse H-163 créée pour P10-T01 (bloquante : non).
+- **2026-10-30 13:51** — Hypothèse H-164 créée pour P10-T01 (bloquante : non).
+- **2026-10-30 13:51** — Hypothèse H-165 créée pour P10-T01 (bloquante : non).
+- **2026-10-30 13:51** — NOTE P10-T01 — exécuteur OK (essai 1) : ValidateursModelisation|ModelisationApi|Architecture 73/73
+- **2026-10-30 13:55** — Hypothèse H-166 créée pour P10-T01 (bloquante : non).
+- **2026-10-30 13:55** — NOTE P10-T01 — vérificateur OK (essai 1), réserve anti-fuite consignée en hypothèse

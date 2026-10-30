@@ -1,3 +1,4 @@
+using Gprojet.Backend.Services.Modelisation;
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Services.Commun;
 using Gprojet.Backend.Services.Organisation;
@@ -50,6 +51,13 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<IAbonnementService, AbonnementService>();
         services.AddScoped<IPieceJointeService, PieceJointeService>();
+        services.AddScoped<IModeleService, ModeleService>();
+        services.AddScoped<IEnumerationService, EnumerationService>();
+        services.AddScoped<IEntiteService, EntiteService>();
+        services.AddScoped<IAttributService, AttributService>();
+        services.AddScoped<IIndexService, IndexService>();
+        services.AddScoped<IMethodeService, MethodeService>();
+        services.AddScoped<IAssociationService, AssociationService>();
         services.AddSingleton<IExportRapportService, ExportRapportService>();
         return services;
     }

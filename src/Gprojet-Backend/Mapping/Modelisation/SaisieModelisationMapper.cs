@@ -1,0 +1,49 @@
+using Gprojet.Backend.Contracts.Modelisation;
+using Gprojet.Backend.Entities.Modelisation;
+using Riok.Mapperly.Abstractions;
+
+namespace Gprojet.Backend.Mapping.Modelisation;
+
+/// <summary>
+/// DTO de saisie vers entités du métamodèle : copie les champs saisis sur une entité neuve ou déjà suivie. Les identifiants, les clés
+/// de parent et le jeton de concurrence (<c>Version</c>, appliqué par le repository) ne sont jamais copiés ici.
+/// </summary>
+[Mapper(RequiredMappingStrategy = RequiredMappingStrategy.Source, EnumMappingStrategy = EnumMappingStrategy.ByName)]
+public static partial class SaisieModelisationMapper
+{
+    [MapperIgnoreSource(nameof(SaisieModeleDto.Version))]
+    public static partial void Appliquer(SaisieModeleDto source, ModeleDomaine cible);
+
+    [MapperIgnoreSource(nameof(SaisieModuleDto.Version))]
+    public static partial void Appliquer(SaisieModuleDto source, Module cible);
+
+    [MapperIgnoreSource(nameof(SaisieEnumerationDto.Version))]
+    public static partial void Appliquer(SaisieEnumerationDto source, Enumeration cible);
+
+    [MapperIgnoreSource(nameof(SaisieValeurEnumerationDto.Version))]
+    public static partial void Appliquer(SaisieValeurEnumerationDto source, ValeurEnumeration cible);
+
+    [MapperIgnoreSource(nameof(SaisieEntiteDto.Version))]
+    public static partial void Appliquer(SaisieEntiteDto source, Entite cible);
+
+    [MapperIgnoreSource(nameof(SaisieAttributDto.Version))]
+    public static partial void Appliquer(SaisieAttributDto source, Attribut cible);
+
+    [MapperIgnoreSource(nameof(SaisieAssociationDto.Version))]
+    public static partial void Appliquer(SaisieAssociationDto source, Association cible);
+
+    [MapperIgnoreSource(nameof(SaisiePatteDto.Version))]
+    public static partial void Appliquer(SaisiePatteDto source, Patte cible);
+
+    [MapperIgnoreSource(nameof(SaisieIndexDto.Version))]
+    public static partial void Appliquer(SaisieIndexDto source, IndexEntite cible);
+
+    [MapperIgnoreSource(nameof(SaisieIndexAttributDto.Version))]
+    public static partial void Appliquer(SaisieIndexAttributDto source, IndexAttribut cible);
+
+    [MapperIgnoreSource(nameof(SaisieMethodeDto.Version))]
+    public static partial void Appliquer(SaisieMethodeDto source, Methode cible);
+
+    [MapperIgnoreSource(nameof(SaisieParametreMethodeDto.Version))]
+    public static partial void Appliquer(SaisieParametreMethodeDto source, ParametreMethode cible);
+}

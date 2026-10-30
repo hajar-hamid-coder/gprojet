@@ -33,7 +33,7 @@ _Mis à jour le 2026-10-30 13:27 par scripts/backlog.py — ne pas modifier à l
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
-| P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
+| P10 | Modélisation et diagrammes | 🔄 EN_COURS | opus | 0/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -613,12 +613,12 @@ _Mis à jour le 2026-10-30 13:27 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P10 · Modélisation et diagrammes
-> **Statut phase** : NON_DEMARREE · **Modèle conseillé** : opus
+> **Statut phase** : EN_COURS · **Modèle conseillé** : opus
 
 **Objectif** : métamodèle éditable, cohérence, transformation MCD → MLD → SQL, éditeurs de diagrammes. **Livrable** : module Modélisation, capable de reproduire le MLD de la plateforme.
 
 ### P10-T01 · API du métamodèle
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : CRUD modèles (versions), modules, entités, attributs, énumérations et valeurs, associations et pattes, index, méthodes et paramètres ; validations (noms techniques `snake_case`, rôle obligatoire sur une association réflexive, propriétaire unique d'un attribut).
 **Test de validation** : tests d'intégration couvrant chaque ressource et chaque règle de validation.

@@ -1138,3 +1138,31 @@
 **Hypothèse retenue par défaut** : frise d'un ticket modifié 3 fois = 4 entrées (1 création + 3 modifications), sans pagination ; suppression de la toute dernière ligne non détectable par la chaîne seule (ancrage de la dernière empreinte hors base à prévoir) ; champs sensibles masqués par liste de refus (garde défensive) ; front non livré (panneau de frise à faire sur les pages projet/phase/tâche/ticket)
 **Impact si l'hypothèse est fausse** : ancrage externe, pagination, front de suivi
 **Réponse utilisateur** : _en attente_
+
+### H-163 · P10-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 13:51
+**Question** : Versions de modèle et cycle de statut ?
+**Hypothèse retenue par défaut** : une version = nouveau modèle vide du projet numéroté dernier+1 en BROUILLON, sans copie profonde ; seul un modèle BROUILLON est modifiable (422 sinon) ; statut en lecture seule, cycle BROUILLON/EN_VALIDATION/VALIDE/FIGE à livrer plus tard
+**Impact si l'hypothèse est fausse** : endpoint de duplication et de changement de statut à ajouter
+**Réponse utilisateur** : _en attente_
+
+### H-164 · P10-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 13:51
+**Question** : Droits d'écriture sur la modélisation ?
+**Hypothèse retenue par défaut** : écriture = droit d'écriture du suivi de projet (ISuiviProjetService.PeutEcrireAsync : chef de l'entité détentrice ou délégataire, chef de projet, membres non observateurs) ; observateur lit mais reçoit 403 à l'écriture ; projet clos ou archivé = 422 ; lecture = PeutVoirProjet, hors périmètre = 404 ; pas de rôle modélisation séparé
+**Impact si l'hypothèse est fausse** : créer un rôle dédié
+**Réponse utilisateur** : _en attente_
+
+### H-165 · P10-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 13:51
+**Question** : Règles de validation ajoutées au-delà du SQL ?
+**Hypothèse retenue par défaut** : unicité de nom_technique d'association dans le modèle, du nom d'index dans l'entité, du nom de paramètre dans la méthode, des valeurs entières d'une énumération ; valeur entière obligatoire en stockage ENTIER et interdite en TEXTE ; paramètre obligatoire ne suit pas un optionnel ; association réflexive = même entité sur au moins 2 pattes, rôle snake_case distinct exigé sur toutes ses pattes (donc rôle à poser avant de la rendre réflexive) ; attribut libellé désigné seulement à la modification ; sgbd_cible non exposé
+**Impact si l'hypothèse est fausse** : assouplir ExigerRolesSiReflexive ou retirer une règle
+**Réponse utilisateur** : _en attente_
+
+### H-166 · P10-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 13:55
+**Question** : Les routes de modélisation sont-elles couvertes par la table anti-fuite ?
+**Hypothèse retenue par défaut** : non : AntiFuiteProjetsTests.Endpoints() ne retient que le namespace Controllers.Projets et la liste ControleursPhases ; les routes api/projets/{projetId}/modeles/... sont protégées par PeutVoirProjet et par ModelisationApiTests.Perimetre_ (404 sur 14 URL de lecture et en écriture avec un vrai modèle) mais échappent à la table de profils ; à ajouter à l'anti-fuite dans une tâche ultérieure de P10
+**Impact si l'hypothèse est fausse** : une régression de périmètre sur ces routes ne serait attrapée que par ModelisationApiTests
+**Réponse utilisateur** : _en attente_

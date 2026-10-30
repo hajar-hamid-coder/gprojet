@@ -1,0 +1,594 @@
+using System.Globalization;
+using System.Net;
+using System.Net.Http.Json;
+using FluentAssertions;
+using Gprojet.Backend.Contracts.Modelisation;
+using Gprojet.Backend.Contracts.Projets;
+using Gprojet.Backend.Infrastructure.Authentification;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Npgsql;
+
+namespace Gprojet.Backend.Tests.Integration;
+
+/// <summary>
+/// API du métamodèle sur pg-test (P10-T01) : chaque ressource (créer / lire / modifier / supprimer) et chaque règle de validation
+/// (cas valides et invalides), droits, statut de modèle et périmètre. D1 → V1 (chefV) → S1 (chefS ; a1 membre, a2 observateur) ;
+/// D2 (dir2) est un autre périmètre. P est affecté à V1 puis S1 ; Q appartient à dir2.
+/// </summary>
+[Collection(PgTestGroupe.Nom)]
+[Trait("Category", "Integration")]
+public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
+{
+    private static readonly DateOnly Aujourdhui = DateOnly.FromDateTime(DateTime.UtcNow);
+    private readonly string _sfx = Guid.NewGuid().ToString("N")[..8];
+    private readonly Dictionary<string, Guid> _ids = [];
+    private Guid _dev;
+
+    private Guid Id(string cle) => _ids[cle];
+
+    private string Mat(string agent) => agent + _sfx;
+
+    private string Chemin(params string[] cles) => string.Join('.', cles.Select(c => Id(c).ToString("N")));
+
+    public async Task InitializeAsync()
+    {
+        string[] agents = ["dir", "chefV", "chefS", "a1", "a2", "dir2"];
+        foreach (var k in agents.Concat(["D1", "V1", "S1", "D2"]))
+        {
+            _ids[k] = Guid.CreateVersion7();
+        }
+
+        var entites = new (string Cle, string Niveau, string? Parent, string Chemin, string Chef)[]
+        {
+            ("D1", "DIRECTION", null, Chemin("D1"), "dir"),
+            ("V1", "DIVISION", "D1", Chemin("D1", "V1"), "chefV"),
+            ("S1", "SERVICE", "V1", Chemin("D1", "V1", "S1"), "chefS"),
+            ("D2", "DIRECTION", null, Chemin("D2"), "dir2"),
+        };
+        var sql = string.Concat(entites.Select(e =>
+            $"INSERT INTO org.entite_organisationnelle (id, code, libelle, niveau, parent_id, chemin) VALUES ('{Id(e.Cle)}', '{e.Cle}{_sfx}', 'E {e.Cle}', '{e.Niveau}', {(e.Parent is null ? "NULL" : $"'{Id(e.Parent)}'")}, '{e.Chemin}');\n"));
+        var rattachement = entites.ToDictionary(e => e.Chef, e => e.Cle);
+        rattachement["a1"] = "S1";
+        rattachement["a2"] = "S1";
+        sql += string.Concat(agents.Select(a =>
+            $"INSERT INTO org.agent (id, matricule, nom, prenom, email, entite_id, actif) VALUES ('{Id(a)}', '{Mat(a)}', 'Nom{a}', 'Prenom', '{a}{_sfx}@x.ma', '{Id(rattachement[a])}', true);\n" +
+            $"INSERT INTO org.rattachement (agent_id, entite_id, date_debut) VALUES ('{Id(a)}', '{Id(rattachement[a])}', '{Aujourdhui.AddDays(-30):yyyy-MM-dd}');\n"));
+        sql += string.Concat(entites.Select(e => $"UPDATE org.entite_organisationnelle SET responsable_id = '{Id(e.Chef)}' WHERE id = '{Id(e.Cle)}';\n"));
+        await Executer(sql);
+        _dev = Guid.Parse((await ScalarAsync("SELECT id FROM projet.type_projet WHERE code = 'DEV' AND NOT est_supprime"))!);
+    }
+
+    public Task DisposeAsync() => Task.CompletedTask;
+
+    private async Task Executer(string sql)
+    {
+        await using var c = pg.Ouvrir();
+        await c.OpenAsync();
+        await new NpgsqlCommand(sql, c).ExecuteNonQueryAsync();
+    }
+
+    private async Task<string?> ScalarAsync(string sql)
+    {
+        await using var c = pg.Ouvrir();
+        await c.OpenAsync();
+        return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
+    }
+
+    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
+    {
+        b.UseEnvironment("Development");
+        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
+    });
+
+    private HttpClient Client(WebApplicationFactory<Program> f, string agent)
+    {
+        var c = f.CreateClient();
+        c.DefaultRequestHeaders.Add(DevAuthHandler.EnTete, Mat(agent));
+        return c;
+    }
+
+    /// <summary>Contexte d'un test : fabrique, projet P en cours, clients et racine des URL du modèle.</summary>
+    private sealed record Ctx(WebApplicationFactory<Program> F, Guid P, HttpClient Chef, HttpClient Observateur, string Racine);
+
+    private async Task<Ctx> ContexteAsync(WebApplicationFactory<Program> f)
+    {
+        var r = await Client(f, "dir").PostAsJsonAsync("/api/projets", new CreerProjetDto("Projet modèle", _dev));
+        r.StatusCode.Should().Be(HttpStatusCode.Created, await r.Content.ReadAsStringAsync());
+        var p = (await r.Content.ReadFromJsonAsync<ProjetDto>())!.Id;
+        await Affecter(f, "dir", p, "V1", "chefV");
+        await Affecter(f, "chefV", p, "S1", "chefS");
+        foreach (var (agent, role) in new[] { ("a1", RoleDeProjet.Membre), ("a2", RoleDeProjet.Observateur) })
+        {
+            (await Client(f, "chefS").PostAsJsonAsync($"/api/projets/{p}/membres", new AjouterMembreDto(Id(agent), role))).StatusCode.Should().Be(HttpStatusCode.Created);
+        }
+
+        return new Ctx(f, p, Client(f, "chefS"), Client(f, "a2"), $"/api/projets/{p}/modeles");
+    }
+
+    private async Task Affecter(WebApplicationFactory<Program> f, string acteur, Guid p, string cible, string accepteur)
+    {
+        var r = await Client(f, acteur).PostAsJsonAsync($"/api/projets/{p}/affectations", new AffecterProjetDto(Id(cible)));
+        r.StatusCode.Should().Be(HttpStatusCode.Created, await r.Content.ReadAsStringAsync());
+        var aff = (await r.Content.ReadFromJsonAsync<AffectationDto>())!;
+        (await Client(f, accepteur).PostAsync($"/api/projets/{p}/affectations/{aff.Id}/acceptation", null)).StatusCode.Should().Be(HttpStatusCode.OK);
+    }
+
+    private static async Task<T> CreerAsync<T>(HttpClient c, string url, object dto)
+    {
+        var r = await c.PostAsJsonAsync(url, dto);
+        r.StatusCode.Should().Be(HttpStatusCode.Created, await r.Content.ReadAsStringAsync());
+        return (await r.Content.ReadFromJsonAsync<T>())!;
+    }
+
+    private static async Task<T> ModifierAsync<T>(HttpClient c, string url, object dto)
+    {
+        var r = await c.PutAsJsonAsync(url, dto);
+        r.StatusCode.Should().Be(HttpStatusCode.OK, await r.Content.ReadAsStringAsync());
+        return (await r.Content.ReadFromJsonAsync<T>())!;
+    }
+
+    private static async Task<List<T>> ListerAsync<T>(HttpClient c, string url) => (await c.GetFromJsonAsync<List<T>>(url))!;
+
+    private static async Task Attendre(Task<HttpResponseMessage> appel, HttpStatusCode attendu)
+    {
+        var r = await appel;
+        r.StatusCode.Should().Be(attendu, await r.Content.ReadAsStringAsync());
+    }
+
+    private static Task<ModeleDto> NouveauModeleAsync(Ctx c, string nom = "Modèle") =>
+        CreerAsync<ModeleDto>(c.Chef, c.Racine, new SaisieModeleDto(nom, "Acme.Domaine"));
+
+    private static Task<ModuleDto> NouveauModuleAsync(Ctx c, ModeleDto m, string code = "ref") =>
+        CreerAsync<ModuleDto>(c.Chef, $"{c.Racine}/{m.Id}/modules", new SaisieModuleDto(code.ToUpperInvariant(), "Module " + code, code, "Acme.Domaine." + code));
+
+    private static Task<EntiteDto> NouvelleEntiteAsync(Ctx c, ModeleDto m, ModuleDto mod, string nom, Guid? parent = null) =>
+        CreerAsync<EntiteDto>(c.Chef, $"{c.Racine}/{m.Id}/entites", new SaisieEntiteDto(mod.Id, nom, nom, nom + "s", EntiteParentId: parent));
+
+    private static Task<AttributDto> NouvelAttributAsync(Ctx c, ModeleDto m, EntiteDto e, string nom, TypeLogiqueDto type = TypeLogiqueDto.Texte) =>
+        CreerAsync<AttributDto>(c.Chef, $"{c.Racine}/{m.Id}/entites/{e.Id}/attributs", new SaisieAttributDto(nom, nom, type));
+
+    [Fact]
+    public async Task Modeles_versions_creer_lire_modifier_supprimer()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var v1 = await NouveauModeleAsync(c, "Premier");
+        var v2 = await NouveauModeleAsync(c, "Second");
+        v1.NumeroVersion.Should().Be(1);
+        v2.NumeroVersion.Should().Be(2);
+        v1.Statut.Should().Be(StatutModeleDto.Brouillon);
+        (await ListerAsync<ModeleDto>(c.Chef, c.Racine)).Select(m => m.NumeroVersion).Should().Equal(1, 2);
+        (await c.Chef.GetFromJsonAsync<ModeleDto>($"{c.Racine}/{v2.Id}"))!.Nom.Should().Be("Second");
+
+        var modifie = await ModifierAsync<ModeleDto>(c.Chef, $"{c.Racine}/{v1.Id}", new SaisieModeleDto("Renommé", "Acme.Autre", "desc", v1.Version));
+        modifie.Nom.Should().Be("Renommé");
+        modifie.NumeroVersion.Should().Be(1);
+        await Attendre(c.Chef.PutAsJsonAsync($"{c.Racine}/{v1.Id}", new SaisieModeleDto("Périmé", "Acme.Autre", null, v1.Version)), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.PostAsJsonAsync(c.Racine, new SaisieModeleDto("", "Acme")), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(c.Racine, new SaisieModeleDto("X", "1 invalide")), HttpStatusCode.BadRequest);
+
+        await Attendre(c.Chef.DeleteAsync($"{c.Racine}/{v2.Id}"), HttpStatusCode.NoContent);
+        await Attendre(c.Chef.GetAsync($"{c.Racine}/{v2.Id}"), HttpStatusCode.NotFound);
+        (await NouveauModeleAsync(c, "Reprise")).NumeroVersion.Should().Be(2, "la version supprimée est libérée");
+
+        // Audit : créateur renseigné et ligne d'historique de création.
+        (await ScalarAsync($"SELECT cree_par FROM modelisation.modele_domaine WHERE id = '{v1.Id}'")).Should().Be(Id("chefS").ToString());
+        (await ScalarAsync($"SELECT count(*) FROM commun.historique WHERE type_cible = 'modele_domaine' AND cible_id = '{v1.Id}'")).Should().NotBe("0");
+    }
+
+    [Fact]
+    public async Task Modules_creer_lire_modifier_supprimer_et_regles()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var m = await NouveauModeleAsync(c);
+        var url = $"{c.Racine}/{m.Id}/modules";
+        var mod = await NouveauModuleAsync(c, m, "org");
+        (await ListerAsync<ModuleDto>(c.Chef, url)).Should().ContainSingle(x => x.Id == mod.Id);
+        (await c.Chef.GetFromJsonAsync<ModuleDto>($"{url}/{mod.Id}"))!.SchemaBd.Should().Be("org");
+
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieModuleDto("ORG", "Doublon", "autre", "A.B")), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieModuleDto("X", "X", "Pas-Snake", "A.B")), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieModuleDto("X", "X", "Majuscule", "A.B")), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieModuleDto("X", "X", "ok", "A..B")), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieModuleDto("X", "X", "ok", "A.B", Ordre: 0)), HttpStatusCode.BadRequest);
+
+        var modifie = await ModifierAsync<ModuleDto>(c.Chef, $"{url}/{mod.Id}", new SaisieModuleDto("ORG", "Organisation", "org2", "Acme.Org", 2, mod.Version));
+        (modifie.Nom, modifie.SchemaBd, modifie.Ordre).Should().Be(("Organisation", "org2", (short)2));
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{mod.Id}", new SaisieModuleDto("ORG", "Périmé", "org2", "Acme.Org", 2, mod.Version)), HttpStatusCode.Conflict);
+
+        // Un module non vide ne se supprime pas ; un modèle non vide non plus.
+        await NouvelleEntiteAsync(c, m, modifie, "client");
+        await Attendre(c.Chef.DeleteAsync($"{url}/{mod.Id}"), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.DeleteAsync($"{c.Racine}/{m.Id}"), HttpStatusCode.Conflict);
+        var vide = await NouveauModuleAsync(c, m, "vide");
+        await Attendre(c.Chef.DeleteAsync($"{url}/{vide.Id}"), HttpStatusCode.NoContent);
+        await Attendre(c.Chef.GetAsync($"{url}/{vide.Id}"), HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    public async Task Enumerations_et_valeurs_creer_lire_modifier_supprimer_et_regles()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var m = await NouveauModeleAsync(c);
+        var autre = await NouveauModeleAsync(c, "Autre");
+        var mod = await NouveauModuleAsync(c, m);
+        var modAutre = await NouveauModuleAsync(c, autre);
+        var url = $"{c.Racine}/{m.Id}/enumerations";
+
+        var statut = await CreerAsync<EnumerationDto>(c.Chef, url, new SaisieEnumerationDto(mod.Id, "Statut", "statut"));
+        var niveau = await CreerAsync<EnumerationDto>(c.Chef, url, new SaisieEnumerationDto(mod.Id, "Niveau", "niveau", StockageEnumerationDto.Entier));
+        (await ListerAsync<EnumerationDto>(c.Chef, url)).Select(e => e.NomTechnique).Should().Equal("niveau", "statut");
+        (await ListerAsync<EnumerationDto>(c.Chef, $"{url}?moduleId={Guid.NewGuid()}")).Should().BeEmpty();
+        (await c.Chef.GetFromJsonAsync<EnumerationDto>($"{url}/{statut.Id}"))!.Valeurs.Should().BeEmpty();
+
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieEnumerationDto(mod.Id, "Dup", "statut")), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieEnumerationDto(mod.Id, "Mauvais", "Mauvais-Nom")), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieEnumerationDto(modAutre.Id, "Ailleurs", "ailleurs")), HttpStatusCode.UnprocessableEntity);
+
+        // Valeurs TEXTE : pas de valeur entière ; ENTIER : valeur obligatoire et distincte.
+        var actif = await CreerAsync<ValeurEnumerationDto>(c.Chef, $"{url}/{statut.Id}/valeurs", new SaisieValeurEnumerationDto("ACTIF", "Actif"));
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{statut.Id}/valeurs", new SaisieValeurEnumerationDto("ACTIF", "Doublon")), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{statut.Id}/valeurs", new SaisieValeurEnumerationDto("X", "X", 3)), HttpStatusCode.UnprocessableEntity);
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{statut.Id}/valeurs", new SaisieValeurEnumerationDto("", "Vide")), HttpStatusCode.BadRequest);
+        await CreerAsync<ValeurEnumerationDto>(c.Chef, $"{url}/{niveau.Id}/valeurs", new SaisieValeurEnumerationDto("BAS", "Bas", 1));
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{niveau.Id}/valeurs", new SaisieValeurEnumerationDto("HAUT", "Haut")), HttpStatusCode.UnprocessableEntity);
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{niveau.Id}/valeurs", new SaisieValeurEnumerationDto("HAUT", "Haut", 1)), HttpStatusCode.Conflict);
+
+        var modifiee = await ModifierAsync<ValeurEnumerationDto>(c.Chef, $"{url}/{statut.Id}/valeurs/{actif.Id}", new SaisieValeurEnumerationDto("ACTIF", "Actif !", Version: actif.Version));
+        modifiee.Libelle.Should().Be("Actif !");
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{statut.Id}/valeurs/{actif.Id}", new SaisieValeurEnumerationDto("ACTIF", "Périmé", Version: actif.Version)), HttpStatusCode.Conflict);
+        (await c.Chef.GetFromJsonAsync<EnumerationDto>($"{url}/{statut.Id}"))!.Valeurs.Should().ContainSingle(v => v.Libelle == "Actif !");
+
+        // Changer le stockage d'une énumération dont les valeurs ne suivent pas : refusé.
+        var courante = (await c.Chef.GetFromJsonAsync<EnumerationDto>($"{url}/{niveau.Id}"))!;
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{niveau.Id}", new SaisieEnumerationDto(mod.Id, "Niveau", "niveau", StockageEnumerationDto.Texte, Version: courante.Version)), HttpStatusCode.UnprocessableEntity);
+        var renommee = await ModifierAsync<EnumerationDto>(c.Chef, $"{url}/{statut.Id}", new SaisieEnumerationDto(mod.Id, "Statut 2", "statut", Version: statut.Version));
+        renommee.Nom.Should().Be("Statut 2");
+
+        // Utilisée par un attribut : non supprimable ; sinon supprimable avec ses valeurs.
+        var e = await NouvelleEntiteAsync(c, m, mod, "dossier");
+        await CreerAsync<AttributDto>(c.Chef, $"{c.Racine}/{m.Id}/entites/{e.Id}/attributs", new SaisieAttributDto("Statut", "statut", TypeLogiqueDto.Enum, EnumerationId: statut.Id));
+        await Attendre(c.Chef.DeleteAsync($"{url}/{statut.Id}"), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.DeleteAsync($"{url}/{statut.Id}/valeurs/{actif.Id}"), HttpStatusCode.NoContent);
+        await Attendre(c.Chef.DeleteAsync($"{url}/{niveau.Id}"), HttpStatusCode.NoContent);
+        await Attendre(c.Chef.GetAsync($"{url}/{niveau.Id}"), HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    public async Task Entites_creer_lire_modifier_supprimer_heritage_et_regles()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var m = await NouveauModeleAsync(c);
+        var autre = await NouveauModeleAsync(c, "Autre");
+        var mod = await NouveauModuleAsync(c, m);
+        var modAutre = await NouveauModuleAsync(c, autre);
+        var url = $"{c.Racine}/{m.Id}/entites";
+
+        var racine = await NouvelleEntiteAsync(c, m, mod, "personne");
+        var fille = await NouvelleEntiteAsync(c, m, mod, "agent", racine.Id);
+        var petite = await NouvelleEntiteAsync(c, m, mod, "stagiaire", fille.Id);
+        var etrangere = await NouvelleEntiteAsync(c, autre, modAutre, "ailleurs");
+        (await ListerAsync<EntiteDto>(c.Chef, url)).Should().HaveCount(3);
+        (await ListerAsync<EntiteDto>(c.Chef, $"{url}?moduleId={mod.Id}")).Should().HaveCount(3);
+        (await c.Chef.GetFromJsonAsync<EntiteDto>($"{url}/{fille.Id}"))!.EntiteParentId.Should().Be(racine.Id);
+
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieEntiteDto(mod.Id, "Doublon", "personne", "Doublons")), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieEntiteDto(mod.Id, "Mauvais", "Mauvais", "Mauvais")), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieEntiteDto(mod.Id, "Sans pluriel", "sp", "")), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieEntiteDto(modAutre.Id, "Mauvais module", "mm", "mms")), HttpStatusCode.UnprocessableEntity);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieEntiteDto(mod.Id, "Parent étranger", "pe", "pes", EntiteParentId: etrangere.Id)), HttpStatusCode.UnprocessableEntity);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieEntiteDto(mod.Id, "Libellé", "lib", "libs", AttributLibelleId: Guid.NewGuid())), HttpStatusCode.UnprocessableEntity);
+
+        // Héritage : pas d'auto-héritage ni de cycle.
+        SaisieEntiteDto Saisie(EntiteDto e, Guid? parent, Guid? libelle = null) =>
+            new(e.ModuleId, e.Nom, e.NomTechnique, e.NomPluriel, EntiteParentId: parent, AttributLibelleId: libelle, Version: e.Version);
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{racine.Id}", Saisie(racine, racine.Id)), HttpStatusCode.UnprocessableEntity);
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{racine.Id}", Saisie(racine, petite.Id)), HttpStatusCode.UnprocessableEntity);
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{fille.Id}", Saisie(fille, etrangere.Id)), HttpStatusCode.UnprocessableEntity);
+
+        // Libellé : doit être un attribut de l'entité.
+        var attribut = await NouvelAttributAsync(c, m, racine, "nom");
+        var autreAttr = await NouvelAttributAsync(c, m, fille, "matricule");
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{racine.Id}", Saisie(racine, null, autreAttr.Id)), HttpStatusCode.UnprocessableEntity);
+        var avecLibelle = await ModifierAsync<EntiteDto>(c.Chef, $"{url}/{racine.Id}", Saisie(racine, null, attribut.Id));
+        avecLibelle.AttributLibelleId.Should().Be(attribut.Id);
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{racine.Id}", Saisie(racine, null)), HttpStatusCode.Conflict); // version périmée
+
+        // Suppression : refusée tant qu'elle est parent ; sinon en cascade (attributs).
+        await Attendre(c.Chef.DeleteAsync($"{url}/{racine.Id}"), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.DeleteAsync($"{url}/{petite.Id}"), HttpStatusCode.NoContent);
+        await Attendre(c.Chef.DeleteAsync($"{url}/{fille.Id}"), HttpStatusCode.NoContent);
+        (await ScalarAsync($"SELECT count(*) FROM modelisation.attribut WHERE id = '{autreAttr.Id}' AND NOT est_supprime")).Should().Be("0");
+        await Attendre(c.Chef.GetAsync($"{url}/{fille.Id}"), HttpStatusCode.NotFound);
+        await Attendre(c.Chef.DeleteAsync($"{url}/{racine.Id}"), HttpStatusCode.NoContent);
+    }
+
+    [Fact]
+    public async Task Attributs_entite_et_association_types_proprietaire_et_regles()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var m = await NouveauModeleAsync(c);
+        var autre = await NouveauModeleAsync(c, "Autre");
+        var mod = await NouveauModuleAsync(c, m);
+        var modAutre = await NouveauModuleAsync(c, autre);
+        var e = await NouvelleEntiteAsync(c, m, mod, "facture");
+        var a = await CreerAsync<AssociationDto>(c.Chef, $"{c.Racine}/{m.Id}/associations", new SaisieAssociationDto("Facture ligne", "facture_ligne"));
+        var enumEtrangere = await CreerAsync<EnumerationDto>(c.Chef, $"{c.Racine}/{autre.Id}/enumerations", new SaisieEnumerationDto(modAutre.Id, "E", "e"));
+        var urlE = $"{c.Racine}/{m.Id}/entites/{e.Id}/attributs";
+        var urlA = $"{c.Racine}/{m.Id}/associations/{a.Id}/attributs";
+
+        var montant = await CreerAsync<AttributDto>(c.Chef, urlE, new SaisieAttributDto("Montant", "montant", TypeLogiqueDto.Decimal, PrecisionNum: 12, Echelle: 2, EstObligatoire: true));
+        var libelle = await CreerAsync<AttributDto>(c.Chef, urlE, new SaisieAttributDto("Libellé", "libelle", TypeLogiqueDto.Texte, Longueur: 200));
+        montant.EntiteId.Should().Be(e.Id);
+        montant.AssociationId.Should().BeNull();
+        var surAssociation = await CreerAsync<AttributDto>(c.Chef, urlA, new SaisieAttributDto("Quantité", "quantite", TypeLogiqueDto.Entier));
+        surAssociation.AssociationId.Should().Be(a.Id);
+        surAssociation.EntiteId.Should().BeNull();
+        (await ListerAsync<AttributDto>(c.Chef, urlE)).Select(x => x.NomTechnique).Should().BeEquivalentTo("montant", "libelle");
+        (await ListerAsync<AttributDto>(c.Chef, urlA)).Should().ContainSingle();
+
+        // Unicité chez le propriétaire seulement : le même nom existe sur l'association sans conflit.
+        await Attendre(c.Chef.PostAsJsonAsync(urlE, new SaisieAttributDto("Montant 2", "montant", TypeLogiqueDto.Entier)), HttpStatusCode.Conflict);
+        await CreerAsync<AttributDto>(c.Chef, urlA, new SaisieAttributDto("Montant", "montant", TypeLogiqueDto.Entier));
+
+        // Validateurs : snake_case et cohérence des types.
+        foreach (var invalide in new[]
+        {
+            new SaisieAttributDto("X", "Mauvais", TypeLogiqueDto.Texte),
+            new SaisieAttributDto("X", "1abc", TypeLogiqueDto.Texte),
+            new SaisieAttributDto("X", "ok", TypeLogiqueDto.Entier, Longueur: 10),
+            new SaisieAttributDto("X", "ok", TypeLogiqueDto.Texte, Longueur: 0),
+            new SaisieAttributDto("X", "ok", TypeLogiqueDto.Decimal),
+            new SaisieAttributDto("X", "ok", TypeLogiqueDto.Decimal, PrecisionNum: 39),
+            new SaisieAttributDto("X", "ok", TypeLogiqueDto.Decimal, PrecisionNum: 5, Echelle: 6),
+            new SaisieAttributDto("X", "ok", TypeLogiqueDto.Texte, PrecisionNum: 5),
+            new SaisieAttributDto("X", "ok", TypeLogiqueDto.Enum),
+            new SaisieAttributDto("X", "ok", TypeLogiqueDto.Texte, EnumerationId: Guid.NewGuid()),
+        })
+        {
+            await Attendre(c.Chef.PostAsJsonAsync(urlE, invalide), HttpStatusCode.BadRequest);
+        }
+
+        // Règles de service : énumération hors modèle, regex invalide.
+        await Attendre(c.Chef.PostAsJsonAsync(urlE, new SaisieAttributDto("E", "enum_etr", TypeLogiqueDto.Enum, EnumerationId: enumEtrangere.Id)), HttpStatusCode.UnprocessableEntity);
+        await Attendre(c.Chef.PostAsJsonAsync(urlE, new SaisieAttributDto("R", "regex_ko", TypeLogiqueDto.Texte, RegexValidation: "([a-")), HttpStatusCode.UnprocessableEntity);
+        await CreerAsync<AttributDto>(c.Chef, urlE, new SaisieAttributDto("R", "regex_ok", TypeLogiqueDto.Texte, RegexValidation: "^[A-Z]+$"));
+
+        // Un attribut d'une autre entité est introuvable par la route de celle-ci.
+        var autreEntite = await NouvelleEntiteAsync(c, m, mod, "devis");
+        await Attendre(c.Chef.PutAsJsonAsync($"{c.Racine}/{m.Id}/entites/{autreEntite.Id}/attributs/{montant.Id}", new SaisieAttributDto("M", "montant", TypeLogiqueDto.Entier, Version: montant.Version)), HttpStatusCode.NotFound);
+        await Attendre(c.Chef.DeleteAsync($"{urlA}/{montant.Id}"), HttpStatusCode.NotFound);
+
+        var modifie = await ModifierAsync<AttributDto>(c.Chef, $"{urlE}/{libelle.Id}", new SaisieAttributDto("Libellé 2", "libelle", TypeLogiqueDto.Texte, Longueur: 300, Version: libelle.Version));
+        modifie.Longueur.Should().Be(300);
+        await Attendre(c.Chef.PutAsJsonAsync($"{urlE}/{libelle.Id}", new SaisieAttributDto("Périmé", "libelle", TypeLogiqueDto.Texte, Version: libelle.Version)), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.PutAsJsonAsync($"{urlE}/{libelle.Id}", new SaisieAttributDto("Dup", "montant", TypeLogiqueDto.Texte, Version: modifie.Version)), HttpStatusCode.Conflict);
+
+        // Suppression : vide l'attribut libellé de l'entité et retire ses lignes d'index.
+        var entiteCourante = (await c.Chef.GetFromJsonAsync<EntiteDto>($"{c.Racine}/{m.Id}/entites/{e.Id}"))!;
+        await ModifierAsync<EntiteDto>(c.Chef, $"{c.Racine}/{m.Id}/entites/{e.Id}", new SaisieEntiteDto(mod.Id, e.Nom, e.NomTechnique, e.NomPluriel, AttributLibelleId: libelle.Id, Version: entiteCourante.Version));
+        var index = await CreerAsync<IndexDto>(c.Chef, $"{c.Racine}/{m.Id}/entites/{e.Id}/index", new SaisieIndexDto("ix_facture_libelle"));
+        await CreerAsync<IndexAttributDto>(c.Chef, $"{c.Racine}/{m.Id}/entites/{e.Id}/index/{index.Id}/attributs", new SaisieIndexAttributDto(libelle.Id));
+        await Attendre(c.Chef.DeleteAsync($"{urlE}/{libelle.Id}"), HttpStatusCode.NoContent);
+        (await c.Chef.GetFromJsonAsync<EntiteDto>($"{c.Racine}/{m.Id}/entites/{e.Id}"))!.AttributLibelleId.Should().BeNull();
+        (await ListerAsync<IndexDto>(c.Chef, $"{c.Racine}/{m.Id}/entites/{e.Id}/index")).Single().Attributs.Should().BeEmpty();
+        await Attendre(c.Chef.DeleteAsync($"{urlA}/{surAssociation.Id}"), HttpStatusCode.NoContent);
+    }
+
+    [Fact]
+    public async Task Associations_et_pattes_reflexive_role_obligatoire_et_regles()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var m = await NouveauModeleAsync(c);
+        var autre = await NouveauModeleAsync(c, "Autre");
+        var mod = await NouveauModuleAsync(c, m);
+        var modAutre = await NouveauModuleAsync(c, autre);
+        var personne = await NouvelleEntiteAsync(c, m, mod, "personne");
+        var service = await NouvelleEntiteAsync(c, m, mod, "service");
+        var etrangere = await NouvelleEntiteAsync(c, autre, modAutre, "ailleurs");
+        var url = $"{c.Racine}/{m.Id}/associations";
+
+        var travaille = await CreerAsync<AssociationDto>(c.Chef, url, new SaisieAssociationDto("travaille dans", "travaille_dans", NatureAssociationDto.Association, RegleSuppressionDto.Cascade));
+        (await ListerAsync<AssociationDto>(c.Chef, url)).Should().ContainSingle();
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieAssociationDto("Doublon", "travaille_dans")), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieAssociationDto("Mauvais", "Mauvais Nom")), HttpStatusCode.BadRequest);
+
+        // Binaire : pas de rôle exigé.
+        var p1 = await CreerAsync<PatteDto>(c.Chef, $"{url}/{travaille.Id}/pattes", new SaisiePatteDto(personne.Id, 1, CardinaliteMaxDto.Un));
+        var p2 = await CreerAsync<PatteDto>(c.Chef, $"{url}/{travaille.Id}/pattes", new SaisiePatteDto(service.Id, 0, CardinaliteMaxDto.N, Ordre: 2));
+        (await c.Chef.GetFromJsonAsync<AssociationDto>($"{url}/{travaille.Id}"))!.Pattes.Should().HaveCount(2);
+
+        // Validateurs de patte.
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{travaille.Id}/pattes", new SaisiePatteDto(service.Id, 2, CardinaliteMaxDto.N)), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{travaille.Id}/pattes", new SaisiePatteDto(service.Id, 0, CardinaliteMaxDto.N, Role: "Mauvais Rôle")), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{travaille.Id}/pattes", new SaisiePatteDto(etrangere.Id, 0, CardinaliteMaxDto.N)), HttpStatusCode.UnprocessableEntity);
+
+        // Réflexive : une entité sur deux pattes => rôle obligatoire sur chaque patte, distincts.
+        var manage = await CreerAsync<AssociationDto>(c.Chef, url, new SaisieAssociationDto("encadre", "encadre"));
+        var chef = await CreerAsync<PatteDto>(c.Chef, $"{url}/{manage.Id}/pattes", new SaisiePatteDto(personne.Id, 0, CardinaliteMaxDto.Un, Role: "chef"));
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{manage.Id}/pattes", new SaisiePatteDto(personne.Id, 0, CardinaliteMaxDto.N)), HttpStatusCode.UnprocessableEntity);
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{manage.Id}/pattes", new SaisiePatteDto(personne.Id, 0, CardinaliteMaxDto.N, Role: "chef")), HttpStatusCode.UnprocessableEntity);
+        var equipier = await CreerAsync<PatteDto>(c.Chef, $"{url}/{manage.Id}/pattes", new SaisiePatteDto(personne.Id, 0, CardinaliteMaxDto.N, Role: "equipier", Ordre: 2));
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{manage.Id}/pattes/{chef.Id}", new SaisiePatteDto(personne.Id, 0, CardinaliteMaxDto.Un, Role: null, Version: chef.Version)), HttpStatusCode.UnprocessableEntity);
+        var renomme = await ModifierAsync<PatteDto>(c.Chef, $"{url}/{manage.Id}/pattes/{chef.Id}", new SaisiePatteDto(personne.Id, 1, CardinaliteMaxDto.Un, Role: "responsable", NomNavigation: "Responsable", Version: chef.Version));
+        (renomme.Role, renomme.CardMin, renomme.NomNavigation).Should().Be(("responsable", (short)1, "Responsable"));
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{manage.Id}/pattes/{chef.Id}", new SaisiePatteDto(personne.Id, 1, CardinaliteMaxDto.Un, Role: "x", Version: chef.Version)), HttpStatusCode.Conflict);
+
+        // Modifier association, supprimer patte puis association (cascade).
+        var modifiee = await ModifierAsync<AssociationDto>(c.Chef, $"{url}/{manage.Id}", new SaisieAssociationDto("encadre 2", "encadre", NatureAssociationDto.Composition, RegleSuppressionDto.Cascade, "d", manage.Version));
+        modifiee.Nature.Should().Be(NatureAssociationDto.Composition);
+        await Attendre(c.Chef.DeleteAsync($"{url}/{manage.Id}/pattes/{equipier.Id}"), HttpStatusCode.NoContent);
+        await Attendre(c.Chef.DeleteAsync($"{url}/{manage.Id}"), HttpStatusCode.NoContent);
+        await Attendre(c.Chef.GetAsync($"{url}/{manage.Id}"), HttpStatusCode.NotFound);
+        (await ScalarAsync($"SELECT count(*) FROM modelisation.patte WHERE association_id = '{manage.Id}' AND NOT est_supprime")).Should().Be("0");
+        await Attendre(c.Chef.DeleteAsync($"{url}/{travaille.Id}/pattes/{p2.Id}"), HttpStatusCode.NoContent);
+        p1.EntiteId.Should().Be(personne.Id);
+    }
+
+    [Fact]
+    public async Task Index_et_leurs_attributs_creer_modifier_supprimer_et_regles()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var m = await NouveauModeleAsync(c);
+        var mod = await NouveauModuleAsync(c, m);
+        var e = await NouvelleEntiteAsync(c, m, mod, "client");
+        var autre = await NouvelleEntiteAsync(c, m, mod, "fournisseur");
+        var nom = await NouvelAttributAsync(c, m, e, "nom");
+        var email = await NouvelAttributAsync(c, m, e, "email");
+        var etranger = await NouvelAttributAsync(c, m, autre, "raison");
+        var url = $"{c.Racine}/{m.Id}/entites/{e.Id}/index";
+
+        var index = await CreerAsync<IndexDto>(c.Chef, url, new SaisieIndexDto("ix_client_nom", true));
+        (await ListerAsync<IndexDto>(c.Chef, url)).Should().ContainSingle(i => i.EstUnique);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieIndexDto("ix_client_nom")), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieIndexDto("Mauvais-Index")), HttpStatusCode.BadRequest);
+        var modifie = await ModifierAsync<IndexDto>(c.Chef, $"{url}/{index.Id}", new SaisieIndexDto("ix_client_nom2", false, index.Version));
+        (modifie.Nom, modifie.EstUnique).Should().Be(("ix_client_nom2", false));
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{index.Id}", new SaisieIndexDto("ix_perime", false, index.Version)), HttpStatusCode.Conflict);
+
+        var l1 = await CreerAsync<IndexAttributDto>(c.Chef, $"{url}/{index.Id}/attributs", new SaisieIndexAttributDto(nom.Id));
+        await CreerAsync<IndexAttributDto>(c.Chef, $"{url}/{index.Id}/attributs", new SaisieIndexAttributDto(email.Id, 2));
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{index.Id}/attributs", new SaisieIndexAttributDto(nom.Id, 3)), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{index.Id}/attributs", new SaisieIndexAttributDto(etranger.Id, 3)), HttpStatusCode.UnprocessableEntity);
+        await Attendre(c.Chef.PostAsJsonAsync($"{url}/{index.Id}/attributs", new SaisieIndexAttributDto(Guid.Empty)), HttpStatusCode.BadRequest);
+        (await ListerAsync<IndexDto>(c.Chef, url)).Single().Attributs.Select(x => x.Ordre).Should().Equal(1, 2);
+
+        var reordonne = await ModifierAsync<IndexAttributDto>(c.Chef, $"{url}/{index.Id}/attributs/{l1.Id}", new SaisieIndexAttributDto(nom.Id, 5, l1.Version));
+        reordonne.Ordre.Should().Be(5);
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{index.Id}/attributs/{l1.Id}", new SaisieIndexAttributDto(nom.Id, 6, l1.Version)), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.DeleteAsync($"{url}/{index.Id}/attributs/{l1.Id}"), HttpStatusCode.NoContent);
+        await Attendre(c.Chef.DeleteAsync($"{url}/{index.Id}"), HttpStatusCode.NoContent);
+        (await ListerAsync<IndexDto>(c.Chef, url)).Should().BeEmpty();
+        (await ScalarAsync($"SELECT count(*) FROM modelisation.index_attribut WHERE index_id = '{index.Id}' AND NOT est_supprime")).Should().Be("0");
+    }
+
+    [Fact]
+    public async Task Methodes_et_parametres_creer_modifier_supprimer_et_regles()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var m = await NouveauModeleAsync(c);
+        var mod = await NouveauModuleAsync(c, m);
+        var e = await NouvelleEntiteAsync(c, m, mod, "client");
+        var url = $"{c.Racine}/{m.Id}/entites/{e.Id}/methodes";
+
+        var calculer = await CreerAsync<MethodeDto>(c.Chef, url, new SaisieMethodeDto("CalculerSolde", "decimal", CoucheCible: CoucheCibleDto.Orchestration));
+        (await ListerAsync<MethodeDto>(c.Chef, url)).Should().ContainSingle(x => x.CoucheCible == CoucheCibleDto.Orchestration);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieMethodeDto("1Invalide")), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieMethodeDto("Avec espace")), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(url, new SaisieMethodeDto("Ok", "")), HttpStatusCode.BadRequest);
+        var modifiee = await ModifierAsync<MethodeDto>(c.Chef, $"{url}/{calculer.Id}", new SaisieMethodeDto("CalculerSoldeNet", "decimal", EstAsync: false, Version: calculer.Version));
+        (modifiee.Nom, modifiee.EstAsync).Should().Be(("CalculerSoldeNet", false));
+        await Attendre(c.Chef.PutAsJsonAsync($"{url}/{calculer.Id}", new SaisieMethodeDto("Perime", Version: calculer.Version)), HttpStatusCode.Conflict);
+
+        var pUrl = $"{url}/{calculer.Id}/parametres";
+        var date = await CreerAsync<ParametreMethodeDto>(c.Chef, pUrl, new SaisieParametreMethodeDto("date", "DateOnly"));
+        await Attendre(c.Chef.PostAsJsonAsync(pUrl, new SaisieParametreMethodeDto("date", "DateOnly", 2)), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.PostAsJsonAsync(pUrl, new SaisieParametreMethodeDto("mauvais nom", "int", 2)), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(pUrl, new SaisieParametreMethodeDto("x", "", 2)), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(pUrl, new SaisieParametreMethodeDto("x", "int", 2, false, "0")), HttpStatusCode.BadRequest);
+        var devise = await CreerAsync<ParametreMethodeDto>(c.Chef, pUrl, new SaisieParametreMethodeDto("devise", "string", 2, true, "\"MAD\""));
+        await Attendre(c.Chef.PostAsJsonAsync(pUrl, new SaisieParametreMethodeDto("taux", "decimal", 3)), HttpStatusCode.UnprocessableEntity);
+        (await ListerAsync<MethodeDto>(c.Chef, url)).Single().Parametres.Select(x => x.Nom).Should().Equal("date", "devise");
+
+        var modifie = await ModifierAsync<ParametreMethodeDto>(c.Chef, $"{pUrl}/{devise.Id}", new SaisieParametreMethodeDto("devise", "string", 2, true, "\"EUR\"", devise.Version));
+        modifie.ValeurDefaut.Should().Be("\"EUR\"");
+        await Attendre(c.Chef.PutAsJsonAsync($"{pUrl}/{devise.Id}", new SaisieParametreMethodeDto("devise", "string", 2, true, null, devise.Version)), HttpStatusCode.Conflict);
+        await Attendre(c.Chef.DeleteAsync($"{pUrl}/{date.Id}"), HttpStatusCode.NoContent);
+        await Attendre(c.Chef.DeleteAsync($"{url}/{calculer.Id}"), HttpStatusCode.NoContent);
+        (await ListerAsync<MethodeDto>(c.Chef, url)).Should().BeEmpty();
+        (await ScalarAsync($"SELECT count(*) FROM modelisation.parametre_methode WHERE methode_id = '{calculer.Id}' AND NOT est_supprime")).Should().Be("0");
+    }
+
+    [Fact]
+    public async Task Droits_observateur_lit_sans_ecrire_et_modele_fige_est_en_lecture_seule()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var m = await NouveauModeleAsync(c);
+        var mod = await NouveauModuleAsync(c, m);
+        var membre = Client(f, "a1");
+
+        // L'observateur (hors écriture) lit mais n'écrit pas : 403.
+        (await ListerAsync<ModeleDto>(c.Observateur, c.Racine)).Should().ContainSingle();
+        (await ListerAsync<ModuleDto>(c.Observateur, $"{c.Racine}/{m.Id}/modules")).Should().ContainSingle();
+        await Attendre(c.Observateur.PostAsJsonAsync(c.Racine, new SaisieModeleDto("X", "A.B")), HttpStatusCode.Forbidden);
+        await Attendre(c.Observateur.PostAsJsonAsync($"{c.Racine}/{m.Id}/entites", new SaisieEntiteDto(mod.Id, "X", "x", "xs")), HttpStatusCode.Forbidden);
+        await Attendre(c.Observateur.DeleteAsync($"{c.Racine}/{m.Id}/modules/{mod.Id}"), HttpStatusCode.Forbidden);
+
+        // Un membre écrit.
+        await CreerAsync<EntiteDto>(membre, $"{c.Racine}/{m.Id}/entites", new SaisieEntiteDto(mod.Id, "Membre", "membre", "membres"));
+
+        // Modèle validé : plus aucune écriture (422), lecture toujours possible.
+        await Executer($"UPDATE modelisation.modele_domaine SET statut = 'VALIDE' WHERE id = '{m.Id}'");
+        await Attendre(c.Chef.PostAsJsonAsync($"{c.Racine}/{m.Id}/entites", new SaisieEntiteDto(mod.Id, "Tard", "tard", "tards")), HttpStatusCode.UnprocessableEntity);
+        await Attendre(c.Chef.PostAsJsonAsync($"{c.Racine}/{m.Id}/modules", new SaisieModuleDto("N", "N", "n", "A.B")), HttpStatusCode.UnprocessableEntity);
+        await Attendre(c.Chef.DeleteAsync($"{c.Racine}/{m.Id}"), HttpStatusCode.UnprocessableEntity);
+        (await c.Chef.GetFromJsonAsync<ModeleDto>($"{c.Racine}/{m.Id}"))!.Statut.Should().Be(StatutModeleDto.Valide);
+
+        // Projet clos : lecture seule (422).
+        var m2 = await NouveauModeleAsync(c, "Avant clôture");
+        await Executer($"UPDATE projet.projet SET statut = 'ARCHIVE' WHERE id = '{c.P}'");
+        await Attendre(c.Chef.PostAsJsonAsync($"{c.Racine}/{m2.Id}/modules", new SaisieModuleDto("N", "N", "n", "A.B")), HttpStatusCode.UnprocessableEntity);
+    }
+
+    [Fact]
+    public async Task Perimetre_modele_d_un_autre_perimetre_et_ressources_croisees_sont_introuvables()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var m = await NouveauModeleAsync(c);
+        var mod = await NouveauModuleAsync(c, m);
+        var e = await NouvelleEntiteAsync(c, m, mod, "client");
+        var enumeration = await CreerAsync<EnumerationDto>(c.Chef, $"{c.Racine}/{m.Id}/enumerations", new SaisieEnumerationDto(mod.Id, "Statut", "statut"));
+        var association = await CreerAsync<AssociationDto>(c.Chef, $"{c.Racine}/{m.Id}/associations", new SaisieAssociationDto("a", "a"));
+        var racine = $"{c.Racine}/{m.Id}";
+
+        // dir2 (autre direction) ne voit pas P : 404 partout, y compris en écriture, sans rien révéler.
+        var dehors = Client(f, "dir2");
+        string[] lectures =
+        [
+            c.Racine, racine, $"{racine}/modules", $"{racine}/modules/{mod.Id}", $"{racine}/enumerations", $"{racine}/enumerations/{enumeration.Id}",
+            $"{racine}/entites", $"{racine}/entites/{e.Id}", $"{racine}/entites/{e.Id}/attributs", $"{racine}/entites/{e.Id}/index",
+            $"{racine}/entites/{e.Id}/methodes", $"{racine}/associations", $"{racine}/associations/{association.Id}", $"{racine}/associations/{association.Id}/attributs",
+        ];
+        foreach (var url in lectures)
+        {
+            await Attendre(dehors.GetAsync(url), HttpStatusCode.NotFound);
+        }
+
+        await Attendre(dehors.PostAsJsonAsync(c.Racine, new SaisieModeleDto("Intrus", "A.B")), HttpStatusCode.NotFound);
+        await Attendre(dehors.PutAsJsonAsync(racine, new SaisieModeleDto("Intrus", "A.B", Version: m.Version)), HttpStatusCode.NotFound);
+        await Attendre(dehors.DeleteAsync(racine), HttpStatusCode.NotFound);
+        await Attendre(dehors.PostAsJsonAsync($"{racine}/entites", new SaisieEntiteDto(mod.Id, "Intrus", "intrus", "intrus")), HttpStatusCode.NotFound);
+        await Attendre(dehors.DeleteAsync($"{racine}/entites/{e.Id}"), HttpStatusCode.NotFound);
+
+        // dir2 a son propre projet Q : le modèle de P (autre projet) n'y est pas adressable.
+        var r = await dehors.PostAsJsonAsync("/api/projets", new CreerProjetDto("Projet Q", _dev));
+        r.StatusCode.Should().Be(HttpStatusCode.Created, await r.Content.ReadAsStringAsync());
+        var q = (await r.Content.ReadFromJsonAsync<ProjetDto>())!.Id;
+        var racineQ = $"/api/projets/{q}/modeles";
+        (await ListerAsync<ModeleDto>(dehors, racineQ)).Should().BeEmpty();
+        await Attendre(dehors.GetAsync($"{racineQ}/{m.Id}"), HttpStatusCode.NotFound);
+        await Attendre(dehors.GetAsync($"{racineQ}/{m.Id}/entites"), HttpStatusCode.NotFound);
+        await Attendre(dehors.DeleteAsync($"{racineQ}/{m.Id}"), HttpStatusCode.NotFound);
+
+        // Dans le même projet, une ressource d'un autre modèle n'est pas adressable par un modèle voisin.
+        var voisin = await NouveauModeleAsync(c, "Voisin");
+        var modVoisin = await NouveauModuleAsync(c, voisin, "voisin");
+        await Attendre(c.Chef.GetAsync($"{c.Racine}/{voisin.Id}/entites/{e.Id}"), HttpStatusCode.NotFound);
+        await Attendre(c.Chef.GetAsync($"{c.Racine}/{voisin.Id}/enumerations/{enumeration.Id}"), HttpStatusCode.NotFound);
+        await Attendre(c.Chef.GetAsync($"{c.Racine}/{voisin.Id}/associations/{association.Id}"), HttpStatusCode.NotFound);
+        await Attendre(c.Chef.GetAsync($"{c.Racine}/{voisin.Id}/modules/{mod.Id}"), HttpStatusCode.NotFound);
+        await Attendre(c.Chef.GetAsync($"{c.Racine}/{voisin.Id}/entites/{e.Id}/attributs"), HttpStatusCode.NotFound);
+        await Attendre(c.Chef.DeleteAsync($"{c.Racine}/{voisin.Id}/entites/{e.Id}"), HttpStatusCode.NotFound);
+        modVoisin.ModeleId.Should().Be(voisin.Id);
+    }
+}
