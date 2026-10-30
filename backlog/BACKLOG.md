@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 09:13 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 09:21 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ _Mis à jour le 2026-10-30 09:13 par scripts/backlog.py — ne pas modifier à l
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
-| P8 | Reporting par niveau hiérarchique | 🔄 EN_COURS | sonnet | 7/8 |
+| P8 | Reporting par niveau hiérarchique | 🟡 A_VALIDER | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
@@ -521,7 +521,7 @@ _Mis à jour le 2026-10-30 09:13 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P8 · Reporting par niveau hiérarchique
-> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
+> **Statut phase** : A_VALIDER · **Modèle conseillé** : sonnet
 
 **Objectif** : tableaux de bord Directeur / Division / Service / Agent avec drill-down et exports. **Livrable** : reporting complet, rapide et étanche.
 
@@ -568,7 +568,7 @@ _Mis à jour le 2026-10-30 09:13 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : le fichier Excel contient les colonnes et le nombre de lignes attendus ; le PDF est lisible (extraction du texte contient le titre du rapport).
 
 ### P8-T08 · Rapports planifiés par e-mail
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P8-T07
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P8-T07
 
 **Explication** : job hebdomadaire / mensuel envoyant à chaque chef le rapport de son périmètre ; envoi SMTP via `Infrastructure/` (en développement : dépôt dans un dossier de fichiers `.eml`).
 **Test de validation** : test : exécution du job en développement → un `.eml` par chef, contenant uniquement les projets de son périmètre.
