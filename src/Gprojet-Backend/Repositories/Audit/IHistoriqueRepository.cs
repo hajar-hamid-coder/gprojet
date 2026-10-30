@@ -10,4 +10,10 @@ public interface IHistoriqueRepository
 
     /// <summary>Les <paramref name="limite"/> dernières lignes du projet (cible « projet »), de la plus récente à la plus ancienne. Le contrôle de périmètre incombe à l'appelant.</summary>
     Task<IReadOnlyList<Lu>> ListerProjetAsync(Guid projetId, int limite, CancellationToken ct = default);
+
+    /// <summary>Lignes de l'élément (type_cible = nom de table), de la plus ancienne à la plus récente. Le contrôle de périmètre incombe à l'appelant.</summary>
+    Task<IReadOnlyList<Lu>> ListerCibleAsync(string typeCible, Guid cibleId, CancellationToken ct = default);
+
+    /// <summary>Recalcule la chaîne d'empreintes en flux et renvoie la première rupture éventuelle.</summary>
+    Task<ResultatVerificationChaine> VerifierChaineAsync(CancellationToken ct = default);
 }

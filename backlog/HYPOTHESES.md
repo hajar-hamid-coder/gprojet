@@ -1124,3 +1124,17 @@
 **Hypothèse retenue par défaut** : abonnements non purgés (cible_id sans FK, ligne orpheline inoffensive) ; scripts/comparer-schema.py modifié pour exclure le schéma quartz (315 écarts préexistants depuis P5-T10, tables absentes de 01-schema.sql) afin d'obtenir 0 écart ; alternative : ajouter les tables quartz à 01-schema.sql
 **Impact si l'hypothèse est fausse** : à valider par l'utilisateur ; 03-tests-integrite.sql ne couvre pas le schéma commun
 **Réponse utilisateur** : _en attente_
+
+### H-161 · P9-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 13:01
+**Question** : Politique de l'endpoint de vérification de chaîne ?
+**Hypothèse retenue par défaut** : politique existante Administration (Directeur ou ResponsableEntite, seule politique d'administration du projet), donc un chef de service peut lancer la vérification ; la réponse ne contient que ids, positions et empreintes ; PolitiqueEstDirecteur si réservé aux Directeurs
+**Impact si l'hypothèse est fausse** : changer la politique du contrôleur
+**Réponse utilisateur** : _en attente_
+
+### H-162 · P9-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 13:01
+**Question** : Limites de la frise et de la chaîne ?
+**Hypothèse retenue par défaut** : frise d'un ticket modifié 3 fois = 4 entrées (1 création + 3 modifications), sans pagination ; suppression de la toute dernière ligne non détectable par la chaîne seule (ancrage de la dernière empreinte hors base à prévoir) ; champs sensibles masqués par liste de refus (garde défensive) ; front non livré (panneau de frise à faire sur les pages projet/phase/tâche/ticket)
+**Impact si l'hypothèse est fausse** : ancrage externe, pagination, front de suivi
+**Réponse utilisateur** : _en attente_

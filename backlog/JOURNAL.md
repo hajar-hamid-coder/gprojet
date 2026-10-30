@@ -716,3 +716,11 @@
 - **2026-10-30 12:52** — Hypothèse H-160 créée pour P9-T04 (bloquante : non).
 - **2026-10-30 12:52** — NOTE P9-T04 — exécuteur OK (essai 1) : comparer-schema 0 écart (après exclusion de quartz), ciblé 113/113 ; front bouton laissé en suivi (H)
 - **2026-10-30 12:56** — NOTE P9-T04 — vérificateur OK (essai 1)
+- **2026-10-30 12:56** — NOTE P9-T04 — commit 67fefe3
+- **2026-10-30 12:56** — P9-T04 EN_COURS → A_VALIDER — preuve : python scripts/comparer-schema.py → 0 écart (982 colonnes, 807 contraintes, 205 index, 64 tables ; --auto-test détecte 3/3 altérations) ; dotnet test Abonnements|Architecture|Documentation|ModeleEf|Entites|NotificationsApi|Commentaires|TicketsApi → 106/106 (abonné notifié, acteur et non-abonné exclus, pas de doublon, vrai projet hors périmètre → 404); vérificateur OK; commit 67fefe3
+- **2026-10-30 12:56** — P9-T05 NON_FAIT → EN_COURS
+- **2026-10-30 12:56** — NOTE P9-T05 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 13:01** — Hypothèse H-161 créée pour P9-T05 (bloquante : non).
+- **2026-10-30 13:01** — Hypothèse H-162 créée pour P9-T05 (bloquante : non).
+- **2026-10-30 13:01** — NOTE P9-T05 — exécuteur OK (essai 1) : HistoriqueApiTests|AuditInterceptorTests|Architecture 37/37
+- **2026-10-30 13:03** — NOTE P9-T05 — vérificateur OK (essai 1)
