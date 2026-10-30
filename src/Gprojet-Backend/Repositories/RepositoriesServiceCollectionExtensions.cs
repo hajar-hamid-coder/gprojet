@@ -38,6 +38,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IReportingRepository, ReportingRepository>();
         services.AddScoped<IParametreRepository, ParametreRepository>();
         services.AddScoped<ICommentaireRepository, CommentaireRepository>();
+        services.AddScoped<IPieceJointeRepository, PieceJointeRepository>();
         services.AddScoped<ITypeProjetRepository, TypeProjetRepository>();
         services.AddScoped<IProjetRepository, ProjetRepository>();
         services.AddScoped<IWorkflowRepository, WorkflowRepository>();

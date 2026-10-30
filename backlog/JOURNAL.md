@@ -690,3 +690,11 @@
 - **2026-10-30 09:33** — NOTE P9-T01 — exécuteur OK (essai 1) : CommentairesApiTests 3/3, Architecture+Unitaires+Documentation 205/205
 - **2026-10-30 09:34** — NOTE P9-T01 — vérificateur OK avec écart (essai 1) : test ticket hors périmètre sur id inexistant → renvoi essai 2 pour un vrai ticket d'un autre périmètre + casse de TypeCible
 - **2026-10-30 09:35** — NOTE P9-T01 — exécuteur OK (essai 2) : vrai ticket/tâche/phase hors périmètre → 404, casse type_cible PHASE/TACHE/TICKET ; rejoué par l'orchestrateur 36/36 ; vérificateur OK (code inchangé depuis essai 1)
+- **2026-10-30 09:35** — NOTE P9-T01 — commit 72932f0
+- **2026-10-30 09:35** — P9-T01 EN_COURS → A_VALIDER — preuve : dotnet test CommentairesApiTests|ModeleEf|Architecture|Documentation → 36/36 (ticket, tâche et phase réels d'un autre périmètre → 404 ; fil de 3 niveaux dans l'ordre racine1, réponse, réponse à la réponse, racine2 ; une mention d'un membre = 1 événement, non-membre 0); vérificateur OK; commit 72932f0
+- **2026-10-30 09:35** — P9-T02 NON_FAIT → EN_COURS
+- **2026-10-30 09:35** — NOTE P9-T02 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 09:42** — Hypothèse H-153 créée pour P9-T02 (bloquante : non).
+- **2026-10-30 09:42** — Hypothèse H-154 créée pour P9-T02 (bloquante : non).
+- **2026-10-30 09:42** — NOTE P9-T02 — exécuteur OK (essai 1) : PiecesJointes|Architecture|CommentairesApi 34/34
+- **2026-10-30 09:43** — NOTE P9-T02 — vérificateur OK (essai 1)

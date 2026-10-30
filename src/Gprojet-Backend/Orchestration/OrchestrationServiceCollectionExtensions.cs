@@ -103,6 +103,8 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisieCommentaireDto>, SaisieCommentaireDtoValidator>();
         services.AddSingleton<IValidator<ModifierCommentaireDto>, ModifierCommentaireDtoValidator>();
         services.AddScoped<CommentaireOrchestrator>();
+        services.AddSingleton<IValidator<TeleversementPieceJointeDto>, TeleversementPieceJointeDtoValidator>();
+        services.AddScoped<PieceJointeOrchestrator>();
         return services;
     }
 }

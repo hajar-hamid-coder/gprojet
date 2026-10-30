@@ -4,6 +4,7 @@ using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Infrastructure.Authentification;
 using Gprojet.Backend.Infrastructure.Courriel;
 using Gprojet.Backend.Infrastructure.Evenements;
+using Gprojet.Backend.Infrastructure.Stockage;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 
@@ -18,6 +19,9 @@ public static class InfrastructureServiceCollectionExtensions
     {
         services.AddSingleton<IEnvoiCourriel, EnvoiCourriel>();
         services.AddSingleton<IHorloge, HorlogeSysteme>();
+        services.AddOptions<PiecesJointesOptions>().BindConfiguration("PiecesJointes");
+        services.AddSingleton<IStockageFichiers, StockageDisque>();
+        services.AddSingleton<IAnalyseurFichier, AnalyseurAucunControle>(); // H-008 : ClamAV remplace cette implémentation neutre
         services.AddScoped<ContexteRequete>();
         services.AddHttpContextAccessor();
         services.AddScoped<ICurrentUser, UtilisateurCourant>();

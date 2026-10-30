@@ -1068,3 +1068,17 @@
 **Hypothèse retenue par défaut** : seul l'auteur modifie ou supprime (403) ; suppression logique en cascade des réponses ; dernier écrit gagne (pas de Version) ; Profondeur = 0 dans les réponses POST/PUT, calculée seulement au GET ; hors périmètre ou absent = 404 indistinguable
 **Impact si l'hypothèse est fausse** : ajouter modération ou jeton de concurrence
 **Réponse utilisateur** : _en attente_
+
+### H-153 · P9-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 09:42
+**Question** : Droits de suppression et conservation des fichiers ?
+**Hypothèse retenue par défaut** : seul l'auteur du téléversement supprime (403 pour un autre) ; suppression logique, le fichier reste sur disque (pas de purge ni de balayage d'orphelins si la transaction échoue après écriture)
+**Impact si l'hypothèse est fausse** : ajouter l'accès du chef de projet ou une purge différée
+**Réponse utilisateur** : _en attente_
+
+### H-154 · P9-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 09:42
+**Question** : Extensions, taille et contrôle du contenu ?
+**Hypothèse retenue par défaut** : liste blanche par défaut pdf, doc(x), xls(x), ppt(x), odt, ods, txt, csv, png, jpg, jpeg, gif, zip, md ; 25 Mo ; section PiecesJointes (PiecesJointes__*), dossier par défaut LocalApplicationData/Gprojet/pieces-jointes hors wwwroot ; type MIME déduit de l'extension ; extension seule contrôlée (pas de magic bytes) ; seule la première partie fichier est lue ; IAnalyseurFichier neutre par défaut (H-008, risque en production sans antivirus)
+**Impact si l'hypothèse est fausse** : changer la configuration ou brancher ClamAV
+**Réponse utilisateur** : _en attente_
