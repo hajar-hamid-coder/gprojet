@@ -446,7 +446,16 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         {
             var r = await client.GetAsync(Url(cle[4..], sien, new Dictionary<string, Guid>()));
             r.StatusCode.Should().Be(HttpStatusCode.OK, $"{profil} {cle}");
-            var elements = (await r.Content.ReadFromJsonAsync<JsonElement>()).EnumerateArray().ToList();
+            var corps = await r.Content.ReadFromJsonAsync<JsonElement>();
+            if (corps.ValueKind == JsonValueKind.Object)
+            {
+                // Corps objet (SyntheseTempsDto) : pas de projetId, les lignes phases/taches portent un id.
+                var lignes = corps.GetProperty("phases").EnumerateArray().Concat(corps.GetProperty("taches").EnumerateArray()).Select(l => l.GetProperty("id").GetGuid());
+                lignes.Should().NotIntersectWith(deP, $"{profil} {cle}");
+                continue;
+            }
+
+            var elements = corps.EnumerateArray().ToList();
             elements.Where(e => e.GetProperty("projetId").GetGuid() != sien).Should().BeEmpty($"{profil} {cle}");
             // L'historique est identifié par un bigint : seuls les ids Guid sont comparés aux sous-ressources de P.
             elements.Select(e => e.GetProperty("id")).Where(i => i.ValueKind == JsonValueKind.String).Select(i => i.GetGuid()).Should().NotIntersectWith(deP, $"{profil} {cle}");
