@@ -737,4 +737,12 @@
   <data name="RpColRisque" xml:space="preserve"><value>Risk</value></data>
   <data name="RpColCriticite" xml:space="preserve"><value>Severity</value></data>
   <data name="RpColResponsable" xml:space="preserve"><value>Owner</value></data>
+  <data name="RpDivTitre" xml:space="preserve"><value>Division dashboard</value></data>
+  <data name="RpDivSousTitre" xml:space="preserve"><value>Summary of all the projects of your division</value></data>
+  <data name="RpDivInterdit" xml:space="preserve"><value>This dashboard is reserved for the Division head.</value></data>
+  <data name="RpServices" xml:space="preserve"><value>Services comparison and workload</value></data>
+  <data name="RpServicesGraphique" xml:space="preserve"><value>Workload per service in man-days: estimated, spent and remaining</value></data>
+  <data name="RpServicesVide" xml:space="preserve"><value>No service with projects.</value></data>
+  <data name="RpService" xml:space="preserve"><value>Service</value></data>
+  <data name="NavTableauDivision" xml:space="preserve"><value>Division dashboard</value></data>
 </root>

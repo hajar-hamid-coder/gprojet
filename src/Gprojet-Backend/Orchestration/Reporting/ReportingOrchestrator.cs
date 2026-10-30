@@ -10,4 +10,7 @@ public sealed class ReportingOrchestrator(IReportingService service, IPerimetreC
 {
     public async Task<TableauDeBordDirecteurDto> TableauDeBordDirecteurAsync(CancellationToken ct = default) =>
         TableauDeBordMapper.VersDto(await service.TableauDeBordDirecteurAsync(await perimetre.ObtenirAsync(ct), ct));
+
+    public async Task<TableauDeBordDirecteurDto> TableauDeBordDivisionAsync(CancellationToken ct = default) =>
+        TableauDeBordMapper.VersDto(await service.TableauDeBordDivisionAsync(await perimetre.ObtenirAsync(ct), ct));
 }

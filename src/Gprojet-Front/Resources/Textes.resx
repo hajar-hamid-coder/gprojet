@@ -737,4 +737,12 @@
   <data name="RpColRisque" xml:space="preserve"><value>Risque</value></data>
   <data name="RpColCriticite" xml:space="preserve"><value>Criticité</value></data>
   <data name="RpColResponsable" xml:space="preserve"><value>Responsable</value></data>
+  <data name="RpDivTitre" xml:space="preserve"><value>Tableau de bord de la division</value></data>
+  <data name="RpDivSousTitre" xml:space="preserve"><value>Synthèse de tous les projets de votre division</value></data>
+  <data name="RpDivInterdit" xml:space="preserve"><value>Ce tableau de bord est réservé au Chef de division.</value></data>
+  <data name="RpServices" xml:space="preserve"><value>Comparatif et charge des services</value></data>
+  <data name="RpServicesGraphique" xml:space="preserve"><value>Charges par service en jours-homme : estimé, consommé et reste à faire</value></data>
+  <data name="RpServicesVide" xml:space="preserve"><value>Aucun service avec des projets.</value></data>
+  <data name="RpService" xml:space="preserve"><value>Service</value></data>
+  <data name="NavTableauDivision" xml:space="preserve"><value>Tableau de la division</value></data>
 </root>

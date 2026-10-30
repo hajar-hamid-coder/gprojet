@@ -66,6 +66,9 @@ public static class RolesApplication
     /// <summary>Politique : vue consolidée de la direction.</summary>
     public const string PolitiquePortefeuilleDirection = "PortefeuilleDirection";
 
+    /// <summary>Politique : tableau de bord du chef de division.</summary>
+    public const string PolitiqueTableauDivision = "TableauDivision";
+
     /// <summary>Politique : administration de l'organisation (les chefs).</summary>
     public const string PolitiqueAdministration = "Administration";
 }

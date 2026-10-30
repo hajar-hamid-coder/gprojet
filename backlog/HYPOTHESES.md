@@ -949,3 +949,17 @@
 **Hypothèse retenue par défaut** : conversion heures → jours-homme dans le mapper (heures_par_jour) ; cumul des retards sans les dépassements de charge ; route /portefeuille (entrée de menu existante)
 **Impact si l'hypothèse est fausse** : modifier mapper ou route
 **Réponse utilisateur** : _en attente_
+
+### H-136 · P8-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:41
+**Question** : Projets à affecter et charge par service du chef de division ?
+**Hypothèse retenue par défaut** : affectations en attente de réponse dans son périmètre (widget Projets non affectés) ; comparatif des services en j-h (estimé, consommé, reste, écart) avec graphique ; widget comparatif garde l'id technique 'divisions'
+**Impact si l'hypothèse est fausse** : ajouter un widget ou une requête dédiée
+**Réponse utilisateur** : _en attente_
+
+### H-137 · P8-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-10-30 08:41
+**Question** : Un Directeur peut-il consulter le tableau de division ?
+**Hypothèse retenue par défaut** : non, politique réservée à CHEF_DIVISION (le Directeur a son tableau) ; traductions ar/en des 8 clés à relire
+**Impact si l'hypothèse est fausse** : ajouter le rôle Directeur et choisir la division
+**Réponse utilisateur** : _en attente_

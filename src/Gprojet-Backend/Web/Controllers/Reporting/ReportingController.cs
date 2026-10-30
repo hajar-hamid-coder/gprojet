@@ -15,4 +15,10 @@ public sealed class ReportingController(ReportingOrchestrator orchestrateur) : C
     [Authorize(Policy = RolesApplication.PolitiquePortefeuilleDirection)]
     public async Task<ActionResult<TableauDeBordDirecteurDto>> TableauDeBordDirecteur(CancellationToken ct) =>
         Ok(await orchestrateur.TableauDeBordDirecteurAsync(ct));
+
+    /// <summary>Même forme que le tableau du Directeur ; la liste « Divisions » porte les services de la division.</summary>
+    [HttpGet("division")]
+    [Authorize(Policy = RolesApplication.PolitiqueTableauDivision)]
+    public async Task<ActionResult<TableauDeBordDirecteurDto>> TableauDeBordDivision(CancellationToken ct) =>
+        Ok(await orchestrateur.TableauDeBordDivisionAsync(ct));
 }

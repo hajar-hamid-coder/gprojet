@@ -627,3 +627,11 @@
 - **2026-10-30 08:38** — Hypothèse H-135 créée pour P8-T02 (bloquante : non).
 - **2026-10-30 08:38** — NOTE P8-T02 — exécuteur OK (essai 1) : front 182/182, back ciblé 29/29
 - **2026-10-30 08:39** — NOTE P8-T02 — vérificateur OK (essai 1)
+- **2026-10-30 08:39** — NOTE P8-T02 — commit ab1cd4c
+- **2026-10-30 08:39** — P8-T02 EN_COURS → A_VALIDER — preuve : dotnet test → front 182/182 (ReportingDirecteurTests 6 : valeurs = DTO, états vide/chargement/erreur des 8 widgets, 403 sans widget), back Architecture+TableauDeBordDirecteur 29/29; vérificateur OK; commit ab1cd4c
+- **2026-10-30 08:39** — P8-T03 NON_FAIT → EN_COURS
+- **2026-10-30 08:39** — NOTE P8-T03 — délégué à executeur-sonnet (essai 1)
+- **2026-10-30 08:41** — Hypothèse H-136 créée pour P8-T03 (bloquante : non).
+- **2026-10-30 08:41** — Hypothèse H-137 créée pour P8-T03 (bloquante : non).
+- **2026-10-30 08:41** — NOTE P8-T03 — exécuteur OK (essai 1) : front 186/186, back ciblé 30/30
+- **2026-10-30 08:42** — NOTE P8-T03 — vérificateur OK (essai 1)

@@ -9,6 +9,7 @@ public static class Politiques
     public static void Enregistrer(AuthorizationOptions options)
     {
         options.AddPolicy(RolesApplication.PolitiquePortefeuilleDirection, p => p.RequireRole(RolesApplication.Directeur));
+        options.AddPolicy(RolesApplication.PolitiqueTableauDivision, p => p.RequireRole(RolesApplication.ChefDivision));
         options.AddPolicy(RolesApplication.PolitiqueAdministration,
             p => p.RequireRole(RolesApplication.Directeur, RolesApplication.ResponsableEntite));
         options.AddPolicy(RolesApplication.PolitiquePeutAffecter,

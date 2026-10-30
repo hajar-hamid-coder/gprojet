@@ -1,0 +1,12 @@
+@page "/division/tableau"
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Front.Components
+@using Gprojet.Front.Services
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Policy = RolesApplication.PolitiqueTableauDivision)]
+@inject ReportingService Reporting
+@inject IStringLocalizer<Textes> T
+
+<TableauDeBordReporting Titre="@T["RpDivTitre"]" SousTitre="@T["RpDivSousTitre"]" Interdit="@T["RpDivInterdit"]"
+                        Libelles="@(new(T["RpServices"], T["RpServicesGraphique"], T["RpServicesVide"], T["RpService"]))"
+                        Charger="() => Reporting.ObtenirTableauDivisionAsync()" />

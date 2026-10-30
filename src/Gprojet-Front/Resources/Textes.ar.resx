@@ -737,4 +737,12 @@
   <data name="RpColRisque" xml:space="preserve"><value>الخطر</value></data>
   <data name="RpColCriticite" xml:space="preserve"><value>الحدة</value></data>
   <data name="RpColResponsable" xml:space="preserve"><value>المسؤول</value></data>
+  <data name="RpDivTitre" xml:space="preserve"><value>لوحة قيادة القسم</value></data>
+  <data name="RpDivSousTitre" xml:space="preserve"><value>ملخص جميع مشاريع قسمك</value></data>
+  <data name="RpDivInterdit" xml:space="preserve"><value>لوحة القيادة هذه مخصصة لرئيس القسم.</value></data>
+  <data name="RpServices" xml:space="preserve"><value>مقارنة المصالح وعبء عملها</value></data>
+  <data name="RpServicesGraphique" xml:space="preserve"><value>عبء العمل لكل مصلحة بالأيام-رجل: المقدّر والمستهلك والمتبقي</value></data>
+  <data name="RpServicesVide" xml:space="preserve"><value>لا توجد مصلحة بها مشاريع.</value></data>
+  <data name="RpService" xml:space="preserve"><value>المصلحة</value></data>
+  <data name="NavTableauDivision" xml:space="preserve"><value>لوحة قيادة القسم</value></data>
 </root>

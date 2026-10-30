@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 08:29 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 08:39 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ _Mis à jour le 2026-10-30 08:29 par scripts/backlog.py — ne pas modifier à l
 | P5 | Projets et affectation en cascade | ✅ VALIDEE | opus | 10/10 |
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
-| P8 | Reporting par niveau hiérarchique | 🔄 EN_COURS | sonnet | 1/8 |
+| P8 | Reporting par niveau hiérarchique | 🔄 EN_COURS | sonnet | 2/8 |
 | P9 | Collaboration et services transverses | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
@@ -532,13 +532,13 @@ _Mis à jour le 2026-10-30 08:29 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests chiffrés sur un jeu de données dédié (valeurs attendues écrites dans le test) ; un chef de division ne reçoit aucune ligne d'une autre division ; chaque requête < 300 ms sur ce jeu (mesure dans le test).
 
 ### P8-T02 · Tableau de bord Directeur
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P8-T01
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P8-T01
 
 **Explication** : indicateurs de synthèse, comparatif des divisions (graphiques), projets non affectés, retards, validations en attente, jalons, risques ; cartes `.stat-card`, graphiques Chart.js aux couleurs de la charte, ergonomie via ui-ux-pro-max.
 **Test de validation** : tests bUnit : chaque widget gère les états vide / chargement / erreur ; les valeurs affichées correspondent au DTO fourni.
 
 ### P8-T03 · Tableau de bord Chef de division
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P8-T01
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P8-T01
 
 **Explication** : mêmes indicateurs sur la division, comparatif des services, projets à affecter, charge par service.
 **Test de validation** : tests bUnit analogues à P8-T02.

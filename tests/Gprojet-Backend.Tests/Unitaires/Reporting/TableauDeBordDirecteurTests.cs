@@ -51,4 +51,16 @@ public sealed class TableauDeBordDirecteurTests
 
         await act.Should().ThrowAsync<AccesRefuseException>();
     }
+
+    [Fact]
+    public async Task Le_tableau_de_division_est_reserve_au_chef_de_division()
+    {
+        var service = new ReportingService(null!, null!, null!);
+
+        foreach (var role in new[] { RoleHierarchique.Directeur, RoleHierarchique.ChefService, RoleHierarchique.Agent })
+        {
+            var act = () => service.TableauDeBordDivisionAsync(new Perimetre(Guid.NewGuid(), role, ["a"], J));
+            await act.Should().ThrowAsync<AccesRefuseException>();
+        }
+    }
 }

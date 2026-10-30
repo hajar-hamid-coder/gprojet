@@ -8,14 +8,21 @@ namespace Gprojet.Backend.Services.Reporting;
 /// <summary>Assemble les requêtes de lecture du reporting (H-131) ; le filtrage par périmètre est fait par le repository.</summary>
 public sealed class ReportingService(IReportingRepository reporting, IEntiteOrganisationnelleRepository entites, ICalendrierRepository calendrier) : IReportingService
 {
-    public async Task<TableauDeBordDirecteur> TableauDeBordDirecteurAsync(Perimetre perimetre, CancellationToken ct = default)
+    public Task<TableauDeBordDirecteur> TableauDeBordDirecteurAsync(Perimetre perimetre, CancellationToken ct = default) =>
+        AssemblerAsync(perimetre, RoleHierarchique.Directeur, "Le tableau de bord du Directeur est réservé au Directeur.", ct);
+
+    public Task<TableauDeBordDirecteur> TableauDeBordDivisionAsync(Perimetre perimetre, CancellationToken ct = default) =>
+        AssemblerAsync(perimetre, RoleHierarchique.ChefDivision, "Le tableau de bord de la division est réservé au Chef de division.", ct);
+
+    // Un chef ne voit que l'entité qu'il dirige : le comparatif porte sur ses sous-entités directes (divisions ou services).
+    private async Task<TableauDeBordDirecteur> AssemblerAsync(Perimetre perimetre, RoleHierarchique role, string refus, CancellationToken ct)
     {
-        if (perimetre.Role != RoleHierarchique.Directeur)
+        if (perimetre.Role != role)
         {
-            throw new AccesRefuseException("Le tableau de bord du Directeur est réservé au Directeur.");
+            throw new AccesRefuseException(refus);
         }
 
-        var direction = await entites.ObtenirDirigeeAsync(perimetre.AgentId, ct) ?? throw new AccesRefuseException("Aucune direction dirigée.");
+        var direction = await entites.ObtenirDirigeeAsync(perimetre.AgentId, ct) ?? throw new AccesRefuseException("Aucune entité dirigée.");
         // Requêtes en série : un DbContext n'est pas thread-safe.
         return new TableauDeBordDirecteur(
             perimetre.Date,
