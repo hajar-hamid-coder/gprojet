@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 12:56 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 13:03 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ _Mis à jour le 2026-10-30 12:56 par scripts/backlog.py — ne pas modifier à l
 | P6 | Planification et ordonnancement | ✅ VALIDEE | opus | 12/12 |
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
-| P9 | Collaboration et services transverses | 🔄 EN_COURS | sonnet | 4/5 |
+| P9 | Collaboration et services transverses | 🟡 A_VALIDER | sonnet | 5/5 |
 | P10 | Modélisation et diagrammes | ⬜ NON_DEMARREE | opus | 0/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -576,7 +576,7 @@ _Mis à jour le 2026-10-30 12:56 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P9 · Collaboration et services transverses
-> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
+> **Statut phase** : A_VALIDER · **Modèle conseillé** : sonnet
 
 **Objectif** : commentaires, pièces jointes, notifications temps réel, historique consultable. **Livrable** : collaboration sur tout élément.
 
@@ -605,7 +605,7 @@ _Mis à jour le 2026-10-30 12:56 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : `python scripts/comparer-schema.py` toujours à 0 écart après mise à jour de `database/01-schema.sql` ; un abonné reçoit la notification d'un changement de statut.
 
 ### P9-T05 · Historique et vérification d'intégrité
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : —
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : —
 
 **Explication** : frise d'historique par élément (qui, quoi, quand, avant / après), endpoint d'administration qui vérifie la chaîne d'empreintes et signale la première rupture.
 **Test de validation** : tests : la frise d'un ticket modifié 3 fois contient 3 entrées ; une altération SQL directe est détectée à la bonne ligne.
