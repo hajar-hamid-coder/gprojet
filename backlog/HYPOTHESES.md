@@ -1285,3 +1285,24 @@
 **Hypothèse retenue par défaut** : POST .../diagrammes/{d}/liens crée l'association et ses 2 pattes en une transaction via IAssociationService (règles T01 réutilisées), puis la place ; nouvelle entité depuis l'éditeur = 2 appels (création T01 puis placement), l'entité reste créée si le placement échoue ; formulaire rapide d'attribut sans DECIMAL ni ENUM ; un élément placé dont l'entité/association est supprimée est ignoré par le front mais non purgé par le backend (element_id polymorphe sans FK) ; routes des diagrammes hors énumération de l'anti-fuite
 **Impact si l'hypothèse est fausse** : purge des placements orphelins ; ajouter les routes à l'anti-fuite
 **Réponse utilisateur** : _en attente_
+
+### H-184 · P10-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-02 15:32
+**Question** : PlantUML et BPMN : quel rendu sans serveur ni filigrane ?
+**Hypothèse retenue par défaut** : PlantUML sans aperçu (pas de serveur Java ni service externe), texte conservé avec message clair ; BPMN édité en texte (flux Mermaid flowchart ou XML en texte sans aperçu), bpmn-js non embarqué donc pas de filigrane (suite de H-010)
+**Impact si l'hypothèse est fausse** : service de rendu PlantUML interne ou bpmn-js (MIT avec filigrane bpmn.io) dans une tâche dédiée
+**Réponse utilisateur** : _en attente_
+
+### H-185 · P10-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-02 15:32
+**Question** : Stockage du langage et des liens, exigences, taille ?
+**Hypothèse retenue par défaut** : le schéma n'a ni colonne de langage ni table de liens : source_texte porte le texte et contenu (jsonb) porte {langage (Mermaid par défaut, PlantUml, Xml), liens[{type,id}]} sans clé étrangère ; liens vers tickets limités au même projet que le modèle (même 422 si inexistant ou d'un autre projet : existence non révélée) ; liens vers exigences refusés en 422 tant que le module Exigences n'existe pas ; texte max 50 000 caractères (400), 50 liens max ; MCD/classes sans texte ni lien (400) ; changement de famille par PUT 422 ; placement d'entités sur un diagramme documentaire 422 ; tous les types sauf MLD acceptés
+**Impact si l'hypothèse est fausse** : table de liaison avec intégrité référentielle (schéma, MLD, migration) ; brancher les exigences ; élargir les tickets au périmètre de l'acteur
+**Réponse utilisateur** : _en attente_
+
+### H-186 · P10-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-02 15:32
+**Question** : Mermaid : version, poids et sécurité ?
+**Hypothèse retenue par défaut** : mermaid 11.12.0 épinglé (MIT, npm pack, SHA-256 07e37dfa97b337ccc85365d57eddf99b9706f09db3b59b260d0333b23b343c4b consigné dans le README et vérifié par une garde de test), bundle de 2,7 Mo chargé à la demande à l'ouverture d'un diagramme Mermaid ; securityLevel strict, parse puis render en série, dernier rendu valide conservé en cas d'erreur, anti-rebond 400 ms ; rendu réel non vérifié en navigateur
+**Impact si l'hypothèse est fausse** : mise à jour de version ; poids à la première ouverture
+**Réponse utilisateur** : _en attente_

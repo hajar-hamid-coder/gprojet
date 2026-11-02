@@ -103,6 +103,10 @@ else
                                 <InputSelect id="md-diag-type" class="form-input" @bind-Value="_nouveauDiagramme.Type">
                                     <option value="@TypeDiagrammeDto.Mcd">@T["MdTypeMcd"]</option>
                                     <option value="@TypeDiagrammeDto.Classes">@T["MdTypeClasses"]</option>
+                                    @foreach (var type in TypesDocumentaires)
+                                    {
+                                        <option value="@type">@T["MdType" + type]</option>
+                                    }
                                 </InputSelect>
                             </div>
                             <div class="form-group">
@@ -132,7 +136,15 @@ else
             else
             {
                 <div class="onglet-panneau">
-                    <EditeurDiagramme ProjetId="ProjetId" ModeleId="_modele.Id" DiagrammeId="_diagramme.Id" PeutEcrire="_projet.PeutEcrireSuivi" StatutModele="_modele.Statut" />
+                    @if (FormulaireDiagramme.EstDocumentaire(_diagramme.Type))
+                    {
+                        <EditeurDiagrammeTexte ProjetId="ProjetId" ModeleId="_modele.Id" DiagrammeId="_diagramme.Id" PeutEcrire="_projet.PeutEcrireSuivi" StatutModele="_modele.Statut"
+                                               OnEnregistre="RafraichirDiagrammesAsync" OnSupprime="SurDiagrammeSupprimeAsync" />
+                    }
+                    else
+                    {
+                        <EditeurDiagramme ProjetId="ProjetId" ModeleId="_modele.Id" DiagrammeId="_diagramme.Id" PeutEcrire="_projet.PeutEcrireSuivi" StatutModele="_modele.Statut" />
+                    }
                 </div>
             }
         </section>
@@ -151,6 +163,10 @@ else
     private DiagrammeDto? _diagramme;
     private FormulaireModele _nouveauModele = new();
     private FormulaireDiagramme _nouveauDiagramme = new();
+
+    private static readonly TypeDiagrammeDto[] TypesDocumentaires =
+        [TypeDiagrammeDto.Sequence, TypeDiagrammeDto.CasUtilisation, TypeDiagrammeDto.Activite, TypeDiagrammeDto.Etats,
+         TypeDiagrammeDto.Composants, TypeDiagrammeDto.Deploiement, TypeDiagrammeDto.C4, TypeDiagrammeDto.Bpmn];
 
     [Parameter] public Guid ProjetId { get; set; }
 
@@ -193,6 +209,30 @@ else
     }
 
     private void ChoisirDiagramme(ChangeEventArgs e) => _diagramme = _diagrammes.FirstOrDefault(d => d.Id.ToString() == e.Value?.ToString()) ?? _diagramme;
+
+    private async Task RafraichirDiagrammesAsync()
+    {
+        try
+        {
+            await SelectionnerModeleAsync(_modele, _diagramme?.Id);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private async Task SurDiagrammeSupprimeAsync()
+    {
+        try
+        {
+            await SelectionnerModeleAsync(_modele, null);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
 
     private async Task CreerModeleAsync()
     {

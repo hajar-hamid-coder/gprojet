@@ -51,7 +51,19 @@ public static partial class ModelisationMapper
 
     [MapProperty(nameof(Diagramme.VersionLigne), nameof(DiagrammeDto.Version))]
     [MapProperty(nameof(Diagramme.ElementDiagrammes), nameof(DiagrammeDto.Elements))]
+    [MapPropertyFromSource(nameof(DiagrammeDto.Langage), Use = nameof(LangageDe))]
+    [MapPropertyFromSource(nameof(DiagrammeDto.Liens), Use = nameof(LiensDe))]
     public static partial DiagrammeDto VersDto(Diagramme diagramme);
+
+    private static LangageDiagrammeDto? LangageDe(Diagramme d) =>
+        d.Contenu is null ? null : VersDto(ContenuDiagramme.Lire(d.Contenu).Langage);
+
+    private static IReadOnlyList<CibleLienDiagrammeDto> LiensDe(Diagramme d) =>
+        [.. ContenuDiagramme.Lire(d.Contenu).Liens.Select(VersDto)];
+
+    private static partial LangageDiagrammeDto VersDto(LangageDiagramme langage);
+
+    private static partial CibleLienDiagrammeDto VersDto(CibleLienDiagramme lien);
 
     [MapProperty(nameof(ElementDiagramme.VersionLigne), nameof(ElementDiagrammeDto.Version))]
     public static partial ElementDiagrammeDto VersDto(ElementDiagramme element);

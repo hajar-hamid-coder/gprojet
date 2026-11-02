@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using FluentAssertions;
 using Gprojet.Backend.Contracts.Modelisation;
+using Gprojet.Backend.Contracts.Planification;
 using Gprojet.Backend.Contracts.Projets;
 using Gprojet.Backend.Infrastructure.Authentification;
 using Microsoft.AspNetCore.Hosting;
@@ -87,7 +88,7 @@ public sealed class DiagrammesApiTests(PgTestFixture pg) : IAsyncLifetime
     }
 
     /// <summary>Projet P (S1), modèle avec un module et deux entités ; <see cref="Url"/> = racine des diagrammes du modèle.</summary>
-    private sealed record Ctx(HttpClient Chef, HttpClient Observateur, string Racine, ModeleDto Modele, EntiteDto Client, EntiteDto Facture)
+    private sealed record Ctx(Guid Projet, HttpClient Chef, HttpClient Observateur, string Racine, ModeleDto Modele, EntiteDto Client, EntiteDto Facture)
     {
         public string Url => $"{Racine}/{Modele.Id}/diagrammes";
     }
@@ -104,7 +105,7 @@ public sealed class DiagrammesApiTests(PgTestFixture pg) : IAsyncLifetime
         var mod = await CreerAsync<ModuleDto>(chef, $"{racine}/{m.Id}/modules", new SaisieModuleDto("VEN", "Ventes", "ventes", "Acme.Domaine.Ventes"));
         var client = await CreerAsync<EntiteDto>(chef, $"{racine}/{m.Id}/entites", new SaisieEntiteDto(mod.Id, "Client", "client", "clients"));
         var facture = await CreerAsync<EntiteDto>(chef, $"{racine}/{m.Id}/entites", new SaisieEntiteDto(mod.Id, "Facture", "facture", "factures"));
-        return new Ctx(chef, Client(f, "a2"), racine, m, client, facture);
+        return new Ctx(p, chef, Client(f, "a2"), racine, m, client, facture);
     }
 
     private async Task Affecter(WebApplicationFactory<Program> f, string acteur, Guid p, string cible, string accepteur)
@@ -236,7 +237,7 @@ public sealed class DiagrammesApiTests(PgTestFixture pg) : IAsyncLifetime
         await Attendre(c.Chef.PostAsJsonAsync($"{c.Url}/{mcd.Id}/elements", new SaisieElementDiagrammeDto(TypeElementDiagrammeDto.Association, c.Client.Id, 0, 0)), HttpStatusCode.UnprocessableEntity);
 
         // Types documentaires refusés ici ; renommer ; supprimer le diagramme laisse l'entité.
-        await Attendre(c.Chef.PostAsJsonAsync(c.Url, new SaisieDiagrammeDto(TypeDiagrammeDto.Sequence, "Séquence")), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(c.Url, new SaisieDiagrammeDto(TypeDiagrammeDto.Mld, "MLD")), HttpStatusCode.BadRequest);
         await Attendre(c.Chef.PostAsJsonAsync(c.Url, new SaisieDiagrammeDto(TypeDiagrammeDto.Mcd, "")), HttpStatusCode.BadRequest);
         var r = await c.Chef.PutAsJsonAsync($"{c.Url}/{mcd.Id}", new SaisieDiagrammeDto(TypeDiagrammeDto.Mcd, "Renommé", mcd.Version));
         r.StatusCode.Should().Be(HttpStatusCode.OK, await r.Content.ReadAsStringAsync());
@@ -305,5 +306,88 @@ public sealed class DiagrammesApiTests(PgTestFixture pg) : IAsyncLifetime
         await Attendre(c.Chef.GetAsync($"/api/projets/{q}/modeles/{mq.Id}/diagrammes/{dq.Id}"), HttpStatusCode.NotFound);
         await Attendre(c.Chef.GetAsync($"{c.Url}/{dq.Id}"), HttpStatusCode.NotFound);
         (await ScalarAsync($"SELECT x::text FROM modelisation.element_diagramme WHERE id = '{element.Id}'")).Should().Be("10.00");
+    }
+
+    /// <summary>Un ticket (phase, tâche, ticket) créé par l'API dans le projet de <paramref name="c"/>.</summary>
+    private async Task<Guid> TicketAsync(Ctx c)
+    {
+        var url = $"/api/projets/{c.Projet}";
+        await Executer($"UPDATE planif.phase SET est_supprime = true WHERE projet_id = '{c.Projet}'");
+        var phase = await CreerAsync<PhaseDto>(c.Chef, $"{url}/phases", new SaisiePhaseDto("Réalisation"));
+        var tache = await CreerAsync<TacheDto>(c.Chef, $"{url}/taches", new SaisieTacheDto("Tâche", phase.Id));
+        var type = Guid.Parse((await ScalarAsync("SELECT id FROM planif.type_ticket WHERE code = 'BUG' AND NOT est_supprime"))!);
+        return (await CreerAsync<TicketDto>(c.Chef, $"{url}/tickets", new SaisieTicketDto("Anomalie", tache.Id, type))).Id;
+    }
+
+    [Fact]
+    public async Task Diagramme_documentaire_crud_texte_borne_et_liens_de_tickets()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var ticket = await TicketAsync(c);
+        var lien = new CibleLienDiagrammeDto(TypeCibleLienDiagrammeDto.Ticket, ticket);
+
+        // Création : texte Mermaid par défaut, lien vers un ticket du projet.
+        var d = await CreerAsync<DiagrammeDto>(c.Chef, c.Url, new SaisieDiagrammeDto(TypeDiagrammeDto.Sequence, "Connexion", SourceTexte: "sequenceDiagram\n A->>B: salut", Liens: [lien]));
+        d.Langage.Should().Be(LangageDiagrammeDto.Mermaid);
+        d.SourceTexte.Should().Contain("sequenceDiagram");
+        d.Liens.Should().ContainSingle().Which.Id.Should().Be(ticket);
+        (await ScalarAsync($"SELECT source_texte FROM modelisation.diagramme WHERE id = '{d.Id}'")).Should().StartWith("sequenceDiagram");
+
+        // Lecture, modification (jeton de version), puis lien retiré.
+        var lu = (await c.Observateur.GetFromJsonAsync<DiagrammeDto>($"{c.Url}/{d.Id}"))!;
+        lu.Liens.Should().ContainSingle();
+        var r = await c.Chef.PutAsJsonAsync($"{c.Url}/{d.Id}", new SaisieDiagrammeDto(TypeDiagrammeDto.Sequence, "Connexion 2", d.Version, "sequenceDiagram\n A->>C: x", LangageDiagrammeDto.PlantUml, []));
+        r.StatusCode.Should().Be(HttpStatusCode.OK, await r.Content.ReadAsStringAsync());
+        var maj = (await r.Content.ReadFromJsonAsync<DiagrammeDto>())!;
+        maj.Langage.Should().Be(LangageDiagrammeDto.PlantUml);
+        maj.Liens.Should().BeEmpty();
+        await Attendre(c.Chef.PutAsJsonAsync($"{c.Url}/{d.Id}", new SaisieDiagrammeDto(TypeDiagrammeDto.Sequence, "Périmé", d.Version)), HttpStatusCode.Conflict);
+
+        // Frontière de confiance : texte trop long (400), MCD avec texte (400), type MCD → documentaire (422), éléments du modèle refusés (422).
+        await Attendre(c.Chef.PostAsJsonAsync(c.Url, new SaisieDiagrammeDto(TypeDiagrammeDto.Activite, "Long", SourceTexte: new string('x', ReglesDiagramme.TailleMaxSource + 1))), HttpStatusCode.BadRequest);
+        await Attendre(c.Chef.PostAsJsonAsync(c.Url, new SaisieDiagrammeDto(TypeDiagrammeDto.Mcd, "MCD texte", SourceTexte: "graph TD")), HttpStatusCode.BadRequest);
+        var mcd = await NouveauDiagrammeAsync(c, TypeDiagrammeDto.Mcd, "Ventes");
+        await Attendre(c.Chef.PutAsJsonAsync($"{c.Url}/{mcd.Id}", new SaisieDiagrammeDto(TypeDiagrammeDto.Etats, "Ventes", mcd.Version)), HttpStatusCode.UnprocessableEntity);
+        await Attendre(c.Chef.PostAsJsonAsync($"{c.Url}/{d.Id}/elements", new SaisieElementDiagrammeDto(TypeElementDiagrammeDto.Entite, c.Client.Id, 0, 0)), HttpStatusCode.UnprocessableEntity);
+
+        // Types documentaires : tous acceptés, y compris BPMN en texte.
+        foreach (var type in new[] { TypeDiagrammeDto.CasUtilisation, TypeDiagrammeDto.Composants, TypeDiagrammeDto.Deploiement, TypeDiagrammeDto.C4, TypeDiagrammeDto.Bpmn })
+        {
+            await CreerAsync<DiagrammeDto>(c.Chef, c.Url, new SaisieDiagrammeDto(type, type.ToString(), SourceTexte: "graph TD"));
+        }
+
+        await Attendre(c.Chef.DeleteAsync($"{c.Url}/{d.Id}"), HttpStatusCode.NoContent);
+        await Attendre(c.Chef.GetAsync($"{c.Url}/{d.Id}"), HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    public async Task Diagramme_documentaire_liens_hors_perimetre_observateur_et_hors_perimetre_de_projet()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var dehors = Client(f, "dir2");
+        var q = (await CreerAsync<ProjetDto>(dehors, "/api/projets", new CreerProjetDto("Projet Q", _dev))).Id;
+        var mq = await CreerAsync<ModeleDto>(dehors, $"/api/projets/{q}/modeles", new SaisieModeleDto("Modèle Q", "Q.Domaine"));
+        var ctxQ = c with { Projet = q, Chef = dehors, Racine = $"/api/projets/{q}/modeles", Modele = mq };
+        var ticketQ = await TicketAsync(ctxQ);
+        var ticketP = await TicketAsync(c);
+
+        // Ticket d'un autre projet / inexistant / exigence : 422 identique (aucune existence révélée).
+        foreach (var cible in new[] { new CibleLienDiagrammeDto(TypeCibleLienDiagrammeDto.Ticket, ticketQ), new(TypeCibleLienDiagrammeDto.Ticket, Guid.NewGuid()), new(TypeCibleLienDiagrammeDto.Exigence, Guid.NewGuid()) })
+        {
+            await Attendre(c.Chef.PostAsJsonAsync(c.Url, new SaisieDiagrammeDto(TypeDiagrammeDto.Sequence, "Lien", SourceTexte: "x", Liens: [cible])), HttpStatusCode.UnprocessableEntity);
+        }
+
+        var d = await CreerAsync<DiagrammeDto>(c.Chef, c.Url, new SaisieDiagrammeDto(TypeDiagrammeDto.Sequence, "Seq", SourceTexte: "x", Liens: [new(TypeCibleLienDiagrammeDto.Ticket, ticketP)]));
+
+        // Observateur : lecture, pas d'écriture (403). Autre périmètre : 404 (modèle réel, projet réel).
+        await Attendre(c.Observateur.PostAsJsonAsync(c.Url, new SaisieDiagrammeDto(TypeDiagrammeDto.Sequence, "X", SourceTexte: "x")), HttpStatusCode.Forbidden);
+        await Attendre(c.Observateur.PutAsJsonAsync($"{c.Url}/{d.Id}", new SaisieDiagrammeDto(TypeDiagrammeDto.Sequence, "X", d.Version)), HttpStatusCode.Forbidden);
+        await Attendre(c.Observateur.DeleteAsync($"{c.Url}/{d.Id}"), HttpStatusCode.Forbidden);
+        await Attendre(dehors.GetAsync($"{c.Url}/{d.Id}"), HttpStatusCode.NotFound);
+        await Attendre(dehors.PostAsJsonAsync(c.Url, new SaisieDiagrammeDto(TypeDiagrammeDto.Sequence, "Intrus", SourceTexte: "x")), HttpStatusCode.NotFound);
+        await Attendre(dehors.PutAsJsonAsync($"{c.Url}/{d.Id}", new SaisieDiagrammeDto(TypeDiagrammeDto.Sequence, "Intrus", d.Version)), HttpStatusCode.NotFound);
+        await Attendre(dehors.GetAsync($"/api/projets/{q}/modeles/{mq.Id}/diagrammes/{d.Id}"), HttpStatusCode.NotFound);
     }
 }

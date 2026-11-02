@@ -55,8 +55,13 @@ public sealed partial class MouvementTests
     {
         var dossiers = Directory.GetDirectories(Path.Combine(Wwwroot, "lib")).Select(d => Path.GetFileName(d));
         // Liste fermée, versions épinglées, licence MIT copiée à côté (Frappe Gantt et Cytoscape.js : P6-T11, H-005).
-        dossiers.Should().BeEquivalentTo("fontawesome-free-6.7.2", "chartjs-4.5.1", "frappe-gantt-1.2.2", "cytoscape-3.34.4");
+        dossiers.Should().BeEquivalentTo("fontawesome-free-6.7.2", "chartjs-4.5.1", "frappe-gantt-1.2.2", "cytoscape-3.34.4", "mermaid-11.12.0");
         File.Exists(Path.Combine(Wwwroot, "lib", "frappe-gantt-1.2.2", "LICENSE")).Should().BeTrue();
         File.Exists(Path.Combine(Wwwroot, "lib", "cytoscape-3.34.4", "LICENSE")).Should().BeTrue();
+        // Mermaid (MIT, P10-T08) : licence et README (source, version, SHA-256) à côté, empreinte vérifiée.
+        var mermaid = Path.Combine(Wwwroot, "lib", "mermaid-11.12.0");
+        File.Exists(Path.Combine(mermaid, "LICENSE")).Should().BeTrue();
+        var sha = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(Path.Combine(mermaid, "mermaid.min.js")))).ToLowerInvariant();
+        File.ReadAllText(Path.Combine(mermaid, "README.md")).Should().Contain(sha).And.Contain("mermaid@11.12.0");
     }
 }

@@ -12,7 +12,12 @@ public interface IDiagrammeService
 {
     Task CreerAsync(ContexteEcriture c, Diagramme saisie, CancellationToken ct = default);
 
-    Task ModifierAsync(ContexteEcriture c, CancellationToken ct = default);
+    /// <summary>
+    /// Modification d'un diagramme (valeurs déjà appliquées) : on ne passe pas d'un diagramme MCD / classes à un diagramme documentaire (422).
+    /// Diagramme documentaire : un lien vers un ticket d'un autre projet ou inexistant, ou vers une exigence (module absent), est refusé
+    /// (422) sans révéler l'existence de la cible.
+    /// </summary>
+    Task ModifierAsync(ContexteEcriture c, Diagramme diagramme, TypeDiagramme ancienType, CancellationToken ct = default);
 
     /// <summary>Supprime le diagramme et ses éléments, jamais les éléments sémantiques.</summary>
     Task SupprimerAsync(ContexteEcriture c, Diagramme diagramme, CancellationToken ct = default);

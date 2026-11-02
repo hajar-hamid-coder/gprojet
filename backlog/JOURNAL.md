@@ -792,3 +792,13 @@
 - **2026-11-02 10:29** — Hypothèse H-183 créée pour P10-T07 (bloquante : non).
 - **2026-11-02 10:29** — NOTE P10-T07 — exécuteur OK (essai 1) : front 216/216, DiagrammesApi|Architecture|... 34/34, ModelisationApi|Unitaires.Modelisation 132/132
 - **2026-11-02 10:31** — NOTE P10-T07 — vérificateur OK (essai 1) ; régression ModelisationApiTests 132/132 rapportée par l'exécuteur, non rejouée
+- **2026-11-02 10:31** — NOTE P10-T07 — commit 9dd4547
+- **2026-11-02 10:31** — P10-T07 EN_COURS → A_VALIDER — preuve : dotnet test → front 216/216 (EditeurDiagrammeTests 9 bUnit), back DiagrammesApiTests|Architecture 32/32 (association créée = patte Client 0:N + Facture 1:1 lues en base, lien invalide ne crée rien ; déplacement : entité, xmin et historique inchangés ; même entité dans MCD et CLASSES ; hors périmètre 404 ; observateur 403), régression ModelisationApi|Unitaires.Modelisation 132/132 (exécuteur); vérificateur OK; commit 9dd4547
+- **2026-11-02 10:31** — P10-T08 NON_FAIT → EN_COURS
+- **2026-11-02 10:31** — NOTE P10-T08 — délégué à executeur-sonnet (essai 1)
+- **2026-11-02 15:14** — NOTE P10-T08 — Reprise de session : exécuteur sonnet (essai 1) toujours en cours, fichiers non commités cohérents avec la tâche (diagrammes documentaires, mermaid-11.12.0) ; instance pg-test laissée en place car utilisée → attente de son rapport puis vérificateur
+- **2026-11-02 15:32** — Hypothèse H-184 créée pour P10-T08 (bloquante : non).
+- **2026-11-02 15:32** — Hypothèse H-185 créée pour P10-T08 (bloquante : non).
+- **2026-11-02 15:33** — Hypothèse H-186 créée pour P10-T08 (bloquante : non).
+- **2026-11-02 15:33** — NOTE P10-T08 — exécuteur OK (essai 1) : front 226/226 (EditeurDiagrammeTexte 10 bUnit), Architecture|DiagrammesApi|ModelisationApi 45/45
+- **2026-11-02 15:35** — NOTE P10-T08 — vérificateur OK (essai 1) ; innerHTML du SVG Mermaid après rendu strict (risque résiduel limité à la sécurité du mode strict)

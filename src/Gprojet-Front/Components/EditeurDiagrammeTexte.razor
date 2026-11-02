@@ -1,0 +1,341 @@
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Backend.Contracts.Planification
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Modelisation
+@using Gprojet.Front.Services
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.JSInterop
+@implements IDisposable
+@inject IJSRuntime Js
+@inject DiagrammeTexteService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+@* Éditeur textuel d'un diagramme documentaire (Mermaid, PlantUML, XML) : le texte est édité à gauche, l'aperçu Mermaid (gpMermaid, mode strict)
+   se met à jour après un délai anti-rebond. Une erreur de syntaxe s'affiche dans un encart sans casser la page et le dernier rendu valide reste visible.
+   PlantUML exige un serveur Java ou un service externe : pas d'aperçu (aucune ressource Internet). *@
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _form is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["MdErreurDiagramme"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    @if (!PeutModifier)
+    {
+        <p class="md-bandeau" role="status"><i class="fa-solid fa-lock" aria-hidden="true"></i> @T["MdLectureSeule"]</p>
+    }
+
+    <EditForm Model="_form" OnValidSubmit="EnregistrerAsync" class="formulaire-corps">
+        <ValidationFluent Valider="_form.Valider" />
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="mt-nom">@T["MdNom"]</label>
+                <InputText id="mt-nom" class="form-input" @bind-Value="_form.Nom" maxlength="150" readonly="@(!PeutModifier)" aria-required="true" />
+                <ValidationMessage For="() => _form.Nom" role="alert" />
+            </div>
+            <div class="form-group">
+                <label for="mt-langage">@T["MdLangage"]</label>
+                <select id="mt-langage" class="form-input" value="@_form.Langage" disabled="@(!PeutModifier)" @onchange="ChangerLangage">
+                    <option value="@LangageDiagrammeDto.Mermaid">@T["MdLangageMermaid"]</option>
+                    <option value="@LangageDiagrammeDto.PlantUml">@T["MdLangagePlantUml"]</option>
+                    <option value="@LangageDiagrammeDto.Xml">@T["MdLangageXml"]</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="md-texte-apercu">
+            <div class="form-group">
+                <label for="mt-texte">@T["MdTexteSource"]</label>
+                <textarea id="mt-texte" class="form-input md-texte" dir="ltr" spellcheck="false" rows="18" maxlength="@ReglesDiagramme.TailleMaxSource"
+                          readonly="@(!PeutModifier)" aria-describedby="mt-erreur-syntaxe"
+                          @bind="_form.SourceTexte" @bind:event="oninput" @bind:after="PlanifierApercuAsync"></textarea>
+                <ValidationMessage For="() => _form.SourceTexte" role="alert" />
+            </div>
+            <div class="md-apercu-colonne">
+                <h2 class="md-apercu-titre" id="mt-apercu-titre">@T["MdApercu"]</h2>
+                @if (_form.Langage == LangageDiagrammeDto.Mermaid)
+                {
+                    <div class="md-apercu" dir="ltr" role="img" aria-labelledby="mt-apercu-titre" @ref="_apercu"></div>
+                    @if (string.IsNullOrWhiteSpace(_form.SourceTexte))
+                    {
+                        <p class="kanban-aide">@T["MdApercuVide"]</p>
+                    }
+                }
+                else
+                {
+                    <div class="empty-state md-apercu-absent" role="status">
+                        <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+                        <p class="desc">@T[_form.Langage == LangageDiagrammeDto.PlantUml ? "MdApercuPlantUml" : "MdApercuXml"]</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div id="mt-erreur-syntaxe" aria-live="polite" role="status">
+            @if (_erreurSyntaxe is not null)
+            {
+                <div class="message-erreur md-erreur-syntaxe">
+                    <strong>@T["MdErreurSyntaxe"]</strong>
+                    <pre dir="ltr">@_erreurSyntaxe</pre>
+                    <span>@T["MdDernierRenduConserve"]</span>
+                </div>
+            }
+        </div>
+
+        <fieldset class="md-patte">
+            <legend>@T["MdLiensTickets"]</legend>
+            @if (_form.Liens.Count == 0)
+            {
+                <p class="kanban-aide">@T["MdAucunLien"]</p>
+            }
+            else
+            {
+                <ul class="md-liens">
+                    @foreach (var lien in _form.Liens)
+                    {
+                        <li>
+                            <span>@LibelleTicket(lien.Id)</span>
+                            @if (PeutModifier)
+                            {
+                                <button type="button" class="toolbar-btn" aria-label="@T["MdRetirerLien", LibelleTicket(lien.Id)]" @onclick="() => RetirerLien(lien)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+            @if (PeutModifier && Disponibles.Count != 0)
+            {
+                <div class="md-placer">
+                    <label for="mt-ticket" class="sr-only">@T["MdTicketALier"]</label>
+                    <select id="mt-ticket" class="form-input" @bind="_ticketChoisi">
+                        <option value="">@T["MdTicketALier"]</option>
+                        @foreach (var t in Disponibles)
+                        {
+                            <option value="@t.Id">@t.Numero — @t.Titre</option>
+                        }
+                    </select>
+                    <button type="button" class="toolbar-btn" id="mt-lier" disabled="@(_ticketChoisi is null)" @onclick="AjouterLien">@T["MdLier"]</button>
+                </div>
+            }
+            <p class="kanban-aide">@T["MdLiensExigencesAVenir"]</p>
+        </fieldset>
+
+        @if (PeutModifier)
+        {
+            <div class="formulaire-actions">
+                <button type="submit" class="toolbar-btn primary" id="mt-enregistrer">@T["MdEnregistrer"]</button>
+                <button type="button" class="toolbar-btn" id="mt-supprimer" @onclick="() => _confirmerSuppression = true">@T["ActionSupprimer"]</button>
+            </div>
+        }
+    </EditForm>
+
+    @if (_confirmerSuppression)
+    {
+        <DialogueConfirmation Titre="@T["MdSupprimerDiagrammeTitre"]" Message="@T["MdSupprimerDiagrammeMessage", _form.Nom]" Confirmer="@T["ActionSupprimer"]"
+                              Erreur="@_erreurSuppression" OnConfirme="SupprimerAsync" OnAnnule="AnnulerSuppression" />
+    }
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private string? _erreurSyntaxe;
+    private string? _erreurSuppression;
+    private FormulaireDiagrammeTexte? _form;
+    private IReadOnlyList<TicketDto> _tickets = [];
+    private ElementReference _apercu;
+    private CancellationTokenSource? _anti;
+    private (Guid, Guid, Guid)? _charge;
+    private bool _aRendre;
+    private bool _confirmerSuppression;
+    private Guid? _ticketChoisi;
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    [Parameter, EditorRequired] public Guid ModeleId { get; set; }
+
+    [Parameter, EditorRequired] public Guid DiagrammeId { get; set; }
+
+    /// <summary>Droit d'écrire le suivi du projet (calculé par le serveur ; observateur = false).</summary>
+    [Parameter] public bool PeutEcrire { get; set; }
+
+    [Parameter] public StatutModeleDto StatutModele { get; set; }
+
+    /// <summary>Délai anti-rebond entre la dernière frappe et le rendu de l'aperçu.</summary>
+    [Parameter] public int DelaiApercuMs { get; set; } = 400;
+
+    /// <summary>Diagramme enregistré (le nom a pu changer) : la page rafraîchit sa liste.</summary>
+    [Parameter] public EventCallback OnEnregistre { get; set; }
+
+    [Parameter] public EventCallback OnSupprime { get; set; }
+
+    /// <summary>Seul un modèle figé est en lecture seule (un diagramme documentaire n'est pas la sémantique du modèle).</summary>
+    private bool PeutModifier => PeutEcrire && StatutModele != StatutModeleDto.Fige;
+
+    private IReadOnlyList<TicketDto> Disponibles => [.. _tickets.Where(t => _form!.Liens.All(l => l.Id != t.Id))];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_charge != (ProjetId, ModeleId, DiagrammeId))
+        {
+            _charge = (ProjetId, ModeleId, DiagrammeId);
+            await ChargerAsync();
+        }
+    }
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        _erreurSyntaxe = null;
+        _confirmerSuppression = false;
+        try
+        {
+            var vue = await Service.ChargerAsync(ProjetId, ModeleId, DiagrammeId);
+            _form = FormulaireDiagrammeTexte.De(vue.Diagramme);
+            _tickets = vue.Tickets;
+            _aRendre = true;
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (_aRendre && _etat == Etat.Pret && _apercu.Id is not null)
+        {
+            _aRendre = false;
+            await RendreAsync();
+        }
+    }
+
+    private void ChangerLangage(ChangeEventArgs e)
+    {
+        if (Enum.TryParse<LangageDiagrammeDto>(e.Value?.ToString(), out var langage))
+        {
+            _form!.Langage = langage;
+            _erreurSyntaxe = null;
+            _aRendre = langage == LangageDiagrammeDto.Mermaid;
+        }
+    }
+
+    private async Task PlanifierApercuAsync()
+    {
+        _anti?.Cancel();
+        _anti?.Dispose();
+        var jeton = (_anti = new CancellationTokenSource()).Token;
+        try
+        {
+            await Task.Delay(DelaiApercuMs, jeton);
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+
+        await RendreAsync();
+    }
+
+    private async Task RendreAsync()
+    {
+        if (_form is null || _form.Langage != LangageDiagrammeDto.Mermaid || _apercu.Id is null)
+        {
+            return;
+        }
+
+        try
+        {
+            if (string.IsNullOrWhiteSpace(_form.SourceTexte))
+            {
+                _erreurSyntaxe = null;
+                await Js.InvokeVoidAsync("gpMermaid.vider", _apercu);
+            }
+            else
+            {
+                var resultat = await Js.InvokeAsync<ResultatRenduDiagramme>("gpMermaid.rendre", _apercu, _form.SourceTexte);
+                _erreurSyntaxe = resultat.Ok ? null : resultat.Erreur ?? T["MdErreurSyntaxeInconnue"].Value;
+            }
+        }
+        catch (JSException)
+        {
+            // Moteur indisponible : la page reste utilisable, le texte s'édite et s'enregistre sans aperçu.
+            _erreurSyntaxe = T["MdApercuIndisponible"].Value;
+        }
+        catch (JSDisconnectedException)
+        {
+            return;
+        }
+
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private string LibelleTicket(Guid id) => _tickets.FirstOrDefault(t => t.Id == id) is { } t ? $"{t.Numero} — {t.Titre}" : T["MdTicketInconnu"].Value;
+
+    private void AjouterLien()
+    {
+        if (_ticketChoisi is { } id)
+        {
+            _form!.Liens.Add(new CibleLienDiagrammeDto(TypeCibleLienDiagrammeDto.Ticket, id));
+            _ticketChoisi = null;
+        }
+    }
+
+    private void RetirerLien(CibleLienDiagrammeDto lien) => _form!.Liens.Remove(lien);
+
+    private async Task EnregistrerAsync()
+    {
+        try
+        {
+            var maj = await Service.EnregistrerAsync(ProjetId, ModeleId, DiagrammeId, _form!);
+            _form!.Version = maj.Version;
+            Notifications.Succes(T["MdTexteEnregistre"]);
+            await OnEnregistre.InvokeAsync();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private void AnnulerSuppression()
+    {
+        _confirmerSuppression = false;
+        _erreurSuppression = null;
+    }
+
+    private async Task SupprimerAsync()
+    {
+        try
+        {
+            await Service.SupprimerAsync(ProjetId, ModeleId, DiagrammeId);
+            _confirmerSuppression = false;
+            Notifications.Succes(T["MdDiagrammeSupprime"]);
+            await OnSupprime.InvokeAsync();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreurSuppression = Erreurs.Detail(e);
+        }
+    }
+
+    public void Dispose()
+    {
+        _anti?.Cancel();
+        _anti?.Dispose();
+    }
+}

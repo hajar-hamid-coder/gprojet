@@ -1,20 +1,31 @@
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities.Modelisation;
 using Gprojet.Backend.Repositories.Modelisation;
+using Gprojet.Backend.Repositories.Planification;
 using Gprojet.Backend.Services.Projets;
 
 namespace Gprojet.Backend.Services.Modelisation;
 
-public sealed class DiagrammeService(IDiagrammeRepository diagrammes, IModeleRepository modeles, ISuiviProjetService suivi) : IDiagrammeService
+public sealed class DiagrammeService(IDiagrammeRepository diagrammes, IModeleRepository modeles, ITicketRepository tickets, ISuiviProjetService suivi) : IDiagrammeService
 {
     public async Task CreerAsync(ContexteEcriture c, Diagramme saisie, CancellationToken ct = default)
     {
         await suivi.ExigerEcritureVueAsync(c, ct);
+        await ControlerLiensAsync(c, saisie, ct);
         saisie.ModeleId = c.ModeleRequis.Id;
         diagrammes.Ajouter(saisie);
     }
 
-    public Task ModifierAsync(ContexteEcriture c, CancellationToken ct = default) => suivi.ExigerEcritureVueAsync(c, ct);
+    public async Task ModifierAsync(ContexteEcriture c, Diagramme diagramme, TypeDiagramme ancienType, CancellationToken ct = default)
+    {
+        await suivi.ExigerEcritureVueAsync(c, ct);
+        if (EstDocumentaire(ancienType) != EstDocumentaire(diagramme.Type))
+        {
+            throw new RegleMetierException("Le type d'un diagramme ne peut pas passer de MCD / classes à documentaire (ni l'inverse).");
+        }
+
+        await ControlerLiensAsync(c, diagramme, ct);
+    }
 
     public async Task SupprimerAsync(ContexteEcriture c, Diagramme diagramme, CancellationToken ct = default)
     {
@@ -67,8 +78,32 @@ public sealed class DiagrammeService(IDiagrammeRepository diagrammes, IModeleRep
         diagrammes.Supprimer(element);
     }
 
+    private static bool EstDocumentaire(TypeDiagramme type) => type is not (TypeDiagramme.Mcd or TypeDiagramme.Classes);
+
+    /// <summary>Les cibles doivent être des tickets du projet du modèle ; autre projet ou absent : même message (pas d'existence révélée).</summary>
+    private async Task ControlerLiensAsync(ContexteEcriture c, Diagramme diagramme, CancellationToken ct)
+    {
+        foreach (var lien in ContenuDiagramme.Lire(diagramme.Contenu).Liens)
+        {
+            if (lien.Type == TypeCibleLienDiagramme.Exigence)
+            {
+                throw new RegleMetierException("Les exigences ne sont pas encore disponibles : seuls les tickets se lient.");
+            }
+
+            if (await tickets.ObtenirAsync(c.Projet.Id, lien.Id, ct) is null)
+            {
+                throw new RegleMetierException("Ticket introuvable dans ce projet.");
+            }
+        }
+    }
+
     private void Placer(Diagramme diagramme, ElementDiagramme saisie)
     {
+        if (EstDocumentaire(diagramme.Type))
+        {
+            throw new RegleMetierException("Seuls les diagrammes MCD et de classes placent des éléments du modèle.");
+        }
+
         if (diagramme.ElementDiagrammes.Any(e => e.TypeElement == saisie.TypeElement && e.ElementId == saisie.ElementId && !e.EstSupprime))
         {
             throw new ConflitException("Cet élément figure déjà sur le diagramme.");

@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Gprojet.Backend.Web.Controllers.Modelisation;
 
-/// <summary>Diagrammes MCD / classes d'un modèle, placement de leurs éléments et liens tracés dans l'éditeur.</summary>
+/// <summary>Diagrammes (MCD, classes, documentaires) d'un modèle, placement de leurs éléments et liens tracés dans l'éditeur.</summary>
 [ApiController]
 [Authorize(Policy = RolesApplication.PolitiquePeutVoirProjet)]
 [Route("api/projets/{projetId:guid}/modeles/{modeleId:guid}/diagrammes")]

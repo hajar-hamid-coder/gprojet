@@ -901,4 +901,37 @@
   <data name="MdEntiteCreee" xml:space="preserve"><value>تم إنشاء الكيان {0}</value></data>
   <data name="MdAttributCree" xml:space="preserve"><value>تمت إضافة السمة {0}</value></data>
   <data name="MdHeritageOk" xml:space="preserve"><value>تم حفظ الوراثة</value></data>
+  <data name="MdLangage" xml:space="preserve"><value>اللغة</value></data>
+  <data name="MdLangageMermaid" xml:space="preserve"><value>Mermaid</value></data>
+  <data name="MdLangagePlantUml" xml:space="preserve"><value>PlantUML</value></data>
+  <data name="MdLangageXml" xml:space="preserve"><value>XML (BPMN)</value></data>
+  <data name="MdTexteSource" xml:space="preserve"><value>النص المصدر</value></data>
+  <data name="MdApercu" xml:space="preserve"><value>معاينة</value></data>
+  <data name="MdApercuVide" xml:space="preserve"><value>أدخل نصا لعرض المخطط.</value></data>
+  <data name="MdApercuPlantUml" xml:space="preserve"><value>لا توجد معاينة PlantUML: فهي تتطلب خادم جافا أو خدمة خارجية وهذا غير مسموح هنا. يتم حفظ النص ويمكن عرضه خارج المنصة.</value></data>
+  <data name="MdApercuXml" xml:space="preserve"><value>لا توجد معاينة لـ XML: يتم حفظ النص كما هو.</value></data>
+  <data name="MdApercuIndisponible" xml:space="preserve"><value>تعذر تحميل محرك المعاينة. لا يزال بالإمكان تعديل النص وحفظه.</value></data>
+  <data name="MdErreurSyntaxe" xml:space="preserve"><value>خطأ في الصياغة</value></data>
+  <data name="MdErreurSyntaxeInconnue" xml:space="preserve"><value>تعذر عرض النص.</value></data>
+  <data name="MdDernierRenduConserve" xml:space="preserve"><value>تعرض المعاينة آخر عرض صالح.</value></data>
+  <data name="MdLiensTickets" xml:space="preserve"><value>التذاكر المرتبطة</value></data>
+  <data name="MdAucunLien" xml:space="preserve"><value>لا توجد تذاكر مرتبطة.</value></data>
+  <data name="MdRetirerLien" xml:space="preserve"><value>إزالة الرابط إلى {0}</value></data>
+  <data name="MdTicketALier" xml:space="preserve"><value>تذكرة للربط</value></data>
+  <data name="MdTicketInconnu" xml:space="preserve"><value>تذكرة غير متاحة</value></data>
+  <data name="MdLier" xml:space="preserve"><value>ربط</value></data>
+  <data name="MdLiensExigencesAVenir" xml:space="preserve"><value>ستتوفر الروابط إلى المتطلبات مع وحدة المتطلبات.</value></data>
+  <data name="MdEnregistrer" xml:space="preserve"><value>حفظ</value></data>
+  <data name="MdTexteEnregistre" xml:space="preserve"><value>تم حفظ المخطط.</value></data>
+  <data name="MdSupprimerDiagrammeTitre" xml:space="preserve"><value>حذف المخطط</value></data>
+  <data name="MdSupprimerDiagrammeMessage" xml:space="preserve"><value>حذف المخطط «{0}» نهائيا؟</value></data>
+  <data name="MdDiagrammeSupprime" xml:space="preserve"><value>تم حذف المخطط.</value></data>
+  <data name="MdTypeSequence" xml:space="preserve"><value>التسلسل</value></data>
+  <data name="MdTypeCasUtilisation" xml:space="preserve"><value>حالات الاستخدام</value></data>
+  <data name="MdTypeActivite" xml:space="preserve"><value>النشاط</value></data>
+  <data name="MdTypeEtats" xml:space="preserve"><value>الحالات</value></data>
+  <data name="MdTypeComposants" xml:space="preserve"><value>المكونات</value></data>
+  <data name="MdTypeDeploiement" xml:space="preserve"><value>النشر</value></data>
+  <data name="MdTypeBpmn" xml:space="preserve"><value>BPMN (نص)</value></data>
+  <data name="MdTypeC4" xml:space="preserve"><value>C4</value></data>
 </root>

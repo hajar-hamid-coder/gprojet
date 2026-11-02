@@ -26,7 +26,7 @@ public sealed class EditeurDiagrammeService(ModelisationApiClient modelisation, 
     public async Task<IReadOnlyList<DiagrammeDto>> ListerDiagrammesAsync(Guid projetId, Guid modeleId, CancellationToken ct = default)
     {
         using var _ = chargement.Demarrer();
-        return [.. (await diagrammes.ListerAsync(projetId, modeleId, ct)).Where(d => d.Type is TypeDiagrammeDto.Mcd or TypeDiagrammeDto.Classes)];
+        return [.. (await diagrammes.ListerAsync(projetId, modeleId, ct)).Where(d => d.Type != TypeDiagrammeDto.Mld)];
     }
 
     public async Task<DiagrammeDto?> CreerDiagrammeAsync(Guid projetId, Guid modeleId, FormulaireDiagramme f, CancellationToken ct = default)

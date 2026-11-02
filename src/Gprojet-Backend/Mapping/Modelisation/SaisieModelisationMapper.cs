@@ -48,7 +48,18 @@ public static partial class SaisieModelisationMapper
     public static partial void Appliquer(SaisieParametreMethodeDto source, ParametreMethode cible);
 
     [MapperIgnoreSource(nameof(SaisieDiagrammeDto.Version))]
+    [MapperIgnoreSource(nameof(SaisieDiagrammeDto.Langage))]
+    [MapperIgnoreSource(nameof(SaisieDiagrammeDto.Liens))]
+    [MapPropertyFromSource(nameof(Diagramme.Contenu), Use = nameof(ContenuDe))]
     public static partial void Appliquer(SaisieDiagrammeDto source, Diagramme cible);
+
+    /// <summary>Diagramme documentaire : langage (Mermaid par défaut) et liens en jsonb ; MCD / classes : rien.</summary>
+    private static string? ContenuDe(SaisieDiagrammeDto s) =>
+        s.Type is TypeDiagrammeDto.Mcd or TypeDiagrammeDto.Classes
+            ? null
+            : new ContenuDiagramme(
+                s.Langage is { } l ? Enum.Parse<LangageDiagramme>(l.ToString()) : LangageDiagramme.Mermaid,
+                [.. (s.Liens ?? []).Select(c => new CibleLienDiagramme(Enum.Parse<TypeCibleLienDiagramme>(c.Type.ToString()), c.Id))]).Ecrire();
 
     public static partial void Appliquer(SaisieElementDiagrammeDto source, ElementDiagramme cible);
 

@@ -10,7 +10,7 @@ using Gprojet.Backend.Services.Modelisation;
 
 namespace Gprojet.Backend.Orchestration.Modelisation;
 
-/// <summary>Cas d'usage de l'éditeur de diagrammes MCD / classes : diagrammes, placement des éléments et liens (association + pattes).</summary>
+/// <summary>Cas d'usage des diagrammes (éditeur MCD / classes, diagrammes documentaires) : diagrammes, placement des éléments et liens (association + pattes).</summary>
 public sealed class DiagrammeOrchestrator(
     IModeleRepository modeles,
     IProjetRepository projets,
@@ -58,9 +58,10 @@ public sealed class DiagrammeOrchestrator(
         var diagramme = await EcrireRetourAsync(projetId, modeleId, async (c, t) =>
         {
             var existant = await DiagrammeAsync(modeleId, diagrammeId, t);
+            var ancienType = existant.Type;
             diagrammes.AppliquerVersionAttendue(existant, dto.Version);
             SaisieModelisationMapper.Appliquer(dto, existant);
-            await service.ModifierAsync(c, t);
+            await service.ModifierAsync(c, existant, ancienType, t);
             return existant;
         }, ct);
         return ModelisationMapper.VersDto(diagramme);

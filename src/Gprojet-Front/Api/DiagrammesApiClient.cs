@@ -2,7 +2,7 @@ using Gprojet.Backend.Contracts.Modelisation;
 
 namespace Gprojet.Front.Api;
 
-/// <summary>Diagrammes MCD / classes d'un modèle (API /api/projets/{projetId}/modeles/{modeleId}/diagrammes).</summary>
+/// <summary>Diagrammes (MCD, classes, documentaires) d'un modèle (API /api/projets/{projetId}/modeles/{modeleId}/diagrammes).</summary>
 public sealed class DiagrammesApiClient(HttpClient http) : ApiClientBase(http)
 {
     private static string Racine(Guid projetId, Guid modeleId) => $"api/projets/{projetId}/modeles/{modeleId}/diagrammes";
@@ -15,6 +15,12 @@ public sealed class DiagrammesApiClient(HttpClient http) : ApiClientBase(http)
 
     public Task<DiagrammeDto?> CreerAsync(Guid projetId, Guid modeleId, SaisieDiagrammeDto dto, CancellationToken ct = default) =>
         PostAsync<DiagrammeDto>(Racine(projetId, modeleId), dto, ct);
+
+    public Task<DiagrammeDto?> ModifierAsync(Guid projetId, Guid modeleId, Guid diagrammeId, SaisieDiagrammeDto dto, CancellationToken ct = default) =>
+        PutAsync<DiagrammeDto>($"{Racine(projetId, modeleId)}/{diagrammeId}", dto, ct);
+
+    public Task SupprimerAsync(Guid projetId, Guid modeleId, Guid diagrammeId, CancellationToken ct = default) =>
+        DeleteAsync($"{Racine(projetId, modeleId)}/{diagrammeId}", ct);
 
     public Task<ElementDiagrammeDto?> AjouterElementAsync(Guid projetId, Guid modeleId, Guid diagrammeId, SaisieElementDiagrammeDto dto, CancellationToken ct = default) =>
         PostAsync<ElementDiagrammeDto>($"{Racine(projetId, modeleId)}/{diagrammeId}/elements", dto, ct);
