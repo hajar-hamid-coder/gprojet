@@ -22,6 +22,8 @@ public abstract class OrchestrateurModelisation(
 {
     protected IModeleRepository Modeles { get; } = modeles;
 
+    protected IUnitOfWork Unite { get; } = unite;
+
     protected async Task ExigerProjetVisibleAsync(Guid projetId, CancellationToken ct)
     {
         if (!await projets.EstVisibleAsync(projetId, await perimetre.ObtenirAsync(ct), ct))
@@ -39,7 +41,7 @@ public abstract class OrchestrateurModelisation(
     protected async Task EcrireAsync(Guid projetId, Guid? modeleId, Func<ContexteEcriture, CancellationToken, Task> operation, CancellationToken ct)
     {
         var visibles = await perimetre.ObtenirAsync(ct);
-        await unite.ExecuterDansTransactionAsync(async c =>
+        await Unite.ExecuterDansTransactionAsync(async c =>
         {
             var projet = await projets.VerrouillerPourSuiviAsync(projetId, visibles, c) ?? throw new IntrouvableException("Projet introuvable.");
             ModeleDomaine? modele = null;
@@ -49,7 +51,7 @@ public abstract class OrchestrateurModelisation(
             }
 
             await operation(new ContexteEcriture(projet, modele, utilisateur.Id, horloge.Aujourdhui), c);
-            await unite.CommitAsync(c);
+            await Unite.CommitAsync(c);
         }, ct);
     }
 

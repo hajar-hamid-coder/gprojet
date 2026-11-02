@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 14:49 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-10-30 15:28 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ _Mis à jour le 2026-10-30 14:49 par scripts/backlog.py — ne pas modifier à l
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
-| P10 | Modélisation et diagrammes | 🔄 EN_COURS | opus | 3/9 |
+| P10 | Modélisation et diagrammes | 🔄 EN_COURS | opus | 4/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -636,13 +636,13 @@ _Mis à jour le 2026-10-30 14:49 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : un test par règle (10 tests minimum) avec MLD attendu explicite ; régénération après surcharge → surcharge conservée et conflit signalé.
 
 ### P10-T04 · Génération SQL (MPD) PostgreSQL
-> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : P10-T03
+> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : P10-T03
 
 **Explication** : produire le script DDL (schémas, tables, colonnes typées via `correspondance_type`, PK, FK, CHECK d'énumérations, index uniques partiels, colonnes techniques selon options) dans l'ordre des dépendances.
 **Test de validation** : le SQL généré pour un modèle de test s'exécute sans erreur sur l'instance `pg-test` ; idempotence textuelle (deux générations identiques).
 
 ### P10-T05 · Import / export et rétro-ingénierie
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 5 · **Dépend de** : P10-T04
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 5 · **Dépend de** : P10-T04
 
 **Explication** : export / import d'un modèle complet en JSON versionné ; rétro-ingénierie d'une base PostgreSQL existante (`pg_catalog`) → MLD → MCD (tables d'association reconnues comme associations N:N).
 **Test de validation** : aller-retour export → import → export identique ; rétro-ingénierie de la base de référence → 60 tables et associations N:N reconnues (`entite_interface`, etc.).

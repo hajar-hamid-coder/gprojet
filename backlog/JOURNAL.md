@@ -764,3 +764,13 @@
 - **2026-10-30 15:18** — NOTE P10-T04 — vérificateur OK avec réserves de sécurité (essai 1) : valeur par défaut = expression SQL libre (injection de clause/colonne possible), type physique accepte des mots-clés multiples → renvoi essai 2 pour durcir
 - **2026-10-30 15:28** — Hypothèse H-174 créée pour P10-T04 (bloquante : non).
 - **2026-10-30 15:28** — NOTE P10-T04 — exécuteur OK (essai 2) : liste blanche défauts/types, GenerateurMpd|TransformationMcdMld|ValidateursModelisation 120/120, ModelisationApi|Architecture 44/44 ; rejoué par l'orchestrateur (unitaires+Architecture+Entites 205/205) ; vérificateur OK (essai 1, correctif de validation seul en essai 2)
+- **2026-10-30 15:28** — NOTE P10-T04 — commit a305fb5
+- **2026-10-30 15:28** — P10-T04 EN_COURS → A_VALIDER — preuve : dotnet test GenerateurMpd|TransformationMcdMld|ValidateursModelisation → 120/120 et ModelisationApi|Architecture → 44/44 (SQL du modèle représentatif exécuté 2 fois sur base vierge gp_mpd_*, 10 tables et 13 FK vérifiées par information_schema ; deux générations identiques octet par octet, même ordre d'entrée inversé ; 23 injections refusées en 422); vérificateur OK; commit a305fb5
+- **2026-10-30 15:28** — P10-T05 NON_FAIT → EN_COURS
+- **2026-10-30 15:28** — NOTE P10-T05 — délégué à executeur-opus (essai 1)
+- **2026-11-02 08:51** — NOTE P10-T05 — exécuteur interrompu par la limite d'usage (essai 1) en plein travail : reprise via SendMessage après réinitialisation de la limite ; état Git à contrôler
+- **2026-11-02 09:17** — Hypothèse H-175 créée pour P10-T05 (bloquante : non).
+- **2026-11-02 09:17** — Hypothèse H-176 créée pour P10-T05 (bloquante : non).
+- **2026-11-02 09:18** — Hypothèse H-177 créée pour P10-T05 (bloquante : non).
+- **2026-11-02 09:18** — NOTE P10-T05 — exécuteur OK (essai 1, repris après limite d'usage) : ModelisationApi|RetroIngenierieMcd|Architecture 58/58
+- **2026-11-02 09:28** — NOTE P10-T05 — vérificateur OK (essai 1) ; profondeur JSON = défaut System.Text.Json (64), non testée

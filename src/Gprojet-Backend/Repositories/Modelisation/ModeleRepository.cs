@@ -23,6 +23,8 @@ internal sealed class ModeleRepository(GpDbContext db) : IModeleRepository
     public Task<ModeleDomaine?> ChargerModeleCompletAsync(Guid projetId, Guid modeleId, CancellationToken ct = default) =>
         db.Set<ModeleDomaine>()
             .Include(m => m.Modules).ThenInclude(mo => mo.Entites).ThenInclude(e => e.Attributs)
+            .Include(m => m.Modules).ThenInclude(mo => mo.Entites).ThenInclude(e => e.IndexEntites).ThenInclude(i => i.IndexAttributs)
+            .Include(m => m.Modules).ThenInclude(mo => mo.Entites).ThenInclude(e => e.Methodes).ThenInclude(me => me.ParametreMethodes)
             .Include(m => m.Modules).ThenInclude(mo => mo.Enumerations).ThenInclude(e => e.ValeurEnumerations)
             .Include(m => m.Associations).ThenInclude(a => a.Pattes)
             .Include(m => m.Associations).ThenInclude(a => a.Attributs)

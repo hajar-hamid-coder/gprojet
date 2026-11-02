@@ -45,7 +45,7 @@ public static partial class SchemaSql
     public static string Pascal(string snake) =>
         string.Concat(snake.Split('_').Select(p => char.ToUpperInvariant(p[0]) + p[1..]));
 
-    private static string Chemin()
+    internal static string Chemin()
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {

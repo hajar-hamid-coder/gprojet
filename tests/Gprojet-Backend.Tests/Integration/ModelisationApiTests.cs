@@ -1,10 +1,20 @@
 using System.Globalization;
 using System.Net;
 using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using FluentAssertions;
+using Gprojet.Backend.Common.Modelisation;
 using Gprojet.Backend.Contracts.Modelisation;
 using Gprojet.Backend.Contracts.Projets;
+using Gprojet.Backend.Entities.Modelisation;
 using Gprojet.Backend.Infrastructure.Authentification;
+using Gprojet.Backend.Infrastructure.Modelisation;
+using Gprojet.Backend.Mapping.Modelisation;
+using Gprojet.Backend.Services.Modelisation;
+using Gprojet.Backend.Tests.Unitaires.Entites;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Npgsql;
@@ -1088,5 +1098,233 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
         q.StatusCode.Should().Be(HttpStatusCode.Created, await q.Content.ReadAsStringAsync());
         await Attendre(dehors.GetAsync($"/api/projets/{(await q.Content.ReadFromJsonAsync<ProjetDto>())!.Id}/modeles/{m.Id}/mpd/sql"), HttpStatusCode.NotFound);
         await Attendre(c.Chef.GetAsync($"{c.Racine}/{Guid.NewGuid()}/mpd/sql"), HttpStatusCode.NotFound);
+    }
+
+    private static async Task<byte[]> ExportAsync(HttpClient client, string racine)
+    {
+        var r = await client.GetAsync($"{racine}/export");
+        r.StatusCode.Should().Be(HttpStatusCode.OK, await r.Content.ReadAsStringAsync());
+        r.Content.Headers.ContentType!.MediaType.Should().Be("application/json");
+        return await r.Content.ReadAsByteArrayAsync();
+    }
+
+    private static Task<HttpResponseMessage> ImportAsync(HttpClient client, string racineModeles, byte[] contenu) =>
+        client.PostAsync($"{racineModeles}/import", new ByteArrayContent(contenu) { Headers = { ContentType = new("application/json") } });
+
+    private static byte[] Fichier(ModeleEchangeDto m) => JsonSerializer.SerializeToUtf8Bytes(m, FormatEchangeModele.Options);
+
+    /// <summary>422 et erreurs (chemin, message) d'un import refusé.</summary>
+    private static async Task<List<(string Chemin, string Message)>> ErreursImportAsync(HttpResponseMessage r)
+    {
+        var corps = await r.Content.ReadAsStringAsync();
+        r.StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity, corps);
+        return [.. JsonNode.Parse(corps)!["erreurs"]!.AsArray().Select(e => (e!["chemin"]!.GetValue<string>(), e["message"]!.GetValue<string>()))];
+    }
+
+    private static AttributEchangeDto AttributFichier(string nom, TypeLogiqueDto type = TypeLogiqueDto.Texte, bool identifiant = false, ReferenceElementDto? enumeration = null) =>
+        new(nom, nom, type, identifiant, false, false, false, VisibiliteDto.Public, true, false, true, 1, Enumeration: enumeration);
+
+    private static EntiteEchangeDto EntiteFichier(string nom, string? libelle = null, params AttributEchangeDto[] attributs) =>
+        new(nom, nom, nom + "s", StereotypeDto.Entite, false, true, true, true, true, true, true,
+            [AttributFichier("code", identifiant: true), .. attributs], [], [], AttributLibelle: libelle);
+
+    private static ModeleEchangeDto ModeleFichier(IReadOnlyList<ModuleEchangeDto> modules, params AssociationEchangeDto[] associations) =>
+        new(FormatEchangeModele.VersionCourante, "Importé", "Acme.Import", modules, associations);
+
+    private static ModuleEchangeDto ModuleFichier(string code, params EntiteEchangeDto[] entites) =>
+        new(code, "Module " + code, code.ToLowerInvariant(), "Acme.Import." + code, 1, [], entites);
+
+    private static PatteEchangeDto PatteFichier(string module, string entite, CardinaliteMaxDto max, string? role = null, short ordre = 1) =>
+        new(new ReferenceElementDto(module, entite), 0, max, true, ordre, role);
+
+    /// <summary>
+    /// Export / import (P10-T05) : modèle représentatif + héritage TPH et TPT, index et méthode à paramètres. Export → import (nouvelle version BROUILLON)
+    /// → export identique octet par octet ; aucun identifiant dans le fichier ; pièce jointe ; l'observateur exporte mais n'importe pas (403).
+    /// </summary>
+    [Fact]
+    public async Task Echange_export_import_export_identique_octet_par_octet()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var (m, planif) = await ModeleRepresentatifAsync(c);
+        var racine = $"{c.Racine}/{m.Id}";
+        var livrable = await EntiteCompleteAsync(c, m, planif, "livrable", "code", "titre");
+        await NouvelAttributAsync(c, m, await NouvelleEntiteAsync(c, m, planif, "livrable_document", livrable.Id), "url");
+        var evenement = await CreerAsync<EntiteDto>(c.Chef, $"{racine}/entites",
+            new SaisieEntiteDto(planif.Id, "evenement", "evenement", "evenements", StrategieHeritage: StrategieHeritageDto.Tpt, Description: "Événement daté"));
+        await CreerAsync<AttributDto>(c.Chef, $"{racine}/entites/{evenement.Id}/attributs", new SaisieAttributDto("code", "code", TypeLogiqueDto.Texte, EstIdentifiant: true));
+        var debut = await CreerAsync<AttributDto>(c.Chef, $"{racine}/entites/{evenement.Id}/attributs",
+            new SaisieAttributDto("debut", "debut", TypeLogiqueDto.DateHeure, EstObligatoire: true, ValeurDefaut: "now()", Ordre: 2));
+        var montant = await CreerAsync<AttributDto>(c.Chef, $"{racine}/entites/{evenement.Id}/attributs",
+            new SaisieAttributDto("montant", "montant", TypeLogiqueDto.Decimal, PrecisionNum: 10, Echelle: 2, Ordre: 3));
+        await NouvelAttributAsync(c, m, await NouvelleEntiteAsync(c, m, planif, "reunion", evenement.Id), "lieu");
+        var index = await CreerAsync<IndexDto>(c.Chef, $"{racine}/entites/{evenement.Id}/index", new SaisieIndexDto("ix_evenement_debut", true));
+        await CreerAsync<IndexAttributDto>(c.Chef, $"{racine}/entites/{evenement.Id}/index/{index.Id}/attributs", new SaisieIndexAttributDto(debut.Id));
+        await CreerAsync<IndexAttributDto>(c.Chef, $"{racine}/entites/{evenement.Id}/index/{index.Id}/attributs", new SaisieIndexAttributDto(montant.Id, 2));
+        var methode = await CreerAsync<MethodeDto>(c.Chef, $"{racine}/entites/{evenement.Id}/methodes", new SaisieMethodeDto("Reporter", "Task<bool>"));
+        await CreerAsync<ParametreMethodeDto>(c.Chef, $"{racine}/entites/{evenement.Id}/methodes/{methode.Id}/parametres", new SaisieParametreMethodeDto("jours", "int"));
+        await CreerAsync<ParametreMethodeDto>(c.Chef, $"{racine}/entites/{evenement.Id}/methodes/{methode.Id}/parametres",
+            new SaisieParametreMethodeDto("motif", "string", 2, true, "\"aucun\""));
+
+        var export = await ExportAsync(c.Chef, racine);
+        (await ExportAsync(c.Chef, racine)).Should().Equal(export);
+        (await ExportAsync(c.Observateur, racine)).Should().Equal(export);
+        var texte = Encoding.UTF8.GetString(export);
+        texte.Should().StartWith("{\n  \"formatVersion\": 1,");
+        Regex.IsMatch(texte, "[0-9a-f]{8}-[0-9a-f]{4}-").Should().BeFalse("le fichier référence les éléments par noms, jamais par identifiant");
+        texte.Should().Contain("\"parent\": {").And.Contain("\"strategieHeritage\": \"Tpt\"").And.Contain("\"role\": \"parent\"")
+            .And.Contain("ix_evenement_debut").And.Contain("\"Reporter\"").And.Contain("\"membre_projet\"");
+        var piece = await c.Chef.GetAsync($"{racine}/export?telecharger=true");
+        piece.Content.Headers.ContentDisposition!.FileName.Should().Be("modele-v1.json");
+        (await piece.Content.ReadAsByteArrayAsync()).Should().Equal(export);
+
+        await Attendre(ImportAsync(c.Observateur, c.Racine, export), HttpStatusCode.Forbidden);
+        var r = await ImportAsync(c.Chef, c.Racine, export);
+        r.StatusCode.Should().Be(HttpStatusCode.Created, await r.Content.ReadAsStringAsync());
+        var importe = (await r.Content.ReadFromJsonAsync<ModeleDto>())!;
+        (importe.NumeroVersion, importe.Statut, importe.Nom).Should().Be((2, StatutModeleDto.Brouillon, "GestionProjet"));
+        r.Headers.Location!.ToString().Should().Be($"{c.Racine}/{importe.Id}");
+
+        var reexport = await ExportAsync(c.Chef, $"{c.Racine}/{importe.Id}");
+        Encoding.UTF8.GetString(reexport).Should().Be(texte);
+        reexport.Should().Equal(export);
+        (await ListerAsync<DefautCoherenceDto>(c.Chef, $"{c.Racine}/{importe.Id}/coherence")).Should().BeEmpty();
+    }
+
+    /// <summary>Import refusé (422) avec la liste des erreurs et leur chemin JSON, sans rien créer ; version de format inconnue ; JSON non conforme ; 413.</summary>
+    [Fact]
+    public async Task Echange_import_invalide_422_sans_rien_creer_et_version_inconnue_refusee()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        await NouveauModeleAsync(c);
+        async Task<int> NombreAsync() => (await ListerAsync<ModeleDto>(c.Chef, c.Racine)).Count;
+        async Task<int> ModulesAsync() => int.Parse((await ScalarAsync(
+            $"SELECT count(*) FROM modelisation.module mo JOIN modelisation.modele_domaine m ON m.id = mo.modele_id WHERE m.projet_id = '{c.P}'"))!, CultureInfo.InvariantCulture);
+
+        // Erreurs du fichier : toutes rendues, chacune à son chemin.
+        var invalide = ModeleFichier(
+            [
+                ModuleFichier("REF",
+                    EntiteFichier("client", "absent", AttributFichier("statut", TypeLogiqueDto.Enum, enumeration: new ReferenceElementDto("REF", "inconnue"))),
+                    EntiteFichier("Mauvais Nom"),
+                    EntiteFichier("produit", null, AttributFichier("prix", TypeLogiqueDto.Decimal))),
+                ModuleFichier("REF"),
+            ],
+            new AssociationEchangeDto("achete", "achete", NatureAssociationDto.Association, RegleSuppressionDto.Restrict,
+                [PatteFichier("REF", "client", CardinaliteMaxDto.N), PatteFichier("REF", "fantome", CardinaliteMaxDto.N, ordre: 2)], []));
+        var erreurs = await ErreursImportAsync(await ImportAsync(c.Chef, c.Racine, Fichier(invalide)));
+        erreurs.Select(e => e.Chemin).Should().BeEquivalentTo(
+            "$.modules[1].code",
+            "$.modules[0].entites[0].attributs[1].enumeration",
+            "$.modules[0].entites[0].attributLibelle",
+            "$.modules[0].entites[1].nomTechnique",
+            "$.modules[0].entites[2].attributs[1].precisionNum",
+            "$.associations[0].pattes[1].entite");
+        erreurs.Should().OnlyContain(e => e.Message.Length > 0);
+        erreurs.Single(e => e.Chemin.EndsWith(".enumeration", StringComparison.Ordinal)).Message.Should().Contain("REF.inconnue");
+
+        // Règle vérifiée par un service à la création (réflexive sans rôle) : 422 au chemin de la patte, transaction annulée (ni modèle ni module).
+        var reflexive = ModeleFichier([ModuleFichier("REF", EntiteFichier("noeud"))],
+            new AssociationEchangeDto("arbre", "arbre", NatureAssociationDto.Association, RegleSuppressionDto.Restrict,
+                [PatteFichier("REF", "noeud", CardinaliteMaxDto.N), PatteFichier("REF", "noeud", CardinaliteMaxDto.Un, ordre: 2)], []));
+        var (avant, modulesAvant) = (await NombreAsync(), await ModulesAsync());
+        var refus = await ErreursImportAsync(await ImportAsync(c.Chef, c.Racine, Fichier(reflexive)));
+        refus.Should().ContainSingle().Which.Should().Be(("$.associations[0].pattes[1]", "Association réflexive : chaque patte doit porter un rôle."));
+        (await NombreAsync(), await ModulesAsync()).Should().Be((avant, modulesAvant));
+
+        // Version de format inconnue, absente ; JSON invalide ; propriété inconnue ; null interdit.
+        var valide = Encoding.UTF8.GetString(Fichier(ModeleFichier([ModuleFichier("REF", EntiteFichier("noeud"))])));
+        var v2 = await ErreursImportAsync(await ImportAsync(c.Chef, c.Racine, Encoding.UTF8.GetBytes(valide.Replace("\"formatVersion\": 1", "\"formatVersion\": 2", StringComparison.Ordinal))));
+        v2.Should().ContainSingle().Which.Should().Be(("$.formatVersion", "Version de format 2 non prise en charge : seule la version 1 est acceptée."));
+        (await ErreursImportAsync(await ImportAsync(c.Chef, c.Racine, Encoding.UTF8.GetBytes("{\"nom\": \"x\"}")))).Single().Chemin.Should().Be("$.formatVersion");
+        (await ErreursImportAsync(await ImportAsync(c.Chef, c.Racine, Encoding.UTF8.GetBytes("{\"formatVersion\": 1,")))).Should().ContainSingle();
+        var inconnue = await ErreursImportAsync(await ImportAsync(c.Chef, c.Racine,
+            Encoding.UTF8.GetBytes(valide.Replace("\"namespaceRacine\": \"Acme.Import\"", "\"namespaceRacine\": \"Acme.Import\", \"intrus\": 1", StringComparison.Ordinal))));
+        inconnue.Should().ContainSingle();
+        var nul = await ErreursImportAsync(await ImportAsync(c.Chef, c.Racine,
+            Encoding.UTF8.GetBytes(valide.Replace("\"code\": \"REF\"", "\"code\": null", StringComparison.Ordinal))));
+        nul.Single().Chemin.Should().Be("$.modules[0].code");
+        await Attendre(ImportAsync(c.Chef, c.Racine, new byte[(int)FormatEchangeModele.TailleMaxOctets + 1]), HttpStatusCode.RequestEntityTooLarge);
+        (await NombreAsync(), await ModulesAsync()).Should().Be((avant, modulesAvant));
+
+        // Le fichier valide passe.
+        await Attendre(ImportAsync(c.Chef, c.Racine, Encoding.UTF8.GetBytes(valide)), HttpStatusCode.Created);
+        (await NombreAsync()).Should().Be(avant + 1);
+    }
+
+    /// <summary>Périmètre : un vrai projet hors périmètre (Q de dir2) ou le projet P vu de dir2 → 404 en export comme en import.</summary>
+    [Fact]
+    public async Task Echange_perimetre_404_hors_perimetre()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var m = await NouveauModeleAsync(c);
+        var export = await ExportAsync(c.Chef, $"{c.Racine}/{m.Id}");
+        var dehors = Client(f, "dir2");
+        await Attendre(dehors.GetAsync($"{c.Racine}/{m.Id}/export"), HttpStatusCode.NotFound);
+        await Attendre(ImportAsync(dehors, c.Racine, export), HttpStatusCode.NotFound);
+        await Attendre(ImportAsync(dehors, c.Racine, Encoding.UTF8.GetBytes("pas du json")), HttpStatusCode.NotFound);
+
+        var r = await dehors.PostAsJsonAsync("/api/projets", new CreerProjetDto("Projet Q", _dev));
+        r.StatusCode.Should().Be(HttpStatusCode.Created, await r.Content.ReadAsStringAsync());
+        var racineQ = $"/api/projets/{(await r.Content.ReadFromJsonAsync<ProjetDto>())!.Id}/modeles";
+        await Attendre(dehors.GetAsync($"{racineQ}/{m.Id}/export"), HttpStatusCode.NotFound);
+        await Attendre(c.Chef.GetAsync($"{racineQ}/{m.Id}/export"), HttpStatusCode.NotFound);
+        await Attendre(ImportAsync(c.Chef, racineQ, export), HttpStatusCode.NotFound);
+        await Attendre(c.Chef.GetAsync($"{c.Racine}/{Guid.NewGuid()}/export"), HttpStatusCode.NotFound);
+        (await ListerAsync<ModeleDto>(dehors, racineQ)).Should().BeEmpty();
+    }
+
+    /// <summary>Tables d'association N:N du schéma de référence (2 FK NOT NULL, table non référencée, paire unique ou aucune colonne métier).</summary>
+    private static readonly string[] AssociationsReference =
+        ["agent_competence", "baseline_tache", "dependance_tache", "entite_interface", "index_attribut"];
+
+    /// <summary>
+    /// Rétro-ingénierie (P10-T05) de database/01-schema.sql chargé dans une base vierge dédiée : 64 tables reconnues (59 entités + 5 associations N:N),
+    /// modèle sans défaut ERREUR dont le MLD redonne les mêmes 64 tables, importé par le chemin d'import (201) et toujours sans ERREUR.
+    /// </summary>
+    [Fact]
+    public async Task Retro_ingenierie_du_schema_de_reference_64_tables_et_associations_N_N()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        IReadOnlyList<TableCatalogue> catalogue = [];
+        await SurBaseViergeAsync(async b =>
+        {
+            await new NpgsqlCommand(await File.ReadAllTextAsync(SchemaSql.Chemin()), b).ExecuteNonQueryAsync();
+            catalogue = await LecteurCataloguePostgres.LireAsync(b);
+        });
+
+        var attendues = SchemaSql.Tables().Select(t => $"{t.Schema}.{t.Table}").ToList();
+        attendues.Should().HaveCount(64);
+        catalogue.Select(t => $"{t.Schema}.{t.Nom}").Should().BeEquivalentTo(attendues);
+        catalogue.Single(t => t.Nom == "entite_organisationnelle").ClesEtrangeres.Select(k => (k.Colonnes[0], k.TableCible, k.SurSuppression))
+            .Should().BeEquivalentTo([("parent_id", "entite_organisationnelle", "RESTRICT"), ("responsable_id", "agent", "SET NULL")]);
+
+        var modele = RetroIngenierieMcd.Transformer(catalogue, "Référence", "Gprojet.Domaine");
+        var entites = modele.Modules.SelectMany(x => x.Entites).ToList();
+        var nn = modele.Associations.Where(a => a.Pattes.Count == 2 && a.Pattes.All(p => p.CardMax == CardinaliteMax.N)).ToList();
+        nn.Select(a => a.NomTechnique).Should().BeEquivalentTo(AssociationsReference);
+        (entites.Count + nn.Count).Should().Be(64);
+        var noms = entites.ToDictionary(e => e.Id, e => e.NomTechnique);
+        nn.Single(a => a.NomTechnique == "entite_interface").Should().Match<Association>(a => a.Attributs.Count == 0);
+        nn.Single(a => a.NomTechnique == "entite_interface").Pattes.Select(p => (noms[p.EntiteId], p.Role)).Should().Equal(("entite", "entite"), ("entite", "interface"));
+        nn.Single(a => a.NomTechnique == "dependance_tache").Attributs.Select(a => a.NomTechnique).Should().Equal("type_lien", "delai_j");
+        var ticket = entites.Single(e => e.NomTechnique == "ticket");
+        ticket.Attributs.Single(a => a.NomTechnique == "priorite").TypeLogique.Should().Be(TypeLogique.Enum);
+        modele.Associations.Should().Contain(a => a.NomTechnique == "fk_entite_organisationnelle_parent"
+                                                  && a.Pattes.All(p => noms[p.EntiteId] == "entite_organisationnelle" && p.Role != null));
+
+        ControleCoherence.Controler(modele).Where(d => d.Gravite == GraviteDefaut.Erreur).Should().BeEmpty();
+        TransformationMcdMld.Calculer(modele).Select(t => $"{t.Schema}.{t.Nom}").Should().BeEquivalentTo(attendues);
+
+        // Même chemin que l'import d'un fichier : nouveau modèle BROUILLON, rapport de cohérence sans ERREUR.
+        var r = await ImportAsync(c.Chef, c.Racine, JsonSerializer.SerializeToUtf8Bytes(EchangeModeleMapper.VersEchange(modele), FormatEchangeModele.Options));
+        r.StatusCode.Should().Be(HttpStatusCode.Created, await r.Content.ReadAsStringAsync());
+        var importe = (await r.Content.ReadFromJsonAsync<ModeleDto>())!;
+        importe.Statut.Should().Be(StatutModeleDto.Brouillon);
+        (await ListerAsync<DefautCoherenceDto>(c.Chef, $"{c.Racine}/{importe.Id}/coherence")).Should().NotContain(d => d.Gravite == GraviteDefautDto.Erreur);
+        (await ListerAsync<EntiteDto>(c.Chef, $"{c.Racine}/{importe.Id}/entites")).Should().HaveCount(entites.Count);
     }
 }

@@ -1222,3 +1222,24 @@
 **Hypothèse retenue par défaut** : attribut.valeur_defaut limité à : nombre signé, true/false/null, texte entre apostrophes (apostrophes doublées), now(), current_date, current_timestamp, uuidv7(), gen_random_uuid() — refus en 400 à la saisie et 422 à la génération ; types physiques limités à integer, bigint, smallint, numeric[(p[,s])], varchar[(n)], text, boolean, date, time, timestamp [with|without time zone], timestamptz, uuid, jsonb, bytea, double precision, real, suffixe [] optionnel (couvre correspondance_type) ; motif dupliqué entre ReglesModelisation et GenerateurMpdPostgres (couches), un test garantit l'identité ; un défaut texte non quoté (ACTIF) est refusé ; le générateur P11 devra traduire ces littéraux SQL en C#
 **Impact si l'hypothèse est fausse** : élargir la liste (char(n), json, interval, inet…) ; modèles existants avec un défaut hors liste = 422 jusqu'à correction
 **Réponse utilisateur** : _en attente_
+
+### H-175 · P10-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-02 09:17
+**Question** : Critère « 60 tables » et associations N:N reconnues ?
+**Hypothèse retenue par défaut** : le critère s'applique au schéma de référence actuel : 64 tables métier de database/01-schema.sql (hors quartz et __EFMigrationsHistory) → 59 entités + 5 associations N:N : org.agent_competence, planif.baseline_tache, planif.dependance_tache (réflexive), modelisation.entite_interface (pure, réflexive), modelisation.index_attribut ; restent des entités lien_ticket, rattachement, validation_phase (pas d'unicité sur la paire) et membre_projet (3 FK) ; règle de reconnaissance : exactement 2 FK NOT NULL, table non référencée, et soit aucune colonne métier soit unicité sur la paire
+**Impact si l'hypothèse est fausse** : assouplir le critère ou la règle d'unicité
+**Réponse utilisateur** : _en attente_
+
+### H-176 · P10-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-02 09:17
+**Question** : Connexion de la rétro-ingénierie et pertes assumées ?
+**Hypothèse retenue par défaut** : service interne recevant une connexion ouverte, aucun endpoint HTTP et jamais de chaîne de connexion venue d'une requête (SSRF/fuite) ; pertes : FK composites ou vers table hors catalogue gardées en attributs, CHECK non énumération, index non uniques, héritage TPT non reconnu, PK id non UUID (commun.historique bigint) devient identifiant UUID, ltree/inet/time/inconnus = TEXTE_LONG, tableaux = JSON, numeric sans précision/real/double = DECIMAL(38,10), défauts hors liste blanche ignorés, associations 1-N nommées fk_<table>_<colonne>, module = schéma en majuscules, libellé = premier de libelle/nom/intitule/titre/code/numero
+**Impact si l'hypothèse est fausse** : page de rétro-ingénierie à venir avec cas d'usage restreint
+**Réponse utilisateur** : _en attente_
+
+### H-177 · P10-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-02 09:17
+**Question** : Format d'échange JSON et performance de l'import ?
+**Hypothèse retenue par défaut** : formatVersion 1, références par code de module et noms techniques, sortie déterministe sans id ni horodatage, entite_interface absente du format (absente de l'API T01), fichier en corps application/json borné à 5 Mo (413) lu en flux, lecture stricte (propriété inconnue refusée) ; l'import enregistre chaque élément aussitôt (environ un millier d'enregistrements pour le modèle de référence dans une transaction), durée non mesurée ; erreurs de structure toutes listées, erreurs de service à la première
+**Impact si l'hypothèse est fausse** : optimiser l'import volumineux ; ajouter entite_interface
+**Réponse utilisateur** : _en attente_

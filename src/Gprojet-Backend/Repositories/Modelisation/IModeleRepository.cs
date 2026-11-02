@@ -23,8 +23,8 @@ public interface IModeleRepository
     Task<ModeleDomaine?> ObtenirModeleAsync(Guid projetId, Guid modeleId, CancellationToken ct = default);
 
     /// <summary>
-    /// Modèle du projet en entier, non suivi : modules → entités → attributs, modules → énumérations → valeurs, associations → pattes et attributs
-    /// (contrôle de cohérence).
+    /// Modèle du projet en entier, non suivi : modules → entités → attributs, index (et leurs attributs), méthodes (et leurs paramètres) ;
+    /// modules → énumérations → valeurs ; associations → pattes et attributs (contrôle de cohérence, MLD, MPD, export).
     /// </summary>
     Task<ModeleDomaine?> ChargerModeleCompletAsync(Guid projetId, Guid modeleId, CancellationToken ct = default);
 
