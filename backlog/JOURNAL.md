@@ -774,3 +774,12 @@
 - **2026-11-02 09:18** — Hypothèse H-177 créée pour P10-T05 (bloquante : non).
 - **2026-11-02 09:18** — NOTE P10-T05 — exécuteur OK (essai 1, repris après limite d'usage) : ModelisationApi|RetroIngenierieMcd|Architecture 58/58
 - **2026-11-02 09:28** — NOTE P10-T05 — vérificateur OK (essai 1) ; profondeur JSON = défaut System.Text.Json (64), non testée
+- **2026-11-02 09:28** — NOTE P10-T05 — commit 1d569f6
+- **2026-11-02 09:28** — P10-T05 EN_COURS → A_VALIDER — preuve : dotnet test RetroIngenierieMcd|ModelisationApi|Architecture → 58/58 (export → import → export identique octet par octet, sans GUID ; import invalide 422 avec 6 chemins JSON, rien créé ; fichier > 5 Mo 413 ; rétro-ingénierie du schéma de référence : 64 tables = 59 entités + 5 associations N:N dont entite_interface, base vierge gp_mpd_* supprimée); vérificateur OK; commit 1d569f6
+- **2026-11-02 09:28** — P10-T06 NON_FAIT → EN_COURS
+- **2026-11-02 09:28** — NOTE P10-T06 — délégué à executeur-opus (essai 1)
+- **2026-11-02 09:52** — Hypothèse H-178 créée pour P10-T06 (bloquante : non).
+- **2026-11-02 09:53** — Hypothèse H-179 créée pour P10-T06 (bloquante : non).
+- **2026-11-02 09:53** — Hypothèse H-180 créée pour P10-T06 (bloquante : non).
+- **2026-11-02 09:53** — NOTE P10-T06 — exécuteur OK (essai 1) : 630 écarts listés et justifiés (docs/modules/modelisation.md), Modelisation|ModelePlateforme|Architecture 196/196
+- **2026-11-02 09:54** — NOTE P10-T06 — vérificateur OK (essai 1)

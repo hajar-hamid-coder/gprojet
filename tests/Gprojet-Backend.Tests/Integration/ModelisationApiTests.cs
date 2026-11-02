@@ -1327,4 +1327,23 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
         (await ListerAsync<DefautCoherenceDto>(c.Chef, $"{c.Racine}/{importe.Id}/coherence")).Should().NotContain(d => d.Gravite == GraviteDefautDto.Erreur);
         (await ListerAsync<EntiteDto>(c.Chef, $"{c.Racine}/{importe.Id}/entites")).Should().HaveCount(entites.Count);
     }
+
+    /// <summary>
+    /// Dogfooding (P10-T06) : le modèle de la plateforme versionné (database/modele-plateforme.json, produit par <see cref="ModelePlateformeTests"/>)
+    /// s'importe par l'API sans défaut ERREUR, et le MPD de la version importée (MLD persisté puis script SQL) est database/modele-plateforme.sql.
+    /// </summary>
+    [Fact]
+    public async Task Modele_de_la_plateforme_du_depot_importe_sans_erreur_redonne_le_MPD_du_depot()
+    {
+        await using var f = Fabrique();
+        var c = await ContexteAsync(f);
+        var dossier = Path.GetDirectoryName(SchemaSql.Chemin())!;
+        var r = await ImportAsync(c.Chef, c.Racine, await File.ReadAllBytesAsync(Path.Combine(dossier, "modele-plateforme.json")));
+        r.StatusCode.Should().Be(HttpStatusCode.Created, await r.Content.ReadAsStringAsync());
+        var racine = $"{c.Racine}/{(await r.Content.ReadFromJsonAsync<ModeleDto>())!.Id}";
+        (await ListerAsync<DefautCoherenceDto>(c.Chef, $"{racine}/coherence")).Should().NotContain(d => d.Gravite == GraviteDefautDto.Erreur);
+
+        (await GenererMldAsync(c.Chef, racine)).Tables.Should().HaveCount(64);
+        (await SqlAsync(c.Chef, racine)).Should().Be(await File.ReadAllTextAsync(Path.Combine(dossier, "modele-plateforme.sql")));
+    }
 }

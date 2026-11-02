@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-10-30 15:28 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-02 09:28 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ _Mis à jour le 2026-10-30 15:28 par scripts/backlog.py — ne pas modifier à l
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
-| P10 | Modélisation et diagrammes | 🔄 EN_COURS | opus | 4/9 |
+| P10 | Modélisation et diagrammes | 🔄 EN_COURS | opus | 5/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -642,13 +642,13 @@ _Mis à jour le 2026-10-30 15:28 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : le SQL généré pour un modèle de test s'exécute sans erreur sur l'instance `pg-test` ; idempotence textuelle (deux générations identiques).
 
 ### P10-T05 · Import / export et rétro-ingénierie
-> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 5 · **Dépend de** : P10-T04
+> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 5 · **Dépend de** : P10-T04
 
 **Explication** : export / import d'un modèle complet en JSON versionné ; rétro-ingénierie d'une base PostgreSQL existante (`pg_catalog`) → MLD → MCD (tables d'association reconnues comme associations N:N).
 **Test de validation** : aller-retour export → import → export identique ; rétro-ingénierie de la base de référence → 60 tables et associations N:N reconnues (`entite_interface`, etc.).
 
 ### P10-T06 · Dogfooding : la plateforme se décrit elle-même
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P10-T05
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P10-T05
 
 **Explication** : construire le modèle de la plateforme (par rétro-ingénierie puis ajustements : rôles, natures d'association, options), générer son SQL et le comparer à `database/01-schema.sql` avec `scripts/comparer-schema.py`. Consigner chaque écart irréductible.
 **Test de validation** : `python scripts/comparer-schema.py --gauche database/01-schema.sql --droite <sql généré>` → 0 écart, ou écarts listés **et** justifiés dans `docs/modules/modelisation.md`.

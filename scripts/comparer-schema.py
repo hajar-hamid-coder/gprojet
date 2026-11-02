@@ -10,6 +10,9 @@ Exclusion explicite : la table __EFMigrationsHistory (et sa clé primaire), prop
 
   python scripts/comparer-schema.py              « 0 écart » et code 0, sinon liste des écarts et code 1
   python scripts/comparer-schema.py --auto-test  contrôle négatif : altère ref_ef et exige que les écarts soient vus
+  python scripts/comparer-schema.py --gauche a.sql --droite b.sql
+                                                 compare deux scripts SQL, chargés chacun seul (sans données) dans une base
+                                                 vierge de pg-test (cmp_gauche, cmp_droite) ; mêmes requêtes, même exclusion
 """
 import importlib.util
 import os
@@ -98,18 +101,36 @@ def photo(base: str) -> dict[str, dict[str, str]]:
     return resultat
 
 
-def comparer() -> list[str]:
-    a, b = photo("ref_sql"), photo("ref_ef")
+def creer_bases_fichiers(gauche: Path, droite: Path) -> None:
+    pg.demarrer(True)
+    for base, fichier in (("cmp_gauche", gauche), ("cmp_droite", droite)):
+        psql("postgres", "-c", f"DROP DATABASE IF EXISTS {base} WITH (FORCE);")
+        psql("postgres", "-c", f"CREATE DATABASE {base};")
+        psql(base, "-f", str(fichier))
+
+
+def option(nom: str) -> Path | None:
+    if nom not in sys.argv:
+        return None
+    i = sys.argv.index(nom) + 1
+    if i >= len(sys.argv) or not Path(sys.argv[i]).is_file():
+        raise SystemExit(f"ERREUR : {nom} attend un fichier SQL existant.")
+    return Path(sys.argv[i]).resolve()
+
+
+def comparer(bases=("ref_sql", "ref_ef"), noms=("01-schema.sql", "migration")) -> list[str]:
+    a, b = photo(bases[0]), photo(bases[1])
+    ga, gb = (n.ljust(max(map(len, noms))) for n in noms)
     ecarts = []
     for categorie in REQUETES:
         ra, rb = a[categorie], b[categorie]
         for cle in sorted(ra.keys() | rb.keys()):
             if cle not in rb:
-                ecarts.append(f"[{categorie}] {cle} : seulement dans 01-schema.sql ({ra[cle]})")
+                ecarts.append(f"[{categorie}] {cle} : seulement dans {noms[0]} ({ra[cle]})")
             elif cle not in ra:
-                ecarts.append(f"[{categorie}] {cle} : seulement dans la migration ({rb[cle]})")
+                ecarts.append(f"[{categorie}] {cle} : seulement dans {'la migration' if noms[1] == 'migration' else noms[1]} ({rb[cle]})")
             elif ra[cle] != rb[cle]:
-                ecarts.append(f"[{categorie}] {cle} :\n    01-schema.sql : {ra[cle]}\n    migration     : {rb[cle]}")
+                ecarts.append(f"[{categorie}] {cle} :\n    {ga} : {ra[cle]}\n    {gb} : {rb[cle]}")
     taille = {c: len(a[c]) for c in REQUETES}
     print("Objets comparés (référence) : " + ", ".join(f"{c}={n}" for c, n in taille.items()))
     print(f"Exclusion explicite : {EXCLUSION}")
@@ -117,6 +138,16 @@ def comparer() -> list[str]:
 
 
 def main() -> int:
+    gauche, droite = option("--gauche"), option("--droite")
+    if (gauche is None) != (droite is None):
+        raise SystemExit("ERREUR : --gauche et --droite vont ensemble.")
+    if gauche:
+        creer_bases_fichiers(gauche, droite)
+        ecarts = comparer(("cmp_gauche", "cmp_droite"), (gauche.name, droite.name))
+        for e in ecarts:
+            print(e)
+        print(f"{len(ecarts)} écart{'s' if len(ecarts) > 1 else ''}")
+        return 1 if ecarts else 0
     creer_bases()
     if "--auto-test" in sys.argv:
         # Trois altérations de nature différente : type de colonne, index supprimé, défaut modifié.

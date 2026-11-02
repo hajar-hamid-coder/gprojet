@@ -1,0 +1,800 @@
+[extension] ltree @public : seulement dans 01-schema.sql ()
+[relation] commun.historique_id_seq : seulement dans 01-schema.sql (S | p)
+[colonne] commun.historique.action :
+    01-schema.sql         : character varying(15) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] commun.historique.adresse_ip :
+    01-schema.sql         : inet | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : text | NULL | <sans defaut> |  |  | 
+[colonne] commun.historique.empreinte :
+    01-schema.sql         : character(64) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(64) | NOT NULL | <sans defaut> |  |  | 
+[colonne] commun.historique.empreinte_precedente :
+    01-schema.sql         : character(64) | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(64) | NULL | <sans defaut> |  |  | 
+[colonne] commun.historique.id :
+    01-schema.sql         : bigint | NOT NULL | <sans defaut> | a |  | 
+    modele-plateforme.sql : uuid | NOT NULL | uuidv7() |  |  | 
+[colonne] commun.parametre.type_valeur :
+    01-schema.sql         : character varying(10) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] commun.piece_jointe.empreinte_sha256 :
+    01-schema.sql         : character(64) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(64) | NOT NULL | <sans defaut> |  |  | 
+[colonne] commun.piece_jointe.taille_octets :
+    01-schema.sql         : bigint | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] modelisation.association.nature :
+    01-schema.sql         : character varying(15) | NOT NULL | 'ASSOCIATION'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'ASSOCIATION'::character varying |  |  | 
+[colonne] modelisation.association.regle_suppression :
+    01-schema.sql         : character varying(10) | NOT NULL | 'RESTRICT'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'RESTRICT'::character varying |  |  | 
+[colonne] modelisation.attribut.controle_ui :
+    01-schema.sql         : character varying(10) | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NULL | <sans defaut> |  |  | 
+[colonne] modelisation.attribut.echelle :
+    01-schema.sql         : smallint | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NULL | <sans defaut> |  |  | 
+[colonne] modelisation.attribut.ordre :
+    01-schema.sql         : smallint | NOT NULL | 1 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 1 |  |  | 
+[colonne] modelisation.attribut.precision_num :
+    01-schema.sql         : smallint | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NULL | <sans defaut> |  |  | 
+[colonne] modelisation.attribut.type_logique :
+    01-schema.sql         : character varying(15) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] modelisation.attribut.visibilite :
+    01-schema.sql         : character varying(10) | NOT NULL | 'PUBLIC'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'PUBLIC'::character varying |  |  | 
+[colonne] modelisation.cle_etrangere.on_delete :
+    01-schema.sql         : character varying(10) | NOT NULL | 'RESTRICT'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'RESTRICT'::character varying |  |  | 
+[colonne] modelisation.colonne.ordre :
+    01-schema.sql         : smallint | NOT NULL | 1 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 1 |  |  | 
+[colonne] modelisation.config_generation.architecture :
+    01-schema.sql         : character varying(20) | NOT NULL | 'COUCHES_GP'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'COUCHES_GP'::character varying |  |  | 
+[colonne] modelisation.config_generation.stack_back :
+    01-schema.sql         : character varying(20) | NOT NULL | 'DOTNET_10'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'DOTNET_10'::character varying |  |  | 
+[colonne] modelisation.config_generation.stack_front :
+    01-schema.sql         : character varying(20) | NOT NULL | 'BLAZOR_WASM'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'BLAZOR_WASM'::character varying |  |  | 
+[colonne] modelisation.correspondance_type.cible :
+    01-schema.sql         : character varying(15) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] modelisation.diagramme.statut_validation :
+    01-schema.sql         : character varying(15) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+[colonne] modelisation.diagramme.type :
+    01-schema.sql         : character varying(20) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] modelisation.element_diagramme.type_element :
+    01-schema.sql         : character varying(20) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] modelisation.entite.stereotype :
+    01-schema.sql         : character varying(15) | NOT NULL | 'ENTITE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'ENTITE'::character varying |  |  | 
+[colonne] modelisation.entite.strategie_heritage :
+    01-schema.sql         : character varying(5) | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NULL | <sans defaut> |  |  | 
+[colonne] modelisation.enumeration.stockage :
+    01-schema.sql         : character varying(10) | NOT NULL | 'TEXTE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'TEXTE'::character varying |  |  | 
+[colonne] modelisation.execution_generation.commit_sha :
+    01-schema.sql         : character(40) | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(40) | NULL | <sans defaut> |  |  | 
+[colonne] modelisation.execution_generation.statut :
+    01-schema.sql         : character varying(10) | NOT NULL | 'EN_COURS'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'EN_COURS'::character varying |  |  | 
+[colonne] modelisation.index_attribut.ordre :
+    01-schema.sql         : smallint | NOT NULL | 1 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 1 |  |  | 
+[colonne] modelisation.methode.couche_cible :
+    01-schema.sql         : character varying(15) | NOT NULL | 'SERVICE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'SERVICE'::character varying |  |  | 
+[colonne] modelisation.methode.ordre :
+    01-schema.sql         : smallint | NOT NULL | 1 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 1 |  |  | 
+[colonne] modelisation.methode.visibilite :
+    01-schema.sql         : character varying(10) | NOT NULL | 'PUBLIC'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'PUBLIC'::character varying |  |  | 
+[colonne] modelisation.modele_domaine.sgbd_cible :
+    01-schema.sql         : character varying(20) | NOT NULL | 'POSTGRESQL'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'POSTGRESQL'::character varying |  |  | 
+[colonne] modelisation.modele_domaine.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+[colonne] modelisation.module.ordre :
+    01-schema.sql         : smallint | NOT NULL | 1 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 1 |  |  | 
+[colonne] modelisation.parametre_methode.ordre :
+    01-schema.sql         : smallint | NOT NULL | 1 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 1 |  |  | 
+[colonne] modelisation.patte.card_max :
+    01-schema.sql         : character varying(1) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] modelisation.patte.card_min :
+    01-schema.sql         : smallint | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] modelisation.patte.ordre :
+    01-schema.sql         : smallint | NOT NULL | 1 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 1 |  |  | 
+[colonne] modelisation.template_generation.couche :
+    01-schema.sql         : character varying(15) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] modelisation.template_generation.portee :
+    01-schema.sql         : character varying(10) | NOT NULL | 'ENTITE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'ENTITE'::character varying |  |  | 
+[colonne] modelisation.valeur_enumeration.ordre :
+    01-schema.sql         : smallint | NOT NULL | 1 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 1 |  |  | 
+[colonne] org.absence.type :
+    01-schema.sql         : character varying(20) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] org.agent_competence.niveau :
+    01-schema.sql         : smallint | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] org.entite_organisationnelle.chemin :
+    01-schema.sql         : ltree | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : text | NOT NULL | <sans defaut> |  |  | 
+[colonne] org.entite_organisationnelle.niveau :
+    01-schema.sql         : character varying(20) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.dependance_tache.type_lien :
+    01-schema.sql         : character varying(15) | NOT NULL | 'FIN_DEBUT'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'FIN_DEBUT'::character varying |  |  | 
+[colonne] planif.lien_ticket.type_lien :
+    01-schema.sql         : character varying(15) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.livrable.statut :
+    01-schema.sql         : character varying(20) | NOT NULL | 'A_PRODUIRE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'A_PRODUIRE'::character varying |  |  | 
+[colonne] planif.phase.mode_enchainement :
+    01-schema.sql         : character varying(20) | NOT NULL | 'SEQUENTIEL'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'SEQUENTIEL'::character varying |  |  | 
+[colonne] planif.phase.ordre :
+    01-schema.sql         : smallint | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.phase.statut :
+    01-schema.sql         : character varying(20) | NOT NULL | 'A_VENIR'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'A_VENIR'::character varying |  |  | 
+[colonne] planif.statut_workflow.categorie :
+    01-schema.sql         : character varying(10) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.statut_workflow.ordre :
+    01-schema.sql         : smallint | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.tache.mode_execution :
+    01-schema.sql         : character varying(15) | NOT NULL | 'SEQUENTIELLE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'SEQUENTIELLE'::character varying |  |  | 
+[colonne] planif.tache.ordre :
+    01-schema.sql         : smallint | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.tache.priorite :
+    01-schema.sql         : character varying(20) | NOT NULL | 'NORMALE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'NORMALE'::character varying |  |  | 
+[colonne] planif.ticket.priorite :
+    01-schema.sql         : character varying(20) | NOT NULL | 'NORMALE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'NORMALE'::character varying |  |  | 
+[colonne] planif.ticket.severite :
+    01-schema.sql         : character varying(20) | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NULL | <sans defaut> |  |  | 
+[colonne] planif.transition.roles_autorises :
+    01-schema.sql         : text[] | NOT NULL | '{}'::text[] |  |  | 
+    modele-plateforme.sql : jsonb | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.validation_phase.decision :
+    01-schema.sql         : character varying(15) | NOT NULL | 'EN_ATTENTE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'EN_ATTENTE'::character varying |  |  | 
+[colonne] planif.validation_phase.ordre_niveau :
+    01-schema.sql         : smallint | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.validation_phase.tour :
+    01-schema.sql         : smallint | NOT NULL | 1 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 1 |  |  | 
+[colonne] planif.workflow.type_element :
+    01-schema.sql         : character varying(10) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] projet.affectation_projet.niveau_cible :
+    01-schema.sql         : character varying(20) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] projet.affectation_projet.statut :
+    01-schema.sql         : character varying(20) | NOT NULL | 'EN_ATTENTE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'EN_ATTENTE'::character varying |  |  | 
+[colonne] projet.element_raid.criticite : seulement dans 01-schema.sql (smallint | NULL | (probabilite * impact) |  | s | )
+[colonne] projet.element_raid.impact :
+    01-schema.sql         : smallint | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NULL | <sans defaut> |  |  | 
+[colonne] projet.element_raid.probabilite :
+    01-schema.sql         : smallint | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NULL | <sans defaut> |  |  | 
+[colonne] projet.element_raid.statut :
+    01-schema.sql         : character varying(20) | NOT NULL | 'OUVERT'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'OUVERT'::character varying |  |  | 
+[colonne] projet.element_raid.type :
+    01-schema.sql         : character varying(20) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] projet.jalon.statut :
+    01-schema.sql         : character varying(20) | NOT NULL | 'A_VENIR'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'A_VENIR'::character varying |  |  | 
+[colonne] projet.membre_projet.role_projet :
+    01-schema.sql         : character varying(20) | NOT NULL | 'MEMBRE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'MEMBRE'::character varying |  |  | 
+[colonne] projet.modele_phase.mode_enchainement :
+    01-schema.sql         : character varying(20) | NOT NULL | 'SEQUENTIEL'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'SEQUENTIEL'::character varying |  |  | 
+[colonne] projet.modele_phase.ordre :
+    01-schema.sql         : smallint | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] projet.projet.chemin_entite :
+    01-schema.sql         : ltree | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : text | NOT NULL | <sans defaut> |  |  | 
+[colonne] projet.projet.meteo :
+    01-schema.sql         : character varying(10) | NOT NULL | 'VERT'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'VERT'::character varying |  |  | 
+[colonne] projet.projet.mode_ordonnancement :
+    01-schema.sql         : character varying(10) | NOT NULL | 'BLOQUANT'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'BLOQUANT'::character varying |  |  | 
+[colonne] projet.projet.priorite :
+    01-schema.sql         : character varying(20) | NOT NULL | 'NORMALE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'NORMALE'::character varying |  |  | 
+[colonne] projet.projet.statut :
+    01-schema.sql         : character varying(20) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+[colonne] temps.alerte_charge.type_element :
+    01-schema.sql         : character varying(10) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] temps.feuille_temps.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+[colonne] temps.saisie_temps.source :
+    01-schema.sql         : character varying(10) | NOT NULL | 'MANUEL'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'MANUEL'::character varying |  |  | 
+[contrainte] commun.abonnement abonnement_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.abonnement fk_abonnement_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.commentaire commentaire_auteur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (auteur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] commun.commentaire commentaire_parent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (parent_id) REFERENCES commun.commentaire(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.commentaire fk_commentaire_auteur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (auteur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] commun.commentaire fk_commentaire_parent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (parent_id) REFERENCES commun.commentaire(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.historique ck_historique_action : seulement dans modele-plateforme.sql (c | CHECK (((action)::text = ANY ((ARRAY['CREATION'::character varying, 'MODIFICATION'::character varying, 'SUPPRESSION'::character varying, 'RESTAURATION'::character varying, 'CONSULTATION'::character varying])::text[]))) | f | f)
+[contrainte] commun.historique historique_action_check : seulement dans 01-schema.sql (c | CHECK (((action)::text = ANY ((ARRAY['CREATION'::character varying, 'MODIFICATION'::character varying, 'SUPPRESSION'::character varying, 'RESTAURATION'::character varying, 'CONSULTATION'::character varying])::text[]))) | f | f)
+[contrainte] commun.notification fk_notification_destinataire_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (destinataire_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.notification notification_destinataire_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (destinataire_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.parametre ck_parametre_type_valeur : seulement dans modele-plateforme.sql (c | CHECK (((type_valeur)::text = ANY ((ARRAY['TEXTE'::character varying, 'ENTIER'::character varying, 'DECIMAL'::character varying, 'BOOLEEN'::character varying, 'JSON'::character varying])::text[]))) | f | f)
+[contrainte] commun.parametre parametre_type_valeur_check : seulement dans 01-schema.sql (c | CHECK (((type_valeur)::text = ANY ((ARRAY['TEXTE'::character varying, 'ENTIER'::character varying, 'DECIMAL'::character varying, 'BOOLEEN'::character varying, 'JSON'::character varying])::text[]))) | f | f)
+[contrainte] commun.piece_jointe fk_piece_jointe_televerse_par_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (televerse_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] commun.piece_jointe piece_jointe_taille_octets_check : seulement dans 01-schema.sql (c | CHECK ((taille_octets >= 0)) | f | f)
+[contrainte] commun.piece_jointe piece_jointe_televerse_par_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (televerse_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] commun.preference_notification fk_preference_notification_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.preference_notification preference_notification_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.association association_modele_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.association association_nature_check : seulement dans 01-schema.sql (c | CHECK (((nature)::text = ANY ((ARRAY['ASSOCIATION'::character varying, 'COMPOSITION'::character varying, 'AGREGATION'::character varying, 'POLYMORPHE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.association association_regle_suppression_check : seulement dans 01-schema.sql (c | CHECK (((regle_suppression)::text = ANY ((ARRAY['CASCADE'::character varying, 'RESTRICT'::character varying, 'SET_NULL'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.association ck_association_nature : seulement dans modele-plateforme.sql (c | CHECK (((nature)::text = ANY ((ARRAY['ASSOCIATION'::character varying, 'COMPOSITION'::character varying, 'AGREGATION'::character varying, 'POLYMORPHE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.association ck_association_regle_suppression : seulement dans modele-plateforme.sql (c | CHECK (((regle_suppression)::text = ANY ((ARRAY['CASCADE'::character varying, 'RESTRICT'::character varying, 'SET_NULL'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.association fk_association_modele_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.attribut attribut_association_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (association_id) REFERENCES modelisation.association(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.attribut attribut_controle_ui_check : seulement dans 01-schema.sql (c | CHECK (((controle_ui)::text = ANY ((ARRAY['TEXTE'::character varying, 'ZONE'::character varying, 'NOMBRE'::character varying, 'DATE'::character varying, 'LISTE'::character varying, 'CASE'::character varying, 'FICHIER'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.attribut attribut_echelle_check : seulement dans 01-schema.sql (c | CHECK ((echelle >= 0)) | f | f)
+[contrainte] modelisation.attribut attribut_entite_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.attribut attribut_enumeration_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (enumeration_id) REFERENCES modelisation.enumeration(id) ON DELETE RESTRICT | f | f)
+[contrainte] modelisation.attribut attribut_longueur_check : seulement dans 01-schema.sql (c | CHECK ((longueur > 0)) | f | f)
+[contrainte] modelisation.attribut attribut_nom_technique_check : seulement dans 01-schema.sql (c | CHECK (((nom_technique)::text ~ '^[a-z][a-z0-9_]*$'::text)) | f | f)
+[contrainte] modelisation.attribut attribut_precision_num_check : seulement dans 01-schema.sql (c | CHECK (((precision_num >= 1) AND (precision_num <= 38))) | f | f)
+[contrainte] modelisation.attribut attribut_type_logique_check : seulement dans 01-schema.sql (c | CHECK (((type_logique)::text = ANY ((ARRAY['TEXTE'::character varying, 'TEXTE_LONG'::character varying, 'ENTIER'::character varying, 'DECIMAL'::character varying, 'BOOLEEN'::character varying, 'DATE'::character varying, 'DATE_HEURE'::character varying, 'UUID'::character varying, 'ENUM'::character varying, 'JSON'::character varying, 'FICHIER'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.attribut attribut_visibilite_check : seulement dans 01-schema.sql (c | CHECK (((visibilite)::text = ANY ((ARRAY['PUBLIC'::character varying, 'PROTEGE'::character varying, 'PRIVE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.attribut ck_attribut_controle_ui : seulement dans modele-plateforme.sql (c | CHECK (((controle_ui)::text = ANY ((ARRAY['TEXTE'::character varying, 'ZONE'::character varying, 'NOMBRE'::character varying, 'DATE'::character varying, 'LISTE'::character varying, 'CASE'::character varying, 'FICHIER'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.attribut ck_attribut_decimal : seulement dans 01-schema.sql (c | CHECK ((((type_logique)::text <> 'DECIMAL'::text) OR (precision_num IS NOT NULL))) | f | f)
+[contrainte] modelisation.attribut ck_attribut_echelle : seulement dans 01-schema.sql (c | CHECK (((echelle IS NULL) OR (precision_num IS NULL) OR (echelle <= precision_num))) | f | f)
+[contrainte] modelisation.attribut ck_attribut_enum : seulement dans 01-schema.sql (c | CHECK ((((type_logique)::text = 'ENUM'::text) = (enumeration_id IS NOT NULL))) | f | f)
+[contrainte] modelisation.attribut ck_attribut_proprietaire : seulement dans 01-schema.sql (c | CHECK ((num_nonnulls(entite_id, association_id) = 1)) | f | f)
+[contrainte] modelisation.attribut ck_attribut_type_logique : seulement dans modele-plateforme.sql (c | CHECK (((type_logique)::text = ANY ((ARRAY['TEXTE'::character varying, 'TEXTE_LONG'::character varying, 'ENTIER'::character varying, 'DECIMAL'::character varying, 'BOOLEEN'::character varying, 'DATE'::character varying, 'DATE_HEURE'::character varying, 'UUID'::character varying, 'ENUM'::character varying, 'JSON'::character varying, 'FICHIER'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.attribut ck_attribut_visibilite : seulement dans modele-plateforme.sql (c | CHECK (((visibilite)::text = ANY ((ARRAY['PUBLIC'::character varying, 'PROTEGE'::character varying, 'PRIVE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.attribut fk_attribut_association_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (association_id) REFERENCES modelisation.association(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.attribut fk_attribut_entite_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.attribut fk_attribut_enumeration_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (enumeration_id) REFERENCES modelisation.enumeration(id) ON DELETE RESTRICT | f | f)
+[contrainte] modelisation.cle_etrangere ck_cle_etrangere_on_delete : seulement dans modele-plateforme.sql (c | CHECK (((on_delete)::text = ANY ((ARRAY['CASCADE'::character varying, 'RESTRICT'::character varying, 'SET_NULL'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.cle_etrangere cle_etrangere_colonne_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (colonne_id) REFERENCES modelisation.colonne(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.cle_etrangere cle_etrangere_colonne_referencee_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (colonne_referencee_id) REFERENCES modelisation.colonne(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.cle_etrangere cle_etrangere_on_delete_check : seulement dans 01-schema.sql (c | CHECK (((on_delete)::text = ANY ((ARRAY['CASCADE'::character varying, 'RESTRICT'::character varying, 'SET_NULL'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.cle_etrangere cle_etrangere_patte_source_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (patte_source_id) REFERENCES modelisation.patte(id) ON DELETE SET NULL | f | f)
+[contrainte] modelisation.cle_etrangere cle_etrangere_table_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (table_id) REFERENCES modelisation.table_bd(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.cle_etrangere cle_etrangere_table_referencee_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (table_referencee_id) REFERENCES modelisation.table_bd(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.cle_etrangere fk_cle_etrangere_colonne_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (colonne_id) REFERENCES modelisation.colonne(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.cle_etrangere fk_cle_etrangere_colonne_referencee_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (colonne_referencee_id) REFERENCES modelisation.colonne(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.cle_etrangere fk_cle_etrangere_patte_source_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (patte_source_id) REFERENCES modelisation.patte(id) ON DELETE SET NULL | f | f)
+[contrainte] modelisation.cle_etrangere fk_cle_etrangere_table_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (table_id) REFERENCES modelisation.table_bd(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.cle_etrangere fk_cle_etrangere_table_referencee_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (table_referencee_id) REFERENCES modelisation.table_bd(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.colonne colonne_attribut_source_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (attribut_source_id) REFERENCES modelisation.attribut(id) ON DELETE SET NULL | f | f)
+[contrainte] modelisation.colonne colonne_table_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (table_id) REFERENCES modelisation.table_bd(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.colonne fk_colonne_attribut_source_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (attribut_source_id) REFERENCES modelisation.attribut(id) ON DELETE SET NULL | f | f)
+[contrainte] modelisation.colonne fk_colonne_table_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (table_id) REFERENCES modelisation.table_bd(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.config_generation ck_config_generation_architecture : seulement dans modele-plateforme.sql (c | CHECK (((architecture)::text = 'COUCHES_GP'::text)) | f | f)
+[contrainte] modelisation.config_generation ck_config_generation_stack_back : seulement dans modele-plateforme.sql (c | CHECK (((stack_back)::text = 'DOTNET_10'::text)) | f | f)
+[contrainte] modelisation.config_generation ck_config_generation_stack_front : seulement dans modele-plateforme.sql (c | CHECK (((stack_front)::text = 'BLAZOR_WASM'::text)) | f | f)
+[contrainte] modelisation.config_generation config_generation_architecture_check : seulement dans 01-schema.sql (c | CHECK (((architecture)::text = 'COUCHES_GP'::text)) | f | f)
+[contrainte] modelisation.config_generation config_generation_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.config_generation config_generation_stack_back_check : seulement dans 01-schema.sql (c | CHECK (((stack_back)::text = 'DOTNET_10'::text)) | f | f)
+[contrainte] modelisation.config_generation config_generation_stack_front_check : seulement dans 01-schema.sql (c | CHECK (((stack_front)::text = 'BLAZOR_WASM'::text)) | f | f)
+[contrainte] modelisation.config_generation fk_config_generation_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.correspondance_type ck_correspondance_type_cible : seulement dans modele-plateforme.sql (c | CHECK (((cible)::text = ANY ((ARRAY['POSTGRESQL'::character varying, 'CSHARP'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.correspondance_type correspondance_type_cible_check : seulement dans 01-schema.sql (c | CHECK (((cible)::text = ANY ((ARRAY['POSTGRESQL'::character varying, 'CSHARP'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.diagramme ck_diagramme_statut_validation : seulement dans modele-plateforme.sql (c | CHECK (((statut_validation)::text = ANY ((ARRAY['BROUILLON'::character varying, 'EN_VALIDATION'::character varying, 'VALIDE'::character varying, 'REJETE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.diagramme ck_diagramme_type : seulement dans modele-plateforme.sql (c | CHECK (((type)::text = ANY ((ARRAY['MCD'::character varying, 'CLASSES'::character varying, 'MLD'::character varying, 'SEQUENCE'::character varying, 'CAS_UTILISATION'::character varying, 'ACTIVITE'::character varying, 'ETATS'::character varying, 'COMPOSANTS'::character varying, 'DEPLOIEMENT'::character varying, 'BPMN'::character varying, 'C4'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.diagramme diagramme_modele_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.diagramme diagramme_statut_validation_check : seulement dans 01-schema.sql (c | CHECK (((statut_validation)::text = ANY ((ARRAY['BROUILLON'::character varying, 'EN_VALIDATION'::character varying, 'VALIDE'::character varying, 'REJETE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.diagramme diagramme_type_check : seulement dans 01-schema.sql (c | CHECK (((type)::text = ANY ((ARRAY['MCD'::character varying, 'CLASSES'::character varying, 'MLD'::character varying, 'SEQUENCE'::character varying, 'CAS_UTILISATION'::character varying, 'ACTIVITE'::character varying, 'ETATS'::character varying, 'COMPOSANTS'::character varying, 'DEPLOIEMENT'::character varying, 'BPMN'::character varying, 'C4'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.diagramme fk_diagramme_modele_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.element_diagramme ck_element_diagramme_type_element : seulement dans modele-plateforme.sql (c | CHECK (((type_element)::text = ANY ((ARRAY['ENTITE'::character varying, 'ASSOCIATION'::character varying, 'ENUMERATION'::character varying, 'TABLE'::character varying, 'NOTE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.element_diagramme element_diagramme_diagramme_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (diagramme_id) REFERENCES modelisation.diagramme(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.element_diagramme element_diagramme_type_element_check : seulement dans 01-schema.sql (c | CHECK (((type_element)::text = ANY ((ARRAY['ENTITE'::character varying, 'ASSOCIATION'::character varying, 'ENUMERATION'::character varying, 'TABLE'::character varying, 'NOTE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.element_diagramme fk_element_diagramme_diagramme_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (diagramme_id) REFERENCES modelisation.diagramme(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.entite ck_entite_heritage : seulement dans 01-schema.sql (c | CHECK (((entite_parent_id IS NULL) OR (entite_parent_id <> id))) | f | f)
+[contrainte] modelisation.entite ck_entite_stereotype : seulement dans modele-plateforme.sql (c | CHECK (((stereotype)::text = ANY ((ARRAY['ENTITE'::character varying, 'REFERENTIEL'::character varying, 'VALEUR'::character varying, 'INTERFACE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.entite ck_entite_strategie_heritage : seulement dans modele-plateforme.sql (c | CHECK (((strategie_heritage)::text = ANY ((ARRAY['TPH'::character varying, 'TPT'::character varying, 'TPC'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.entite entite_entite_parent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_parent_id) REFERENCES modelisation.entite(id) ON DELETE RESTRICT | f | f)
+[contrainte] modelisation.entite entite_module_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (module_id) REFERENCES modelisation.module(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.entite entite_nom_technique_check : seulement dans 01-schema.sql (c | CHECK (((nom_technique)::text ~ '^[a-z][a-z0-9_]*$'::text)) | f | f)
+[contrainte] modelisation.entite entite_stereotype_check : seulement dans 01-schema.sql (c | CHECK (((stereotype)::text = ANY ((ARRAY['ENTITE'::character varying, 'REFERENTIEL'::character varying, 'VALEUR'::character varying, 'INTERFACE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.entite entite_strategie_heritage_check : seulement dans 01-schema.sql (c | CHECK (((strategie_heritage)::text = ANY ((ARRAY['TPH'::character varying, 'TPT'::character varying, 'TPC'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.entite fk_entite_attribut_libelle : seulement dans 01-schema.sql (f | FOREIGN KEY (attribut_libelle_id) REFERENCES modelisation.attribut(id) ON DELETE SET NULL | f | f)
+[contrainte] modelisation.entite fk_entite_attribut_libelle_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (attribut_libelle_id) REFERENCES modelisation.attribut(id) ON DELETE SET NULL | f | f)
+[contrainte] modelisation.entite fk_entite_entite_parent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_parent_id) REFERENCES modelisation.entite(id) ON DELETE RESTRICT | f | f)
+[contrainte] modelisation.entite fk_entite_module_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (module_id) REFERENCES modelisation.module(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.entite_interface ck_entite_interface : seulement dans 01-schema.sql (c | CHECK ((entite_id <> interface_id)) | f | f)
+[contrainte] modelisation.entite_interface entite_interface_entite_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.entite_interface entite_interface_interface_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (interface_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.entite_interface fk_entite_interface_entite_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.entite_interface fk_entite_interface_interface_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (interface_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.enumeration ck_enumeration_stockage : seulement dans modele-plateforme.sql (c | CHECK (((stockage)::text = ANY ((ARRAY['ENTIER'::character varying, 'TEXTE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.enumeration enumeration_module_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (module_id) REFERENCES modelisation.module(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.enumeration enumeration_stockage_check : seulement dans 01-schema.sql (c | CHECK (((stockage)::text = ANY ((ARRAY['ENTIER'::character varying, 'TEXTE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.enumeration fk_enumeration_module_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (module_id) REFERENCES modelisation.module(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.execution_generation ck_execution_generation_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['EN_COURS'::character varying, 'SUCCES'::character varying, 'ECHEC'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.execution_generation execution_generation_lanceur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (lanceur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] modelisation.execution_generation execution_generation_modele_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.execution_generation execution_generation_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['EN_COURS'::character varying, 'SUCCES'::character varying, 'ECHEC'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.execution_generation fk_execution_generation_lanceur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (lanceur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] modelisation.execution_generation fk_execution_generation_modele_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.index_attribut fk_index_attribut_attribut_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (attribut_id) REFERENCES modelisation.attribut(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.index_attribut fk_index_attribut_index_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (index_id) REFERENCES modelisation.index_entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.index_attribut index_attribut_attribut_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (attribut_id) REFERENCES modelisation.attribut(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.index_attribut index_attribut_index_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (index_id) REFERENCES modelisation.index_entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.index_entite fk_index_entite_entite_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.index_entite index_entite_entite_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.methode ck_methode_couche_cible : seulement dans modele-plateforme.sql (c | CHECK (((couche_cible)::text = ANY ((ARRAY['ENTITE'::character varying, 'SERVICE'::character varying, 'ORCHESTRATION'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.methode ck_methode_visibilite : seulement dans modele-plateforme.sql (c | CHECK (((visibilite)::text = ANY ((ARRAY['PUBLIC'::character varying, 'PROTEGE'::character varying, 'PRIVE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.methode fk_methode_entite_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.methode methode_couche_cible_check : seulement dans 01-schema.sql (c | CHECK (((couche_cible)::text = ANY ((ARRAY['ENTITE'::character varying, 'SERVICE'::character varying, 'ORCHESTRATION'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.methode methode_entite_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.methode methode_visibilite_check : seulement dans 01-schema.sql (c | CHECK (((visibilite)::text = ANY ((ARRAY['PUBLIC'::character varying, 'PROTEGE'::character varying, 'PRIVE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.modele_domaine ck_modele_domaine_sgbd_cible : seulement dans modele-plateforme.sql (c | CHECK (((sgbd_cible)::text = 'POSTGRESQL'::text)) | f | f)
+[contrainte] modelisation.modele_domaine ck_modele_domaine_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'EN_VALIDATION'::character varying, 'VALIDE'::character varying, 'FIGE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.modele_domaine fk_modele_domaine_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.modele_domaine modele_domaine_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.modele_domaine modele_domaine_sgbd_cible_check : seulement dans 01-schema.sql (c | CHECK (((sgbd_cible)::text = 'POSTGRESQL'::text)) | f | f)
+[contrainte] modelisation.modele_domaine modele_domaine_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'EN_VALIDATION'::character varying, 'VALIDE'::character varying, 'FIGE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.modele_domaine modele_domaine_version_check : seulement dans 01-schema.sql (c | CHECK ((version > 0)) | f | f)
+[contrainte] modelisation.module fk_module_modele_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.module module_modele_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.module module_schema_bd_check : seulement dans 01-schema.sql (c | CHECK (((schema_bd)::text ~ '^[a-z][a-z0-9_]*$'::text)) | f | f)
+[contrainte] modelisation.parametre_methode fk_parametre_methode_methode_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (methode_id) REFERENCES modelisation.methode(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.parametre_methode parametre_methode_methode_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (methode_id) REFERENCES modelisation.methode(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.patte ck_patte_card_max : seulement dans modele-plateforme.sql (c | CHECK (((card_max)::text = ANY ((ARRAY['1'::character varying, 'N'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.patte ck_patte_card_min : seulement dans modele-plateforme.sql (c | CHECK ((card_min = ANY (ARRAY[0, 1]))) | f | f)
+[contrainte] modelisation.patte fk_patte_association_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (association_id) REFERENCES modelisation.association(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.patte fk_patte_entite_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.patte patte_association_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (association_id) REFERENCES modelisation.association(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.patte patte_card_max_check : seulement dans 01-schema.sql (c | CHECK (((card_max)::text = ANY ((ARRAY['1'::character varying, 'N'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.patte patte_card_min_check : seulement dans 01-schema.sql (c | CHECK ((card_min = ANY (ARRAY[0, 1]))) | f | f)
+[contrainte] modelisation.patte patte_entite_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.table_bd fk_table_bd_association_source_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (association_source_id) REFERENCES modelisation.association(id) ON DELETE SET NULL | f | f)
+[contrainte] modelisation.table_bd fk_table_bd_entite_source_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_source_id) REFERENCES modelisation.entite(id) ON DELETE SET NULL | f | f)
+[contrainte] modelisation.table_bd fk_table_bd_modele_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.table_bd table_bd_association_source_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (association_source_id) REFERENCES modelisation.association(id) ON DELETE SET NULL | f | f)
+[contrainte] modelisation.table_bd table_bd_entite_source_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_source_id) REFERENCES modelisation.entite(id) ON DELETE SET NULL | f | f)
+[contrainte] modelisation.table_bd table_bd_modele_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.template_generation ck_template_generation_couche : seulement dans modele-plateforme.sql (c | CHECK (((couche)::text = ANY ((ARRAY['ENTITE'::character varying, 'DTO'::character varying, 'MAPPING'::character varying, 'REPOSITORY'::character varying, 'SERVICE'::character varying, 'ORCHESTRATION'::character varying, 'CONTROLLER'::character varying, 'API_CLIENT'::character varying, 'FRONT_SERVICE'::character varying, 'FRONT_MODEL'::character varying, 'PAGE'::character varying, 'SQL'::character varying, 'DOCKER'::character varying, 'CI'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.template_generation ck_template_generation_portee : seulement dans modele-plateforme.sql (c | CHECK (((portee)::text = ANY ((ARRAY['ENTITE'::character varying, 'MODULE'::character varying, 'MODELE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.template_generation fk_template_generation_config_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (config_id) REFERENCES modelisation.config_generation(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.template_generation template_generation_config_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (config_id) REFERENCES modelisation.config_generation(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.template_generation template_generation_couche_check : seulement dans 01-schema.sql (c | CHECK (((couche)::text = ANY ((ARRAY['ENTITE'::character varying, 'DTO'::character varying, 'MAPPING'::character varying, 'REPOSITORY'::character varying, 'SERVICE'::character varying, 'ORCHESTRATION'::character varying, 'CONTROLLER'::character varying, 'API_CLIENT'::character varying, 'FRONT_SERVICE'::character varying, 'FRONT_MODEL'::character varying, 'PAGE'::character varying, 'SQL'::character varying, 'DOCKER'::character varying, 'CI'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.template_generation template_generation_portee_check : seulement dans 01-schema.sql (c | CHECK (((portee)::text = ANY ((ARRAY['ENTITE'::character varying, 'MODULE'::character varying, 'MODELE'::character varying])::text[]))) | f | f)
+[contrainte] modelisation.valeur_enumeration fk_valeur_enumeration_enumeration_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (enumeration_id) REFERENCES modelisation.enumeration(id) ON DELETE CASCADE | f | f)
+[contrainte] modelisation.valeur_enumeration valeur_enumeration_enumeration_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (enumeration_id) REFERENCES modelisation.enumeration(id) ON DELETE CASCADE | f | f)
+[contrainte] org.absence absence_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] org.absence absence_type_check : seulement dans 01-schema.sql (c | CHECK (((type)::text = ANY ((ARRAY['CONGE'::character varying, 'MALADIE'::character varying, 'FORMATION'::character varying, 'MISSION'::character varying, 'AUTRE'::character varying])::text[]))) | f | f)
+[contrainte] org.absence ck_absence_dates : seulement dans 01-schema.sql (c | CHECK ((date_fin >= date_debut)) | f | f)
+[contrainte] org.absence ck_absence_type : seulement dans modele-plateforme.sql (c | CHECK (((type)::text = ANY ((ARRAY['CONGE'::character varying, 'MALADIE'::character varying, 'FORMATION'::character varying, 'MISSION'::character varying, 'AUTRE'::character varying])::text[]))) | f | f)
+[contrainte] org.absence fk_absence_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] org.agent agent_capacite_hebdo_h_check : seulement dans 01-schema.sql (c | CHECK (((capacite_hebdo_h >= (0)::numeric) AND (capacite_hebdo_h <= (80)::numeric))) | f | f)
+[contrainte] org.agent agent_entite_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] org.agent agent_fonction_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (fonction_id) REFERENCES org.fonction(id) ON DELETE SET NULL | f | f)
+[contrainte] org.agent fk_agent_entite_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] org.agent fk_agent_fonction_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (fonction_id) REFERENCES org.fonction(id) ON DELETE SET NULL | f | f)
+[contrainte] org.agent_competence agent_competence_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] org.agent_competence agent_competence_competence_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (competence_id) REFERENCES org.competence(id) ON DELETE CASCADE | f | f)
+[contrainte] org.agent_competence agent_competence_niveau_check : seulement dans 01-schema.sql (c | CHECK (((niveau >= 1) AND (niveau <= 5))) | f | f)
+[contrainte] org.agent_competence fk_agent_competence_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] org.agent_competence fk_agent_competence_competence_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (competence_id) REFERENCES org.competence(id) ON DELETE CASCADE | f | f)
+[contrainte] org.delegation ck_delegation_agents : seulement dans 01-schema.sql (c | CHECK ((delegant_id <> delegataire_id)) | f | f)
+[contrainte] org.delegation ck_delegation_dates : seulement dans 01-schema.sql (c | CHECK ((date_fin >= date_debut)) | f | f)
+[contrainte] org.delegation delegation_delegant_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (delegant_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] org.delegation delegation_delegataire_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (delegataire_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] org.delegation delegation_entite_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] org.delegation fk_delegation_delegant_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (delegant_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] org.delegation fk_delegation_delegataire_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (delegataire_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] org.delegation fk_delegation_entite_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] org.entite_organisationnelle ck_entite_organisationnelle_niveau : seulement dans modele-plateforme.sql (c | CHECK (((niveau)::text = ANY ((ARRAY['DIRECTION'::character varying, 'DIVISION'::character varying, 'SERVICE'::character varying])::text[]))) | f | f)
+[contrainte] org.entite_organisationnelle ck_entite_parent_different : seulement dans 01-schema.sql (c | CHECK (((parent_id IS NULL) OR (parent_id <> id))) | f | f)
+[contrainte] org.entite_organisationnelle entite_organisationnelle_niveau_check : seulement dans 01-schema.sql (c | CHECK (((niveau)::text = ANY ((ARRAY['DIRECTION'::character varying, 'DIVISION'::character varying, 'SERVICE'::character varying])::text[]))) | f | f)
+[contrainte] org.entite_organisationnelle entite_organisationnelle_parent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (parent_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] org.entite_organisationnelle fk_entite_organisationnelle_parent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (parent_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] org.entite_organisationnelle fk_entite_organisationnelle_responsable_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (responsable_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] org.entite_organisationnelle fk_entite_responsable : seulement dans 01-schema.sql (f | FOREIGN KEY (responsable_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] org.rattachement ck_rattachement_dates : seulement dans 01-schema.sql (c | CHECK (((date_fin IS NULL) OR (date_fin >= date_debut))) | f | f)
+[contrainte] org.rattachement fk_rattachement_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] org.rattachement fk_rattachement_entite_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] org.rattachement rattachement_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] org.rattachement rattachement_entite_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.baseline baseline_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.baseline fk_baseline_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.baseline_tache baseline_tache_baseline_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (baseline_id) REFERENCES planif.baseline(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.baseline_tache baseline_tache_tache_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (tache_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.baseline_tache fk_baseline_tache_baseline_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (baseline_id) REFERENCES planif.baseline(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.baseline_tache fk_baseline_tache_tache_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (tache_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.dependance_tache ck_dependance_differente : seulement dans 01-schema.sql (c | CHECK ((predecesseur_id <> successeur_id)) | f | f)
+[contrainte] planif.dependance_tache ck_dependance_tache_type_lien : seulement dans modele-plateforme.sql (c | CHECK (((type_lien)::text = ANY ((ARRAY['FIN_DEBUT'::character varying, 'DEBUT_DEBUT'::character varying, 'FIN_FIN'::character varying, 'DEBUT_FIN'::character varying])::text[]))) | f | f)
+[contrainte] planif.dependance_tache dependance_tache_predecesseur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (predecesseur_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.dependance_tache dependance_tache_successeur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (successeur_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.dependance_tache dependance_tache_type_lien_check : seulement dans 01-schema.sql (c | CHECK (((type_lien)::text = ANY ((ARRAY['FIN_DEBUT'::character varying, 'DEBUT_DEBUT'::character varying, 'FIN_FIN'::character varying, 'DEBUT_FIN'::character varying])::text[]))) | f | f)
+[contrainte] planif.dependance_tache fk_dependance_tache_predecesseur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (predecesseur_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.dependance_tache fk_dependance_tache_successeur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (successeur_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.derogation_ordre derogation_ordre_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.derogation_ordre derogation_ordre_predecesseur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (predecesseur_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.derogation_ordre derogation_ordre_tache_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (tache_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.derogation_ordre fk_derogation_ordre_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.derogation_ordre fk_derogation_ordre_predecesseur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (predecesseur_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.derogation_ordre fk_derogation_ordre_tache_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (tache_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.lien_ticket ck_lien_ticket_different : seulement dans 01-schema.sql (c | CHECK ((source_id <> cible_id)) | f | f)
+[contrainte] planif.lien_ticket ck_lien_ticket_type_lien : seulement dans modele-plateforme.sql (c | CHECK (((type_lien)::text = ANY ((ARRAY['BLOQUE'::character varying, 'DUPLIQUE'::character varying, 'LIE_A'::character varying, 'CAUSE'::character varying])::text[]))) | f | f)
+[contrainte] planif.lien_ticket fk_lien_ticket_cible_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (cible_id) REFERENCES planif.ticket(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.lien_ticket fk_lien_ticket_source_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (source_id) REFERENCES planif.ticket(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.lien_ticket lien_ticket_cible_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (cible_id) REFERENCES planif.ticket(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.lien_ticket lien_ticket_source_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (source_id) REFERENCES planif.ticket(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.lien_ticket lien_ticket_type_lien_check : seulement dans 01-schema.sql (c | CHECK (((type_lien)::text = ANY ((ARRAY['BLOQUE'::character varying, 'DUPLIQUE'::character varying, 'LIE_A'::character varying, 'CAUSE'::character varying])::text[]))) | f | f)
+[contrainte] planif.livrable ck_livrable_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['A_PRODUIRE'::character varying, 'EN_COURS'::character varying, 'LIVRE'::character varying, 'VALIDE'::character varying, 'REJETE'::character varying])::text[]))) | f | f)
+[contrainte] planif.livrable fk_livrable_phase_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (phase_id) REFERENCES planif.phase(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.livrable livrable_phase_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (phase_id) REFERENCES planif.phase(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.livrable livrable_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['A_PRODUIRE'::character varying, 'EN_COURS'::character varying, 'LIVRE'::character varying, 'VALIDE'::character varying, 'REJETE'::character varying])::text[]))) | f | f)
+[contrainte] planif.phase ck_phase_chevauchement : seulement dans 01-schema.sql (c | CHECK ((((mode_enchainement)::text <> 'CHEVAUCHEMENT'::text) OR (pct_min_chevauchement IS NOT NULL))) | f | f)
+[contrainte] planif.phase ck_phase_dates : seulement dans 01-schema.sql (c | CHECK (((date_fin_prevue IS NULL) OR (date_debut_prevue IS NULL) OR (date_fin_prevue >= date_debut_prevue))) | f | f)
+[contrainte] planif.phase ck_phase_mode_enchainement : seulement dans modele-plateforme.sql (c | CHECK (((mode_enchainement)::text = ANY ((ARRAY['SEQUENTIEL'::character varying, 'CHEVAUCHEMENT'::character varying, 'PARALLELE'::character varying])::text[]))) | f | f)
+[contrainte] planif.phase ck_phase_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['A_VENIR'::character varying, 'EN_COURS'::character varying, 'EN_VALIDATION'::character varying, 'VALIDEE'::character varying, 'GELEE'::character varying])::text[]))) | f | f)
+[contrainte] planif.phase fk_phase_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.phase phase_avancement_pct_check : seulement dans 01-schema.sql (c | CHECK (((avancement_pct >= (0)::numeric) AND (avancement_pct <= (100)::numeric))) | f | f)
+[contrainte] planif.phase phase_mode_enchainement_check : seulement dans 01-schema.sql (c | CHECK (((mode_enchainement)::text = ANY ((ARRAY['SEQUENTIEL'::character varying, 'CHEVAUCHEMENT'::character varying, 'PARALLELE'::character varying])::text[]))) | f | f)
+[contrainte] planif.phase phase_ordre_check : seulement dans 01-schema.sql (c | CHECK ((ordre > 0)) | f | f)
+[contrainte] planif.phase phase_pct_min_chevauchement_check : seulement dans 01-schema.sql (c | CHECK (((pct_min_chevauchement >= (0)::numeric) AND (pct_min_chevauchement <= (100)::numeric))) | f | f)
+[contrainte] planif.phase phase_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.phase phase_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['A_VENIR'::character varying, 'EN_COURS'::character varying, 'EN_VALIDATION'::character varying, 'VALIDEE'::character varying, 'GELEE'::character varying])::text[]))) | f | f)
+[contrainte] planif.statut_workflow ck_statut_workflow_categorie : seulement dans modele-plateforme.sql (c | CHECK (((categorie)::text = ANY ((ARRAY['A_FAIRE'::character varying, 'EN_COURS'::character varying, 'TERMINE'::character varying])::text[]))) | f | f)
+[contrainte] planif.statut_workflow fk_statut_workflow_workflow_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (workflow_id) REFERENCES planif.workflow(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.statut_workflow statut_workflow_categorie_check : seulement dans 01-schema.sql (c | CHECK (((categorie)::text = ANY ((ARRAY['A_FAIRE'::character varying, 'EN_COURS'::character varying, 'TERMINE'::character varying])::text[]))) | f | f)
+[contrainte] planif.statut_workflow statut_workflow_couleur_check : seulement dans 01-schema.sql (c | CHECK (((couleur)::text ~ '^#[0-9A-Fa-f]{6}$'::text)) | f | f)
+[contrainte] planif.statut_workflow statut_workflow_workflow_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (workflow_id) REFERENCES planif.workflow(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.tache ck_tache_charges : seulement dans 01-schema.sql (c | CHECK ((((charge_optimiste_h IS NULL) OR (charge_estimee_h IS NULL) OR (charge_optimiste_h <= charge_estimee_h)) AND ((charge_pessimiste_h IS NULL) OR (charge_estimee_h IS NULL) OR (charge_pessimiste_h >= charge_estimee_h)))) | f | f)
+[contrainte] planif.tache ck_tache_dates : seulement dans 01-schema.sql (c | CHECK (((date_fin_prevue IS NULL) OR (date_debut_prevue IS NULL) OR (date_fin_prevue >= date_debut_prevue))) | f | f)
+[contrainte] planif.tache ck_tache_mode_execution : seulement dans modele-plateforme.sql (c | CHECK (((mode_execution)::text = ANY ((ARRAY['SEQUENTIELLE'::character varying, 'PARALLELE'::character varying])::text[]))) | f | f)
+[contrainte] planif.tache ck_tache_priorite : seulement dans modele-plateforme.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'NORMALE'::character varying, 'HAUTE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
+[contrainte] planif.tache ck_tache_recurrence : seulement dans 01-schema.sql (c | CHECK (((NOT est_recurrente) OR (regle_recurrence IS NOT NULL))) | f | f)
+[contrainte] planif.tache fk_tache_phase_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (phase_id) REFERENCES planif.phase(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.tache fk_tache_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.tache fk_tache_responsable_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (responsable_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] planif.tache fk_tache_statut_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (statut_id) REFERENCES planif.statut_workflow(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.tache tache_avancement_pct_check : seulement dans 01-schema.sql (c | CHECK (((avancement_pct >= (0)::numeric) AND (avancement_pct <= (100)::numeric))) | f | f)
+[contrainte] planif.tache tache_mode_execution_check : seulement dans 01-schema.sql (c | CHECK (((mode_execution)::text = ANY ((ARRAY['SEQUENTIELLE'::character varying, 'PARALLELE'::character varying])::text[]))) | f | f)
+[contrainte] planif.tache tache_ordre_check : seulement dans 01-schema.sql (c | CHECK ((ordre > 0)) | f | f)
+[contrainte] planif.tache tache_phase_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (phase_id) REFERENCES planif.phase(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.tache tache_priorite_check : seulement dans 01-schema.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'NORMALE'::character varying, 'HAUTE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
+[contrainte] planif.tache tache_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.tache tache_responsable_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (responsable_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] planif.tache tache_statut_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (statut_id) REFERENCES planif.statut_workflow(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.ticket ck_ticket_priorite : seulement dans modele-plateforme.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'NORMALE'::character varying, 'HAUTE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
+[contrainte] planif.ticket ck_ticket_severite : seulement dans modele-plateforme.sql (c | CHECK (((severite)::text = ANY ((ARRAY['MINEURE'::character varying, 'MAJEURE'::character varying, 'CRITIQUE'::character varying, 'BLOQUANTE'::character varying])::text[]))) | f | f)
+[contrainte] planif.ticket fk_ticket_assigne_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (assigne_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] planif.ticket fk_ticket_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.ticket fk_ticket_rapporteur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (rapporteur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.ticket fk_ticket_statut_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (statut_id) REFERENCES planif.statut_workflow(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.ticket fk_ticket_tache_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (tache_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.ticket fk_ticket_type_ticket_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (type_ticket_id) REFERENCES planif.type_ticket(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.ticket ticket_assigne_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (assigne_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] planif.ticket ticket_priorite_check : seulement dans 01-schema.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'NORMALE'::character varying, 'HAUTE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
+[contrainte] planif.ticket ticket_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.ticket ticket_rapporteur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (rapporteur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.ticket ticket_severite_check : seulement dans 01-schema.sql (c | CHECK (((severite)::text = ANY ((ARRAY['MINEURE'::character varying, 'MAJEURE'::character varying, 'CRITIQUE'::character varying, 'BLOQUANTE'::character varying])::text[]))) | f | f)
+[contrainte] planif.ticket ticket_statut_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (statut_id) REFERENCES planif.statut_workflow(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.ticket ticket_tache_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (tache_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.ticket ticket_type_ticket_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (type_ticket_id) REFERENCES planif.type_ticket(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.transition ck_transition_statuts : seulement dans 01-schema.sql (c | CHECK ((statut_depuis_id <> statut_vers_id)) | f | f)
+[contrainte] planif.transition fk_transition_statut_depuis_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (statut_depuis_id) REFERENCES planif.statut_workflow(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.transition fk_transition_statut_vers_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (statut_vers_id) REFERENCES planif.statut_workflow(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.transition fk_transition_workflow_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (workflow_id) REFERENCES planif.workflow(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.transition transition_statut_depuis_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (statut_depuis_id) REFERENCES planif.statut_workflow(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.transition transition_statut_vers_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (statut_vers_id) REFERENCES planif.statut_workflow(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.transition transition_workflow_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (workflow_id) REFERENCES planif.workflow(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.type_ticket fk_type_ticket_workflow_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (workflow_id) REFERENCES planif.workflow(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.type_ticket type_ticket_workflow_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (workflow_id) REFERENCES planif.workflow(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.validation_phase ck_validation_phase_decision : seulement dans modele-plateforme.sql (c | CHECK (((decision)::text = ANY ((ARRAY['EN_ATTENTE'::character varying, 'APPROUVEE'::character varying, 'REJETEE'::character varying])::text[]))) | f | f)
+[contrainte] planif.validation_phase ck_validation_rejet : seulement dans 01-schema.sql (c | CHECK ((((decision)::text <> 'REJETEE'::text) OR (commentaire IS NOT NULL))) | f | f)
+[contrainte] planif.validation_phase fk_validation_phase_phase_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (phase_id) REFERENCES planif.phase(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.validation_phase fk_validation_phase_valideur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (valideur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.validation_phase validation_phase_decision_check : seulement dans 01-schema.sql (c | CHECK (((decision)::text = ANY ((ARRAY['EN_ATTENTE'::character varying, 'APPROUVEE'::character varying, 'REJETEE'::character varying])::text[]))) | f | f)
+[contrainte] planif.validation_phase validation_phase_phase_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (phase_id) REFERENCES planif.phase(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.validation_phase validation_phase_valideur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (valideur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.workflow ck_workflow_type_element : seulement dans modele-plateforme.sql (c | CHECK (((type_element)::text = ANY ((ARRAY['TACHE'::character varying, 'TICKET'::character varying])::text[]))) | f | f)
+[contrainte] planif.workflow workflow_type_element_check : seulement dans 01-schema.sql (c | CHECK (((type_element)::text = ANY ((ARRAY['TACHE'::character varying, 'TICKET'::character varying])::text[]))) | f | f)
+[contrainte] projet.affectation_projet affectation_projet_affecte_par_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (affecte_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.affectation_projet affectation_projet_entite_cible_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_cible_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.affectation_projet affectation_projet_entite_source_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_source_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.affectation_projet affectation_projet_niveau_cible_check : seulement dans 01-schema.sql (c | CHECK (((niveau_cible)::text = ANY ((ARRAY['DIVISION'::character varying, 'SERVICE'::character varying])::text[]))) | f | f)
+[contrainte] projet.affectation_projet affectation_projet_precedente_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (precedente_id) REFERENCES projet.affectation_projet(id) ON DELETE SET NULL | f | f)
+[contrainte] projet.affectation_projet affectation_projet_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] projet.affectation_projet affectation_projet_repondu_par_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (repondu_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.affectation_projet affectation_projet_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['EN_ATTENTE'::character varying, 'ACCEPTEE'::character varying, 'RENVOYEE'::character varying, 'ANNULEE'::character varying])::text[]))) | f | f)
+[contrainte] projet.affectation_projet ck_affectation_entites : seulement dans 01-schema.sql (c | CHECK ((entite_source_id <> entite_cible_id)) | f | f)
+[contrainte] projet.affectation_projet ck_affectation_motif : seulement dans 01-schema.sql (c | CHECK ((((statut)::text <> 'RENVOYEE'::text) OR (motif_reponse IS NOT NULL))) | f | f)
+[contrainte] projet.affectation_projet ck_affectation_projet_niveau_cible : seulement dans modele-plateforme.sql (c | CHECK (((niveau_cible)::text = ANY ((ARRAY['DIVISION'::character varying, 'SERVICE'::character varying])::text[]))) | f | f)
+[contrainte] projet.affectation_projet ck_affectation_projet_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['EN_ATTENTE'::character varying, 'ACCEPTEE'::character varying, 'RENVOYEE'::character varying, 'ANNULEE'::character varying])::text[]))) | f | f)
+[contrainte] projet.affectation_projet fk_affectation_projet_affecte_par_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (affecte_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.affectation_projet fk_affectation_projet_entite_cible_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_cible_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.affectation_projet fk_affectation_projet_entite_source_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_source_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.affectation_projet fk_affectation_projet_precedente_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (precedente_id) REFERENCES projet.affectation_projet(id) ON DELETE SET NULL | f | f)
+[contrainte] projet.affectation_projet fk_affectation_projet_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] projet.affectation_projet fk_affectation_projet_repondu_par_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (repondu_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.element_raid ck_element_raid_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['OUVERT'::character varying, 'EN_COURS'::character varying, 'CLOS'::character varying, 'ANNULE'::character varying])::text[]))) | f | f)
+[contrainte] projet.element_raid ck_element_raid_type : seulement dans modele-plateforme.sql (c | CHECK (((type)::text = ANY ((ARRAY['RISQUE'::character varying, 'ACTION'::character varying, 'PROBLEME'::character varying, 'DECISION'::character varying])::text[]))) | f | f)
+[contrainte] projet.element_raid ck_raid_risque : seulement dans 01-schema.sql (c | CHECK ((((type)::text <> 'RISQUE'::text) OR ((probabilite IS NOT NULL) AND (impact IS NOT NULL)))) | f | f)
+[contrainte] projet.element_raid element_raid_impact_check : seulement dans 01-schema.sql (c | CHECK (((impact >= 1) AND (impact <= 5))) | f | f)
+[contrainte] projet.element_raid element_raid_probabilite_check : seulement dans 01-schema.sql (c | CHECK (((probabilite >= 1) AND (probabilite <= 5))) | f | f)
+[contrainte] projet.element_raid element_raid_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] projet.element_raid element_raid_responsable_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (responsable_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] projet.element_raid element_raid_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['OUVERT'::character varying, 'EN_COURS'::character varying, 'CLOS'::character varying, 'ANNULE'::character varying])::text[]))) | f | f)
+[contrainte] projet.element_raid element_raid_type_check : seulement dans 01-schema.sql (c | CHECK (((type)::text = ANY ((ARRAY['RISQUE'::character varying, 'ACTION'::character varying, 'PROBLEME'::character varying, 'DECISION'::character varying])::text[]))) | f | f)
+[contrainte] projet.element_raid fk_element_raid_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] projet.element_raid fk_element_raid_responsable_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (responsable_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] projet.jalon ck_jalon_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['A_VENIR'::character varying, 'ATTEINT'::character varying, 'EN_RETARD'::character varying, 'ANNULE'::character varying])::text[]))) | f | f)
+[contrainte] projet.jalon fk_jalon_phase : seulement dans 01-schema.sql (f | FOREIGN KEY (phase_id) REFERENCES planif.phase(id) ON DELETE SET NULL | f | f)
+[contrainte] projet.jalon fk_jalon_phase_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (phase_id) REFERENCES planif.phase(id) ON DELETE SET NULL | f | f)
+[contrainte] projet.jalon fk_jalon_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] projet.jalon jalon_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] projet.jalon jalon_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['A_VENIR'::character varying, 'ATTEINT'::character varying, 'EN_RETARD'::character varying, 'ANNULE'::character varying])::text[]))) | f | f)
+[contrainte] projet.membre_projet ck_membre_dates : seulement dans 01-schema.sql (c | CHECK (((date_fin IS NULL) OR (date_debut IS NULL) OR (date_fin >= date_debut))) | f | f)
+[contrainte] projet.membre_projet ck_membre_projet_role_projet : seulement dans modele-plateforme.sql (c | CHECK (((role_projet)::text = ANY ((ARRAY['CHEF_PROJET'::character varying, 'MEMBRE'::character varying, 'OBSERVATEUR'::character varying])::text[]))) | f | f)
+[contrainte] projet.membre_projet fk_membre_projet_affecte_par_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (affecte_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.membre_projet fk_membre_projet_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.membre_projet fk_membre_projet_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] projet.membre_projet membre_projet_affecte_par_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (affecte_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.membre_projet membre_projet_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.membre_projet membre_projet_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] projet.membre_projet membre_projet_quota_pct_check : seulement dans 01-schema.sql (c | CHECK (((quota_pct >= (0)::numeric) AND (quota_pct <= (100)::numeric))) | f | f)
+[contrainte] projet.membre_projet membre_projet_role_projet_check : seulement dans 01-schema.sql (c | CHECK (((role_projet)::text = ANY ((ARRAY['CHEF_PROJET'::character varying, 'MEMBRE'::character varying, 'OBSERVATEUR'::character varying])::text[]))) | f | f)
+[contrainte] projet.modele_phase ck_modele_phase_mode_enchainement : seulement dans modele-plateforme.sql (c | CHECK (((mode_enchainement)::text = ANY ((ARRAY['SEQUENTIEL'::character varying, 'CHEVAUCHEMENT'::character varying, 'PARALLELE'::character varying])::text[]))) | f | f)
+[contrainte] projet.modele_phase fk_modele_phase_type_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (type_projet_id) REFERENCES projet.type_projet(id) ON DELETE CASCADE | f | f)
+[contrainte] projet.modele_phase modele_phase_mode_enchainement_check : seulement dans 01-schema.sql (c | CHECK (((mode_enchainement)::text = ANY ((ARRAY['SEQUENTIEL'::character varying, 'CHEVAUCHEMENT'::character varying, 'PARALLELE'::character varying])::text[]))) | f | f)
+[contrainte] projet.modele_phase modele_phase_ordre_check : seulement dans 01-schema.sql (c | CHECK ((ordre > 0)) | f | f)
+[contrainte] projet.modele_phase modele_phase_pct_min_chevauchement_check : seulement dans 01-schema.sql (c | CHECK (((pct_min_chevauchement >= (0)::numeric) AND (pct_min_chevauchement <= (100)::numeric))) | f | f)
+[contrainte] projet.modele_phase modele_phase_type_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (type_projet_id) REFERENCES projet.type_projet(id) ON DELETE CASCADE | f | f)
+[contrainte] projet.projet ck_projet_classification : seulement dans modele-plateforme.sql (c | CHECK (((classification)::text = ANY ((ARRAY['PUBLIC'::character varying, 'INTERNE'::character varying, 'CONFIDENTIEL'::character varying, 'DIFFUSION_RESTREINTE'::character varying])::text[]))) | f | f)
+[contrainte] projet.projet ck_projet_dates_prevues : seulement dans 01-schema.sql (c | CHECK (((date_fin_prevue IS NULL) OR (date_debut_prevue IS NULL) OR (date_fin_prevue >= date_debut_prevue))) | f | f)
+[contrainte] projet.projet ck_projet_dates_reelles : seulement dans 01-schema.sql (c | CHECK (((date_fin_reelle IS NULL) OR (date_debut_reelle IS NULL) OR (date_fin_reelle >= date_debut_reelle))) | f | f)
+[contrainte] projet.projet ck_projet_meteo : seulement dans modele-plateforme.sql (c | CHECK (((meteo)::text = ANY ((ARRAY['VERT'::character varying, 'ORANGE'::character varying, 'ROUGE'::character varying])::text[]))) | f | f)
+[contrainte] projet.projet ck_projet_mode_ordonnancement : seulement dans modele-plateforme.sql (c | CHECK (((mode_ordonnancement)::text = ANY ((ARRAY['BLOQUANT'::character varying, 'SOUPLE'::character varying])::text[]))) | f | f)
+[contrainte] projet.projet ck_projet_priorite : seulement dans modele-plateforme.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'NORMALE'::character varying, 'HAUTE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
+[contrainte] projet.projet ck_projet_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'EN_AFFECTATION'::character varying, 'EN_COURS'::character varying, 'SUSPENDU'::character varying, 'CLOTURE'::character varying, 'ARCHIVE'::character varying])::text[]))) | f | f)
+[contrainte] projet.projet fk_projet_chef_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (chef_projet_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] projet.projet fk_projet_createur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (createur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.projet fk_projet_entite_creatrice_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_creatrice_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.projet fk_projet_entite_porteuse_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_porteuse_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.projet fk_projet_type_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (type_projet_id) REFERENCES projet.type_projet(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.projet projet_avancement_pct_check : seulement dans 01-schema.sql (c | CHECK (((avancement_pct >= (0)::numeric) AND (avancement_pct <= (100)::numeric))) | f | f)
+[contrainte] projet.projet projet_chef_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (chef_projet_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] projet.projet projet_classification_check : seulement dans 01-schema.sql (c | CHECK (((classification)::text = ANY ((ARRAY['PUBLIC'::character varying, 'INTERNE'::character varying, 'CONFIDENTIEL'::character varying, 'DIFFUSION_RESTREINTE'::character varying])::text[]))) | f | f)
+[contrainte] projet.projet projet_createur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (createur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.projet projet_entite_creatrice_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_creatrice_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.projet projet_entite_porteuse_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_porteuse_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.projet projet_meteo_check : seulement dans 01-schema.sql (c | CHECK (((meteo)::text = ANY ((ARRAY['VERT'::character varying, 'ORANGE'::character varying, 'ROUGE'::character varying])::text[]))) | f | f)
+[contrainte] projet.projet projet_mode_ordonnancement_check : seulement dans 01-schema.sql (c | CHECK (((mode_ordonnancement)::text = ANY ((ARRAY['BLOQUANT'::character varying, 'SOUPLE'::character varying])::text[]))) | f | f)
+[contrainte] projet.projet projet_priorite_check : seulement dans 01-schema.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'NORMALE'::character varying, 'HAUTE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
+[contrainte] projet.projet projet_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'EN_AFFECTATION'::character varying, 'EN_COURS'::character varying, 'SUSPENDU'::character varying, 'CLOTURE'::character varying, 'ARCHIVE'::character varying])::text[]))) | f | f)
+[contrainte] projet.projet projet_type_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (type_projet_id) REFERENCES projet.type_projet(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.alerte_charge alerte_charge_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.alerte_charge alerte_charge_type_element_check : seulement dans 01-schema.sql (c | CHECK (((type_element)::text = ANY ((ARRAY['PROJET'::character varying, 'PHASE'::character varying, 'TACHE'::character varying])::text[]))) | f | f)
+[contrainte] temps.alerte_charge ck_alerte_charge_type_element : seulement dans modele-plateforme.sql (c | CHECK (((type_element)::text = ANY ((ARRAY['PROJET'::character varying, 'PHASE'::character varying, 'TACHE'::character varying])::text[]))) | f | f)
+[contrainte] temps.alerte_charge fk_alerte_charge_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.chronometre chronometre_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.chronometre chronometre_categorie_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (categorie_id) REFERENCES temps.categorie_activite(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.chronometre chronometre_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.chronometre chronometre_tache_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (tache_id) REFERENCES planif.tache(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.chronometre chronometre_ticket_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.chronometre fk_chronometre_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.chronometre fk_chronometre_categorie_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (categorie_id) REFERENCES temps.categorie_activite(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.chronometre fk_chronometre_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.chronometre fk_chronometre_tache_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (tache_id) REFERENCES planif.tache(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.chronometre fk_chronometre_ticket_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.feuille_temps ck_feuille_rejet : seulement dans 01-schema.sql (c | CHECK ((((statut)::text <> 'REJETEE'::text) OR (motif_rejet IS NOT NULL))) | f | f)
+[contrainte] temps.feuille_temps ck_feuille_temps_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'SOUMISE'::character varying, 'VALIDEE'::character varying, 'REJETEE'::character varying, 'VERROUILLEE'::character varying])::text[]))) | f | f)
+[contrainte] temps.feuille_temps feuille_temps_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.feuille_temps feuille_temps_semaine_debut_check : seulement dans 01-schema.sql (c | CHECK ((EXTRACT(isodow FROM semaine_debut) = (1)::numeric)) | f | f)
+[contrainte] temps.feuille_temps feuille_temps_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'SOUMISE'::character varying, 'VALIDEE'::character varying, 'REJETEE'::character varying, 'VERROUILLEE'::character varying])::text[]))) | f | f)
+[contrainte] temps.feuille_temps feuille_temps_valideur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (valideur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.feuille_temps fk_feuille_temps_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.feuille_temps fk_feuille_temps_valideur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (valideur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.saisie_temps ck_saisie_chrono : seulement dans 01-schema.sql (c | CHECK (((chrono_fin IS NULL) OR (chrono_debut IS NULL) OR (chrono_fin >= chrono_debut))) | f | f)
+[contrainte] temps.saisie_temps ck_saisie_tache_projet : seulement dans 01-schema.sql (c | CHECK (((tache_id IS NULL) OR (projet_id IS NOT NULL))) | f | f)
+[contrainte] temps.saisie_temps ck_saisie_temps_source : seulement dans modele-plateforme.sql (c | CHECK (((source)::text = ANY ((ARRAY['MANUEL'::character varying, 'CHRONO'::character varying, 'GITLAB'::character varying])::text[]))) | f | f)
+[contrainte] temps.saisie_temps ck_saisie_ticket_tache : seulement dans 01-schema.sql (c | CHECK (((ticket_id IS NULL) OR (tache_id IS NOT NULL))) | f | f)
+[contrainte] temps.saisie_temps fk_saisie_temps_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.saisie_temps fk_saisie_temps_categorie_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (categorie_id) REFERENCES temps.categorie_activite(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.saisie_temps fk_saisie_temps_feuille_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (feuille_id) REFERENCES temps.feuille_temps(id) ON DELETE CASCADE | f | f)
+[contrainte] temps.saisie_temps fk_saisie_temps_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.saisie_temps fk_saisie_temps_tache_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (tache_id) REFERENCES planif.tache(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.saisie_temps fk_saisie_temps_ticket_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.saisie_temps saisie_temps_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.saisie_temps saisie_temps_categorie_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (categorie_id) REFERENCES temps.categorie_activite(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.saisie_temps saisie_temps_duree_h_check : seulement dans 01-schema.sql (c | CHECK (((duree_h > (0)::numeric) AND (duree_h <= (24)::numeric))) | f | f)
+[contrainte] temps.saisie_temps saisie_temps_feuille_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (feuille_id) REFERENCES temps.feuille_temps(id) ON DELETE CASCADE | f | f)
+[contrainte] temps.saisie_temps saisie_temps_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.saisie_temps saisie_temps_source_check : seulement dans 01-schema.sql (c | CHECK (((source)::text = ANY ((ARRAY['MANUEL'::character varying, 'CHRONO'::character varying, 'GITLAB'::character varying])::text[]))) | f | f)
+[contrainte] temps.saisie_temps saisie_temps_tache_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (tache_id) REFERENCES planif.tache(id) ON DELETE RESTRICT | f | f)
+[contrainte] temps.saisie_temps saisie_temps_ticket_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE RESTRICT | f | f)
+[index] commun.ix_abonnement_cible : seulement dans 01-schema.sql (CREATE INDEX ix_abonnement_cible ON commun.abonnement USING btree (type_cible, cible_id) WHERE (NOT est_supprime))
+[index] commun.ix_commentaire_auteur : seulement dans 01-schema.sql (CREATE INDEX ix_commentaire_auteur ON commun.commentaire USING btree (auteur_id))
+[index] commun.ix_commentaire_cible : seulement dans 01-schema.sql (CREATE INDEX ix_commentaire_cible ON commun.commentaire USING btree (type_cible, cible_id, cree_le))
+[index] commun.ix_commentaire_parent : seulement dans 01-schema.sql (CREATE INDEX ix_commentaire_parent ON commun.commentaire USING btree (parent_id))
+[index] commun.ix_historique_agent : seulement dans 01-schema.sql (CREATE INDEX ix_historique_agent ON commun.historique USING btree (agent_id, date_action))
+[index] commun.ix_historique_cible : seulement dans 01-schema.sql (CREATE INDEX ix_historique_cible ON commun.historique USING btree (type_cible, cible_id, date_action))
+[index] commun.ix_notification_non_lues : seulement dans 01-schema.sql (CREATE INDEX ix_notification_non_lues ON commun.notification USING btree (destinataire_id, cree_le DESC) WHERE ((NOT est_lue) AND (NOT est_supprime)))
+[index] commun.ix_piece_jointe_auteur : seulement dans 01-schema.sql (CREATE INDEX ix_piece_jointe_auteur ON commun.piece_jointe USING btree (televerse_par_id))
+[index] commun.ix_piece_jointe_cible : seulement dans 01-schema.sql (CREATE INDEX ix_piece_jointe_cible ON commun.piece_jointe USING btree (type_cible, cible_id))
+[index] commun.ux_abonnement : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_abonnement ON commun.abonnement USING btree (agent_id, type_cible, cible_id) WHERE (NOT est_supprime))
+[index] commun.ux_preference_notification : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_preference_notification ON commun.preference_notification USING btree (agent_id, type) WHERE (NOT est_supprime))
+[index] modelisation.ix_association_modele : seulement dans 01-schema.sql (CREATE INDEX ix_association_modele ON modelisation.association USING btree (modele_id))
+[index] modelisation.ix_attribut_enumeration : seulement dans 01-schema.sql (CREATE INDEX ix_attribut_enumeration ON modelisation.attribut USING btree (enumeration_id))
+[index] modelisation.ix_cle_etrangere_col_ref : seulement dans 01-schema.sql (CREATE INDEX ix_cle_etrangere_col_ref ON modelisation.cle_etrangere USING btree (colonne_referencee_id))
+[index] modelisation.ix_cle_etrangere_colonne : seulement dans 01-schema.sql (CREATE INDEX ix_cle_etrangere_colonne ON modelisation.cle_etrangere USING btree (colonne_id))
+[index] modelisation.ix_cle_etrangere_patte : seulement dans 01-schema.sql (CREATE INDEX ix_cle_etrangere_patte ON modelisation.cle_etrangere USING btree (patte_source_id))
+[index] modelisation.ix_cle_etrangere_table : seulement dans 01-schema.sql (CREATE INDEX ix_cle_etrangere_table ON modelisation.cle_etrangere USING btree (table_id))
+[index] modelisation.ix_cle_etrangere_table_ref : seulement dans 01-schema.sql (CREATE INDEX ix_cle_etrangere_table_ref ON modelisation.cle_etrangere USING btree (table_referencee_id))
+[index] modelisation.ix_colonne_attribut : seulement dans 01-schema.sql (CREATE INDEX ix_colonne_attribut ON modelisation.colonne USING btree (attribut_source_id))
+[index] modelisation.ix_diagramme_modele : seulement dans 01-schema.sql (CREATE INDEX ix_diagramme_modele ON modelisation.diagramme USING btree (modele_id, type))
+[index] modelisation.ix_entite_interface_itf : seulement dans 01-schema.sql (CREATE INDEX ix_entite_interface_itf ON modelisation.entite_interface USING btree (interface_id))
+[index] modelisation.ix_entite_parent : seulement dans 01-schema.sql (CREATE INDEX ix_entite_parent ON modelisation.entite USING btree (entite_parent_id))
+[index] modelisation.ix_execution_lanceur : seulement dans 01-schema.sql (CREATE INDEX ix_execution_lanceur ON modelisation.execution_generation USING btree (lanceur_id))
+[index] modelisation.ix_execution_modele : seulement dans 01-schema.sql (CREATE INDEX ix_execution_modele ON modelisation.execution_generation USING btree (modele_id, date_execution DESC))
+[index] modelisation.ix_index_attribut_attr : seulement dans 01-schema.sql (CREATE INDEX ix_index_attribut_attr ON modelisation.index_attribut USING btree (attribut_id))
+[index] modelisation.ix_index_entite : seulement dans 01-schema.sql (CREATE INDEX ix_index_entite ON modelisation.index_entite USING btree (entite_id))
+[index] modelisation.ix_methode_entite : seulement dans 01-schema.sql (CREATE INDEX ix_methode_entite ON modelisation.methode USING btree (entite_id))
+[index] modelisation.ix_patte_association : seulement dans 01-schema.sql (CREATE INDEX ix_patte_association ON modelisation.patte USING btree (association_id))
+[index] modelisation.ix_patte_entite : seulement dans 01-schema.sql (CREATE INDEX ix_patte_entite ON modelisation.patte USING btree (entite_id))
+[index] modelisation.ix_table_bd_association : seulement dans 01-schema.sql (CREATE INDEX ix_table_bd_association ON modelisation.table_bd USING btree (association_source_id))
+[index] modelisation.ix_table_bd_entite : seulement dans 01-schema.sql (CREATE INDEX ix_table_bd_entite ON modelisation.table_bd USING btree (entite_source_id))
+[index] modelisation.ix_template_config_couche : seulement dans 01-schema.sql (CREATE INDEX ix_template_config_couche ON modelisation.template_generation USING btree (config_id, couche))
+[index] modelisation.ux_attribut_association : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_attribut_association ON modelisation.attribut USING btree (association_id, nom_technique) WHERE ((association_id IS NOT NULL) AND (NOT est_supprime)))
+[index] modelisation.ux_attribut_entite : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_attribut_entite ON modelisation.attribut USING btree (entite_id, nom_technique) WHERE ((entite_id IS NOT NULL) AND (NOT est_supprime)))
+[index] modelisation.ux_colonne : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_colonne ON modelisation.colonne USING btree (table_id, nom) WHERE (NOT est_supprime))
+[index] modelisation.ux_config_generation_projet : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_config_generation_projet ON modelisation.config_generation USING btree (projet_id) WHERE (NOT est_supprime))
+[index] modelisation.ux_config_generation_projet_id : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_config_generation_projet_id ON modelisation.config_generation USING btree (projet_id) WHERE (NOT est_supprime))
+[index] modelisation.ux_correspondance_type : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_correspondance_type ON modelisation.correspondance_type USING btree (type_logique, cible) WHERE (NOT est_supprime))
+[index] modelisation.ux_element_diagramme : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_element_diagramme ON modelisation.element_diagramme USING btree (diagramme_id, type_element, element_id) WHERE (NOT est_supprime))
+[index] modelisation.ux_entite_interface : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_entite_interface ON modelisation.entite_interface USING btree (entite_id, interface_id) WHERE (NOT est_supprime))
+[index] modelisation.ux_entite_interface_entite_id_interface_id : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_entite_interface_entite_id_interface_id ON modelisation.entite_interface USING btree (entite_id, interface_id) WHERE (NOT est_supprime))
+[index] modelisation.ux_entite_nom_technique : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_entite_nom_technique ON modelisation.entite USING btree (module_id, nom_technique) WHERE (NOT est_supprime))
+[index] modelisation.ux_enumeration_nom : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_enumeration_nom ON modelisation.enumeration USING btree (module_id, nom_technique) WHERE (NOT est_supprime))
+[index] modelisation.ux_index_attribut : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_index_attribut ON modelisation.index_attribut USING btree (index_id, attribut_id) WHERE (NOT est_supprime))
+[index] modelisation.ux_index_attribut_index_id_attribut_id : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_index_attribut_index_id_attribut_id ON modelisation.index_attribut USING btree (index_id, attribut_id) WHERE (NOT est_supprime))
+[index] modelisation.ux_modele_projet_version : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_modele_projet_version ON modelisation.modele_domaine USING btree (projet_id, version) WHERE (NOT est_supprime))
+[index] modelisation.ux_module_code : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_module_code ON modelisation.module USING btree (modele_id, code) WHERE (NOT est_supprime))
+[index] modelisation.ux_parametre_methode : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_parametre_methode ON modelisation.parametre_methode USING btree (methode_id, nom) WHERE (NOT est_supprime))
+[index] modelisation.ux_table_bd : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_table_bd ON modelisation.table_bd USING btree (modele_id, schema_bd, nom) WHERE (NOT est_supprime))
+[index] modelisation.ux_valeur_enumeration : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_valeur_enumeration ON modelisation.valeur_enumeration USING btree (enumeration_id, code) WHERE (NOT est_supprime))
+[index] org.ix_absence_agent_dates : seulement dans 01-schema.sql (CREATE INDEX ix_absence_agent_dates ON org.absence USING btree (agent_id, date_debut, date_fin))
+[index] org.ix_agent_competence_comp : seulement dans 01-schema.sql (CREATE INDEX ix_agent_competence_comp ON org.agent_competence USING btree (competence_id))
+[index] org.ix_agent_entite : seulement dans 01-schema.sql (CREATE INDEX ix_agent_entite ON org.agent USING btree (entite_id))
+[index] org.ix_agent_fonction : seulement dans 01-schema.sql (CREATE INDEX ix_agent_fonction ON org.agent USING btree (fonction_id))
+[index] org.ix_delegation_delegant : seulement dans 01-schema.sql (CREATE INDEX ix_delegation_delegant ON org.delegation USING btree (delegant_id))
+[index] org.ix_delegation_delegataire : seulement dans 01-schema.sql (CREATE INDEX ix_delegation_delegataire ON org.delegation USING btree (delegataire_id, date_debut, date_fin))
+[index] org.ix_delegation_entite : seulement dans 01-schema.sql (CREATE INDEX ix_delegation_entite ON org.delegation USING btree (entite_id))
+[index] org.ix_entite_chemin : seulement dans 01-schema.sql (CREATE INDEX ix_entite_chemin ON org.entite_organisationnelle USING gist (chemin))
+[index] org.ix_entite_parent : seulement dans 01-schema.sql (CREATE INDEX ix_entite_parent ON org.entite_organisationnelle USING btree (parent_id))
+[index] org.ix_rattachement_entite : seulement dans 01-schema.sql (CREATE INDEX ix_rattachement_entite ON org.rattachement USING btree (entite_id))
+[index] org.ux_agent_competence : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_agent_competence ON org.agent_competence USING btree (agent_id, competence_id) WHERE (NOT est_supprime))
+[index] org.ux_agent_competence_agent_id_competence_id : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_agent_competence_agent_id_competence_id ON org.agent_competence USING btree (agent_id, competence_id) WHERE (NOT est_supprime))
+[index] org.ux_agent_email : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_agent_email ON org.agent USING btree (lower((email)::text)) WHERE (NOT est_supprime))
+[index] org.ux_agent_keycloak : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_agent_keycloak ON org.agent USING btree (keycloak_sub) WHERE (keycloak_sub IS NOT NULL))
+[index] org.ux_agent_keycloak_sub : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_agent_keycloak_sub ON org.agent USING btree (keycloak_sub) WHERE (NOT est_supprime))
+[index] org.ux_entite_code : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_entite_code ON org.entite_organisationnelle USING btree (code) WHERE (NOT est_supprime))
+[index] org.ux_entite_organisationnelle_code : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_entite_organisationnelle_code ON org.entite_organisationnelle USING btree (code) WHERE (NOT est_supprime))
+[index] org.ux_entite_organisationnelle_responsable_id : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_entite_organisationnelle_responsable_id ON org.entite_organisationnelle USING btree (responsable_id) WHERE (NOT est_supprime))
+[index] org.ux_entite_responsable : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_entite_responsable ON org.entite_organisationnelle USING btree (responsable_id) WHERE ((responsable_id IS NOT NULL) AND (NOT est_supprime)))
+[index] org.ux_jour_ferie_date : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_jour_ferie_date ON org.jour_ferie USING btree (date_ferie) WHERE (NOT est_supprime))
+[index] org.ux_jour_ferie_date_ferie : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_jour_ferie_date_ferie ON org.jour_ferie USING btree (date_ferie) WHERE (NOT est_supprime))
+[index] org.ux_rattachement_en_cours : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_rattachement_en_cours ON org.rattachement USING btree (agent_id) WHERE ((date_fin IS NULL) AND (NOT est_supprime)))
+[index] planif.ix_baseline_projet : seulement dans 01-schema.sql (CREATE INDEX ix_baseline_projet ON planif.baseline USING btree (projet_id))
+[index] planif.ix_baseline_tache_tache : seulement dans 01-schema.sql (CREATE INDEX ix_baseline_tache_tache ON planif.baseline_tache USING btree (tache_id))
+[index] planif.ix_dependance_successeur : seulement dans 01-schema.sql (CREATE INDEX ix_dependance_successeur ON planif.dependance_tache USING btree (successeur_id))
+[index] planif.ix_derogation_agent : seulement dans 01-schema.sql (CREATE INDEX ix_derogation_agent ON planif.derogation_ordre USING btree (agent_id))
+[index] planif.ix_derogation_predecesseur : seulement dans 01-schema.sql (CREATE INDEX ix_derogation_predecesseur ON planif.derogation_ordre USING btree (predecesseur_id))
+[index] planif.ix_derogation_tache : seulement dans 01-schema.sql (CREATE INDEX ix_derogation_tache ON planif.derogation_ordre USING btree (tache_id))
+[index] planif.ix_lien_ticket_cible : seulement dans 01-schema.sql (CREATE INDEX ix_lien_ticket_cible ON planif.lien_ticket USING btree (cible_id))
+[index] planif.ix_livrable_phase : seulement dans 01-schema.sql (CREATE INDEX ix_livrable_phase ON planif.livrable USING btree (phase_id))
+[index] planif.ix_phase_projet_ordre : seulement dans 01-schema.sql (CREATE INDEX ix_phase_projet_ordre ON planif.phase USING btree (projet_id, ordre) WHERE (NOT est_supprime))
+[index] planif.ix_tache_phase_ordre : seulement dans 01-schema.sql (CREATE INDEX ix_tache_phase_ordre ON planif.tache USING btree (phase_id, ordre) WHERE (NOT est_supprime))
+[index] planif.ix_tache_projet : seulement dans 01-schema.sql (CREATE INDEX ix_tache_projet ON planif.tache USING btree (projet_id))
+[index] planif.ix_tache_responsable : seulement dans 01-schema.sql (CREATE INDEX ix_tache_responsable ON planif.tache USING btree (responsable_id) WHERE (NOT est_supprime))
+[index] planif.ix_tache_statut : seulement dans 01-schema.sql (CREATE INDEX ix_tache_statut ON planif.tache USING btree (statut_id))
+[index] planif.ix_ticket_assigne : seulement dans 01-schema.sql (CREATE INDEX ix_ticket_assigne ON planif.ticket USING btree (assigne_id) WHERE (NOT est_supprime))
+[index] planif.ix_ticket_projet : seulement dans 01-schema.sql (CREATE INDEX ix_ticket_projet ON planif.ticket USING btree (projet_id))
+[index] planif.ix_ticket_rapporteur : seulement dans 01-schema.sql (CREATE INDEX ix_ticket_rapporteur ON planif.ticket USING btree (rapporteur_id))
+[index] planif.ix_ticket_statut : seulement dans 01-schema.sql (CREATE INDEX ix_ticket_statut ON planif.ticket USING btree (statut_id))
+[index] planif.ix_ticket_tache_rang : seulement dans 01-schema.sql (CREATE INDEX ix_ticket_tache_rang ON planif.ticket USING btree (tache_id, rang) WHERE (NOT est_supprime))
+[index] planif.ix_ticket_type : seulement dans 01-schema.sql (CREATE INDEX ix_ticket_type ON planif.ticket USING btree (type_ticket_id))
+[index] planif.ix_transition_vers : seulement dans 01-schema.sql (CREATE INDEX ix_transition_vers ON planif.transition USING btree (statut_vers_id))
+[index] planif.ix_transition_workflow : seulement dans 01-schema.sql (CREATE INDEX ix_transition_workflow ON planif.transition USING btree (workflow_id))
+[index] planif.ix_type_ticket_workflow : seulement dans 01-schema.sql (CREATE INDEX ix_type_ticket_workflow ON planif.type_ticket USING btree (workflow_id))
+[index] planif.ix_validation_valideur : seulement dans 01-schema.sql (CREATE INDEX ix_validation_valideur ON planif.validation_phase USING btree (valideur_id, decision))
+[index] planif.ux_baseline_tache : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_baseline_tache ON planif.baseline_tache USING btree (baseline_id, tache_id) WHERE (NOT est_supprime))
+[index] planif.ux_baseline_tache_baseline_id_tache_id : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_baseline_tache_baseline_id_tache_id ON planif.baseline_tache USING btree (baseline_id, tache_id) WHERE (NOT est_supprime))
+[index] planif.ux_dependance : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_dependance ON planif.dependance_tache USING btree (predecesseur_id, successeur_id) WHERE (NOT est_supprime))
+[index] planif.ux_dependance_tache_predecesseur_id_successeur_id : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_dependance_tache_predecesseur_id_successeur_id ON planif.dependance_tache USING btree (predecesseur_id, successeur_id) WHERE (NOT est_supprime))
+[index] planif.ux_lien_ticket : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_lien_ticket ON planif.lien_ticket USING btree (source_id, cible_id, type_lien) WHERE (NOT est_supprime))
+[index] planif.ux_statut_workflow_code : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_statut_workflow_code ON planif.statut_workflow USING btree (workflow_id, code) WHERE (NOT est_supprime))
+[index] planif.ux_statut_workflow_initial : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_statut_workflow_initial ON planif.statut_workflow USING btree (workflow_id) WHERE (est_initial AND (NOT est_supprime)))
+[index] planif.ux_ticket_numero :
+    01-schema.sql         : CREATE UNIQUE INDEX ux_ticket_numero ON planif.ticket USING btree (numero)
+    modele-plateforme.sql : CREATE UNIQUE INDEX ux_ticket_numero ON planif.ticket USING btree (numero) WHERE (NOT est_supprime)
+[index] planif.ux_transition : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_transition ON planif.transition USING btree (statut_depuis_id, statut_vers_id) WHERE (NOT est_supprime))
+[index] planif.ux_validation_phase : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_validation_phase ON planif.validation_phase USING btree (phase_id, tour, ordre_niveau) WHERE (NOT est_supprime))
+[index] planif.ux_workflow_defaut : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_workflow_defaut ON planif.workflow USING btree (type_element) WHERE (est_defaut AND (NOT est_supprime)))
+[index] projet.ix_affectation_affecte_par : seulement dans 01-schema.sql (CREATE INDEX ix_affectation_affecte_par ON projet.affectation_projet USING btree (affecte_par_id))
+[index] projet.ix_affectation_cible_statut : seulement dans 01-schema.sql (CREATE INDEX ix_affectation_cible_statut ON projet.affectation_projet USING btree (entite_cible_id, statut))
+[index] projet.ix_affectation_precedente : seulement dans 01-schema.sql (CREATE INDEX ix_affectation_precedente ON projet.affectation_projet USING btree (precedente_id))
+[index] projet.ix_affectation_repondu_par : seulement dans 01-schema.sql (CREATE INDEX ix_affectation_repondu_par ON projet.affectation_projet USING btree (repondu_par_id))
+[index] projet.ix_affectation_source : seulement dans 01-schema.sql (CREATE INDEX ix_affectation_source ON projet.affectation_projet USING btree (entite_source_id))
+[index] projet.ix_jalon_phase : seulement dans 01-schema.sql (CREATE INDEX ix_jalon_phase ON projet.jalon USING btree (phase_id))
+[index] projet.ix_jalon_projet_date : seulement dans 01-schema.sql (CREATE INDEX ix_jalon_projet_date ON projet.jalon USING btree (projet_id, date_prevue))
+[index] projet.ix_membre_affecte_par : seulement dans 01-schema.sql (CREATE INDEX ix_membre_affecte_par ON projet.membre_projet USING btree (affecte_par_id))
+[index] projet.ix_membre_agent : seulement dans 01-schema.sql (CREATE INDEX ix_membre_agent ON projet.membre_projet USING btree (agent_id))
+[index] projet.ix_projet_chef : seulement dans 01-schema.sql (CREATE INDEX ix_projet_chef ON projet.projet USING btree (chef_projet_id))
+[index] projet.ix_projet_chemin : seulement dans 01-schema.sql (CREATE INDEX ix_projet_chemin ON projet.projet USING gist (chemin_entite))
+[index] projet.ix_projet_createur : seulement dans 01-schema.sql (CREATE INDEX ix_projet_createur ON projet.projet USING btree (createur_id))
+[index] projet.ix_projet_entite_creatrice : seulement dans 01-schema.sql (CREATE INDEX ix_projet_entite_creatrice ON projet.projet USING btree (entite_creatrice_id))
+[index] projet.ix_projet_entite_porteuse : seulement dans 01-schema.sql (CREATE INDEX ix_projet_entite_porteuse ON projet.projet USING btree (entite_porteuse_id))
+[index] projet.ix_projet_statut : seulement dans 01-schema.sql (CREATE INDEX ix_projet_statut ON projet.projet USING btree (statut) WHERE (NOT est_supprime))
+[index] projet.ix_projet_type : seulement dans 01-schema.sql (CREATE INDEX ix_projet_type ON projet.projet USING btree (type_projet_id))
+[index] projet.ix_raid_projet_type : seulement dans 01-schema.sql (CREATE INDEX ix_raid_projet_type ON projet.element_raid USING btree (projet_id, type, statut))
+[index] projet.ix_raid_responsable : seulement dans 01-schema.sql (CREATE INDEX ix_raid_responsable ON projet.element_raid USING btree (responsable_id))
+[index] projet.ux_affectation_active : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_affectation_active ON projet.affectation_projet USING btree (projet_id) WHERE (est_active AND (NOT est_supprime)))
+[index] projet.ux_membre_projet_agent : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_membre_projet_agent ON projet.membre_projet USING btree (projet_id, agent_id) WHERE (NOT est_supprime))
+[index] projet.ux_modele_phase_ordre : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_modele_phase_ordre ON projet.modele_phase USING btree (type_projet_id, ordre) WHERE (NOT est_supprime))
+[index] temps.ix_alerte_charge_projet : seulement dans 01-schema.sql (CREATE INDEX ix_alerte_charge_projet ON temps.alerte_charge USING btree (projet_id))
+[index] temps.ix_chronometre_categorie : seulement dans 01-schema.sql (CREATE INDEX ix_chronometre_categorie ON temps.chronometre USING btree (categorie_id))
+[index] temps.ix_chronometre_projet : seulement dans 01-schema.sql (CREATE INDEX ix_chronometre_projet ON temps.chronometre USING btree (projet_id))
+[index] temps.ix_chronometre_tache : seulement dans 01-schema.sql (CREATE INDEX ix_chronometre_tache ON temps.chronometre USING btree (tache_id))
+[index] temps.ix_chronometre_ticket : seulement dans 01-schema.sql (CREATE INDEX ix_chronometre_ticket ON temps.chronometre USING btree (ticket_id))
+[index] temps.ix_feuille_valideur_statut : seulement dans 01-schema.sql (CREATE INDEX ix_feuille_valideur_statut ON temps.feuille_temps USING btree (valideur_id, statut))
+[index] temps.ix_saisie_agent_date : seulement dans 01-schema.sql (CREATE INDEX ix_saisie_agent_date ON temps.saisie_temps USING btree (agent_id, date_saisie))
+[index] temps.ix_saisie_categorie : seulement dans 01-schema.sql (CREATE INDEX ix_saisie_categorie ON temps.saisie_temps USING btree (categorie_id))
+[index] temps.ix_saisie_feuille : seulement dans 01-schema.sql (CREATE INDEX ix_saisie_feuille ON temps.saisie_temps USING btree (feuille_id))
+[index] temps.ix_saisie_projet : seulement dans 01-schema.sql (CREATE INDEX ix_saisie_projet ON temps.saisie_temps USING btree (projet_id) WHERE (projet_id IS NOT NULL))
+[index] temps.ix_saisie_tache : seulement dans 01-schema.sql (CREATE INDEX ix_saisie_tache ON temps.saisie_temps USING btree (tache_id) WHERE (tache_id IS NOT NULL))
+[index] temps.ix_saisie_ticket : seulement dans 01-schema.sql (CREATE INDEX ix_saisie_ticket ON temps.saisie_temps USING btree (ticket_id) WHERE (ticket_id IS NOT NULL))
+[index] temps.ux_alerte_charge_element : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_alerte_charge_element ON temps.alerte_charge USING btree (type_element, element_id) WHERE (NOT est_supprime))
+[index] temps.ux_chronometre_agent : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_chronometre_agent ON temps.chronometre USING btree (agent_id) WHERE (NOT est_supprime))
+[index] temps.ux_chronometre_agent_id : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_chronometre_agent_id ON temps.chronometre USING btree (agent_id) WHERE (NOT est_supprime))
+[index] temps.ux_feuille_agent_semaine : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_feuille_agent_semaine ON temps.feuille_temps USING btree (agent_id, semaine_debut) WHERE (NOT est_supprime))
+[trigger] commun.historique tg_historique_lecture_seule : seulement dans 01-schema.sql (CREATE TRIGGER tg_historique_lecture_seule BEFORE DELETE OR UPDATE ON commun.historique FOR EACH ROW EXECUTE FUNCTION commun.fn_historique_lecture_seule() | O)
+[fonction] commun.fn_historique_lecture_seule() : seulement dans 01-schema.sql (CREATE OR REPLACE FUNCTION commun.fn_historique_lecture_seule() RETURNS trigger LANGUAGE plpgsql AS $function$ BEGIN RAISE EXCEPTION 'commun.historique est en ajout seul : % interdit', TG_OP; END; $function$ )

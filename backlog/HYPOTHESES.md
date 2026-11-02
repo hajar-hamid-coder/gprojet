@@ -1243,3 +1243,24 @@
 **Hypothèse retenue par défaut** : formatVersion 1, références par code de module et noms techniques, sortie déterministe sans id ni horodatage, entite_interface absente du format (absente de l'API T01), fichier en corps application/json borné à 5 Mo (413) lu en flux, lecture stricte (propriété inconnue refusée) ; l'import enregistre chaque élément aussitôt (environ un millier d'enregistrements pour le modèle de référence dans une transaction), durée non mesurée ; erreurs de structure toutes listées, erreurs de service à la première
 **Impact si l'hypothèse est fausse** : optimiser l'import volumineux ; ajouter entite_interface
 **Réponse utilisateur** : _en attente_
+
+### H-178 · P10-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-02 09:52
+**Question** : Résultat du dogfooding : 0 écart ou écarts justifiés ?
+**Hypothèse retenue par défaut** : 630 écarts entre database/01-schema.sql et le SQL régénéré du modèle de la plateforme, tous listés dans database/modele-plateforme.ecarts.txt et justifiés dans docs/modules/modelisation.md (22 lignes dont la somme fait 630) : 362 lignes = 181 objets identiques à leur nom près (116 FK avec ON DELETE, 56 CHECK d'énumération, 9 index uniques : noms fk_/ck_/ux_ du générateur contre noms automatiques PostgreSQL, le format d'échange ne portant pas de surcharge de MLD) et 268 écarts de fond que le métamodèle ou le générateur ne savent pas exprimer ; aucun écart ne rend le schéma régénéré plus strict
+**Impact si l'hypothèse est fausse** : à relire par l'utilisateur ; le critère accepte écarts listés et justifiés
+**Réponse utilisateur** : _en attente_
+
+### H-179 · P10-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-02 09:52
+**Question** : Lacunes du générateur et de la rétro-ingénierie révélées ?
+**Hypothèse retenue par défaut** : INDEX_ENTITE non traduit en MLD/MPD (93 index non uniques et 22 index uniques composites absents, index_attribut ne peut pas viser une colonne de FK) à traiter en P11 ou plus tard ; 54 CHECK métier non exprimables ; ENUM = varchar(30) contre longueurs 1 à 20, ENTIER = integer contre smallint/bigint ; ltree, inet, char(n), colonne générée, identité de l'historique non exprimés ; la rétro-ingénierie T05 lit les index uniques partiels à prédicat métier comme des unicités simples (schéma plus strict, corrigé ici par 4 ajustements) et ne reconnaît pas les CHECK IN à une valeur ni les IN numériques (corrigé par ajustement) : proposition de correction dans UniciteCatalogue
+**Impact si l'hypothèse est fausse** : tâche de suivi pour la rétro-ingénierie ; extension du générateur en P11
+**Réponse utilisateur** : _en attente_
+
+### H-180 · P10-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-02 09:53
+**Question** : Outillage et fichiers du dogfooding ?
+**Hypothèse retenue par défaut** : comparer-schema.py étendu avec --gauche/--droite (fichiers SQL chargés chacun seul dans cmp_gauche/cmp_droite, mêmes requêtes et mêmes exclusions, --auto-test inchangé) ; portage C# ComparateurSchema dans les tests car la CI n'a ni psql ni Python (les deux peuvent dériver) ; ajustements en code de test (AjustementsModelePlateforme) ; nature d'association déduite de l'ON DELETE (CASCADE = composition, SET NULL = agrégation) ; modèle versionné dans database/modele-plateforme.json (360 Ko), .sql et .ecarts.txt, régénérables par GP_REGENERER_MODELE_PLATEFORME=1 ; comparer-schema.py arrête l'instance pg-test à la fin : ne pas le lancer pendant un dotnet test ; racine d'espaces de noms Gprojet.Backend
+**Impact si l'hypothèse est fausse** : dérive script/portage C# ; régénérer le JSON si les noms changent
+**Réponse utilisateur** : _en attente_
