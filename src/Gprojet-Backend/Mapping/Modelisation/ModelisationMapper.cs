@@ -49,6 +49,13 @@ public static partial class ModelisationMapper
     [MapProperty(nameof(ParametreMethode.VersionLigne), nameof(ParametreMethodeDto.Version))]
     public static partial ParametreMethodeDto VersDto(ParametreMethode parametre);
 
+    [MapProperty(nameof(Diagramme.VersionLigne), nameof(DiagrammeDto.Version))]
+    [MapProperty(nameof(Diagramme.ElementDiagrammes), nameof(DiagrammeDto.Elements))]
+    public static partial DiagrammeDto VersDto(Diagramme diagramme);
+
+    [MapProperty(nameof(ElementDiagramme.VersionLigne), nameof(ElementDiagrammeDto.Version))]
+    public static partial ElementDiagrammeDto VersDto(ElementDiagramme element);
+
     public static partial DefautCoherenceDto VersDto(DefautCoherence defaut);
 
     public static partial ConflitMldDto VersDto(ConflitSurcharge conflit);

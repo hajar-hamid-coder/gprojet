@@ -61,6 +61,7 @@ window.gpPlanification = (() => {
                 autoungrabify: true
             });
         },
-        liberer
+        liberer,
+        charger // chargeur paresseux partagé (éditeur de diagrammes)
     };
 })();

@@ -1,0 +1,57 @@
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Front.Models.Modelisation
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T["MdNouvelleEntite"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="md-ent-module">@T["MdModule"]</label>
+            <InputSelect id="md-ent-module" class="form-input" @bind-Value="Formulaire.ModuleId" aria-required="true">
+                @foreach (var m in Modules)
+                {
+                    <option value="@m.Id">@m.Code - @m.Nom</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="() => Formulaire.ModuleId" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="md-ent-nom">@T["MdNom"]</label>
+            <InputText id="md-ent-nom" class="form-input" @bind-Value="Formulaire.Nom" maxlength="100" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.Nom" role="alert" />
+        </div>
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="md-ent-technique">@T["MdNomTechnique"]</label>
+                <InputText id="md-ent-technique" class="form-input" dir="ltr" @bind-Value="Formulaire.NomTechnique" maxlength="63" aria-required="true" />
+                <ValidationMessage For="() => Formulaire.NomTechnique" role="alert" />
+            </div>
+            <div class="form-group">
+                <label for="md-ent-pluriel">@T["MdNomPluriel"]</label>
+                <InputText id="md-ent-pluriel" class="form-input" dir="ltr" @bind-Value="Formulaire.NomPluriel" maxlength="63" aria-required="true" />
+                <ValidationMessage For="() => Formulaire.NomPluriel" role="alert" />
+            </div>
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["MdCreer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireEntiteDiagramme Formulaire { get; set; } = default!;
+
+    [Parameter] public IReadOnlyList<ModuleDto> Modules { get; set; } = [];
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

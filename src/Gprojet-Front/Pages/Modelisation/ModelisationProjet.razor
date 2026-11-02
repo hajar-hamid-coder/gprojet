@@ -1,0 +1,225 @@
+@page "/projets/{ProjetId:guid}/modelisation"
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Modelisation
+@using Gprojet.Front.Services
+@using Microsoft.AspNetCore.Components.Forms
+@inject ProjetsService Projets
+@inject EditeurDiagrammeService Editeur
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["MdTitre"]</PageTitle>
+<p><a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["MdRetourProjet"]</a></p>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _projet is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["MdErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@T["MdTitre"]</h1>
+        <span class="subtitle">@_projet.Code @_projet.Intitule</span>
+    </div>
+
+    <section class="card-container animate-in md-selection">
+        @if (_modeles.Count == 0)
+        {
+            <div class="empty-state">
+                <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+                <p class="title">@T["MdAucunModele"]</p>
+                <p class="desc">@T["MdAucunModeleDesc"]</p>
+            </div>
+        }
+        else
+        {
+            <div class="form-ligne">
+                <div class="form-group">
+                    <label for="md-modele">@T["MdModele"]</label>
+                    <select id="md-modele" class="form-input" value="@_modele?.Id" @onchange="ChoisirModeleAsync">
+                        @foreach (var m in _modeles)
+                        {
+                            <option value="@m.Id">@T["MdModeleLibelle", m.Nom, m.NumeroVersion, T["MdStatut" + m.Statut]]</option>
+                        }
+                    </select>
+                </div>
+                @if (_diagrammes.Count > 0)
+                {
+                    <div class="form-group">
+                        <label for="md-diagramme">@T["MdDiagramme"]</label>
+                        <select id="md-diagramme" class="form-input" value="@_diagramme?.Id" @onchange="ChoisirDiagramme">
+                            @foreach (var d in _diagrammes)
+                            {
+                                <option value="@d.Id">@T["MdDiagrammeLibelle", d.Nom, T["MdType" + d.Type]]</option>
+                            }
+                        </select>
+                    </div>
+                }
+            </div>
+        }
+
+        @if (_projet.PeutEcrireSuivi)
+        {
+            <details class="md-creation">
+                <summary>@T[_modeles.Count == 0 ? "MdNouveauModele" : "MdNouveauDiagramme"]</summary>
+                @if (_modeles.Count == 0)
+                {
+                    <EditForm Model="_nouveauModele" OnValidSubmit="CreerModeleAsync" class="formulaire-corps">
+                        <ValidationFluent Valider="_nouveauModele.Valider" />
+                        <div class="form-ligne">
+                            <div class="form-group">
+                                <label for="md-modele-nom">@T["MdNom"]</label>
+                                <InputText id="md-modele-nom" class="form-input" @bind-Value="_nouveauModele.Nom" maxlength="150" aria-required="true" />
+                                <ValidationMessage For="() => _nouveauModele.Nom" role="alert" />
+                            </div>
+                            <div class="form-group">
+                                <label for="md-modele-ns">@T["MdNamespace"]</label>
+                                <InputText id="md-modele-ns" class="form-input" dir="ltr" @bind-Value="_nouveauModele.NamespaceRacine" maxlength="100" aria-required="true" />
+                                <ValidationMessage For="() => _nouveauModele.NamespaceRacine" role="alert" />
+                            </div>
+                        </div>
+                        <div class="formulaire-actions"><button type="submit" class="toolbar-btn primary">@T["MdCreer"]</button></div>
+                    </EditForm>
+                }
+                else if (_modele?.Statut != StatutModeleDto.Fige)
+                {
+                    <EditForm Model="_nouveauDiagramme" OnValidSubmit="CreerDiagrammeAsync" class="formulaire-corps">
+                        <ValidationFluent Valider="_nouveauDiagramme.Valider" />
+                        <div class="form-ligne">
+                            <div class="form-group">
+                                <label for="md-diag-type">@T["MdType"]</label>
+                                <InputSelect id="md-diag-type" class="form-input" @bind-Value="_nouveauDiagramme.Type">
+                                    <option value="@TypeDiagrammeDto.Mcd">@T["MdTypeMcd"]</option>
+                                    <option value="@TypeDiagrammeDto.Classes">@T["MdTypeClasses"]</option>
+                                </InputSelect>
+                            </div>
+                            <div class="form-group">
+                                <label for="md-diag-nom">@T["MdNom"]</label>
+                                <InputText id="md-diag-nom" class="form-input" @bind-Value="_nouveauDiagramme.Nom" maxlength="150" aria-required="true" />
+                                <ValidationMessage For="() => _nouveauDiagramme.Nom" role="alert" />
+                            </div>
+                        </div>
+                        <div class="formulaire-actions"><button type="submit" class="toolbar-btn primary">@T["MdCreer"]</button></div>
+                    </EditForm>
+                }
+            </details>
+        }
+    </section>
+
+    @if (_modele is not null)
+    {
+        <section class="card-container animate-in">
+            @if (_diagramme is null)
+            {
+                <div class="empty-state">
+                    <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                    <p class="title">@T["MdAucunDiagramme"]</p>
+                    <p class="desc">@T["MdAucunDiagrammeDesc"]</p>
+                </div>
+            }
+            else
+            {
+                <div class="onglet-panneau">
+                    <EditeurDiagramme ProjetId="ProjetId" ModeleId="_modele.Id" DiagrammeId="_diagramme.Id" PeutEcrire="_projet.PeutEcrireSuivi" StatutModele="_modele.Statut" />
+                </div>
+            }
+        </section>
+    }
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private ProjetDto? _projet;
+    private IReadOnlyList<ModeleDto> _modeles = [];
+    private IReadOnlyList<DiagrammeDto> _diagrammes = [];
+    private ModeleDto? _modele;
+    private DiagrammeDto? _diagramme;
+    private FormulaireModele _nouveauModele = new();
+    private FormulaireDiagramme _nouveauDiagramme = new();
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            _modeles = await Editeur.ListerModelesAsync(ProjetId);
+            await SelectionnerModeleAsync(_modeles.FirstOrDefault(), null);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private async Task SelectionnerModeleAsync(ModeleDto? modele, Guid? diagrammeId)
+    {
+        _modele = modele;
+        _diagrammes = modele is null ? [] : await Editeur.ListerDiagrammesAsync(ProjetId, modele.Id);
+        _diagramme = _diagrammes.FirstOrDefault(d => d.Id == diagrammeId) ?? _diagrammes.FirstOrDefault();
+    }
+
+    private async Task ChoisirModeleAsync(ChangeEventArgs e)
+    {
+        try
+        {
+            await SelectionnerModeleAsync(_modeles.FirstOrDefault(m => m.Id.ToString() == e.Value?.ToString()), null);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(ex);
+        }
+    }
+
+    private void ChoisirDiagramme(ChangeEventArgs e) => _diagramme = _diagrammes.FirstOrDefault(d => d.Id.ToString() == e.Value?.ToString()) ?? _diagramme;
+
+    private async Task CreerModeleAsync()
+    {
+        try
+        {
+            var cree = await Editeur.CreerModeleAsync(ProjetId, _nouveauModele);
+            _nouveauModele = new();
+            _modeles = await Editeur.ListerModelesAsync(ProjetId);
+            await SelectionnerModeleAsync(_modeles.FirstOrDefault(m => m.Id == cree?.Id) ?? _modeles.FirstOrDefault(), null);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private async Task CreerDiagrammeAsync()
+    {
+        try
+        {
+            var cree = await Editeur.CreerDiagrammeAsync(ProjetId, _modele!.Id, _nouveauDiagramme);
+            _nouveauDiagramme = new();
+            await SelectionnerModeleAsync(_modele, cree?.Id);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+}

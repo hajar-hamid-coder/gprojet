@@ -1,0 +1,50 @@
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Front.Models.Modelisation
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T["MdHeritage"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="md-her-entite">@T["MdEntite"]</label>
+            <InputSelect id="md-her-entite" class="form-input" @bind-Value="Formulaire.EntiteId" aria-required="true">
+                @foreach (var e in Entites)
+                {
+                    <option value="@e.Id">@e.Nom</option>
+                }
+            </InputSelect>
+        </div>
+        <div class="form-group">
+            <label for="md-her-parent">@T["MdParent"]</label>
+            <InputSelect id="md-her-parent" class="form-input" @bind-Value="Formulaire.ParentId">
+                <option value="">@T["MdAucunParent"]</option>
+                @foreach (var e in Parents)
+                {
+                    <option value="@e.Id">@e.Nom</option>
+                }
+            </InputSelect>
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireHeritage Formulaire { get; set; } = default!;
+
+    [Parameter] public IReadOnlyList<EntiteDto> Entites { get; set; } = [];
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+
+    private IEnumerable<EntiteDto> Parents => Entites.Where(e => e.Id != Formulaire.EntiteId);
+}

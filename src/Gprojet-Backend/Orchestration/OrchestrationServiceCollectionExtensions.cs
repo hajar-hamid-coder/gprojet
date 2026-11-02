@@ -112,6 +112,11 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<MldOrchestrator>();
         services.AddScoped<MpdOrchestrator>();
         services.AddScoped<EchangeModeleOrchestrator>();
+        services.AddSingleton<IValidator<SaisieDiagrammeDto>, SaisieDiagrammeDtoValidator>();
+        services.AddSingleton<IValidator<SaisieElementDiagrammeDto>, SaisieElementDiagrammeDtoValidator>();
+        services.AddSingleton<IValidator<PositionElementDto>, PositionElementDtoValidator>();
+        services.AddSingleton<IValidator<SaisieLienDiagrammeDto>, SaisieLienDiagrammeDtoValidator>();
+        services.AddScoped<DiagrammeOrchestrator>();
         services.AddSingleton<IValidator<SaisieTacheDto>, SaisieTacheDtoValidator>();
         services.AddSingleton<IValidator<DeplacerTacheDto>, DeplacerTacheDtoValidator>();
         services.AddScoped<TacheOrchestrator>();

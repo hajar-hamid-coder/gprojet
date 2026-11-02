@@ -783,3 +783,12 @@
 - **2026-11-02 09:53** — Hypothèse H-180 créée pour P10-T06 (bloquante : non).
 - **2026-11-02 09:53** — NOTE P10-T06 — exécuteur OK (essai 1) : 630 écarts listés et justifiés (docs/modules/modelisation.md), Modelisation|ModelePlateforme|Architecture 196/196
 - **2026-11-02 09:54** — NOTE P10-T06 — vérificateur OK (essai 1)
+- **2026-11-02 09:54** — NOTE P10-T06 — commit 92d581e
+- **2026-11-02 09:54** — P10-T06 EN_COURS → A_VALIDER — preuve : python scripts/comparer-schema.py --gauche database/01-schema.sql --droite database/modele-plateforme.sql → 630 écarts listés (modele-plateforme.ecarts.txt) et justifiés (docs/modules/modelisation.md, 22 lignes, somme 630 : 362 noms seuls = 181 objets identiques, 268 limites du générateur) ; comparer-schema.py → 0 écart, --auto-test 3/3 ; dotnet test Modelisation|ModelePlateforme|Architecture → 196/196; vérificateur OK; commit 92d581e
+- **2026-11-02 09:54** — P10-T07 NON_FAIT → EN_COURS
+- **2026-11-02 09:54** — NOTE P10-T07 — délégué à executeur-opus (essai 1)
+- **2026-11-02 10:29** — Hypothèse H-181 créée pour P10-T07 (bloquante : non).
+- **2026-11-02 10:29** — Hypothèse H-182 créée pour P10-T07 (bloquante : non).
+- **2026-11-02 10:29** — Hypothèse H-183 créée pour P10-T07 (bloquante : non).
+- **2026-11-02 10:29** — NOTE P10-T07 — exécuteur OK (essai 1) : front 216/216, DiagrammesApi|Architecture|... 34/34, ModelisationApi|Unitaires.Modelisation 132/132
+- **2026-11-02 10:31** — NOTE P10-T07 — vérificateur OK (essai 1) ; régression ModelisationApiTests 132/132 rapportée par l'exécuteur, non rejouée

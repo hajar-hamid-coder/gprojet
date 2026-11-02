@@ -46,4 +46,12 @@ public static partial class SaisieModelisationMapper
 
     [MapperIgnoreSource(nameof(SaisieParametreMethodeDto.Version))]
     public static partial void Appliquer(SaisieParametreMethodeDto source, ParametreMethode cible);
+
+    [MapperIgnoreSource(nameof(SaisieDiagrammeDto.Version))]
+    public static partial void Appliquer(SaisieDiagrammeDto source, Diagramme cible);
+
+    public static partial void Appliquer(SaisieElementDiagrammeDto source, ElementDiagramme cible);
+
+    [MapperIgnoreSource(nameof(PositionElementDto.Version))]
+    public static partial void Appliquer(PositionElementDto source, ElementDiagramme cible);
 }

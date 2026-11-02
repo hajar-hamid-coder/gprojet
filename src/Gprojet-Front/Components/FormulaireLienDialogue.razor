@@ -1,0 +1,108 @@
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Front.Models.Modelisation
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T["MdLienTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="md-lien-nom">@T["MdNom"]</label>
+                <InputText id="md-lien-nom" class="form-input" @bind-Value="Formulaire.Nom" maxlength="100" aria-required="true" />
+                <ValidationMessage For="() => Formulaire.Nom" role="alert" />
+            </div>
+            <div class="form-group">
+                <label for="md-lien-technique">@T["MdNomTechnique"]</label>
+                <InputText id="md-lien-technique" class="form-input" dir="ltr" @bind-Value="Formulaire.NomTechnique" maxlength="63" aria-required="true" />
+                <ValidationMessage For="() => Formulaire.NomTechnique" role="alert" />
+            </div>
+        </div>
+        <fieldset class="md-patte">
+            <legend>@T["MdPatteSource"]</legend>
+            <div class="form-ligne">
+                <div class="form-group">
+                    <label for="md-lien-source">@T["MdEntite"]</label>
+                    <InputSelect id="md-lien-source" class="form-input" @bind-Value="Formulaire.SourceId" aria-required="true">
+                        @foreach (var e in Entites)
+                        {
+                            <option value="@e.Id">@e.Nom</option>
+                        }
+                    </InputSelect>
+                </div>
+                <div class="form-group">
+                    <label for="md-lien-source-min">@T["MdCardMin"]</label>
+                    <InputSelect id="md-lien-source-min" class="form-input" @bind-Value="Formulaire.CardMinSource">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                    </InputSelect>
+                </div>
+                <div class="form-group">
+                    <label for="md-lien-source-max">@T["MdCardMax"]</label>
+                    <InputSelect id="md-lien-source-max" class="form-input" @bind-Value="Formulaire.CardMaxSource">
+                        <option value="@CardinaliteMaxDto.Un">1</option>
+                        <option value="@CardinaliteMaxDto.N">N</option>
+                    </InputSelect>
+                </div>
+                <div class="form-group">
+                    <label for="md-lien-source-role">@T["MdRole"]</label>
+                    <InputText id="md-lien-source-role" class="form-input" dir="ltr" @bind-Value="Formulaire.RoleSource" maxlength="63" />
+                    <ValidationMessage For="() => Formulaire.RoleSource" role="alert" />
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="md-patte">
+            <legend>@T["MdPatteCible"]</legend>
+            <div class="form-ligne">
+                <div class="form-group">
+                    <label for="md-lien-cible">@T["MdEntite"]</label>
+                    <InputSelect id="md-lien-cible" class="form-input" @bind-Value="Formulaire.CibleId" aria-required="true">
+                        @foreach (var e in Entites)
+                        {
+                            <option value="@e.Id">@e.Nom</option>
+                        }
+                    </InputSelect>
+                </div>
+                <div class="form-group">
+                    <label for="md-lien-cible-min">@T["MdCardMin"]</label>
+                    <InputSelect id="md-lien-cible-min" class="form-input" @bind-Value="Formulaire.CardMinCible">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                    </InputSelect>
+                </div>
+                <div class="form-group">
+                    <label for="md-lien-cible-max">@T["MdCardMax"]</label>
+                    <InputSelect id="md-lien-cible-max" class="form-input" @bind-Value="Formulaire.CardMaxCible">
+                        <option value="@CardinaliteMaxDto.Un">1</option>
+                        <option value="@CardinaliteMaxDto.N">N</option>
+                    </InputSelect>
+                </div>
+                <div class="form-group">
+                    <label for="md-lien-cible-role">@T["MdRole"]</label>
+                    <InputText id="md-lien-cible-role" class="form-input" dir="ltr" @bind-Value="Formulaire.RoleCible" maxlength="63" />
+                    <ValidationMessage For="() => Formulaire.RoleCible" role="alert" />
+                </div>
+            </div>
+        </fieldset>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["MdCreer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireLien Formulaire { get; set; } = default!;
+
+    [Parameter] public IReadOnlyList<EntiteDto> Entites { get; set; } = [];
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

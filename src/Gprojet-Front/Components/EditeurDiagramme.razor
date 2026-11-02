@@ -1,0 +1,458 @@
+@using System.Globalization
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Modelisation
+@using Gprojet.Front.Services
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime Js
+@inject EditeurDiagrammeService Editeur
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+@* Enveloppe du canevas (Cytoscape.js via gpDiagrammes) : le canevas dessine et remonte glisser / lien ; chaque geste devient un appel du service.
+   Le tableau sous le canevas est l'alternative non visuelle et clavier (positions saisissables, liens par formulaire). *@
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _vue is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["MdErreurDiagramme"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    @if (!MiseEnPage)
+    {
+        <p class="md-bandeau" role="status"><i class="fa-solid fa-lock" aria-hidden="true"></i> @T["MdLectureSeule"]</p>
+    }
+    else if (!Semantique)
+    {
+        <p class="md-bandeau" role="status"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> @T["MdSemantiqueGelee"]</p>
+    }
+
+    @if (MiseEnPage)
+    {
+        <div class="gantt-barre-outils" role="toolbar" aria-label="@T["MdBarreOutils"]">
+            <div class="groupe-boutons">
+                @if (Semantique)
+                {
+                    <button type="button" class="toolbar-btn" id="md-nouvelle-entite" @onclick="OuvrirEntite"><i class="fa-solid fa-square-plus" aria-hidden="true"></i> @T["MdNouvelleEntite"]</button>
+                    <button type="button" class="toolbar-btn" id="md-nouveau-lien" disabled="@(Placees.Count == 0)" @onclick="() => OuvrirLien(null, null)"><i class="fa-solid fa-link" aria-hidden="true"></i> @T["MdNouveauLien"]</button>
+                    <button type="button" class="toolbar-btn" id="md-nouvel-attribut" disabled="@(Placees.Count == 0)" @onclick="OuvrirAttribut"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> @T["MdNouvelAttribut"]</button>
+                    <button type="button" class="toolbar-btn" id="md-heritage" disabled="@(Placees.Count < 2)" @onclick="OuvrirHeritage"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> @T["MdHeritage"]</button>
+                    <button type="button" class="toolbar-btn @(_modeLien ? "primary" : "")" id="md-mode-lien" aria-pressed="@(_modeLien ? "true" : "false")" disabled="@(Placees.Count == 0)" @onclick="BasculerModeLienAsync">
+                        <i class="fa-solid fa-pen-nib" aria-hidden="true"></i> @T["MdModeLien"]
+                    </button>
+                }
+            </div>
+            @if (_vue.EntitesNonPlacees() is var aPlacer && aPlacer.Count != 0)
+            {
+                <div class="md-placer">
+                    <label for="md-a-placer" class="sr-only">@T["MdEntiteAPlacer"]</label>
+                    <select id="md-a-placer" class="form-input" @bind="_aPlacer">
+                        <option value="">@T["MdEntiteAPlacer"]</option>
+                        @foreach (var e in aPlacer)
+                        {
+                            <option value="@e.Id">@e.Nom</option>
+                        }
+                    </select>
+                    <button type="button" class="toolbar-btn" id="md-placer" disabled="@(_aPlacer is null)" @onclick="PlacerAsync">@T["MdPlacer"]</button>
+                </div>
+            }
+        </div>
+        <p class="kanban-aide" aria-live="polite">@T[_modeLien ? "MdAideModeLien" : "MdAide"]</p>
+    }
+
+    @if (Placees.Count == 0)
+    {
+        <div class="empty-state">
+            <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+            <p class="title">@T["MdVide"]</p>
+            @if (MiseEnPage)
+            {
+                <p class="desc">@T["MdVideDesc"]</p>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="gp-diagramme @(_modeLien ? "mode-lien" : "")" dir="ltr" role="img" aria-label="@T["MdCanevasAria", _vue.Diagramme.Nom, Placees.Count, Visibles.Count]" @ref="_element"></div>
+
+        <div class="table-defilement">
+            <table class="table-gp md-table" id="md-entites">
+                <caption>@T["MdTableEntites"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["MdColEntite"]</th>
+                        <th scope="col">@T["MdColAttributs"]</th>
+                        <th scope="col">@T["MdColParent"]</th>
+                        <th scope="col">@T["MdColPosition"]</th>
+                        @if (MiseEnPage)
+                        {
+                            <th scope="col"><span class="sr-only">@T["MdColActions"]</span></th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var (element, entite) in Placees)
+                    {
+                        <tr>
+                            <th scope="row">@entite.Nom</th>
+                            <td dir="ltr">@ListeAttributs(entite.Id)</td>
+                            <td>@(entite.EntiteParentId is { } p ? _vue.Entite(p)?.Nom : "")</td>
+                            <td>
+                                @if (MiseEnPage)
+                                {
+                                    <span class="md-position">
+                                        <input type="number" step="10" class="form-input" aria-label="@T["MdPositionX", entite.Nom]" value="@Nombre(element.X)"
+                                               @onchange="e => SaisirPositionAsync(element.Id, e, true)" />
+                                        <input type="number" step="10" class="form-input" aria-label="@T["MdPositionY", entite.Nom]" value="@Nombre(element.Y)"
+                                               @onchange="e => SaisirPositionAsync(element.Id, e, false)" />
+                                    </span>
+                                }
+                                else
+                                {
+                                    @($"{Nombre(element.X)}, {Nombre(element.Y)}")
+                                }
+                            </td>
+                            @if (MiseEnPage)
+                            {
+                                <td class="md-actions">
+                                    @if (Semantique)
+                                    {
+                                        <button type="button" class="topbar-btn" aria-label="@T["MdLienDepuis", entite.Nom]" title="@T["MdLienDepuis", entite.Nom]" @onclick="() => OuvrirLien(entite.Id, null)"><i class="fa-solid fa-link" aria-hidden="true"></i></button>
+                                    }
+                                    <button type="button" class="topbar-btn" aria-label="@T["MdRetirer", entite.Nom]" title="@T["MdRetirer", entite.Nom]" @onclick="() => RetirerAsync(element.Id)"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i></button>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <table class="table-gp md-table" id="md-associations">
+                <caption>@T["MdTableAssociations"]</caption>
+                <thead>
+                    <tr><th scope="col">@T["MdColAssociation"]</th><th scope="col">@T["MdColPattes"]</th></tr>
+                </thead>
+                <tbody>
+                    @if (Visibles.Count == 0)
+                    {
+                        <tr><td colspan="2">@T["MdAucuneAssociation"]</td></tr>
+                    }
+                    @foreach (var a in Visibles)
+                    {
+                        <tr>
+                            <th scope="row">@a.Nom</th>
+                            <td>@DescriptionPattes(a)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @if (_lien is not null)
+    {
+        <FormulaireLienDialogue Formulaire="_lien" Entites="Placees.Select(x => x.Entite).ToList()" Erreur="_erreurDialogue" OnValide="CreerLienAsync" OnAnnule="FermerDialogue" />
+    }
+    else if (_entite is not null)
+    {
+        <FormulaireEntiteDiagrammeDialogue Formulaire="_entite" Modules="_vue.Modules" Erreur="_erreurDialogue" OnValide="CreerEntiteAsync" OnAnnule="FermerDialogue" />
+    }
+    else if (_attribut is not null)
+    {
+        <FormulaireAttributDiagrammeDialogue Formulaire="_attribut" Entites="Placees.Select(x => x.Entite).ToList()" Erreur="_erreurDialogue" OnValide="AjouterAttributAsync" OnAnnule="FermerDialogue" />
+    }
+    else if (_heritage is not null)
+    {
+        <FormulaireHeritageDialogue Formulaire="_heritage" Entites="Placees.Select(x => x.Entite).ToList()" Erreur="_erreurDialogue" OnValide="DefinirParentAsync" OnAnnule="FermerDialogue" />
+    }
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private VueDiagramme? _vue;
+    private VueDiagramme? _dessinee;
+    private bool? _lectureDessinee;
+    private bool _modeLien;
+    private Guid? _aPlacer;
+    private ElementReference _element;
+    private DotNetObjectReference<EditeurDiagramme>? _ref;
+    private (Guid, Guid, Guid)? _charge;
+    private FormulaireLien? _lien;
+    private FormulaireEntiteDiagramme? _entite;
+    private FormulaireAttributDiagramme? _attribut;
+    private FormulaireHeritage? _heritage;
+    private string? _erreurDialogue;
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    [Parameter, EditorRequired] public Guid ModeleId { get; set; }
+
+    [Parameter, EditorRequired] public Guid DiagrammeId { get; set; }
+
+    /// <summary>Droit d'écrire le suivi du projet (calculé par le serveur ; observateur = false).</summary>
+    [Parameter] public bool PeutEcrire { get; set; }
+
+    [Parameter] public StatutModeleDto StatutModele { get; set; }
+
+    private IReadOnlyList<(ElementDiagrammeDto Element, EntiteDto Entite)> Placees => _vue?.EntitesPlacees() ?? [];
+
+    private IReadOnlyList<AssociationDto> Visibles => _vue?.AssociationsVisibles() ?? [];
+
+    /// <summary>Déplacer, placer, retirer : refusé seulement pour un modèle figé.</summary>
+    private bool MiseEnPage => PeutEcrire && StatutModele != StatutModeleDto.Fige;
+
+    /// <summary>Entités, attributs, liens, héritage : modèle en brouillon seulement.</summary>
+    private bool Semantique => PeutEcrire && StatutModele == StatutModeleDto.Brouillon;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_charge != (ProjetId, ModeleId, DiagrammeId))
+        {
+            _charge = (ProjetId, ModeleId, DiagrammeId);
+            await ChargerAsync();
+        }
+    }
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        _modeLien = false;
+        try
+        {
+            _vue = await Editeur.ChargerAsync(ProjetId, ModeleId, DiagrammeId);
+            _dessinee = null;
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (_vue is null || _etat != Etat.Pret || _vue.EntitesPlacees().Count == 0 || (ReferenceEquals(_dessinee, _vue) && _lectureDessinee == !MiseEnPage))
+        {
+            return;
+        }
+
+        _dessinee = _vue;
+        _lectureDessinee = !MiseEnPage;
+        _ref ??= DotNetObjectReference.Create(this);
+        await Js.InvokeVoidAsync("gpDiagrammes.dessiner", _element, _vue.Noeuds(), _vue.Liens(), new { lectureSeule = !MiseEnPage, modeLien = _modeLien }, _ref);
+    }
+
+    /// <summary>Fin de glisser d'un nœud : PUT de la position ; en cas de refus, le nœud reprend sa position enregistrée.</summary>
+    [JSInvokable]
+    public async Task SurDeplacementAsync(string id, decimal x, decimal y)
+    {
+        if (_vue is null || !MiseEnPage || !Guid.TryParse(id, out var elementId))
+        {
+            return;
+        }
+
+        try
+        {
+            _vue = await Editeur.DeplacerAsync(ProjetId, _vue, new DeplacementElement(elementId, x, y));
+            _dessinee = _vue; // le canevas montre déjà cette position : pas de redessin
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+            _dessinee = null;
+        }
+
+        StateHasChanged();
+    }
+
+    /// <summary>Mode lien : deux entités cliquées ouvrent le formulaire du lien (cardinalités) pré-rempli.</summary>
+    [JSInvokable]
+    public Task SurLienDemandeAsync(string source, string cible)
+    {
+        if (_vue is not null && Semantique && Guid.TryParse(source, out var s) && Guid.TryParse(cible, out var c)
+            && _vue.EntiteDeElement(s) is { } entiteSource && _vue.EntiteDeElement(c) is { } entiteCible)
+        {
+            OuvrirLien(entiteSource, entiteCible);
+            StateHasChanged();
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private async Task BasculerModeLienAsync()
+    {
+        _modeLien = !_modeLien;
+        await Js.InvokeVoidAsync("gpDiagrammes.modeLien", _element, _modeLien);
+    }
+
+    private async Task SaisirPositionAsync(Guid elementId, ChangeEventArgs e, bool horizontal)
+    {
+        if (_vue?.Element(elementId) is not { } element || !decimal.TryParse(e.Value?.ToString(), NumberStyles.Number, CultureInfo.InvariantCulture, out var valeur))
+        {
+            return;
+        }
+
+        try
+        {
+            _vue = await Editeur.DeplacerAsync(ProjetId, _vue, new DeplacementElement(elementId, horizontal ? valeur : element.X, horizontal ? element.Y : valeur));
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(ex);
+        }
+    }
+
+    private void OuvrirLien(Guid? source, Guid? cible)
+    {
+        var placees = _vue!.EntitesPlacees();
+        var premiere = placees[0].Entite.Id;
+        _lien = new FormulaireLien { SourceId = source ?? premiere, CibleId = cible ?? source ?? premiere };
+        _erreurDialogue = null;
+    }
+
+    private void OuvrirEntite()
+    {
+        if (_vue!.Modules.Count == 0)
+        {
+            Notifications.Info(T["MdAucunModule"]);
+            return;
+        }
+
+        _entite = new FormulaireEntiteDiagramme { ModuleId = _vue.Modules[0].Id };
+        _erreurDialogue = null;
+    }
+
+    private void OuvrirAttribut()
+    {
+        _attribut = new FormulaireAttributDiagramme { EntiteId = _vue!.EntitesPlacees()[0].Entite.Id };
+        _erreurDialogue = null;
+    }
+
+    private void OuvrirHeritage()
+    {
+        var e = _vue!.EntitesPlacees()[0].Entite;
+        _heritage = new FormulaireHeritage { EntiteId = e.Id, ParentId = e.EntiteParentId };
+        _erreurDialogue = null;
+    }
+
+    private void FermerDialogue()
+    {
+        _lien = null;
+        _entite = null;
+        _attribut = null;
+        _heritage = null;
+        _erreurDialogue = null;
+    }
+
+    private async Task CreerLienAsync()
+    {
+        var nom = _lien!.Nom;
+        if (await DialogueAsync(v => Editeur.CreerLienAsync(ProjetId, v, _lien)))
+        {
+            Notifications.Succes(T["MdLienCree", nom]);
+        }
+    }
+
+    private async Task CreerEntiteAsync()
+    {
+        var nom = _entite!.Nom;
+        if (await DialogueAsync(v => Editeur.CreerEntiteAsync(ProjetId, v, _entite)))
+        {
+            Notifications.Succes(T["MdEntiteCreee", nom]);
+        }
+    }
+
+    private async Task AjouterAttributAsync()
+    {
+        var nom = _attribut!.Nom;
+        if (await DialogueAsync(v => Editeur.AjouterAttributAsync(ProjetId, v, _attribut)))
+        {
+            Notifications.Succes(T["MdAttributCree", nom]);
+        }
+    }
+
+    private async Task DefinirParentAsync()
+    {
+        if (await DialogueAsync(v => Editeur.DefinirParentAsync(ProjetId, v, _heritage!)))
+        {
+            Notifications.Succes(T["MdHeritageOk"]);
+        }
+    }
+
+    // Écriture depuis un dialogue : succès = vue remplacée et dialogue fermé ; refus = message dans le dialogue, qui reste ouvert.
+    private async Task<bool> DialogueAsync(Func<VueDiagramme, Task<VueDiagramme>> ecriture)
+    {
+        try
+        {
+            _vue = await ecriture(_vue!);
+            FermerDialogue();
+            return true;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(e);
+            return false;
+        }
+    }
+
+    private async Task PlacerAsync()
+    {
+        if (_aPlacer is not { } id)
+        {
+            return;
+        }
+
+        try
+        {
+            _vue = await Editeur.PlacerAsync(ProjetId, _vue!, id);
+            _aPlacer = null;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private async Task RetirerAsync(Guid elementId)
+    {
+        try
+        {
+            _vue = await Editeur.RetirerAsync(ProjetId, _vue!, elementId);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private string ListeAttributs(Guid entiteId) => string.Join(", ", (_vue!.Attributs.GetValueOrDefault(entiteId) ?? []).Select(a => a.NomTechnique));
+
+    private string DescriptionPattes(AssociationDto a) =>
+        string.Join(" — ", a.Pattes.Select(p => $"{_vue!.Entite(p.EntiteId)?.Nom} {_vue.Cardinalite(p)}{(p.Role is null ? "" : $" ({p.Role})")}"));
+
+    private static string Nombre(decimal d) => d.ToString("0.##", CultureInfo.InvariantCulture);
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_dessinee is not null)
+        {
+            try { await Js.InvokeVoidAsync("gpDiagrammes.liberer", _element); }
+            catch (JSDisconnectedException) { }
+        }
+
+        _ref?.Dispose();
+    }
+}

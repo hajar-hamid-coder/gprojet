@@ -827,4 +827,78 @@
   <data name="NotifType_ALERTE_CHARGE" xml:space="preserve"><value>بلوغ عتبة الحمل المستهلك</value></data>
   <data name="NotifType_FIN_PROJET_GLISSEE" xml:space="preserve"><value>تأخر نهاية المشروع</value></data>
   <data name="NotifType_STATUT_ELEMENT_SUIVI" xml:space="preserve"><value>تغيير حالة عنصر متابَع</value></data>
+  <data name="FpModelisation" xml:space="preserve"><value>النمذجة</value></data>
+  <data name="MdTitre" xml:space="preserve"><value>النمذجة</value></data>
+  <data name="MdRetourProjet" xml:space="preserve"><value>العودة إلى المشروع</value></data>
+  <data name="MdErreur" xml:space="preserve"><value>تعذر تحميل النمذجة</value></data>
+  <data name="MdErreurDiagramme" xml:space="preserve"><value>تعذر تحميل المخطط</value></data>
+  <data name="MdModele" xml:space="preserve"><value>النموذج</value></data>
+  <data name="MdModeleLibelle" xml:space="preserve"><value>{0} (الإصدار {1}، {2})</value></data>
+  <data name="MdStatutBrouillon" xml:space="preserve"><value>مسودة</value></data>
+  <data name="MdStatutEnValidation" xml:space="preserve"><value>قيد المصادقة</value></data>
+  <data name="MdStatutValide" xml:space="preserve"><value>مصادق عليه</value></data>
+  <data name="MdStatutFige" xml:space="preserve"><value>مجمد</value></data>
+  <data name="MdAucunModele" xml:space="preserve"><value>لا يوجد نموذج لهذا المشروع</value></data>
+  <data name="MdAucunModeleDesc" xml:space="preserve"><value>أنشئ نموذج مجال لبدء الرسم.</value></data>
+  <data name="MdNouveauModele" xml:space="preserve"><value>نموذج جديد</value></data>
+  <data name="MdNamespace" xml:space="preserve"><value>مجال الأسماء الجذري</value></data>
+  <data name="MdDiagramme" xml:space="preserve"><value>المخطط</value></data>
+  <data name="MdDiagrammeLibelle" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="MdAucunDiagramme" xml:space="preserve"><value>لا يوجد مخطط في هذا النموذج</value></data>
+  <data name="MdAucunDiagrammeDesc" xml:space="preserve"><value>أنشئ عرض MCD أو عرض الأصناف: يمكن أن يظهر الكيان نفسه في كليهما.</value></data>
+  <data name="MdNouveauDiagramme" xml:space="preserve"><value>مخطط جديد</value></data>
+  <data name="MdType" xml:space="preserve"><value>النوع</value></data>
+  <data name="MdTypeMcd" xml:space="preserve"><value>MCD</value></data>
+  <data name="MdTypeClasses" xml:space="preserve"><value>الأصناف</value></data>
+  <data name="MdNom" xml:space="preserve"><value>الاسم</value></data>
+  <data name="MdNomTechnique" xml:space="preserve"><value>الاسم التقني</value></data>
+  <data name="MdNomPluriel" xml:space="preserve"><value>الاسم بصيغة الجمع</value></data>
+  <data name="MdCreer" xml:space="preserve"><value>إنشاء</value></data>
+  <data name="MdLectureSeule" xml:space="preserve"><value>قراءة فقط: يمكنك الاطلاع على هذا المخطط دون تعديله.</value></data>
+  <data name="MdSemantiqueGelee" xml:space="preserve"><value>لم يعد النموذج مسودة: يبقى التنسيق وحده قابلا للتعديل.</value></data>
+  <data name="MdBarreOutils" xml:space="preserve"><value>إجراءات المخطط</value></data>
+  <data name="MdNouvelleEntite" xml:space="preserve"><value>كيان جديد</value></data>
+  <data name="MdNouveauLien" xml:space="preserve"><value>رابط جديد</value></data>
+  <data name="MdNouvelAttribut" xml:space="preserve"><value>سمة جديدة</value></data>
+  <data name="MdHeritage" xml:space="preserve"><value>الوراثة</value></data>
+  <data name="MdModeLien" xml:space="preserve"><value>رسم رابط</value></data>
+  <data name="MdAideModeLien" xml:space="preserve"><value>وضع الربط: انقر على كيان ثم على آخر لإنشاء ارتباط.</value></data>
+  <data name="MdAide" xml:space="preserve"><value>اسحب كيانا لنقله: يحفظ الموضع عند الإفلات. يتيح الجدول أدناه الإجراءات نفسها بلوحة المفاتيح.</value></data>
+  <data name="MdPlacer" xml:space="preserve"><value>وضع في المخطط</value></data>
+  <data name="MdEntiteAPlacer" xml:space="preserve"><value>كيان النموذج المراد وضعه</value></data>
+  <data name="MdCanevasAria" xml:space="preserve"><value>المخطط {0}: {1} كيانات و{2} ارتباطات. يصفه الجدول التالي.</value></data>
+  <data name="MdVide" xml:space="preserve"><value>لا يوجد كيان في هذا المخطط</value></data>
+  <data name="MdVideDesc" xml:space="preserve"><value>أنشئ كيانا أو ضع كيانا موجودا من النموذج.</value></data>
+  <data name="MdTableEntites" xml:space="preserve"><value>كيانات المخطط</value></data>
+  <data name="MdTableAssociations" xml:space="preserve"><value>ارتباطات المخطط</value></data>
+  <data name="MdColEntite" xml:space="preserve"><value>الكيان</value></data>
+  <data name="MdColAttributs" xml:space="preserve"><value>السمات</value></data>
+  <data name="MdColParent" xml:space="preserve"><value>الأصل</value></data>
+  <data name="MdColPosition" xml:space="preserve"><value>الموضع (x، y)</value></data>
+  <data name="MdColActions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="MdColAssociation" xml:space="preserve"><value>الارتباط</value></data>
+  <data name="MdColPattes" xml:space="preserve"><value>الأطراف والتعددية</value></data>
+  <data name="MdPositionX" xml:space="preserve"><value>الموضع الأفقي لـ {0}</value></data>
+  <data name="MdPositionY" xml:space="preserve"><value>الموضع العمودي لـ {0}</value></data>
+  <data name="MdRetirer" xml:space="preserve"><value>إزالة {0} من المخطط (يبقى الكيان في النموذج)</value></data>
+  <data name="MdLienDepuis" xml:space="preserve"><value>إنشاء رابط انطلاقا من {0}</value></data>
+  <data name="MdAucuneAssociation" xml:space="preserve"><value>لا يوجد ارتباط ظاهر</value></data>
+  <data name="MdLienTitre" xml:space="preserve"><value>ارتباط جديد</value></data>
+  <data name="MdPatteSource" xml:space="preserve"><value>طرف المصدر</value></data>
+  <data name="MdPatteCible" xml:space="preserve"><value>طرف الهدف</value></data>
+  <data name="MdEntite" xml:space="preserve"><value>الكيان</value></data>
+  <data name="MdCardMin" xml:space="preserve"><value>التعددية الدنيا</value></data>
+  <data name="MdCardMax" xml:space="preserve"><value>التعددية القصوى</value></data>
+  <data name="MdRole" xml:space="preserve"><value>الدور (اختياري)</value></data>
+  <data name="MdModule" xml:space="preserve"><value>الوحدة</value></data>
+  <data name="MdTypeLogique" xml:space="preserve"><value>النوع</value></data>
+  <data name="MdIdentifiant" xml:space="preserve"><value>معرف</value></data>
+  <data name="MdObligatoire" xml:space="preserve"><value>إلزامي</value></data>
+  <data name="MdParent" xml:space="preserve"><value>الكيان الأصل</value></data>
+  <data name="MdAucunParent" xml:space="preserve"><value>لا شيء (جذر)</value></data>
+  <data name="MdAucunModule" xml:space="preserve"><value>أنشئ أولا وحدة في النموذج.</value></data>
+  <data name="MdLienCree" xml:space="preserve"><value>تم إنشاء الارتباط {0}</value></data>
+  <data name="MdEntiteCreee" xml:space="preserve"><value>تم إنشاء الكيان {0}</value></data>
+  <data name="MdAttributCree" xml:space="preserve"><value>تمت إضافة السمة {0}</value></data>
+  <data name="MdHeritageOk" xml:space="preserve"><value>تم حفظ الوراثة</value></data>
 </root>

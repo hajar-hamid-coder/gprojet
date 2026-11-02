@@ -827,4 +827,78 @@
   <data name="NotifType_ALERTE_CHARGE" xml:space="preserve"><value>Seuil de charge consommée atteint</value></data>
   <data name="NotifType_FIN_PROJET_GLISSEE" xml:space="preserve"><value>Fin de projet repoussée</value></data>
   <data name="NotifType_STATUT_ELEMENT_SUIVI" xml:space="preserve"><value>Changement de statut d'un élément suivi</value></data>
+  <data name="FpModelisation" xml:space="preserve"><value>Modélisation</value></data>
+  <data name="MdTitre" xml:space="preserve"><value>Modélisation</value></data>
+  <data name="MdRetourProjet" xml:space="preserve"><value>Retour au projet</value></data>
+  <data name="MdErreur" xml:space="preserve"><value>Impossible de charger la modélisation</value></data>
+  <data name="MdErreurDiagramme" xml:space="preserve"><value>Impossible de charger le diagramme</value></data>
+  <data name="MdModele" xml:space="preserve"><value>Modèle</value></data>
+  <data name="MdModeleLibelle" xml:space="preserve"><value>{0} (v{1}, {2})</value></data>
+  <data name="MdStatutBrouillon" xml:space="preserve"><value>brouillon</value></data>
+  <data name="MdStatutEnValidation" xml:space="preserve"><value>en validation</value></data>
+  <data name="MdStatutValide" xml:space="preserve"><value>validé</value></data>
+  <data name="MdStatutFige" xml:space="preserve"><value>figé</value></data>
+  <data name="MdAucunModele" xml:space="preserve"><value>Aucun modèle pour ce projet</value></data>
+  <data name="MdAucunModeleDesc" xml:space="preserve"><value>Créez un modèle de domaine pour commencer à dessiner.</value></data>
+  <data name="MdNouveauModele" xml:space="preserve"><value>Nouveau modèle</value></data>
+  <data name="MdNamespace" xml:space="preserve"><value>Espace de noms racine</value></data>
+  <data name="MdDiagramme" xml:space="preserve"><value>Diagramme</value></data>
+  <data name="MdDiagrammeLibelle" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="MdAucunDiagramme" xml:space="preserve"><value>Aucun diagramme dans ce modèle</value></data>
+  <data name="MdAucunDiagrammeDesc" xml:space="preserve"><value>Créez une vue MCD ou de classes : une même entité peut figurer dans les deux.</value></data>
+  <data name="MdNouveauDiagramme" xml:space="preserve"><value>Nouveau diagramme</value></data>
+  <data name="MdType" xml:space="preserve"><value>Type</value></data>
+  <data name="MdTypeMcd" xml:space="preserve"><value>MCD</value></data>
+  <data name="MdTypeClasses" xml:space="preserve"><value>Classes</value></data>
+  <data name="MdNom" xml:space="preserve"><value>Nom</value></data>
+  <data name="MdNomTechnique" xml:space="preserve"><value>Nom technique</value></data>
+  <data name="MdNomPluriel" xml:space="preserve"><value>Nom au pluriel</value></data>
+  <data name="MdCreer" xml:space="preserve"><value>Créer</value></data>
+  <data name="MdLectureSeule" xml:space="preserve"><value>Lecture seule : vous pouvez consulter ce diagramme sans le modifier.</value></data>
+  <data name="MdSemantiqueGelee" xml:space="preserve"><value>Le modèle n'est plus un brouillon : seule la mise en page reste modifiable.</value></data>
+  <data name="MdBarreOutils" xml:space="preserve"><value>Actions du diagramme</value></data>
+  <data name="MdNouvelleEntite" xml:space="preserve"><value>Nouvelle entité</value></data>
+  <data name="MdNouveauLien" xml:space="preserve"><value>Nouveau lien</value></data>
+  <data name="MdNouvelAttribut" xml:space="preserve"><value>Nouvel attribut</value></data>
+  <data name="MdHeritage" xml:space="preserve"><value>Héritage</value></data>
+  <data name="MdModeLien" xml:space="preserve"><value>Tracer un lien</value></data>
+  <data name="MdAideModeLien" xml:space="preserve"><value>Mode lien : cliquez une entité puis une autre pour créer une association.</value></data>
+  <data name="MdAide" xml:space="preserve"><value>Glissez une entité pour la déplacer : la position est enregistrée au relâchement. Le tableau ci-dessous permet les mêmes actions au clavier.</value></data>
+  <data name="MdPlacer" xml:space="preserve"><value>Placer sur le diagramme</value></data>
+  <data name="MdEntiteAPlacer" xml:space="preserve"><value>Entité du modèle à placer</value></data>
+  <data name="MdCanevasAria" xml:space="preserve"><value>Diagramme {0} : {1} entités et {2} associations. Le tableau qui suit en donne la description.</value></data>
+  <data name="MdVide" xml:space="preserve"><value>Aucune entité sur ce diagramme</value></data>
+  <data name="MdVideDesc" xml:space="preserve"><value>Créez une entité ou placez une entité existante du modèle.</value></data>
+  <data name="MdTableEntites" xml:space="preserve"><value>Entités du diagramme</value></data>
+  <data name="MdTableAssociations" xml:space="preserve"><value>Associations du diagramme</value></data>
+  <data name="MdColEntite" xml:space="preserve"><value>Entité</value></data>
+  <data name="MdColAttributs" xml:space="preserve"><value>Attributs</value></data>
+  <data name="MdColParent" xml:space="preserve"><value>Parent</value></data>
+  <data name="MdColPosition" xml:space="preserve"><value>Position (x, y)</value></data>
+  <data name="MdColActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="MdColAssociation" xml:space="preserve"><value>Association</value></data>
+  <data name="MdColPattes" xml:space="preserve"><value>Pattes et cardinalités</value></data>
+  <data name="MdPositionX" xml:space="preserve"><value>Position horizontale de {0}</value></data>
+  <data name="MdPositionY" xml:space="preserve"><value>Position verticale de {0}</value></data>
+  <data name="MdRetirer" xml:space="preserve"><value>Retirer {0} du diagramme (l'entité reste dans le modèle)</value></data>
+  <data name="MdLienDepuis" xml:space="preserve"><value>Créer un lien depuis {0}</value></data>
+  <data name="MdAucuneAssociation" xml:space="preserve"><value>Aucune association visible</value></data>
+  <data name="MdLienTitre" xml:space="preserve"><value>Nouvelle association</value></data>
+  <data name="MdPatteSource" xml:space="preserve"><value>Côté source</value></data>
+  <data name="MdPatteCible" xml:space="preserve"><value>Côté cible</value></data>
+  <data name="MdEntite" xml:space="preserve"><value>Entité</value></data>
+  <data name="MdCardMin" xml:space="preserve"><value>Cardinalité minimale</value></data>
+  <data name="MdCardMax" xml:space="preserve"><value>Cardinalité maximale</value></data>
+  <data name="MdRole" xml:space="preserve"><value>Rôle (facultatif)</value></data>
+  <data name="MdModule" xml:space="preserve"><value>Module</value></data>
+  <data name="MdTypeLogique" xml:space="preserve"><value>Type</value></data>
+  <data name="MdIdentifiant" xml:space="preserve"><value>Identifiant</value></data>
+  <data name="MdObligatoire" xml:space="preserve"><value>Obligatoire</value></data>
+  <data name="MdParent" xml:space="preserve"><value>Entité parente</value></data>
+  <data name="MdAucunParent" xml:space="preserve"><value>Aucune (racine)</value></data>
+  <data name="MdAucunModule" xml:space="preserve"><value>Créez d'abord un module dans le modèle.</value></data>
+  <data name="MdLienCree" xml:space="preserve"><value>Association {0} créée</value></data>
+  <data name="MdEntiteCreee" xml:space="preserve"><value>Entité {0} créée</value></data>
+  <data name="MdAttributCree" xml:space="preserve"><value>Attribut {0} ajouté</value></data>
+  <data name="MdHeritageOk" xml:space="preserve"><value>Héritage enregistré</value></data>
 </root>

@@ -1264,3 +1264,24 @@
 **Hypothèse retenue par défaut** : comparer-schema.py étendu avec --gauche/--droite (fichiers SQL chargés chacun seul dans cmp_gauche/cmp_droite, mêmes requêtes et mêmes exclusions, --auto-test inchangé) ; portage C# ComparateurSchema dans les tests car la CI n'a ni psql ni Python (les deux peuvent dériver) ; ajustements en code de test (AjustementsModelePlateforme) ; nature d'association déduite de l'ON DELETE (CASCADE = composition, SET NULL = agrégation) ; modèle versionné dans database/modele-plateforme.json (360 Ko), .sql et .ecarts.txt, régénérables par GP_REGENERER_MODELE_PLATEFORME=1 ; comparer-schema.py arrête l'instance pg-test à la fin : ne pas le lancer pendant un dotnet test ; racine d'espaces de noms Gprojet.Backend
 **Impact si l'hypothèse est fausse** : dérive script/portage C# ; régénérer le JSON si les noms changent
 **Réponse utilisateur** : _en attente_
+
+### H-181 · P10-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-02 10:29
+**Question** : Bibliothèque du canevas (suite de H-009) ?
+**Hypothèse retenue par défaut** : Cytoscape.js 3.34.4 (MIT), déjà auto-hébergé sous wwwroot/lib/cytoscape-3.34.4 depuis P6-T11 (vue PERT), plutôt que JointJS : aucun téléchargement, aucune nouvelle bibliothèque, garde de liste fermée inchangée ; largeur des étiquettes calculée approximativement en JS, rendu réel non vérifié
+**Impact si l'hypothèse est fausse** : changer la bibliothèque derrière gpDiagrammes ; la partie .NET (nœuds et liens calculés) ne change pas
+**Réponse utilisateur** : _en attente_
+
+### H-182 · P10-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-02 10:29
+**Question** : Droits, types d'éléments et de diagrammes ?
+**Hypothèse retenue par défaut** : placer, déplacer, supprimer un élément et créer/renommer un diagramme exigent le droit d'écriture du projet et un modèle non FIGE (un modèle EN_VALIDATION ou VALIDE peut donc être mis en page) ; les changements sémantiques (liens, entités, attributs, héritage) exigent BROUILLON (422) ; éléments placables ENTITE, ASSOCIATION, ENUMERATION (NOTE et TABLE refusés en 400, énumérations acceptées par l'API mais non dessinées) ; seulement les diagrammes MCD et CLASSES (T08 étend aux documentaires) ; x,y = centre du nœud borné à ±10 000 000, jeton de version (409) ; ExigerEcritureVueAsync ajouté à DroitsModelisation sans toucher au contrôle T01
+**Impact si l'hypothèse est fausse** : une ligne dans DroitsModelisation ; stockage du texte des notes
+**Réponse utilisateur** : _en attente_
+
+### H-183 · P10-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-02 10:29
+**Question** : Cohérence entre éditeur et modèle sémantique ?
+**Hypothèse retenue par défaut** : POST .../diagrammes/{d}/liens crée l'association et ses 2 pattes en une transaction via IAssociationService (règles T01 réutilisées), puis la place ; nouvelle entité depuis l'éditeur = 2 appels (création T01 puis placement), l'entité reste créée si le placement échoue ; formulaire rapide d'attribut sans DECIMAL ni ENUM ; un élément placé dont l'entité/association est supprimée est ignoré par le front mais non purgé par le backend (element_id polymorphe sans FK) ; routes des diagrammes hors énumération de l'anti-fuite
+**Impact si l'hypothèse est fausse** : purge des placements orphelins ; ajouter les routes à l'anti-fuite
+**Réponse utilisateur** : _en attente_
