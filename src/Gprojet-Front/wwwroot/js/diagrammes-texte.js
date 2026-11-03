@@ -31,6 +31,40 @@ window.gpMermaid = (() => {
     };
 
     return {
+        // Exports du rendu affiché (base64 sans préfixe) : SVG sérialisé tel que rendu ; PNG par canevas, null si le navigateur refuse (canevas « teinté »).
+        svg: () => {
+            const svg = document.querySelector('.md-apercu svg');
+            if (!svg) return null;
+            const copie = svg.cloneNode(true);
+            copie.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+            return btoa(unescape(encodeURIComponent(new XMLSerializer().serializeToString(copie))));
+        },
+        png: () => new Promise(resolve => {
+            const svg = document.querySelector('.md-apercu svg');
+            if (!svg) return resolve(null);
+            const { width, height } = svg.getBoundingClientRect();
+            const copie = svg.cloneNode(true);
+            copie.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+            copie.setAttribute('width', width);
+            copie.setAttribute('height', height);
+            const image = new Image();
+            image.onload = () => {
+                try {
+                    const toile = document.createElement('canvas');
+                    toile.width = Math.ceil(width * 2);
+                    toile.height = Math.ceil(height * 2);
+                    const ctx = toile.getContext('2d');
+                    ctx.fillStyle = 'white';
+                    ctx.fillRect(0, 0, toile.width, toile.height);
+                    ctx.drawImage(image, 0, 0, toile.width, toile.height);
+                    resolve(toile.toDataURL('image/png').split(',')[1]);
+                } catch (e) {
+                    resolve(null);
+                }
+            };
+            image.onerror = () => resolve(null);
+            image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(copie));
+        }),
         rendre: (el, texte) => (file = file.then(() => faire(el, texte))),
         vider: el => el.replaceChildren()
     };

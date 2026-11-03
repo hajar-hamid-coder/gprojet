@@ -1,5 +1,6 @@
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities.Modelisation;
+using Gprojet.Backend.Entities.Projets;
 using Gprojet.Backend.Repositories;
 using Gprojet.Backend.Repositories.Modelisation;
 using Gprojet.Backend.Repositories.Projets;
@@ -31,6 +32,14 @@ public abstract class OrchestrateurModelisation(
             throw new IntrouvableException("Projet introuvable.");
         }
     }
+
+    protected Guid ActeurId => utilisateur.Id;
+
+    protected DateOnly Aujourdhui => horloge.Aujourdhui;
+
+    /// <summary>Projet avec son équipe, lu dans le périmètre (404 sinon).</summary>
+    protected async Task<Projet> LireProjetPourSuiviAsync(Guid projetId, CancellationToken ct) =>
+        await projets.ObtenirPourSuiviAsync(projetId, await perimetre.ObtenirAsync(ct), ct) ?? throw new IntrouvableException("Projet introuvable.");
 
     protected async Task<ModeleDomaine> LireModeleAsync(Guid projetId, Guid modeleId, CancellationToken ct)
     {

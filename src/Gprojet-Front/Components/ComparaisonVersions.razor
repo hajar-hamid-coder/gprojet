@@ -1,0 +1,160 @@
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Modelisation
+@using Gprojet.Front.Services
+@inject VersionsModeleService Service
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+@* Comparaison de deux versions : ajouts, suppressions et modifications, sans identifiant. La nature est dite par une icône ET un libellé (jamais par la couleur seule). *@
+<section class="md-comparaison" aria-labelledby="md-cmp-titre">
+    <h2 id="md-cmp-titre" class="md-section-titre">@T["MdCmpTitre"]</h2>
+    @if (Modeles.Count < 2)
+    {
+        <p class="kanban-aide">@T["MdCmpUneVersion"]</p>
+    }
+    else
+    {
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="md-cmp-de">@T["MdCmpDe"]</label>
+                <select id="md-cmp-de" class="form-input" @bind="_de">
+                    @foreach (var m in Modeles)
+                    {
+                        <option value="@m.Id">@T["MdVersionLibelle", m.NumeroVersion, T["MdStatut" + m.Statut]]</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="md-cmp-vers">@T["MdCmpVers"]</label>
+                <select id="md-cmp-vers" class="form-input" @bind="_vers">
+                    @foreach (var m in Modeles)
+                    {
+                        <option value="@m.Id">@T["MdVersionLibelle", m.NumeroVersion, T["MdStatut" + m.Statut]]</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group md-cmp-lancer">
+                <button type="button" id="md-cmp-lancer" class="toolbar-btn primary" disabled="@(_de == _vers || _etat == Etat.Chargement)" @onclick="ComparerAsync">
+                    <i class="fa-solid fa-code-compare" aria-hidden="true"></i> @T["MdCmpLancer"]
+                </button>
+            </div>
+        </div>
+        @if (_de == _vers)
+        {
+            <p class="kanban-aide">@T["MdCmpIdentiques"]</p>
+        }
+
+        <div aria-live="polite">
+            @if (_etat == Etat.Chargement)
+            {
+                <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+            }
+            else if (_etat == Etat.Erreur)
+            {
+                <div class="empty-state" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    <p class="title">@T["MdCmpErreur"]</p>
+                    <p class="desc">@_messageErreur</p>
+                </div>
+            }
+            else if (_changements is not null && _changements.Count == 0)
+            {
+                <div class="empty-state" role="status">
+                    <i class="fa-solid fa-equals" aria-hidden="true"></i>
+                    <p class="title">@T["MdCmpAucune"]</p>
+                </div>
+            }
+            else if (_changements is not null)
+            {
+                <p class="md-cmp-resume" role="status">@T["MdCmpResume", _resume.Total, _resume.Ajouts, _resume.Suppressions, _resume.Modifications]</p>
+                <div class="table-wrapper">
+                    <table class="data-table md-table md-cmp-table">
+                        <caption>@T["MdCmpCaption", _numeroDe, _numeroVers]</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">@T["MdCmpColNature"]</th>
+                                <th scope="col">@T["MdCmpColType"]</th>
+                                <th scope="col">@T["MdCmpColElement"]</th>
+                                <th scope="col">@T["MdCmpColChamp"]</th>
+                                <th scope="col">@T["MdCmpColAvant"]</th>
+                                <th scope="col">@T["MdCmpColApres"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var c in _changements)
+                            {
+                                <tr class="md-cmp-@c.Nature.ToString().ToLowerInvariant()">
+                                    <td><span class="md-cmp-nature"><i class="fa-solid @Icone(c.Nature)" aria-hidden="true"></i> @T["MdCmpNature" + c.Nature]</span></td>
+                                    <td>@T["MdCmpType" + c.TypeElement]</td>
+                                    <td dir="ltr"><code>@(c.Chemin.Length == 0 ? "—" : c.Chemin)</code></td>
+                                    <td dir="ltr">@c.Champ</td>
+                                    <td dir="ltr" class="md-cmp-valeur">@Valeur(c.AncienneValeur, c.Nature != NatureChangementDto.Modification)</td>
+                                    <td dir="ltr" class="md-cmp-valeur">@Valeur(c.NouvelleValeur, c.Nature != NatureChangementDto.Modification)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    }
+</section>
+
+@code {
+    private enum Etat { Attente, Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Attente;
+    private string? _messageErreur;
+    private IReadOnlyList<ChangementModeleDto>? _changements;
+    private ResumeComparaison _resume = new(0, 0, 0);
+    private Guid _de;
+    private Guid _vers;
+    private int _numeroDe;
+    private int _numeroVers;
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    /// <summary>Versions du projet, de la plus récente à la plus ancienne.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<ModeleDto> Modeles { get; set; } = [];
+
+    protected override void OnParametersSet()
+    {
+        if (Modeles.Count >= 2 && (Modeles.All(m => m.Id != _de) || Modeles.All(m => m.Id != _vers)))
+        {
+            // Par défaut : la version précédente contre la plus récente.
+            _vers = Modeles[0].Id;
+            _de = Modeles[1].Id;
+            _changements = null;
+            _etat = Etat.Attente;
+        }
+    }
+
+    private async Task ComparerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _changements = await Service.ComparerAsync(ProjetId, _de, _vers);
+            _resume = ResumeComparaison.De(_changements);
+            _numeroDe = Modeles.First(m => m.Id == _de).NumeroVersion;
+            _numeroVers = Modeles.First(m => m.Id == _vers).NumeroVersion;
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private static string Icone(NatureChangementDto nature) => nature switch
+    {
+        NatureChangementDto.Ajout => "fa-plus",
+        NatureChangementDto.Suppression => "fa-minus",
+        _ => "fa-pen",
+    };
+
+    private string Valeur(string? valeur, bool sansObjet) =>
+        sansObjet ? "" : valeur ?? T["MdCmpAbsente"].Value;
+}

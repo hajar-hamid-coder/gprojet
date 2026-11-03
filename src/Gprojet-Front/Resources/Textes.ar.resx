@@ -934,4 +934,68 @@
   <data name="MdTypeDeploiement" xml:space="preserve"><value>النشر</value></data>
   <data name="MdTypeBpmn" xml:space="preserve"><value>BPMN (نص)</value></data>
   <data name="MdTypeC4" xml:space="preserve"><value>C4</value></data>
+  <data name="MdVersionsTitre" xml:space="preserve"><value>الإصدارات والمصادقة</value></data>
+  <data name="MdNouvelleVersion" xml:space="preserve"><value>إصدار جديد (نسخة)</value></data>
+  <data name="MdNouvelleVersionAide" xml:space="preserve"><value>ينسخ النموذج المعروض (العناصر والمخططات) إلى إصدار جديد بحالة مسودة.</value></data>
+  <data name="MdNouvelleVersionSansDroit" xml:space="preserve"><value>لا ينشئ إصدارا إلا أعضاء الفريق (باستثناء المراقبين) والمسؤولون.</value></data>
+  <data name="MdVersionCreee" xml:space="preserve"><value>تم إنشاء الإصدار {0} كمسودة.</value></data>
+  <data name="MdVersionLibelle" xml:space="preserve"><value>v{0} ({1})</value></data>
+  <data name="MdCircuitTitre" xml:space="preserve"><value>مسار المصادقة</value></data>
+  <data name="MdCircuitStatut" xml:space="preserve"><value>الحالة: {0}</value></data>
+  <data name="MdCircuitSoumettre" xml:space="preserve"><value>إرسال للمصادقة</value></data>
+  <data name="MdCircuitValider" xml:space="preserve"><value>مصادقة</value></data>
+  <data name="MdCircuitRefuser" xml:space="preserve"><value>رفض (العودة إلى مسودة)</value></data>
+  <data name="MdCircuitFiger" xml:space="preserve"><value>تجميد</value></data>
+  <data name="MdCircuitRouvrir" xml:space="preserve"><value>إعادة الفتح كمسودة</value></data>
+  <data name="MdCircuitSansDroitSoumettre" xml:space="preserve"><value>لا يرسل نموذجا للمصادقة إلا أعضاء الفريق (باستثناء المراقبين) والمسؤولون.</value></data>
+  <data name="MdCircuitSansDroitDecider" xml:space="preserve"><value>لا يقرر مصادقة نموذج إلا مدير المشروع ومهندسو المشروع.</value></data>
+  <data name="MdCircuitFigeDefinitif" xml:space="preserve"><value>النموذج المجمد نهائي: لا تعديل ولا انتقال بعد الآن.</value></data>
+  <data name="MdCircuitCoherence" xml:space="preserve"><value>يشترط الإرسال والمصادقة فحص اتساق خاليا من الأخطاء.</value></data>
+  <data name="MdCircuitErreur" xml:space="preserve"><value>تعذر تحميل مسار المصادقة.</value></data>
+  <data name="MdCircuitFait" xml:space="preserve"><value>أصبح النموذج الآن: {0}.</value></data>
+  <data name="MdCircuitMotifTitre" xml:space="preserve"><value>العودة إلى مسودة</value></data>
+  <data name="MdCircuitMotifAide" xml:space="preserve"><value>السبب إلزامي ويحفظ في تعليقات المشروع.</value></data>
+  <data name="MdCircuitMotif" xml:space="preserve"><value>السبب</value></data>
+  <data name="MdCmpTitre" xml:space="preserve"><value>مقارنة إصدارين</value></data>
+  <data name="MdCmpDe" xml:space="preserve"><value>إصدار البداية</value></data>
+  <data name="MdCmpVers" xml:space="preserve"><value>الإصدار المقارن</value></data>
+  <data name="MdCmpLancer" xml:space="preserve"><value>قارن</value></data>
+  <data name="MdCmpUneVersion" xml:space="preserve"><value>يلزم إصداران على الأقل للمقارنة.</value></data>
+  <data name="MdCmpIdentiques" xml:space="preserve"><value>اختر إصدارين مختلفين.</value></data>
+  <data name="MdCmpAucune" xml:space="preserve"><value>لا فرق بين هذين الإصدارين.</value></data>
+  <data name="MdCmpErreur" xml:space="preserve"><value>تعذر تحميل المقارنة.</value></data>
+  <data name="MdCmpResume" xml:space="preserve"><value>{0} فرق: {1} إضافة، {2} حذف، {3} تعديل.</value></data>
+  <data name="MdCmpCaption" xml:space="preserve"><value>الفروق بين الإصدار {0} والإصدار {1}</value></data>
+  <data name="MdCmpColNature" xml:space="preserve"><value>النوع</value></data>
+  <data name="MdCmpColType" xml:space="preserve"><value>الصنف</value></data>
+  <data name="MdCmpColElement" xml:space="preserve"><value>العنصر</value></data>
+  <data name="MdCmpColChamp" xml:space="preserve"><value>الحقل</value></data>
+  <data name="MdCmpColAvant" xml:space="preserve"><value>قبل</value></data>
+  <data name="MdCmpColApres" xml:space="preserve"><value>بعد</value></data>
+  <data name="MdCmpNatureAjout" xml:space="preserve"><value>إضافة</value></data>
+  <data name="MdCmpNatureSuppression" xml:space="preserve"><value>حذف</value></data>
+  <data name="MdCmpNatureModification" xml:space="preserve"><value>تعديل</value></data>
+  <data name="MdCmpAbsente" xml:space="preserve"><value>(لا شيء)</value></data>
+  <data name="MdCmpTypeModele" xml:space="preserve"><value>نموذج</value></data>
+  <data name="MdCmpTypeModule" xml:space="preserve"><value>وحدة</value></data>
+  <data name="MdCmpTypeEnumeration" xml:space="preserve"><value>تعداد</value></data>
+  <data name="MdCmpTypeValeurEnumeration" xml:space="preserve"><value>قيمة تعداد</value></data>
+  <data name="MdCmpTypeEntite" xml:space="preserve"><value>كيان</value></data>
+  <data name="MdCmpTypeAttribut" xml:space="preserve"><value>سمة</value></data>
+  <data name="MdCmpTypeIndex" xml:space="preserve"><value>فهرس</value></data>
+  <data name="MdCmpTypeAttributIndex" xml:space="preserve"><value>سمة فهرس</value></data>
+  <data name="MdCmpTypeMethode" xml:space="preserve"><value>دالة</value></data>
+  <data name="MdCmpTypeParametreMethode" xml:space="preserve"><value>معامل دالة</value></data>
+  <data name="MdCmpTypeAssociation" xml:space="preserve"><value>ارتباط</value></data>
+  <data name="MdCmpTypePatte" xml:space="preserve"><value>طرف ارتباط</value></data>
+  <data name="MdCmpTypeDiagramme" xml:space="preserve"><value>مخطط</value></data>
+  <data name="MdCmpTypeElementDiagramme" xml:space="preserve"><value>عنصر مخطط</value></data>
+  <data name="MdExportTitre" xml:space="preserve"><value>تصدير المخطط</value></data>
+  <data name="MdExportPng" xml:space="preserve"><value>PNG</value></data>
+  <data name="MdExportSvg" xml:space="preserve"><value>SVG</value></data>
+  <data name="MdExportPdf" xml:space="preserve"><value>PDF</value></data>
+  <data name="MdExportEnCours" xml:space="preserve"><value>جار التصدير…</value></data>
+  <data name="MdExportErreur" xml:space="preserve"><value>فشل التصدير.</value></data>
+  <data name="MdExportPngIndisponible" xml:space="preserve"><value>تعذر على المتصفح إنتاج PNG: استعمل SVG أو PDF.</value></data>
+  <data name="MdExportApercuAbsent" xml:space="preserve"><value>لا معاينة للتصدير: أدخل نصا صالحا.</value></data>
 </root>

@@ -50,6 +50,7 @@ builder.Services.AddScoped<IFluxNotifications, FluxNotificationsSignalR>();
 builder.Services.AddScoped<NotificationsService>();
 builder.Services.AddScoped<EditeurDiagrammeService>();
 builder.Services.AddScoped<DiagrammeTexteService>();
+builder.Services.AddScoped<VersionsModeleService>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<DelegationsState>();
 

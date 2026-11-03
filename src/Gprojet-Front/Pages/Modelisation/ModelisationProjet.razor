@@ -8,6 +8,8 @@
 @using Microsoft.AspNetCore.Components.Forms
 @inject ProjetsService Projets
 @inject EditeurDiagrammeService Editeur
+@inject VersionsModeleService Versions
+@inject NotificationUiService Notifications
 @inject GestionnaireErreursUi Erreurs
 @inject IStringLocalizer<Textes> T
 
@@ -124,6 +126,18 @@ else
 
     @if (_modele is not null)
     {
+        <section class="card-container animate-in md-versions" aria-labelledby="md-versions-titre">
+            <div class="md-versions-entete">
+                <h2 id="md-versions-titre" class="md-section-titre">@T["MdVersionsTitre"]</h2>
+                <button type="button" id="md-nouvelle-version" class="toolbar-btn" disabled="@(!_projet.PeutEcrireSuivi)" aria-describedby="md-nouvelle-version-aide" @onclick="CreerVersionAsync">
+                    <i class="fa-solid fa-code-branch" aria-hidden="true"></i> @T["MdNouvelleVersion"]
+                </button>
+            </div>
+            <p id="md-nouvelle-version-aide" class="kanban-aide">@T[_projet.PeutEcrireSuivi ? "MdNouvelleVersionAide" : "MdNouvelleVersionSansDroit"]</p>
+            <CircuitValidationModele ProjetId="ProjetId" Modele="_modele" OnTransition="SurTransitionAsync" />
+            <ComparaisonVersions ProjetId="ProjetId" Modeles="_modeles" />
+        </section>
+
         <section class="card-container animate-in">
             @if (_diagramme is null)
             {
@@ -136,6 +150,7 @@ else
             else
             {
                 <div class="onglet-panneau">
+                    <ExportDiagramme ProjetId="ProjetId" ModeleId="_modele.Id" Diagramme="_diagramme" />
                     @if (FormulaireDiagramme.EstDocumentaire(_diagramme.Type))
                     {
                         <EditeurDiagrammeTexte ProjetId="ProjetId" ModeleId="_modele.Id" DiagrammeId="_diagramme.Id" PeutEcrire="_projet.PeutEcrireSuivi" StatutModele="_modele.Statut"
@@ -242,6 +257,35 @@ else
             _nouveauModele = new();
             _modeles = await Editeur.ListerModelesAsync(ProjetId);
             await SelectionnerModeleAsync(_modeles.FirstOrDefault(m => m.Id == cree?.Id) ?? _modeles.FirstOrDefault(), null);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private async Task CreerVersionAsync()
+    {
+        try
+        {
+            var cree = await Versions.NouvelleVersionAsync(ProjetId, _modele!.Id);
+            _modeles = await Editeur.ListerModelesAsync(ProjetId);
+            await SelectionnerModeleAsync(_modeles.FirstOrDefault(m => m.Id == cree.Id) ?? _modeles.FirstOrDefault(), null);
+            Notifications.Succes(T["MdVersionCreee", cree.NumeroVersion]);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    /// <summary>Le statut du modèle a changé : relit les versions pour que les éditeurs reçoivent le nouveau statut (sémantique gelée, lecture seule).</summary>
+    private async Task SurTransitionAsync(ModeleDto maj)
+    {
+        try
+        {
+            _modeles = await Editeur.ListerModelesAsync(ProjetId);
+            await SelectionnerModeleAsync(_modeles.FirstOrDefault(m => m.Id == maj.Id) ?? maj, _diagramme?.Id);
         }
         catch (Exception e) when (e is ApiException or HttpRequestException)
         {

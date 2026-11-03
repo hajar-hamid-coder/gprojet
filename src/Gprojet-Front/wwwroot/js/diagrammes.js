@@ -72,6 +72,11 @@ window.gpDiagrammes = (() => {
                 if (source !== id) dotnet.invokeMethodAsync('SurLienDemandeAsync', source, id);
             });
         },
+        // Export PNG du canevas affiché (cadrage complet, fond de la charte, 2x) : base64 sans préfixe, ou null s'il n'y a pas de canevas.
+        png: () => {
+            const cy = document.querySelector('.gp-diagramme')?._cy;
+            return cy ? cy.png({ output: 'base64', full: true, scale: 2, bg: couleur('--bg') || 'white' }) : null;
+        },
         modeLien: (el, actif) => {
             el._modeLien = actif;
             annulerSource(el);

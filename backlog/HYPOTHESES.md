@@ -1306,3 +1306,24 @@
 **Hypothèse retenue par défaut** : mermaid 11.12.0 épinglé (MIT, npm pack, SHA-256 07e37dfa97b337ccc85365d57eddf99b9706f09db3b59b260d0333b23b343c4b consigné dans le README et vérifié par une garde de test), bundle de 2,7 Mo chargé à la demande à l'ouverture d'un diagramme Mermaid ; securityLevel strict, parse puis render en série, dernier rendu valide conservé en cas d'erreur, anti-rebond 400 ms ; rendu réel non vérifié en navigateur
 **Impact si l'hypothèse est fausse** : mise à jour de version ; poids à la première ouverture
 **Réponse utilisateur** : _en attente_
+
+### H-187 · P10-T09
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 08:33
+**Question** : Qui est l'architecte et quel est le circuit de validation ?
+**Hypothèse retenue par défaut** : architecte = membre actif du projet dont l'agent a la fonction ARCHITECTE (org.fonction) ; valideurs = chef de projet + architectes, à défaut le droit d'écriture décide ; circuit BROUILLON→EN_VALIDATION (droit d'écriture), EN_VALIDATION→VALIDE ou →BROUILLON (refus motivé), VALIDE→FIGE ou →BROUILLON (réouverture motivée), FIGE définitif ; le soumetteur peut valider s'il est chef de projet ou architecte ; soumission et validation exigent 0 ERREUR de cohérence (422) ; motif sans colonne dédiée : tracé par l'audit existant du changement de statut, par un commentaire du projet et par la notification au chef de projet ; notifications via les types VALIDATION_DEMANDEE et VALIDATION_RESULTAT
+**Impact si l'hypothèse est fausse** : rôle projet ARCHITECTE = changement de schéma ; colonne de motif
+**Réponse utilisateur** : _en attente_
+
+### H-188 · P10-T09
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 08:33
+**Question** : Versions, comparaison et exports ?
+**Hypothèse retenue par défaut** : nouvelle version = copie profonde via le JSON de T05 puis diagrammes et éléments remappés (rien créé en cas d'échec) ; comparaison : un élément ajouté ou supprimé = une seule ligne (descendants non listés), champ modifié = ancienne et nouvelle valeur, diagrammes par type et nom, éléments par entité placée ; exports : SVG des MCD/classes et PDF côté serveur (mise en page recalculée comme le canevas, PDFsharp), PNG côté navigateur via cy.png (Cytoscape 3.34.4 sans SVG natif), SVG d'un diagramme documentaire depuis le rendu Mermaid côté navigateur (422 côté serveur), PNG Mermaid best-effort par canevas (foreignObject peut être refusé), PDF documentaire = titre, type, liens et texte source sans image ; PDF sous Linux : polices Liberation Sans ou DejaVu requises
+**Impact si l'hypothèse est fausse** : export PNG Mermaid dépendant du navigateur ; polices dans l'image Docker
+**Réponse utilisateur** : _en attente_
+
+### H-189 · P10-T09
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 08:33
+**Question** : La génération du MLD est-elle possible sur un modèle validé ?
+**Hypothèse retenue par défaut** : non : la génération du MLD (T03) exige un modèle BROUILLON, donc elle est refusée sur un modèle VALIDE ou FIGE, alors que le générateur de code (P11) devrait tourner sur un modèle validé ; comportement préexistant non modifié
+**Impact si l'hypothèse est fausse** : à trancher avant P11 : autoriser la génération MLD/MPD en lecture sur VALIDE/FIGE
+**Réponse utilisateur** : _en attente_

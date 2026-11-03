@@ -92,6 +92,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<PhaseOrchestrator>();
         services.AddSingleton<IValidator<SaisieModeleDto>, SaisieModeleDtoValidator>();
         services.AddSingleton<IValidator<SaisieModuleDto>, SaisieModuleDtoValidator>();
+        services.AddSingleton<IValidator<TransitionModeleDto>, TransitionModeleDtoValidator>();
         services.AddSingleton<IValidator<SaisieEnumerationDto>, SaisieEnumerationDtoValidator>();
         services.AddSingleton<IValidator<SaisieValeurEnumerationDto>, SaisieValeurEnumerationDtoValidator>();
         services.AddSingleton<IValidator<SaisieEntiteDto>, SaisieEntiteDtoValidator>();
@@ -112,6 +113,9 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<MldOrchestrator>();
         services.AddScoped<MpdOrchestrator>();
         services.AddScoped<EchangeModeleOrchestrator>();
+        services.AddScoped<ComparaisonModeleOrchestrator>();
+        services.AddScoped<ValidationModeleOrchestrator>();
+        services.AddScoped<ExportDiagrammeOrchestrator>();
         services.AddSingleton<IValidator<SaisieDiagrammeDto>, SaisieDiagrammeDtoValidator>();
         services.AddSingleton<IValidator<SaisieElementDiagrammeDto>, SaisieElementDiagrammeDtoValidator>();
         services.AddSingleton<IValidator<PositionElementDto>, PositionElementDtoValidator>();

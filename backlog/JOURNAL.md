@@ -802,3 +802,16 @@
 - **2026-11-02 15:33** — Hypothèse H-186 créée pour P10-T08 (bloquante : non).
 - **2026-11-02 15:33** — NOTE P10-T08 — exécuteur OK (essai 1) : front 226/226 (EditeurDiagrammeTexte 10 bUnit), Architecture|DiagrammesApi|ModelisationApi 45/45
 - **2026-11-02 15:35** — NOTE P10-T08 — vérificateur OK (essai 1) ; innerHTML du SVG Mermaid après rendu strict (risque résiduel limité à la sécurité du mode strict)
+- **2026-11-02 15:35** — NOTE P10-T08 — commit 6620044
+- **2026-11-02 15:36** — P10-T08 EN_COURS → A_VALIDER — preuve : dotnet test → front 226/226 (EditeurDiagrammeTexteTests 10 bUnit : 3 frappes = 1 rendu après anti-rebond, texte invalide = encart aria-live sans perte du dernier rendu), back DiagrammesApiTests|Architecture 34/34 (texte 50 001 car. 400, ticket d'un autre projet/inexistant/exigence 422, hors périmètre 404, observateur 403) ; mermaid.min.js SHA-256 recalculé = README (07e37dfa…); vérificateur OK; commit 6620044
+- **2026-11-02 15:36** — P10-T09 NON_FAIT → EN_COURS
+- **2026-11-02 15:36** — NOTE P10-T09 — délégué à executeur-sonnet (essai 1)
+- **2026-11-03 08:27** — NOTE P10-T09 — exécuteur sonnet (essai 1) bloqué par le watchdog de flux (stalled 600 s) en plein travail : reprise via SendMessage sans repartir de zéro
+- **2026-11-03 08:27** — NOTE P10-T09 — Reprise de session : exécuteur sonnet relancé (en cours), 45 fichiers non commités cohérents avec la tâche (comparaison, validation, exports, circuit front) ; instance pg-test laissée en place → attente de son rapport puis vérificateur
+- **2026-11-03 08:33** — Hypothèse H-187 créée pour P10-T09 (bloquante : non).
+- **2026-11-03 08:33** — Hypothèse H-188 créée pour P10-T09 (bloquante : non).
+- **2026-11-03 08:33** — Hypothèse H-189 créée pour P10-T09 (bloquante : non).
+- **2026-11-03 08:33** — NOTE P10-T09 — exécuteur OK (essai 1, repris après blocage du flux) : Comparateur 32/32, lot ciblé back 111/111, front 235/235
+- **2026-11-03 09:33** — NOTE P10-T09 — Reprise de session : exécuteur terminé (rapport OK), vérificateur terminé sans verdict reçu → vérificateur relancé pour son rapport final (code non commité, 50 fichiers cohérents avec la tâche)
+- **2026-11-03 09:34** — NOTE P10-T09 — vérificateur OK avec réserves (essai 1) : EntitesTests 64 vs 66 de nouveau KO (régression de P10-T08 : ContenuDiagramme/CibleLienDiagramme sous Entities), 14 routes d'écriture non énumérées dans le test FIGE, pas de test d'échappement SVG avec noms hostiles → renvoi essai 2
+- **2026-11-03 09:58** — NOTE P10-T09 — exécuteur OK (essai 2) : types de contenu JSON déplacés vers Common/Modelisation, test FIGE 46 routes, test d'échappement SVG/PDF ; rejoué par l'orchestrateur : EntitesTests|Comparateur|Architecture|Documentation|ModeleEf 123/123, front 235/235 ; pg-test (exécuteur) VersionsModeles 6/6, Diagrammes 7/7 ; vérificateur OK (essai 1) ; ModelisationApiTests classe entière instable (long), passée par lots

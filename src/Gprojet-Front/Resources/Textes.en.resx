@@ -934,4 +934,68 @@
   <data name="MdTypeDeploiement" xml:space="preserve"><value>Deployment</value></data>
   <data name="MdTypeBpmn" xml:space="preserve"><value>BPMN (text)</value></data>
   <data name="MdTypeC4" xml:space="preserve"><value>C4</value></data>
+  <data name="MdVersionsTitre" xml:space="preserve"><value>Versions and validation</value></data>
+  <data name="MdNouvelleVersion" xml:space="preserve"><value>New version (copy)</value></data>
+  <data name="MdNouvelleVersionAide" xml:space="preserve"><value>Copies the displayed model (elements and diagrams) into a new draft version.</value></data>
+  <data name="MdNouvelleVersionSansDroit" xml:space="preserve"><value>Only team members (observers excluded) and managers can create a version.</value></data>
+  <data name="MdVersionCreee" xml:space="preserve"><value>Version {0} was created as a draft.</value></data>
+  <data name="MdVersionLibelle" xml:space="preserve"><value>v{0} ({1})</value></data>
+  <data name="MdCircuitTitre" xml:space="preserve"><value>Validation workflow</value></data>
+  <data name="MdCircuitStatut" xml:space="preserve"><value>Status: {0}</value></data>
+  <data name="MdCircuitSoumettre" xml:space="preserve"><value>Submit for validation</value></data>
+  <data name="MdCircuitValider" xml:space="preserve"><value>Validate</value></data>
+  <data name="MdCircuitRefuser" xml:space="preserve"><value>Reject (back to draft)</value></data>
+  <data name="MdCircuitFiger" xml:space="preserve"><value>Freeze</value></data>
+  <data name="MdCircuitRouvrir" xml:space="preserve"><value>Reopen as draft</value></data>
+  <data name="MdCircuitSansDroitSoumettre" xml:space="preserve"><value>Only team members (observers excluded) and managers can submit a model for validation.</value></data>
+  <data name="MdCircuitSansDroitDecider" xml:space="preserve"><value>Only the project manager and the project architects decide on a model's validation.</value></data>
+  <data name="MdCircuitFigeDefinitif" xml:space="preserve"><value>A frozen model is final: no further change or transition.</value></data>
+  <data name="MdCircuitCoherence" xml:space="preserve"><value>Submission and validation require a consistency check without errors.</value></data>
+  <data name="MdCircuitErreur" xml:space="preserve"><value>The validation workflow could not be loaded.</value></data>
+  <data name="MdCircuitFait" xml:space="preserve"><value>The model is now: {0}.</value></data>
+  <data name="MdCircuitMotifTitre" xml:space="preserve"><value>Back to draft</value></data>
+  <data name="MdCircuitMotifAide" xml:space="preserve"><value>A reason is required; it is kept in the project comments.</value></data>
+  <data name="MdCircuitMotif" xml:space="preserve"><value>Reason</value></data>
+  <data name="MdCmpTitre" xml:space="preserve"><value>Compare two versions</value></data>
+  <data name="MdCmpDe" xml:space="preserve"><value>Starting version</value></data>
+  <data name="MdCmpVers" xml:space="preserve"><value>Compared version</value></data>
+  <data name="MdCmpLancer" xml:space="preserve"><value>Compare</value></data>
+  <data name="MdCmpUneVersion" xml:space="preserve"><value>At least two versions are needed to compare them.</value></data>
+  <data name="MdCmpIdentiques" xml:space="preserve"><value>Choose two different versions.</value></data>
+  <data name="MdCmpAucune" xml:space="preserve"><value>No difference between these two versions.</value></data>
+  <data name="MdCmpErreur" xml:space="preserve"><value>The comparison could not be loaded.</value></data>
+  <data name="MdCmpResume" xml:space="preserve"><value>{0} difference(s): {1} addition(s), {2} deletion(s), {3} change(s).</value></data>
+  <data name="MdCmpCaption" xml:space="preserve"><value>Differences between version {0} and version {1}</value></data>
+  <data name="MdCmpColNature" xml:space="preserve"><value>Kind</value></data>
+  <data name="MdCmpColType" xml:space="preserve"><value>Type</value></data>
+  <data name="MdCmpColElement" xml:space="preserve"><value>Element</value></data>
+  <data name="MdCmpColChamp" xml:space="preserve"><value>Field</value></data>
+  <data name="MdCmpColAvant" xml:space="preserve"><value>Before</value></data>
+  <data name="MdCmpColApres" xml:space="preserve"><value>After</value></data>
+  <data name="MdCmpNatureAjout" xml:space="preserve"><value>Addition</value></data>
+  <data name="MdCmpNatureSuppression" xml:space="preserve"><value>Deletion</value></data>
+  <data name="MdCmpNatureModification" xml:space="preserve"><value>Change</value></data>
+  <data name="MdCmpAbsente" xml:space="preserve"><value>(none)</value></data>
+  <data name="MdCmpTypeModele" xml:space="preserve"><value>Model</value></data>
+  <data name="MdCmpTypeModule" xml:space="preserve"><value>Module</value></data>
+  <data name="MdCmpTypeEnumeration" xml:space="preserve"><value>Enumeration</value></data>
+  <data name="MdCmpTypeValeurEnumeration" xml:space="preserve"><value>Enumeration value</value></data>
+  <data name="MdCmpTypeEntite" xml:space="preserve"><value>Entity</value></data>
+  <data name="MdCmpTypeAttribut" xml:space="preserve"><value>Attribute</value></data>
+  <data name="MdCmpTypeIndex" xml:space="preserve"><value>Index</value></data>
+  <data name="MdCmpTypeAttributIndex" xml:space="preserve"><value>Index attribute</value></data>
+  <data name="MdCmpTypeMethode" xml:space="preserve"><value>Method</value></data>
+  <data name="MdCmpTypeParametreMethode" xml:space="preserve"><value>Method parameter</value></data>
+  <data name="MdCmpTypeAssociation" xml:space="preserve"><value>Association</value></data>
+  <data name="MdCmpTypePatte" xml:space="preserve"><value>Association end</value></data>
+  <data name="MdCmpTypeDiagramme" xml:space="preserve"><value>Diagram</value></data>
+  <data name="MdCmpTypeElementDiagramme" xml:space="preserve"><value>Diagram element</value></data>
+  <data name="MdExportTitre" xml:space="preserve"><value>Export the diagram</value></data>
+  <data name="MdExportPng" xml:space="preserve"><value>PNG</value></data>
+  <data name="MdExportSvg" xml:space="preserve"><value>SVG</value></data>
+  <data name="MdExportPdf" xml:space="preserve"><value>PDF</value></data>
+  <data name="MdExportEnCours" xml:space="preserve"><value>Exporting…</value></data>
+  <data name="MdExportErreur" xml:space="preserve"><value>The export failed.</value></data>
+  <data name="MdExportPngIndisponible" xml:space="preserve"><value>The browser could not produce the PNG: use the SVG or the PDF.</value></data>
+  <data name="MdExportApercuAbsent" xml:space="preserve"><value>No preview to export: enter a valid text.</value></data>
 </root>

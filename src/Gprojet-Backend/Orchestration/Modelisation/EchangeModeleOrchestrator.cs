@@ -29,7 +29,8 @@ public sealed class EchangeModeleOrchestrator(
     IAttributService attributService,
     IIndexService indexService,
     IMethodeService methodeService,
-    IAssociationService associationService)
+    IAssociationService associationService,
+    IDiagrammeRepository diagrammes)
     : OrchestrateurModelisation(modeles, projets, perimetre, utilisateur, horloge, unite)
 {
     /// <summary>Fichier JSON du modèle (octets UTF-8 déterministes) et nom de fichier proposé.</summary>
@@ -39,6 +40,54 @@ public sealed class EchangeModeleOrchestrator(
         var complet = Trouve(await Modeles.ChargerModeleCompletAsync(projetId, modeleId, ct), "Modèle");
         return (JsonSerializer.SerializeToUtf8Bytes(EchangeModeleMapper.VersEchange(complet), FormatEchangeModele.Options), $"modele-v{complet.Version}.json");
     }
+
+    /// <summary>
+    /// Nouvelle version par copie profonde du modèle <paramref name="sourceId"/> (même statut de départ que tout import : BROUILLON, numéro = dernier + 1) :
+    /// modèle, éléments (via l'export / import, mêmes règles et mêmes droits) puis diagrammes avec leurs éléments, remappés vers les nouveaux
+    /// identifiants. Tout ou rien : en cas d'échec la transaction est annulée et rien n'est créé.
+    /// </summary>
+    public async Task<ModeleDto> NouvelleVersionAsync(Guid projetId, Guid sourceId, CancellationToken ct = default)
+    {
+        var neuf = await EcrireRetourAsync(projetId, null, async (c, t) =>
+        {
+            var source = Trouve(await Modeles.ChargerModeleCompletAsync(projetId, sourceId, t), "Modèle");
+            var cree = await CreerAsync(c, EchangeModeleMapper.VersEchange(source), _ => { }, t);
+            await CopierDiagrammesAsync(source, Trouve(await Modeles.ChargerModeleCompletAsync(projetId, cree.Id, t), "Modèle"), t);
+            return cree;
+        }, ct);
+        return ModelisationMapper.VersDto(neuf);
+    }
+
+    private async Task CopierDiagrammesAsync(ModeleDomaine source, ModeleDomaine neuf, CancellationToken t)
+    {
+        var anciens = Cles(source).ToDictionary(x => x.Id, x => (x.Type, x.Cle));
+        var nouveaux = Cles(neuf).ToDictionary(x => (x.Type, x.Cle), x => x.Id);
+        foreach (var d in await diagrammes.ListerAsync(source.Id, t))
+        {
+            var copie = new Diagramme { ModeleId = neuf.Id, Type = d.Type, Nom = d.Nom, Contenu = d.Contenu, SourceTexte = d.SourceTexte };
+            diagrammes.Ajouter(copie);
+            foreach (var e in d.ElementDiagrammes.Where(e => anciens.ContainsKey(e.ElementId)))
+            {
+                diagrammes.Ajouter(new ElementDiagramme
+                {
+                    DiagrammeId = copie.Id,
+                    TypeElement = e.TypeElement,
+                    ElementId = nouveaux[anciens[e.ElementId]],
+                    X = e.X,
+                    Y = e.Y,
+                    Largeur = e.Largeur,
+                    Hauteur = e.Hauteur,
+                    Style = e.Style,
+                });
+            }
+        }
+    }
+
+    /// <summary>Entités, énumérations et associations du modèle par clé logique (identique d'une version à l'autre).</summary>
+    private static IEnumerable<(Guid Id, TypeElementDiagramme Type, string Cle)> Cles(ModeleDomaine modele) =>
+        modele.Modules.SelectMany(m => m.Entites.Select(e => (e.Id, TypeElementDiagramme.Entite, $"{m.Code}.{e.NomTechnique}"))
+            .Concat(m.Enumerations.Select(e => (e.Id, TypeElementDiagramme.Enumeration, $"{m.Code}.{e.NomTechnique}"))))
+            .Concat(modele.Associations.Select(a => (a.Id, TypeElementDiagramme.Association, a.NomTechnique)));
 
     /// <summary>Modèle créé, ou (null, erreurs avec chemin JSON) si le fichier est refusé ; rien n'est alors enregistré.</summary>
     public async Task<(ModeleDto? Modele, IReadOnlyList<ErreurImportDto> Erreurs)> ImporterAsync(Guid projetId, Stream corps, CancellationToken ct = default)

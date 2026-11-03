@@ -33,4 +33,8 @@ public sealed class DiagrammesApiClient(HttpClient http) : ApiClientBase(http)
 
     public Task<LienDiagrammeDto?> CreerLienAsync(Guid projetId, Guid modeleId, Guid diagrammeId, SaisieLienDiagrammeDto dto, CancellationToken ct = default) =>
         PostAsync<LienDiagrammeDto>($"{Racine(projetId, modeleId)}/{diagrammeId}/liens", dto, ct);
+
+    /// <summary>Export serveur (SVG pour un MCD / classes, PDF pour tous) ; le serveur applique le périmètre du projet.</summary>
+    public Task<byte[]> ExporterAsync(Guid projetId, Guid modeleId, Guid diagrammeId, FormatExportDiagrammeDto format, CancellationToken ct = default) =>
+        TelechargerAsync($"{Racine(projetId, modeleId)}/{diagrammeId}/export?format={format}", ct);
 }

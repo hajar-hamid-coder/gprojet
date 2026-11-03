@@ -1,7 +1,9 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Gprojet.Backend.Entities.Modelisation;
+using Gprojet.Backend.Entities.Modelisation;
+
+namespace Gprojet.Backend.Common.Modelisation;
 
 /// <summary>Contenu jsonb d'un diagramme documentaire : langage du texte source et liens vers des tickets / exigences.</summary>
 public sealed record ContenuDiagramme(LangageDiagramme Langage, IReadOnlyList<CibleLienDiagramme> Liens)

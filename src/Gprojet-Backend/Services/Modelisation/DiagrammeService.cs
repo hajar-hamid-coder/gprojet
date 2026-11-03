@@ -1,4 +1,5 @@
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Common.Modelisation;
 using Gprojet.Backend.Entities.Modelisation;
 using Gprojet.Backend.Repositories.Modelisation;
 using Gprojet.Backend.Repositories.Planification;

@@ -1,0 +1,35 @@
+@using Gprojet.Front.Models.Modelisation
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T["MdCircuitMotifTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="_f" OnValidSubmit="() => OnValide.InvokeAsync(_f.Motif.Trim())" class="formulaire-corps">
+        <ValidationFluent Valider="_f.Valider" />
+        <p>@T["MdCircuitMotifAide"]</p>
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="md-motif">@T["MdCircuitMotif"]</label>
+            <InputTextArea id="md-motif" class="form-input" @bind-Value="_f.Motif" rows="3" maxlength="1000" aria-required="true" />
+            <ValidationMessage For="() => _f.Motif" role="alert" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@Confirmer</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    private readonly FormulaireMotifModele _f = new();
+
+    [Parameter, EditorRequired] public string Confirmer { get; set; } = "";
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback<string> OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

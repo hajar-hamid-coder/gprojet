@@ -1,6 +1,7 @@
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities;
 using Gprojet.Backend.Entities.Modelisation;
+using Gprojet.Backend.Entities.Projets;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gprojet.Backend.Repositories.Modelisation;
@@ -32,6 +33,12 @@ internal sealed class ModeleRepository(GpDbContext db) : IModeleRepository
 
     public async Task<int> DerniereVersionAsync(Guid projetId, CancellationToken ct = default) =>
         await db.Set<ModeleDomaine>().Where(m => m.ProjetId == projetId).MaxAsync(m => (int?)m.Version, ct) ?? 0;
+
+    public async Task<IReadOnlyList<Guid>> ArchitectesActifsAsync(Guid projetId, DateOnly jour, CancellationToken ct = default) =>
+        await db.Set<MembreProjet>().AsNoTracking()
+            .Where(m => m.ProjetId == projetId && m.Agent.Actif && m.Agent.Fonction != null && m.Agent.Fonction.Code == "ARCHITECTE"
+                        && (m.DateDebut == null || m.DateDebut <= jour) && (m.DateFin == null || m.DateFin >= jour))
+            .Select(m => m.AgentId).ToListAsync(ct);
 
     public async Task<bool> ModeleAContenuAsync(Guid modeleId, CancellationToken ct = default) =>
         await db.Set<Module>().AnyAsync(m => m.ModeleId == modeleId, ct) || await db.Set<Association>().AnyAsync(a => a.ModeleId == modeleId, ct);

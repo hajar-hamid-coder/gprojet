@@ -10,8 +10,17 @@ namespace Gprojet.Backend.Web.Controllers.Modelisation;
 [ApiController]
 [Authorize(Policy = RolesApplication.PolitiquePeutVoirProjet)]
 [Route("api/projets/{projetId:guid}/modeles/{modeleId:guid}/diagrammes")]
-public sealed class DiagrammesController(DiagrammeOrchestrator orchestrateur) : ControllerBase
+public sealed class DiagrammesController(DiagrammeOrchestrator orchestrateur, ExportDiagrammeOrchestrator export) : ControllerBase
 {
+    /// <summary>Export SVG (MCD / classes) ou PDF ; <c>?telecharger=true</c> en pièce jointe. Le PNG est produit par le navigateur.</summary>
+    [HttpGet("{diagrammeId:guid}/export")]
+    public async Task<IActionResult> Exporter(Guid projetId, Guid modeleId, Guid diagrammeId, [FromQuery] FormatExportDiagrammeDto format, [FromQuery] bool telecharger, CancellationToken ct)
+    {
+        var (contenu, type, fichier) = await export.ExporterAsync(projetId, modeleId, diagrammeId, format, ct);
+        return telecharger ? File(contenu, type, fichier) : File(contenu, type);
+    }
+
+
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<DiagrammeDto>>> Lister(Guid projetId, Guid modeleId, CancellationToken ct) =>
         Ok(await orchestrateur.ListerAsync(projetId, modeleId, ct));

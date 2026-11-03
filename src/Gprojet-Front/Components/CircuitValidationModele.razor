@@ -1,0 +1,156 @@
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Services
+@inject VersionsModeleService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+@* Circuit de validation d'un modèle : BROUILLON, EN_VALIDATION, VALIDE, FIGE ; retour en brouillon motivé. Le serveur décide des droits (403) et de la
+   cohérence (422) ; les boutons sont désactivés avec leur explication quand l'utilisateur ne peut pas agir, jamais masqués. *@
+<section class="md-circuit" aria-labelledby="md-circuit-titre">
+    <h2 id="md-circuit-titre" class="md-section-titre">@T["MdCircuitTitre"]</h2>
+    <p class="md-circuit-statut">
+        <span class="status-badge md-statut md-statut-@Modele.Statut.ToString().ToLowerInvariant()" role="status">@T["MdCircuitStatut", T["MdStatut" + Modele.Statut]]</span>
+    </p>
+    @if (_etat == Etat.Chargement)
+    {
+        <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+    }
+    else if (_etat == Etat.Erreur)
+    {
+        <div class="message-erreur" role="alert">
+            <span>@T["MdCircuitErreur"]</span>
+            <button type="button" class="toolbar-btn" @onclick="ChargerAsync">@T["Reessayer"]</button>
+        </div>
+    }
+    else
+    {
+        <div class="md-circuit-actions">
+            @foreach (var action in Actions())
+            {
+                <button type="button" id="@action.Id" class="toolbar-btn @(action.Principale ? "primary" : "")" disabled="@(!action.Active)"
+                        aria-describedby="@(action.Active ? null : "md-circuit-pourquoi")" @onclick="() => Lancer(action)">
+                    <i class="fa-solid @action.Icone" aria-hidden="true"></i> @T[action.Libelle]
+                </button>
+            }
+        </div>
+        @if (Explication() is { } raison)
+        {
+            <p id="md-circuit-pourquoi" class="kanban-aide">@T[raison]</p>
+        }
+        <p class="kanban-aide">@T["MdCircuitCoherence"]</p>
+    }
+
+    @if (_motif is not null)
+    {
+        <FormulaireMotifModeleDialogue Confirmer="@T[_motif.Libelle]" Erreur="@_erreurMotif" OnValide="m => AppliquerAsync(_motif, m)" OnAnnule="FermerMotif" />
+    }
+</section>
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private sealed record ActionCircuit(string Id, string Libelle, string Icone, StatutModeleDto Cible, bool Active, bool Principale = false, bool Motive = false);
+
+    private Etat _etat = Etat.Chargement;
+    private EtatValidationModeleDto _droits = new(false, false);
+    private ActionCircuit? _motif;
+    private string? _erreurMotif;
+    private (Guid, StatutModeleDto)? _charge;
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    [Parameter, EditorRequired] public ModeleDto Modele { get; set; } = null!;
+
+    /// <summary>Le modèle a changé de statut : la page met à jour sa liste et ses éditeurs.</summary>
+    [Parameter] public EventCallback<ModeleDto> OnTransition { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_charge != (Modele.Id, Modele.Statut))
+        {
+            _charge = (Modele.Id, Modele.Statut);
+            await ChargerAsync();
+        }
+    }
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _droits = await Service.EtatAsync(ProjetId, Modele.Id);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private IEnumerable<ActionCircuit> Actions() => Modele.Statut switch
+    {
+        StatutModeleDto.Brouillon => [new("md-soumettre", "MdCircuitSoumettre", "fa-paper-plane", StatutModeleDto.EnValidation, _droits.PeutSoumettre, true)],
+        StatutModeleDto.EnValidation =>
+        [
+            new("md-valider", "MdCircuitValider", "fa-check", StatutModeleDto.Valide, _droits.PeutDecider, true),
+            new("md-refuser", "MdCircuitRefuser", "fa-rotate-left", StatutModeleDto.Brouillon, _droits.PeutDecider, Motive: true),
+        ],
+        StatutModeleDto.Valide =>
+        [
+            new("md-figer", "MdCircuitFiger", "fa-lock", StatutModeleDto.Fige, _droits.PeutDecider, true),
+            new("md-rouvrir", "MdCircuitRouvrir", "fa-rotate-left", StatutModeleDto.Brouillon, _droits.PeutDecider, Motive: true),
+        ],
+        _ => [],
+    };
+
+    /// <summary>Raison pour laquelle les boutons sont inactifs (clé de ressource), ou rien s'ils sont utilisables.</summary>
+    private string? Explication() => Modele.Statut switch
+    {
+        StatutModeleDto.Fige => "MdCircuitFigeDefinitif",
+        StatutModeleDto.Brouillon when !_droits.PeutSoumettre => "MdCircuitSansDroitSoumettre",
+        StatutModeleDto.EnValidation or StatutModeleDto.Valide when !_droits.PeutDecider => "MdCircuitSansDroitDecider",
+        _ => null,
+    };
+
+    private async Task Lancer(ActionCircuit action)
+    {
+        if (action.Motive)
+        {
+            _motif = action;
+            _erreurMotif = null;
+            return;
+        }
+
+        await AppliquerAsync(action, null);
+    }
+
+    private void FermerMotif()
+    {
+        _motif = null;
+        _erreurMotif = null;
+    }
+
+    private async Task AppliquerAsync(ActionCircuit action, string? motif)
+    {
+        try
+        {
+            var maj = await Service.TransitionnerAsync(ProjetId, Modele.Id, action.Cible, motif);
+            _motif = null;
+            Notifications.Succes(T["MdCircuitFait", T["MdStatut" + maj.Statut]]);
+            await OnTransition.InvokeAsync(maj);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            if (_motif is null)
+            {
+                Erreurs.Gerer(e);
+            }
+            else
+            {
+                _erreurMotif = Erreurs.Detail(e);
+            }
+        }
+    }
+}

@@ -1,4 +1,5 @@
 using Gprojet.Backend.Contracts.Modelisation;
+using Gprojet.Backend.Common.Modelisation;
 using Gprojet.Backend.Entities.Modelisation;
 using Gprojet.Backend.Services.Modelisation;
 using Riok.Mapperly.Abstractions;

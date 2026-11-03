@@ -934,4 +934,68 @@
   <data name="MdTypeDeploiement" xml:space="preserve"><value>Déploiement</value></data>
   <data name="MdTypeBpmn" xml:space="preserve"><value>BPMN (texte)</value></data>
   <data name="MdTypeC4" xml:space="preserve"><value>C4</value></data>
+  <data name="MdVersionsTitre" xml:space="preserve"><value>Versions et validation</value></data>
+  <data name="MdNouvelleVersion" xml:space="preserve"><value>Nouvelle version (copie)</value></data>
+  <data name="MdNouvelleVersionAide" xml:space="preserve"><value>Copie le modèle affiché (éléments et diagrammes) dans une nouvelle version en brouillon.</value></data>
+  <data name="MdNouvelleVersionSansDroit" xml:space="preserve"><value>Seuls les membres de l'équipe (hors observateurs) et les chefs créent une version.</value></data>
+  <data name="MdVersionCreee" xml:space="preserve"><value>La version {0} a été créée en brouillon.</value></data>
+  <data name="MdVersionLibelle" xml:space="preserve"><value>v{0} ({1})</value></data>
+  <data name="MdCircuitTitre" xml:space="preserve"><value>Circuit de validation</value></data>
+  <data name="MdCircuitStatut" xml:space="preserve"><value>Statut : {0}</value></data>
+  <data name="MdCircuitSoumettre" xml:space="preserve"><value>Soumettre à validation</value></data>
+  <data name="MdCircuitValider" xml:space="preserve"><value>Valider</value></data>
+  <data name="MdCircuitRefuser" xml:space="preserve"><value>Refuser (retour en brouillon)</value></data>
+  <data name="MdCircuitFiger" xml:space="preserve"><value>Figer</value></data>
+  <data name="MdCircuitRouvrir" xml:space="preserve"><value>Rouvrir en brouillon</value></data>
+  <data name="MdCircuitSansDroitSoumettre" xml:space="preserve"><value>Seuls les membres de l'équipe (hors observateurs) et les chefs soumettent un modèle à validation.</value></data>
+  <data name="MdCircuitSansDroitDecider" xml:space="preserve"><value>Seuls le chef de projet et les architectes du projet décident de la validation d'un modèle.</value></data>
+  <data name="MdCircuitFigeDefinitif" xml:space="preserve"><value>Un modèle figé est définitif : plus aucune modification ni transition.</value></data>
+  <data name="MdCircuitCoherence" xml:space="preserve"><value>La soumission et la validation exigent un contrôle de cohérence sans erreur.</value></data>
+  <data name="MdCircuitErreur" xml:space="preserve"><value>Le circuit de validation n'a pas pu être chargé.</value></data>
+  <data name="MdCircuitFait" xml:space="preserve"><value>Le modèle est maintenant : {0}.</value></data>
+  <data name="MdCircuitMotifTitre" xml:space="preserve"><value>Retour en brouillon</value></data>
+  <data name="MdCircuitMotifAide" xml:space="preserve"><value>Le motif est obligatoire ; il est conservé dans les commentaires du projet.</value></data>
+  <data name="MdCircuitMotif" xml:space="preserve"><value>Motif</value></data>
+  <data name="MdCmpTitre" xml:space="preserve"><value>Comparer deux versions</value></data>
+  <data name="MdCmpDe" xml:space="preserve"><value>Version de départ</value></data>
+  <data name="MdCmpVers" xml:space="preserve"><value>Version comparée</value></data>
+  <data name="MdCmpLancer" xml:space="preserve"><value>Comparer</value></data>
+  <data name="MdCmpUneVersion" xml:space="preserve"><value>Il faut au moins deux versions pour les comparer.</value></data>
+  <data name="MdCmpIdentiques" xml:space="preserve"><value>Choisissez deux versions différentes.</value></data>
+  <data name="MdCmpAucune" xml:space="preserve"><value>Aucune différence entre ces deux versions.</value></data>
+  <data name="MdCmpErreur" xml:space="preserve"><value>La comparaison n'a pas pu être chargée.</value></data>
+  <data name="MdCmpResume" xml:space="preserve"><value>{0} différence(s) : {1} ajout(s), {2} suppression(s), {3} modification(s).</value></data>
+  <data name="MdCmpCaption" xml:space="preserve"><value>Différences entre la version {0} et la version {1}</value></data>
+  <data name="MdCmpColNature" xml:space="preserve"><value>Nature</value></data>
+  <data name="MdCmpColType" xml:space="preserve"><value>Type</value></data>
+  <data name="MdCmpColElement" xml:space="preserve"><value>Élément</value></data>
+  <data name="MdCmpColChamp" xml:space="preserve"><value>Champ</value></data>
+  <data name="MdCmpColAvant" xml:space="preserve"><value>Avant</value></data>
+  <data name="MdCmpColApres" xml:space="preserve"><value>Après</value></data>
+  <data name="MdCmpNatureAjout" xml:space="preserve"><value>Ajout</value></data>
+  <data name="MdCmpNatureSuppression" xml:space="preserve"><value>Suppression</value></data>
+  <data name="MdCmpNatureModification" xml:space="preserve"><value>Modification</value></data>
+  <data name="MdCmpAbsente" xml:space="preserve"><value>(absente)</value></data>
+  <data name="MdCmpTypeModele" xml:space="preserve"><value>Modèle</value></data>
+  <data name="MdCmpTypeModule" xml:space="preserve"><value>Module</value></data>
+  <data name="MdCmpTypeEnumeration" xml:space="preserve"><value>Énumération</value></data>
+  <data name="MdCmpTypeValeurEnumeration" xml:space="preserve"><value>Valeur d'énumération</value></data>
+  <data name="MdCmpTypeEntite" xml:space="preserve"><value>Entité</value></data>
+  <data name="MdCmpTypeAttribut" xml:space="preserve"><value>Attribut</value></data>
+  <data name="MdCmpTypeIndex" xml:space="preserve"><value>Index</value></data>
+  <data name="MdCmpTypeAttributIndex" xml:space="preserve"><value>Attribut d'index</value></data>
+  <data name="MdCmpTypeMethode" xml:space="preserve"><value>Méthode</value></data>
+  <data name="MdCmpTypeParametreMethode" xml:space="preserve"><value>Paramètre de méthode</value></data>
+  <data name="MdCmpTypeAssociation" xml:space="preserve"><value>Association</value></data>
+  <data name="MdCmpTypePatte" xml:space="preserve"><value>Patte</value></data>
+  <data name="MdCmpTypeDiagramme" xml:space="preserve"><value>Diagramme</value></data>
+  <data name="MdCmpTypeElementDiagramme" xml:space="preserve"><value>Élément de diagramme</value></data>
+  <data name="MdExportTitre" xml:space="preserve"><value>Exporter le diagramme</value></data>
+  <data name="MdExportPng" xml:space="preserve"><value>PNG</value></data>
+  <data name="MdExportSvg" xml:space="preserve"><value>SVG</value></data>
+  <data name="MdExportPdf" xml:space="preserve"><value>PDF</value></data>
+  <data name="MdExportEnCours" xml:space="preserve"><value>Export en cours…</value></data>
+  <data name="MdExportErreur" xml:space="preserve"><value>L'export a échoué.</value></data>
+  <data name="MdExportPngIndisponible" xml:space="preserve"><value>Le navigateur n'a pas pu produire le PNG : utilisez le SVG ou le PDF.</value></data>
+  <data name="MdExportApercuAbsent" xml:space="preserve"><value>Aucun aperçu à exporter : saisissez un texte valide.</value></data>
 </root>

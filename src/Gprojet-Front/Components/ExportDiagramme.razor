@@ -1,0 +1,93 @@
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Services
+@using Microsoft.JSInterop
+@inject VersionsModeleService Service
+@inject IJSRuntime Js
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+@* Exports d'un diagramme : le PNG (et le SVG d'un diagramme documentaire) viennent du navigateur, à partir de ce qui est affiché ; le SVG d'un MCD / classes
+   et le PDF sont produits par le serveur, qui applique le périmètre du projet. *@
+<div class="actions-export md-export" role="group" aria-label="@T["MdExportTitre"]">
+    <button type="button" id="md-export-png" class="toolbar-btn" disabled="@_enCours" @onclick="ExporterPngAsync">
+        <i class="fa-solid fa-file-image" aria-hidden="true"></i> @T["MdExportPng"]
+    </button>
+    <button type="button" id="md-export-svg" class="toolbar-btn" disabled="@_enCours" @onclick="ExporterSvgAsync">
+        <i class="fa-solid fa-file-code" aria-hidden="true"></i> @T["MdExportSvg"]
+    </button>
+    <button type="button" id="md-export-pdf" class="toolbar-btn" disabled="@_enCours" @onclick="ExporterPdfAsync">
+        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> @T["MdExportPdf"]
+    </button>
+    @if (_enCours)
+    {
+        <span class="texte-secondaire" role="status">@T["MdExportEnCours"]</span>
+    }
+    @if (_erreur is not null)
+    {
+        <span class="texte-secondaire" role="alert">@_erreur</span>
+    }
+</div>
+
+@code {
+    private bool _enCours;
+    private string? _erreur;
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    [Parameter, EditorRequired] public Guid ModeleId { get; set; }
+
+    [Parameter, EditorRequired] public DiagrammeDto Diagramme { get; set; } = null!;
+
+    private bool Documentaire => Diagramme.Type is not (TypeDiagrammeDto.Mcd or TypeDiagrammeDto.Classes);
+
+    private string Nom => new string([.. Diagramme.Nom.Select(c => char.IsLetterOrDigit(c) ? c : '-')]).Trim('-');
+
+    private Task ExporterPngAsync() => ExecuterAsync(async () =>
+    {
+        var png = await Js.InvokeAsync<string?>(Documentaire ? "gpMermaid.png" : "gpDiagrammes.png");
+        if (png is null)
+        {
+            _erreur = T["MdExportPngIndisponible"].Value;
+            return;
+        }
+
+        await Js.InvokeVoidAsync("gpTelecharger", $"{Nom}.png", "image/png", png);
+    });
+
+    private Task ExporterSvgAsync() => ExecuterAsync(async () =>
+    {
+        var base64 = Documentaire
+            ? await Js.InvokeAsync<string?>("gpMermaid.svg")
+            : Convert.ToBase64String(await Service.ExporterAsync(ProjetId, ModeleId, Diagramme.Id, FormatExportDiagrammeDto.Svg));
+        if (base64 is null)
+        {
+            _erreur = T["MdExportApercuAbsent"].Value;
+            return;
+        }
+
+        await Js.InvokeVoidAsync("gpTelecharger", $"{Nom}.svg", "image/svg+xml", base64);
+    });
+
+    private Task ExporterPdfAsync() => ExecuterAsync(async () =>
+        await Js.InvokeVoidAsync("gpTelecharger", $"{Nom}.pdf", "application/pdf",
+            Convert.ToBase64String(await Service.ExporterAsync(ProjetId, ModeleId, Diagramme.Id, FormatExportDiagrammeDto.Pdf))));
+
+    private async Task ExecuterAsync(Func<Task> export)
+    {
+        _enCours = true;
+        _erreur = null;
+        try
+        {
+            await export();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException or JSException)
+        {
+            _erreur = e is ApiException a ? Erreurs.Message(a) : T["MdExportErreur"].Value;
+        }
+        finally
+        {
+            _enCours = false;
+        }
+    }
+}

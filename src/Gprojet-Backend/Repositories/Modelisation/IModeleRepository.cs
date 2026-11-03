@@ -31,6 +31,9 @@ public interface IModeleRepository
     /// <summary>Plus grand numéro de version des modèles non supprimés du projet (0 si aucun).</summary>
     Task<int> DerniereVersionAsync(Guid projetId, CancellationToken ct = default);
 
+    /// <summary>Agents actifs membres du projet à la date <paramref name="jour"/> dont la fonction est ARCHITECTE (valideurs des modèles avec le chef de projet).</summary>
+    Task<IReadOnlyList<Guid>> ArchitectesActifsAsync(Guid projetId, DateOnly jour, CancellationToken ct = default);
+
     Task<bool> ModeleAContenuAsync(Guid modeleId, CancellationToken ct = default);
 
     Task<IReadOnlyList<Module>> ListerModulesAsync(Guid modeleId, CancellationToken ct = default);

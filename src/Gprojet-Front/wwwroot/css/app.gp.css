@@ -431,3 +431,22 @@ button.saisie-valeur:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--
 .md-erreur-syntaxe pre { margin: 6px 0; white-space: pre-wrap; font-size: 12px; }
 .md-liens { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
 .md-liens li { display: flex; align-items: center; gap: 8px; }
+
+/* ── MODÉLISATION : versions, comparaison, validation, exports (P10-T09) ── */
+.md-versions { padding: 16px 20px; }
+.md-versions-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.md-section-titre { font-size: 14px; font-weight: 600; margin: 0 0 8px; color: var(--text-primary); }
+.md-circuit, .md-comparaison { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-strong); }
+.md-circuit-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.md-statut { border: 1px solid var(--border-strong); }
+.md-statut-envalidation { color: var(--warning); }
+.md-statut-valide { color: var(--success); }
+.md-statut-fige { color: var(--text-secondary); }
+.md-cmp-lancer { align-self: end; }
+.md-cmp-resume { font-size: 13px; margin: 8px 0; }
+.md-cmp-nature { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
+.md-cmp-ajout { border-inline-start: 4px solid var(--success); }
+.md-cmp-suppression { border-inline-start: 4px solid var(--danger); }
+.md-cmp-modification { border-inline-start: 4px solid var(--warning); }
+.md-cmp-valeur { max-width: 260px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.md-export { margin-bottom: 12px; }

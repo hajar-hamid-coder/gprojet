@@ -15,6 +15,19 @@ public sealed class ModelisationApiClient(HttpClient http) : ApiClientBase(http)
     public Task<ModeleDto?> CreerModeleAsync(Guid projetId, SaisieModeleDto dto, CancellationToken ct = default) =>
         PostAsync<ModeleDto>(Racine(projetId), dto, ct);
 
+    /// <summary>Nouvelle version (copie profonde) du modèle : BROUILLON, numéro suivant.</summary>
+    public Task<ModeleDto?> NouvelleVersionAsync(Guid projetId, Guid modeleId, CancellationToken ct = default) =>
+        PostAsync<ModeleDto>($"{Modele(projetId, modeleId)}/versions", null, ct);
+
+    public async Task<IReadOnlyList<ChangementModeleDto>> ComparerAsync(Guid projetId, Guid de, Guid vers, CancellationToken ct = default) =>
+        await GetAsync<List<ChangementModeleDto>>($"{Racine(projetId)}/comparer?de={de}&vers={vers}", ct) ?? [];
+
+    public Task<EtatValidationModeleDto?> EtatValidationAsync(Guid projetId, Guid modeleId, CancellationToken ct = default) =>
+        GetAsync<EtatValidationModeleDto>($"{Modele(projetId, modeleId)}/validation", ct);
+
+    public Task<ModeleDto?> TransitionnerAsync(Guid projetId, Guid modeleId, TransitionModeleDto dto, CancellationToken ct = default) =>
+        PostAsync<ModeleDto>($"{Modele(projetId, modeleId)}/validation", dto, ct);
+
     public async Task<IReadOnlyList<ModuleDto>> ListerModulesAsync(Guid projetId, Guid modeleId, CancellationToken ct = default) =>
         await GetAsync<List<ModuleDto>>($"{Modele(projetId, modeleId)}/modules", ct) ?? [];
 

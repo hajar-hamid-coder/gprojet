@@ -2,6 +2,8 @@ using Gprojet.Backend.Common;
 using Gprojet.Backend.Common.Evenements;
 using Gprojet.Backend.Entities.Commun;
 using Gprojet.Backend.Repositories.Commun;
+using Gprojet.Backend.Entities.Modelisation;
+using Gprojet.Backend.Services.Modelisation.Evenements;
 using Gprojet.Backend.Services.Organisation;
 using Gprojet.Backend.Services.Commun.Evenements;
 using Gprojet.Backend.Services.Planification.Evenements;
@@ -67,6 +69,17 @@ public sealed class NotificationService(
                 return [new(await repository.ChefProjetActifAsync(e.ProjetId, ct), e.ActeurId, TypesNotification.ValidationResultat, "Une phase a été validée", null, $"/projets/{e.ProjetId}/planification")];
             case PhaseRejetee e:
                 return [new(await repository.ChefProjetActifAsync(e.ProjetId, ct), e.ActeurId, TypesNotification.ValidationResultat, "Une phase a été rejetée", Court(e.Motif), $"/projets/{e.ProjetId}/planification")];
+            case ValidationModeleDemandee e:
+                return [.. e.ValideurIds.Select(id => new Brouillon(id, e.ActeurId, TypesNotification.ValidationDemandee, "Un modèle attend votre validation", null, LienModelisation(e.ProjetId)))];
+            case StatutModeleDecide e:
+                var titreModele = e.Cible switch
+                {
+                    StatutModeleDomaine.Valide => "Un modèle a été validé",
+                    StatutModeleDomaine.Fige => "Un modèle a été figé",
+                    _ => "Un modèle a été renvoyé en brouillon",
+                };
+                return [new(await repository.ChefProjetActifAsync(e.ProjetId, ct), e.ActeurId, TypesNotification.ValidationResultat, titreModele,
+                    e.Motif is null ? null : Court(e.Motif), LienModelisation(e.ProjetId))];
             case AlerteNonAffectation e:
                 return [new(e.ResponsableId, null, TypesNotification.AlerteNonAffectation, "Un projet attend votre réponse depuis trop longtemps", $"{e.JoursEcoules} jour(s) sans réponse.", LienAffectations)];
             case AlerteChargeConsommee e:
@@ -128,6 +141,8 @@ public sealed class NotificationService(
         TypeCibleCommentaire.Phase => "Phase",
         _ => "Projet",
     };
+
+    private static string LienModelisation(Guid projetId) => $"/projets/{projetId}/modelisation";
 
     private Task<Guid?> Chef(Guid entiteId, CancellationToken ct) => repository.ResponsableActifAsync(entiteId, ct);
 

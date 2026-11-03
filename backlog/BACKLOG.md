@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-02 10:31 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-02 15:36 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ _Mis à jour le 2026-11-02 10:31 par scripts/backlog.py — ne pas modifier à l
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
-| P10 | Modélisation et diagrammes | 🔄 EN_COURS | opus | 7/9 |
+| P10 | Modélisation et diagrammes | 🔄 EN_COURS | opus | 8/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -660,13 +660,13 @@ _Mis à jour le 2026-11-02 10:31 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : test bUnit de l'enveloppe et test d'intégration : créer une association dans l'éditeur crée les 2 pattes en base ; déplacer un élément ne modifie que sa position.
 
 ### P10-T08 · Diagrammes documentaires
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P10-T01
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P10-T01
 
 **Explication** : séquence, cas d'utilisation, activité, états, composants, déploiement, C4 en texte (Mermaid / PlantUML) avec aperçu ; BPMN via éditeur dédié (licence à vérifier, hypothèse) ; liens vers exigences et tickets.
 **Test de validation** : tests bUnit : l'aperçu se met à jour au changement de texte ; un diagramme invalide affiche l'erreur de syntaxe sans casser la page.
 
 ### P10-T09 · Versions, comparaison, validation et exports
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P10-T07, P10-T08
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P10-T07, P10-T08
 
 **Explication** : versionner modèles et diagrammes, comparer deux versions (ajouts / suppressions / modifications), circuit de validation (architecte, chef de projet), exports PNG / SVG / PDF.
 **Test de validation** : tests : la comparaison de deux versions liste exactement les changements ; un modèle `FIGE` refuse toute modification.
