@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-02 15:36 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-03 09:58 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ _Mis à jour le 2026-11-02 15:36 par scripts/backlog.py — ne pas modifier à l
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
-| P10 | Modélisation et diagrammes | 🔄 EN_COURS | opus | 8/9 |
+| P10 | Modélisation et diagrammes | 🟡 A_VALIDER | opus | 9/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -613,7 +613,7 @@ _Mis à jour le 2026-11-02 15:36 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P10 · Modélisation et diagrammes
-> **Statut phase** : EN_COURS · **Modèle conseillé** : opus
+> **Statut phase** : A_VALIDER · **Modèle conseillé** : opus
 
 **Objectif** : métamodèle éditable, cohérence, transformation MCD → MLD → SQL, éditeurs de diagrammes. **Livrable** : module Modélisation, capable de reproduire le MLD de la plateforme.
 
@@ -666,7 +666,7 @@ _Mis à jour le 2026-11-02 15:36 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests bUnit : l'aperçu se met à jour au changement de texte ; un diagramme invalide affiche l'erreur de syntaxe sans casser la page.
 
 ### P10-T09 · Versions, comparaison, validation et exports
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P10-T07, P10-T08
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P10-T07, P10-T08
 
 **Explication** : versionner modèles et diagrammes, comparer deux versions (ajouts / suppressions / modifications), circuit de validation (architecte, chef de projet), exports PNG / SVG / PDF.
 **Test de validation** : tests : la comparaison de deux versions liste exactement les changements ; un modèle `FIGE` refuse toute modification.
