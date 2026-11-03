@@ -1,4 +1,0 @@
--- Template de démonstration du moteur de génération : {{ modele.nom }} v{{ modele.version }}.
-{{~ for m in modele.modules ~}}
-CREATE SCHEMA IF NOT EXISTS {{ m.schema }};
-{{~ end ~}}

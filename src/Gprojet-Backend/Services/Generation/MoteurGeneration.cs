@@ -10,8 +10,10 @@ namespace Gprojet.Backend.Services.Generation;
 /// Moteur de génération Scriban, pur (aucun accès base ni fichier) et déterministe : entrée = modèle chargé en entier, correspondances de types,
 /// configuration et templates résolus ; sortie = fichiers {chemin, contenu} triés par chemin, fins de ligne <c>\n</c>, sans horodatage.
 /// <list type="bullet">
-/// <item>Portées : un template ENTITE est rendu une fois par entité, MODULE une fois par module, MODELE une fois ; variables <c>modele</c>,
-/// <c>config</c>, <c>module</c> et <c>entite</c> (null hors portée), fonctions <c>pascal</c>, <c>camel</c>, <c>snake</c>, <c>kebab</c>, <c>pluriel</c>.</item>
+/// <item>Portées : un template ENTITE est rendu une fois par entité, MODULE une fois par module (ou par énumération du module :
+/// <see cref="DefinitionTemplate.ParEnumeration"/>), MODELE une fois ; variables <c>modele</c>, <c>config</c>, <c>module</c>, <c>entite</c> et
+/// <c>enumeration</c> (null hors portée), fonctions <c>pascal</c>, <c>camel</c>, <c>snake</c>, <c>kebab</c>, <c>pluriel</c>, <c>chaine_cs</c> (littéral
+/// C# échappé) et <c>commentaire</c> (texte sur une ligne, échappé pour un commentaire XML).</item>
 /// <item><c>chemin_sortie</c> est lui-même un template, rendu avec le même modèle puis contrôlé (<see cref="ControleCheminSortie"/>) ; deux sorties sur le
 /// même chemin (à la casse près) sont une erreur et aucune des deux n'est produite. Une sortie vide (blancs seuls) ne produit pas de fichier :
 /// un template choisit ainsi ses éléments (<c>{{ if entite.generer_api }}…{{ end }}</c>).</item>
@@ -52,7 +54,7 @@ internal static class MoteurGeneration
                 continue;
             }
 
-            foreach (var (element, donnees) in Elements(rendu, t.Portee))
+            foreach (var (element, donnees) in Elements(rendu, t.Portee, t.ParEnumeration))
             {
                 if (fichiers.Count >= limites.FichiersMax)
                 {
@@ -112,15 +114,17 @@ internal static class MoteurGeneration
         socle.Import("snake", new Func<string?, string>(FonctionsNommage.Snake));
         socle.Import("kebab", new Func<string?, string>(FonctionsNommage.Kebab));
         socle.Import("pluriel", new Func<string?, string>(PlurielFrancais.Pluriel));
+        socle.Import("chaine_cs", new Func<string?, string>(FonctionsTexte.ChaineCs));
+        socle.Import("commentaire", new Func<string?, string>(FonctionsTexte.Commentaire));
         ModeleRendu.Figer(socle);
         return socle;
     }
 
-    private static IEnumerable<(string? Element, ScriptObject Donnees)> Elements(ModeleRendu rendu, PorteeTemplate portee)
+    private static IEnumerable<(string? Element, ScriptObject Donnees)> Elements(ModeleRendu rendu, PorteeTemplate portee, bool parEnumeration)
     {
-        ScriptObject Donnees(ScriptObject? module, ScriptObject? entite)
+        ScriptObject Donnees(ScriptObject? module, ScriptObject? entite, ScriptObject? enumeration = null)
         {
-            var d = ModeleRendu.Objet(("modele", rendu.Modele), ("config", rendu.Config), ("module", module), ("entite", entite));
+            var d = ModeleRendu.Objet(("modele", rendu.Modele), ("config", rendu.Config), ("module", module), ("entite", entite), ("enumeration", enumeration));
             ModeleRendu.Figer(d);
             return d;
         }
@@ -128,6 +132,8 @@ internal static class MoteurGeneration
         return portee switch
         {
             PorteeTemplate.Modele => [(null, Donnees(null, null))],
+            PorteeTemplate.Module when parEnumeration => rendu.Modules.SelectMany(m => ((ScriptArray)m.Module["enumerations"]!).Cast<ScriptObject>()
+                .Select(e => ((string?)$"enumeration:{m.Module["code"]}.{e["nom_technique"]}", Donnees(m.Module, null, e)))),
             PorteeTemplate.Module => rendu.Modules.Select(m => ((string?)m.Element, Donnees(m.Module, null))),
             _ => rendu.Modules.SelectMany(m => m.Entites.Select(e => ((string?)e.Element, Donnees(m.Module, e.Entite)))),
         };

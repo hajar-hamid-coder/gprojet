@@ -60,14 +60,14 @@ public sealed class GenerationSurchargeTests(PgTestFixture pg)
         var (autre, autreConfig) = await SemerProjetAsync();
         var s = projet.ToString("N")[^8..];
         await ExecuterAsync(string.Concat(
-            // Surcharge globale d'un template embarqué (démonstration MODELE), puis surcharge du même nom par le projet.
-            Template(null, "demonstration-modele", "MODELE", "global/schemas.sql", "global"),
-            Template(config, "demonstration-modele", "MODELE", "projet/schemas.sql", "-- {{ config.branche_cible }} {{ modele.nom }}"),
+            // Surcharge globale d'un template embarqué de portée MODELE (DbContext), puis surcharge du même nom par le projet.
+            Template(null, "backend-commun-contexte", "MODELE", "global/schemas.sql", "global"),
+            Template(config, "backend-commun-contexte", "MODELE", "projet/schemas.sql", "-- {{ config.branche_cible }} {{ modele.nom }}"),
             // Template global sans homologue embarqué : ajouté ; version la plus haute retenue.
             Template(null, $"it-{s}", "ENTITE", $"it-{s}/{{{{ entite.classe }}}}.txt", "v1", version: 1),
             Template(null, $"it-{s}", "ENTITE", $"it-{s}/{{{{ entite.classe }}}}.txt", "{{ for a in entite.attributs }}{{ a.type_cs }} {{ a.type_sql }};{{ end }}", version: 2),
             // Template d'une autre configuration : ignoré.
-            Template(autreConfig, "demonstration-entite", "ENTITE", "autre/{{ entite.classe }}.cs", "autre")));
+            Template(autreConfig, "backend-entite", "ENTITE", "autre/{{ entite.classe }}.cs", "autre")));
 
         await using var db = pg.Contexte();
         var service = new GenerationService(new GenerationRepository(db));
@@ -76,16 +76,16 @@ public sealed class GenerationSurchargeTests(PgTestFixture pg)
         var resultatAutre = await service.GenererAsync(Modele(autre));
 
         resultat.Erreurs.Should().BeEmpty();
-        resultat.Fichiers.Select(f => f.Chemin).Should().Contain(["projet/schemas.sql", "demonstration/Projets/Projet.g.cs", $"it-{s}/Projet.txt", $"it-{s}/Travail.txt"])
+        resultat.Fichiers.Select(f => f.Chemin).Should().Contain(["projet/schemas.sql", "src/Demo-Backend/Entities/Projets/Projet.g.cs", $"it-{s}/Projet.txt", $"it-{s}/Travail.txt"])
             .And.NotContain(c => c.StartsWith("global/", StringComparison.Ordinal) || c.StartsWith("autre/", StringComparison.Ordinal)
-                                 || c == "demonstration/schemas.sql");
+                                 || c == "src/Demo-Backend/Repositories/DemoDbContext.g.cs");
         resultat.Fichiers.Single(f => f.Chemin == "projet/schemas.sql").Contenu.Should().Be($"-- generation/{projet.ToString("N")[^12..]} Démo");
         resultat.Fichiers.Single(f => f.Chemin == $"it-{s}/Travail.txt").Contenu.Should().Be("string varchar(100);decimal? numeric(5,2);");
         resultat.Fichiers.Single(f => f.Chemin == $"it-{s}/Projet.txt").Contenu.Should().Be("string varchar(30);string varchar(250);DateOnly? date;StatutProjet varchar(30);");
 
         resultatAutre.Erreurs.Should().BeEmpty();
         resultatAutre.Fichiers.Select(f => f.Chemin).Should().Contain(["global/schemas.sql", "autre/Projet.cs", "autre/Travail.cs"])
-            .And.NotContain(["projet/schemas.sql", "demonstration/Projets/Projet.g.cs"]);
+            .And.NotContain(["projet/schemas.sql", "src/Demo-Backend/Entities/Projets/Projet.g.cs"]);
     }
 
     [Fact]

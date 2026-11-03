@@ -17,7 +17,7 @@ public class DependancesEntreCouchesTests
     [MemberData(nameof(Regles))]
     public void Le_backend_respecte_la_regle(string regle)
     {
-        var resultat = ReglesDeCouches.Toutes[regle](AssemblyBackend, PrefixeBackend);
+        var resultat = ReglesDeCouches.Appliquer(regle, AssemblyBackend, PrefixeBackend);
 
         resultat.IsSuccessful.Should().BeTrue(
             "types en violation : {0}", string.Join(", ", resultat.FailingTypeNames ?? []));
@@ -41,7 +41,7 @@ public class DependancesEntreCouchesTests
     [InlineData("Controleurs_uniquement_dans_Web", "Services.PointDEntreeEgare", "Orchestration.ProjetsController")]
     public void La_regle_detecte_une_violation_volontaire(string regle, params string[] typesFautifs)
     {
-        var resultat = ReglesDeCouches.Toutes[regle](AssemblyTests, PrefixeViolations);
+        var resultat = ReglesDeCouches.Appliquer(regle, AssemblyTests, PrefixeViolations);
 
         resultat.IsSuccessful.Should().BeFalse();
         resultat.FailingTypeNames.Should().BeEquivalentTo(typesFautifs.Select(t => $"{PrefixeViolations}.{t}"));

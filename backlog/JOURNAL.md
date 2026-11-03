@@ -827,3 +827,13 @@
 - **2026-11-03 10:54** — Hypothèse H-192 créée pour P11-T01 (bloquante : non).
 - **2026-11-03 10:54** — NOTE P11-T01 — exécuteur OK (essai 1) : Unitaires.Generation 81/81, GenerationSurcharge 2/2, lot de garde 347/347
 - **2026-11-03 10:56** — NOTE P11-T01 — vérificateur OK (essai 1) ; filtre de suppression logique des templates confirmé (HasQueryFilter global ConfigurationEntiteAuditable) ; pad_left sur très grande valeur non testé (LimitToString)
+- **2026-11-03 10:56** — NOTE P11-T01 — commit 96addf3
+- **2026-11-03 10:56** — P11-T01 EN_COURS → A_VALIDER — preuve : dotnet test Unitaires.Generation|EntitesTests|Architecture|Documentation|ModeleEf → 172/172 (rendu exact sur 2 entités, projet→projets, travail→travaux, cheval→chevaux, journal→journaux ; 12 chemins de sortie refusés ; templates hostiles refusés : System.*, include, date.now, eval_template, boucle infinie interrompue en 200 ms) ; GenerationSurchargeTests 2/2 (projet > global > embarqué) ; lot de garde exécuteur 347/347; vérificateur OK; commit 96addf3
+- **2026-11-03 10:56** — P11-T02 NON_FAIT → EN_COURS
+- **2026-11-03 10:56** — NOTE P11-T02 — délégué à executeur-opus (essai 1)
+- **2026-11-03 14:14** — NOTE P11-T02 — exécuteur opus (essai 1) bloqué par le watchdog de flux (stalled 600 s) au moment d'écrire les templates : reprise via SendMessage sans repartir de zéro
+- **2026-11-03 14:21** — Hypothèse H-193 créée pour P11-T02 (bloquante : non).
+- **2026-11-03 14:22** — Hypothèse H-194 créée pour P11-T02 (bloquante : non).
+- **2026-11-03 14:22** — Hypothèse H-195 créée pour P11-T02 (bloquante : non).
+- **2026-11-03 14:22** — NOTE P11-T02 — exécuteur OK (essai 1, repris après blocage du flux) : EntitesTests|Architecture|Documentation|ModeleEf|Unitaires.Generation|GenerationBackendCompileTests 184/184, GenerationSurcharge 2/2
+- **2026-11-03 14:23** — NOTE P11-T02 — vérificateur OK (essai 1) ; garde NetArchTest inchangée sur le fond (plomberie Func<Types>, règle Orchestration légèrement plus stricte)

@@ -7,12 +7,13 @@ namespace Gprojet.Backend.Tests.Architecture;
 
 /// <summary>
 /// Règles de dépendance entre couches (dossiers / espaces de noms de Gprojet-Backend).
-/// Chaque règle est paramétrée par l'assembly et le préfixe d'espace de noms racine, pour être
-/// rejouée à la fois sur le backend (doit réussir) et sur les violations simulées du projet de test (doit échouer).
+/// Chaque règle est paramétrée par les types à analyser (fabrique : une lecture Cecil fraîche par règle) et le préfixe d'espace de noms racine,
+/// pour être rejouée sur le backend (doit réussir), sur les violations simulées du projet de test (doit échouer) et sur un backend généré
+/// par P11 (<c>Types.FromFile</c>, sans charger l'assembly).
 /// </summary>
 public static class ReglesDeCouches
 {
-    public delegate TestResult Regle(Assembly assembly, string prefixe);
+    public delegate TestResult Regle(Func<Types> types, string prefixe);
 
     public static readonly IReadOnlyDictionary<string, Regle> Toutes = new Dictionary<string, Regle>
     {
@@ -27,39 +28,41 @@ public static class ReglesDeCouches
         ["Infrastructure_ne_depend_pas_de_Services_ni_Orchestration"] = (a, p) => NeDependPas(a, p, "Infrastructure", Ns(p, "Services"), Ns(p, "Orchestration")),
         ["Entities_ne_depend_que_de_Common"] = (a, p) => NeDependPas(a, p, "Entities",
             [.. new[] { "Web", "Orchestration", "Services", "Repositories", "Mapping", "Contracts", "Infrastructure" }.Select(c => Ns(p, c))]),
-        ["Contracts_ne_depend_que_de_la_BCL_et_FluentValidation"] = (a, p) => Types.InAssembly(a)
+        ["Contracts_ne_depend_que_de_la_BCL_et_FluentValidation"] = (a, p) => a()
             .That().ResideInNamespaceMatching(Couche(p, "Contracts"))
             .Should().OnlyHaveDependenciesOn("System", "FluentValidation", Ns(p, "Contracts"))
             .GetResult(),
-        ["Dto_uniquement_dans_Contracts"] = (a, p) => Types.InAssembly(a)
+        ["Dto_uniquement_dans_Contracts"] = (a, p) => a()
             .That().ResideInNamespaceMatching(Racine(p)).And().HaveNameEndingWith("Dto")
             .Should().ResideInNamespaceMatching(Couche(p, "Contracts"))
             .GetResult(),
-        ["Controleurs_uniquement_dans_Web"] = (a, p) => Types.InAssembly(a)
+        ["Controleurs_uniquement_dans_Web"] = (a, p) => a()
             .That().ResideInNamespaceMatching(Racine(p)).And().Inherit(typeof(ControllerBase))
             .Or().ResideInNamespaceMatching(Racine(p)).And().HaveNameEndingWith("Controller")
             .Should().ResideInNamespaceMatching(Couche(p, "Web"))
             .GetResult(),
     };
 
-    private static TestResult NeDependPas(Assembly a, string p, string couche, params string[] interdits) =>
-        Types.InAssembly(a)
+    /// <summary>Règles appliquées à une assembly chargée.</summary>
+    public static TestResult Appliquer(string regle, Assembly assembly, string prefixe) => Toutes[regle](() => Types.InAssembly(assembly), prefixe);
+
+    private static TestResult NeDependPas(Func<Types> a, string p, string couche, params string[] interdits) =>
+        a()
             .That().ResideInNamespaceMatching(Couche(p, couche))
             .ShouldNot().HaveDependencyOnAny(interdits)
             .GetResult();
 
     // NetArchTest ne distingue pas interface / classe dans les dépendances : on interdit nommément chaque type
     // concret (classe, struct, record, DbContext…) de Repositories ; les interfaces restent autorisées.
-    private static TestResult OrchestrationSansImplementationDeRepository(Assembly a, string p)
+    private static TestResult OrchestrationSansImplementationDeRepository(Func<Types> a, string p)
     {
-        var implementations = a.GetTypes()
-            .Where(t => !t.IsNested && !t.IsInterface && !t.IsEnum && t.Namespace is { } ns
-                        && Regex.IsMatch(ns, Couche(p, "Repositories")))
-            .Select(t => t.FullName!)
+        // Noms des types concrets non imbriqués de Repositories, lus sans charger l'assembly : ceux qu'une règle impossible rejette.
+        var implementations = (a().That().ResideInNamespaceMatching(Couche(p, "Repositories")).And().AreNotInterfaces().And().AreNotNested()
+                .ShouldNot().ResideInNamespaceMatching(Couche(p, "Repositories")).GetResult().FailingTypeNames ?? [])
             .DefaultIfEmpty("<aucune implementation>") // nom impossible : la règle reste valide sur une couche vide
             .ToArray();
 
-        return Types.InAssembly(a)
+        return a()
             .That().ResideInNamespaceMatching(Couche(p, "Orchestration"))
             .ShouldNot().HaveDependencyOnAny(implementations)
             .GetResult();

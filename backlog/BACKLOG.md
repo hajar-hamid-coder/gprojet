@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-03 10:29 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-03 10:56 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ _Mis à jour le 2026-11-03 10:29 par scripts/backlog.py — ne pas modifier à l
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
 | P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
-| P11 | Générateur de code | 🔄 EN_COURS | opus | 0/7 |
+| P11 | Générateur de code | 🔄 EN_COURS | opus | 1/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -679,13 +679,13 @@ _Mis à jour le 2026-11-03 10:29 par scripts/backlog.py — ne pas modifier à l
 **Objectif** : produire depuis le modèle un projet .NET/Blazor complet qui compile, conforme à l'architecture GP. **Livrable** : générateur Scriban + régénération incrémentale + dogfooding.
 
 ### P11-T01 · Moteur de génération Scriban
-> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : modèle de rendu (modules, entités, attributs typés C# / SQL, navigations, DTO, options), fonctions d'aide (PascalCase, camelCase, snake_case, pluriel français), portées ENTITE / MODULE / MODELE, résolution de `chemin_sortie`, templates par défaut embarqués et surchargeables en base.
 **Test de validation** : tests unitaires : rendu d'un template de test sur un modèle à 2 entités → sortie attendue exacte ; pluriels (« projet » → « projets », « travail » → « travaux » par table d'exceptions).
 
 ### P11-T02 · Templates backend
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P11-T01
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P11-T01
 
 **Explication** : templates Entité, configuration EF, DTO (lecture, création, modification, liste), validateurs, mapper Mapperly, repository, service, orchestrateur, contrôleur — en `*.g.cs` et classes `partial`, respectant les couches GP.
 **Test de validation** : génération pour un modèle d'exemple (3 entités, 1 N:N, 1 énumération) puis `dotnet build` du résultat → 0 erreur, 0 avertissement ; les tests d'architecture GP appliqués au projet généré passent.

@@ -327,25 +327,6 @@ public sealed class MoteurGenerationTests
     }
 
     [Fact]
-    public void Templates_embarques_de_demonstration_se_chargent_et_se_rendent()
-    {
-        TemplatesEmbarques.Tous.Select(t => (t.Nom, t.Portee, t.Origine)).Should().Equal(
-            ("demonstration-entite", PorteeTemplate.Entite, OrigineTemplate.Embarque),
-            ("demonstration-module", PorteeTemplate.Module, OrigineTemplate.Embarque),
-            ("demonstration-modele", PorteeTemplate.Modele, OrigineTemplate.Embarque));
-
-        var resultat = MoteurGeneration.Generer(ModeleDeuxEntites(), Types, null, TemplatesEmbarques.Tous);
-
-        resultat.Erreurs.Should().BeEmpty();
-        resultat.Fichiers.Select(f => f.Chemin).Should().Equal(
-            "demonstration/Projets/ModuleProjets.g.cs", "demonstration/Projets/Projet.g.cs", "demonstration/Projets/Travail.g.cs", "demonstration/schemas.sql");
-        resultat.Fichiers.Single(f => f.Chemin.EndsWith("Travail.g.cs", StringComparison.Ordinal)).Contenu.Should().Contain("public Projet? Projet { get; set; }")
-            .And.Contain("public decimal? Charge { get; set; }");
-        resultat.Fichiers.Single(f => f.Chemin.EndsWith("Projet.g.cs", StringComparison.Ordinal)).Contenu.Should().Contain("public ICollection<Travail> Travaux { get; set; }");
-        resultat.Fichiers.Single(f => f.Chemin.EndsWith("schemas.sql", StringComparison.Ordinal)).Contenu.Should().Contain("CREATE SCHEMA IF NOT EXISTS projet;");
-    }
-
-    [Fact]
     public void Resolution_projet_puis_global_puis_embarque_par_nom()
     {
         var config = Guid.CreateVersion7();
@@ -369,5 +350,26 @@ public sealed class MoteurGenerationTests
             ("c", "embarque-c", OrigineTemplate.Embarque),
             ("d", "global-d", OrigineTemplate.Global));
         resolus[0].Portee.Should().Be(PorteeTemplate.Module);
+    }
+
+    [Fact]
+    public void Template_par_enumeration_est_rendu_une_fois_par_enumeration_et_le_reste_apres_surcharge()
+    {
+        var embarque = Template("{{ enumeration.classe }}:{{ for v in enumeration.valeurs }}{{ v.membre }}={{ v.code }};{{ end }}", PorteeTemplate.Module,
+            "{{ module.namespace }}/{{ enumeration.classe }}.txt", "enum") with { ParEnumeration = true };
+        var surcharge = new TemplateGeneration
+        {
+            Id = Guid.CreateVersion7(), Nom = "enum", Couche = CoucheTemplate.Dto, Portee = PorteeTemplate.Module, CheminSortie = "s/{{ enumeration.classe }}.txt",
+            Contenu = "surcharge {{ enumeration.nom_technique }}",
+        };
+
+        var resultat = Generer(ModeleDeuxEntites(), null, embarque, Template("{{ enumeration == null }}", PorteeTemplate.Module, "m.txt", "module"));
+        var resolus = ResolutionTemplates.Resoudre([embarque], [surcharge], null);
+
+        resultat.Erreurs.Should().BeEmpty();
+        resultat.Fichiers.Select(f => $"{f.Chemin}={f.Contenu}").Should().Equal("Projets/StatutProjet.txt=StatutProjet:Ouvert=OUVERT;Clos=CLOS;", "m.txt=true");
+        resolus.Single().ParEnumeration.Should().BeTrue();
+        MoteurGeneration.Generer(ModeleDeuxEntites(), Types, null, resolus).Fichiers.Select(f => $"{f.Chemin}={f.Contenu}")
+            .Should().Equal("s/StatutProjet.txt=surcharge statut_projet");
     }
 }

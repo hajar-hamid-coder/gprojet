@@ -1348,3 +1348,24 @@
 **Hypothèse retenue par défaut** : multiplicité lue sur la patte de l'entité source (MERISE), nom et navigabilité sur la patte visée (rôle = nom de FK, R2), nom par défaut au pluriel du dernier mot pour une collection (travail → Travaux) ; module sans nom_technique : expose code, nom, schema et namespace ; méthodes et index absents du modèle de rendu (à ajouter en T02 si besoin) ; table d'exceptions des pluriels dans PlurielFrancais.Exceptions ; sortie vide = pas de fichier ; les 3 templates demonstration-* devront être retirés du catalogue embarqué en T02
 **Impact si l'hypothèse est fausse** : modifier ModeleRendu.Navigations ; les démos seraient produites dans les vraies générations
 **Réponse utilisateur** : _en attente_
+
+### H-193 · P11-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 14:21
+**Question** : Socle, autorisation et périmètre des applications générées ?
+**Hypothèse retenue par défaut** : tout le code C# dont dépendent les couches générées vient de templates backend-commun-* (exceptions, IUtilisateurCourant, IUnitOfWork/UnitOfWork avec audit, suppression logique et xmin→409, 23505→409, 23503→400, DbContext partial, GestionnaireExceptions ProblemDetails) ; csproj, Program.cs et enregistrement DI = P11-T03 (le test fournit un csproj minimal) ; [Authorize] au niveau de la classe sans ltree ni périmètre (application sans notion de projet), droits plus fins par [Authorize(Policy)] sur la classe partial dans un fichier manuel, jamais d'endpoint anonyme
+**Impact si l'hypothèse est fausse** : template de périmètre dédié si nécessaire ; T03 reprend les types communs
+**Réponse utilisateur** : _en attente_
+
+### H-194 · P11-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 14:21
+**Question** : Énumérations, héritage, N:N, UNIQUE, portée des couches ?
+**Hypothèse retenue par défaut** : deux enums de même nom (Entities et Contracts, mappés par nom par Mapperly), stockage TEXTE par ValueConverter généré, ENTIER par HasConversion<int>, portée supplémentaire ParEnumeration réservée aux templates embarqués (le schéma n'a que 3 portées) ; repository/service/orchestrateur/contrôleur seulement pour une racine d'agrégat concrète (contrôleur si generer_api), pas de DTO de création/modification pour une entité abstraite, entités VALEUR/INTERFACE sans rien ; exclus : méthodes du modèle, attributs calculés, associations n-aires ou porteuses (type AUTRE) ; héritage TPH/TPT/TPC géré par les templates mais non compilé par le test ; N:N via UsingEntity<Dictionary<string,object>> sur les colonnes du MLD, retrait = suppression physique de la ligne de jointure, liens par liste d'identifiants (400 si inconnu) ; UNIQUE en index uniques ux_ sans filtre NOT est_supprime (fidèle au MLD : une suppression logique bloque la réutilisation de la valeur) ; liste paginée page/taille (200 max) triée par Id sans total
+**Impact si l'hypothèse est fausse** : T03/T07 : tester un modèle avec héritage, arbitrer les uniques avec suppression logique, ajouter méthodes et associations porteuses
+**Réponse utilisateur** : _en attente_
+
+### H-195 · P11-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 14:22
+**Question** : Garde d'architecture appliquée à la DLL générée ?
+**Hypothèse retenue par défaut** : ReglesDeCouches et DependancesEntreCouchesTests changent de signature (Func<Types> au lieu de Assembly, règle Orchestration lue par Cecil sans charger l'assembly) pour appliquer les 13 règles à la DLL générée via Types.FromFile ; contenu des règles inchangé sauf que la règle Orchestration compte désormais aussi les enums de Repositories parmi les types interdits (légèrement plus stricte) ; les analyseurs CA ne s'appliquent pas aux .g.cs (Roslyn) : le zéro avertissement porte sur le compilateur, Mapperly et NuGet
+**Impact si l'hypothèse est fausse** : à relire : la garde NetArchTest ne doit jamais être affaiblie
+**Réponse utilisateur** : _en attente_
