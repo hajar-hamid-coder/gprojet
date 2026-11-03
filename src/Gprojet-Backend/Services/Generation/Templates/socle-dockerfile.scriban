@@ -1,4 +1,4 @@
-# Image de l'application : publie {{ modele.projet_backend }} (le front Blazor WebAssembly, s'il est généré, est servi par le backend).
+# Image de l'application : publie {{ modele.projet_backend }} (le front Blazor WebAssembly est publié avec lui et servi par le backend : une seule image).
 # Généré une fois : ce fichier appartient à l'équipe.
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src

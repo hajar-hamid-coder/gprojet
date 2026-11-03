@@ -1,0 +1,13 @@
+using {{ modele.namespace_front }};
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+
+// Hôte du front « {{ modele.nom | commentaire }} ». Généré une fois : ce fichier appartient à l'équipe (les enregistrements des clients et des services
+// sont régénérés dans DependancesFront.g.cs). Même origine que le backend : adresses relatives, ni proxy ni CORS.
+var builder = WebAssemblyHostBuilder.CreateDefault(args);
+builder.RootComponents.Add<App>("#app");
+builder.RootComponents.Add<HeadOutlet>("head::after");
+
+builder.Services.Add{{ modele.prefixe }}Front(new Uri(builder.HostEnvironment.BaseAddress));
+
+await builder.Build().RunAsync();

@@ -23,16 +23,23 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages(); // 401, 403 et 404 sans corps : ProblemDetails
+app.UseBlazorFrameworkFiles();
+app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Toute l'API exige un utilisateur authentifié ; seuls /health (et /openapi en développement) sont anonymes.
+// Toute l'API exige un utilisateur authentifié ; seuls /health (et /openapi en développement) sont anonymes, ainsi que le front statique.
 app.MapControllers().RequireAuthorization();
 app.MapHealthChecks("/health");
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+// Le front prend tout sauf l'API et les points techniques : une route inconnue de ceux-ci reste un 404 ; « nonfile » laisse les fichiers
+// statiques (css, _framework) à UseStaticFiles.
+app.MapFallbackToFile("/", "index.html");
+app.MapFallbackToFile("{**chemin:nonfile:regex(^(?!api(/|$)|health|openapi).*$)}", "index.html");
 
 app.Run();
 

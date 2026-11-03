@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ modele.nom | commentaire }}</title>
+    <base href="/" />
+    <!-- Charte HCP puis compléments : feuilles auto-hébergées, aucune ressource chargée depuis Internet. -->
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/app.front.css" />
+</head>
+<body>
+    <!-- Affiché avant le démarrage de Blazor : texte statique (IStringLocalizer n'est pas encore disponible). -->
+    <div id="app">
+        <div class="etat-chargement" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Chargement…</span>
+        </div>
+    </div>
+    <div id="blazor-error-ui">
+        Une erreur inattendue est survenue. <a href="" class="reload">Recharger la page</a>.
+        <a class="dismiss" role="button" aria-label="Fermer le message">×</a>
+    </div>
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+</html>

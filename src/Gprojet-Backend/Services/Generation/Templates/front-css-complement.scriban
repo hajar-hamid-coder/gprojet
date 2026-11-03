@@ -1,0 +1,201 @@
+/* Compléments de la charte HCP pour les pages générées. Généré une fois : ce fichier appartient à l'équipe.
+   Construit uniquement avec les variables et les durées de la charte (0.15s survols, 0.25s apparitions, 0.6s indicateur de chargement),
+   neutralisées sous prefers-reduced-motion. Variante de texte du rouge de danger : contraste >= 4,5:1 sur fond blanc (WCAG 2.2 AA). */
+:root {
+    --danger-text: #B91C1C;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 300;
+    padding: 8px 12px;
+    background: var(--bg);
+    color: var(--accent);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+}
+
+.skip-link:focus {
+    left: 8px;
+    top: 8px;
+}
+
+.page-header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.content-area {
+    overflow: auto;
+}
+
+/* ── Tableau : nombre de colonnes variable (--colonnes, posé par la page) + colonne d'actions ── */
+.table-generee .explorer-header,
+.table-generee .explorer-row {
+    grid-template-columns: repeat(var(--colonnes, 1), minmax(0, 1fr)) 120px;
+    gap: 8px;
+}
+
+.table-generee .explorer-row {
+    cursor: default;
+}
+
+.table-generee a:not(.toolbar-btn) {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.table-generee a:not(.toolbar-btn):hover {
+    text-decoration: underline;
+}
+
+.toolbar-btn {
+    text-decoration: none;
+}
+
+/* ── États ── */
+.etat-chargement {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 0;
+    color: var(--text-secondary);
+}
+
+.etat-chargement .spinner {
+    border-color: var(--border-strong);
+    border-top-color: var(--accent);
+}
+
+.alerte-erreur {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--danger);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--danger-text);
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.alerte-erreur ul {
+    margin: 4px 0 0 18px;
+}
+
+.alerte-erreur:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+}
+
+.toolbar-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ── Formulaires et détail ── */
+.formulaire-genere {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 640px;
+}
+
+.formulaire-genere textarea.form-input {
+    height: auto;
+    padding: 8px 12px;
+    resize: vertical;
+}
+
+.formulaire-genere select.form-input[multiple] {
+    height: auto;
+}
+
+.formulaire-genere fieldset {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.formulaire-genere legend {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 0 4px;
+}
+
+.form-erreur {
+    font-size: 12.5px;
+    color: var(--danger-text);
+}
+
+.form-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.detail-genere {
+    display: grid;
+    grid-template-columns: minmax(120px, 220px) 1fr;
+    gap: 8px 16px;
+    max-width: 720px;
+}
+
+.detail-genere dt {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.detail-genere dd {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.confirmation-suppression {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: var(--danger-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

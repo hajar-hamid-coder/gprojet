@@ -847,3 +847,11 @@
 - **2026-11-03 14:48** — Hypothèse H-199 créée pour P11-T03 (bloquante : non).
 - **2026-11-03 14:48** — NOTE P11-T03 — exécuteur OK (essai 1) : lot 396/396 (GenerationApplicationTests 1/1 : build du projet généré, 13 règles, SQL sur base jetable, /health 200, liste 200, POST 201, Production sans OIDC refuse de démarrer)
 - **2026-11-03 14:50** — NOTE P11-T03 — vérificateur OK (essai 1) ; port postgres du compose généré lié à 127.0.0.1 par l'orchestrateur (rejoué 186/186)
+- **2026-11-03 14:50** — NOTE P11-T03 — commit a705934
+- **2026-11-03 14:50** — P11-T03 EN_COURS → A_VALIDER — preuve : dotnet test TemplatesSocle|Unitaires.Generation|EntitesTests|Architecture → 186/186 ; GenerationApplicationTests|GenerationBackendCompileTests|GenerationSurchargeTests → 4/4 (application générée : dotnet build -warnaserror de la .slnx, 13 règles d'architecture, SQL appliqué sur base jetable gp_gen_*, /health 200, GET liste 200, POST 201 puis GET 200, POST invalide 400, Production sans OIDC refuse de démarrer) ; lot exécuteur 396/396; vérificateur OK; commit a705934
+- **2026-11-03 14:50** — P11-T04 NON_FAIT → EN_COURS
+- **2026-11-03 14:50** — NOTE P11-T04 — délégué à executeur-sonnet (essai 1)
+- **2026-11-03 15:12** — Hypothèse H-200 créée pour P11-T04 (bloquante : non).
+- **2026-11-03 15:12** — Hypothèse H-201 créée pour P11-T04 (bloquante : non).
+- **2026-11-03 15:12** — NOTE P11-T04 — exécuteur OK (essai 1) : GenerationApplicationTests 1/1 (front généré compilé -warnaserror, Ecole-Front.Tests 12/12), lot 209/209, TemplatesFrontTests 13
+- **2026-11-03 15:14** — NOTE P11-T04 — vérificateur OK (essai 1) ; écart 205/209 expliqué : 205 unitaires + 4 d'intégration rejoués séparément

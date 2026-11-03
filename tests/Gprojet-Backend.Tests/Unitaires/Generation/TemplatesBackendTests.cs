@@ -25,7 +25,8 @@ public sealed partial class TemplatesBackendTests
     public void Catalogue_backend_complet_sans_template_de_demonstration()
     {
         Backend.Should().HaveCount(29).And.OnlyContain(t => t.Origine == OrigineTemplate.Embarque && !t.GenereUneSeuleFois);
-        TemplatesEmbarques.Tous.Should().OnlyContain(t => t.Nom.StartsWith("backend-", StringComparison.Ordinal) || t.Nom.StartsWith("socle-", StringComparison.Ordinal));
+        TemplatesEmbarques.Tous.Should().OnlyContain(t => t.Nom.StartsWith("backend-", StringComparison.Ordinal) || t.Nom.StartsWith("socle-", StringComparison.Ordinal)
+            || t.Nom.StartsWith("front-", StringComparison.Ordinal));
         TemplatesEmbarques.Tous.Where(t => t.ParEnumeration).Select(t => t.Nom)
             .Should().Equal("backend-conversion-enumeration", "backend-dto-enumeration", "backend-entite-enumeration");
     }

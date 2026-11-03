@@ -1,0 +1,10 @@
+@* Imports communs. Généré une fois : ce fichier appartient à l'équipe. *@
+@using System.Net.Http
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Routing
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.Extensions.Localization
+@using {{ modele.namespace_front }}
+@using {{ modele.namespace_front }}.Components
+@using {{ modele.namespace_front }}.Resources
+@inject IStringLocalizer<Textes> T

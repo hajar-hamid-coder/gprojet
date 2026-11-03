@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Généré par GestionProjet : ne pas modifier. Textes de l'interface (français, culture par défaut) ; clés issues des libellés du modèle. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App.Titre" xml:space="preserve"><value>{{ modele.nom | commentaire }}</value></data>
+  <data name="Commun.Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Commun.Actualiser" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="Commun.Annuler" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Commun.AucunResultat" xml:space="preserve"><value>Aucun élément</value></data>
+  <data name="Commun.AucunResultatDesc" xml:space="preserve"><value>Rien à afficher pour le moment.</value></data>
+  <data name="Commun.Chargement" xml:space="preserve"><value>Chargement…</value></data>
+  <data name="Commun.Choisir" xml:space="preserve"><value>Choisir…</value></data>
+  <data name="Commun.Confirmer" xml:space="preserve"><value>Confirmer</value></data>
+  <data name="Commun.ConfirmerSuppression" xml:space="preserve"><value>Supprimer définitivement cet élément ?</value></data>
+  <data name="Commun.Conflit" xml:space="preserve"><value>Cet élément a été modifié entre-temps : rechargez-le puis recommencez.</value></data>
+  <data name="Commun.Creer" xml:space="preserve"><value>Créer</value></data>
+  <data name="Commun.ErreurChargement" xml:space="preserve"><value>Les données n'ont pas pu être chargées.</value></data>
+  <data name="Commun.ErreurEnregistrement" xml:space="preserve"><value>L'enregistrement a échoué.</value></data>
+  <data name="Commun.ErreurSuppression" xml:space="preserve"><value>La suppression a échoué.</value></data>
+  <data name="Commun.ErreursSaisie" xml:space="preserve"><value>Le formulaire contient des erreurs à corriger :</value></data>
+  <data name="Commun.Evitement" xml:space="preserve"><value>Aller au contenu</value></data>
+  <data name="Commun.Enregistrer" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Commun.Introuvable" xml:space="preserve"><value>Élément introuvable.</value></data>
+  <data name="Commun.JsonInvalide" xml:space="preserve"><value>Le contenu n'est pas un JSON valide.</value></data>
+  <data name="Commun.Modifier" xml:space="preserve"><value>Modifier</value></data>
+  <data name="Commun.Navigation" xml:space="preserve"><value>Navigation principale</value></data>
+  <data name="Commun.Non" xml:space="preserve"><value>Non</value></data>
+  <data name="Commun.Nouveau" xml:space="preserve"><value>Nouveau</value></data>
+  <data name="Commun.Obligatoire" xml:space="preserve"><value>(obligatoire)</value></data>
+  <data name="Commun.Oui" xml:space="preserve"><value>Oui</value></data>
+  <data name="Commun.Page" xml:space="preserve"><value>Page</value></data>
+  <data name="Commun.PageIntrouvable" xml:space="preserve"><value>Cette page n'existe pas.</value></data>
+  <data name="Commun.Pagination" xml:space="preserve"><value>Pagination</value></data>
+  <data name="Commun.Precedent" xml:space="preserve"><value>Précédent</value></data>
+  <data name="Commun.Reessayer" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="Commun.Retour" xml:space="preserve"><value>Retour à la liste</value></data>
+  <data name="Commun.Suivant" xml:space="preserve"><value>Suivant</value></data>
+  <data name="Commun.Supprimer" xml:space="preserve"><value>Supprimer</value></data>
+{{~ for m in modele.modules ~}}
+  <data name="Module.{{ m.code }}" xml:space="preserve"><value>{{ m.nom | commentaire }}</value></data>
+{{~ end ~}}
+{{~ for en in modele.enumerations ~}}
+{{~ for v in en.valeurs ~}}
+  <data name="Enum.{{ en.classe }}.{{ v.membre }}" xml:space="preserve"><value>{{ v.libelle | commentaire }}</value></data>
+{{~ end ~}}
+{{~ end ~}}
+{{~ for e in modele.entites ~}}
+{{~ if e.table && !e.est_abstraite ~}}
+{{~ cle = e.module.namespace + "." + e.classe ~}}
+  <data name="{{ cle }}.Libelle" xml:space="preserve"><value>{{ e.libelle | commentaire }}</value></data>
+  <data name="{{ cle }}.Pluriel" xml:space="preserve"><value>{{ e.nom_pluriel | commentaire }}</value></data>
+{{~ for a in e.attributs_lignee ~}}
+{{~ if a.colonne && !a.est_cle ~}}
+  <data name="{{ cle }}.Attr.{{ a.propriete }}" xml:space="preserve"><value>{{ a.libelle | commentaire }}</value></data>
+{{~ end ~}}
+{{~ end ~}}
+{{~ for n in e.navigations_lignee ~}}
+{{~ if n.type == "REFERENCE" || (n.type == "N_N" && n.est_navigable) ~}}
+{{~
+  cible = null
+  for c in modele.entites
+    if c.classe == n.cible
+      cible = c
+    end
+  end
+~}}
+  <data name="{{ cle }}.Nav.{{ n.nom }}" xml:space="preserve"><value>{{ if n.est_collection }}{{ cible.nom_pluriel | commentaire }}{{ else }}{{ cible.libelle | commentaire }}{{ end }}</value></data>
+{{~ end ~}}
+{{~ end ~}}
+{{~ end ~}}
+{{~ end ~}}
+</root>

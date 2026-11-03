@@ -16,6 +16,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Le backend sert le front Blazor WebAssembly (même origine, ni proxy ni CORS) : référence pour la publication, sans dépendance de code. -->
+    <ProjectReference Include="../{{ modele.projet_front }}/{{ modele.projet_front }}.csproj" ReferenceOutputAssembly="false" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" />
+  </ItemGroup>
+
+  <ItemGroup>
     <InternalsVisibleTo Include="{{ modele.projet_backend }}.Tests" />
   </ItemGroup>
 

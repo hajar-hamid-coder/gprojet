@@ -1,0 +1,12 @@
+@* Racine du routage. Généré une fois : ce fichier appartient à l'équipe. *@
+<Router AppAssembly="typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" DefaultLayout="typeof(Layouts.MainLayout)" />
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="typeof(Layouts.MainLayout)">
+            <p role="status">@T["Commun.PageIntrouvable"]</p>
+        </LayoutView>
+    </NotFound>
+</Router>

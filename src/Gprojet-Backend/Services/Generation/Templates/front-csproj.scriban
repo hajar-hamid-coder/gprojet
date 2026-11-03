@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <!-- Front Blazor WebAssembly servi par le backend (même origine). Généré une fois : ce fichier appartient à l'équipe. -->
+  <PropertyGroup>
+    <RootNamespace>{{ modele.namespace_front }}</RootNamespace>
+    <!-- Cultures complètes (dates et nombres) : sans les données ICU, WebAssembly formate en culture invariante. -->
+    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Extensions.Localization" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- DTO et validateurs partagés : fichiers liés depuis le backend, jamais copiés. -->
+    <Compile Include="../{{ modele.projet_backend }}/Contracts/**/*.cs" Link="Contracts/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

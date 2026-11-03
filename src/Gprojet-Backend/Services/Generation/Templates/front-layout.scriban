@@ -1,0 +1,22 @@
+@* Mise en page (charte HCP). Généré une fois : ce fichier appartient à l'équipe ; le menu est régénéré dans MenuNavigation.razor. *@
+@inherits LayoutComponentBase
+
+<a class="skip-link" href="#contenu">@T["Commun.Evitement"]</a>
+<div class="page" dir="@Direction">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-text">@T["App.Titre"]</span>
+        </div>
+        <MenuNavigation />
+    </aside>
+    <div class="main-area">
+        <main id="contenu" class="content-area" tabindex="-1">
+            @Body
+        </main>
+    </div>
+</div>
+
+@code {
+    /// <summary>Sens de lecture de la culture courante (RTL pour l'arabe, par exemple).</summary>
+    private static string Direction => System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+}

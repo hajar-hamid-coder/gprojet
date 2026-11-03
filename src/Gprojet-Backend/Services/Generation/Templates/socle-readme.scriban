@@ -11,6 +11,8 @@
 | `{{ modele.namespace_racine }}.slnx` | solution |
 | `{{ modele.dossier_backend }}/` | API ASP.NET Core : couches en dossiers `Web → Orchestration → Services → Repositories → Entities`, plus `Mapping` (Mapperly), `Contracts` (DTO et validateurs FluentValidation), `Infrastructure`, `Common` |
 | `tests/{{ modele.projet_backend }}.Tests/` | tests, dont les règles de dépendance entre couches (NetArchTest) |
+| `{{ modele.dossier_front }}/` | front Blazor WebAssembly servi par le backend : `Api` (clients typés), `Services`, `Models`, `Pages`, `Components`, `Layouts`, `Resources` (textes), charte HCP dans `wwwroot/css` ; DTO et validateurs partagés avec le backend par fichiers liés |
+| `tests/{{ modele.projet_front }}.Tests/` | tests bUnit des pages générées |
 | `database/01-schema.sql` | schéma PostgreSQL issu du modèle (MLD) |
 | `deploy/` | Dockerfile, docker-compose, exemple de variables |
 | `.gitlab-ci.yml` | intégration continue GitLab |
@@ -19,7 +21,7 @@ Modules : {{ for m in modele.modules }}{{ if !for.first }}, {{ end }}{{ m.nom }}
 
 ## Code généré et code manuel
 
-- Les fichiers `*.g.cs` et `database/01-schema.sql` sont **régénérés** à chaque génération : ne jamais les modifier à la main.
+- Les fichiers `*.g.cs`, les pages et composants du front (`*.razor` portant l'en-tête `auto-generated`), `Resources/Textes.resx`, `wwwroot/css/app.css` et `database/01-schema.sql` sont **régénérés** à chaque génération : ne jamais les modifier à la main.
 - Le code manuel va dans un fichier séparé qui complète la classe `partial` (par exemple `XService.cs` à côté de `XService.g.cs`) ; points d'extension : méthodes partielles `AvantEnregistrement`, `AvantSuppression`, `Completer`, `ConfigurerModelePartiel`.
 - Les autres fichiers (solution, `.csproj`, `Program.cs`, `appsettings.json`, Docker, CI, ce README) sont générés **une seule fois** puis appartiennent à l'équipe : une régénération ne les écrase jamais.
 

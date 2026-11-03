@@ -15,6 +15,13 @@ namespace Gprojet.Backend.Services.Generation;
 /// README, projet de tests d'architecture. Convention de régénération (<see cref="DefinitionTemplate.GenereUneSeuleFois"/>) : <c>*.g.cs</c> et
 /// <c>database/01-schema.sql</c> sont régénérés à chaque fois et ne se modifient jamais à la main ; tous les autres fichiers du socle sont
 /// générés une seule fois puis appartiennent à l'équipe (jamais écrasés).</para>
+/// <para>Front (P11-T04, préfixe <c>front-</c>) : projet Blazor WebAssembly <c>src/{namespace_racine}-Front</c> (servi par le backend généré, DTO et validateurs
+/// partagés par fichiers liés) et ses tests bUnit. Par racine d'agrégat concrète avec <c>generer_api</c> et <c>generer_pages</c> : client Api typé,
+/// service, modèle de formulaire, pages Liste / Détail / Édition et test de la page Liste. Convention de régénération : sont régénérés les <c>*.g.cs</c>,
+/// les composants et pages <c>*.razor</c> (en-tête <c>@* auto-generated *@</c>, code manuel dans un <c>*.razor.cs</c> partial voisin : un fichier
+/// <c>*.g.razor</c> donnerait au composant le nom <c>X_g</c>), <c>Textes.resx</c> (clés issues des libellés du modèle) et la feuille de la charte HCP ;
+/// sont générés une seule fois le <c>.csproj</c>, <c>Program.cs</c>, <c>App.razor</c>, <c>_Imports.razor</c>, <c>index.html</c>, la mise en page et la
+/// feuille complémentaire.</para>
 /// </summary>
 internal static class TemplatesEmbarques
 {
@@ -88,10 +95,47 @@ internal static class TemplatesEmbarques
         ("socle-tests-architecture", CoucheTemplate.Ci, Tests + "Architecture/ReglesDeCouchesTests.g.cs", false),
     ];
 
+    private const string Front = "{{ modele.dossier_front }}/";
+    private const string TestsFront = "tests/{{ modele.projet_front }}.Tests/";
+    private const string FrontModule = "/{{ module.namespace }}/";
+
+    /// <summary>Front : (nom, couche, portée, chemin de sortie, généré une seule fois).</summary>
+    private static readonly (string Nom, CoucheTemplate Couche, PorteeTemplate Portee, string CheminSortie, bool UneFois)[] CatalogueFront =
+    [
+        ("front-api-base", CoucheTemplate.ApiClient, PorteeTemplate.Modele, Front + "Api/ApiClientBase.g.cs", false),
+        ("front-api-client", CoucheTemplate.ApiClient, PorteeTemplate.Entite, Front + "Api" + FrontModule + "{{ entite.classe | pluriel }}ApiClient.g.cs", false),
+        ("front-api-exception", CoucheTemplate.ApiClient, PorteeTemplate.Modele, Front + "Api/ApiException.g.cs", false),
+        ("front-app", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "App.razor", true),
+        ("front-charte-css", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "wwwroot/css/app.css", false),
+        ("front-composant-alerte", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "Components/AlerteErreur.razor", false),
+        ("front-composant-pagination", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "Components/Pagination.razor", false),
+        ("front-css-complement", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "wwwroot/css/app.front.css", true),
+        ("front-csproj", CoucheTemplate.Ci, PorteeTemplate.Modele, Front + "{{ modele.projet_front }}.csproj", true),
+        ("front-dependances", CoucheTemplate.FrontService, PorteeTemplate.Modele, Front + "DependancesFront.g.cs", false),
+        ("front-formulaire-modele", CoucheTemplate.FrontModel, PorteeTemplate.Entite, Front + "Models" + FrontModule + "{{ entite.classe }}Formulaire.g.cs", false),
+        ("front-imports", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "_Imports.razor", true),
+        ("front-index", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "wwwroot/index.html", true),
+        ("front-layout", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "Layouts/MainLayout.razor", true),
+        ("front-menu", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "Layouts/MenuNavigation.razor", false),
+        ("front-option-liste", CoucheTemplate.FrontModel, PorteeTemplate.Modele, Front + "Models/OptionListe.g.cs", false),
+        ("front-page-detail", CoucheTemplate.Page, PorteeTemplate.Entite, Front + "Pages" + FrontModule + "{{ entite.classe }}Detail.razor", false),
+        ("front-page-edition", CoucheTemplate.Page, PorteeTemplate.Entite, Front + "Pages" + FrontModule + "{{ entite.classe }}Edition.razor", false),
+        ("front-page-liste", CoucheTemplate.Page, PorteeTemplate.Entite, Front + "Pages" + FrontModule + "{{ entite.classe | pluriel }}Liste.razor", false),
+        ("front-program", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "Program.cs", true),
+        ("front-service", CoucheTemplate.FrontService, PorteeTemplate.Entite, Front + "Services" + FrontModule + "{{ entite.classe }}Service.g.cs", false),
+        ("front-test-liste", CoucheTemplate.Page, PorteeTemplate.Entite, TestsFront + "Pages" + FrontModule + "{{ entite.classe | pluriel }}ListeTests.g.cs", false),
+        ("front-tests-csproj", CoucheTemplate.Ci, PorteeTemplate.Modele, TestsFront + "{{ modele.projet_front }}.Tests.csproj", true),
+        ("front-tests-support", CoucheTemplate.Page, PorteeTemplate.Modele, TestsFront + "ReponsesSimulees.g.cs", false),
+        ("front-textes-classe", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "Resources/Textes.g.cs", false),
+        ("front-textes-extensions", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "Resources/TextesExtensions.g.cs", false),
+        ("front-textes-resx", CoucheTemplate.Page, PorteeTemplate.Modele, Front + "Resources/Textes.resx", false),
+    ];
+
     public static IReadOnlyList<DefinitionTemplate> Tous { get; } =
     [
         .. Catalogue.Select(t => Charger(t.Nom, t.Couche, t.Portee, t.CheminSortie, t.ParEnumeration, uneFois: false)),
         .. CatalogueSocle.Select(t => Charger(t.Nom, t.Couche, PorteeTemplate.Modele, t.CheminSortie, parEnumeration: false, t.UneFois)),
+        .. CatalogueFront.Select(t => Charger(t.Nom, t.Couche, t.Portee, t.CheminSortie, parEnumeration: false, t.UneFois)),
     ];
 
     private static DefinitionTemplate Charger(string nom, CoucheTemplate couche, PorteeTemplate portee, string cheminSortie, bool parEnumeration, bool uneFois)

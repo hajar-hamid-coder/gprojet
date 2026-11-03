@@ -70,6 +70,13 @@ public sealed class GenerationApplicationTests(PgTestFixture pg, ITestOutputHelp
             code.Should().Be(0, "les tests d'architecture générés doivent passer :\n{0}", journal);
             journal.Should().MatchRegex(@"(?i)(ussite|passed)[^\d\n]*13\b");
 
+            // 2 bis. Front généré : ses tests bUnit (page Liste de chaque entité : tableau, état vide, erreur, pagination) passent.
+            (code, journal) = await GenerationBackendCompileTests.DotnetAsync(dossier, "test", $"tests/{Racine}-Front.Tests", "--no-build", "-c", "Release",
+                "-nologo");
+            sortie.WriteLine(journal);
+            code.Should().Be(0, "les tests bUnit générés du front doivent passer :\n{0}", journal);
+            journal.Should().MatchRegex(@"(?i)(ussite|passed)[^\d\n]*12\b");
+
             // 3. Schéma SQL généré sur une base vierge dédiée.
             await ExecuterAsync(admin, $"CREATE DATABASE {nomBase}");
             var chaine = new NpgsqlConnectionStringBuilder(admin) { Database = nomBase }.ConnectionString;
@@ -88,6 +95,15 @@ public sealed class GenerationApplicationTests(PgTestFixture pg, ITestOutputHelp
             await AttendreSanteAsync(http, api);
 
             (await http.GetAsync("/health")).StatusCode.Should().Be(HttpStatusCode.OK);
+
+            // Le backend sert le front Blazor WebAssembly (même origine) : page d'accueil, routes du front en repli, fichiers du framework ; l'API inconnue reste en 404.
+            var accueil = await http.GetAsync("/");
+            accueil.StatusCode.Should().Be(HttpStatusCode.OK);
+            (await accueil.Content.ReadAsStringAsync()).Should().Contain("blazor.webassembly.js").And.Contain("css/app.css");
+            (await http.GetAsync("/scolarite/etudiants/nouveau")).Content.Headers.ContentType!.MediaType.Should().Be("text/html");
+            (await http.GetAsync("/_framework/blazor.webassembly.js")).StatusCode.Should().Be(HttpStatusCode.OK);
+            (await http.GetAsync("/css/app.css")).StatusCode.Should().Be(HttpStatusCode.OK);
+            (await http.GetAsync("/api/inconnu")).StatusCode.Should().Be(HttpStatusCode.NotFound);
             var liste = await http.GetAsync("/api/scolarite/etudiants");
             liste.StatusCode.Should().Be(HttpStatusCode.OK);
             liste.Content.Headers.ContentType!.MediaType.Should().Be("application/json");

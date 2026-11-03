@@ -16,7 +16,9 @@ namespace Gprojet.Backend.Services.Generation;
 /// <item><c>modele</c> : nom, version, statut, namespace_racine, sgbd, description, modules, entites, enumerations, associations ; cible backend (P11-T02) :
 /// namespace_backend (<c>{namespace_racine}.Backend</c>), dossier_backend (<c>src/{namespace_racine}-Backend</c>), contexte (classe du DbContext) ;
 /// socle (P11-T03) : projet_backend (<c>{namespace_racine}-Backend</c>, nom du .csproj et de l'assembly), prefixe (PascalCase de namespace_racine :
-/// méthodes <c>Add{prefixe}…</c>), schema_sql (script DDL PostgreSQL du MLD, <see cref="GenerateurMpdPostgres"/>).</item>
+/// méthodes <c>Add{prefixe}…</c>), schema_sql (script DDL PostgreSQL du MLD, <see cref="GenerateurMpdPostgres"/>) ; front (P11-T04) : namespace_front
+/// (<c>{namespace_racine}.Front</c>, espace de noms racine), dossier_front (<c>src/{namespace_racine}-Front</c>), projet_front (<c>{namespace_racine}-Front</c>,
+/// nom du .csproj et de l'assembly ; tests : <c>{projet_front}.Tests</c>).</item>
 /// <item><c>config</c> : stack_back, stack_front, architecture, depot_gitlab_id, branche_cible (valeurs par défaut sans configuration).</item>
 /// <item><c>module</c> : code, nom, schema, namespace, ordre, entites, enumerations.</item>
 /// <item><c>enumeration</c> (portée par énumération, sinon null) : nom, nom_technique, classe, stockage, description, module, module_namespace,
@@ -75,6 +77,8 @@ internal sealed class ModeleRendu
             ("sgbd", Sql(modele.SgbdCible)), ("description", modele.Description),
             ("namespace_backend", modele.NamespaceRacine + ".Backend"), ("dossier_backend", "src/" + modele.NamespaceRacine + "-Backend"),
             ("projet_backend", modele.NamespaceRacine + "-Backend"), ("prefixe", FonctionsNommage.Pascal(modele.NamespaceRacine)),
+            ("namespace_front", modele.NamespaceRacine + ".Front"), ("dossier_front", "src/" + modele.NamespaceRacine + "-Front"),
+            ("projet_front", modele.NamespaceRacine + "-Front"),
             ("schema_sql", c.ScriptSql()),
             ("contexte", FonctionsNommage.Pascal(modele.NamespaceRacine) + "DbContext"),
             ("modules", Tableau(modules.Select(m => m.Module))),
