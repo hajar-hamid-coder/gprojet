@@ -1,0 +1,40 @@
+using {{ modele.namespace_backend }}.Infrastructure;
+using {{ modele.namespace_backend }}.Orchestration;
+using {{ modele.namespace_backend }}.Repositories;
+using {{ modele.namespace_backend }}.Services;
+using {{ modele.namespace_backend }}.Web;
+
+// Hôte de l'API « {{ modele.nom | commentaire }} ». Généré une fois : ce fichier appartient à l'équipe (les enregistrements Add{{ modele.prefixe }}…
+// sont régénérés dans les fichiers *.g.cs de chaque couche).
+// Configuration par variables d'environnement, jamais de secret dans le dépôt :
+//   ConnectionStrings__Base                       chaîne de connexion PostgreSQL (obligatoire)
+//   Authentification__Autorite / __Audience       émetteur OIDC et audience des jetons JWT (obligatoires hors mode développement)
+//   Authentification__ModeDeveloppement=true      utilisateur fictif, admis seulement si ASPNETCORE_ENVIRONMENT=Development
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services
+    .Add{{ modele.prefixe }}Infrastructure()
+    .Add{{ modele.prefixe }}Repositories(builder.Configuration)
+    .Add{{ modele.prefixe }}Services()
+    .Add{{ modele.prefixe }}Orchestration()
+    .Add{{ modele.prefixe }}Web(builder.Configuration, builder.Environment);
+
+var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseStatusCodePages(); // 401, 403 et 404 sans corps : ProblemDetails
+app.UseAuthentication();
+app.UseAuthorization();
+
+// Toute l'API exige un utilisateur authentifié ; seuls /health (et /openapi en développement) sont anonymes.
+app.MapControllers().RequireAuthorization();
+app.MapHealthChecks("/health");
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+app.Run();
+
+// Visible des tests d'intégration (WebApplicationFactory).
+public partial class Program;

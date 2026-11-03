@@ -42,7 +42,7 @@ public sealed class GenerationBackendCompileTests(ITestOutputHelper sortie)
     {
         var modele = ModeleExempleBackend.Construire(Racine);
         ControleCoherence.Controler(modele).Where(d => d.Gravite == GraviteDefaut.Erreur).Should().BeEmpty();
-        var resultat = MoteurGeneration.Generer(modele, MoteurGenerationTests.Types, null, TemplatesEmbarques.Tous);
+        var resultat = MoteurGeneration.Generer(modele, MoteurGenerationTests.Types, null, TemplatesBackendTests.Backend);
         resultat.Erreurs.Should().BeEmpty();
         resultat.Fichiers.Select(f => f.Chemin).Should().Contain(
             "src/Ecole-Backend/Web/Controllers/Scolarite/EtudiantsController.g.cs", "src/Ecole-Backend/Web/Controllers/Scolarite/CoursController.g.cs",
@@ -86,7 +86,7 @@ public sealed class GenerationBackendCompileTests(ITestOutputHelper sortie)
         }
     }
 
-    private static string RacineDepot()
+    internal static string RacineDepot()
     {
         for (var d = new DirectoryInfo(AppContext.BaseDirectory); d is not null; d = d.Parent)
         {
@@ -99,7 +99,7 @@ public sealed class GenerationBackendCompileTests(ITestOutputHelper sortie)
         throw new InvalidOperationException("Racine du dépôt (Gprojet.slnx) introuvable.");
     }
 
-    private static async Task<(int Code, string Journal)> DotnetAsync(string dossier, params string[] arguments)
+    internal static async Task<(int Code, string Journal)> DotnetAsync(string dossier, params string[] arguments)
     {
         var info = new ProcessStartInfo(Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet")
         {
@@ -128,7 +128,7 @@ public sealed class GenerationBackendCompileTests(ITestOutputHelper sortie)
     }
 
     /// <summary>Suppression du dossier temporaire ; les poignées Cecil de NetArchTest sont libérées par le ramasse-miettes.</summary>
-    private static void Supprimer(string dossier)
+    internal static void Supprimer(string dossier)
     {
         for (var essai = 0; Directory.Exists(dossier); essai++)
         {

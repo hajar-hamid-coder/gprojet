@@ -1369,3 +1369,31 @@
 **Hypothèse retenue par défaut** : ReglesDeCouches et DependancesEntreCouchesTests changent de signature (Func<Types> au lieu de Assembly, règle Orchestration lue par Cecil sans charger l'assembly) pour appliquer les 13 règles à la DLL générée via Types.FromFile ; contenu des règles inchangé sauf que la règle Orchestration compte désormais aussi les enums de Repositories parmi les types interdits (légèrement plus stricte) ; les analyseurs CA ne s'appliquent pas aux .g.cs (Roslyn) : le zéro avertissement porte sur le compilateur, Mapperly et NuGet
 **Impact si l'hypothèse est fausse** : à relire : la garde NetArchTest ne doit jamais être affaiblie
 **Réponse utilisateur** : _en attente_
+
+### H-196 · P11-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 14:47
+**Question** : Fichiers régénérés ou générés une seule fois ?
+**Hypothèse retenue par défaut** : les *.g.cs et database/01-schema.sql sont régénérés à chaque fois et jamais modifiés à la main ; tous les autres fichiers du socle (slnx, props, global.json, csproj, Program.cs, appsettings, Dockerfile, compose, .env.example, CI, README, .gitignore, .dockerignore) sont générés une fois puis appartiennent à l'équipe : indicateur GenereUneSeuleFois sur DefinitionTemplate et FichierGenere (une surcharge en base le garde, un template ajouté seulement en base vaut régénéré) que P11-T05 et P12 doivent respecter
+**Impact si l'hypothèse est fausse** : P11-T05 et P12 doivent respecter l'indicateur
+**Réponse utilisateur** : _en attente_
+
+### H-197 · P11-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 14:47
+**Question** : Base de données du projet généré ?
+**Hypothèse retenue par défaut** : script database/01-schema.sql produit par GenerateurMpdPostgres à partir du même MLD que les configurations EF, réexécutable (IF NOT EXISTS), sans migration EF ni application au démarrage ; docker-compose le monte dans /docker-entrypoint-initdb.d, ailleurs psql -f (documenté dans le README) ; une évolution du modèle sur une base existante demande un script de migration écrit à la main ; chaîne de connexion ConnectionStrings:Base
+**Impact si l'hypothèse est fausse** : migrations versionnées = P11-T05 ou plus tard
+**Réponse utilisateur** : _en attente_
+
+### H-198 · P11-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 14:48
+**Question** : Authentification de l'application générée ?
+**Hypothèse retenue par défaut** : jetons JWT d'un fournisseur OIDC (Authentification__Autorite et __Audience), sans eux l'application refuse de démarrer en Production ; mode développement (utilisateur fictif fixe) actif seulement si Authentification__ModeDeveloppement=true est posé explicitement ET environnement Development (sinon exception), absent d'appsettings.Development.json ; toute l'API exige un utilisateur authentifié, seuls /health et /openapi (en développement) sont anonymes ; ajoute le paquet Microsoft.AspNetCore.Authentication.JwtBearer 10.0.13 (aligné ASP.NET Core 10.0.13) ; à revoir si Keycloak avec BFF à cookies comme GestionProjet
+**Impact si l'hypothèse est fausse** : autre schéma d'authentification
+**Réponse utilisateur** : _en attente_
+
+### H-199 · P11-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 14:48
+**Question** : Front, image Docker, CI et classement en base ?
+**Hypothèse retenue par défaut** : P11-T03 ne génère aucun projet front (commentaire dans la .slnx réservant <Nom>-Front, T04 l'ajoutera dans socle-solution et socle-csproj-backend) ; image Docker unique, le backend servira le front comme GestionProjet ; docker-compose et .gitlab-ci.yml vérifiés seulement par leur contenu (ni Docker ni GitLab lancés) ; pas de .editorconfig généré ; méthodes Add{Prefixe}Infrastructure/Repositories/Services/Orchestration/Web avec point d'extension static partial void Completer ; test d'héritage compilé laissé ouvert pour T07
+**Impact si l'hypothèse est fausse** : modèle à une seule image à confirmer
+**Réponse utilisateur** : _en attente_

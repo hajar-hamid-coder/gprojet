@@ -14,7 +14,9 @@ namespace Gprojet.Backend.Services.Generation;
 /// (<c>ENTITE</c>, <c>DOTNET_10</c>, cardinalités <c>1</c> / <c>N</c>). Noms de tables et de colonnes : <see cref="TransformationMcdMld"/> (source unique).
 /// <list type="bullet">
 /// <item><c>modele</c> : nom, version, statut, namespace_racine, sgbd, description, modules, entites, enumerations, associations ; cible backend (P11-T02) :
-/// namespace_backend (<c>{namespace_racine}.Backend</c>), dossier_backend (<c>src/{namespace_racine}-Backend</c>), contexte (classe du DbContext).</item>
+/// namespace_backend (<c>{namespace_racine}.Backend</c>), dossier_backend (<c>src/{namespace_racine}-Backend</c>), contexte (classe du DbContext) ;
+/// socle (P11-T03) : projet_backend (<c>{namespace_racine}-Backend</c>, nom du .csproj et de l'assembly), prefixe (PascalCase de namespace_racine :
+/// méthodes <c>Add{prefixe}…</c>), schema_sql (script DDL PostgreSQL du MLD, <see cref="GenerateurMpdPostgres"/>).</item>
 /// <item><c>config</c> : stack_back, stack_front, architecture, depot_gitlab_id, branche_cible (valeurs par défaut sans configuration).</item>
 /// <item><c>module</c> : code, nom, schema, namespace, ordre, entites, enumerations.</item>
 /// <item><c>enumeration</c> (portée par énumération, sinon null) : nom, nom_technique, classe, stockage, description, module, module_namespace,
@@ -72,6 +74,8 @@ internal sealed class ModeleRendu
             ("nom", modele.Nom), ("version", modele.Version), ("statut", Sql(modele.Statut)), ("namespace_racine", modele.NamespaceRacine),
             ("sgbd", Sql(modele.SgbdCible)), ("description", modele.Description),
             ("namespace_backend", modele.NamespaceRacine + ".Backend"), ("dossier_backend", "src/" + modele.NamespaceRacine + "-Backend"),
+            ("projet_backend", modele.NamespaceRacine + "-Backend"), ("prefixe", FonctionsNommage.Pascal(modele.NamespaceRacine)),
+            ("schema_sql", c.ScriptSql()),
             ("contexte", FonctionsNommage.Pascal(modele.NamespaceRacine) + "DbContext"),
             ("modules", Tableau(modules.Select(m => m.Module))),
             ("entites", Tableau(modules.SelectMany(m => m.Entites).Select(e => e.Entite))),
@@ -193,6 +197,9 @@ internal sealed class ModeleRendu
                 return ($"module:{m.Code}", module, entites);
             }),
         ];
+
+        /// <summary>Script DDL du MLD calculé (même source que les noms des configurations EF).</summary>
+        public string ScriptSql() => GenerateurMpdPostgres.Generer(_tables);
 
         public static IEnumerable<Enumeration> EnumerationsTriees(IEnumerable<Enumeration> enumerations) =>
             enumerations.OrderBy(e => e.NomTechnique, StringComparer.Ordinal).ThenBy(e => e.Id);

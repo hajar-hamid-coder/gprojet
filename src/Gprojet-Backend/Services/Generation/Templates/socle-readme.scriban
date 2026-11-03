@@ -1,0 +1,60 @@
+# {{ modele.nom }}
+
+{{ if modele.description }}{{ modele.description }}
+
+{{ end }}Application générée par GestionProjet depuis le modèle « {{ modele.nom }} » (version {{ modele.version }}).
+
+## Structure
+
+| Chemin | Rôle |
+|---|---|
+| `{{ modele.namespace_racine }}.slnx` | solution |
+| `{{ modele.dossier_backend }}/` | API ASP.NET Core : couches en dossiers `Web → Orchestration → Services → Repositories → Entities`, plus `Mapping` (Mapperly), `Contracts` (DTO et validateurs FluentValidation), `Infrastructure`, `Common` |
+| `tests/{{ modele.projet_backend }}.Tests/` | tests, dont les règles de dépendance entre couches (NetArchTest) |
+| `database/01-schema.sql` | schéma PostgreSQL issu du modèle (MLD) |
+| `deploy/` | Dockerfile, docker-compose, exemple de variables |
+| `.gitlab-ci.yml` | intégration continue GitLab |
+
+Modules : {{ for m in modele.modules }}{{ if !for.first }}, {{ end }}{{ m.nom }} (`{{ m.namespace }}`){{ end }}.
+
+## Code généré et code manuel
+
+- Les fichiers `*.g.cs` et `database/01-schema.sql` sont **régénérés** à chaque génération : ne jamais les modifier à la main.
+- Le code manuel va dans un fichier séparé qui complète la classe `partial` (par exemple `XService.cs` à côté de `XService.g.cs`) ; points d'extension : méthodes partielles `AvantEnregistrement`, `AvantSuppression`, `Completer`, `ConfigurerModelePartiel`.
+- Les autres fichiers (solution, `.csproj`, `Program.cs`, `appsettings.json`, Docker, CI, ce README) sont générés **une seule fois** puis appartiennent à l'équipe : une régénération ne les écrase jamais.
+
+## Configuration (variables d'environnement, jamais de secret dans le dépôt)
+
+| Variable | Rôle |
+|---|---|
+| `ConnectionStrings__Base` | chaîne de connexion PostgreSQL (obligatoire) |
+| `Authentification__Autorite` | émetteur OIDC des jetons JWT (obligatoire hors mode développement) |
+| `Authentification__Audience` | audience attendue des jetons (obligatoire hors mode développement) |
+| `Authentification__ModeDeveloppement` | `true` : utilisateur fictif, admis **seulement** si `ASPNETCORE_ENVIRONMENT=Development` |
+
+Toute l'API exige un utilisateur authentifié ; seul `/health` est anonyme (et `/openapi` en développement). Sans configuration d'authentification, l'application refuse de démarrer.
+
+## Base de données
+
+Le schéma est le script `database/01-schema.sql` (PostgreSQL 18, réexécutable : `IF NOT EXISTS`). Avec docker-compose, PostgreSQL l'applique au premier démarrage du volume ; ailleurs :
+
+```bash
+psql "<connexion>" -v ON_ERROR_STOP=1 -f database/01-schema.sql
+```
+
+Le script crée les tables manquantes mais ne modifie pas une table existante : une évolution du modèle sur une base en service se fait par un script de migration écrit par l'équipe.
+
+## Démarrer
+
+```bash
+dotnet build {{ modele.namespace_racine }}.slnx
+dotnet test {{ modele.namespace_racine }}.slnx
+
+# API en développement (base locale déjà créée avec database/01-schema.sql)
+export ConnectionStrings__Base="Host=localhost;Port=5432;Database=<base>;Username=<utilisateur>;Password=${PGPASSWORD}"  # mot de passe lu dans une variable, jamais écrit en clair
+export ASPNETCORE_ENVIRONMENT=Development Authentification__ModeDeveloppement=true
+dotnet run --project {{ modele.dossier_backend }}
+
+# Conteneurs : renseigner deploy/.env (voir deploy/.env.example)
+docker compose -f deploy/docker-compose.yml up -d --wait
+```

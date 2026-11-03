@@ -9,7 +9,12 @@ namespace Gprojet.Backend.Services.Generation;
 /// fichier <c>*.g.cs</c>, classe / record / interface <c>partial</c> (le code manuel vit dans un fichier séparé de la même classe), en-tête
 /// <c>&lt;auto-generated&gt;</c> stable. Les entités sans table (VALEUR, INTERFACE) ne produisent rien ; repository, service, orchestrateur
 /// (et contrôleur si <c>generer_api</c>) seulement pour une racine d'agrégat concrète. Les types communs référencés par les couches (exceptions,
-/// unité de travail, DbContext, gestion des erreurs) sont générés ici ; projet, hébergement et enregistrement des services : P11-T03.</para>
+/// unité de travail, DbContext, gestion des erreurs) sont générés ici.</para>
+/// <para>Socle (P11-T03, portée MODELE, préfixe <c>socle-</c>) : solution, Directory.*.props, global.json, .csproj, Program.cs, appsettings,
+/// enregistrement des services par couche et authentification (<c>*.g.cs</c>), script SQL du MLD, Dockerfile, docker-compose, .gitlab-ci.yml,
+/// README, projet de tests d'architecture. Convention de régénération (<see cref="DefinitionTemplate.GenereUneSeuleFois"/>) : <c>*.g.cs</c> et
+/// <c>database/01-schema.sql</c> sont régénérés à chaque fois et ne se modifient jamais à la main ; tous les autres fichiers du socle sont
+/// générés une seule fois puis appartiennent à l'équipe (jamais écrasés).</para>
 /// </summary>
 internal static class TemplatesEmbarques
 {
@@ -53,14 +58,48 @@ internal static class TemplatesEmbarques
             Back + "Contracts/{{ module.namespace }}/{{ entite.dto.modification }}Validator.g.cs", false),
     ];
 
-    public static IReadOnlyList<DefinitionTemplate> Tous { get; } = [.. Catalogue.Select(Charger)];
+    private const string Tests = "tests/{{ modele.projet_backend }}.Tests/";
 
-    private static DefinitionTemplate Charger((string Nom, CoucheTemplate Couche, PorteeTemplate Portee, string CheminSortie, bool ParEnumeration) t)
+    /// <summary>Socle : (nom, couche, chemin de sortie, généré une seule fois).</summary>
+    private static readonly (string Nom, CoucheTemplate Couche, string CheminSortie, bool UneFois)[] CatalogueSocle =
+    [
+        ("socle-appsettings", CoucheTemplate.Controller, Back + "appsettings.json", true),
+        ("socle-authentification-developpement", CoucheTemplate.Controller, Back + "Web/Auth/AuthentificationDeveloppement.g.cs", false),
+        ("socle-csproj-backend", CoucheTemplate.Ci, Back + "{{ modele.projet_backend }}.csproj", true),
+        ("socle-csproj-tests", CoucheTemplate.Ci, Tests + "{{ modele.projet_backend }}.Tests.csproj", true),
+        ("socle-dependances-infrastructure", CoucheTemplate.Controller, Back + "Infrastructure/DependancesInfrastructure.g.cs", false),
+        ("socle-dependances-orchestration", CoucheTemplate.Orchestration, Back + "Orchestration/DependancesOrchestration.g.cs", false),
+        ("socle-dependances-repositories", CoucheTemplate.Repository, Back + "Repositories/DependancesRepositories.g.cs", false),
+        ("socle-dependances-services", CoucheTemplate.Service, Back + "Services/DependancesServices.g.cs", false),
+        ("socle-dependances-web", CoucheTemplate.Controller, Back + "Web/DependancesWeb.g.cs", false),
+        ("socle-directory-build-props", CoucheTemplate.Ci, "Directory.Build.props", true),
+        ("socle-directory-packages-props", CoucheTemplate.Ci, "Directory.Packages.props", true),
+        ("socle-docker-compose", CoucheTemplate.Docker, "deploy/docker-compose.yml", true),
+        ("socle-dockerfile", CoucheTemplate.Docker, "deploy/docker/Dockerfile", true),
+        ("socle-dockerignore", CoucheTemplate.Docker, ".dockerignore", true),
+        ("socle-env-exemple", CoucheTemplate.Docker, "deploy/.env.example", true),
+        ("socle-gitignore", CoucheTemplate.Ci, ".gitignore", true),
+        ("socle-gitlab-ci", CoucheTemplate.Ci, ".gitlab-ci.yml", true),
+        ("socle-global-json", CoucheTemplate.Ci, "global.json", true),
+        ("socle-program", CoucheTemplate.Controller, Back + "Program.cs", true),
+        ("socle-readme", CoucheTemplate.Ci, "README.md", true),
+        ("socle-schema-sql", CoucheTemplate.Sql, "database/01-schema.sql", false),
+        ("socle-solution", CoucheTemplate.Ci, "{{ modele.namespace_racine }}.slnx", true),
+        ("socle-tests-architecture", CoucheTemplate.Ci, Tests + "Architecture/ReglesDeCouchesTests.g.cs", false),
+    ];
+
+    public static IReadOnlyList<DefinitionTemplate> Tous { get; } =
+    [
+        .. Catalogue.Select(t => Charger(t.Nom, t.Couche, t.Portee, t.CheminSortie, t.ParEnumeration, uneFois: false)),
+        .. CatalogueSocle.Select(t => Charger(t.Nom, t.Couche, PorteeTemplate.Modele, t.CheminSortie, parEnumeration: false, t.UneFois)),
+    ];
+
+    private static DefinitionTemplate Charger(string nom, CoucheTemplate couche, PorteeTemplate portee, string cheminSortie, bool parEnumeration, bool uneFois)
     {
-        var ressource = $"Generation.Templates.{t.Nom}.scriban";
+        var ressource = $"Generation.Templates.{nom}.scriban";
         using var flux = typeof(TemplatesEmbarques).Assembly.GetManifestResourceStream(ressource)
                          ?? throw new InvalidOperationException($"Template embarqué introuvable : {ressource}.");
         using var lecteur = new StreamReader(flux);
-        return new DefinitionTemplate(t.Nom, t.Couche, t.Portee, t.CheminSortie, lecteur.ReadToEnd(), OrigineTemplate.Embarque, t.ParEnumeration);
+        return new DefinitionTemplate(nom, couche, portee, cheminSortie, lecteur.ReadToEnd(), OrigineTemplate.Embarque, parEnumeration, uneFois);
     }
 }

@@ -837,3 +837,13 @@
 - **2026-11-03 14:22** — Hypothèse H-195 créée pour P11-T02 (bloquante : non).
 - **2026-11-03 14:22** — NOTE P11-T02 — exécuteur OK (essai 1, repris après blocage du flux) : EntitesTests|Architecture|Documentation|ModeleEf|Unitaires.Generation|GenerationBackendCompileTests 184/184, GenerationSurcharge 2/2
 - **2026-11-03 14:23** — NOTE P11-T02 — vérificateur OK (essai 1) ; garde NetArchTest inchangée sur le fond (plomberie Func<Types>, règle Orchestration légèrement plus stricte)
+- **2026-11-03 14:23** — NOTE P11-T02 — commit faa1e45
+- **2026-11-03 14:23** — P11-T02 EN_COURS → A_VALIDER — preuve : dotnet test EntitesTests|Architecture|Documentation|ModeleEf|Unitaires.Generation|GenerationBackendCompileTests → 184/184 (59 fichiers .g.cs générés pour 3 entités + 1 N:N + 1 énumération, dotnet build -warnaserror Release → 0 erreur 0 avertissement, 13 règles de couches NetArchTest sur la DLL générée ; déterminisme octet par octet ; modèle incohérent = 0 fichier) ; GenerationSurchargeTests 2/2; vérificateur OK; commit faa1e45
+- **2026-11-03 14:23** — P11-T03 NON_FAIT → EN_COURS
+- **2026-11-03 14:23** — NOTE P11-T03 — délégué à executeur-opus (essai 1)
+- **2026-11-03 14:47** — Hypothèse H-196 créée pour P11-T03 (bloquante : non).
+- **2026-11-03 14:48** — Hypothèse H-197 créée pour P11-T03 (bloquante : non).
+- **2026-11-03 14:48** — Hypothèse H-198 créée pour P11-T03 (bloquante : non).
+- **2026-11-03 14:48** — Hypothèse H-199 créée pour P11-T03 (bloquante : non).
+- **2026-11-03 14:48** — NOTE P11-T03 — exécuteur OK (essai 1) : lot 396/396 (GenerationApplicationTests 1/1 : build du projet généré, 13 règles, SQL sur base jetable, /health 200, liste 200, POST 201, Production sans OIDC refuse de démarrer)
+- **2026-11-03 14:50** — NOTE P11-T03 — vérificateur OK (essai 1) ; port postgres du compose généré lié à 127.0.0.1 par l'orchestrateur (rejoué 186/186)

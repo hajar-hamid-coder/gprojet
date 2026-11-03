@@ -1,0 +1,39 @@
+# Environnement local : docker compose -f deploy/docker-compose.yml up -d --wait
+# Variables obligatoires (deploy/.env, voir .env.example, jamais versionné) : POSTGRES_PASSWORD, AUTH_AUTORITE, AUTH_AUDIENCE.
+# Base : database/01-schema.sql est appliqué par PostgreSQL au premier démarrage du volume (docker-entrypoint-initdb.d).
+name: {{ modele.namespace_racine | kebab }}
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: {{ modele.namespace_racine | snake }}
+      POSTGRES_USER: {{ modele.namespace_racine | snake }}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definir POSTGRES_PASSWORD dans deploy/.env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ../database:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-55433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U {{ modele.namespace_racine | snake }} -d {{ modele.namespace_racine | snake }}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile
+    environment:
+      ConnectionStrings__Base: Host=postgres;Port=5432;Database={{ modele.namespace_racine | snake }};Username={{ modele.namespace_racine | snake }};Password=${POSTGRES_PASSWORD}
+      Authentification__Autorite: ${AUTH_AUTORITE:?definir AUTH_AUTORITE dans deploy/.env}
+      Authentification__Audience: ${AUTH_AUDIENCE:?definir AUTH_AUDIENCE dans deploy/.env}
+    ports:
+      - "${API_HOST_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

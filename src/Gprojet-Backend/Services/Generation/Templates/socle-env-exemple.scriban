@@ -1,0 +1,4 @@
+# Copier en deploy/.env (non versionné) et renseigner les valeurs. Ne jamais committer de mot de passe.
+POSTGRES_PASSWORD=
+AUTH_AUTORITE=
+AUTH_AUDIENCE=

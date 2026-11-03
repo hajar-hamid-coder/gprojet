@@ -13,7 +13,10 @@ namespace Gprojet.Backend.Tests.Unitaires.Generation;
 /// </summary>
 public sealed partial class TemplatesBackendTests
 {
-    private static ResultatGeneration Generer(ModeleDomaine modele) => MoteurGeneration.Generer(modele, MoteurGenerationTests.Types, null, TemplatesEmbarques.Tous);
+    /// <summary>Templates des couches backend (P11-T02), sans le socle (P11-T03 : <c>TemplatesSocleTests</c>).</summary>
+    internal static IEnumerable<DefinitionTemplate> Backend => TemplatesEmbarques.Tous.Where(t => t.Nom.StartsWith("backend-", StringComparison.Ordinal));
+
+    private static ResultatGeneration Generer(ModeleDomaine modele) => MoteurGeneration.Generer(modele, MoteurGenerationTests.Types, null, Backend);
 
     [GeneratedRegex(@"^(?:public|internal)\s+(?:(?:sealed|static|abstract)\s+)*(partial\s+)?(class|record|interface|enum)\s+(\w+)", RegexOptions.Multiline)]
     private static partial Regex DeclarationType();
@@ -21,7 +24,8 @@ public sealed partial class TemplatesBackendTests
     [Fact]
     public void Catalogue_backend_complet_sans_template_de_demonstration()
     {
-        TemplatesEmbarques.Tous.Should().HaveCount(29).And.OnlyContain(t => t.Nom.StartsWith("backend-", StringComparison.Ordinal) && t.Origine == OrigineTemplate.Embarque);
+        Backend.Should().HaveCount(29).And.OnlyContain(t => t.Origine == OrigineTemplate.Embarque && !t.GenereUneSeuleFois);
+        TemplatesEmbarques.Tous.Should().OnlyContain(t => t.Nom.StartsWith("backend-", StringComparison.Ordinal) || t.Nom.StartsWith("socle-", StringComparison.Ordinal));
         TemplatesEmbarques.Tous.Where(t => t.ParEnumeration).Select(t => t.Nom)
             .Should().Equal("backend-conversion-enumeration", "backend-dto-enumeration", "backend-entite-enumeration");
     }

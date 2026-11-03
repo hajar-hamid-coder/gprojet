@@ -1,3 +1,4 @@
+using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities.Modelisation;
 using Scriban;
 using Scriban.Parsing;
@@ -38,7 +39,7 @@ internal static class MoteurGeneration
         {
             rendu = ModeleRendu.Construire(modele, types, config);
         }
-        catch (InvalidOperationException ex)
+        catch (Exception ex) when (ex is InvalidOperationException or RegleMetierException) // MLD ou MPD (types physiques) invalide
         {
             return new ResultatGeneration([], [new ErreurGeneration("modele", null, ex.Message)]);
         }
@@ -80,7 +81,7 @@ internal static class MoteurGeneration
                     continue;
                 }
 
-                fichiers.Add(new FichierGenere(cheminRendu, texte.ReplaceLineEndings("\n").TrimStart('﻿'), t.Nom));
+                fichiers.Add(new FichierGenere(cheminRendu, texte.ReplaceLineEndings("\n").TrimStart('﻿'), t.Nom, t.GenereUneSeuleFois));
             }
         }
 

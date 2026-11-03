@@ -1,0 +1,22 @@
+# Image de l'application : publie {{ modele.projet_backend }} (le front Blazor WebAssembly, s'il est généré, est servi par le backend).
+# Généré une fois : ce fichier appartient à l'équipe.
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY global.json Directory.Build.props Directory.Packages.props ./
+COPY src/ src/
+RUN dotnet publish {{ modele.dossier_backend }}/{{ modele.projet_backend }}.csproj -c Release -o /out
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine AS final
+# ICU : cultures complètes (pas d'InvariantGlobalization).
+RUN apk add --no-cache icu-libs tzdata
+ENV ASPNETCORE_URLS=http://+:8080 \
+    ASPNETCORE_ENVIRONMENT=Production \
+    DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
+WORKDIR /app
+COPY --from=build /out .
+# Utilisateur non-root « app » fourni par l'image de base. Secrets (chaîne de connexion, OIDC) : variables d'environnement à l'exécution.
+USER $APP_UID
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \
+  CMD wget -qO- http://localhost:8080/health || exit 1
+CMD ["dotnet", "{{ modele.projet_backend }}.dll"]

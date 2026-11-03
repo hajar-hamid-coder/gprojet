@@ -1,0 +1,10 @@
+<Solution>
+  <!-- Un projet backend (couches en dossiers) et ses tests d'architecture. Le projet front Blazor WebAssembly
+       ({{ modele.namespace_racine }}-Front) s'ajoute ici avec les templates front du générateur. Généré une fois : à compléter par l'équipe. -->
+  <Folder Name="/src/">
+    <Project Path="{{ modele.dossier_backend }}/{{ modele.projet_backend }}.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/{{ modele.projet_backend }}.Tests/{{ modele.projet_backend }}.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-03 10:56 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-03 14:23 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ _Mis à jour le 2026-11-03 10:56 par scripts/backlog.py — ne pas modifier à l
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
 | P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
-| P11 | Générateur de code | 🔄 EN_COURS | opus | 1/7 |
+| P11 | Générateur de code | 🔄 EN_COURS | opus | 2/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -685,13 +685,13 @@ _Mis à jour le 2026-11-03 10:56 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests unitaires : rendu d'un template de test sur un modèle à 2 entités → sortie attendue exacte ; pluriels (« projet » → « projets », « travail » → « travaux » par table d'exceptions).
 
 ### P11-T02 · Templates backend
-> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P11-T01
+> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P11-T01
 
 **Explication** : templates Entité, configuration EF, DTO (lecture, création, modification, liste), validateurs, mapper Mapperly, repository, service, orchestrateur, contrôleur — en `*.g.cs` et classes `partial`, respectant les couches GP.
 **Test de validation** : génération pour un modèle d'exemple (3 entités, 1 N:N, 1 énumération) puis `dotnet build` du résultat → 0 erreur, 0 avertissement ; les tests d'architecture GP appliqués au projet généré passent.
 
 ### P11-T03 · Templates socle : solution, base, Docker, CI
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P11-T02
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P11-T02
 
 **Explication** : même structure que GestionProjet — **deux projets** `<Nom>-Backend` (couches en dossiers) et `<Nom>-Front` (+ tests et tests d'architecture) : `.slnx`, `.csproj`, `Directory.Build.props`, `Program.cs`, DbContext, migration initiale ou script SQL, Dockerfiles, docker-compose, `.gitlab-ci.yml`, README.
 **Test de validation** : le projet généré compile, sa migration s'applique sur `pg-test`, et son API répond 200 sur `/health` et sur un `GET` de liste.

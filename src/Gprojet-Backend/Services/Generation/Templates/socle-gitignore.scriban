@@ -1,0 +1,17 @@
+# Secrets et réglages locaux (ne jamais versionner)
+.env
+.env.*
+!.env.example
+*.local.json
+**/appsettings.Development.json
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+TestResults/
+*.trx
+.nuget/
