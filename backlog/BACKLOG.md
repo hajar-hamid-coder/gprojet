@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-03 09:58 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-03 10:29 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ _Mis à jour le 2026-11-03 09:58 par scripts/backlog.py — ne pas modifier à l
 | P7 | Coût en temps | ✅ VALIDEE | sonnet | 8/8 |
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
-| P10 | Modélisation et diagrammes | 🟡 A_VALIDER | opus | 9/9 |
+| P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
 | P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
@@ -613,60 +613,60 @@ _Mis à jour le 2026-11-03 09:58 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P10 · Modélisation et diagrammes
-> **Statut phase** : A_VALIDER · **Modèle conseillé** : opus
+> **Statut phase** : VALIDEE · **Modèle conseillé** : opus
 
 **Objectif** : métamodèle éditable, cohérence, transformation MCD → MLD → SQL, éditeurs de diagrammes. **Livrable** : module Modélisation, capable de reproduire le MLD de la plateforme.
 
 ### P10-T01 · API du métamodèle
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : CRUD modèles (versions), modules, entités, attributs, énumérations et valeurs, associations et pattes, index, méthodes et paramètres ; validations (noms techniques `snake_case`, rôle obligatoire sur une association réflexive, propriétaire unique d'un attribut).
 **Test de validation** : tests d'intégration couvrant chaque ressource et chaque règle de validation.
 
 ### P10-T02 · Contrôle de cohérence d'un modèle
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P10-T01
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P10-T01
 
 **Explication** : rapport de cohérence : entité sans identifiant, association à moins de 2 pattes, cardinalités manquantes, héritage cyclique, noms en conflit (table / colonne générée), attribut libellé absent, énumération vide.
 **Test de validation** : un modèle de test contenant volontairement 7 défauts → rapport listant exactement ces 7 défauts ; le modèle de la plateforme → 0 défaut.
 
 ### P10-T03 · Transformation MCD → MLD (règles R1 à R10)
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P10-T02
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P10-T02
 
 **Explication** : générer `table_bd`, `colonne`, `cle_etrangere` à partir du modèle selon R1…R10 (`../Documentation/03-mcd.md` §8), avec traçabilité vers la source et conservation des surcharges manuelles (`est_surchargee`) signalées en cas de conflit.
 **Test de validation** : un test par règle (10 tests minimum) avec MLD attendu explicite ; régénération après surcharge → surcharge conservée et conflit signalé.
 
 ### P10-T04 · Génération SQL (MPD) PostgreSQL
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : P10-T03
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : P10-T03
 
 **Explication** : produire le script DDL (schémas, tables, colonnes typées via `correspondance_type`, PK, FK, CHECK d'énumérations, index uniques partiels, colonnes techniques selon options) dans l'ordre des dépendances.
 **Test de validation** : le SQL généré pour un modèle de test s'exécute sans erreur sur l'instance `pg-test` ; idempotence textuelle (deux générations identiques).
 
 ### P10-T05 · Import / export et rétro-ingénierie
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 5 · **Dépend de** : P10-T04
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 5 · **Dépend de** : P10-T04
 
 **Explication** : export / import d'un modèle complet en JSON versionné ; rétro-ingénierie d'une base PostgreSQL existante (`pg_catalog`) → MLD → MCD (tables d'association reconnues comme associations N:N).
 **Test de validation** : aller-retour export → import → export identique ; rétro-ingénierie de la base de référence → 60 tables et associations N:N reconnues (`entite_interface`, etc.).
 
 ### P10-T06 · Dogfooding : la plateforme se décrit elle-même
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P10-T05
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P10-T05
 
 **Explication** : construire le modèle de la plateforme (par rétro-ingénierie puis ajustements : rôles, natures d'association, options), générer son SQL et le comparer à `database/01-schema.sql` avec `scripts/comparer-schema.py`. Consigner chaque écart irréductible.
 **Test de validation** : `python scripts/comparer-schema.py --gauche database/01-schema.sql --droite <sql généré>` → 0 écart, ou écarts listés **et** justifiés dans `docs/modules/modelisation.md`.
 
 ### P10-T07 · Éditeur visuel MCD / classes
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 7 · **Dépend de** : P10-T01
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 7 · **Dépend de** : P10-T01
 
 **Explication** : canevas de diagramme (bibliothèque JS libre via JS Interop, choix en hypothèse) synchronisé avec le modèle sémantique : création d'entités, attributs, associations et cardinalités, héritage ; positions stockées dans `element_diagramme` ; une même entité apparaît dans les vues MCD et classes.
 **Test de validation** : test bUnit de l'enveloppe et test d'intégration : créer une association dans l'éditeur crée les 2 pattes en base ; déplacer un élément ne modifie que sa position.
 
 ### P10-T08 · Diagrammes documentaires
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P10-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P10-T01
 
 **Explication** : séquence, cas d'utilisation, activité, états, composants, déploiement, C4 en texte (Mermaid / PlantUML) avec aperçu ; BPMN via éditeur dédié (licence à vérifier, hypothèse) ; liens vers exigences et tickets.
 **Test de validation** : tests bUnit : l'aperçu se met à jour au changement de texte ; un diagramme invalide affiche l'erreur de syntaxe sans casser la page.
 
 ### P10-T09 · Versions, comparaison, validation et exports
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P10-T07, P10-T08
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 9 · **Dépend de** : P10-T07, P10-T08
 
 **Explication** : versionner modèles et diagrammes, comparer deux versions (ajouts / suppressions / modifications), circuit de validation (architecte, chef de projet), exports PNG / SVG / PDF.
 **Test de validation** : tests : la comparaison de deux versions liste exactement les changements ; un modèle `FIGE` refuse toute modification.

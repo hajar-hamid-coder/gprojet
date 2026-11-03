@@ -818,3 +818,4 @@
 - **2026-11-03 09:58** — NOTE P10-T09 — commit 56e8440
 - **2026-11-03 09:58** — Phase P10 terminée par Claude : en attente de validation utilisateur (`/valider-phase P10`).
 - **2026-11-03 09:58** — P10-T09 EN_COURS → A_VALIDER — preuve : dotnet test ComparateurModeles|EntitesTests|Architecture|Documentation|ModeleEf → 123/123 ; VersionsModelesApiTests 6/6 (comparaison v1/v2 = liste exacte de 6 changements écrite dans le test ; modèle FIGE : 46 écritures toutes en 422 ; SVG avec noms hostiles XML bien formé sans balise injectée ; copie en échec = aucune version) ; DiagrammesApiTests 7/7 ; front 235/235; vérificateur OK; commit 56e8440
+- **2026-11-03 10:29** — Phase P10 VALIDÉE par l'utilisateur.
