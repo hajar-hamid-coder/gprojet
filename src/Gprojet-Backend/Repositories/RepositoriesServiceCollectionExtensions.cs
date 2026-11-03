@@ -1,3 +1,4 @@
+using Gprojet.Backend.Repositories.Generation;
 using Gprojet.Backend.Repositories.Modelisation;
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Repositories.Audit;
@@ -48,6 +49,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IPhaseRepository, PhaseRepository>();
         services.AddScoped<IModeleRepository, ModeleRepository>();
         services.AddScoped<IDiagrammeRepository, DiagrammeRepository>();
+        services.AddScoped<IGenerationRepository, GenerationRepository>();
         services.AddScoped<ITacheRepository, TacheRepository>();
         services.AddScoped<ITicketRepository, TicketRepository>();
         services.AddScoped<IBaselineRepository, BaselineRepository>();

@@ -1,3 +1,4 @@
+using Gprojet.Backend.Services.Generation;
 using Gprojet.Backend.Services.Modelisation;
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Services.Commun;
@@ -57,6 +58,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddSingleton<IExportDiagrammeService, ExportDiagrammeService>();
         services.AddScoped<IMldService, MldService>();
         services.AddScoped<IMpdService, MpdService>();
+        services.AddScoped<IGenerationService, GenerationService>();
         services.AddScoped<IEnumerationService, EnumerationService>();
         services.AddScoped<IEntiteService, EntiteService>();
         services.AddScoped<IAttributService, AttributService>();

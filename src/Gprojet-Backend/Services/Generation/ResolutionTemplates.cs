@@ -1,0 +1,24 @@
+using Gprojet.Backend.Entities.Modelisation;
+
+namespace Gprojet.Backend.Services.Generation;
+
+/// <summary>
+/// Résolution des templates par nom : template de la configuration du projet &gt; template global en base (<c>config_id</c> NULL) &gt; template
+/// embarqué ; à niveau égal, la plus grande <c>version</c> l'emporte (puis l'id). Un template en base sans homologue embarqué s'ajoute ;
+/// celui d'une autre configuration est ignoré. <c>est_defaut</c> n'intervient pas (informatif).
+/// </summary>
+internal static class ResolutionTemplates
+{
+    public static IReadOnlyList<DefinitionTemplate> Resoudre(IEnumerable<DefinitionTemplate> embarques, IEnumerable<TemplateGeneration> enBase, Guid? configId)
+    {
+        var resolus = embarques.ToDictionary(t => t.Nom, StringComparer.Ordinal);
+        foreach (var t in enBase.Where(t => t.ConfigId is null || t.ConfigId == configId)
+                     .OrderBy(t => t.ConfigId is null ? 0 : 1).ThenBy(t => t.Version).ThenBy(t => t.Id)) // le dernier l'emporte
+        {
+            resolus[t.Nom] = new DefinitionTemplate(t.Nom, t.Couche, t.Portee, t.CheminSortie, t.Contenu,
+                t.ConfigId is null ? OrigineTemplate.Global : OrigineTemplate.Projet);
+        }
+
+        return [.. resolus.Values.OrderBy(t => t.Nom, StringComparer.Ordinal)];
+    }
+}

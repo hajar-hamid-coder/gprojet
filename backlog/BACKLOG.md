@@ -34,7 +34,7 @@ _Mis à jour le 2026-11-03 10:29 par scripts/backlog.py — ne pas modifier à l
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
 | P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
-| P11 | Générateur de code | ⬜ NON_DEMARREE | opus | 0/7 |
+| P11 | Générateur de code | 🔄 EN_COURS | opus | 0/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -674,12 +674,12 @@ _Mis à jour le 2026-11-03 10:29 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P11 · Générateur de code
-> **Statut phase** : NON_DEMARREE · **Modèle conseillé** : opus
+> **Statut phase** : EN_COURS · **Modèle conseillé** : opus
 
 **Objectif** : produire depuis le modèle un projet .NET/Blazor complet qui compile, conforme à l'architecture GP. **Livrable** : générateur Scriban + régénération incrémentale + dogfooding.
 
 ### P11-T01 · Moteur de génération Scriban
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : modèle de rendu (modules, entités, attributs typés C# / SQL, navigations, DTO, options), fonctions d'aide (PascalCase, camelCase, snake_case, pluriel français), portées ENTITE / MODULE / MODELE, résolution de `chemin_sortie`, templates par défaut embarqués et surchargeables en base.
 **Test de validation** : tests unitaires : rendu d'un template de test sur un modèle à 2 entités → sortie attendue exacte ; pluriels (« projet » → « projets », « travail » → « travaux » par table d'exceptions).

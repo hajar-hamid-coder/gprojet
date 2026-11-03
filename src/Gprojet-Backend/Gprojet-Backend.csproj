@@ -10,6 +10,7 @@
     <PackageReference Include="Serilog.AspNetCore" />
     <PackageReference Include="Quartz" />
     <PackageReference Include="ClosedXML" />
+    <PackageReference Include="Scriban" />
     <PackageReference Include="PDFsharp-MigraDoc" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
@@ -29,6 +30,8 @@
   <ItemGroup>
     <!-- Données de référence des migrations : embarquées dans l'assembly (aucune lecture de fichier à l'exécution). -->
     <EmbeddedResource Include="Repositories\Migrations\Sql\*.sql" LogicalName="Migrations.Sql.%(Filename)%(Extension)" />
+    <!-- Templates par défaut du générateur (P11), surchargeables en base. -->
+    <EmbeddedResource Include="Services\Generation\Templates\*.scriban" LogicalName="Generation.Templates.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

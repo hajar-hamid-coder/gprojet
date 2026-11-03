@@ -819,3 +819,11 @@
 - **2026-11-03 09:58** — Phase P10 terminée par Claude : en attente de validation utilisateur (`/valider-phase P10`).
 - **2026-11-03 09:58** — P10-T09 EN_COURS → A_VALIDER — preuve : dotnet test ComparateurModeles|EntitesTests|Architecture|Documentation|ModeleEf → 123/123 ; VersionsModelesApiTests 6/6 (comparaison v1/v2 = liste exacte de 6 changements écrite dans le test ; modèle FIGE : 46 écritures toutes en 422 ; SVG avec noms hostiles XML bien formé sans balise injectée ; copie en échec = aucune version) ; DiagrammesApiTests 7/7 ; front 235/235; vérificateur OK; commit 56e8440
 - **2026-11-03 10:29** — Phase P10 VALIDÉE par l'utilisateur.
+- **2026-11-03 10:29** — Phase P11 lancée par l'utilisateur.
+- **2026-11-03 10:29** — P11-T01 NON_FAIT → EN_COURS
+- **2026-11-03 10:29** — NOTE P11-T01 — délégué à executeur-opus (essai 1)
+- **2026-11-03 10:54** — Hypothèse H-190 créée pour P11-T01 (bloquante : non).
+- **2026-11-03 10:54** — Hypothèse H-191 créée pour P11-T01 (bloquante : non).
+- **2026-11-03 10:54** — Hypothèse H-192 créée pour P11-T01 (bloquante : non).
+- **2026-11-03 10:54** — NOTE P11-T01 — exécuteur OK (essai 1) : Unitaires.Generation 81/81, GenerationSurcharge 2/2, lot de garde 347/347
+- **2026-11-03 10:56** — NOTE P11-T01 — vérificateur OK (essai 1) ; filtre de suppression logique des templates confirmé (HasQueryFilter global ConfigurationEntiteAuditable) ; pad_left sur très grande valeur non testé (LimitToString)

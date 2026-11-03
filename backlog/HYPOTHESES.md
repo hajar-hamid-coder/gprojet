@@ -1327,3 +1327,24 @@
 **Hypothèse retenue par défaut** : non : la génération du MLD (T03) exige un modèle BROUILLON, donc elle est refusée sur un modèle VALIDE ou FIGE, alors que le générateur de code (P11) devrait tourner sur un modèle validé ; comportement préexistant non modifié
 **Impact si l'hypothèse est fausse** : à trancher avant P11 : autoriser la génération MLD/MPD en lecture sur VALIDE/FIGE
 **Réponse utilisateur** : _en attente_
+
+### H-190 · P11-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 10:54
+**Question** : Scriban, statut du modèle et cohérence ?
+**Hypothèse retenue par défaut** : Scriban 7.5.3 (BSD-2-Clause, publié le 2026-10-24, net8.0/netstandard2.0, toutes les 6.x ont des avis de sécurité NuGet ouverts, pas les 7.x), version épinglée dans Directory.Packages.props ; le moteur et le service ne font que lire le modèle : aucune restriction de statut (BROUILLON, VALIDE, FIGE acceptés, résout H-189), seuls comptent le périmètre (404) et l'absence d'ERREUR au contrôle de cohérence (chaque défaut rapporté comme erreur du template coherence)
+**Impact si l'hypothèse est fausse** : ajouter un contrôle de statut dans GenerationOrchestrator
+**Réponse utilisateur** : _en attente_
+
+### H-191 · P11-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 10:54
+**Question** : Mode de surcharge des templates ?
+**Hypothèse retenue par défaut** : pas de colonne est_surchargee sur template_generation : clé de surcharge = nom ; priorité template de la configuration du projet > global (config_id NULL) > embarqué, à niveau égal la plus grande version ; un template en base sans homologue embarqué s'ajoute ; est_defaut ignoré (informatif)
+**Impact si l'hypothèse est fausse** : modifier ResolutionTemplates
+**Réponse utilisateur** : _en attente_
+
+### H-192 · P11-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-03 10:54
+**Question** : Modèle de rendu : navigations, module, pluriels ?
+**Hypothèse retenue par défaut** : multiplicité lue sur la patte de l'entité source (MERISE), nom et navigabilité sur la patte visée (rôle = nom de FK, R2), nom par défaut au pluriel du dernier mot pour une collection (travail → Travaux) ; module sans nom_technique : expose code, nom, schema et namespace ; méthodes et index absents du modèle de rendu (à ajouter en T02 si besoin) ; table d'exceptions des pluriels dans PlurielFrancais.Exceptions ; sortie vide = pas de fichier ; les 3 templates demonstration-* devront être retirés du catalogue embarqué en T02
+**Impact si l'hypothèse est fausse** : modifier ModeleRendu.Navigations ; les démos seraient produites dans les vraies générations
+**Réponse utilisateur** : _en attente_
