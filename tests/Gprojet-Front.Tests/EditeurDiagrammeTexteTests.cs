@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Bunit;
+using Bunit.Rendering;
 using FluentAssertions;
 using Gprojet.Backend.Contracts.Modelisation;
 using Gprojet.Front.Api;
@@ -93,6 +94,25 @@ public sealed class EditeurDiagrammeTexteTests : BunitContext
         JSInterop.Setup<ResultatRenduDiagramme>("gpMermaid.rendre", i => (string?)i.Arguments[1] == Invalide).SetResult(new(false, "Parse error on line 2"));
     }
 
+    /// <summary>Interaction rejouée tant que le DOM de bUnit retarde sur un rendu d'arrière-plan (anti-rebond, fin d'interop) :
+    /// l'élément est retrouvé à chaque essai, jamais conservé à travers un re-rendu.</summary>
+    private static void Agir(IRenderedComponent<EditeurDiagrammeTexte> cut, Action action)
+    {
+        var limite = DateTime.UtcNow.AddSeconds(10);
+        while (true)
+        {
+            try
+            {
+                cut.InvokeAsync(action).GetAwaiter().GetResult();
+                return;
+            }
+            catch (UnknownEventHandlerIdException) when (DateTime.UtcNow < limite)
+            {
+                cut.Render(); // rafraîchit le DOM de bUnit qui retarde sur le moteur de rendu
+            }
+        }
+    }
+
     private IReadOnlyList<JSRuntimeInvocation> Rendus => JSInterop.Invocations["gpMermaid.rendre"];
 
     private IRenderedComponent<EditeurDiagrammeTexte> Rendre(bool peutEcrire = true, StatutModeleDto statut = StatutModeleDto.Brouillon, Action? surSupprime = null) =>
@@ -124,7 +144,7 @@ public sealed class EditeurDiagrammeTexteTests : BunitContext
         // Trois frappes rapprochées : un seul rendu, avec le dernier texte.
         foreach (var texte in new[] { "flowchart TD\n A", "flowchart TD\n A-->", "flowchart TD\n A-->B" })
         {
-            await cut.InvokeAsync(() => cut.Find("textarea").Input(texte));
+            Agir(cut, () => cut.Find("textarea").Input(texte));
         }
 
         cut.WaitForAssertion(() => Rendus.Should().HaveCount(2));
@@ -140,7 +160,7 @@ public sealed class EditeurDiagrammeTexteTests : BunitContext
         var cut = Rendre();
         cut.WaitForAssertion(() => Rendus.Should().ContainSingle());
 
-        cut.Find("textarea").Input(Invalide);
+        Agir(cut, () => cut.Find("textarea").Input(Invalide));
 
         cut.WaitForAssertion(() => cut.Find("#mt-erreur-syntaxe .md-erreur-syntaxe").TextContent.Should().Contain("Parse error on line 2"));
         var encart = cut.Find("#mt-erreur-syntaxe");
@@ -152,7 +172,7 @@ public sealed class EditeurDiagrammeTexteTests : BunitContext
         cut.Find("#mt-enregistrer").Should().NotBeNull();
 
         // Texte corrigé : l'encart se vide.
-        cut.Find("textarea").Input(Valide);
+        Agir(cut, () => cut.Find("textarea").Input(Valide));
         cut.WaitForAssertion(() => cut.FindAll("#mt-erreur-syntaxe .md-erreur-syntaxe").Should().BeEmpty());
     }
 
@@ -163,7 +183,7 @@ public sealed class EditeurDiagrammeTexteTests : BunitContext
         var cut = Rendre();
 
         cut.WaitForAssertion(() => cut.Find("#mt-erreur-syntaxe .md-erreur-syntaxe").TextContent.Should().Contain("moteur d'aperçu"));
-        cut.Find("textarea").Input("flowchart TD\n A");
+        Agir(cut, () => cut.Find("textarea").Input("flowchart TD\n A"));
         cut.Find("#mt-enregistrer").Should().NotBeNull();
     }
 
@@ -176,7 +196,7 @@ public sealed class EditeurDiagrammeTexteTests : BunitContext
 
         cut.WaitForAssertion(() => cut.Find(".md-apercu-absent").TextContent.Should().Contain("PlantUML").And.Contain("Java"));
         cut.FindAll(".md-apercu").Should().BeEmpty();
-        cut.Find("textarea").Input("@startuml\nA -> C\n@enduml");
+        Agir(cut, () => cut.Find("textarea").Input("@startuml\nA -> C\n@enduml"));
         Thread.Sleep(100);
         JSInterop.Invocations["gpMermaid.rendre"].Should().BeEmpty();
         cut.Find("textarea").GetAttribute("value").Should().Contain("A -> C");
@@ -190,7 +210,7 @@ public sealed class EditeurDiagrammeTexteTests : BunitContext
         var cut = Rendre();
         cut.WaitForAssertion(() => cut.Find(".md-apercu-absent"));
 
-        cut.Find("#mt-langage").Change(nameof(LangageDiagrammeDto.Mermaid));
+        Agir(cut, () => cut.Find("#mt-langage").Change(nameof(LangageDiagrammeDto.Mermaid)));
 
         cut.WaitForAssertion(() => Rendus.Should().ContainSingle());
     }
@@ -217,10 +237,10 @@ public sealed class EditeurDiagrammeTexteTests : BunitContext
 
         // Seul le ticket non encore lié est proposé.
         cut.FindAll("#mt-ticket option").Select(o => o.GetAttribute("value")).Where(v => !string.IsNullOrEmpty(v)).Should().Equal(TicketB.ToString());
-        cut.Find("#mt-ticket").Change(TicketB.ToString());
-        cut.Find("#mt-lier").Click();
+        Agir(cut, () => cut.Find("#mt-ticket").Change(TicketB.ToString()));
+        Agir(cut, () => cut.Find("#mt-lier").Click());
         cut.FindAll(".md-liens li").Should().HaveCount(2);
-        cut.Find("form").Submit();
+        Agir(cut, () => cut.Find("form").Submit());
 
         cut.WaitForAssertion(() => _requetes.Should().Contain(q => q.Methode == HttpMethod.Put));
         var dto = JsonSerializer.Deserialize<SaisieDiagrammeDto>(_requetes.Single(q => q.Methode == HttpMethod.Put).Corps!, Web)!;
@@ -229,7 +249,7 @@ public sealed class EditeurDiagrammeTexteTests : BunitContext
         dto.Langage.Should().Be(LangageDiagrammeDto.Mermaid);
         dto.Liens!.Select(l => l.Id).Should().BeEquivalentTo([TicketA, TicketB]);
 
-        cut.Find("button[aria-label^='Retirer le lien']").Click();
+        Agir(cut, () => cut.Find("button[aria-label^='Retirer le lien']").Click());
         cut.FindAll(".md-liens li").Should().HaveCount(1);
     }
 
@@ -240,9 +260,9 @@ public sealed class EditeurDiagrammeTexteTests : BunitContext
         var supprime = false;
         var cut = Rendre(surSupprime: () => supprime = true);
         cut.WaitForAssertion(() => cut.Find("#mt-supprimer"));
-        cut.Find("#mt-supprimer").Click();
+        Agir(cut, () => cut.Find("#mt-supprimer").Click());
 
-        cut.Find(".dialogue .toolbar-btn.primary").Click();
+        Agir(cut, () => cut.Find(".dialogue .toolbar-btn.primary").Click());
 
         cut.WaitForAssertion(() => supprime.Should().BeTrue());
         _requetes.Should().Contain(q => q.Methode == HttpMethod.Delete && q.Url.EndsWith(DiagrammeId.ToString(), StringComparison.Ordinal));
