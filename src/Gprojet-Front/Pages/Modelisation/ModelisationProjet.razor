@@ -14,7 +14,10 @@
 @inject IStringLocalizer<Textes> T
 
 <PageTitle>@T["MdTitre"]</PageTitle>
-<p><a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["MdRetourProjet"]</a></p>
+<p>
+    <a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["MdRetourProjet"]</a>
+    · <a id="md-lien-generation" href="projets/@ProjetId/generation"><i class="fa-solid fa-gears" aria-hidden="true"></i> @T["MdLienGeneration"]</a>
+</p>
 
 @if (_etat == Etat.Chargement)
 {

@@ -1,0 +1,214 @@
+@using Gprojet.Backend.Contracts.Generation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Generation
+@using Gprojet.Front.Services
+@using Microsoft.AspNetCore.Components.Forms
+@inject GenerationService Service
+@inject NotificationUiService Notifications
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+@* Personnalisation des templates par l'équipe : la surcharge d'un template embarqué est vérifiée par un rendu d'essai dans le bac à sable du serveur ;
+   un template invalide n'est pas enregistré et ses erreurs sont affichées avec leur ligne et leur colonne. *@
+<section class="gen-bloc" aria-labelledby="gen-templates-titre">
+    <h2 id="gen-templates-titre" class="md-section-titre">@T["GenTemplatesTitre"]</h2>
+    @if (_etat == Etat.Chargement)
+    {
+        <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+    }
+    else if (_etat == Etat.Erreur)
+    {
+        <div class="empty-state" role="alert">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <p class="title">@T["GenTemplatesErreur"]</p>
+            <p class="desc">@_messageErreur</p>
+            <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+        </div>
+    }
+    else if (_templates.Count == 0)
+    {
+        <div class="empty-state" role="status">
+            <i class="fa-solid fa-file-code" aria-hidden="true"></i>
+            <p class="title">@T["GenTemplatesVide"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="gen-templates">
+            <div class="gen-templates-liste">
+                <label for="gen-templates-filtre">@T["GenTemplatesFiltre"]</label>
+                <input id="gen-templates-filtre" type="search" class="form-input" dir="ltr" @bind="Filtre" @bind:event="oninput" />
+                <ul class="gen-templates-noms" aria-label="@T["GenTemplatesListe"]">
+                    @foreach (var t in Visibles)
+                    {
+                        <li>
+                            <button type="button" class="toolbar-btn gen-template-choix" aria-current="@(t.Nom == _courant?.Nom ? "true" : null)" @onclick="() => ChoisirAsync(t.Nom)">
+                                <span dir="ltr">@t.Nom</span>
+                                <span class="md-statut gen-origine gen-origine-@t.Origine.ToString().ToLowerInvariant()">
+                                    <i class="fa-solid @(t.Origine == OrigineTemplateDto.Projet ? "fa-user-pen" : t.Origine == OrigineTemplateDto.Global ? "fa-globe" : "fa-box")" aria-hidden="true"></i> @T["GenOrigine" + t.Origine]
+                                </span>
+                            </button>
+                        </li>
+                    }
+                </ul>
+            </div>
+            <div class="gen-template-edition" aria-live="polite">
+                @if (_courant is null)
+                {
+                    <p class="kanban-aide">@T["GenTemplateChoisir"]</p>
+                }
+                else
+                {
+                    <h3 class="gen-template-nom" dir="ltr">@_courant.Nom</h3>
+                    <p class="kanban-aide">@T["GenTemplateInfos", T["GenCouche" + _courant.Couche], T["GenPortee" + _courant.Portee], T["GenOrigine" + _courant.Origine]]</p>
+                    <EditForm Model="_formulaire" OnValidSubmit="EnregistrerAsync" class="formulaire-corps">
+                        <ValidationFluent Valider="_formulaire.Valider" />
+                        <div class="form-group">
+                            <label for="gen-template-chemin">@T["GenTemplateChemin"]</label>
+                            <InputText id="gen-template-chemin" class="form-input" dir="ltr" @bind-Value="_formulaire.CheminSortie" maxlength="300" disabled="@(!PeutEcrire)" aria-required="true" />
+                            <ValidationMessage For="() => _formulaire.CheminSortie" role="alert" />
+                        </div>
+                        <div class="form-group">
+                            <label for="gen-template-contenu">@T["GenTemplateContenu"]</label>
+                            <InputTextArea id="gen-template-contenu" class="form-input md-texte" dir="ltr" spellcheck="false" rows="20" @bind-Value="_formulaire.Contenu"
+                                           disabled="@(!PeutEcrire)" aria-required="true" aria-describedby="@(_erreurs.Count > 0 ? "gen-template-erreurs" : null)" />
+                            <ValidationMessage For="() => _formulaire.Contenu" role="alert" />
+                        </div>
+                        @if (_erreurs.Count > 0)
+                        {
+                            <div id="gen-template-erreurs" class="gen-erreurs" role="alert">
+                                <p class="title">@T["GenTemplateInvalide"]</p>
+                                <ul>
+                                    @foreach (var e in _erreurs)
+                                    {
+                                        <li>
+                                            @if (e.Ligne is not null)
+                                            {
+                                                <strong class="gen-position">@T["GenPosition", e.Ligne, e.Colonne ?? 1]</strong>
+                                            }
+                                            @e.Message
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                        @if (!PeutEcrire)
+                        {
+                            <p class="kanban-aide">@T["GenSansDroit"]</p>
+                        }
+                        <div class="formulaire-actions">
+                            <button type="submit" id="gen-template-enregistrer" class="toolbar-btn primary" disabled="@(!PeutEcrire)">
+                                <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> @T["GenTemplateEnregistrer"]
+                            </button>
+                            <button type="button" id="gen-template-restaurer" class="toolbar-btn" disabled="@(!PeutEcrire || _courant.Origine != OrigineTemplateDto.Projet)" @onclick="() => _confirmerRestauration = true">
+                                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> @T["GenTemplateRestaurer"]
+                            </button>
+                        </div>
+                    </EditForm>
+                }
+            </div>
+        </div>
+    }
+    @if (_confirmerRestauration && _courant is not null)
+    {
+        <DialogueConfirmation Titre="@T["GenTemplateRestaurer"]" Message="@T["GenTemplateRestaurerMessage", _courant.Nom]" Confirmer="@T["GenTemplateRestaurer"]"
+                              OnConfirme="RestaurerAsync" OnAnnule="() => _confirmerRestauration = false" />
+    }
+</section>
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private IReadOnlyList<TemplateGenerationResumeDto> _templates = [];
+    private TemplateGenerationDto? _courant;
+    private FormulaireTemplate _formulaire = new();
+    private IReadOnlyList<ErreurGenerationDto> _erreurs = [];
+    private bool _confirmerRestauration;
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    [Parameter] public bool PeutEcrire { get; set; }
+
+    private string Filtre { get; set; } = "";
+
+    private IEnumerable<TemplateGenerationResumeDto> Visibles =>
+        _templates.Where(t => Filtre.Length == 0 || t.Nom.Contains(Filtre.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _templates = await Service.ListerTemplatesAsync(ProjetId);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private async Task ChoisirAsync(string nom)
+    {
+        try
+        {
+            Afficher(await Service.ObtenirTemplateAsync(ProjetId, nom));
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private void Afficher(TemplateGenerationDto template)
+    {
+        _courant = template;
+        _formulaire = FormulaireTemplate.Depuis(template);
+        _erreurs = [];
+    }
+
+    private async Task EnregistrerAsync()
+    {
+        try
+        {
+            var resultat = await Service.EnregistrerTemplateAsync(ProjetId, _courant!.Nom, _formulaire);
+            if (resultat.Template is { } enregistre)
+            {
+                Afficher(enregistre);
+                _templates = await Service.ListerTemplatesAsync(ProjetId);
+                Notifications.Succes(T["GenTemplateEnregistre"]);
+            }
+            else
+            {
+                _erreurs = resultat.Echec?.Erreurs ?? [];
+            }
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private async Task RestaurerAsync()
+    {
+        try
+        {
+            await Service.RestaurerTemplateAsync(ProjetId, _courant!.Nom);
+            var nom = _courant.Nom;
+            _confirmerRestauration = false;
+            _templates = await Service.ListerTemplatesAsync(ProjetId);
+            Afficher(await Service.ObtenirTemplateAsync(ProjetId, nom));
+            Notifications.Succes(T["GenTemplateRestaure"]);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _confirmerRestauration = false;
+            Erreurs.Gerer(e);
+        }
+    }
+}

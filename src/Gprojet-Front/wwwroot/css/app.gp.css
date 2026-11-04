@@ -450,3 +450,35 @@ button.saisie-valeur:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--
 .md-cmp-modification { border-inline-start: 4px solid var(--warning); }
 .md-cmp-valeur { max-width: 260px; overflow-wrap: anywhere; white-space: pre-wrap; }
 .md-export { margin-bottom: 12px; }
+
+/* ── GÉNÉRATION DE CODE : configuration, lancement, historique, templates (P11-T06) ── */
+.gen-page { padding: 0; }
+.gen-bloc { padding: 16px 20px; }
+.gen-bloc + .gen-bloc { border-top: 1px solid var(--border-strong); }
+.gen-champs { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+.gen-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.gen-table td, .gen-table th { vertical-align: top; }
+.gen-confirmer { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.gen-statut-conflit { border-inline-start: 4px solid var(--warning); }
+.gen-statut-supprimedumodele { border-inline-start: 4px solid var(--danger); }
+.gen-statut-nouveau { border-inline-start: 4px solid var(--success); }
+.gen-exec-echec { border-inline-start: 4px solid var(--danger); }
+.gen-exec-succes { border-inline-start: 4px solid var(--success); }
+.gen-diff pre { margin: 6px 0 0; padding: 8px; max-height: 320px; overflow: auto; font-family: ui-monospace, Consolas, monospace; font-size: 12px; line-height: 1.45; background: var(--bg-subtle); border: 1px solid var(--border-strong); border-radius: var(--radius); }
+.gen-diff-ajout { border-inline-start: 3px solid var(--success); display: block; }
+.gen-diff-retrait { border-inline-start: 3px solid var(--danger); display: block; }
+.gen-diff-entete { font-weight: 600; display: block; }
+.gen-erreurs { border: 1px solid var(--danger); border-radius: var(--radius); padding: 8px 12px; margin: 8px 0; }
+.gen-erreurs .title { font-weight: 600; margin: 0 0 4px; }
+.gen-erreurs ul, .gen-refus { margin: 0; padding-inline-start: 18px; }
+.gen-position { font-weight: 600; white-space: nowrap; }
+.gen-pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
+.gen-templates { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr); gap: 16px; align-items: start; }
+.gen-templates-noms { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; max-height: 520px; overflow: auto; }
+.gen-template-choix { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; }
+.gen-template-choix[aria-current="true"] { border-color: var(--primary); font-weight: 600; }
+.gen-origine { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; white-space: nowrap; }
+.gen-origine-projet { color: var(--success); }
+.gen-origine-global { color: var(--text-secondary); }
+.gen-template-nom { font-size: 14px; margin: 0 0 4px; }
+@media (max-width: 800px) { .gen-templates { grid-template-columns: 1fr; } }

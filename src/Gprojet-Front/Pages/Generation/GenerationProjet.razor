@@ -1,0 +1,73 @@
+@page "/projets/{ProjetId:guid}/generation"
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject EditeurDiagrammeService Editeur
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["GenTitre"]</PageTitle>
+<p><a href="projets/@ProjetId/modelisation"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["GenRetourModelisation"]</a></p>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _projet is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["GenErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@T["GenTitre"]</h1>
+        <span class="subtitle">@_projet.Code @_projet.Intitule</span>
+    </div>
+
+    <div class="card-container animate-in gen-page">
+        <ConfigurationGeneration ProjetId="ProjetId" PeutEcrire="_projet.PeutEcrireSuivi" />
+        <LancementGeneration ProjetId="ProjetId" Modeles="_modeles" PeutEcrire="_projet.PeutEcrireSuivi" OnExecute="SurExecute" />
+        <HistoriqueGeneration ProjetId="ProjetId" Rafraichissement="_rafraichissement" />
+        <EditeurTemplates ProjetId="ProjetId" PeutEcrire="_projet.PeutEcrireSuivi" />
+    </div>
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private ProjetDto? _projet;
+    private IReadOnlyList<ModeleDto> _modeles = [];
+    private int _rafraichissement;
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            _modeles = await Editeur.ListerModelesAsync(ProjetId);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private void SurExecute() => _rafraichissement++;
+}

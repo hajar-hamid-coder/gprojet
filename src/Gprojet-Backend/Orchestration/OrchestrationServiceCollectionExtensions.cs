@@ -115,6 +115,11 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<MldOrchestrator>();
         services.AddScoped<MpdOrchestrator>();
         services.AddScoped<GenerationOrchestrator>();
+        services.AddScoped<ConfigGenerationOrchestrator>();
+        services.AddScoped<TemplateGenerationOrchestrator>();
+        services.AddScoped<HistoriqueGenerationOrchestrator>();
+        services.AddSingleton<IValidator<SaisieConfigGenerationDto>, SaisieConfigGenerationDtoValidator>();
+        services.AddSingleton<IValidator<SaisieTemplateGenerationDto>, SaisieTemplateGenerationDtoValidator>();
         services.AddSingleton<IValidator<ApplicationRegenerationDto>, ApplicationRegenerationDtoValidator>();
         services.AddScoped<EchangeModeleOrchestrator>();
         services.AddScoped<ComparaisonModeleOrchestrator>();

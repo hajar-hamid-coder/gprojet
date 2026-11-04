@@ -1,0 +1,133 @@
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Generation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Services
+@inject GenerationService Service
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+@* Historique des générations du projet : version du modèle générée, nombre de fichiers, statut (icône ET libellé), durée et déclencheur. *@
+<section class="gen-bloc" aria-labelledby="gen-historique-titre">
+    <h2 id="gen-historique-titre" class="md-section-titre">@T["GenHistoriqueTitre"]</h2>
+    <div aria-live="polite">
+        @if (_etat == Etat.Chargement)
+        {
+            <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+        }
+        else if (_etat == Etat.Erreur)
+        {
+            <div class="empty-state" role="alert">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                <p class="title">@T["GenHistoriqueErreur"]</p>
+                <p class="desc">@_messageErreur</p>
+                <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+            </div>
+        }
+        else if (_page is { Total: 0 })
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                <p class="title">@T["GenHistoriqueVide"]</p>
+                <p class="desc">@T["GenHistoriqueVideDesc"]</p>
+            </div>
+        }
+        else if (_page is not null)
+        {
+            <div class="table-wrapper">
+                <table class="data-table md-table gen-table">
+                    <caption>@T["GenHistoriqueCaption"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["GenColDate"]</th>
+                            <th scope="col">@T["GenColVersion"]</th>
+                            <th scope="col">@T["GenColFichiers"]</th>
+                            <th scope="col">@T["GenColStatut"]</th>
+                            <th scope="col">@T["GenColDuree"]</th>
+                            <th scope="col">@T["GenColLanceur"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var e in _page.Elements)
+                        {
+                            <tr class="gen-exec-@e.Statut.ToString().ToLowerInvariant()">
+                                <td>@e.DateExecution.ToLocalTime().ToString("g")</td>
+                                <td>@T["GenVersionNum", e.VersionModele]</td>
+                                <td>@(e.NbFichiers?.ToString() ?? "—")</td>
+                                <td><span class="md-cmp-nature"><i class="fa-solid @Icone(e.Statut)" aria-hidden="true"></i> @T["GenExec" + e.Statut]</span></td>
+                                <td>@(e.DureeMs is { } ms ? T["GenDureeMs", ms].Value : "—")</td>
+                                <td>@e.LanceurNom</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (_page.NombrePages > 1)
+            {
+                <nav class="gen-pagination" aria-label="@T["GenPagination"]">
+                    <button type="button" id="gen-precedent" class="toolbar-btn" disabled="@(_numero <= 1)" @onclick="() => AllerAsync(_numero - 1)">
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> @T["GenPrecedent"]
+                    </button>
+                    <span role="status">@T["GenPageSur", _numero, _page.NombrePages]</span>
+                    <button type="button" id="gen-suivant" class="toolbar-btn" disabled="@(_numero >= _page.NombrePages)" @onclick="() => AllerAsync(_numero + 1)">
+                        @T["GenSuivant"] <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </nav>
+            }
+        }
+    </div>
+</section>
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    public const int Taille = 10;
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private PageDto<ExecutionGenerationDto>? _page;
+    private int _numero = 1;
+    private int _rafraichiAu = -1;
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    /// <summary>Compteur incrémenté par le parent après une génération : relit la première page.</summary>
+    [Parameter] public int Rafraichissement { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_rafraichiAu != Rafraichissement)
+        {
+            _rafraichiAu = Rafraichissement;
+            _numero = 1;
+            await ChargerAsync();
+        }
+    }
+
+    private static string Icone(StatutExecutionDto s) => s switch
+    {
+        StatutExecutionDto.Succes => "fa-circle-check",
+        StatutExecutionDto.Echec => "fa-circle-xmark",
+        _ => "fa-spinner",
+    };
+
+    private Task AllerAsync(int numero)
+    {
+        _numero = numero;
+        return ChargerAsync();
+    }
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _page = await Service.ListerExecutionsAsync(ProjetId, _numero, Taille);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+}

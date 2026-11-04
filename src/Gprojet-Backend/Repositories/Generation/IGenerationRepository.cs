@@ -1,3 +1,5 @@
+using Gprojet.Backend.Common;
+using Gprojet.Backend.Entities;
 using Gprojet.Backend.Entities.Modelisation;
 
 namespace Gprojet.Backend.Repositories.Generation;
@@ -16,4 +18,21 @@ public interface IGenerationRepository
     Task<IReadOnlyDictionary<TypeLogique, string>> CorrespondancesAsync(CibleCorrespondance cible, CancellationToken ct = default);
 
     void AjouterExecution(ExecutionGeneration execution);
+
+    void Ajouter(EntiteAuditable entite);
+
+    /// <summary>Suppression logique (convertie par l'intercepteur d'audit).</summary>
+    void Supprimer(EntiteAuditable entite);
+
+    /// <summary>Jeton de concurrence attendu (xmin lu par le client).</summary>
+    void AppliquerVersionAttendue(EntiteAuditable entite, uint version);
+
+    /// <summary>Configuration du projet, suivie (modification).</summary>
+    Task<ConfigGeneration?> ObtenirConfigSuivieAsync(Guid projetId, CancellationToken ct = default);
+
+    /// <summary>Surcharge du template <paramref name="nom"/> propre à la configuration (la plus récente), suivie.</summary>
+    Task<TemplateGeneration?> ObtenirSurchargeSuivieAsync(Guid configId, string nom, CancellationToken ct = default);
+
+    /// <summary>Exécutions des modèles du projet (celles du modèle <paramref name="modeleId"/> si fourni), les plus récentes d'abord.</summary>
+    Task<PageResultat<ExecutionGenerationResume>> ListerExecutionsAsync(Guid projetId, Guid? modeleId, PageRequete page, CancellationToken ct = default);
 }

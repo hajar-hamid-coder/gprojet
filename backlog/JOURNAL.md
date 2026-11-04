@@ -864,3 +864,12 @@
 - **2026-11-04 08:41** — Hypothèse H-204 créée pour P11-T05 (bloquante : non).
 - **2026-11-04 08:41** — NOTE P11-T05 — exécuteur OK (essai 1) : lot de garde 218/218, Regeneration* 17/17 ; avis NuGet GHSA-g27p-qf6j-c96c corrigé par l'orchestrateur (WebAssembly.Server 10.0.14 dépôt+template) : GenerationApplication|BackendCompile|Surcharge|Socle|Front 26/26
 - **2026-11-04 08:43** — NOTE P11-T05 — vérificateur OK (essai 1) ; dotnet list package --vulnerable : aucun
+- **2026-11-04 08:43** — NOTE P11-T05 — commit 59c2dd6
+- **2026-11-04 08:43** — P11-T05 EN_COURS → A_VALIDER — preuve : dotnet test PlanRegeneration|Unitaires.Generation|EntitesTests|Architecture|Documentation|ModeleEf → 217/217 ; RegenerationIncrementale|RegenerationApi|GenerationApplication → 6/6 (ajout de l'attribut telephone : exactement 15 fichiers changent, liste écrite dans le test, le reste identique par empreinte ; .g.cs modifié à la main = CONFLIT, intact sans confirmation, écrasé seulement avec confirmation de ce chemin ; fichiers manuels et csproj retouché jamais touchés ; jonction/traversée refusées, rien écrit hors du dossier) ; dotnet list package --vulnerable → aucun; vérificateur OK; commit 59c2dd6
+- **2026-11-04 08:43** — P11-T06 NON_FAIT → EN_COURS
+- **2026-11-04 08:43** — NOTE P11-T06 — délégué à executeur-sonnet (essai 1)
+- **2026-11-04 09:09** — Hypothèse H-205 créée pour P11-T06 (bloquante : non).
+- **2026-11-04 09:09** — Hypothèse H-206 créée pour P11-T06 (bloquante : non).
+- **2026-11-04 09:09** — Hypothèse H-207 créée pour P11-T06 (bloquante : non).
+- **2026-11-04 09:09** — NOTE P11-T06 — exécuteur OK (essai 1) : EntitesTests|Architecture|Documentation|ModeleEf|Unitaires.Generation 231/231, GenerationApplication|RegenerationApi|GenerationZipApi|ModelePlateforme 6/6, front 252/252
+- **2026-11-04 09:13** — NOTE P11-T06 — vérificateur OK (essai 1) ; EditeurDiagrammeTexteTests instable (~2 échecs sur 9, hors P11-T06) → correctif à part

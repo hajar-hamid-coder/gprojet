@@ -998,4 +998,110 @@
   <data name="MdExportErreur" xml:space="preserve"><value>فشل التصدير.</value></data>
   <data name="MdExportPngIndisponible" xml:space="preserve"><value>تعذر على المتصفح إنتاج PNG: استعمل SVG أو PDF.</value></data>
   <data name="MdExportApercuAbsent" xml:space="preserve"><value>لا معاينة للتصدير: أدخل نصا صالحا.</value></data>
+  <data name="MdLienGeneration" xml:space="preserve"><value>توليد الشفرة</value></data>
+  <data name="GenTitre" xml:space="preserve"><value>توليد الشفرة</value></data>
+  <data name="GenRetourModelisation" xml:space="preserve"><value>العودة إلى النمذجة</value></data>
+  <data name="GenErreur" xml:space="preserve"><value>تعذر تحميل التوليد</value></data>
+  <data name="GenSansDroit" xml:space="preserve"><value>يمكن لرئيس الجهة المالكة ورئيس المشروع وأعضاء الفريق فقط تعديل التوليد أو إطلاقه.</value></data>
+  <data name="GenConfigTitre" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="GenConfigErreur" xml:space="preserve"><value>تعذر تحميل الإعدادات</value></data>
+  <data name="GenConfigParDefaut" xml:space="preserve"><value>لا توجد إعدادات محفوظة: تُطبَّق القيم الافتراضية.</value></data>
+  <data name="GenStackBack" xml:space="preserve"><value>تقنية الخادم</value></data>
+  <data name="GenStackBackDotnet10" xml:space="preserve"><value>.NET 10</value></data>
+  <data name="GenStackFront" xml:space="preserve"><value>تقنية الواجهة</value></data>
+  <data name="GenStackFrontBlazorWasm" xml:space="preserve"><value>Blazor WebAssembly</value></data>
+  <data name="GenArchitecture" xml:space="preserve"><value>البنية</value></data>
+  <data name="GenArchitectureCouchesGp" xml:space="preserve"><value>طبقات GP (ويب، تنسيق، خدمات، مستودعات)</value></data>
+  <data name="GenDepot" xml:space="preserve"><value>المستودع الهدف</value></data>
+  <data name="GenDepotAide" xml:space="preserve"><value>مرجع إعلامي (مسار مجموعة/مشروع أو معرّف). لا تُدخل أبدًا رمز وصول.</value></data>
+  <data name="GenBranche" xml:space="preserve"><value>الفرع الهدف</value></data>
+  <data name="GenConfigEnregistrer" xml:space="preserve"><value>حفظ الإعدادات</value></data>
+  <data name="GenConfigReinitialiser" xml:space="preserve"><value>استعادة القيم الافتراضية</value></data>
+  <data name="GenConfigEnregistree" xml:space="preserve"><value>تم حفظ الإعدادات.</value></data>
+  <data name="GenConfigReinitialisee" xml:space="preserve"><value>تمت استعادة القيم الافتراضية.</value></data>
+  <data name="GenLancementTitre" xml:space="preserve"><value>الإطلاق</value></data>
+  <data name="GenAucunModele" xml:space="preserve"><value>لا يوجد نموذج للتوليد</value></data>
+  <data name="GenAucunModeleDesc" xml:space="preserve"><value>أنشئ أولًا نموذجًا في نمذجة المشروع.</value></data>
+  <data name="GenModele" xml:space="preserve"><value>النموذج</value></data>
+  <data name="GenModeleLibelle" xml:space="preserve"><value>{0} — الإصدار {1} ({2})</value></data>
+  <data name="GenPrevisualiser" xml:space="preserve"><value>معاينة</value></data>
+  <data name="GenZip" xml:space="preserve"><value>تنزيل ملف ZIP</value></data>
+  <data name="GenAppliquer" xml:space="preserve"><value>تطبيق على مجلد الخادم</value></data>
+  <data name="GenZipAide" xml:space="preserve"><value>يحتوي ملف ZIP على كل الشفرة المولَّدة (التوليد الأول)؛ يعيد التطبيق توليد مجلد الخادم ولا يمس الملفات المعدَّلة يدويًا إلا بعد التأكيد.</value></data>
+  <data name="GenIncoherent" xml:space="preserve"><value>التوليد غير ممكن: صحّح هذه النقاط أولًا.</value></data>
+  <data name="GenPosition" xml:space="preserve"><value>السطر {0}، العمود {1}</value></data>
+  <data name="GenRapport" xml:space="preserve"><value>اكتمل التطبيق: كُتب {0} ملف، وحُذف {1}، وينتظر {2} التأكيد، ورُفض {3}.</value></data>
+  <data name="GenApercuVide" xml:space="preserve"><value>لا شيء للتوليد لهذا النموذج.</value></data>
+  <data name="GenApercuResume" xml:space="preserve"><value>{0} ملف: {1} جديد، {2} معدَّل، {3} متعارض، {4} للحذف.</value></data>
+  <data name="GenApercuCaption" xml:space="preserve"><value>خطة إعادة التوليد، ملفًا ملفًا</value></data>
+  <data name="GenColFichier" xml:space="preserve"><value>الملف</value></data>
+  <data name="GenColStatut" xml:space="preserve"><value>الحالة</value></data>
+  <data name="GenColConfirmation" xml:space="preserve"><value>التأكيد</value></data>
+  <data name="GenColDiff" xml:space="preserve"><value>الفروقات</value></data>
+  <data name="GenStatutNouveau" xml:space="preserve"><value>جديد</value></data>
+  <data name="GenStatutInchange" xml:space="preserve"><value>دون تغيير</value></data>
+  <data name="GenStatutModifieParGenerateur" xml:space="preserve"><value>معدَّل بواسطة المولِّد</value></data>
+  <data name="GenStatutConflit" xml:space="preserve"><value>تعارض (معدَّل يدويًا)</value></data>
+  <data name="GenStatutSupprimeDuModele" xml:space="preserve"><value>غير موجود في النموذج (للحذف)</value></data>
+  <data name="GenStatutIgnoreUneSeuleFois" xml:space="preserve"><value>يُولَّد مرة واحدة (محفوظ)</value></data>
+  <data name="GenStatutManuel" xml:space="preserve"><value>ملف يدوي (محفوظ)</value></data>
+  <data name="GenConfirmerEcraser" xml:space="preserve"><value>استبدال</value></data>
+  <data name="GenConfirmerSupprimer" xml:space="preserve"><value>حذف</value></data>
+  <data name="GenVoirDiff" xml:space="preserve"><value>عرض الفروقات</value></data>
+  <data name="GenDiffAria" xml:space="preserve"><value>فروقات الملف {0}</value></data>
+  <data name="GenZipTelecharge" xml:space="preserve"><value>تم تنزيل الأرشيف {0}.</value></data>
+  <data name="GenHistoriqueTitre" xml:space="preserve"><value>سجل التوليد</value></data>
+  <data name="GenHistoriqueErreur" xml:space="preserve"><value>تعذر تحميل السجل</value></data>
+  <data name="GenHistoriqueVide" xml:space="preserve"><value>لا يوجد توليد لهذا المشروع</value></data>
+  <data name="GenHistoriqueVideDesc" xml:space="preserve"><value>يُسجَّل هنا كل ملف ZIP يُنزَّل وكل تطبيق على مجلد الخادم.</value></data>
+  <data name="GenHistoriqueCaption" xml:space="preserve"><value>عمليات التوليد للمشروع، من الأحدث إلى الأقدم</value></data>
+  <data name="GenColDate" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="GenColVersion" xml:space="preserve"><value>إصدار النموذج</value></data>
+  <data name="GenColFichiers" xml:space="preserve"><value>الملفات</value></data>
+  <data name="GenColDuree" xml:space="preserve"><value>المدة</value></data>
+  <data name="GenColLanceur" xml:space="preserve"><value>أطلقها</value></data>
+  <data name="GenVersionNum" xml:space="preserve"><value>إ{0}</value></data>
+  <data name="GenExecEnCours" xml:space="preserve"><value>قيد التنفيذ</value></data>
+  <data name="GenExecSucces" xml:space="preserve"><value>ناجحة</value></data>
+  <data name="GenExecEchec" xml:space="preserve"><value>فاشلة</value></data>
+  <data name="GenDureeMs" xml:space="preserve"><value>{0} مللي ثانية</value></data>
+  <data name="GenPagination" xml:space="preserve"><value>ترقيم صفحات السجل</value></data>
+  <data name="GenPrecedent" xml:space="preserve"><value>السابق</value></data>
+  <data name="GenSuivant" xml:space="preserve"><value>التالي</value></data>
+  <data name="GenPageSur" xml:space="preserve"><value>الصفحة {0} من {1}</value></data>
+  <data name="GenTemplatesTitre" xml:space="preserve"><value>قوالب التوليد</value></data>
+  <data name="GenTemplatesErreur" xml:space="preserve"><value>تعذر تحميل القوالب</value></data>
+  <data name="GenTemplatesVide" xml:space="preserve"><value>لا توجد قوالب</value></data>
+  <data name="GenTemplatesFiltre" xml:space="preserve"><value>التصفية بالاسم</value></data>
+  <data name="GenTemplatesListe" xml:space="preserve"><value>القوالب الفعلية للمشروع</value></data>
+  <data name="GenOrigineEmbarque" xml:space="preserve"><value>افتراضي</value></data>
+  <data name="GenOrigineGlobal" xml:space="preserve"><value>عام</value></data>
+  <data name="GenOrigineProjet" xml:space="preserve"><value>مُخصَّص</value></data>
+  <data name="GenTemplateChoisir" xml:space="preserve"><value>اختر قالبًا لعرضه أو تخصيصه.</value></data>
+  <data name="GenTemplateInfos" xml:space="preserve"><value>الطبقة: {0} · النطاق: {1} · المصدر: {2}</value></data>
+  <data name="GenCoucheEntite" xml:space="preserve"><value>الكيانات</value></data>
+  <data name="GenCoucheDto" xml:space="preserve"><value>كائنات النقل</value></data>
+  <data name="GenCoucheMapping" xml:space="preserve"><value>التحويل</value></data>
+  <data name="GenCoucheRepository" xml:space="preserve"><value>المستودعات</value></data>
+  <data name="GenCoucheService" xml:space="preserve"><value>الخدمات</value></data>
+  <data name="GenCoucheOrchestration" xml:space="preserve"><value>التنسيق</value></data>
+  <data name="GenCoucheController" xml:space="preserve"><value>المتحكمات</value></data>
+  <data name="GenCoucheApiClient" xml:space="preserve"><value>عملاء الواجهة البرمجية</value></data>
+  <data name="GenCoucheFrontService" xml:space="preserve"><value>خدمات الواجهة</value></data>
+  <data name="GenCoucheFrontModel" xml:space="preserve"><value>نماذج الواجهة</value></data>
+  <data name="GenCouchePage" xml:space="preserve"><value>الصفحات</value></data>
+  <data name="GenCoucheSql" xml:space="preserve"><value>SQL</value></data>
+  <data name="GenCoucheDocker" xml:space="preserve"><value>Docker</value></data>
+  <data name="GenCoucheCi" xml:space="preserve"><value>التكامل المستمر</value></data>
+  <data name="GenPorteeEntite" xml:space="preserve"><value>مرة لكل كيان</value></data>
+  <data name="GenPorteeModule" xml:space="preserve"><value>مرة لكل وحدة</value></data>
+  <data name="GenPorteeModele" xml:space="preserve"><value>مرة للنموذج</value></data>
+  <data name="GenTemplateChemin" xml:space="preserve"><value>مسار المخرجات (قالب)</value></data>
+  <data name="GenTemplateContenu" xml:space="preserve"><value>محتوى القالب (Scriban)</value></data>
+  <data name="GenTemplateInvalide" xml:space="preserve"><value>رُفض القالب: فشل العرض التجريبي ولم يُحفظ شيء.</value></data>
+  <data name="GenTemplateEnregistrer" xml:space="preserve"><value>حفظ التخصيص</value></data>
+  <data name="GenTemplateRestaurer" xml:space="preserve"><value>استعادة الأصل</value></data>
+  <data name="GenTemplateRestaurerMessage" xml:space="preserve"><value>سيُحذف تخصيص القالب {0}: سيُطبَّق القالب الافتراضي مجددًا في التوليد التالي.</value></data>
+  <data name="GenTemplateEnregistre" xml:space="preserve"><value>تم حفظ القالب: سيُستخدم في التوليد التالي.</value></data>
+  <data name="GenTemplateRestaure" xml:space="preserve"><value>تمت استعادة القالب الأصلي.</value></data>
 </root>

@@ -1,0 +1,157 @@
+@using Gprojet.Backend.Contracts.Generation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Generation
+@using Gprojet.Front.Services
+@using Microsoft.AspNetCore.Components.Forms
+@inject GenerationService Service
+@inject NotificationUiService Notifications
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+@* Configuration de génération du projet : pile, architecture, dépôt cible (référence informative, jamais un jeton) et branche. Listes déroulantes = référentiels du serveur. *@
+<section class="gen-bloc" aria-labelledby="gen-config-titre">
+    <h2 id="gen-config-titre" class="md-section-titre">@T["GenConfigTitre"]</h2>
+    @if (_etat == Etat.Chargement)
+    {
+        <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+    }
+    else if (_etat == Etat.Erreur)
+    {
+        <div class="empty-state" role="alert">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <p class="title">@T["GenConfigErreur"]</p>
+            <p class="desc">@_messageErreur</p>
+            <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+        </div>
+    }
+    else
+    {
+        @if (_config!.Id is null)
+        {
+            <p class="kanban-aide" id="gen-config-defaut">@T["GenConfigParDefaut"]</p>
+        }
+        <EditForm Model="_formulaire" OnValidSubmit="EnregistrerAsync" class="formulaire-corps">
+            <ValidationFluent Valider="_formulaire.Valider" />
+            <fieldset class="gen-champs" disabled="@(!PeutEcrire)">
+                <legend class="sr-only">@T["GenConfigTitre"]</legend>
+                <div class="form-ligne">
+                    <div class="form-group">
+                        <label for="gen-stack-back">@T["GenStackBack"]</label>
+                        <InputSelect id="gen-stack-back" class="form-input" @bind-Value="_formulaire.StackBack">
+                            @foreach (var v in Enum.GetValues<StackBackDto>())
+                            {
+                                <option value="@v">@T["GenStackBack" + v]</option>
+                            }
+                        </InputSelect>
+                    </div>
+                    <div class="form-group">
+                        <label for="gen-stack-front">@T["GenStackFront"]</label>
+                        <InputSelect id="gen-stack-front" class="form-input" @bind-Value="_formulaire.StackFront">
+                            @foreach (var v in Enum.GetValues<StackFrontDto>())
+                            {
+                                <option value="@v">@T["GenStackFront" + v]</option>
+                            }
+                        </InputSelect>
+                    </div>
+                    <div class="form-group">
+                        <label for="gen-architecture">@T["GenArchitecture"]</label>
+                        <InputSelect id="gen-architecture" class="form-input" @bind-Value="_formulaire.Architecture">
+                            @foreach (var v in Enum.GetValues<ArchitectureGenerationDto>())
+                            {
+                                <option value="@v">@T["GenArchitecture" + v]</option>
+                            }
+                        </InputSelect>
+                    </div>
+                </div>
+                <div class="form-ligne">
+                    <div class="form-group">
+                        <label for="gen-depot">@T["GenDepot"]</label>
+                        <InputText id="gen-depot" class="form-input" dir="ltr" @bind-Value="_formulaire.DepotGitlabId" maxlength="100" aria-describedby="gen-depot-aide" />
+                        <small id="gen-depot-aide" class="kanban-aide">@T["GenDepotAide"]</small>
+                        <ValidationMessage For="() => _formulaire.DepotGitlabId" role="alert" />
+                    </div>
+                    <div class="form-group">
+                        <label for="gen-branche">@T["GenBranche"]</label>
+                        <InputText id="gen-branche" class="form-input" dir="ltr" @bind-Value="_formulaire.BrancheCible" maxlength="100" aria-required="true" />
+                        <ValidationMessage For="() => _formulaire.BrancheCible" role="alert" />
+                    </div>
+                </div>
+            </fieldset>
+            @if (!PeutEcrire)
+            {
+                <p class="kanban-aide" id="gen-config-sans-droit">@T["GenSansDroit"]</p>
+            }
+            <div class="formulaire-actions">
+                <button type="submit" id="gen-config-enregistrer" class="toolbar-btn primary" disabled="@(!PeutEcrire)">
+                    <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> @T["GenConfigEnregistrer"]
+                </button>
+                <button type="button" id="gen-config-reinitialiser" class="toolbar-btn" disabled="@(!PeutEcrire || _config.Id is null)" @onclick="ReinitialiserAsync">
+                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> @T["GenConfigReinitialiser"]
+                </button>
+            </div>
+        </EditForm>
+    }
+</section>
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private ConfigGenerationDto? _config;
+    private FormulaireConfigGeneration _formulaire = new();
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    /// <summary>Droit d'écriture du suivi du projet (le serveur reste l'autorité : 403 sinon).</summary>
+    [Parameter] public bool PeutEcrire { get; set; }
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            Appliquer(await Service.ObtenirConfigAsync(ProjetId));
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private void Appliquer(ConfigGenerationDto config)
+    {
+        _config = config;
+        _formulaire = FormulaireConfigGeneration.Depuis(config);
+    }
+
+    private async Task EnregistrerAsync()
+    {
+        try
+        {
+            Appliquer(await Service.EnregistrerConfigAsync(ProjetId, _formulaire, _config!.Version));
+            Notifications.Succes(T["GenConfigEnregistree"]);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private async Task ReinitialiserAsync()
+    {
+        try
+        {
+            Appliquer(await Service.ReinitialiserConfigAsync(ProjetId));
+            Notifications.Succes(T["GenConfigReinitialisee"]);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+}

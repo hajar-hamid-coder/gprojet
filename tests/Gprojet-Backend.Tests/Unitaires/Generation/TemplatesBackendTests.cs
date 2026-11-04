@@ -147,5 +147,18 @@ public sealed partial class TemplatesBackendTests
             Task.FromResult(cible == CibleCorrespondance.Postgresql ? MoteurGenerationTests.Types.Postgresql : MoteurGenerationTests.Types.Csharp);
 
         public void AjouterExecution(ExecutionGeneration execution) => throw new NotSupportedException();
+
+        public void Ajouter(Gprojet.Backend.Entities.EntiteAuditable entite) => throw new NotSupportedException();
+
+        public void Supprimer(Gprojet.Backend.Entities.EntiteAuditable entite) => throw new NotSupportedException();
+
+        public void AppliquerVersionAttendue(Gprojet.Backend.Entities.EntiteAuditable entite, uint version) => throw new NotSupportedException();
+
+        public Task<ConfigGeneration?> ObtenirConfigSuivieAsync(Guid projetId, CancellationToken ct = default) => throw new NotSupportedException();
+
+        public Task<TemplateGeneration?> ObtenirSurchargeSuivieAsync(Guid configId, string nom, CancellationToken ct = default) => throw new NotSupportedException();
+
+        public Task<Gprojet.Backend.Common.PageResultat<Gprojet.Backend.Common.ExecutionGenerationResume>> ListerExecutionsAsync(Guid projetId, Guid? modeleId, Gprojet.Backend.Common.PageRequete page, CancellationToken ct = default) =>
+            throw new NotSupportedException();
     }
 }

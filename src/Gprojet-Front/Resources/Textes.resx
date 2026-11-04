@@ -998,4 +998,110 @@
   <data name="MdExportErreur" xml:space="preserve"><value>L'export a échoué.</value></data>
   <data name="MdExportPngIndisponible" xml:space="preserve"><value>Le navigateur n'a pas pu produire le PNG : utilisez le SVG ou le PDF.</value></data>
   <data name="MdExportApercuAbsent" xml:space="preserve"><value>Aucun aperçu à exporter : saisissez un texte valide.</value></data>
+  <data name="MdLienGeneration" xml:space="preserve"><value>Génération de code</value></data>
+  <data name="GenTitre" xml:space="preserve"><value>Génération de code</value></data>
+  <data name="GenRetourModelisation" xml:space="preserve"><value>Retour à la modélisation</value></data>
+  <data name="GenErreur" xml:space="preserve"><value>Impossible de charger la génération</value></data>
+  <data name="GenSansDroit" xml:space="preserve"><value>Seuls le chef de l'entité détentrice, le chef de projet et les membres de l'équipe peuvent modifier ou lancer une génération.</value></data>
+  <data name="GenConfigTitre" xml:space="preserve"><value>Configuration</value></data>
+  <data name="GenConfigErreur" xml:space="preserve"><value>Impossible de charger la configuration</value></data>
+  <data name="GenConfigParDefaut" xml:space="preserve"><value>Aucune configuration enregistrée : les valeurs par défaut s'appliquent.</value></data>
+  <data name="GenStackBack" xml:space="preserve"><value>Pile serveur</value></data>
+  <data name="GenStackBackDotnet10" xml:space="preserve"><value>.NET 10</value></data>
+  <data name="GenStackFront" xml:space="preserve"><value>Pile cliente</value></data>
+  <data name="GenStackFrontBlazorWasm" xml:space="preserve"><value>Blazor WebAssembly</value></data>
+  <data name="GenArchitecture" xml:space="preserve"><value>Architecture</value></data>
+  <data name="GenArchitectureCouchesGp" xml:space="preserve"><value>Couches GP (Web, Orchestration, Services, Repositories)</value></data>
+  <data name="GenDepot" xml:space="preserve"><value>Dépôt cible</value></data>
+  <data name="GenDepotAide" xml:space="preserve"><value>Référence informative (chemin groupe/projet ou identifiant). Ne saisissez jamais de jeton d'accès.</value></data>
+  <data name="GenBranche" xml:space="preserve"><value>Branche cible</value></data>
+  <data name="GenConfigEnregistrer" xml:space="preserve"><value>Enregistrer la configuration</value></data>
+  <data name="GenConfigReinitialiser" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
+  <data name="GenConfigEnregistree" xml:space="preserve"><value>Configuration enregistrée.</value></data>
+  <data name="GenConfigReinitialisee" xml:space="preserve"><value>Valeurs par défaut rétablies.</value></data>
+  <data name="GenLancementTitre" xml:space="preserve"><value>Lancement</value></data>
+  <data name="GenAucunModele" xml:space="preserve"><value>Aucun modèle à générer</value></data>
+  <data name="GenAucunModeleDesc" xml:space="preserve"><value>Créez d'abord un modèle dans la modélisation du projet.</value></data>
+  <data name="GenModele" xml:space="preserve"><value>Modèle</value></data>
+  <data name="GenModeleLibelle" xml:space="preserve"><value>{0} — version {1} ({2})</value></data>
+  <data name="GenPrevisualiser" xml:space="preserve"><value>Prévisualiser</value></data>
+  <data name="GenZip" xml:space="preserve"><value>Télécharger le ZIP</value></data>
+  <data name="GenAppliquer" xml:space="preserve"><value>Appliquer au dossier du serveur</value></data>
+  <data name="GenZipAide" xml:space="preserve"><value>Le ZIP contient tout le code généré (première génération) ; l'application régénère le dossier du serveur et ne touche aux fichiers retouchés à la main qu'après confirmation.</value></data>
+  <data name="GenIncoherent" xml:space="preserve"><value>La génération est impossible : corrigez d'abord ces points.</value></data>
+  <data name="GenPosition" xml:space="preserve"><value>ligne {0}, colonne {1}</value></data>
+  <data name="GenRapport" xml:space="preserve"><value>Application terminée : {0} fichier(s) écrit(s), {1} supprimé(s), {2} en attente de confirmation, {3} refusé(s).</value></data>
+  <data name="GenApercuVide" xml:space="preserve"><value>Rien à générer pour ce modèle.</value></data>
+  <data name="GenApercuResume" xml:space="preserve"><value>{0} fichier(s) : {1} nouveau(x), {2} modifié(s), {3} en conflit, {4} à supprimer.</value></data>
+  <data name="GenApercuCaption" xml:space="preserve"><value>Plan de régénération, fichier par fichier</value></data>
+  <data name="GenColFichier" xml:space="preserve"><value>Fichier</value></data>
+  <data name="GenColStatut" xml:space="preserve"><value>Statut</value></data>
+  <data name="GenColConfirmation" xml:space="preserve"><value>Confirmation</value></data>
+  <data name="GenColDiff" xml:space="preserve"><value>Différences</value></data>
+  <data name="GenStatutNouveau" xml:space="preserve"><value>Nouveau</value></data>
+  <data name="GenStatutInchange" xml:space="preserve"><value>Inchangé</value></data>
+  <data name="GenStatutModifieParGenerateur" xml:space="preserve"><value>Modifié par le générateur</value></data>
+  <data name="GenStatutConflit" xml:space="preserve"><value>Conflit (retouché à la main)</value></data>
+  <data name="GenStatutSupprimeDuModele" xml:space="preserve"><value>Absent du modèle (à supprimer)</value></data>
+  <data name="GenStatutIgnoreUneSeuleFois" xml:space="preserve"><value>Généré une seule fois (conservé)</value></data>
+  <data name="GenStatutManuel" xml:space="preserve"><value>Fichier manuel (conservé)</value></data>
+  <data name="GenConfirmerEcraser" xml:space="preserve"><value>Écraser</value></data>
+  <data name="GenConfirmerSupprimer" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="GenVoirDiff" xml:space="preserve"><value>Voir les différences</value></data>
+  <data name="GenDiffAria" xml:space="preserve"><value>Différences du fichier {0}</value></data>
+  <data name="GenZipTelecharge" xml:space="preserve"><value>Archive {0} téléchargée.</value></data>
+  <data name="GenHistoriqueTitre" xml:space="preserve"><value>Historique des générations</value></data>
+  <data name="GenHistoriqueErreur" xml:space="preserve"><value>Impossible de charger l'historique</value></data>
+  <data name="GenHistoriqueVide" xml:space="preserve"><value>Aucune génération pour ce projet</value></data>
+  <data name="GenHistoriqueVideDesc" xml:space="preserve"><value>Chaque ZIP téléchargé ou application au dossier du serveur est enregistré ici.</value></data>
+  <data name="GenHistoriqueCaption" xml:space="preserve"><value>Générations du projet, de la plus récente à la plus ancienne</value></data>
+  <data name="GenColDate" xml:space="preserve"><value>Date</value></data>
+  <data name="GenColVersion" xml:space="preserve"><value>Version du modèle</value></data>
+  <data name="GenColFichiers" xml:space="preserve"><value>Fichiers</value></data>
+  <data name="GenColDuree" xml:space="preserve"><value>Durée</value></data>
+  <data name="GenColLanceur" xml:space="preserve"><value>Lancée par</value></data>
+  <data name="GenVersionNum" xml:space="preserve"><value>v{0}</value></data>
+  <data name="GenExecEnCours" xml:space="preserve"><value>En cours</value></data>
+  <data name="GenExecSucces" xml:space="preserve"><value>Réussie</value></data>
+  <data name="GenExecEchec" xml:space="preserve"><value>Échec</value></data>
+  <data name="GenDureeMs" xml:space="preserve"><value>{0} ms</value></data>
+  <data name="GenPagination" xml:space="preserve"><value>Pagination de l'historique</value></data>
+  <data name="GenPrecedent" xml:space="preserve"><value>Précédent</value></data>
+  <data name="GenSuivant" xml:space="preserve"><value>Suivant</value></data>
+  <data name="GenPageSur" xml:space="preserve"><value>Page {0} sur {1}</value></data>
+  <data name="GenTemplatesTitre" xml:space="preserve"><value>Templates de génération</value></data>
+  <data name="GenTemplatesErreur" xml:space="preserve"><value>Impossible de charger les templates</value></data>
+  <data name="GenTemplatesVide" xml:space="preserve"><value>Aucun template disponible</value></data>
+  <data name="GenTemplatesFiltre" xml:space="preserve"><value>Filtrer par nom</value></data>
+  <data name="GenTemplatesListe" xml:space="preserve"><value>Templates effectifs du projet</value></data>
+  <data name="GenOrigineEmbarque" xml:space="preserve"><value>Par défaut</value></data>
+  <data name="GenOrigineGlobal" xml:space="preserve"><value>Global</value></data>
+  <data name="GenOrigineProjet" xml:space="preserve"><value>Surchargé</value></data>
+  <data name="GenTemplateChoisir" xml:space="preserve"><value>Choisissez un template pour le consulter ou le personnaliser.</value></data>
+  <data name="GenTemplateInfos" xml:space="preserve"><value>Couche : {0} · Portée : {1} · Origine : {2}</value></data>
+  <data name="GenCoucheEntite" xml:space="preserve"><value>Entités</value></data>
+  <data name="GenCoucheDto" xml:space="preserve"><value>DTO</value></data>
+  <data name="GenCoucheMapping" xml:space="preserve"><value>Mapping</value></data>
+  <data name="GenCoucheRepository" xml:space="preserve"><value>Repositories</value></data>
+  <data name="GenCoucheService" xml:space="preserve"><value>Services</value></data>
+  <data name="GenCoucheOrchestration" xml:space="preserve"><value>Orchestration</value></data>
+  <data name="GenCoucheController" xml:space="preserve"><value>Contrôleurs</value></data>
+  <data name="GenCoucheApiClient" xml:space="preserve"><value>Clients d'API</value></data>
+  <data name="GenCoucheFrontService" xml:space="preserve"><value>Services du front</value></data>
+  <data name="GenCoucheFrontModel" xml:space="preserve"><value>Modèles du front</value></data>
+  <data name="GenCouchePage" xml:space="preserve"><value>Pages</value></data>
+  <data name="GenCoucheSql" xml:space="preserve"><value>SQL</value></data>
+  <data name="GenCoucheDocker" xml:space="preserve"><value>Docker</value></data>
+  <data name="GenCoucheCi" xml:space="preserve"><value>Intégration continue</value></data>
+  <data name="GenPorteeEntite" xml:space="preserve"><value>une fois par entité</value></data>
+  <data name="GenPorteeModule" xml:space="preserve"><value>une fois par module</value></data>
+  <data name="GenPorteeModele" xml:space="preserve"><value>une fois pour le modèle</value></data>
+  <data name="GenTemplateChemin" xml:space="preserve"><value>Chemin de sortie (template)</value></data>
+  <data name="GenTemplateContenu" xml:space="preserve"><value>Contenu du template (Scriban)</value></data>
+  <data name="GenTemplateInvalide" xml:space="preserve"><value>Template refusé : le rendu d'essai a échoué, rien n'a été enregistré.</value></data>
+  <data name="GenTemplateEnregistrer" xml:space="preserve"><value>Enregistrer la surcharge</value></data>
+  <data name="GenTemplateRestaurer" xml:space="preserve"><value>Restaurer l'original</value></data>
+  <data name="GenTemplateRestaurerMessage" xml:space="preserve"><value>La surcharge du template {0} sera supprimée : le template par défaut s'appliquera de nouveau à la prochaine génération.</value></data>
+  <data name="GenTemplateEnregistre" xml:space="preserve"><value>Template enregistré : il sera utilisé à la prochaine génération.</value></data>
+  <data name="GenTemplateRestaure" xml:space="preserve"><value>Template d'origine rétabli.</value></data>
 </root>

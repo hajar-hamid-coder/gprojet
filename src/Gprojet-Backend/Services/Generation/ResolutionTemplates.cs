@@ -16,8 +16,7 @@ internal static class ResolutionTemplates
         var resolus = embarques.ToDictionary(t => t.Nom, StringComparer.Ordinal);
         var parEnumeration = resolus.Values.Where(t => t.ParEnumeration).Select(t => t.Nom).ToHashSet(StringComparer.Ordinal);
         var uneSeuleFois = resolus.Values.Where(t => t.GenereUneSeuleFois).Select(t => t.Nom).ToHashSet(StringComparer.Ordinal);
-        foreach (var t in enBase.Where(t => t.ConfigId is null || t.ConfigId == configId)
-                     .OrderBy(t => t.ConfigId is null ? 0 : 1).ThenBy(t => t.Version).ThenBy(t => t.Id)) // le dernier l'emporte
+        foreach (var t in Applicables(enBase, configId)) // le dernier l'emporte
         {
             resolus[t.Nom] = new DefinitionTemplate(t.Nom, t.Couche, t.Portee, t.CheminSortie, t.Contenu,
                 t.ConfigId is null ? OrigineTemplate.Global : OrigineTemplate.Projet,
@@ -26,4 +25,8 @@ internal static class ResolutionTemplates
 
         return [.. resolus.Values.OrderBy(t => t.Nom, StringComparer.Ordinal)];
     }
+
+    /// <summary>Templates en base applicables à la configuration, du moins au plus prioritaire (global, puis projet ; version, puis id).</summary>
+    public static IEnumerable<TemplateGeneration> Applicables(IEnumerable<TemplateGeneration> enBase, Guid? configId) =>
+        enBase.Where(t => t.ConfigId is null || t.ConfigId == configId).OrderBy(t => t.ConfigId is null ? 0 : 1).ThenBy(t => t.Version).ThenBy(t => t.Id);
 }

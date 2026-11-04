@@ -1,0 +1,283 @@
+@using Gprojet.Backend.Contracts.Generation
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Services
+@using Microsoft.JSInterop
+@inject GenerationService Service
+@inject IJSRuntime Js
+@inject NotificationUiService Notifications
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+@* Lancement d'une génération : archive ZIP (première génération) ou régénération incrémentale dans le dossier du serveur, avec le plan fichier par fichier,
+   les diffs et la confirmation explicite de chaque conflit ou suppression. Le statut d'un fichier est dit par une icône ET un libellé. *@
+<section class="gen-bloc" aria-labelledby="gen-lancement-titre">
+    <h2 id="gen-lancement-titre" class="md-section-titre">@T["GenLancementTitre"]</h2>
+    @if (Modeles.Count == 0)
+    {
+        <div class="empty-state">
+            <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+            <p class="title">@T["GenAucunModele"]</p>
+            <p class="desc">@T["GenAucunModeleDesc"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="gen-modele">@T["GenModele"]</label>
+                <select id="gen-modele" class="form-input" value="@_modeleId" @onchange="ChoisirModele">
+                    @foreach (var m in Modeles)
+                    {
+                        <option value="@m.Id">@T["GenModeleLibelle", m.Nom, m.NumeroVersion, T["MdStatut" + m.Statut]]</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="gen-actions" role="group" aria-label="@T["GenLancementTitre"]">
+            <button type="button" id="gen-previsualiser" class="toolbar-btn" disabled="@_enCours" @onclick="PrevisualiserAsync">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> @T["GenPrevisualiser"]
+            </button>
+            <button type="button" id="gen-zip" class="toolbar-btn primary" disabled="@(_enCours || !PeutEcrire)" aria-describedby="gen-zip-aide" @onclick="TelechargerZipAsync">
+                <i class="fa-solid fa-file-zipper" aria-hidden="true"></i> @T["GenZip"]
+            </button>
+            <button type="button" id="gen-appliquer" class="toolbar-btn" disabled="@(_enCours || !PeutEcrire || _apercu is null || _apercu.Rapport.Erreurs.Count > 0)" aria-describedby="gen-zip-aide" @onclick="AppliquerAsync">
+                <i class="fa-solid fa-code-merge" aria-hidden="true"></i> @T["GenAppliquer"]
+            </button>
+        </div>
+        <p id="gen-zip-aide" class="kanban-aide">@T[PeutEcrire ? "GenZipAide" : "GenSansDroit"]</p>
+
+        <div aria-live="polite">
+            @if (_enCours)
+            {
+                <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+            }
+            @if (_messageErreur is not null)
+            {
+                <div class="message-erreur" role="alert">@_messageErreur</div>
+            }
+            @if (_erreursGeneration is { Count: > 0 })
+            {
+                <div class="gen-erreurs" role="alert">
+                    <p class="title">@T["GenIncoherent"]</p>
+                    <ul>
+                        @foreach (var e in _erreursGeneration)
+                        {
+                            <li>
+                                <code dir="ltr">@e.Template</code>
+                                @if (e.Ligne is not null)
+                                {
+                                    <strong class="gen-position">@T["GenPosition", e.Ligne, e.Colonne ?? 1]</strong>
+                                }
+                                @e.Message
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+            @if (_rapport is not null)
+            {
+                <p class="md-cmp-resume" role="status" id="gen-rapport">@T["GenRapport", _rapport.Ecrits.Count, _rapport.Supprimes.Count, _rapport.Conflits.Count + _rapport.SuppressionsProposees.Count, _rapport.Refus.Count]</p>
+                @if (_rapport.Refus.Count > 0)
+                {
+                    <ul class="gen-refus" role="alert">
+                        @foreach (var r in _rapport.Refus)
+                        {
+                            <li><code dir="ltr">@r</code></li>
+                        }
+                    </ul>
+                }
+            }
+            @if (_apercu is not null)
+            {
+                @if (_apercu.Elements.Count == 0 && _apercu.Rapport.Erreurs.Count == 0)
+                {
+                    <div class="empty-state" role="status">
+                        <i class="fa-solid fa-equals" aria-hidden="true"></i>
+                        <p class="title">@T["GenApercuVide"]</p>
+                    </div>
+                }
+                else if (_apercu.Elements.Count > 0)
+                {
+                    <p class="md-cmp-resume" role="status">@T["GenApercuResume", _apercu.Elements.Count, Nombre(StatutRegenerationDto.Nouveau), Nombre(StatutRegenerationDto.ModifieParGenerateur), Nombre(StatutRegenerationDto.Conflit), Nombre(StatutRegenerationDto.SupprimeDuModele)]</p>
+                    <div class="table-wrapper">
+                        <table class="data-table md-table gen-table">
+                            <caption>@T["GenApercuCaption"]</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">@T["GenColFichier"]</th>
+                                    <th scope="col">@T["GenColStatut"]</th>
+                                    <th scope="col">@T["GenColConfirmation"]</th>
+                                    <th scope="col">@T["GenColDiff"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var e in _apercu.Elements)
+                                {
+                                    <tr class="gen-statut-@e.Statut.ToString().ToLowerInvariant()">
+                                        <td dir="ltr"><code>@e.Chemin</code></td>
+                                        <td><span class="md-cmp-nature"><i class="fa-solid @Icone(e.Statut)" aria-hidden="true"></i> @T["GenStatut" + e.Statut]</span></td>
+                                        <td>
+                                            @if (Confirmable(e.Statut))
+                                            {
+                                                <label class="gen-confirmer">
+                                                    <input type="checkbox" checked="@_confirmes.Contains(e.Chemin)" disabled="@(!PeutEcrire)" @onchange="c => Confirmer(e.Chemin, c.Value is true)" />
+                                                    @T[e.Statut == StatutRegenerationDto.Conflit ? "GenConfirmerEcraser" : "GenConfirmerSupprimer"]
+                                                </label>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (e.Diff is not null)
+                                            {
+                                                <details class="gen-diff">
+                                                    <summary>@T["GenVoirDiff"]</summary>
+                                                    <pre dir="ltr" tabindex="0" aria-label="@T["GenDiffAria", e.Chemin]">@foreach (var ligne in e.Diff.Split('\n')) {<span class="@ClasseLigne(ligne)">@ligne
+</span>}</pre>
+                                                </details>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            }
+        </div>
+    }
+</section>
+
+@code {
+    private Guid _modeleId;
+    private bool _enCours;
+    private string? _messageErreur;
+    private PrevisualisationRegenerationDto? _apercu;
+    private RapportRegenerationDto? _rapport;
+    private IReadOnlyList<ErreurGenerationDto>? _erreursGeneration;
+    private readonly HashSet<string> _confirmes = new(StringComparer.Ordinal);
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    /// <summary>Versions du modèle du projet, de la plus récente à la plus ancienne.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<ModeleDto> Modeles { get; set; } = [];
+
+    [Parameter] public bool PeutEcrire { get; set; }
+
+    /// <summary>Appelé après une génération enregistrée dans l'historique (ZIP ou application).</summary>
+    [Parameter] public EventCallback OnExecute { get; set; }
+
+    private ModeleDto? Modele => Modeles.FirstOrDefault(m => m.Id == _modeleId);
+
+    protected override void OnParametersSet()
+    {
+        if (Modeles.Count > 0 && Modele is null)
+        {
+            _modeleId = Modeles[0].Id;
+            Reinitialiser();
+        }
+    }
+
+    private void ChoisirModele(ChangeEventArgs e)
+    {
+        if (Guid.TryParse(e.Value?.ToString(), out var id))
+        {
+            _modeleId = id;
+            Reinitialiser();
+        }
+    }
+
+    private void Reinitialiser()
+    {
+        _apercu = null;
+        _rapport = null;
+        _erreursGeneration = null;
+        _messageErreur = null;
+        _confirmes.Clear();
+    }
+
+    private static bool Confirmable(StatutRegenerationDto s) => s is StatutRegenerationDto.Conflit or StatutRegenerationDto.SupprimeDuModele;
+
+    private int Nombre(StatutRegenerationDto s) => _apercu!.Rapport.Compteurs.GetValueOrDefault(s);
+
+    private void Confirmer(string chemin, bool oui)
+    {
+        if (oui)
+        {
+            _confirmes.Add(chemin);
+        }
+        else
+        {
+            _confirmes.Remove(chemin);
+        }
+    }
+
+    private static string Icone(StatutRegenerationDto s) => s switch
+    {
+        StatutRegenerationDto.Nouveau => "fa-plus",
+        StatutRegenerationDto.Inchange => "fa-equals",
+        StatutRegenerationDto.ModifieParGenerateur => "fa-pen",
+        StatutRegenerationDto.Conflit => "fa-triangle-exclamation",
+        StatutRegenerationDto.SupprimeDuModele => "fa-trash",
+        StatutRegenerationDto.IgnoreUneSeuleFois => "fa-lock",
+        _ => "fa-hand",
+    };
+
+    private static string ClasseLigne(string ligne) => ligne.StartsWith("+++", StringComparison.Ordinal) || ligne.StartsWith("---", StringComparison.Ordinal) ? "gen-diff-entete"
+        : ligne.StartsWith('+') ? "gen-diff-ajout" : ligne.StartsWith('-') ? "gen-diff-retrait" : "";
+
+    private async Task ExecuterAsync(Func<ModeleDto, Task> action)
+    {
+        if (Modele is not { } modele)
+        {
+            return;
+        }
+
+        _enCours = true;
+        _messageErreur = null;
+        _erreursGeneration = null;
+        try
+        {
+            await action(modele);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException or JSException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+        }
+        finally
+        {
+            _enCours = false;
+        }
+    }
+
+    private Task PrevisualiserAsync() => ExecuterAsync(async m =>
+    {
+        _rapport = null;
+        _confirmes.Clear();
+        _apercu = await Service.PrevisualiserAsync(ProjetId, m.Id);
+        _erreursGeneration = _apercu.Rapport.Erreurs;
+    });
+
+    private Task TelechargerZipAsync() => ExecuterAsync(async m =>
+    {
+        var archive = await Service.ZipAsync(ProjetId, m);
+        if (archive.Contenu is null)
+        {
+            _erreursGeneration = archive.Echec?.Erreurs ?? [];
+        }
+        else
+        {
+            await Js.InvokeVoidAsync("gpTelecharger", archive.NomFichier, "application/zip", Convert.ToBase64String(archive.Contenu));
+            Notifications.Succes(T["GenZipTelecharge", archive.NomFichier]);
+        }
+
+        await OnExecute.InvokeAsync();
+    });
+
+    private Task AppliquerAsync() => ExecuterAsync(async m =>
+    {
+        _rapport = await Service.AppliquerAsync(ProjetId, m.Id, _confirmes);
+        _apercu = await Service.PrevisualiserAsync(ProjetId, m.Id);
+        _confirmes.Clear();
+        await OnExecute.InvokeAsync();
+    });
+}

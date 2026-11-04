@@ -1432,3 +1432,24 @@
 **Hypothèse retenue par défaut** : avis High (CVE-2026-102870, exécution de code via le débogueur Blazor WebAssembly) publié entre deux exécutions : Microsoft.AspNetCore.Components.WebAssembly.Server relevé de 10.0.13 à 10.0.14 dans Directory.Packages.props du dépôt ET dans le template socle-directory-packages-props (test d'alignement des versions) ; build 0 avertissement ; les autres paquets ASP.NET restent en 10.0.13
 **Impact si l'hypothèse est fausse** : relever les autres paquets ASP.NET à 10.0.14 pour l'alignement complet
 **Réponse utilisateur** : _en attente_
+
+### H-205 · P11-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-04 09:09
+**Question** : Configuration de génération et schéma ?
+**Hypothèse retenue par défaut** : aucun changement de schéma : config_generation porte stack back, stack front, architecture, dépôt GitLab (texte informatif validé : chemin ou identifiant, URL/espaces/préfixes de jeton glpat- ghp_ gho_ github_pat_ xoxb- eyj refusés) et branche cible (nom de référence Git) ; namespace racine sur modele_domaine (NamespaceRacine) ; SGBD cible unique POSTGRESQL ; aucune option générique stockée ; version_modele déjà présente dans execution_generation ; DELETE de la configuration remet les valeurs par défaut sans supprimer la ligne ni les templates surchargés
+**Impact si l'hypothèse est fausse** : migration et MLD pour options et colonnes
+**Réponse utilisateur** : _en attente_
+
+### H-206 · P11-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-04 09:09
+**Question** : Sortie ZIP : verbe, bornes, transport ?
+**Hypothèse retenue par défaut** : POST api/projets/{p}/modeles/{m}/generation/zip seulement (enregistre une exécution : un GET n'a pas d'effet de bord) ; ZIP construit en mémoire, trié, horodatage et attributs fixes, déterministe, bornes 10 000 fichiers et 100 Mo, noms d'entrée revérifiés contre le zip-slip ; modèle incohérent = 422 et exécution ECHEC enregistrée ; transmis au navigateur en base64 via gpTelecharger (borne pratique quelques dizaines de Mo)
+**Impact si l'hypothèse est fausse** : client attendant un GET ; flux pour les gros ZIP
+**Réponse utilisateur** : _en attente_
+
+### H-207 · P11-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-04 09:09
+**Question** : Personnalisation des templates par l'équipe ?
+**Hypothèse retenue par défaut** : limitée aux templates embarqués (PUT accepte seulement les noms embarqués, 404 sinon ; couche et portée reprises de l'embarqué) ; rendu d'essai dans le bac à sable sur ModeleExemple (2 modules, 2 entités, 1 énumération, 1 association) : invalide = 422 avec ligne et colonne, rien enregistré ; un template peut réussir l'essai et échouer sur un modèle réel (ECHEC + rapport à la génération) ; création d'un template de nom nouveau non prévue ; DELETE d'une surcharge = retour à l'embarqué
+**Impact si l'hypothèse est fausse** : extension aux templates de nom nouveau
+**Réponse utilisateur** : _en attente_

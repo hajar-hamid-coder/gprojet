@@ -25,6 +25,7 @@ public sealed class GenerationOrchestrator(
     IUnitOfWork unite,
     IGenerationService service,
     IRegenerationService regeneration,
+    IZipGenerationService zip,
     IEspacesGeneration espaces,
     IValidator<ApplicationRegenerationDto> validateur)
     : OrchestrateurModelisation(modeles, projets, perimetre, utilisateur, horloge, unite)
@@ -54,4 +55,17 @@ public sealed class GenerationOrchestrator(
         }, ct);
         return GenerationMapper.VersDto(rapport);
     }
+
+    /// <summary>
+    /// Génération complète en archive ZIP, pour une première génération : droit d'écriture du suivi (403 / 422), exécution enregistrée même en échec
+    /// (modèle incohérent : <see cref="ArchiveGenerationDto.Echec"/>, sans archive).
+    /// </summary>
+    public Task<ArchiveGenerationDto> ProduireZipAsync(Guid projetId, Guid modeleId, CancellationToken ct = default) =>
+        EcrireRetourAsync(projetId, modeleId, async (c, t) =>
+        {
+            var complet = Trouve(await Modeles.ChargerModeleCompletAsync(projetId, modeleId, t), "Modèle");
+            var resultat = await zip.ProduireAsync(c, complet, t);
+            return new ArchiveGenerationDto(resultat.Octets, $"{complet.NamespaceRacine}-v{complet.Version}.zip", resultat.NbFichiers,
+                resultat.EstReussi ? null : GenerationMapper.VersDto(resultat.Erreurs));
+        }, ct);
 }
