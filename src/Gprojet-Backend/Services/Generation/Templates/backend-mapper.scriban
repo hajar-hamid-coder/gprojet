@@ -48,7 +48,7 @@ namespace {{ modele.namespace_backend }}.Mapping.{{ module.namespace }};
 public static partial class {{ entite.classe }}Mapper
 {
 {{~ if entite.concurrence_effective ~}}
-    [MapProperty(nameof({{ entite.classe }}.VersionLigne), nameof({{ entite.dto.lecture }}.Version))]
+    [MapProperty(nameof({{ entite.classe }}.VersionLigne), nameof({{ entite.dto.lecture }}.{{ entite.jeton }}))]
 {{~ end ~}}
 {{~ for n in entite.navigations_lignee ~}}
 {{~ if n.type == "REFERENCE" && n.est_navigable && n.cible_libelle ~}}

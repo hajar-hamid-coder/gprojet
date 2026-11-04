@@ -67,7 +67,7 @@ public sealed partial class {{ entite.classe }}Orchestrator(
         await validateurModification.ValidateAndThrowAsync(dto, ct);
         var entite = await ChargerAsync(id, ct);
 {{~ if entite.concurrence_effective ~}}
-        depot.AppliquerVersionAttendue(entite, dto.Version);
+        depot.AppliquerVersionAttendue(entite, dto.{{ entite.jeton }});
 {{~ end ~}}
         {{ entite.classe }}Mapper.Appliquer(dto, entite);
         await unite.ExecuterDansTransactionAsync(async c =>

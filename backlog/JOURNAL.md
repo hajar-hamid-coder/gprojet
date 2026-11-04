@@ -873,3 +873,12 @@
 - **2026-11-04 09:09** — Hypothèse H-207 créée pour P11-T06 (bloquante : non).
 - **2026-11-04 09:09** — NOTE P11-T06 — exécuteur OK (essai 1) : EntitesTests|Architecture|Documentation|ModeleEf|Unitaires.Generation 231/231, GenerationApplication|RegenerationApi|GenerationZipApi|ModelePlateforme 6/6, front 252/252
 - **2026-11-04 09:13** — NOTE P11-T06 — vérificateur OK (essai 1) ; EditeurDiagrammeTexteTests instable (~2 échecs sur 9, hors P11-T06) → correctif à part
+- **2026-11-04 09:13** — NOTE P11-T06 — commit fc413a4
+- **2026-11-04 09:13** — P11-T06 EN_COURS → A_VALIDER — preuve : dotnet test unitaires Generation|SortieZip|ValidateurTemplate|EntitesTests|Architecture|Documentation|ModeleEf → 231/231 ; GenerationZipApi|RegenerationApi|GenerationApplication → 5/5 (ZIP = 76 chemins exacts écrits dans le test, aucune entrée .. / \ :, identique octet par octet, 422 si incohérent ; historique : version 1 puis 2, 76 fichiers, SUCCES puis ECHEC avec 0 fichier ; template invalide refusé avec ligne/colonne, valide pris en compte à la génération suivante) ; front 252/252 (17 bUnit) ; dotnet list package --vulnerable → aucun; vérificateur OK; commit fc413a4
+- **2026-11-04 09:28** — P11-T07 NON_FAIT → EN_COURS
+- **2026-11-04 09:28** — NOTE P11-T07 — délégué à executeur-opus (essai 1)
+- **2026-11-04 10:02** — Hypothèse H-208 créée pour P11-T07 (bloquante : non).
+- **2026-11-04 10:02** — Hypothèse H-209 créée pour P11-T07 (bloquante : non).
+- **2026-11-04 10:02** — Hypothèse H-210 créée pour P11-T07 (bloquante : non).
+- **2026-11-04 10:02** — NOTE P11-T07 — exécuteur OK (essai 1) : DogfoodingGenerationTests (1519 fichiers, compile 0/0, 13 règles + 236 bUnit générés, /health 200, 59 listes 200), lot 254/254, ModelisationApi+génération 22/22, front 252/252, 1217 écarts assumés documentés
+- **2026-11-04 10:05** — NOTE P11-T07 — vérificateur OK (essai 1)

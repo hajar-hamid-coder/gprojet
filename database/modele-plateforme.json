@@ -1,13 +1,13 @@
 {
   "formatVersion": 1,
   "nom": "GestionProjet",
-  "namespaceRacine": "Gprojet.Backend",
+  "namespaceRacine": "Gprojet",
   "modules": [
     {
       "code": "COMMUN",
       "nom": "Commun",
       "schemaBd": "commun",
-      "namespace": "Gprojet.Backend.Commun",
+      "namespace": "Commun",
       "ordre": 1,
       "enumerations": [
         {
@@ -234,7 +234,7 @@
           "estRacineAgregat": true,
           "avecAudit": false,
           "avecSuppressionLogique": false,
-          "avecConcurrence": true,
+          "avecConcurrence": false,
           "genererApi": true,
           "genererPages": true,
           "attributs": [
@@ -847,7 +847,7 @@
       "code": "MODELISATION",
       "nom": "Modelisation",
       "schemaBd": "modelisation",
-      "namespace": "Gprojet.Backend.Modelisation",
+      "namespace": "Modelisation",
       "ordre": 2,
       "enumerations": [
         {
@@ -4187,7 +4187,7 @@
       "code": "ORG",
       "nom": "Organisation",
       "schemaBd": "org",
-      "namespace": "Gprojet.Backend.Organisation",
+      "namespace": "Organisation",
       "ordre": 3,
       "enumerations": [
         {
@@ -5030,7 +5030,7 @@
       "code": "PLANIF",
       "nom": "Planification",
       "schemaBd": "planif",
-      "namespace": "Gprojet.Backend.Planification",
+      "namespace": "Planification",
       "ordre": 4,
       "enumerations": [
         {
@@ -6934,7 +6934,7 @@
       "code": "PROJET",
       "nom": "Projets",
       "schemaBd": "projet",
-      "namespace": "Gprojet.Backend.Projets",
+      "namespace": "Projets",
       "ordre": 5,
       "enumerations": [
         {
@@ -8335,7 +8335,7 @@
       "code": "TEMPS",
       "nom": "Temps",
       "schemaBd": "temps",
-      "namespace": "Gprojet.Backend.Temps",
+      "namespace": "Temps",
       "ordre": 6,
       "enumerations": [
         {

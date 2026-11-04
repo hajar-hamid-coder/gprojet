@@ -49,7 +49,7 @@ internal static partial class RetroIngenierieMcd
             var module = new Module
             {
                 ModeleId = modele.Id, Code = Tronquer(schema.ToUpperInvariant(), 50), Nom = schema, SchemaBd = schema,
-                Namespace = $"{namespaceRacine}.{Pascal(schema)}", Ordre = (short)(modules.Count + 1),
+                Namespace = Pascal(schema), Ordre = (short)(modules.Count + 1),
             };
             modules[schema] = module;
             modele.Modules.Add(module);

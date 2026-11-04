@@ -55,6 +55,8 @@ public sealed class RetroIngenierieMcdTests
     {
         var m = Transformer();
         m.Modules.Select(x => (x.Code, x.SchemaBd)).Should().Equal(("ORG", "org"), ("PROJET", "projet"));
+        // Espace de noms relatif au namespace racine (convention du générateur : {racine}.Backend.Entities.{module}).
+        m.Modules.Select(x => x.Namespace).Should().Equal("Org", "Projet");
         m.Modules.SelectMany(x => x.Entites).Select(e => e.NomTechnique).Should().BeEquivalentTo("agent", "competence", "entite", "projet", "rattachement");
 
         var nn = m.Associations.Where(a => a.Pattes.All(p => p.CardMax == CardinaliteMax.N)).ToDictionary(a => a.NomTechnique);

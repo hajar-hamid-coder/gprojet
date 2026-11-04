@@ -56,13 +56,14 @@ Tous sont dans `AjustementsModelePlateforme` (code de test versionné, chaque ci
 
 | Ajustement | Effet sur le SQL | Raison |
 |---|---|---|
-| Modules : nom lisible et espace de noms (`org` → `Organisation`, `Gprojet.Backend.Organisation`…) | aucun | modules métier de CLAUDE.md |
+| Modules : nom lisible et espace de noms relatif au namespace racine `Gprojet` (`org` → `Organisation`…) | aucun | modules métier de CLAUDE.md ; convention du générateur (P11-T07) : `{racine}.Backend.Entities.{module}` redonne `Gprojet.Backend.Entities.Organisation` |
+| `commun.historique` sans jeton de concurrence (P11-T07) | aucun (`xmin` est une colonne système) | l'historique est en ajout seul : le code réel ne lui donne pas de jeton |
 | Nature d'association déduite de la règle : CASCADE → composition, SET NULL → agrégation (57 et 13 associations) | aucun (R8 redonne le même `ON DELETE`) | la nature porte l'intention, la règle n'en est que la conséquence |
 | 4 unicités conditionnelles retirées : `org.rattachement.agent_id` (`WHERE date_fin IS NULL`), `planif.statut_workflow.workflow_id` (`est_initial`), `planif.workflow.type_element` (`est_defaut`), `projet.affectation_projet.projet_id` (`est_active`) | 4 index uniques en moins | la rétro-ingénierie les lit comme des unicités simples ; le schéma régénéré interdisait alors, par exemple, plus d'un rattachement par agent, historique compris |
 | 5 énumérations non reconnues déclarées : `modele_domaine.sgbd_cible`, `config_generation.stack_back` / `stack_front` / `architecture` (IN à une valeur, normalisé `col = 'X'` par PostgreSQL), `patte.card_min` (IN numérique, stockage ENTIER, codes ZERO / UN) | 5 CHECK régénérés, de même définition normalisée | intention exprimée par `CHECK (col IN (…))` dans 01-schema.sql |
 
 Déjà fidèles sans ajustement : rôles des pattes (noms des colonnes de FK, réflexives), règles `ON DELETE`, options audit / suppression logique
-(colonnes présentes) et concurrence (`xmin`, option par défaut), longueurs `varchar`, précisions `numeric`, valeurs par défaut de la liste blanche,
+(colonnes présentes) et concurrence (`xmin`, option par défaut, sauf l'historique), longueurs `varchar`, précisions `numeric`, valeurs par défaut de la liste blanche,
 nullabilité, les 64 tables et leurs 982 colonnes au type près.
 
 ### Écarts irréductibles

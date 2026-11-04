@@ -1453,3 +1453,24 @@
 **Hypothèse retenue par défaut** : limitée aux templates embarqués (PUT accepte seulement les noms embarqués, 404 sinon ; couche et portée reprises de l'embarqué) ; rendu d'essai dans le bac à sable sur ModeleExemple (2 modules, 2 entités, 1 énumération, 1 association) : invalide = 422 avec ligne et colonne, rien enregistré ; un template peut réussir l'essai et échouer sur un modèle réel (ECHEC + rapport à la génération) ; création d'un template de nom nouveau non prévue ; DELETE d'une surcharge = retour à l'embarqué
 **Impact si l'hypothèse est fausse** : extension aux templates de nom nouveau
 **Réponse utilisateur** : _en attente_
+
+### H-208 · P11-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-04 10:02
+**Question** : Résultat du dogfooding de la génération ?
+**Hypothèse retenue par défaut** : squelette généré depuis database/modele-plateforme.json : 1519 fichiers, compile -warnaserror, 13 règles de couches et 236 tests bUnit générés passent, SQL appliqué sur base jetable, /health 200 et les 59 listes GET 200 ; comparaison avec le code réel : 1217 écarts tous assumés (STRUCT-COUCHE 2, STRUCT-MODULE 42, ENT-TABLE 4, ENT-CLASSE 1, ENT-COLONNE 1, ENT-PROPRIETE-TYPE 81, ENT-NAVIGATION 78, EF-FK-NOM 106, EF-INDEX 125, EF-INDEX-DEFINITION 11, EF-CHECK 161, DTO-ABSENT 172, DTO-PROPRIETE 433) documentés dans docs/modules/generation.md et docs/modules/generation.ecarts.txt (régénérable par GP_REGENERER_DOGFOODING=1) ; concordent exactement : 4 projets de la solution, 9 dossiers de couches du backend, noms des 59 classes d'entité, noms de propriété et nullabilité des colonnes, toutes les FK avec ON DELETE
+**Impact si l'hypothèse est fausse** : le test DogfoodingGenerationTests dépend du code réel : toute évolution des entités, DTO, configuration EF ou dossiers le fait échouer jusqu'à régénération et relecture du diff
+**Réponse utilisateur** : _en attente_
+
+### H-209 · P11-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-04 10:02
+**Question** : Corrections apportées aux templates et au modèle ?
+**Hypothèse retenue par défaut** : 5 corrections mesurées : (1) namespaces de modules relatifs à la racine (rétro-ingénierie produisait des namespaces absolus : Gprojet.Backend.Backend…) — RetroIngenierieMcd, AjustementsModelePlateforme, modele-plateforme.json régénéré, .sql et 630 écarts inchangés ; (2) valeurs d'énumération commençant par un chiffre → membre Valeur1 ; (3) jeton de concurrence nommé VersionLigne si la lignée a déjà un attribut Version (variable de rendu entite.jeton, 5 templates) ; (4) noms de navigation uniques sur tout le modèle (rôle de la patte source, puis nom d'association, puis numéro) ; (5) commun.historique sans jeton xmin par ajustement déclaratif
+**Impact si l'hypothèse est fausse** : renommage de propriétés générées seulement ; modèles sans collision inchangés
+**Réponse utilisateur** : _en attente_
+
+### H-210 · P11-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-04 10:02
+**Question** : Limites restantes du générateur ?
+**Hypothèse retenue par défaut** : le modèle de la plateforme n'a pas d'héritage : aucune hiérarchie TPH/TPT/TPC compilée (H-195 reste ouverte) ; H-194 (N:N porteuses non générées), H-198 (front sans OIDC), H-200 (icônes et police) restent ouvertes ; la nullabilité des propriétés de DTO de type référence n'est pas comparée (seul le type CLR) ; pages Razor comparées par dossier seulement ; pluriels de routes générées mot à mot (entite-organisationnelles) ; noms d'énumération issus de la rétro-ingénierie (ProjetStatut au lieu de StatutProjet) ; le code réel utilise des DTO de cas d'usage (Saisie…Dto), pas les 4 DTO CRUD générés
+**Impact si l'hypothèse est fausse** : tâche de suivi pour héritage et N:N porteuses
+**Réponse utilisateur** : _en attente_

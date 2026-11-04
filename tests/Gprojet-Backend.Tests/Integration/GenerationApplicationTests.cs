@@ -137,7 +137,7 @@ public sealed class GenerationApplicationTests(PgTestFixture pg, ITestOutputHelp
         }
     }
 
-    private static async Task ExecuterAsync(string chaine, string sql)
+    internal static async Task ExecuterAsync(string chaine, string sql)
     {
         await using var connexion = new NpgsqlConnection(chaine);
         await connexion.OpenAsync();
@@ -145,7 +145,7 @@ public sealed class GenerationApplicationTests(PgTestFixture pg, ITestOutputHelp
         await commande.ExecuteNonQueryAsync();
     }
 
-    private static int PortLibre()
+    internal static int PortLibre()
     {
         using var ecoute = new TcpListener(IPAddress.Loopback, 0);
         ecoute.Start();
@@ -153,7 +153,7 @@ public sealed class GenerationApplicationTests(PgTestFixture pg, ITestOutputHelp
     }
 
     /// <summary>API générée en processus : environnement réduit (aucune variable MSBuild, de test ni chaîne de connexion héritée), sorties absorbées.</summary>
-    private static Process Demarrer(string dll, int port, Dictionary<string, string> variables)
+    internal static Process Demarrer(string dll, int port, Dictionary<string, string> variables)
     {
         var info = new ProcessStartInfo(Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet")
         {
@@ -187,7 +187,7 @@ public sealed class GenerationApplicationTests(PgTestFixture pg, ITestOutputHelp
         return processus;
     }
 
-    private static async Task AttendreSanteAsync(HttpClient http, Process api)
+    internal static async Task AttendreSanteAsync(HttpClient http, Process api)
     {
         var limite = DateTime.UtcNow.AddSeconds(90);
         while (DateTime.UtcNow < limite)
@@ -211,7 +211,7 @@ public sealed class GenerationApplicationTests(PgTestFixture pg, ITestOutputHelp
         throw new TimeoutException("L'API générée n'a pas répondu sur /health en 90 s.");
     }
 
-    private static void Arreter(Process api)
+    internal static void Arreter(Process api)
     {
         if (!api.HasExited)
         {

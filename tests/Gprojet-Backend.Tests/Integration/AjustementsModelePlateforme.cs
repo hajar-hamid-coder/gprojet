@@ -7,7 +7,7 @@ namespace Gprojet.Backend.Tests.Integration;
 /// Ajustements déclaratifs du modèle de la plateforme après rétro-ingénierie de database/01-schema.sql (P10-T06), seule source avec le schéma
 /// de database/modele-plateforme.json. Chaque ajustement vise un élément nommé et échoue s'il ne le trouve pas (le schéma a changé : revoir la liste).
 /// Ce que la rétro-ingénierie restitue déjà fidèlement n'est pas ajusté : rôles des pattes (noms des colonnes de FK, réflexives), règles ON DELETE,
-/// options audit / suppression logique (colonnes présentes) et concurrence (xmin, option par défaut), types et longueurs, défauts, énumérations.
+/// options audit / suppression logique (colonnes présentes) et concurrence (xmin, option par défaut sauf l'historique), types et longueurs, défauts, énumérations.
 /// </summary>
 internal static class AjustementsModelePlateforme
 {
@@ -40,11 +40,11 @@ internal static class AjustementsModelePlateforme
     public static void Appliquer(ModeleDomaine modele)
     {
         ArgumentNullException.ThrowIfNull(modele);
-        // Nom lisible et espace de noms : les modules métier de CLAUDE.md.
+        // Nom lisible et espace de noms (relatif) : les modules métier de CLAUDE.md.
         foreach (var module in modele.Modules)
         {
             var nom = SchemaSql.Modules.TryGetValue(module.SchemaBd, out var n) ? n : throw new InvalidOperationException($"Module inattendu : {module.SchemaBd}.");
-            (module.Nom, module.Namespace) = (nom, $"{modele.NamespaceRacine}.{nom}");
+            (module.Nom, module.Namespace) = (nom, nom);
         }
 
         // R8 à l'envers : la nature dit l'intention, la règle de suppression n'est plus qu'une conséquence (même ON DELETE régénéré).
@@ -57,6 +57,9 @@ internal static class AjustementsModelePlateforme
                 _ => a.Nature,
             };
         }
+
+        // Concurrence : xmin, colonne système, est invisible au catalogue ; l'historique (ajout seul) n'a pas de jeton dans le code réel (P11-T07).
+        modele.Modules.Single(m => m.SchemaBd == "commun").Entites.Single(e => e.NomTechnique == "historique").AvecConcurrence = false;
 
         foreach (var cible in UnicitesConditionnelles)
         {

@@ -34,7 +34,7 @@ public sealed class ModelePlateformeTests(PgTestFixture pg)
         await SurDeuxBasesViergesAsync(async (gauche, droite) =>
         {
             await new NpgsqlCommand(reference, gauche).ExecuteNonQueryAsync();
-            var modele = RetroIngenierieMcd.Transformer(await LecteurCataloguePostgres.LireAsync(gauche), "GestionProjet", "Gprojet.Backend");
+            var modele = RetroIngenierieMcd.Transformer(await LecteurCataloguePostgres.LireAsync(gauche), "GestionProjet", "Gprojet");
             AjustementsModelePlateforme.Appliquer(modele);
 
             var json = JsonSerializer.Serialize(EchangeModeleMapper.VersEchange(modele), FormatEchangeModele.Options) + "\n";

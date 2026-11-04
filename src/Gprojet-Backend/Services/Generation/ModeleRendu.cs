@@ -22,13 +22,14 @@ namespace Gprojet.Backend.Services.Generation;
 /// <item><c>config</c> : stack_back, stack_front, architecture, depot_gitlab_id, branche_cible (valeurs par défaut sans configuration).</item>
 /// <item><c>module</c> : code, nom, schema, namespace, ordre, entites, enumerations.</item>
 /// <item><c>enumeration</c> (portée par énumération, sinon null) : nom, nom_technique, classe, stockage, description, module, module_namespace,
-/// valeurs {code, membre (PascalCase du code), libelle, valeur, valeur_entier (valeur ?? ordre, stockage ENTIER), ordre}.</item>
+/// valeurs {code, membre (PascalCase du code, préfixé de Valeur s'il ne commence pas par une lettre), libelle, valeur, valeur_entier (valeur ?? ordre, stockage ENTIER), ordre}.</item>
 /// <item><c>entite</c> : classe (PascalCase du nom technique), nom, nom_technique, nom_pluriel, libelle, description, stereotype, est_abstraite,
 /// strategie_heritage, parent (classe), options (est_racine_agregat, avec_audit, avec_suppression_logique, avec_concurrence, generer_api, generer_pages),
 /// module {code, nom, schema, namespace}, table {schema, nom}, dto {lecture, creation, modification, liste}, attribut_libelle, attributs, navigations ;
 /// pour les templates de couches (P11-T02) : table_propre (la table de l'entité est la sienne : ToTable), strategie (TPH, TPT ou TPC de la racine),
 /// est_racine_hierarchie, concretes_tph [{classe, valeur}] (discriminant de la racine TPH, vide sans sous-entité), audit_effectif,
-/// suppression_effective, concurrence_effective (options de la racine de la hiérarchie), attributs_lignee et navigations_lignee (ancêtres puis
+/// suppression_effective, concurrence_effective (options de la racine de la hiérarchie), jeton (propriété du jeton de concurrence des DTO :
+/// Version, ou VersionLigne si la lignée a un attribut Version), attributs_lignee et navigations_lignee (ancêtres puis
 /// entité : DTO), namespaces_lies (namespaces des autres modules référencés par énumération ou navigation, triés), uniques [{nom, proprietes}]
 /// et checks [{nom, expression}] (contraintes du MLD), index [{nom, est_unique, proprietes}] (index du modèle).</item>
 /// <item><c>attribut</c> : nom, nom_technique, propriete, libelle, type_logique, type_cs (suffixe <c>?</c> si non obligatoire), type_cs_base, type_sql,
@@ -36,7 +37,7 @@ namespace Gprojet.Backend.Services.Generation;
 /// visibilite, regex, valeur_min, valeur_max, controle_ui, afficher_dans_liste, est_filtrable, est_triable, ordre, enumeration (classe),
 /// enumeration_namespace, enumeration_stockage, est_cle (source de la colonne <c>id</c>), est_valeur (type C# valeur), valeur_min_cs / valeur_max_cs
 /// (littéral C# si le type est numérique et la borne un nombre, sinon null).</item>
-/// <item><c>navigation</c> (de l'entité vers l'autre patte d'une de ses associations) : nom, cible (classe), cible_nom_technique, cible_module,
+/// <item><c>navigation</c> (de l'entité vers l'autre patte d'une de ses associations) : nom (unique dans l'entité), cible (classe), cible_nom_technique, cible_module,
 /// est_collection et est_obligatoire (cardinalités MERISE de la patte de l'entité), card_min, card_max, cible_card_min, cible_card_max,
 /// est_navigable, role, association, nature, regle_suppression, colonne_fk (FK portée par la table de l'entité), table_association {schema, nom} ;
 /// pour les templates de couches (P11-T02) : type (REFERENCE : FK portée par l'entité ; INVERSE : FK portée par la cible ; N_N : binaire (x,N)—(x,N)
@@ -148,6 +149,7 @@ internal sealed class ModeleRendu
         private readonly Dictionary<Guid, ScriptObject> _attributsRendus = [];
         private readonly Dictionary<Guid, List<ScriptObject>> _navigationsRendues = [];
         private readonly Dictionary<ScriptObject, Guid> _moduleCible = [];
+        private Dictionary<(Guid, Guid), string>? _nomsNavigation;
 
         /// <summary>FK d'une table d'entité par patte référencée (R2, R5) : colonne et table porteuse (la première rencontrée).</summary>
         private readonly Dictionary<Guid, (ColonneCalculee Colonne, TableCalculee Table)> _fkParPatte = [];
@@ -213,8 +215,15 @@ internal sealed class ModeleRendu
             ("description", e.Description), ("module", _modules.GetValueOrDefault(e.ModuleId)?.Code),
             ("module_namespace", _modules.GetValueOrDefault(e.ModuleId)?.Namespace),
             ("valeurs", Tableau(e.ValeurEnumerations.OrderBy(v => v.Ordre).ThenBy(v => v.Code, StringComparer.Ordinal).ThenBy(v => v.Id)
-                .Select(v => Objet(("code", v.Code), ("membre", FonctionsNommage.Pascal(v.Code)), ("libelle", v.Libelle), ("valeur", v.Valeur),
+                .Select(v => Objet(("code", v.Code), ("membre", Membre(v.Code)), ("libelle", v.Libelle), ("valeur", v.Valeur),
                     ("valeur_entier", v.Valeur ?? v.Ordre), ("ordre", (int)v.Ordre))))));
+
+        /// <summary>Membre C# d'une valeur : PascalCase du code, préfixé de <c>Valeur</c> s'il ne commence pas par une lettre (code <c>1</c> → <c>Valeur1</c>).</summary>
+        private static string Membre(string code)
+        {
+            var membre = FonctionsNommage.Pascal(code);
+            return membre.Length > 0 && char.IsAsciiLetter(membre[0]) ? membre : "Valeur" + membre;
+        }
 
         public IEnumerable<ScriptObject> Associations() =>
             _modele.Associations.OrderBy(a => a.NomTechnique, StringComparer.Ordinal).ThenBy(a => a.Id).Select(a => Objet(
@@ -304,6 +313,7 @@ internal sealed class ModeleRendu
                 ("table_propre", tablePropre is not null), ("strategie", Sql(strategie)), ("est_racine_hierarchie", parent is null),
                 ("concretes_tph", Tableau(concretesTph)),
                 ("audit_effectif", racine.AvecAudit), ("suppression_effective", racine.AvecSuppressionLogique), ("concurrence_effective", racine.AvecConcurrence),
+                ("jeton", ancetres.SelectMany(x => x.Attributs).Any(a => FonctionsNommage.Pascal(a.NomTechnique) == "Version") ? "VersionLigne" : "Version"),
                 ("attributs_lignee", Tableau(ancetres.SelectMany(x => Attributs(x.Attributs)))),
                 ("navigations_lignee", Tableau(ancetres.SelectMany(Navigations))),
                 ("namespaces_lies", Tableau(namespacesLies)),
@@ -365,8 +375,52 @@ internal sealed class ModeleRendu
         /// </summary>
         private string NomNavigation(Patte source, Patte visee)
         {
+            _nomsNavigation ??= NomsNavigation();
+            return _nomsNavigation.TryGetValue((source.Id, visee.Id), out var nom) ? nom : NomNavigationBrut(source, visee);
+        }
+
+        private string NomNavigationBrut(Patte source, Patte visee)
+        {
             var defaut = visee.Role ?? _entites[visee.EntiteId].NomTechnique;
             return FonctionsNommage.Pascal(visee.NomNavigation ?? (source.CardMax == CardinaliteMax.N ? PlurielFrancais.Pluriel(defaut) : defaut));
+        }
+
+        /// <summary>
+        /// Noms de navigation uniques par entité : un nom déjà pris (autre navigation, attribut, <c>Id</c>, nom de la classe) reçoit le rôle de la patte
+        /// source (FK nommée par ce rôle : <c>Projets</c> → <c>ProjetsChefProjet</c>), puis le nom de l'association, puis un numéro. Sans collision, le nom
+        /// brut est gardé.
+        /// </summary>
+        private Dictionary<(Guid, Guid), string> NomsNavigation()
+        {
+            var noms = new Dictionary<(Guid, Guid), string>();
+            var pattes = _modele.Associations.OrderBy(a => a.NomTechnique, StringComparer.Ordinal).ThenBy(a => a.Id)
+                .SelectMany(a => a.Pattes.OrderBy(p => p.Ordre).ThenBy(p => p.Id).SelectMany(s => a.Pattes.OrderBy(p => p.Ordre).ThenBy(p => p.Id)
+                    .Where(v => v != s && _entites.ContainsKey(v.EntiteId)).Select(v => (Association: a, Source: s, Visee: v))))
+                .ToList();
+            foreach (var e in _entites.Values)
+            {
+                var liste = pattes.Where(x => x.Source.EntiteId == e.Id).Select(x => (x.Association, x.Source, x.Visee, Brut: NomNavigationBrut(x.Source, x.Visee))).ToList();
+                var pris = e.Attributs.Select(a => FonctionsNommage.Pascal(a.NomTechnique)).Append("Id").Append(FonctionsNommage.Pascal(e.NomTechnique))
+                    .ToHashSet(StringComparer.Ordinal);
+                var enConflit = liste.GroupBy(x => x.Brut, StringComparer.Ordinal).Where(g => g.Count() > 1 || pris.Contains(g.Key)).Select(g => g.Key)
+                    .ToHashSet(StringComparer.Ordinal);
+                pris.UnionWith(liste.Select(x => x.Brut).Where(n => !enConflit.Contains(n)));
+                foreach (var (association, source, visee, brut) in liste)
+                {
+                    var nom = brut;
+                    if (enConflit.Contains(brut))
+                    {
+                        nom = new[] { source.Role, association.NomTechnique }.OfType<string>().Select(s => brut + FonctionsNommage.Pascal(s))
+                            .Concat(Enumerable.Range(2, int.MaxValue - 2).Select(i => brut + i.ToString(CultureInfo.InvariantCulture)))
+                            .First(n => !pris.Contains(n));
+                        pris.Add(nom);
+                    }
+
+                    noms[(source.Id, visee.Id)] = nom;
+                }
+            }
+
+            return noms;
         }
 
         /// <summary>FK de la colonne dans la table : nom de contrainte et membre de <c>DeleteBehavior</c> (aucune si la cible n'a pas de table).</summary>
