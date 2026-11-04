@@ -59,6 +59,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IMldService, MldService>();
         services.AddScoped<IMpdService, MpdService>();
         services.AddScoped<IGenerationService, GenerationService>();
+        services.AddScoped<IRegenerationService, RegenerationService>();
         services.AddScoped<IEnumerationService, EnumerationService>();
         services.AddScoped<IEntiteService, EntiteService>();
         services.AddScoped<IAttributService, AttributService>();

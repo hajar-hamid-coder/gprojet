@@ -145,5 +145,7 @@ public sealed partial class TemplatesBackendTests
 
         public Task<IReadOnlyDictionary<TypeLogique, string>> CorrespondancesAsync(CibleCorrespondance cible, CancellationToken ct = default) =>
             Task.FromResult(cible == CibleCorrespondance.Postgresql ? MoteurGenerationTests.Types.Postgresql : MoteurGenerationTests.Types.Csharp);
+
+        public void AjouterExecution(ExecutionGeneration execution) => throw new NotSupportedException();
     }
 }

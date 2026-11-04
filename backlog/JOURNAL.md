@@ -855,3 +855,12 @@
 - **2026-11-03 15:12** — Hypothèse H-201 créée pour P11-T04 (bloquante : non).
 - **2026-11-03 15:12** — NOTE P11-T04 — exécuteur OK (essai 1) : GenerationApplicationTests 1/1 (front généré compilé -warnaserror, Ecole-Front.Tests 12/12), lot 209/209, TemplatesFrontTests 13
 - **2026-11-03 15:14** — NOTE P11-T04 — vérificateur OK (essai 1) ; écart 205/209 expliqué : 205 unitaires + 4 d'intégration rejoués séparément
+- **2026-11-03 15:14** — NOTE P11-T04 — commit 3d75104
+- **2026-11-03 15:14** — P11-T04 EN_COURS → A_VALIDER — preuve : dotnet test unitaires Generation|Architecture|EntitesTests|Documentation|ModeleEf → 205/205 + GenerationApplication|GenerationBackendCompile|GenerationSurcharge → 4/4 (solution générée : dotnet build -warnaserror front compris 0 erreur 0 avertissement ; dotnet test du projet de tests front GÉNÉRÉ 12/12 : tableau avec données simulées, état vide, état erreur, pagination ; backend sert / et blazor.webassembly.js, repli HTML, /api/inconnu 404 ; libellés hostiles <script> @{ } ]]> */ sans injection); vérificateur OK; commit 3d75104
+- **2026-11-03 15:14** — P11-T05 NON_FAIT → EN_COURS
+- **2026-11-03 15:14** — NOTE P11-T05 — délégué à executeur-opus (essai 1)
+- **2026-11-04 08:41** — Hypothèse H-202 créée pour P11-T05 (bloquante : non).
+- **2026-11-04 08:41** — Hypothèse H-203 créée pour P11-T05 (bloquante : non).
+- **2026-11-04 08:41** — Hypothèse H-204 créée pour P11-T05 (bloquante : non).
+- **2026-11-04 08:41** — NOTE P11-T05 — exécuteur OK (essai 1) : lot de garde 218/218, Regeneration* 17/17 ; avis NuGet GHSA-g27p-qf6j-c96c corrigé par l'orchestrateur (WebAssembly.Server 10.0.14 dépôt+template) : GenerationApplication|BackendCompile|Surcharge|Socle|Front 26/26
+- **2026-11-04 08:43** — NOTE P11-T05 — vérificateur OK (essai 1) ; dotnet list package --vulnerable : aucun

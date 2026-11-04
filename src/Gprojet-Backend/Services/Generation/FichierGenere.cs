@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Text;
 
 namespace Gprojet.Backend.Services.Generation;
@@ -12,4 +13,7 @@ public sealed record FichierGenere(string Chemin, string Contenu, string Templat
 
     /// <summary>Octets à écrire : UTF-8 sans BOM.</summary>
     public byte[] EnOctets() => Utf8SansBom.GetBytes(Contenu);
+
+    /// <summary>SHA-256 hexadécimal minuscule des octets écrits (manifeste de régénération).</summary>
+    public string Empreinte() => Convert.ToHexStringLower(SHA256.HashData(EnOctets()));
 }

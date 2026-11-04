@@ -30,6 +30,9 @@ internal static class DroitsModelisation
         }
     }
 
+    /// <summary>Génération du code d'un modèle (qui ne le modifie pas, quel que soit son statut) : mêmes 403 / 422 de projet que l'écriture.</summary>
+    public static Task ExigerGenerationAsync(this ISuiviProjetService suivi, ContexteEcriture c, CancellationToken ct) => ExigerSuiviAsync(suivi, c, ct);
+
     private static async Task ExigerSuiviAsync(ISuiviProjetService suivi, ContexteEcriture c, CancellationToken ct)
     {
         if (!await suivi.PeutEcrireAsync(c.Projet, c.ActeurId, c.Jour, ct))

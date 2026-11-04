@@ -1,4 +1,7 @@
+using FluentValidation;
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Contracts.Generation;
+using Gprojet.Backend.Mapping.Generation;
 using Gprojet.Backend.Orchestration.Modelisation;
 using Gprojet.Backend.Repositories;
 using Gprojet.Backend.Repositories.Modelisation;
@@ -8,8 +11,10 @@ using Gprojet.Backend.Services.Generation;
 namespace Gprojet.Backend.Orchestration.Generation;
 
 /// <summary>
-/// Cas d'usage de la génération de code d'un modèle : lecture seule (projet dans le périmètre, sinon 404), donc possible quel que soit le statut
-/// du modèle (VALIDE ou FIGE compris). L'interface et l'écriture des fichiers suivent (P11-T05, P11-T06).
+/// Cas d'usage de la génération de code d'un modèle, quel que soit son statut (VALIDE ou FIGE compris) ; projet hors périmètre ou modèle inconnu : 404.
+/// Génération et prévisualisation sont des lectures. L'application écrit dans le dossier cible du modèle, dérivé côté serveur
+/// (<see cref="IEspacesGeneration"/>, jamais un chemin fourni par le client), sous le verrou du projet (deux applications du même projet ne se
+/// croisent pas) et avec le droit d'écriture du suivi (403 / 422), puis enregistre l'exécution.
 /// </summary>
 public sealed class GenerationOrchestrator(
     IModeleRepository modeles,
@@ -18,7 +23,10 @@ public sealed class GenerationOrchestrator(
     ICurrentUser utilisateur,
     IHorloge horloge,
     IUnitOfWork unite,
-    IGenerationService service)
+    IGenerationService service,
+    IRegenerationService regeneration,
+    IEspacesGeneration espaces,
+    IValidator<ApplicationRegenerationDto> validateur)
     : OrchestrateurModelisation(modeles, projets, perimetre, utilisateur, horloge, unite)
 {
     public async Task<ResultatGeneration> GenererAsync(Guid projetId, Guid modeleId, CancellationToken ct = default)
@@ -26,5 +34,24 @@ public sealed class GenerationOrchestrator(
         await ExigerProjetVisibleAsync(projetId, ct);
         var complet = Trouve(await Modeles.ChargerModeleCompletAsync(projetId, modeleId, ct), "Modèle");
         return await service.GenererAsync(complet, ct);
+    }
+
+    public async Task<PrevisualisationRegenerationDto> PrevisualiserAsync(Guid projetId, Guid modeleId, CancellationToken ct = default)
+    {
+        await ExigerProjetVisibleAsync(projetId, ct);
+        var complet = Trouve(await Modeles.ChargerModeleCompletAsync(projetId, modeleId, ct), "Modèle");
+        return GenerationMapper.VersDto(await regeneration.PrevisualiserAsync(complet, espaces.Dossier(projetId, modeleId), ct));
+    }
+
+    public async Task<RapportRegenerationDto> AppliquerAsync(Guid projetId, Guid modeleId, ApplicationRegenerationDto dto, CancellationToken ct = default)
+    {
+        await validateur.ValidateAndThrowAsync(dto, ct);
+        var confirmes = dto.CheminsConfirmes.ToHashSet(StringComparer.Ordinal);
+        var rapport = await EcrireRetourAsync(projetId, modeleId, async (c, t) =>
+        {
+            var complet = Trouve(await Modeles.ChargerModeleCompletAsync(projetId, modeleId, t), "Modèle");
+            return await regeneration.AppliquerAsync(c, complet, espaces.Dossier(projetId, modeleId), confirmes, t);
+        }, ct);
+        return GenerationMapper.VersDto(rapport);
     }
 }

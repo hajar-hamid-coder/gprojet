@@ -1,3 +1,4 @@
+using Gprojet.Backend.Contracts.Generation;
 using Gprojet.Backend.Orchestration.Generation;
 using Gprojet.Backend.Contracts.Modelisation;
 using Gprojet.Backend.Orchestration.Modelisation;
@@ -114,6 +115,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<MldOrchestrator>();
         services.AddScoped<MpdOrchestrator>();
         services.AddScoped<GenerationOrchestrator>();
+        services.AddSingleton<IValidator<ApplicationRegenerationDto>, ApplicationRegenerationDtoValidator>();
         services.AddScoped<EchangeModeleOrchestrator>();
         services.AddScoped<ComparaisonModeleOrchestrator>();
         services.AddScoped<ValidationModeleOrchestrator>();

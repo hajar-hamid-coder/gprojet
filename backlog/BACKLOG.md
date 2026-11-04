@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-03 14:50 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-03 15:14 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ _Mis à jour le 2026-11-03 14:50 par scripts/backlog.py — ne pas modifier à l
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
 | P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
-| P11 | Générateur de code | 🔄 EN_COURS | opus | 3/7 |
+| P11 | Générateur de code | 🔄 EN_COURS | opus | 4/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -697,13 +697,13 @@ _Mis à jour le 2026-11-03 14:50 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : le projet généré compile, sa migration s'applique sur `pg-test`, et son API répond 200 sur `/health` et sur un `GET` de liste.
 
 ### P11-T04 · Templates frontend
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P11-T03
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P11-T03
 
 **Explication** : clients Api, services front, modèles de formulaire, pages Liste / Détail / Formulaire au balisage de la charte HCP — `.explorer-table`, `.form-group`, `.toolbar-btn` — embarquée dans le socle généré (contrôles selon `controle_ui`, listes déroulantes pour les associations, validation partagée).
 **Test de validation** : le front généré compile ; test bUnit généré pour une page Liste passe.
 
 ### P11-T05 · Régénération incrémentale et prévisualisation
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 5 · **Dépend de** : P11-T04
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 5 · **Dépend de** : P11-T04
 
 **Explication** : régénérer sans toucher au code manuel (fichiers non `.g.cs`), détecter les conflits (fichier généré modifié à la main), prévisualiser le diff fichier par fichier avant écriture, rapport d'exécution.
 **Test de validation** : tests : ajout d'un attribut → seuls les `.g.cs` concernés changent ; un `.g.cs` modifié à la main est signalé et non écrasé sans confirmation.

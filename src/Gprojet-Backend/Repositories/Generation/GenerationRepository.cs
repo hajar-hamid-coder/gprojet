@@ -15,4 +15,6 @@ internal sealed class GenerationRepository(GpDbContext db) : IGenerationReposito
     public async Task<IReadOnlyDictionary<TypeLogique, string>> CorrespondancesAsync(CibleCorrespondance cible, CancellationToken ct = default) =>
         (await db.Set<CorrespondanceType>().AsNoTracking().Where(c => c.Cible == cible).ToListAsync(ct))
             .ToDictionary(c => ValeurEnumSql.DepuisSql<TypeLogique>(c.TypeLogique), c => c.TypePhysique);
+
+    public void AjouterExecution(ExecutionGeneration execution) => db.Add(execution);
 }
