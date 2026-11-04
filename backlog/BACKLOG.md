@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-04 09:28 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-04 10:05 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ _Mis à jour le 2026-11-04 09:28 par scripts/backlog.py — ne pas modifier à l
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
 | P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
-| P11 | Générateur de code | 🔄 EN_COURS | opus | 6/7 |
+| P11 | Générateur de code | 🟡 A_VALIDER | opus | 7/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -674,7 +674,7 @@ _Mis à jour le 2026-11-04 09:28 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P11 · Générateur de code
-> **Statut phase** : EN_COURS · **Modèle conseillé** : opus
+> **Statut phase** : A_VALIDER · **Modèle conseillé** : opus
 
 **Objectif** : produire depuis le modèle un projet .NET/Blazor complet qui compile, conforme à l'architecture GP. **Livrable** : générateur Scriban + régénération incrémentale + dogfooding.
 
@@ -715,7 +715,7 @@ _Mis à jour le 2026-11-04 09:28 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : le ZIP contient l'arborescence attendue ; l'historique enregistre version du modèle, nombre de fichiers et statut.
 
 ### P11-T07 · Dogfooding : générer le squelette de GestionProjet
-> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 7 · **Dépend de** : P11-T06
+> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 7 · **Dépend de** : P11-T06
 
 **Explication** : générer depuis le modèle de la plateforme (P10-T06) et comparer avec le code réel : structure à deux projets, entités, configurations EF, DTO. Rapport d'écarts et corrections des templates.
 **Test de validation** : le squelette généré compile ; `docs/modules/generation.md` contient le rapport d'écarts avec, pour chaque écart, la décision (corrigé / assumé).
