@@ -66,6 +66,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IEnvoiGitlabService, EnvoiGitlabService>();
         services.AddScoped<IWebhookGitlabService, WebhookGitlabService>();
         services.AddScoped<ITicketGitlabService, TicketGitlabService>();
+        services.AddScoped<IReleaseGitlabService, ReleaseGitlabService>();
         services.AddScoped<IConfigGenerationService, ConfigGenerationService>();
         services.AddScoped<ITemplateGenerationService, TemplateGenerationService>();
         services.AddScoped<IEnumerationService, EnumerationService>();

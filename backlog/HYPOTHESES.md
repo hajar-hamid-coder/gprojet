@@ -1586,3 +1586,24 @@
 **Hypothèse retenue par défaut** : Non : interrogation GitLab en direct, sans relire les commentaires [gitlab:…]
 **Impact si l'hypothèse est fausse** : Deux sources de vérité possibles
 **Réponse utilisateur** : _en attente_
+
+### H-227 · P12-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 15:00
+**Question** : Comment lier une phase à un milestone/tag GitLab ?
+**Hypothèse retenue par défaut** : Sans table : milestone retrouvé par son titre (Code - Nom), tag lié par la release côté GitLab
+**Impact si l'hypothèse est fausse** : Phase renommée = nouveau milestone ; persistance exigerait table + MLD + migration
+**Réponse utilisateur** : _en attente_
+
+### H-228 · P12-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 15:00
+**Question** : D'où viennent les tickets des notes de version ?
+**Hypothèse retenue par défaut** : Numéros lus dans les titres de commits et de MR fusionnées entre deux tags (pas le corps du message) ; tag précédent obligatoire
+**Impact si l'hypothèse est fausse** : Numéro dans le seul corps du message ignoré
+**Réponse utilisateur** : _en attente_
+
+### H-229 · P12-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 15:00
+**Question** : UI des releases et release déjà publiée ?
+**Hypothèse retenue par défaut** : API seule (pas d'écran) ; release déjà existante sur le tag = 409 GitLab remonté en 502 ; publication refusée sur projet clos
+**Impact si l'hypothèse est fausse** : Écran à planifier, gestion du doublon à ajouter
+**Réponse utilisateur** : _en attente_

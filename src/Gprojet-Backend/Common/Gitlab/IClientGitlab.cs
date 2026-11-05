@@ -42,4 +42,18 @@ public interface IClientGitlab
 
     /// <summary>Dernier pipeline de la branche, ou null s'il n'y en a pas.</summary>
     Task<GitlabPipeline?> DernierPipelineAsync(long depotId, string branche, CancellationToken ct = default);
+
+    Task<IReadOnlyList<GitlabTag>> ListerTagsAsync(long depotId, CancellationToken ct = default);
+
+    Task CreerTagAsync(long depotId, string tag, string reference, CancellationToken ct = default);
+
+    /// <summary>Release du tag, rattachée aux milestones désignés par leur titre.</summary>
+    Task CreerReleaseAsync(long depotId, string tag, string titre, string description, IReadOnlyList<string> milestones, CancellationToken ct = default);
+
+    /// <summary>Merge requests (tous états) associées au commit.</summary>
+    Task<IReadOnlyList<GitlabMergeRequestResume>> ListerMergeRequestsDuCommitAsync(long depotId, string commit, CancellationToken ct = default);
+
+    Task<IReadOnlyList<GitlabMilestone>> ListerMilestonesAsync(long depotId, CancellationToken ct = default);
+
+    Task<GitlabMilestone> CreerMilestoneAsync(long depotId, string titre, string description, CancellationToken ct = default);
 }

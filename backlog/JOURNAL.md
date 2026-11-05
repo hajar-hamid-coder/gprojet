@@ -930,3 +930,12 @@
 - **2026-11-05 13:49** — Hypothèse H-226 créée pour P12-T05 (bloquante : non).
 - **2026-11-05 13:49** — NOTE P12-T05 — exécuteur partiel (essai 1) : code + tests écrits, front 265/265, backend ciblé 15/15 mais vérification finale tuée faute de mémoire (Architecture, Entites, AntiFuite, Dogfooding non rejoués) → vérificateur chargé de les rejouer un filtre à la fois
 - **2026-11-05 14:40** — NOTE P12-T05 — vérificateur KO (essai 1) uniquement sur Dogfooding (generation.ecarts.txt non régénéré) ; corrigé (1237 écarts, md recalé) : Dogfooding 1/1 ; reste conforme : Architecture 27, Entites 59, AntiFuite 14, Gitlab/CodeTicket 27, Perimetre 23, front 265
+- **2026-11-05 14:40** — NOTE P12-T05 — commit b1a7aef
+- **2026-11-05 14:40** — P12-T05 EN_COURS → A_VALIDER — preuve : dotnet test front → 265/265 (6 états de pipeline, nom de branche conforme, états vide/erreur) ; backend Architecture 27, EntitesTests 59, AntiFuite 14, Gitlab|CodeTicket|NomBranche 27, Perimetre 23, Dogfooding 1/1 (relancé après régénération) ; aucun avis NuGet ; vérificateur : tout OK sauf Dogfooding corrigé ensuite ; commit b1a7aef
+- **2026-11-05 14:40** — P12-T06 NON_FAIT → EN_COURS
+- **2026-11-05 14:40** — NOTE P12-T06 — délégué à executeur-sonnet (essai 1)
+- **2026-11-05 15:00** — Hypothèse H-227 créée pour P12-T06 (bloquante : non).
+- **2026-11-05 15:00** — Hypothèse H-228 créée pour P12-T06 (bloquante : non).
+- **2026-11-05 15:00** — Hypothèse H-229 créée pour P12-T06 (bloquante : non).
+- **2026-11-05 15:00** — NOTE P12-T06 — exécuteur OK (essai 1) : Notes|Client|ReleaseApi 19/19, Architecture 27, Entites 59, AntiFuite 14, Perimetre 23, Dogfooding 1/1
+- **2026-11-05 15:23** — NOTE P12-T06 — vérificateur OK (essai 1) : Notes|Client|ReleaseApi|Webhooks 22/22, Architecture 27, Entites 59, Perimetre 23, Dogfooding 1/1, AntiFuite 14/14, aucun avis

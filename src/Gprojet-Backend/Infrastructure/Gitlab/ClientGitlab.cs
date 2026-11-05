@@ -94,6 +94,24 @@ public sealed class ClientGitlab : IClientGitlab
     public async Task<GitlabPipeline?> DernierPipelineAsync(long depotId, string branche, CancellationToken ct = default) =>
         (await LireAsync<List<GitlabPipeline>>($"projects/{depotId}/pipelines?ref={Uri.EscapeDataString(branche)}&per_page=1", ct))?.FirstOrDefault();
 
+    public Task<IReadOnlyList<GitlabTag>> ListerTagsAsync(long depotId, CancellationToken ct = default) =>
+        ListerToutAsync<GitlabTag>($"projects/{depotId}/repository/tags", ct);
+
+    public async Task CreerTagAsync(long depotId, string tag, string reference, CancellationToken ct = default) =>
+        await EcrireAsync<JsonElement>($"projects/{depotId}/repository/tags", new { tag_name = tag, @ref = reference }, ct);
+
+    public async Task CreerReleaseAsync(long depotId, string tag, string titre, string description, IReadOnlyList<string> milestones, CancellationToken ct = default) =>
+        await EcrireAsync<JsonElement>($"projects/{depotId}/releases", new { tag_name = tag, name = titre, description, milestones }, ct);
+
+    public Task<IReadOnlyList<GitlabMergeRequestResume>> ListerMergeRequestsDuCommitAsync(long depotId, string commit, CancellationToken ct = default) =>
+        ListerToutAsync<GitlabMergeRequestResume>($"projects/{depotId}/repository/commits/{Uri.EscapeDataString(commit)}/merge_requests", ct);
+
+    public Task<IReadOnlyList<GitlabMilestone>> ListerMilestonesAsync(long depotId, CancellationToken ct = default) =>
+        ListerToutAsync<GitlabMilestone>($"projects/{depotId}/milestones", ct);
+
+    public async Task<GitlabMilestone> CreerMilestoneAsync(long depotId, string titre, string description, CancellationToken ct = default) =>
+        await EcrireAsync<GitlabMilestone>($"projects/{depotId}/milestones", new { title = titre, description }, ct);
+
     private sealed record ComparaisonGitlab(List<GitlabCommit> Commits);
 
     private async Task<T?> LireAsync<T>(string url, CancellationToken ct)

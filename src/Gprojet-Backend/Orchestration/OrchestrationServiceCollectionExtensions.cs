@@ -141,6 +141,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<TicketOrchestrator>();
         services.AddScoped<WebhookGitlabOrchestrator>();
         services.AddScoped<CodeTicketOrchestrator>();
+        services.AddScoped<ReleaseGitlabOrchestrator>();
         services.AddSingleton<IValidator<SaisieDependanceDto>, SaisieDependanceDtoValidator>();
         services.AddSingleton<IValidator<DemarrerTacheDto>, DemarrerTacheDtoValidator>();
         services.AddScoped<OrdonnancementOrchestrator>();

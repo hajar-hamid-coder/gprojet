@@ -29,9 +29,6 @@ public sealed partial class WebhookGitlabService(
 {
     private const string CategorieTemps = "DEVELOPPEMENT";
 
-    [GeneratedRegex(@"(?<![A-Za-z0-9])[A-Za-z][A-Za-z0-9]*-\d{4}-\d{4}-T\d+(?![0-9])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex NumeroTicket();
-
     [GeneratedRegex(@"\bTime\s+(\d+(?:[.,]\d{1,2})?)\s*h\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex TempsImpute();
 
@@ -49,7 +46,7 @@ public sealed partial class WebhookGitlabService(
     }
 
     public IReadOnlyList<string> NumerosDeTickets(string texte) =>
-        [.. NumeroTicket().Matches(texte).Select(m => m.Value.ToUpperInvariant()).Distinct()];
+        NumerosTicket.Extraire(texte);
 
     public async Task<ResultatRattachement?> RattacherAsync(ElementGitlab element, ActionGitlab action, string numero, Perimetre perimetre, CancellationToken ct = default)
     {

@@ -102,4 +102,30 @@ public sealed class ClientGitlabTests : IDisposable
         (await Client().DernierPipelineAsync(9, "b")).Should().BeNull();
         Client("").EstConfigure.Should().BeFalse();
     }
+
+    [Fact]
+    public async Task Tags_releases_et_milestones_appellent_les_bonnes_routes_avec_segments_encodes()
+    {
+        void Simuler(string chemin, bool post, string corps) =>
+            _serveur.Given(Request.Create().WithPath(chemin).UsingMethod(post ? "POST" : "GET"))
+                .RespondWith(Response.Create().WithStatusCode(post ? 201 : 200).WithHeader("Content-Type", "application/json").WithBody(corps));
+        Simuler("/api/v4/projects/5/repository/tags", false, """[{"name":"v1.0"}]""");
+        Simuler("/api/v4/projects/5/repository/tags", true, """{"name":"v2.0"}""");
+        Simuler("/api/v4/projects/5/releases", true, """{"tag_name":"v2.0"}""");
+        Simuler("/api/v4/projects/5/milestones", false, """[{"id":3,"title":"P1 - Etude"}]""");
+        Simuler("/api/v4/projects/5/milestones", true, """{"id":4,"title":"P2"}""");
+        Simuler("/api/v4/projects/5/repository/commits/*/merge_requests", false, """[{"iid":2,"title":"t","state":"merged","web_url":"u"}]""");
+        var client = Client();
+
+        (await client.ListerTagsAsync(5)).Should().ContainSingle().Which.Name.Should().Be("v1.0");
+        await client.CreerTagAsync(5, "v2.0", "main");
+        await client.CreerReleaseAsync(5, "v2.0", "Version 2", "notes", ["P1 - Etude"]);
+        (await client.ListerMilestonesAsync(5)).Should().ContainSingle().Which.Id.Should().Be(3);
+        (await client.CreerMilestoneAsync(5, "P2", "")).Id.Should().Be(4);
+        (await client.ListerMergeRequestsDuCommitAsync(5, "a/b")).Should().ContainSingle().Which.State.Should().Be("merged");
+
+        var release = _serveur.LogEntries.Single(e => e.RequestMessage!.Path.EndsWith("/releases", StringComparison.Ordinal)).RequestMessage!.Body!;
+        release.Should().Contain("\"tag_name\"").And.Contain("\"milestones\"").And.Contain("P1 - Etude");
+        _serveur.LogEntries.Should().OnlyContain(e => e.RequestMessage!.Headers!["PRIVATE-TOKEN"].Contains(Jeton));
+    }
 }
