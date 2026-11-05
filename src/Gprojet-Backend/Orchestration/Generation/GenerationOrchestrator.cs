@@ -26,6 +26,7 @@ public sealed class GenerationOrchestrator(
     IGenerationService service,
     IRegenerationService regeneration,
     IZipGenerationService zip,
+    IEnvoiGitlabService envoiGitlab,
     IEspacesGeneration espaces,
     IValidator<ApplicationRegenerationDto> validateur)
     : OrchestrateurModelisation(modeles, projets, perimetre, utilisateur, horloge, unite)
@@ -68,4 +69,9 @@ public sealed class GenerationOrchestrator(
             return new ArchiveGenerationDto(resultat.Octets, $"{complet.NamespaceRacine}-v{complet.Version}.zip", resultat.NbFichiers,
                 resultat.EstReussi ? null : GenerationMapper.VersDto(resultat.Erreurs));
         }, ct);
+
+    /// <summary>Envoie la génération complète vers GitLab (branche, commit unique, merge request) : droit d'écriture du suivi, rend l'URL de la merge request.</summary>
+    public Task<string> EnvoyerGitlabAsync(Guid projetId, Guid modeleId, CancellationToken ct = default) =>
+        EcrireRetourAsync(projetId, modeleId, async (c, t) =>
+            await envoiGitlab.EnvoyerAsync(c, Trouve(await Modeles.ChargerModeleCompletAsync(projetId, modeleId, t), "Modèle"), t), ct);
 }

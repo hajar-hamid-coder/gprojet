@@ -900,3 +900,13 @@
 - **2026-11-05 10:20** — Hypothèse H-214 créée pour P12-T02 (bloquante : non).
 - **2026-11-05 10:20** — NOTE P12-T02 — exécuteur OK (essai 1) : comparer-schema 0 écart, lots 102/102 et 152/152, DepotsGitlabApi 2/2
 - **2026-11-05 10:34** — NOTE P12-T02 — vérificateur OK (essai 1) : comparer-schema 0 écart (65 tables), lot 146/146, aucun avis
+- **2026-11-05 10:34** — NOTE P12-T02 — commit 62c08de
+- **2026-11-05 10:34** — P12-T02 EN_COURS → A_VALIDER — preuve : comparer-schema.py → 0 écart (65 tables); dotnet test Gitlab|Architecture|EntitesTests|ModeleEf|ModelePlateforme|DepotsGitlabApi|AntiFuite|Perimetre|ProjetsApi → 146/146 (séquence POST groups + 3×dépôt/protection/modèle MR); vérificateur OK; commit 62c08de
+- **2026-11-05 10:34** — P12-T03 NON_FAIT → EN_COURS
+- **2026-11-05 10:34** — NOTE P12-T03 — délégué à executeur-sonnet (essai 1)
+- **2026-11-05 11:43** — Hypothèse H-215 créée pour P12-T03 (bloquante : non).
+- **2026-11-05 11:43** — Hypothèse H-216 créée pour P12-T03 (bloquante : non).
+- **2026-11-05 11:43** — Hypothèse H-217 créée pour P12-T03 (bloquante : non).
+- **2026-11-05 11:43** — Hypothèse H-218 créée pour P12-T03 (bloquante : non).
+- **2026-11-05 11:43** — NOTE P12-T03 — exécuteur OK (essai 1) : Gitlab|Architecture|EntitesTests|AntiFuite 113/113, Generation 167/167 ; 1 échec non élucidé en run groupé (Dogfooding suspecté) → à vérifier
+- **2026-11-05 11:54** — NOTE P12-T03 — vérificateur OK (essai 1) ; échec Dogfooding hérité de T02 (generation.ecarts.txt + chiffres de generation.md non régénérés) corrigé : Dogfooding 1/1

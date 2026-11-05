@@ -62,6 +62,24 @@ public sealed class ClientGitlab : IClientGitlab
         await EcrireAsync<JsonElement>($"projects/{depotId}/repository/files/{Uri.EscapeDataString(chemin)}",
             new { branch = branche, content = contenu, commit_message = messageCommit }, ct);
 
+    public Task<IReadOnlyList<GitlabEntreeArbre>> ListerArbreAsync(long depotId, string branche, CancellationToken ct = default) =>
+        ListerToutAsync<GitlabEntreeArbre>($"projects/{depotId}/repository/tree?recursive=true&ref={Uri.EscapeDataString(branche)}", ct);
+
+    public async Task CreerBrancheAsync(long depotId, string branche, string depuis, CancellationToken ct = default) =>
+        await EcrireAsync<JsonElement>($"projects/{depotId}/repository/branches", new { branch = branche, @ref = depuis }, ct);
+
+    public async Task CommiterAsync(long depotId, string branche, string message, IReadOnlyList<GitlabActionFichier> actions, CancellationToken ct = default) =>
+        await EcrireAsync<JsonElement>($"projects/{depotId}/repository/commits", new
+        {
+            branch = branche,
+            commit_message = message,
+            actions = actions.Select(a => new { action = a.Action, file_path = a.Chemin, content = a.Contenu }),
+        }, ct);
+
+    public async Task<GitlabMergeRequest> CreerMergeRequestAsync(long depotId, string source, string cible, string titre, string description, CancellationToken ct = default) =>
+        await EcrireAsync<GitlabMergeRequest>($"projects/{depotId}/merge_requests",
+            new { source_branch = source, target_branch = cible, title = titre, description }, ct);
+
     private async Task<T> EcrireAsync<T>(string url, object corps, CancellationToken ct)
     {
         VerifierConfiguration();

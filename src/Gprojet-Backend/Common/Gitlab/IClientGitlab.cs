@@ -17,4 +17,14 @@ public interface IClientGitlab
 
     /// <summary>Crée un fichier texte par un commit sur la branche.</summary>
     Task CreerFichierAsync(long depotId, string branche, string chemin, string contenu, string messageCommit, CancellationToken ct = default);
+
+    /// <summary>Tous les fichiers et dossiers de la branche (récursif, paginé).</summary>
+    Task<IReadOnlyList<GitlabEntreeArbre>> ListerArbreAsync(long depotId, string branche, CancellationToken ct = default);
+
+    Task CreerBrancheAsync(long depotId, string branche, string depuis, CancellationToken ct = default);
+
+    /// <summary>Un seul commit portant toutes les actions (create / update) sur la branche.</summary>
+    Task CommiterAsync(long depotId, string branche, string message, IReadOnlyList<GitlabActionFichier> actions, CancellationToken ct = default);
+
+    Task<GitlabMergeRequest> CreerMergeRequestAsync(long depotId, string source, string cible, string titre, string description, CancellationToken ct = default);
 }

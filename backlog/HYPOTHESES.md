@@ -1502,3 +1502,31 @@
 **Hypothèse retenue par défaut** : Modèle unique en dur .gitlab/merge_request_templates/Default.md ; main : push personne, merge développeurs
 **Impact si l'hypothèse est fausse** : Politique de branches à ajuster
 **Réponse utilisateur** : _en attente_
+
+### H-215 · P12-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 11:43
+**Question** : Quel dépôt cible pour l'envoi du code généré ?
+**Hypothèse retenue par défaut** : Le dépôt Backend lié au projet
+**Impact si l'hypothèse est fausse** : Prévoir un paramètre de type de dépôt
+**Réponse utilisateur** : _en attente_
+
+### H-216 · P12-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 11:43
+**Question** : Endpoint HTTP et client front d'envoi vers GitLab ?
+**Hypothèse retenue par défaut** : Seule la méthode d'orchestrateur existe ; endpoint POST generation/envoi-gitlab à ajouter plus tard
+**Impact si l'hypothèse est fausse** : Pas d'accès depuis l'UI
+**Réponse utilisateur** : _en attente_
+
+### H-217 · P12-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 11:43
+**Question** : Fichiers de templates à générer une seule fois déjà présents ?
+**Hypothèse retenue par défaut** : Ignorés (jamais réécrits)
+**Impact si l'hypothèse est fausse** : Mise à jour manuelle nécessaire
+**Réponse utilisateur** : _en attente_
+
+### H-218 · P12-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 11:43
+**Question** : Historique et nettoyage de l'envoi GitLab ?
+**Hypothèse retenue par défaut** : Aucune ExecutionGeneration enregistrée ; branche orpheline non nettoyée en cas d'échec partiel ; appels réseau pendant le verrou projet
+**Impact si l'hypothèse est fausse** : Branches orphelines à supprimer à la main
+**Réponse utilisateur** : _en attente_

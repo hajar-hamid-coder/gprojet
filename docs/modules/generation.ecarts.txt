@@ -31,6 +31,7 @@
 [DTO-ABSENT] CreerCompetenceDto : absent du réel
 [DTO-ABSENT] CreerConfigGenerationDto : absent du réel
 [DTO-ABSENT] CreerCorrespondanceTypeDto : absent du réel
+[DTO-ABSENT] CreerDepotGitlabDto : absent du réel
 [DTO-ABSENT] CreerDerogationOrdreDto : absent du réel
 [DTO-ABSENT] CreerDiagrammeDto : absent du réel
 [DTO-ABSENT] CreerElementDiagrammeDto : absent du réel
@@ -70,6 +71,8 @@
 [DTO-ABSENT] CreerValeurEnumerationDto : absent du réel
 [DTO-ABSENT] CreerValidationPhaseDto : absent du réel
 [DTO-ABSENT] DelegationListeDto : absent du réel
+[DTO-ABSENT] DepotGitlabDto : absent du réel
+[DTO-ABSENT] DepotGitlabListeDto : absent du réel
 [DTO-ABSENT] DerogationOrdreDto : absent du réel
 [DTO-ABSENT] DerogationOrdreListeDto : absent du réel
 [DTO-ABSENT] DiagrammeListeDto : absent du réel
@@ -108,6 +111,7 @@
 [DTO-ABSENT] ModifierConfigGenerationDto : absent du réel
 [DTO-ABSENT] ModifierCorrespondanceTypeDto : absent du réel
 [DTO-ABSENT] ModifierDelegationDto : absent du réel
+[DTO-ABSENT] ModifierDepotGitlabDto : absent du réel
 [DTO-ABSENT] ModifierDerogationOrdreDto : absent du réel
 [DTO-ABSENT] ModifierDiagrammeDto : absent du réel
 [DTO-ABSENT] ModifierElementDiagrammeDto : absent du réel
@@ -289,6 +293,7 @@
 [DTO-PROPRIETE] CreerProjetDto : Classification:ProjetClassification absent du réel
 [DTO-PROPRIETE] CreerProjetDto : Code:String absent du réel
 [DTO-PROPRIETE] CreerProjetDto : CreateurId:Guid absent du réel
+[DTO-PROPRIETE] CreerProjetDto : CreerDepotsGitlab:Boolean absent du généré
 [DTO-PROPRIETE] CreerProjetDto : DateDebutReelle:DateOnly? absent du réel
 [DTO-PROPRIETE] CreerProjetDto : DateFinReelle:DateOnly? absent du réel
 [DTO-PROPRIETE] CreerProjetDto : EntiteCreatriceId:Guid absent du réel
@@ -722,6 +727,8 @@
 [EF-CHECK] projet.affectation_projet : ck_affectation_motif absent du généré
 [EF-CHECK] projet.affectation_projet : ck_affectation_projet_niveau_cible absent du réel
 [EF-CHECK] projet.affectation_projet : ck_affectation_projet_statut absent du réel
+[EF-CHECK] projet.depot_gitlab : ck_depot_gitlab_type_depot absent du réel
+[EF-CHECK] projet.depot_gitlab : depot_gitlab_type_depot_check absent du généré
 [EF-CHECK] projet.element_raid : ck_element_raid_statut absent du réel
 [EF-CHECK] projet.element_raid : ck_element_raid_type absent du réel
 [EF-CHECK] projet.element_raid : ck_raid_risque absent du généré
@@ -843,6 +850,7 @@
 [EF-FK-NOM] projet.affectation_projet.precedente_id : affectation_projet_precedente_id_fkey (réel) / fk_affectation_projet_precedente_id (généré)
 [EF-FK-NOM] projet.affectation_projet.projet_id : affectation_projet_projet_id_fkey (réel) / fk_affectation_projet_projet_id (généré)
 [EF-FK-NOM] projet.affectation_projet.repondu_par_id : affectation_projet_repondu_par_id_fkey (réel) / fk_affectation_projet_repondu_par_id (généré)
+[EF-FK-NOM] projet.depot_gitlab.projet_id : depot_gitlab_projet_id_fkey (réel) / fk_depot_gitlab_projet_id (généré)
 [EF-FK-NOM] projet.element_raid.projet_id : element_raid_projet_id_fkey (réel) / fk_element_raid_projet_id (généré)
 [EF-FK-NOM] projet.element_raid.responsable_id : element_raid_responsable_id_fkey (réel) / fk_element_raid_responsable_id (généré)
 [EF-FK-NOM] projet.jalon.phase_id : fk_jalon_phase (réel) / fk_jalon_phase_id (généré)
@@ -976,6 +984,7 @@
 [EF-INDEX] projet.affectation_projet : ix_affectation_repondu_par absent du généré
 [EF-INDEX] projet.affectation_projet : ix_affectation_source absent du généré
 [EF-INDEX] projet.affectation_projet : ux_affectation_active absent du généré
+[EF-INDEX] projet.depot_gitlab : ux_depot_gitlab_type absent du généré
 [EF-INDEX] projet.element_raid : ix_raid_projet_type absent du généré
 [EF-INDEX] projet.element_raid : ix_raid_responsable absent du généré
 [EF-INDEX] projet.jalon : ix_jalon_phase absent du généré
@@ -1082,6 +1091,7 @@
 [ENT-NAVIGATION] projet.projet : Chronometres absent du réel
 [ENT-NAVIGATION] projet.projet : ConfigGeneration absent du réel
 [ENT-NAVIGATION] projet.projet : ConfigGenerations absent du généré
+[ENT-NAVIGATION] projet.projet : DepotGitlabs absent du réel
 [ENT-NAVIGATION] projet.projet : SaisieTemps absent du réel
 [ENT-NAVIGATION] projet.type_projet : Projets absent du réel
 [ENT-NAVIGATION] temps.categorie_activite : Chronometres absent du réel
@@ -1151,6 +1161,9 @@
 [ENT-PROPRIETE-TYPE] planif.workflow.type_element : TypeElementWorkflow (réel) / WorkflowTypeElement (généré)
 [ENT-PROPRIETE-TYPE] projet.affectation_projet.niveau_cible : NiveauCible (réel) / AffectationProjetNiveauCible (généré)
 [ENT-PROPRIETE-TYPE] projet.affectation_projet.statut : StatutAffectation (réel) / AffectationProjetStatut (généré)
+[ENT-PROPRIETE-TYPE] projet.depot_gitlab.depot_gitlab_id : Int64 (réel) / Int32 (généré)
+[ENT-PROPRIETE-TYPE] projet.depot_gitlab.groupe_gitlab_id : Int64 (réel) / Int32 (généré)
+[ENT-PROPRIETE-TYPE] projet.depot_gitlab.type_depot : TypeDepotGitlab (réel) / DepotGitlabTypeDepot (généré)
 [ENT-PROPRIETE-TYPE] projet.element_raid.impact : Int16? (réel) / Int32? (généré)
 [ENT-PROPRIETE-TYPE] projet.element_raid.probabilite : Int16? (réel) / Int32? (généré)
 [ENT-PROPRIETE-TYPE] projet.element_raid.statut : StatutElementRaid (réel) / ElementRaidStatut (généré)
@@ -1174,6 +1187,7 @@
 [STRUCT-COUCHE] src/Gprojet-Front : Auth absent du généré
 [STRUCT-COUCHE] src/Gprojet-Front : State absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Evenements absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Common : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Modelisation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Generation absent du généré
@@ -1182,6 +1196,7 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Courriel absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Evenements absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Generation absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Jobs absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Modelisation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Stockage absent du généré

@@ -62,6 +62,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IGenerationService, GenerationService>();
         services.AddScoped<IRegenerationService, RegenerationService>();
         services.AddScoped<IZipGenerationService, ZipGenerationService>();
+        services.AddScoped<IEnvoiGitlabService, EnvoiGitlabService>();
         services.AddScoped<IConfigGenerationService, ConfigGenerationService>();
         services.AddScoped<ITemplateGenerationService, TemplateGenerationService>();
         services.AddScoped<IEnumerationService, EnumerationService>();

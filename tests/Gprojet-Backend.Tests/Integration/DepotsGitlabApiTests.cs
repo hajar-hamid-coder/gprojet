@@ -74,6 +74,14 @@ public sealed class DepotsGitlabApiTests(PgTestFixture pg) : IAsyncLifetime
         public Task ProtegerBrancheAsync(long depotId, string branche, CancellationToken ct = default) => Task.CompletedTask;
 
         public Task CreerFichierAsync(long depotId, string branche, string chemin, string contenu, string messageCommit, CancellationToken ct = default) => Task.CompletedTask;
+
+        public Task<IReadOnlyList<GitlabEntreeArbre>> ListerArbreAsync(long depotId, string branche, CancellationToken ct = default) => throw new NotSupportedException();
+
+        public Task CreerBrancheAsync(long depotId, string branche, string depuis, CancellationToken ct = default) => throw new NotSupportedException();
+
+        public Task CommiterAsync(long depotId, string branche, string message, IReadOnlyList<GitlabActionFichier> actions, CancellationToken ct = default) => throw new NotSupportedException();
+
+        public Task<GitlabMergeRequest> CreerMergeRequestAsync(long depotId, string source, string cible, string titre, string description, CancellationToken ct = default) => throw new NotSupportedException();
     }
 
     private HttpClient Client(GitlabFictif gitlab, out WebApplicationFactory<Program> fabrique)

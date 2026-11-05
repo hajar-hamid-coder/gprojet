@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-05 10:03 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-05 10:34 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ _Mis à jour le 2026-11-05 10:03 par scripts/backlog.py — ne pas modifier à l
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
 | P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
 | P11 | Générateur de code | ✅ VALIDEE | opus | 7/7 |
-| P12 | Intégration GitLab | 🔄 EN_COURS | sonnet | 1/6 |
+| P12 | Intégration GitLab | 🔄 EN_COURS | sonnet | 2/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P15 | Qualité, recette et DevSecOps | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -734,13 +734,13 @@ _Mis à jour le 2026-11-05 10:03 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests unitaires (WireMock.Net) : pagination sur 3 pages, 429 → nouvelle tentative, 401 → erreur explicite.
 
 ### P12-T02 · Création et liaison des dépôts
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P12-T01
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P12-T01
 
 **Explication** : à la création d'un projet (option), création du groupe et des dépôts (backend, frontend, infra), branches protégées, modèles de MR ; liaison projet ↔ dépôts (nouvelle table + migration + MLD).
 **Test de validation** : tests avec serveur simulé : séquence d'appels attendue ; `comparer-schema.py` à 0 écart après mise à jour du schéma de référence.
 
 ### P12-T03 · Envoi du code généré vers GitLab
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P12-T02
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P12-T02
 
 **Explication** : pousser une génération sur une branche dédiée via l'API commits (actions create / update), puis ouvrir une MR.
 **Test de validation** : test avec serveur simulé : un seul commit contenant tous les fichiers, branche et MR créées.
