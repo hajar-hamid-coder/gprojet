@@ -5220,6 +5220,95 @@ namespace Gprojet.Backend.Repositories.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Projets.DepotGitlab", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<string>("Chemin")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("chemin");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<long>("DepotGitlabId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("depot_gitlab_id");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<long>("GroupeGitlabId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("groupe_gitlab_id");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("TypeDepot")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("type_depot");
+
+                    b.Property<string>("UrlWeb")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("url_web");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("depot_gitlab_pkey");
+
+                    b.HasIndex(new[] { "ProjetId", "TypeDepot" }, "ux_depot_gitlab_type")
+                        .IsUnique()
+                        .HasDatabaseName("ux_depot_gitlab_type")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("depot_gitlab", "projet", t =>
+                        {
+                            t.HasCheckConstraint("depot_gitlab_type_depot_check", "type_depot IN ('BACKEND','FRONTEND','INFRA')");
+                        });
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Projets.ElementRaid", b =>
                 {
                     b.Property<Guid>("Id")
@@ -7333,6 +7422,18 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Navigation("Projet");
 
                     b.Navigation("ReponduPar");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Projets.DepotGitlab", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("depot_gitlab_projet_id_fkey");
+
+                    b.Navigation("Projet");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Projets.ElementRaid", b =>

@@ -4,7 +4,7 @@
 --   * Unicité : index uniques, partiels WHERE NOT est_supprime (suppression logique)
 --   * Clés étrangères en fin de script (références circulaires et réflexives)
 --   * Réexécutable : IF NOT EXISTS, une table existante n'est pas modifiée
--- Tables : 64 ; clés étrangères : 116
+-- Tables : 65 ; clés étrangères : 117
 -- =============================================================================
 
 CREATE SCHEMA IF NOT EXISTS commun;
@@ -1087,6 +1087,25 @@ CREATE TABLE IF NOT EXISTS projet.affectation_projet (
     CONSTRAINT ck_affectation_projet_statut CHECK (statut IN ('EN_ATTENTE', 'ACCEPTEE', 'RENVOYEE', 'ANNULEE'))
 );
 
+CREATE TABLE IF NOT EXISTS projet.depot_gitlab (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    type_depot varchar(30) NOT NULL,
+    groupe_gitlab_id integer NOT NULL,
+    depot_gitlab_id integer NOT NULL,
+    chemin varchar(300) NOT NULL,
+    url_web varchar(500) NOT NULL,
+    projet_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_depot_gitlab_type_depot CHECK (type_depot IN ('BACKEND', 'FRONTEND', 'INFRA'))
+);
+
 CREATE TABLE IF NOT EXISTS projet.element_raid (
     id uuid NOT NULL DEFAULT uuidv7(),
     cree_le timestamptz NOT NULL DEFAULT now(),
@@ -1418,6 +1437,7 @@ ALTER TABLE projet.affectation_projet DROP CONSTRAINT IF EXISTS fk_affectation_p
 ALTER TABLE projet.affectation_projet DROP CONSTRAINT IF EXISTS fk_affectation_projet_precedente_id, ADD CONSTRAINT fk_affectation_projet_precedente_id FOREIGN KEY (precedente_id) REFERENCES projet.affectation_projet (id) ON DELETE SET NULL;
 ALTER TABLE projet.affectation_projet DROP CONSTRAINT IF EXISTS fk_affectation_projet_projet_id, ADD CONSTRAINT fk_affectation_projet_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
 ALTER TABLE projet.affectation_projet DROP CONSTRAINT IF EXISTS fk_affectation_projet_repondu_par_id, ADD CONSTRAINT fk_affectation_projet_repondu_par_id FOREIGN KEY (repondu_par_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
+ALTER TABLE projet.depot_gitlab DROP CONSTRAINT IF EXISTS fk_depot_gitlab_projet_id, ADD CONSTRAINT fk_depot_gitlab_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
 ALTER TABLE projet.element_raid DROP CONSTRAINT IF EXISTS fk_element_raid_projet_id, ADD CONSTRAINT fk_element_raid_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
 ALTER TABLE projet.element_raid DROP CONSTRAINT IF EXISTS fk_element_raid_responsable_id, ADD CONSTRAINT fk_element_raid_responsable_id FOREIGN KEY (responsable_id) REFERENCES org.agent (id) ON DELETE SET NULL;
 ALTER TABLE projet.jalon DROP CONSTRAINT IF EXISTS fk_jalon_phase_id, ADD CONSTRAINT fk_jalon_phase_id FOREIGN KEY (phase_id) REFERENCES planif.phase (id) ON DELETE SET NULL;

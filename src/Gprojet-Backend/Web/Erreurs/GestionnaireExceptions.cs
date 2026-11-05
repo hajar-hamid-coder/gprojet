@@ -1,5 +1,6 @@
 using FluentValidation;
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Common.Gitlab;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -8,7 +9,7 @@ using Npgsql;
 namespace Gprojet.Backend.Web.Erreurs;
 
 /// <summary>
-/// Traduit les exceptions en <c>ProblemDetails</c> : validation et structure 400, accès refusé 403, introuvable 404, conflit 409, fichier trop gros 413, règle métier 422
+/// Traduit les exceptions en <c>ProblemDetails</c> : validation et structure 400, accès refusé 403, GitLab en échec 502, introuvable 404, conflit 409, fichier trop gros 413, règle métier 422
 /// (cohérent avec les commentaires de Common) ; tout le reste 500 (déjà journalisé par le middleware d'exceptions). Le détail d'une erreur inattendue n'est exposé qu'en Development.
 /// </summary>
 public sealed class GestionnaireExceptions(IProblemDetailsService problemes, IHostEnvironment env) : IExceptionHandler
@@ -25,6 +26,7 @@ public sealed class GestionnaireExceptions(IProblemDetailsService problemes, IHo
             ConflitException e => (409, "Conflit.", e.Message),
             // Filet des index uniques (course entre deux requêtes) : le contrôle métier amont donne le message précis.
             DbUpdateException { InnerException: PostgresException { SqlState: PostgresErrorCodes.UniqueViolation } } => (409, "Conflit.", "Une valeur unique est déjà utilisée par un autre enregistrement."),
+            GitlabException e => (502, "GitLab indisponible.", e.Message), // message sans jeton
             RegleMetierException e => (422, "Règle métier non respectée.", e.Message),
             _ => (500, "Erreur interne.", env.IsDevelopment() ? exception.ToString() : null),
         };

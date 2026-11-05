@@ -890,3 +890,13 @@
 - **2026-11-05 09:58** — P12-T01 NON_FAIT → EN_COURS
 - **2026-11-05 09:58** — NOTE P12-T01 — délégué à executeur-sonnet (essai 1)
 - **2026-11-05 10:03** — NOTE P12-T01 — vérificateur OK (essai 1) : Gitlab|Architecture|EntitesTests 89/89, build 0/0, aucun avis
+- **2026-11-05 10:03** — NOTE P12-T01 — commit 44f73d5
+- **2026-11-05 10:03** — P12-T01 EN_COURS → A_VALIDER — preuve : dotnet test Gitlab|Architecture|EntitesTests → 89/89 (pagination 3 pages, 429 → retry, 401 explicite sans jeton); build 0/0; aucun avis de vulnérabilité; vérificateur OK; commit 44f73d5
+- **2026-11-05 10:03** — P12-T02 NON_FAIT → EN_COURS
+- **2026-11-05 10:03** — NOTE P12-T02 — délégué à executeur-sonnet (essai 1)
+- **2026-11-05 10:20** — Hypothèse H-211 créée pour P12-T02 (bloquante : non).
+- **2026-11-05 10:20** — Hypothèse H-212 créée pour P12-T02 (bloquante : non).
+- **2026-11-05 10:20** — Hypothèse H-213 créée pour P12-T02 (bloquante : non).
+- **2026-11-05 10:20** — Hypothèse H-214 créée pour P12-T02 (bloquante : non).
+- **2026-11-05 10:20** — NOTE P12-T02 — exécuteur OK (essai 1) : comparer-schema 0 écart, lots 102/102 et 152/152, DepotsGitlabApi 2/2
+- **2026-11-05 10:34** — NOTE P12-T02 — vérificateur OK (essai 1) : comparer-schema 0 écart (65 tables), lot 146/146, aucun avis

@@ -6982,6 +6982,28 @@
           ]
         },
         {
+          "nom": "depot_gitlab_type_depot",
+          "nomTechnique": "depot_gitlab_type_depot",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "BACKEND",
+              "libelle": "BACKEND",
+              "ordre": 1
+            },
+            {
+              "code": "FRONTEND",
+              "libelle": "FRONTEND",
+              "ordre": 2
+            },
+            {
+              "code": "INFRA",
+              "libelle": "INFRA",
+              "ordre": 3
+            }
+          ]
+        },
+        {
           "nom": "element_raid_statut",
           "nomTechnique": "element_raid_statut",
           "stockage": "Texte",
@@ -7403,6 +7425,113 @@
               "estTriable": true,
               "ordre": 10,
               "valeurDefaut": "true"
+            }
+          ],
+          "index": [],
+          "methodes": []
+        },
+        {
+          "nom": "depot_gitlab",
+          "nomTechnique": "depot_gitlab",
+          "nomPluriel": "depot_gitlabs",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "type_depot",
+              "nomTechnique": "type_depot",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "enumeration": {
+                "module": "PROJET",
+                "nomTechnique": "depot_gitlab_type_depot"
+              }
+            },
+            {
+              "nom": "groupe_gitlab_id",
+              "nomTechnique": "groupe_gitlab_id",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3
+            },
+            {
+              "nom": "depot_gitlab_id",
+              "nomTechnique": "depot_gitlab_id",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            },
+            {
+              "nom": "chemin",
+              "nomTechnique": "chemin",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "longueur": 300
+            },
+            {
+              "nom": "url_web",
+              "nomTechnique": "url_web",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6,
+              "longueur": 500
             }
           ],
           "index": [],
@@ -10094,6 +10223,35 @@
           "entite": {
             "module": "ORG",
             "nomTechnique": "delegation"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_depot_gitlab_projet",
+      "nomTechnique": "fk_depot_gitlab_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "depot_gitlab"
           },
           "cardMin": 1,
           "cardMax": "Un",

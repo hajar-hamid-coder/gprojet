@@ -45,6 +45,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IAbonnementRepository, AbonnementRepository>();
         services.AddScoped<ITypeProjetRepository, TypeProjetRepository>();
         services.AddScoped<IProjetRepository, ProjetRepository>();
+        services.AddScoped<IDepotGitlabRepository, DepotGitlabRepository>();
         services.AddScoped<IWorkflowRepository, WorkflowRepository>();
         services.AddScoped<IPhaseRepository, PhaseRepository>();
         services.AddScoped<IModeleRepository, ModeleRepository>();

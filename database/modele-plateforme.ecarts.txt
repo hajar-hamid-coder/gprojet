@@ -204,6 +204,15 @@
 [colonne] projet.affectation_projet.statut :
     01-schema.sql         : character varying(20) | NOT NULL | 'EN_ATTENTE'::character varying |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | 'EN_ATTENTE'::character varying |  |  | 
+[colonne] projet.depot_gitlab.depot_gitlab_id :
+    01-schema.sql         : bigint | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] projet.depot_gitlab.groupe_gitlab_id :
+    01-schema.sql         : bigint | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] projet.depot_gitlab.type_depot :
+    01-schema.sql         : character varying(20) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
 [colonne] projet.element_raid.criticite : seulement dans 01-schema.sql (smallint | NULL | (probabilite * impact) |  | s | )
 [colonne] projet.element_raid.impact :
     01-schema.sql         : smallint | NULL | <sans defaut> |  |  | 
@@ -555,6 +564,10 @@
 [contrainte] projet.affectation_projet fk_affectation_projet_precedente_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (precedente_id) REFERENCES projet.affectation_projet(id) ON DELETE SET NULL | f | f)
 [contrainte] projet.affectation_projet fk_affectation_projet_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
 [contrainte] projet.affectation_projet fk_affectation_projet_repondu_par_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (repondu_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] projet.depot_gitlab ck_depot_gitlab_type_depot : seulement dans modele-plateforme.sql (c | CHECK (((type_depot)::text = ANY ((ARRAY['BACKEND'::character varying, 'FRONTEND'::character varying, 'INFRA'::character varying])::text[]))) | f | f)
+[contrainte] projet.depot_gitlab depot_gitlab_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] projet.depot_gitlab depot_gitlab_type_depot_check : seulement dans 01-schema.sql (c | CHECK (((type_depot)::text = ANY ((ARRAY['BACKEND'::character varying, 'FRONTEND'::character varying, 'INFRA'::character varying])::text[]))) | f | f)
+[contrainte] projet.depot_gitlab fk_depot_gitlab_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
 [contrainte] projet.element_raid ck_element_raid_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['OUVERT'::character varying, 'EN_COURS'::character varying, 'CLOS'::character varying, 'ANNULE'::character varying])::text[]))) | f | f)
 [contrainte] projet.element_raid ck_element_raid_type : seulement dans modele-plateforme.sql (c | CHECK (((type)::text = ANY ((ARRAY['RISQUE'::character varying, 'ACTION'::character varying, 'PROBLEME'::character varying, 'DECISION'::character varying])::text[]))) | f | f)
 [contrainte] projet.element_raid ck_raid_risque : seulement dans 01-schema.sql (c | CHECK ((((type)::text <> 'RISQUE'::text) OR ((probabilite IS NOT NULL) AND (impact IS NOT NULL)))) | f | f)
@@ -778,6 +791,7 @@
 [index] projet.ix_raid_projet_type : seulement dans 01-schema.sql (CREATE INDEX ix_raid_projet_type ON projet.element_raid USING btree (projet_id, type, statut))
 [index] projet.ix_raid_responsable : seulement dans 01-schema.sql (CREATE INDEX ix_raid_responsable ON projet.element_raid USING btree (responsable_id))
 [index] projet.ux_affectation_active : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_affectation_active ON projet.affectation_projet USING btree (projet_id) WHERE (est_active AND (NOT est_supprime)))
+[index] projet.ux_depot_gitlab_type : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_depot_gitlab_type ON projet.depot_gitlab USING btree (projet_id, type_depot) WHERE (NOT est_supprime))
 [index] projet.ux_membre_projet_agent : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_membre_projet_agent ON projet.membre_projet USING btree (projet_id, agent_id) WHERE (NOT est_supprime))
 [index] projet.ux_modele_phase_ordre : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_modele_phase_ordre ON projet.modele_phase USING btree (type_projet_id, ordre) WHERE (NOT est_supprime))
 [index] temps.ix_alerte_charge_projet : seulement dans 01-schema.sql (CREATE INDEX ix_alerte_charge_projet ON temps.alerte_charge USING btree (projet_id))

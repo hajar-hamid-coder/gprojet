@@ -1,12 +1,16 @@
 using System.Net.Http.Json;
+using System.Text.Json;
 using Gprojet.Backend.Common.Gitlab;
 using Microsoft.Extensions.Options;
 
 namespace Gprojet.Backend.Infrastructure.Gitlab;
 
-/// <summary>Client GitLab API v4 : jeton en en-tête PRIVATE-TOKEN, pagination par X-Next-Page, nouvelle tentative sur 429.</summary>
+/// <summary>Client GitLab API v4 : jeton en en-tête PRIVATE-TOKEN, pagination par X-Next-Page, nouvelle tentative sur 429 (requête alors non traitée, donc rejouable même en écriture).</summary>
 public sealed class ClientGitlab : IClientGitlab
 {
+    // L'API GitLab répond en snake_case (path_with_namespace, web_url…).
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
+
     private readonly HttpClient _http;
     private readonly GitlabOptions _options;
 
@@ -26,30 +30,73 @@ public sealed class ClientGitlab : IClientGitlab
     public Task<IReadOnlyList<GitlabIssue>> ListerIssuesAsync(long projetId, CancellationToken ct = default) =>
         ListerToutAsync<GitlabIssue>($"projects/{projetId}/issues", ct);
 
-    private async Task<IReadOnlyList<T>> ListerToutAsync<T>(string chemin, CancellationToken ct)
+    public async Task<GitlabGroupe> CreerGroupeAsync(string nom, string chemin, CancellationToken ct = default) =>
+        await EcrireAsync<GitlabGroupe>("groups", new { name = nom, path = chemin, visibility = "private" }, ct);
+
+    public async Task<GitlabProjet> CreerDepotAsync(long groupeId, string nom, string chemin, string description, CancellationToken ct = default) =>
+        await EcrireAsync<GitlabProjet>("projects", new
+        {
+            name = nom,
+            path = chemin,
+            description,
+            namespace_id = groupeId,
+            visibility = "private",
+            initialize_with_readme = true,
+            default_branch = "main",
+        }, ct);
+
+    public async Task ProtegerBrancheAsync(long depotId, string branche, CancellationToken ct = default)
+    {
+        try
+        {
+            // push 0 = personne (tout passe par merge request), merge 30 = développeurs.
+            await EcrireAsync<JsonElement>($"projects/{depotId}/protected_branches", new { name = branche, push_access_level = 0, merge_access_level = 30 }, ct);
+        }
+        catch (GitlabException e) when (e.CodeHttp == 409)
+        {
+            // déjà protégée
+        }
+    }
+
+    public async Task CreerFichierAsync(long depotId, string branche, string chemin, string contenu, string messageCommit, CancellationToken ct = default) =>
+        await EcrireAsync<JsonElement>($"projects/{depotId}/repository/files/{Uri.EscapeDataString(chemin)}",
+            new { branch = branche, content = contenu, commit_message = messageCommit }, ct);
+
+    private async Task<T> EcrireAsync<T>(string url, object corps, CancellationToken ct)
+    {
+        VerifierConfiguration();
+        using var reponse = await EnvoyerAsync(HttpMethod.Post, url, corps, ct);
+        return (await reponse.Content.ReadFromJsonAsync<T>(Json, ct))!;
+    }
+
+    private void VerifierConfiguration()
     {
         if (_http.BaseAddress is null || string.IsNullOrWhiteSpace(_options.Jeton))
         {
             throw new GitlabException("GitLab n'est pas configuré (Gitlab:Url / Gitlab:Jeton).");
         }
+    }
 
+    private async Task<IReadOnlyList<T>> ListerToutAsync<T>(string chemin, CancellationToken ct)
+    {
+        VerifierConfiguration();
         var resultat = new List<T>();
         string? page = "1";
         while (!string.IsNullOrEmpty(page))
         {
             var sep = chemin.Contains('?') ? '&' : '?';
-            using var reponse = await EnvoyerAsync($"{chemin}{sep}per_page=100&page={page}", ct);
-            resultat.AddRange(await reponse.Content.ReadFromJsonAsync<List<T>>(ct) ?? []);
+            using var reponse = await EnvoyerAsync(HttpMethod.Get, $"{chemin}{sep}per_page=100&page={page}", null, ct);
+            resultat.AddRange(await reponse.Content.ReadFromJsonAsync<List<T>>(Json, ct) ?? []);
             page = reponse.Headers.TryGetValues("X-Next-Page", out var v) ? v.FirstOrDefault() : null;
         }
         return resultat;
     }
 
-    private async Task<HttpResponseMessage> EnvoyerAsync(string url, CancellationToken ct)
+    private async Task<HttpResponseMessage> EnvoyerAsync(HttpMethod methode, string url, object? corps, CancellationToken ct)
     {
         for (var tentative = 1; ; tentative++)
         {
-            using var requete = new HttpRequestMessage(HttpMethod.Get, url);
+            using var requete = new HttpRequestMessage(methode, url) { Content = corps is null ? null : JsonContent.Create(corps) };
             requete.Headers.Add("PRIVATE-TOKEN", _options.Jeton);
             HttpResponseMessage reponse;
             try

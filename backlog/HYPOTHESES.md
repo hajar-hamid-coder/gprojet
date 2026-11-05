@@ -1474,3 +1474,31 @@
 **Hypothèse retenue par défaut** : le modèle de la plateforme n'a pas d'héritage : aucune hiérarchie TPH/TPT/TPC compilée (H-195 reste ouverte) ; H-194 (N:N porteuses non générées), H-198 (front sans OIDC), H-200 (icônes et police) restent ouvertes ; la nullabilité des propriétés de DTO de type référence n'est pas comparée (seul le type CLR) ; pages Razor comparées par dossier seulement ; pluriels de routes générées mot à mot (entite-organisationnelles) ; noms d'énumération issus de la rétro-ingénierie (ProjetStatut au lieu de StatutProjet) ; le code réel utilise des DTO de cas d'usage (Saisie…Dto), pas les 4 DTO CRUD générés
 **Impact si l'hypothèse est fausse** : tâche de suivi pour héritage et N:N porteuses
 **Réponse utilisateur** : _en attente_
+
+### H-211 · P12-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 10:19
+**Question** : Que faire si GitLab échoue pendant la création avec option ?
+**Hypothèse retenue par défaut** : Le projet reste créé, les dépôts déjà créés restent liés, l'API répond 502 sans jeton ; reprise idempotente du service, sans endpoint de reprise
+**Impact si l'hypothèse est fausse** : Pour tout annuler il faudrait changer l'ordre ou compenser
+**Réponse utilisateur** : _en attente_
+
+### H-212 · P12-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 10:20
+**Question** : Faut-il un groupe parent GitLab ?
+**Hypothèse retenue par défaut** : Groupe créé à la racine sous le code du projet en minuscules
+**Impact si l'hypothèse est fausse** : Ajouter Gitlab:GroupeParentId si l'instance impose un groupe racine
+**Réponse utilisateur** : _en attente_
+
+### H-213 · P12-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 10:20
+**Question** : Endpoints et UI de gestion des dépôts GitLab ?
+**Hypothèse retenue par défaut** : Aucun endpoint ni UI en T02 (option à la création seulement) ; à prévoir en T03 ou plus tard
+**Impact si l'hypothèse est fausse** : Pas de lecture des liens tant que non livrés
+**Réponse utilisateur** : _en attente_
+
+### H-214 · P12-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 10:20
+**Question** : Contenu du modèle de merge request et protection de branche ?
+**Hypothèse retenue par défaut** : Modèle unique en dur .gitlab/merge_request_templates/Default.md ; main : push personne, merge développeurs
+**Impact si l'hypothèse est fausse** : Politique de branches à ajuster
+**Réponse utilisateur** : _en attente_

@@ -345,6 +345,24 @@ CREATE UNIQUE INDEX ux_membre_projet_agent ON projet.membre_projet (projet_id, a
 CREATE INDEX ix_membre_agent               ON projet.membre_projet (agent_id);
 CREATE INDEX ix_membre_affecte_par         ON projet.membre_projet (affecte_par_id);
 
+CREATE TABLE projet.depot_gitlab (
+    id               uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id        uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    type_depot       varchar(20) NOT NULL CHECK (type_depot IN ('BACKEND','FRONTEND','INFRA')),
+    groupe_gitlab_id bigint NOT NULL,            -- groupe GitLab du projet (identique pour les trois dépôts)
+    depot_gitlab_id  bigint NOT NULL,
+    chemin           varchar(300) NOT NULL,      -- path_with_namespace
+    url_web          varchar(500) NOT NULL,
+    cree_le          timestamptz NOT NULL DEFAULT now(),
+    cree_par         uuid,
+    modifie_le       timestamptz,
+    modifie_par      uuid,
+    est_supprime     boolean NOT NULL DEFAULT false,
+    supprime_le      timestamptz,
+    supprime_par     uuid
+);
+CREATE UNIQUE INDEX ux_depot_gitlab_type ON projet.depot_gitlab (projet_id, type_depot) WHERE NOT est_supprime;
+
 CREATE TABLE projet.jalon (
     id              uuid PRIMARY KEY DEFAULT uuidv7(),
     projet_id       uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,

@@ -24,7 +24,9 @@ public sealed class ProjetOrchestrator(
     IHistoriqueRepository historique,
     IDroitsService droits,
     ISuiviProjetService suivi,
-    IEquipeProjetService equipe)
+    IEquipeProjetService equipe,
+    IDepotsGitlabService depotsGitlab,
+    IDepotGitlabRepository depots)
 {
     /// <summary>Le projet existe-t-il dans le périmètre courant ? Évalué par la politique PeutVoirProjet avant toute autre (H-079).</summary>
     public async Task<bool> EstVisibleAsync(Guid id, CancellationToken ct = default) =>
@@ -111,6 +113,15 @@ public sealed class ProjetOrchestrator(
             cree = await service.CreerAsync(saisie, utilisateur.Id, dto.EntiteId, horloge.Aujourdhui, c);
             await unite.CommitAsync(c);
         }, ct);
+        if (dto.CreerDepotsGitlab)
+        {
+            await depotsGitlab.ProvisionnerAsync(cree!, async (depot, c) =>
+            {
+                depots.Ajouter(depot);
+                await unite.CommitAsync(c);
+            }, ct);
+        }
+
         return ProjetMapper.VersDto(cree!);
     }
 }

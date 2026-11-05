@@ -33,6 +33,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IValidationTempsService, ValidationTempsService>();
         services.AddScoped<ITypeProjetService, TypeProjetService>();
         services.AddScoped<IProjetService, ProjetService>();
+        services.AddScoped<IDepotsGitlabService, DepotsGitlabService>();
         services.AddScoped<IWorkflowService, WorkflowService>();
         services.AddScoped<IPhaseService, PhaseService>();
         services.AddScoped<ITacheService, TacheService>();
