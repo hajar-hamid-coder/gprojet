@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-04 10:05 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-05 09:26 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ _Mis à jour le 2026-11-04 10:05 par scripts/backlog.py — ne pas modifier à l
 | P8 | Reporting par niveau hiérarchique | ✅ VALIDEE | sonnet | 8/8 |
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
 | P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
-| P11 | Générateur de code | 🟡 A_VALIDER | opus | 7/7 |
+| P11 | Générateur de code | ✅ VALIDEE | opus | 7/7 |
 | P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -674,48 +674,48 @@ _Mis à jour le 2026-11-04 10:05 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P11 · Générateur de code
-> **Statut phase** : A_VALIDER · **Modèle conseillé** : opus
+> **Statut phase** : VALIDEE · **Modèle conseillé** : opus
 
 **Objectif** : produire depuis le modèle un projet .NET/Blazor complet qui compile, conforme à l'architecture GP. **Livrable** : générateur Scriban + régénération incrémentale + dogfooding.
 
 ### P11-T01 · Moteur de génération Scriban
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : modèle de rendu (modules, entités, attributs typés C# / SQL, navigations, DTO, options), fonctions d'aide (PascalCase, camelCase, snake_case, pluriel français), portées ENTITE / MODULE / MODELE, résolution de `chemin_sortie`, templates par défaut embarqués et surchargeables en base.
 **Test de validation** : tests unitaires : rendu d'un template de test sur un modèle à 2 entités → sortie attendue exacte ; pluriels (« projet » → « projets », « travail » → « travaux » par table d'exceptions).
 
 ### P11-T02 · Templates backend
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P11-T01
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P11-T01
 
 **Explication** : templates Entité, configuration EF, DTO (lecture, création, modification, liste), validateurs, mapper Mapperly, repository, service, orchestrateur, contrôleur — en `*.g.cs` et classes `partial`, respectant les couches GP.
 **Test de validation** : génération pour un modèle d'exemple (3 entités, 1 N:N, 1 énumération) puis `dotnet build` du résultat → 0 erreur, 0 avertissement ; les tests d'architecture GP appliqués au projet généré passent.
 
 ### P11-T03 · Templates socle : solution, base, Docker, CI
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P11-T02
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 3 · **Dépend de** : P11-T02
 
 **Explication** : même structure que GestionProjet — **deux projets** `<Nom>-Backend` (couches en dossiers) et `<Nom>-Front` (+ tests et tests d'architecture) : `.slnx`, `.csproj`, `Directory.Build.props`, `Program.cs`, DbContext, migration initiale ou script SQL, Dockerfiles, docker-compose, `.gitlab-ci.yml`, README.
 **Test de validation** : le projet généré compile, sa migration s'applique sur `pg-test`, et son API répond 200 sur `/health` et sur un `GET` de liste.
 
 ### P11-T04 · Templates frontend
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P11-T03
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P11-T03
 
 **Explication** : clients Api, services front, modèles de formulaire, pages Liste / Détail / Formulaire au balisage de la charte HCP — `.explorer-table`, `.form-group`, `.toolbar-btn` — embarquée dans le socle généré (contrôles selon `controle_ui`, listes déroulantes pour les associations, validation partagée).
 **Test de validation** : le front généré compile ; test bUnit généré pour une page Liste passe.
 
 ### P11-T05 · Régénération incrémentale et prévisualisation
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 5 · **Dépend de** : P11-T04
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 5 · **Dépend de** : P11-T04
 
 **Explication** : régénérer sans toucher au code manuel (fichiers non `.g.cs`), détecter les conflits (fichier généré modifié à la main), prévisualiser le diff fichier par fichier avant écriture, rapport d'exécution.
 **Test de validation** : tests : ajout d'un attribut → seuls les `.g.cs` concernés changent ; un `.g.cs` modifié à la main est signalé et non écrasé sans confirmation.
 
 ### P11-T06 · Interface de génération et sortie ZIP
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P11-T05
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P11-T05
 
 **Explication** : pages configuration (stack, architecture, dépôt cible), lancement, prévisualisation, téléchargement ZIP, historique des exécutions ; personnalisation des templates par l'équipe.
 **Test de validation** : tests : le ZIP contient l'arborescence attendue ; l'historique enregistre version du modèle, nombre de fichiers et statut.
 
 ### P11-T07 · Dogfooding : générer le squelette de GestionProjet
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 7 · **Dépend de** : P11-T06
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 7 · **Dépend de** : P11-T06
 
 **Explication** : générer depuis le modèle de la plateforme (P10-T06) et comparer avec le code réel : structure à deux projets, entités, configurations EF, DTO. Rapport d'écarts et corrections des templates.
 **Test de validation** : le squelette généré compile ; `docs/modules/generation.md` contient le rapport d'écarts avec, pour chaque écart, la décision (corrigé / assumé).
