@@ -886,3 +886,7 @@
 - **2026-11-04 10:05** — Phase P11 terminée par Claude : en attente de validation utilisateur (`/valider-phase P11`).
 - **2026-11-04 10:05** — P11-T07 EN_COURS → A_VALIDER — preuve : dotnet test TemplatesDogfooding|Unitaires.Generation|RetroIngenierieMcd|EntitesTests|Architecture|Documentation|ModeleEf → 244/244 ; DogfoodingGenerationTests|ModelePlateformeTests|GenerationApplicationTests → 3/3 (1519 fichiers générés, dotnet build -warnaserror 0/0, 13 règles de couches + 236 tests bUnit générés, SQL sur base jetable, /health 200, 59 listes GET 200) ; docs/modules/generation.md : 1217 écarts = 1217 lignes de generation.ecarts.txt, chacun décidé (assumé) et justifié ; 5 corrections (MOD-NAMESPACE 6, GEN-MEMBRE-ENUM 4, GEN-JETON-VERSION 15, GEN-NAVIGATION-DOUBLON 71, MOD-CONCURRENCE 1) ; modele-plateforme.sql et 630 écarts inchangés; vérificateur OK; commit ca3b95f
 - **2026-11-05 09:26** — Phase P11 VALIDÉE par l'utilisateur.
+- **2026-11-05 09:58** — Phase P12 lancée par l'utilisateur.
+- **2026-11-05 09:58** — P12-T01 NON_FAIT → EN_COURS
+- **2026-11-05 09:58** — NOTE P12-T01 — délégué à executeur-sonnet (essai 1)
+- **2026-11-05 10:03** — NOTE P12-T01 — vérificateur OK (essai 1) : Gitlab|Architecture|EntitesTests 89/89, build 0/0, aucun avis

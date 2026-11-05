@@ -62,6 +62,11 @@
     <PackageVersion Include="FluentAssertions" Version="7.2.2" />
     <PackageVersion Include="bunit" Version="2.11.3" />
     <PackageVersion Include="NetArchTest.Rules" Version="1.3.2" />
+    <PackageVersion Include="WireMock.Net" Version="2.3.0" />
+    <!-- WireMock.Net 2.3.0 tire des transitives vulnérables (NU1902/NU1903) : versions directes corrigées. -->
+    <PackageVersion Include="OpenTelemetry.Api" Version="1.20.1" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.20.1" />
+    <PackageVersion Include="Scriban.Signed" Version="7.5.3" />
     <PackageVersion Include="PdfPig" Version="0.1.16" />
   </ItemGroup>
 

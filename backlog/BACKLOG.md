@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-05 09:26 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-05 09:58 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ _Mis à jour le 2026-11-05 09:26 par scripts/backlog.py — ne pas modifier à l
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
 | P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
 | P11 | Générateur de code | ✅ VALIDEE | opus | 7/7 |
-| P12 | Intégration GitLab | ⬜ NON_DEMARREE | sonnet | 0/6 |
+| P12 | Intégration GitLab | 🔄 EN_COURS | sonnet | 0/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P15 | Qualité, recette et DevSecOps | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -723,12 +723,12 @@ _Mis à jour le 2026-11-05 09:26 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P12 · Intégration GitLab
-> **Statut phase** : NON_DEMARREE · **Modèle conseillé** : sonnet
+> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
 
 **Objectif** : relier projets, tickets et code GitLab. **Livrable** : traçabilité commit / MR / pipeline ↔ ticket. ⚠️ Instance GitLab requise (H-002).
 
 ### P12-T01 · Client GitLab
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : client API v4 dans `Infrastructure/` (jeton depuis la configuration sécurisée, pagination, gestion des limites de débit, erreurs) ; tests avec un serveur HTTP simulé.
 **Test de validation** : tests unitaires (WireMock.Net) : pagination sur 3 pages, 429 → nouvelle tentative, 401 → erreur explicite.
