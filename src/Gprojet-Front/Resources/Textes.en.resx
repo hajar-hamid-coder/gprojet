@@ -1104,4 +1104,33 @@
   <data name="GenTemplateRestaurerMessage" xml:space="preserve"><value>The override of template {0} will be removed: the default template applies again at the next generation.</value></data>
   <data name="GenTemplateEnregistre" xml:space="preserve"><value>Template saved: it will be used at the next generation.</value></data>
   <data name="GenTemplateRestaure" xml:space="preserve"><value>Original template restored.</value></data>
+  <data name="CoOnglets" xml:space="preserve"><value>Ticket sections</value></data>
+  <data name="CoOngletDetails" xml:space="preserve"><value>Details</value></data>
+  <data name="CoOngletCode" xml:space="preserve"><value>Code</value></data>
+  <data name="CoErreur" xml:space="preserve"><value>Unable to load the ticket's GitLab information.</value></data>
+  <data name="CoNonConfigure" xml:space="preserve"><value>GitLab is not configured</value></data>
+  <data name="CoNonConfigureDesc" xml:space="preserve"><value>Set the platform's GitLab URL and token to see the code linked to this ticket.</value></data>
+  <data name="CoSansDepot" xml:space="preserve"><value>No GitLab repository linked to the project</value></data>
+  <data name="CoSansDepotDesc" xml:space="preserve"><value>Create the project repositories to follow this ticket's branches, commits and merge requests here.</value></data>
+  <data name="CoBrancheSuggeree" xml:space="preserve"><value>Ticket branch:</value></data>
+  <data name="CoCreerBranche" xml:space="preserve"><value>Create the branch</value></data>
+  <data name="CoBrancheCreee" xml:space="preserve"><value>Branch {0} created.</value></data>
+  <data name="CoBranches" xml:space="preserve"><value>Branches</value></data>
+  <data name="CoBranchesVide" xml:space="preserve"><value>No branch for this ticket.</value></data>
+  <data name="CoColBranche" xml:space="preserve"><value>Branch</value></data>
+  <data name="CoColPipeline" xml:space="preserve"><value>Pipeline</value></data>
+  <data name="CoPipelineAucun" xml:space="preserve"><value>No pipeline</value></data>
+  <data name="CoPipelineSuccess" xml:space="preserve"><value>Passed</value></data>
+  <data name="CoPipelineFailed" xml:space="preserve"><value>Failed</value></data>
+  <data name="CoPipelineRunning" xml:space="preserve"><value>Running</value></data>
+  <data name="CoPipelinePending" xml:space="preserve"><value>Pending</value></data>
+  <data name="CoPipelineCanceled" xml:space="preserve"><value>Canceled</value></data>
+  <data name="CoPipelineAutre" xml:space="preserve"><value>Other state</value></data>
+  <data name="CoCommits" xml:space="preserve"><value>Commits</value></data>
+  <data name="CoCommitsVide" xml:space="preserve"><value>No commit on this ticket's branches.</value></data>
+  <data name="CoMergeRequests" xml:space="preserve"><value>Merge requests</value></data>
+  <data name="CoMergeRequestsVide" xml:space="preserve"><value>No merge request for this ticket.</value></data>
+  <data name="CoMrOuverte" xml:space="preserve"><value>Open</value></data>
+  <data name="CoMrFusionnee" xml:space="preserve"><value>Merged</value></data>
+  <data name="CoMrFermee" xml:space="preserve"><value>Closed</value></data>
 </root>

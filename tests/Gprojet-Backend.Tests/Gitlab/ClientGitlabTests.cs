@@ -72,4 +72,34 @@ public sealed class ClientGitlabTests : IDisposable
         await act.Should().ThrowAsync<GitlabException>().WithMessage("*configuré*");
         _serveur.LogEntries.Should().BeEmpty();
     }
+
+    private void Repondre(string chemin, string corps) =>
+        _serveur.Given(Request.Create().WithPath("/api/v4/" + chemin).UsingGet())
+            .RespondWith(Response.Create().WithStatusCode(200).WithHeader("Content-Type", "application/json").WithBody(corps));
+
+    [Fact]
+    public async Task Vues_de_ticket_lisent_branches_commits_merge_requests_et_dernier_pipeline()
+    {
+        Repondre("projects/9/repository/branches", """[{"name":"feature/p-t1-x","web_url":"http://gl/b"}]""");
+        Repondre("projects/9/repository/compare", """{"commits":[{"id":"abc123","title":"Corrige","author_name":"A","web_url":"http://gl/c"}]}""");
+        Repondre("projects/9/merge_requests", """[{"iid":4,"title":"MR","state":"opened","web_url":"http://gl/m"}]""");
+        Repondre("projects/9/pipelines", """[{"id":77,"status":"failed","web_url":"http://gl/p"}]""");
+        var c = Client();
+
+        c.EstConfigure.Should().BeTrue();
+        (await c.ListerBranchesAsync(9, "feature/p-t1-")).Should().ContainSingle().Which.Name.Should().Be("feature/p-t1-x");
+        _serveur.LogEntries[^1].RequestMessage!.Query!["search"][0].Should().Be("^feature/p-t1-");
+        (await c.ListerCommitsDeBrancheAsync(9, "feature/p-t1-x", "main")).Should().ContainSingle().Which.AuthorName.Should().Be("A");
+        (await c.ListerMergeRequestsDeBrancheAsync(9, "feature/p-t1-x")).Should().ContainSingle().Which.State.Should().Be("opened");
+        (await c.DernierPipelineAsync(9, "feature/p-t1-x"))!.Status.Should().Be("failed");
+    }
+
+    [Fact]
+    public async Task Sans_pipeline_le_dernier_pipeline_est_nul_et_sans_jeton_EstConfigure_est_faux()
+    {
+        Repondre("projects/9/pipelines", "[]");
+
+        (await Client().DernierPipelineAsync(9, "b")).Should().BeNull();
+        Client("").EstConfigure.Should().BeFalse();
+    }
 }

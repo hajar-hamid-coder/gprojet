@@ -1,0 +1,181 @@
+@using Gprojet.Backend.Contracts.Gitlab
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Gitlab
+@using Gprojet.Front.Services
+@inject GitlabService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+@* Onglet « Code » d'un ticket : branches (avec l'état du dernier pipeline), commits et merge requests du dépôt lié au projet. *@
+<div aria-live="polite">
+    @if (_etat == Etat.Chargement)
+    {
+        <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+    }
+    else if (_etat == Etat.Erreur)
+    {
+        <div class="empty-state" role="alert">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <p class="title">@T["CoErreur"]</p>
+            <p class="desc">@_messageErreur</p>
+            <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+        </div>
+    }
+    else if (_code is { Etat: EtatDuCode.NonConfigure })
+    {
+        <div class="empty-state" role="status">
+            <i class="fa-brands fa-gitlab" aria-hidden="true"></i>
+            <p class="title">@T["CoNonConfigure"]</p>
+            <p class="desc">@T["CoNonConfigureDesc"]</p>
+        </div>
+    }
+    else if (_code is { Etat: EtatDuCode.SansDepot })
+    {
+        <div class="empty-state" role="status">
+            <i class="fa-brands fa-gitlab" aria-hidden="true"></i>
+            <p class="title">@T["CoSansDepot"]</p>
+            <p class="desc">@T["CoSansDepotDesc"]</p>
+        </div>
+    }
+    else if (_code is not null)
+    {
+        <div class="actions-affectation">
+            <span>@T["CoBrancheSuggeree"] <code dir="ltr" id="co-branche-suggeree">@_code.BrancheSuggeree</code></span>
+            @if (PeutCreer)
+            {
+                <button type="button" id="co-creer-branche" class="toolbar-btn primary" disabled="@_creation" @onclick="CreerBrancheAsync">
+                    <i class="fa-solid fa-code-branch" aria-hidden="true"></i> @T["CoCreerBranche"]
+                </button>
+            }
+        </div>
+
+        <h4 class="md-section-titre">@T["CoBranches"]</h4>
+        @if (_code.Branches.Count == 0)
+        {
+            <div class="empty-state" role="status"><i class="fa-solid fa-code-branch" aria-hidden="true"></i><p class="title">@T["CoBranchesVide"]</p></div>
+        }
+        else
+        {
+            <table class="table-gp">
+                <caption class="sr-only">@T["CoBranches"]</caption>
+                <thead>
+                    <tr><th scope="col">@T["CoColBranche"]</th><th scope="col">@T["CoColPipeline"]</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in _code.Branches)
+                    {
+                        <tr @key="b.Nom">
+                            <th scope="row"><code dir="ltr">@Lien(b.Url, b.Nom)</code></th>
+                            <td>
+                                @if (b.PipelineStatut is { } s)
+                                {
+                                    <span class="status-badge @ApparencePipeline.Classe(s)" data-pipeline="@s">
+                                        <i class="fa-solid @ApparencePipeline.Icone(s)" aria-hidden="true"></i> @T[ApparencePipeline.CleLibelle(s)]
+                                    </span>
+                                }
+                                else
+                                {
+                                    @T["CoPipelineAucun"]
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+        <h4 class="md-section-titre">@T["CoCommits"]</h4>
+        @if (_code.Commits.Count == 0)
+        {
+            <p class="fiche-attente">@T["CoCommitsVide"]</p>
+        }
+        else
+        {
+            <ul>
+                @foreach (var c in _code.Commits)
+                {
+                    <li @key="c.Id"><code dir="ltr">@c.Id[..Math.Min(8, c.Id.Length)]</code> @Lien(c.Url, c.Titre) <span class="fiche-attente">- @c.Auteur</span></li>
+                }
+            </ul>
+        }
+
+        <h4 class="md-section-titre">@T["CoMergeRequests"]</h4>
+        @if (_code.MergeRequests.Count == 0)
+        {
+            <p class="fiche-attente">@T["CoMergeRequestsVide"]</p>
+        }
+        else
+        {
+            <ul>
+                @foreach (var m in _code.MergeRequests)
+                {
+                    <li @key="m.Iid">!@m.Iid @Lien(m.Url, m.Titre) <span class="status-badge a-faire">@LibelleMr(m.Etat)</span></li>
+                }
+            </ul>
+        }
+    }
+</div>
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private CodeTicketDto? _code;
+    private bool _creation;
+
+    private bool PeutCreer => _code is { PeutCreerBranche: true } c && c.Branches.All(b => b.Nom != c.BrancheSuggeree);
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    [Parameter, EditorRequired] public Guid TicketId { get; set; }
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private string LibelleMr(string etat) => etat switch
+    {
+        "opened" => T["CoMrOuverte"],
+        "merged" => T["CoMrFusionnee"],
+        "closed" => T["CoMrFermee"],
+        _ => etat,
+    };
+
+    private RenderFragment Lien(string url, string texte) => ApparencePipeline.LienSur(url) is { } href
+        ? @<a href="@href" target="_blank" rel="noopener noreferrer">@texte</a>
+        : @<span>@texte</span>;
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _code = await Service.ObtenirCodeAsync(ProjetId, TicketId);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private async Task CreerBrancheAsync()
+    {
+        _creation = true;
+        try
+        {
+            var branche = await Service.CreerBrancheAsync(ProjetId, TicketId);
+            Notifications.Succes(T["CoBrancheCreee", branche.Nom]);
+            await ChargerAsync();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+        finally
+        {
+            _creation = false;
+        }
+    }
+}

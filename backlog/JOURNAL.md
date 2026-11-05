@@ -921,3 +921,12 @@
 - **2026-11-05 13:00** — Hypothèse H-223 créée pour P12-T04 (bloquante : non).
 - **2026-11-05 13:00** — NOTE P12-T04 — exécuteur OK (essai 1) : WebhooksGitlabApi 3/3, lot 165/165, Dogfooding 4/4, front 240
 - **2026-11-05 13:14** — NOTE P12-T04 — vérificateur OK (essai 1) : lot 104/104, Dogfooding OK, aucun avis ; risque : identité de l'auteur déduite du courriel non signé (secret partagé)
+- **2026-11-05 13:14** — NOTE P12-T04 — commit 3901b8b
+- **2026-11-05 13:14** — P12-T04 EN_COURS → A_VALIDER — preuve : dotnet test WebhooksGitlabApi|Architecture|EntitesTests|Dogfooding|AntiFuite → 104/104 (jeton invalide 401, push + Time 2h → saisie 2,00 h GITLAB, MR open → EN_REVUE, merge → A_TESTER, rejeu sans doublon) ; aucun avis NuGet ; vérificateur OK ; commit 3901b8b
+- **2026-11-05 13:14** — P12-T05 NON_FAIT → EN_COURS
+- **2026-11-05 13:14** — NOTE P12-T05 — délégué à executeur-sonnet (essai 1)
+- **2026-11-05 13:49** — Hypothèse H-224 créée pour P12-T05 (bloquante : non).
+- **2026-11-05 13:49** — Hypothèse H-225 créée pour P12-T05 (bloquante : non).
+- **2026-11-05 13:49** — Hypothèse H-226 créée pour P12-T05 (bloquante : non).
+- **2026-11-05 13:49** — NOTE P12-T05 — exécuteur partiel (essai 1) : code + tests écrits, front 265/265, backend ciblé 15/15 mais vérification finale tuée faute de mémoire (Architecture, Entites, AntiFuite, Dogfooding non rejoués) → vérificateur chargé de les rejouer un filtre à la fois
+- **2026-11-05 14:40** — NOTE P12-T05 — vérificateur KO (essai 1) uniquement sur Dogfooding (generation.ecarts.txt non régénéré) ; corrigé (1237 écarts, md recalé) : Dogfooding 1/1 ; reste conforme : Architecture 27, Entites 59, AntiFuite 14, Gitlab/CodeTicket 27, Perimetre 23, front 265

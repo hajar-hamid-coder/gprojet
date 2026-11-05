@@ -1104,4 +1104,33 @@
   <data name="GenTemplateRestaurerMessage" xml:space="preserve"><value>سيُحذف تخصيص القالب {0}: سيُطبَّق القالب الافتراضي مجددًا في التوليد التالي.</value></data>
   <data name="GenTemplateEnregistre" xml:space="preserve"><value>تم حفظ القالب: سيُستخدم في التوليد التالي.</value></data>
   <data name="GenTemplateRestaure" xml:space="preserve"><value>تمت استعادة القالب الأصلي.</value></data>
+  <data name="CoOnglets" xml:space="preserve"><value>أقسام التذكرة</value></data>
+  <data name="CoOngletDetails" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="CoOngletCode" xml:space="preserve"><value>الشيفرة</value></data>
+  <data name="CoErreur" xml:space="preserve"><value>تعذّر تحميل معلومات GitLab الخاصة بالتذكرة.</value></data>
+  <data name="CoNonConfigure" xml:space="preserve"><value>GitLab غير مهيّأ</value></data>
+  <data name="CoNonConfigureDesc" xml:space="preserve"><value>حدّد عنوان GitLab والرمز المميز للمنصة لعرض الشيفرة المرتبطة بهذه التذكرة.</value></data>
+  <data name="CoSansDepot" xml:space="preserve"><value>لا يوجد مستودع GitLab مرتبط بالمشروع</value></data>
+  <data name="CoSansDepotDesc" xml:space="preserve"><value>أنشئ مستودعات المشروع لمتابعة فروع هذه التذكرة وعمليات الإيداع وطلبات الدمج هنا.</value></data>
+  <data name="CoBrancheSuggeree" xml:space="preserve"><value>فرع التذكرة:</value></data>
+  <data name="CoCreerBranche" xml:space="preserve"><value>إنشاء الفرع</value></data>
+  <data name="CoBrancheCreee" xml:space="preserve"><value>تم إنشاء الفرع {0}.</value></data>
+  <data name="CoBranches" xml:space="preserve"><value>الفروع</value></data>
+  <data name="CoBranchesVide" xml:space="preserve"><value>لا يوجد فرع لهذه التذكرة.</value></data>
+  <data name="CoColBranche" xml:space="preserve"><value>الفرع</value></data>
+  <data name="CoColPipeline" xml:space="preserve"><value>خط المعالجة</value></data>
+  <data name="CoPipelineAucun" xml:space="preserve"><value>لا يوجد خط معالجة</value></data>
+  <data name="CoPipelineSuccess" xml:space="preserve"><value>نجح</value></data>
+  <data name="CoPipelineFailed" xml:space="preserve"><value>فشل</value></data>
+  <data name="CoPipelineRunning" xml:space="preserve"><value>قيد التنفيذ</value></data>
+  <data name="CoPipelinePending" xml:space="preserve"><value>في الانتظار</value></data>
+  <data name="CoPipelineCanceled" xml:space="preserve"><value>أُلغي</value></data>
+  <data name="CoPipelineAutre" xml:space="preserve"><value>حالة أخرى</value></data>
+  <data name="CoCommits" xml:space="preserve"><value>عمليات الإيداع</value></data>
+  <data name="CoCommitsVide" xml:space="preserve"><value>لا توجد عمليات إيداع على فروع هذه التذكرة.</value></data>
+  <data name="CoMergeRequests" xml:space="preserve"><value>طلبات الدمج</value></data>
+  <data name="CoMergeRequestsVide" xml:space="preserve"><value>لا يوجد طلب دمج لهذه التذكرة.</value></data>
+  <data name="CoMrOuverte" xml:space="preserve"><value>مفتوح</value></data>
+  <data name="CoMrFusionnee" xml:space="preserve"><value>مدموج</value></data>
+  <data name="CoMrFermee" xml:space="preserve"><value>مغلق</value></data>
 </root>

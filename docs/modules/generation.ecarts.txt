@@ -1202,6 +1202,7 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Modelisation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Stockage absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Generation absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Mapping : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Gitlab absent du généré
@@ -1223,6 +1224,7 @@
 [STRUCT-MODULE] src/Gprojet-Front/Api : Temps absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Generation absent du généré
+[STRUCT-MODULE] src/Gprojet-Front/Models : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Generation absent du généré

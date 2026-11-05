@@ -24,6 +24,8 @@ public sealed class ClientGitlab : IClientGitlab
         }
     }
 
+    public bool EstConfigure => _http.BaseAddress is not null && !string.IsNullOrWhiteSpace(_options.Jeton);
+
     public Task<IReadOnlyList<GitlabProjet>> ListerProjetsAsync(CancellationToken ct = default) =>
         ListerToutAsync<GitlabProjet>("projects?membership=true", ct);
 
@@ -79,6 +81,27 @@ public sealed class ClientGitlab : IClientGitlab
     public async Task<GitlabMergeRequest> CreerMergeRequestAsync(long depotId, string source, string cible, string titre, string description, CancellationToken ct = default) =>
         await EcrireAsync<GitlabMergeRequest>($"projects/{depotId}/merge_requests",
             new { source_branch = source, target_branch = cible, title = titre, description }, ct);
+
+    public Task<IReadOnlyList<GitlabBranche>> ListerBranchesAsync(long depotId, string prefixe, CancellationToken ct = default) =>
+        ListerToutAsync<GitlabBranche>($"projects/{depotId}/repository/branches?search={Uri.EscapeDataString("^" + prefixe)}", ct);
+
+    public async Task<IReadOnlyList<GitlabCommit>> ListerCommitsDeBrancheAsync(long depotId, string branche, string reference, CancellationToken ct = default) =>
+        (await LireAsync<ComparaisonGitlab>($"projects/{depotId}/repository/compare?from={Uri.EscapeDataString(reference)}&to={Uri.EscapeDataString(branche)}", ct))?.Commits ?? [];
+
+    public Task<IReadOnlyList<GitlabMergeRequestResume>> ListerMergeRequestsDeBrancheAsync(long depotId, string branche, CancellationToken ct = default) =>
+        ListerToutAsync<GitlabMergeRequestResume>($"projects/{depotId}/merge_requests?state=all&source_branch={Uri.EscapeDataString(branche)}", ct);
+
+    public async Task<GitlabPipeline?> DernierPipelineAsync(long depotId, string branche, CancellationToken ct = default) =>
+        (await LireAsync<List<GitlabPipeline>>($"projects/{depotId}/pipelines?ref={Uri.EscapeDataString(branche)}&per_page=1", ct))?.FirstOrDefault();
+
+    private sealed record ComparaisonGitlab(List<GitlabCommit> Commits);
+
+    private async Task<T?> LireAsync<T>(string url, CancellationToken ct)
+    {
+        VerifierConfiguration();
+        using var reponse = await EnvoyerAsync(HttpMethod.Get, url, null, ct);
+        return await reponse.Content.ReadFromJsonAsync<T>(Json, ct);
+    }
 
     private async Task<T> EcrireAsync<T>(string url, object corps, CancellationToken ct)
     {

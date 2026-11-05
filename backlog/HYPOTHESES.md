@@ -1565,3 +1565,24 @@
 **Hypothèse retenue par défaut** : cree_par = agent système (Guid.Empty) sans auteur explicite ; secret Gitlab__SecretWebhook hors dépôt, vide = tout refusé
 **Impact si l'hypothèse est fausse** : Secret à configurer côté serveur et côté GitLab
 **Réponse utilisateur** : _en attente_
+
+### H-224 · P12-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 13:49
+**Question** : Quel dépôt et quelle branche de base pour l'onglet Code ?
+**Hypothèse retenue par défaut** : Un seul dépôt consulté par projet (ordre Backend, Frontend, Infra), branche créée depuis main
+**Impact si l'hypothèse est fausse** : Le code des dépôts Frontend/Infra n'est pas visible dans le ticket
+**Réponse utilisateur** : _en attente_
+
+### H-225 · P12-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 13:49
+**Question** : Quelles branches, commits et plafonds affichés ?
+**Hypothèse retenue par défaut** : Branches au préfixe feature/<numéro minuscule>- (5 max), commits = différence avec main (20 max)
+**Impact si l'hypothèse est fausse** : Une branche manuelle au nommage différent n'apparaît pas
+**Réponse utilisateur** : _en attente_
+
+### H-226 · P12-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 13:49
+**Question** : L'onglet relit-il les liens du webhook ?
+**Hypothèse retenue par défaut** : Non : interrogation GitLab en direct, sans relire les commentaires [gitlab:…]
+**Impact si l'hypothèse est fausse** : Deux sources de vérité possibles
+**Réponse utilisateur** : _en attente_

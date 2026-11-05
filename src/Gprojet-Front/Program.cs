@@ -26,6 +26,7 @@ builder.Services.AddHttpClient<NotificationsApiClient>(c => c.BaseAddress = new 
 builder.Services.AddHttpClient<ModelisationApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<DiagrammesApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<GenerationApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
+builder.Services.AddHttpClient<GitlabApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<BffApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 
 builder.Services.AddAuthorizationCore(Politiques.Enregistrer);
@@ -53,6 +54,7 @@ builder.Services.AddScoped<EditeurDiagrammeService>();
 builder.Services.AddScoped<DiagrammeTexteService>();
 builder.Services.AddScoped<VersionsModeleService>();
 builder.Services.AddScoped<GenerationService>();
+builder.Services.AddScoped<GitlabService>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<DelegationsState>();
 

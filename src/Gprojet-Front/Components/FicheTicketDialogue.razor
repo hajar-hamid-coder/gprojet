@@ -3,7 +3,19 @@
 @inject IStringLocalizer<Textes> T
 
 <Dialogue Titre="@($"{Ticket.Numero} - {Ticket.Titre}")" OnFermer="OnFermer">
-    <div class="formulaire-corps">
+    <div class="onglets" id="ft-onglets" role="tablist" aria-label="@T["CoOnglets"]" @onkeydown="SurTouche">
+        <button type="button" role="tab" id="ft-onglet-details" class="onglet" aria-selected="@(!_code ? "true" : "false")" aria-controls="ft-panneau"
+                tabindex="@(_code ? -1 : 0)" @onclick="() => _code = false">@T["CoOngletDetails"]</button>
+        <button type="button" role="tab" id="ft-onglet-code" class="onglet" aria-selected="@(_code ? "true" : "false")" aria-controls="ft-panneau"
+                tabindex="@(_code ? 0 : -1)" @onclick="() => _code = true">@T["CoOngletCode"]</button>
+    </div>
+    <div class="formulaire-corps" id="ft-panneau" role="tabpanel" aria-labelledby="@(_code ? "ft-onglet-code" : "ft-onglet-details")">
+        @if (_code)
+        {
+            <OngletCodeTicket ProjetId="Ticket.ProjetId" TicketId="Ticket.Id" />
+        }
+        else
+        {
         <dl class="recap">
             <dt>@T["PfStatut"]</dt>
             <dd>@if (Plan.Statut(Ticket.StatutId) is { } s) { <span class="status-badge @PlanProjet.ClasseBadge(s.Categorie)">@s.Libelle</span> } else { @("-") }</dd>
@@ -19,6 +31,7 @@
             <dt>@T["PlEtapes"]</dt><dd>@Texte(Ticket.EtapesReproduction)</dd>
             <dt>@T["PlEnvironnement"]</dt><dd>@Texte(Ticket.Environnement)</dd>
         </dl>
+        }
         <div class="formulaire-actions">
             <button type="button" class="toolbar-btn" @onclick="() => OnFermer.InvokeAsync()">@T["DialogueFermer"]</button>
         </div>
@@ -31,6 +44,17 @@
     [Parameter, EditorRequired] public PlanProjet Plan { get; set; } = null!;
 
     [Parameter] public EventCallback OnFermer { get; set; }
+
+    private bool _code;
+
+    // Deux onglets : toute flèche, Début ou Fin bascule (l'inversion gauche/droite en RTL est sans effet avec deux onglets).
+    private void SurTouche(KeyboardEventArgs e) => _code = e.Key switch
+    {
+        "ArrowRight" or "ArrowLeft" => !_code,
+        "Home" => false,
+        "End" => true,
+        _ => _code,
+    };
 
     private static string Texte(string? s) => string.IsNullOrWhiteSpace(s) ? "-" : s;
 

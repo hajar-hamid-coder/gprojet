@@ -3,6 +3,9 @@ namespace Gprojet.Backend.Common.Gitlab;
 /// <summary>Client de l'API GitLab v4 (implémentation dans l'Infrastructure). Toute erreur remonte en <see cref="GitlabException"/>.</summary>
 public interface IClientGitlab
 {
+    /// <summary>Faux tant que l'URL ou le jeton manque : les vues peuvent alors afficher un état vide au lieu d'une erreur.</summary>
+    bool EstConfigure { get; }
+
     Task<IReadOnlyList<GitlabProjet>> ListerProjetsAsync(CancellationToken ct = default);
 
     Task<IReadOnlyList<GitlabIssue>> ListerIssuesAsync(long projetId, CancellationToken ct = default);
@@ -27,4 +30,16 @@ public interface IClientGitlab
     Task CommiterAsync(long depotId, string branche, string message, IReadOnlyList<GitlabActionFichier> actions, CancellationToken ct = default);
 
     Task<GitlabMergeRequest> CreerMergeRequestAsync(long depotId, string source, string cible, string titre, string description, CancellationToken ct = default);
+
+    /// <summary>Branches dont le nom commence par <paramref name="prefixe"/>.</summary>
+    Task<IReadOnlyList<GitlabBranche>> ListerBranchesAsync(long depotId, string prefixe, CancellationToken ct = default);
+
+    /// <summary>Commits propres à la branche (absents de <paramref name="reference"/>).</summary>
+    Task<IReadOnlyList<GitlabCommit>> ListerCommitsDeBrancheAsync(long depotId, string branche, string reference, CancellationToken ct = default);
+
+    /// <summary>Merge requests (tous états) dont la source est la branche.</summary>
+    Task<IReadOnlyList<GitlabMergeRequestResume>> ListerMergeRequestsDeBrancheAsync(long depotId, string branche, CancellationToken ct = default);
+
+    /// <summary>Dernier pipeline de la branche, ou null s'il n'y en a pas.</summary>
+    Task<GitlabPipeline?> DernierPipelineAsync(long depotId, string branche, CancellationToken ct = default);
 }

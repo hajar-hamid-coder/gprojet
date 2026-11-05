@@ -55,6 +55,8 @@ public sealed class DepotsGitlabApiTests(PgTestFixture pg) : IAsyncLifetime
         private long _dernier = 100;
         public int Depots { get; private set; }
 
+        public bool EstConfigure => true;
+
         public Task<IReadOnlyList<GitlabProjet>> ListerProjetsAsync(CancellationToken ct = default) => throw new NotSupportedException();
 
         public Task<IReadOnlyList<GitlabIssue>> ListerIssuesAsync(long projetId, CancellationToken ct = default) => throw new NotSupportedException();
@@ -82,6 +84,14 @@ public sealed class DepotsGitlabApiTests(PgTestFixture pg) : IAsyncLifetime
         public Task CommiterAsync(long depotId, string branche, string message, IReadOnlyList<GitlabActionFichier> actions, CancellationToken ct = default) => throw new NotSupportedException();
 
         public Task<GitlabMergeRequest> CreerMergeRequestAsync(long depotId, string source, string cible, string titre, string description, CancellationToken ct = default) => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<GitlabBranche>> ListerBranchesAsync(long depotId, string prefixe, CancellationToken ct = default) => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<GitlabCommit>> ListerCommitsDeBrancheAsync(long depotId, string branche, string reference, CancellationToken ct = default) => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<GitlabMergeRequestResume>> ListerMergeRequestsDeBrancheAsync(long depotId, string branche, CancellationToken ct = default) => throw new NotSupportedException();
+
+        public Task<GitlabPipeline?> DernierPipelineAsync(long depotId, string branche, CancellationToken ct = default) => throw new NotSupportedException();
     }
 
     private HttpClient Client(GitlabFictif gitlab, out WebApplicationFactory<Program> fabrique)

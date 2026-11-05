@@ -73,7 +73,7 @@ on relit le diff, puis on met à jour les deux tableaux ci-dessous (le test éch
 | Tests d'architecture générés réussis | 13 |
 | Tests bUnit générés réussis | 240 |
 | Listes GET de l'API générée en 200 (base vierge) | 60 / 60 |
-| Écarts avec le code réel | 1235 |
+| Écarts avec le code réel | 1237 |
 
 Lecture : 60 entités (une par table d'entité du modèle) produisent chacune entité, configuration EF, 4 DTO et 2 validateurs, mapper, repository
 (interface et implémentation), service (interface et implémentation), orchestrateur, contrôleur, et côté front client d'API, service, modèle de
@@ -99,12 +99,12 @@ Aucune correction n'est un contournement dans le test : le squelette compile par
 
 ### Écarts restants
 
-Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 1232), toutes **assumées** :
+Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 1237), toutes **assumées** :
 
 | Code | Nombre | Décision | Justification |
 |---|---|---|---|
 | `STRUCT-COUCHE` | 2 | assumé | Front : `Auth` (BFF Keycloak / OIDC, H-198 : le front généré n'a pas d'authentification) et `State` (état applicatif propre aux pages spécifiques) n'existent que dans le code réel. |
-| `STRUCT-MODULE` | 47 | assumé | 29 dossiers du réel absents du généré : modules sans table propre (`Generation`, `Reporting`) et technique manuelle (`Infrastructure/Authentification`, `Courriel`, `Jobs` Quartz, `Gitlab` (client, webhooks, P12), `Stockage`, `Evenements`, `Web/Hubs` SignalR, `Repositories/Migrations`, `Audit`…). 18 dossiers générés absents du réel : le front réel range ses clients d'API et services à plat (pas de sous-dossier par module) et n'a pas de pages `Commun` ; le générateur range tout par module, de façon uniforme. |
+| `STRUCT-MODULE` | 49 | assumé | 31 dossiers du réel absents du généré : modules sans table propre (`Generation`, `Reporting`) et technique manuelle (`Infrastructure/Authentification`, `Courriel`, `Jobs` Quartz, `Gitlab` (client, webhooks, P12), `Stockage`, `Evenements`, `Web/Hubs` SignalR, `Repositories/Migrations`, `Audit`…). 18 dossiers générés absents du réel : le front réel range ses clients d'API et services à plat (pas de sous-dossier par module) et n'a pas de pages `Commun` ; le générateur range tout par module, de façon uniforme. |
 | `ENT-TABLE` | 4 | assumé | `org.agent_competence`, `planif.baseline_tache`, `planif.dependance_tache`, `modelisation.index_attribut` : associations N:N **porteuses** (attributs sur l'association), non mappées par le générateur (H-194) ; leur table est bien dans le SQL généré. Le code réel en fait des classes. |
 | `ENT-CLASSE` | 1 | assumé | `modelisation.entite_interface` : N:N pure, mappée par le générateur en navigations « skip » (`UsingEntity`, sans classe) ; le code réel en fait une classe `EntiteInterface`. Les deux sont valides. |
 | `ENT-COLONNE` | 1 | assumé | `projet.element_raid.criticite` : colonne générée (`GENERATED ALWAYS AS … STORED`). Le métamodèle marque l'attribut calculé mais ne porte pas l'expression : le générateur ne le mappe pas (pas de `HasComputedColumnSql` possible). |
