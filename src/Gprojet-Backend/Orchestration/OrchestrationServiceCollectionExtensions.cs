@@ -1,5 +1,6 @@
 using Gprojet.Backend.Contracts.Generation;
 using Gprojet.Backend.Orchestration.Generation;
+using Gprojet.Backend.Orchestration.Gitlab;
 using Gprojet.Backend.Contracts.Modelisation;
 using Gprojet.Backend.Orchestration.Modelisation;
 using FluentValidation;
@@ -138,6 +139,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<TransiterTicketDto>, TransiterTicketDtoValidator>();
         services.AddSingleton<IValidator<SaisieLienTicketDto>, SaisieLienTicketDtoValidator>();
         services.AddScoped<TicketOrchestrator>();
+        services.AddScoped<WebhookGitlabOrchestrator>();
         services.AddSingleton<IValidator<SaisieDependanceDto>, SaisieDependanceDtoValidator>();
         services.AddSingleton<IValidator<DemarrerTacheDto>, DemarrerTacheDtoValidator>();
         services.AddScoped<OrdonnancementOrchestrator>();

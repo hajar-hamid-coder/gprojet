@@ -23,6 +23,12 @@ public interface ITicketRepository
     /// </summary>
     Task<int> ProchainNumeroAsync(Guid projetId, CancellationToken ct = default);
 
+    /// <summary>Ticket de ce numéro dans le périmètre, sans suivi (lecture seule) ; null si absent ou hors périmètre.</summary>
+    Task<Ticket?> ObtenirParNumeroAsync(string numero, Perimetre perimetre, CancellationToken ct = default);
+
+    /// <summary>Statut de code <paramref name="code"/> dans le workflow du statut <paramref name="statutId"/>, ou null.</summary>
+    Task<Guid?> StatutIdParCodeAsync(Guid statutId, string code, CancellationToken ct = default);
+
     Task<TypeTicket?> ObtenirTypeAsync(Guid typeTicketId, CancellationToken ct = default);
 
     /// <summary>Statut initial du workflow, ou null s'il n'en a pas.</summary>

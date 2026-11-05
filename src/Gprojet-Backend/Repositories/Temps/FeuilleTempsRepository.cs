@@ -46,6 +46,9 @@ internal sealed class FeuilleTempsRepository(GpDbContext db) : RepositoryBase<Fe
     public Task<Tache?> ObtenirTacheAsync(Guid tacheId, Perimetre perimetre, CancellationToken ct = default) =>
         Db.Set<Tache>().AsNoTracking().DansPerimetre(perimetre).Include(t => t.Projet).FirstOrDefaultAsync(t => t.Id == tacheId, ct);
 
+    public Task<bool> SaisieGitlabExisteAsync(Guid agentId, string reference, CancellationToken ct = default) =>
+        Db.Set<SaisieTemps>().AnyAsync(s => s.AgentId == agentId && s.Source == SourceSaisie.Gitlab && s.ReferenceGitlab == reference, ct);
+
     public Task<Ticket?> ObtenirTicketAsync(Guid ticketId, Perimetre perimetre, CancellationToken ct = default) =>
         Db.Set<Ticket>().AsNoTracking().DansPerimetre(perimetre).FirstOrDefaultAsync(t => t.Id == ticketId, ct);
 

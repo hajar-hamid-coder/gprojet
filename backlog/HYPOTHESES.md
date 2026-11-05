@@ -1530,3 +1530,38 @@
 **Hypothèse retenue par défaut** : Aucune ExecutionGeneration enregistrée ; branche orpheline non nettoyée en cas d'échec partiel ; appels réseau pendant le verrou projet
 **Impact si l'hypothèse est fausse** : Branches orphelines à supprimer à la main
 **Réponse utilisateur** : _en attente_
+
+### H-219 · P12-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 12:59
+**Question** : Comment stocker le lien ticket ↔ MR/commit ?
+**Hypothèse retenue par défaut** : Commentaire de ticket avec marqueur [gitlab:<référence>] (pas de nouvelle table)
+**Impact si l'hypothèse est fausse** : Un lien structuré exigerait une table planif.lien_gitlab (schéma, MLD, migration)
+**Réponse utilisateur** : _en attente_
+
+### H-220 · P12-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 12:59
+**Question** : Comment identifier l'auteur GitLab ?
+**Hypothèse retenue par défaut** : Par courriel (user_email, commit.author.email) ; auteur inconnu = événement ignoré
+**Impact si l'hypothèse est fausse** : Courriel GitLab masqué ou différent : prévoir un champ gitlab_username sur org.agent
+**Réponse utilisateur** : _en attente_
+
+### H-221 · P12-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 12:59
+**Question** : Imputation « Time 2h » : catégorie, date, cibles ?
+**Hypothèse retenue par défaut** : Catégorie DEVELOPPEMENT, date de réception, premier ticket cité seulement, un seul Time par MR
+**Impact si l'hypothèse est fausse** : Cas multi-tickets ou Time ajouté après coup non imputés
+**Réponse utilisateur** : _en attente_
+
+### H-222 · P12-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 13:00
+**Question** : Transitions automatiques et pipelines ?
+**Hypothèse retenue par défaut** : MR open/reopen → EN_REVUE, merge → A_TESTER si le workflow le permet (sinon ignoré) ; pipelines finals : lien seulement
+**Impact si l'hypothèse est fausse** : Ticket en A_FAIRE non transité
+**Réponse utilisateur** : _en attente_
+
+### H-223 · P12-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-05 13:00
+**Question** : Piste d'audit sur endpoint anonyme et secret ?
+**Hypothèse retenue par défaut** : cree_par = agent système (Guid.Empty) sans auteur explicite ; secret Gitlab__SecretWebhook hors dépôt, vide = tout refusé
+**Impact si l'hypothèse est fausse** : Secret à configurer côté serveur et côté GitLab
+**Réponse utilisateur** : _en attente_

@@ -23,6 +23,9 @@ public interface IFeuilleTempsRepository
     /// <summary>Total d'heures déjà saisies par l'agent ce jour, hors la saisie <paramref name="sauf"/>.</summary>
     Task<decimal> TotalJourAsync(Guid agentId, DateOnly jour, Guid? sauf, CancellationToken ct = default);
 
+    /// <summary>Vrai si l'agent a déjà une saisie de source GITLAB portant cette référence (idempotence des webhooks).</summary>
+    Task<bool> SaisieGitlabExisteAsync(Guid agentId, string reference, CancellationToken ct = default);
+
     Task<Tache?> ObtenirTacheAsync(Guid tacheId, Perimetre perimetre, CancellationToken ct = default);
 
     Task<Ticket?> ObtenirTicketAsync(Guid ticketId, Perimetre perimetre, CancellationToken ct = default);

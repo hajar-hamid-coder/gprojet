@@ -1,4 +1,5 @@
 using Gprojet.Backend.Services.Generation;
+using Gprojet.Backend.Services.Gitlab;
 using Gprojet.Backend.Services.Modelisation;
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Services.Commun;
@@ -63,6 +64,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IRegenerationService, RegenerationService>();
         services.AddScoped<IZipGenerationService, ZipGenerationService>();
         services.AddScoped<IEnvoiGitlabService, EnvoiGitlabService>();
+        services.AddScoped<IWebhookGitlabService, WebhookGitlabService>();
         services.AddScoped<IConfigGenerationService, ConfigGenerationService>();
         services.AddScoped<ITemplateGenerationService, TemplateGenerationService>();
         services.AddScoped<IEnumerationService, EnumerationService>();

@@ -15,6 +15,9 @@ public interface IAgentRepository
     /// <summary>Agent actif (non supprimé) portant ce matricule, sans suivi ; null sinon.</summary>
     Task<Agent?> ObtenirActifParMatriculeAsync(string matricule, CancellationToken ct = default);
 
+    /// <summary>Agent actif portant ce courriel (insensible à la casse), sans suivi ; null sinon.</summary>
+    Task<Agent?> ObtenirActifParEmailAsync(string email, CancellationToken ct = default);
+
     Task<bool> MatriculeExisteAsync(string matricule, CancellationToken ct = default);
 
     /// <summary>Insensible à la casse (index <c>ux_agent_email</c> sur lower(email)) ; <paramref name="sauf"/> exclut l'agent en cours de modification.</summary>

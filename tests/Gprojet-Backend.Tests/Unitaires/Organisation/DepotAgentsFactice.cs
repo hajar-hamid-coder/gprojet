@@ -19,6 +19,9 @@ public sealed class DepotAgentsFactice : IAgentRepository
     public Task<Agent?> ObtenirActifParMatriculeAsync(string matricule, CancellationToken ct = default) =>
         Task.FromResult(Agents.FirstOrDefault(a => a.Matricule == matricule && a.Actif));
 
+    public Task<Agent?> ObtenirActifParEmailAsync(string email, CancellationToken ct = default) =>
+        Task.FromResult(Agents.FirstOrDefault(a => string.Equals(a.Email, email, StringComparison.OrdinalIgnoreCase) && a.Actif));
+
     public Task<bool> MatriculeExisteAsync(string matricule, CancellationToken ct = default) => Task.FromResult(Agents.Any(a => a.Matricule == matricule));
 
     public Task<bool> EmailExisteAsync(string email, Guid? sauf, CancellationToken ct = default) =>

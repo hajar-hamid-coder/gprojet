@@ -7,6 +7,9 @@ public sealed class GitlabOptions
 
     public string Jeton { get; set; } = "";
 
+    /// <summary>Jeton secret attendu dans l'en-tête X-Gitlab-Token des webhooks entrants ; vide = webhooks refusés (401).</summary>
+    public string SecretWebhook { get; set; } = "";
+
     public int TentativesMax { get; set; } = 3;
 
     /// <summary>Attente avant nouvelle tentative quand GitLab n'envoie pas d'en-tête Retry-After.</summary>

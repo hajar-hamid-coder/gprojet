@@ -1191,6 +1191,7 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Modelisation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Generation absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Contracts : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Authentification absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Courriel absent du généré
@@ -1203,12 +1204,14 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Generation absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Audit absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Migrations absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Generation absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Services : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Web : Hubs absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Web : Jobs absent du généré

@@ -910,3 +910,14 @@
 - **2026-11-05 11:43** — Hypothèse H-218 créée pour P12-T03 (bloquante : non).
 - **2026-11-05 11:43** — NOTE P12-T03 — exécuteur OK (essai 1) : Gitlab|Architecture|EntitesTests|AntiFuite 113/113, Generation 167/167 ; 1 échec non élucidé en run groupé (Dogfooding suspecté) → à vérifier
 - **2026-11-05 11:54** — NOTE P12-T03 — vérificateur OK (essai 1) ; échec Dogfooding hérité de T02 (generation.ecarts.txt + chiffres de generation.md non régénérés) corrigé : Dogfooding 1/1
+- **2026-11-05 11:54** — NOTE P12-T03 — commit 310536d
+- **2026-11-05 11:54** — P12-T03 EN_COURS → A_VALIDER — preuve : dotnet test Gitlab|Architecture → 40/40 (un seul POST commits create/update, branche, MR) ; Gitlab|Architecture|EntitesTests|AntiFuite 113/113 ; Generation 167/167 ; Dogfooding 1/1 après régénération ; vérificateur OK ; commit 310536d
+- **2026-11-05 11:54** — P12-T04 NON_FAIT → EN_COURS
+- **2026-11-05 11:54** — NOTE P12-T04 — délégué à executeur-sonnet (essai 1)
+- **2026-11-05 12:59** — Hypothèse H-219 créée pour P12-T04 (bloquante : non).
+- **2026-11-05 12:59** — Hypothèse H-220 créée pour P12-T04 (bloquante : non).
+- **2026-11-05 13:00** — Hypothèse H-221 créée pour P12-T04 (bloquante : non).
+- **2026-11-05 13:00** — Hypothèse H-222 créée pour P12-T04 (bloquante : non).
+- **2026-11-05 13:00** — Hypothèse H-223 créée pour P12-T04 (bloquante : non).
+- **2026-11-05 13:00** — NOTE P12-T04 — exécuteur OK (essai 1) : WebhooksGitlabApi 3/3, lot 165/165, Dogfooding 4/4, front 240
+- **2026-11-05 13:14** — NOTE P12-T04 — vérificateur OK (essai 1) : lot 104/104, Dogfooding OK, aucun avis ; risque : identité de l'auteur déduite du courriel non signé (secret partagé)
