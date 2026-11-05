@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-05 14:40 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-05 15:23 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ _Mis à jour le 2026-11-05 14:40 par scripts/backlog.py — ne pas modifier à l
 | P9 | Collaboration et services transverses | ✅ VALIDEE | sonnet | 5/5 |
 | P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
 | P11 | Générateur de code | ✅ VALIDEE | opus | 7/7 |
-| P12 | Intégration GitLab | 🔄 EN_COURS | sonnet | 5/6 |
+| P12 | Intégration GitLab | 🟡 A_VALIDER | sonnet | 6/6 |
 | P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
 | P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P15 | Qualité, recette et DevSecOps | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -723,7 +723,7 @@ _Mis à jour le 2026-11-05 14:40 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P12 · Intégration GitLab
-> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
+> **Statut phase** : A_VALIDER · **Modèle conseillé** : sonnet
 
 **Objectif** : relier projets, tickets et code GitLab. **Livrable** : traçabilité commit / MR / pipeline ↔ ticket. ⚠️ Instance GitLab requise (H-002).
 
@@ -758,7 +758,7 @@ _Mis à jour le 2026-11-05 14:40 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests bUnit : affichage des états de pipeline ; nom de branche généré conforme.
 
 ### P12-T06 · Releases et notes de version
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P12-T04
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P12-T04
 
 **Explication** : tags et releases liés aux phases, notes de version générées depuis les tickets fusionnés, correspondance milestones ↔ phases.
 **Test de validation** : test : les notes de version listent exactement les tickets fusionnés entre deux tags.

@@ -939,3 +939,6 @@
 - **2026-11-05 15:00** — Hypothèse H-229 créée pour P12-T06 (bloquante : non).
 - **2026-11-05 15:00** — NOTE P12-T06 — exécuteur OK (essai 1) : Notes|Client|ReleaseApi 19/19, Architecture 27, Entites 59, AntiFuite 14, Perimetre 23, Dogfooding 1/1
 - **2026-11-05 15:23** — NOTE P12-T06 — vérificateur OK (essai 1) : Notes|Client|ReleaseApi|Webhooks 22/22, Architecture 27, Entites 59, Perimetre 23, Dogfooding 1/1, AntiFuite 14/14, aucun avis
+- **2026-11-05 15:23** — NOTE P12-T06 — commit c597946
+- **2026-11-05 15:23** — Phase P12 terminée par Claude : en attente de validation utilisateur (`/valider-phase P12`).
+- **2026-11-05 15:23** — P12-T06 EN_COURS → A_VALIDER — preuve : dotnet test Notes|Client|ReleaseApi|Webhooks → 22/22 (notes = exactement les tickets fusionnés entre deux tags, MR non fusionnée et ticket hors périmètre exclus) ; Architecture 27, EntitesTests 59, Perimetre 23, AntiFuite 14, Dogfooding 1/1 ; aucun avis NuGet ; vérificateur OK ; commit c597946
