@@ -1,3 +1,5 @@
+using Gprojet.Backend.Contracts.Deploiement;
+using Gprojet.Backend.Orchestration.Deploiement;
 using Gprojet.Backend.Contracts.Generation;
 using Gprojet.Backend.Orchestration.Generation;
 using Gprojet.Backend.Orchestration.Gitlab;
@@ -78,6 +80,8 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisieJalonDto>, SaisieJalonDtoValidator>();
         services.AddSingleton<IValidator<SaisieRaidDto>, SaisieRaidDtoValidator>();
         services.AddScoped<SuiviProjetOrchestrator>();
+        services.AddSingleton<IValidator<SaisieEnvironnementDto>, SaisieEnvironnementDtoValidator>();
+        services.AddScoped<EnvironnementOrchestrator>();
         services.AddScoped<AlertesAffectationOrchestrator>();
         services.AddScoped<AlertesChargeOrchestrator>();
         services.AddScoped<SyntheseTempsOrchestrator>();

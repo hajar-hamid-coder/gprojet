@@ -84,7 +84,7 @@ public sealed class SuiviProjetService(
     public async Task<bool> PeutEcrireAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct = default) =>
         EstOuvert(projet) && await EstHabiliteAsync(projet, acteurId, jour, ct);
 
-    private async Task ExigerEcritureAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct)
+    public async Task ExigerEcritureAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct = default)
     {
         if (!await EstHabiliteAsync(projet, acteurId, jour, ct))
         {
@@ -107,7 +107,7 @@ public sealed class SuiviProjetService(
                || (await droits.EntitesAutoriseesAsync(acteurId, DroitDelegable.Affecter, jour, ct)).Any(e => e.Id == detentrice);
     }
 
-    private async Task ExigerResponsableAdmissibleAsync(Projet projet, Guid? responsableId, DateOnly jour, CancellationToken ct)
+    public async Task ExigerResponsableAdmissibleAsync(Projet projet, Guid? responsableId, DateOnly jour, CancellationToken ct = default)
     {
         if (responsableId is not { } id)
         {

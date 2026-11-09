@@ -4,10 +4,11 @@
 --   * Unicité : index uniques, partiels WHERE NOT est_supprime (suppression logique)
 --   * Clés étrangères en fin de script (références circulaires et réflexives)
 --   * Réexécutable : IF NOT EXISTS, une table existante n'est pas modifiée
--- Tables : 65 ; clés étrangères : 117
+-- Tables : 67 ; clés étrangères : 121
 -- =============================================================================
 
 CREATE SCHEMA IF NOT EXISTS commun;
+CREATE SCHEMA IF NOT EXISTS deploiement;
 CREATE SCHEMA IF NOT EXISTS modelisation;
 CREATE SCHEMA IF NOT EXISTS org;
 CREATE SCHEMA IF NOT EXISTS planif;
@@ -135,6 +136,45 @@ CREATE TABLE IF NOT EXISTS commun.preference_notification (
     est_active boolean NOT NULL DEFAULT true,
     agent_id uuid NOT NULL,
     PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS deploiement.environnement (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    type_environnement varchar(30) NOT NULL,
+    nom varchar(100) NOT NULL,
+    url varchar(500),
+    serveurs varchar(1000),
+    projet_id uuid NOT NULL,
+    responsable_id uuid,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_environnement_type_environnement CHECK (type_environnement IN ('DEV', 'RECETTE', 'PREPROD', 'PROD'))
+);
+
+CREATE TABLE IF NOT EXISTS deploiement.execution_deploiement (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    version varchar(100) NOT NULL,
+    statut varchar(30) NOT NULL DEFAULT 'PLANIFIE',
+    debut_le timestamptz,
+    fin_le timestamptz,
+    commentaire text,
+    deploye_par_id uuid,
+    environnement_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_execution_deploiement_statut CHECK (statut IN ('PLANIFIE', 'EN_COURS', 'REUSSI', 'ECHEC', 'ANNULE'))
 );
 
 CREATE TABLE IF NOT EXISTS modelisation.association (
@@ -1354,6 +1394,10 @@ ALTER TABLE commun.commentaire DROP CONSTRAINT IF EXISTS fk_commentaire_parent_i
 ALTER TABLE commun.notification DROP CONSTRAINT IF EXISTS fk_notification_destinataire_id, ADD CONSTRAINT fk_notification_destinataire_id FOREIGN KEY (destinataire_id) REFERENCES org.agent (id) ON DELETE CASCADE;
 ALTER TABLE commun.piece_jointe DROP CONSTRAINT IF EXISTS fk_piece_jointe_televerse_par_id, ADD CONSTRAINT fk_piece_jointe_televerse_par_id FOREIGN KEY (televerse_par_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
 ALTER TABLE commun.preference_notification DROP CONSTRAINT IF EXISTS fk_preference_notification_agent_id, ADD CONSTRAINT fk_preference_notification_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE CASCADE;
+ALTER TABLE deploiement.environnement DROP CONSTRAINT IF EXISTS fk_environnement_projet_id, ADD CONSTRAINT fk_environnement_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE deploiement.environnement DROP CONSTRAINT IF EXISTS fk_environnement_responsable_id, ADD CONSTRAINT fk_environnement_responsable_id FOREIGN KEY (responsable_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE deploiement.execution_deploiement DROP CONSTRAINT IF EXISTS fk_execution_deploiement_deploye_par_id, ADD CONSTRAINT fk_execution_deploiement_deploye_par_id FOREIGN KEY (deploye_par_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE deploiement.execution_deploiement DROP CONSTRAINT IF EXISTS fk_execution_deploiement_environnement_id, ADD CONSTRAINT fk_execution_deploiement_environnement_id FOREIGN KEY (environnement_id) REFERENCES deploiement.environnement (id) ON DELETE CASCADE;
 ALTER TABLE modelisation.association DROP CONSTRAINT IF EXISTS fk_association_modele_id, ADD CONSTRAINT fk_association_modele_id FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine (id) ON DELETE CASCADE;
 ALTER TABLE modelisation.attribut DROP CONSTRAINT IF EXISTS fk_attribut_association_id, ADD CONSTRAINT fk_attribut_association_id FOREIGN KEY (association_id) REFERENCES modelisation.association (id) ON DELETE CASCADE;
 ALTER TABLE modelisation.attribut DROP CONSTRAINT IF EXISTS fk_attribut_entite_id, ADD CONSTRAINT fk_attribut_entite_id FOREIGN KEY (entite_id) REFERENCES modelisation.entite (id) ON DELETE CASCADE;

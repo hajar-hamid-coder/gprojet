@@ -616,6 +616,194 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.ToTable("preference_notification", "commun");
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Deploiement.Environnement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nom");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<Guid?>("ResponsableId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("responsable_id");
+
+                    b.Property<string>("Serveurs")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("serveurs");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("TypeEnvironnement")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("type_environnement");
+
+                    b.Property<string>("Url")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("url");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("environnement_pkey");
+
+                    b.HasIndex(new[] { "ResponsableId" }, "ix_environnement_responsable")
+                        .HasDatabaseName("ix_environnement_responsable");
+
+                    b.HasIndex(new[] { "ProjetId", "TypeEnvironnement" }, "ux_environnement_type")
+                        .IsUnique()
+                        .HasDatabaseName("ux_environnement_type")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("environnement", "deploiement", t =>
+                        {
+                            t.HasCheckConstraint("environnement_type_environnement_check", "type_environnement IN ('DEV','RECETTE','PREPROD','PROD')");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Deploiement.ExecutionDeploiement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<string>("Commentaire")
+                        .HasColumnType("text")
+                        .HasColumnName("commentaire");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<DateTimeOffset?>("DebutLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("debut_le");
+
+                    b.Property<Guid?>("DeployeParId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("deploye_par_id");
+
+                    b.Property<Guid>("EnvironnementId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("environnement_id");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("FinLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fin_le");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("statut")
+                        .HasDefaultValueSql("'PLANIFIE'");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("Version")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("version");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("execution_deploiement_pkey");
+
+                    b.HasIndex(new[] { "DeployeParId" }, "ix_execution_deploiement_deploye_par")
+                        .HasDatabaseName("ix_execution_deploiement_deploye_par");
+
+                    b.HasIndex(new[] { "EnvironnementId", "DebutLe" }, "ix_execution_deploiement_environnement")
+                        .IsDescending(false, true)
+                        .HasDatabaseName("ix_execution_deploiement_environnement");
+
+                    b.ToTable("execution_deploiement", "deploiement", t =>
+                        {
+                            t.HasCheckConstraint("ck_execution_deploiement_dates", "fin_le IS NULL OR debut_le IS NULL OR fin_le >= debut_le");
+
+                            t.HasCheckConstraint("execution_deploiement_statut_check", "statut IN ('PLANIFIE','EN_COURS','REUSSI','ECHEC','ANNULE')");
+                        });
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Modelisation.Association", b =>
                 {
                     b.Property<Guid>("Id")
@@ -6569,6 +6757,46 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasConstraintName("preference_notification_agent_id_fkey");
 
                     b.Navigation("Agent");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Deploiement.Environnement", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("environnement_projet_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Responsable")
+                        .WithMany()
+                        .HasForeignKey("ResponsableId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("environnement_responsable_id_fkey");
+
+                    b.Navigation("Projet");
+
+                    b.Navigation("Responsable");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Deploiement.ExecutionDeploiement", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "DeployePar")
+                        .WithMany()
+                        .HasForeignKey("DeployeParId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("execution_deploiement_deploye_par_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Deploiement.Environnement", "Environnement")
+                        .WithMany()
+                        .HasForeignKey("EnvironnementId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("execution_deploiement_environnement_id_fkey");
+
+                    b.Navigation("DeployePar");
+
+                    b.Navigation("Environnement");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Modelisation.Association", b =>

@@ -1,3 +1,4 @@
+using Gprojet.Backend.Services.Deploiement;
 using Gprojet.Backend.Services.Generation;
 using Gprojet.Backend.Services.Gitlab;
 using Gprojet.Backend.Services.Modelisation;
@@ -48,6 +49,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IAffectationService, AffectationService>();
         services.AddScoped<IEquipeProjetService, EquipeProjetService>();
         services.AddScoped<ISuiviProjetService, SuiviProjetService>();
+        services.AddScoped<IEnvironnementService, EnvironnementService>();
         services.AddScoped<IReportingService, ReportingService>();
         services.AddScoped<ICommentaireService, CommentaireService>();
         services.AddScoped<IHistoriqueService, HistoriqueService>();

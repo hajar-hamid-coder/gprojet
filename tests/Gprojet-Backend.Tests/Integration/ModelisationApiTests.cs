@@ -1281,8 +1281,8 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
         ["agent_competence", "baseline_tache", "dependance_tache", "entite_interface", "index_attribut"];
 
     /// <summary>
-    /// Rétro-ingénierie (P10-T05) de database/01-schema.sql chargé dans une base vierge dédiée : 65 tables reconnues (60 entités + 5 associations N:N),
-    /// modèle sans défaut ERREUR dont le MLD redonne les mêmes 65 tables, importé par le chemin d'import (201) et toujours sans ERREUR.
+    /// Rétro-ingénierie (P10-T05) de database/01-schema.sql chargé dans une base vierge dédiée : 67 tables reconnues (62 entités + 5 associations N:N),
+    /// modèle sans défaut ERREUR dont le MLD redonne les mêmes 67 tables, importé par le chemin d'import (201) et toujours sans ERREUR.
     /// </summary>
     [Fact]
     public async Task Retro_ingenierie_du_schema_de_reference_64_tables_et_associations_N_N()
@@ -1297,7 +1297,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
         });
 
         var attendues = SchemaSql.Tables().Select(t => $"{t.Schema}.{t.Table}").ToList();
-        attendues.Should().HaveCount(65);
+        attendues.Should().HaveCount(67);
         catalogue.Select(t => $"{t.Schema}.{t.Nom}").Should().BeEquivalentTo(attendues);
         catalogue.Single(t => t.Nom == "entite_organisationnelle").ClesEtrangeres.Select(k => (k.Colonnes[0], k.TableCible, k.SurSuppression))
             .Should().BeEquivalentTo([("parent_id", "entite_organisationnelle", "RESTRICT"), ("responsable_id", "agent", "SET NULL")]);
@@ -1306,7 +1306,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
         var entites = modele.Modules.SelectMany(x => x.Entites).ToList();
         var nn = modele.Associations.Where(a => a.Pattes.Count == 2 && a.Pattes.All(p => p.CardMax == CardinaliteMax.N)).ToList();
         nn.Select(a => a.NomTechnique).Should().BeEquivalentTo(AssociationsReference);
-        (entites.Count + nn.Count).Should().Be(65);
+        (entites.Count + nn.Count).Should().Be(67);
         var noms = entites.ToDictionary(e => e.Id, e => e.NomTechnique);
         nn.Single(a => a.NomTechnique == "entite_interface").Should().Match<Association>(a => a.Attributs.Count == 0);
         nn.Single(a => a.NomTechnique == "entite_interface").Pattes.Select(p => (noms[p.EntiteId], p.Role)).Should().Equal(("entite", "entite"), ("entite", "interface"));
@@ -1343,7 +1343,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
         var racine = $"{c.Racine}/{(await r.Content.ReadFromJsonAsync<ModeleDto>())!.Id}";
         (await ListerAsync<DefautCoherenceDto>(c.Chef, $"{racine}/coherence")).Should().NotContain(d => d.Gravite == GraviteDefautDto.Erreur);
 
-        (await GenererMldAsync(c.Chef, racine)).Tables.Should().HaveCount(65);
+        (await GenererMldAsync(c.Chef, racine)).Tables.Should().HaveCount(67);
         (await SqlAsync(c.Chef, racine)).Should().Be(await File.ReadAllTextAsync(Path.Combine(dossier, "modele-plateforme.sql")));
     }
 }

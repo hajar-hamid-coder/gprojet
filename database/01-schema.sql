@@ -24,6 +24,7 @@ CREATE SCHEMA IF NOT EXISTS planif;
 CREATE SCHEMA IF NOT EXISTS temps;
 CREATE SCHEMA IF NOT EXISTS commun;
 CREATE SCHEMA IF NOT EXISTS modelisation;
+CREATE SCHEMA IF NOT EXISTS deploiement;
 
 -- =============================================================================
 -- SCHÉMA org — Organisation hiérarchique
@@ -1447,3 +1448,43 @@ CREATE TABLE modelisation.execution_generation (
 );
 CREATE INDEX ix_execution_modele ON modelisation.execution_generation (modele_id, date_execution DESC);
 CREATE INDEX ix_execution_lanceur ON modelisation.execution_generation (lanceur_id);
+
+CREATE TABLE deploiement.environnement (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    type_environnement   varchar(10) NOT NULL CHECK (type_environnement IN ('DEV','RECETTE','PREPROD','PROD')),
+    nom                  varchar(100) NOT NULL,
+    url                  varchar(500),               -- http(s) uniquement ; aucun secret stocké
+    serveurs             varchar(1000),              -- noms ou adresses des serveurs, un par ligne
+    responsable_id       uuid REFERENCES org.agent(id) ON DELETE SET NULL,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_environnement_type ON deploiement.environnement (projet_id, type_environnement) WHERE NOT est_supprime;
+CREATE INDEX ix_environnement_responsable ON deploiement.environnement (responsable_id);
+
+CREATE TABLE deploiement.execution_deploiement (
+    id               uuid PRIMARY KEY DEFAULT uuidv7(),
+    environnement_id uuid NOT NULL REFERENCES deploiement.environnement(id) ON DELETE CASCADE,
+    version          varchar(100) NOT NULL,          -- version ou tag déployé
+    statut           varchar(20) NOT NULL DEFAULT 'PLANIFIE' CHECK (statut IN ('PLANIFIE','EN_COURS','REUSSI','ECHEC','ANNULE')),
+    debut_le         timestamptz,
+    fin_le           timestamptz,
+    deploye_par_id   uuid REFERENCES org.agent(id) ON DELETE SET NULL,
+    commentaire      text,
+    cree_le          timestamptz NOT NULL DEFAULT now(),
+    cree_par         uuid,
+    modifie_le       timestamptz,
+    modifie_par      uuid,
+    est_supprime     boolean NOT NULL DEFAULT false,
+    supprime_le      timestamptz,
+    supprime_par     uuid,
+    CONSTRAINT ck_execution_deploiement_dates CHECK (fin_le IS NULL OR debut_le IS NULL OR fin_le >= debut_le)
+);
+CREATE INDEX ix_execution_deploiement_environnement ON deploiement.execution_deploiement (environnement_id, debut_le DESC);
+CREATE INDEX ix_execution_deploiement_deploye_par ON deploiement.execution_deploiement (deploye_par_id);

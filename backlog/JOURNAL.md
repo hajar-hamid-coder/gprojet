@@ -943,3 +943,12 @@
 - **2026-11-05 15:23** — Phase P12 terminée par Claude : en attente de validation utilisateur (`/valider-phase P12`).
 - **2026-11-05 15:23** — P12-T06 EN_COURS → A_VALIDER — preuve : dotnet test Notes|Client|ReleaseApi|Webhooks → 22/22 (notes = exactement les tickets fusionnés entre deux tags, MR non fusionnée et ticket hors périmètre exclus) ; Architecture 27, EntitesTests 59, Perimetre 23, AntiFuite 14, Dogfooding 1/1 ; aucun avis NuGet ; vérificateur OK ; commit c597946
 - **2026-11-05 15:24** — Phase P12 VALIDÉE par l'utilisateur.
+- **2026-11-05 15:26** — Phase P13 lancée par l'utilisateur.
+- **2026-11-05 15:26** — P13-T01 NON_FAIT → EN_COURS
+- **2026-11-05 15:27** — NOTE P13-T01 — délégué à executeur-sonnet (essai 1)
+- **2026-11-09 09:01** — Hypothèse H-230 créée pour P13-T01 (bloquante : non).
+- **2026-11-09 09:01** — Hypothèse H-231 créée pour P13-T01 (bloquante : non).
+- **2026-11-09 09:01** — Hypothèse H-232 créée pour P13-T01 (bloquante : non).
+- **2026-11-09 09:01** — Hypothèse H-233 créée pour P13-T01 (bloquante : non).
+- **2026-11-09 09:01** — NOTE P13-T01 — exécuteur OK (essai 1) : comparer-schema 0 écart (67 tables), EnvironnementsApi 9/9, lot 142/142, Dogfooding 1/1
+- **2026-11-09 09:18** — NOTE P13-T01 — vérificateur OK (essai 1) : comparer-schema 0 écart, EnvironnementsApi 9/9, Architecture 27, Entites 61, ModeleEf 5, ModelePlateforme 1, Perimetre 23, AntiFuite 14, Dogfooding 1/1, aucun avis

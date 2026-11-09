@@ -1607,3 +1607,31 @@
 **Hypothèse retenue par défaut** : API seule (pas d'écran) ; release déjà existante sur le tag = 409 GitLab remonté en 502 ; publication refusée sur projet clos
 **Impact si l'hypothèse est fausse** : Écran à planifier, gestion du doublon à ajouter
 **Réponse utilisateur** : _en attente_
+
+### H-230 · P13-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 09:00
+**Question** : Nom de la table de déploiement ?
+**Hypothèse retenue par défaut** : deploiement.execution_deploiement (entité ExecutionDeploiement) car une entité Deploiement dans le namespace Deploiement casse la compilation du squelette généré (116 CS0118)
+**Impact si l'hypothèse est fausse** : Renommage de table et migration avant les tâches suivantes
+**Réponse utilisateur** : _en attente_
+
+### H-231 · P13-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 09:01
+**Question** : API de la table execution_deploiement et UI des environnements ?
+**Hypothèse retenue par défaut** : Modèle, migration et MLD seulement ; API seule pour les environnements, pas d'écran
+**Impact si l'hypothèse est fausse** : API des exécutions attendue en T02+ ; UI à planifier
+**Réponse utilisateur** : _en attente_
+
+### H-232 · P13-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 09:01
+**Question** : Secrets et référentiel des types d'environnement ?
+**Hypothèse retenue par défaut** : Aucun champ secret ni mot de passe (URL avec user:pass@ rejetée) ; types en CHECK + enum (DEV, RECETTE, PREPROD, PROD), pas de table de référence
+**Impact si l'hypothèse est fausse** : Colonnes ou table de référence à ajouter plus tard
+**Réponse utilisateur** : _en attente_
+
+### H-233 · P13-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 09:01
+**Question** : Qui peut être responsable et qui peut écrire ?
+**Hypothèse retenue par défaut** : Responsable = agent actif de l'équipe ou chef de l'entité (règle du RAID) ; projet clos = 422 ; non habilité = 403
+**Impact si l'hypothèse est fausse** : Règle à ajuster
+**Réponse utilisateur** : _en attente_

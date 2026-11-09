@@ -38,6 +38,8 @@
 [DTO-ABSENT] CreerElementRaidDto : absent du réel
 [DTO-ABSENT] CreerEntiteOrganisationnelleDto : absent du réel
 [DTO-ABSENT] CreerEnumerationDto : absent du réel
+[DTO-ABSENT] CreerEnvironnementDto : absent du réel
+[DTO-ABSENT] CreerExecutionDeploiementDto : absent du réel
 [DTO-ABSENT] CreerExecutionGenerationDto : absent du réel
 [DTO-ABSENT] CreerFeuilleTempsDto : absent du réel
 [DTO-ABSENT] CreerFonctionDto : absent du réel
@@ -81,6 +83,9 @@
 [DTO-ABSENT] EntiteListeDto : absent du réel
 [DTO-ABSENT] EntiteOrganisationnelleListeDto : absent du réel
 [DTO-ABSENT] EnumerationListeDto : absent du réel
+[DTO-ABSENT] EnvironnementListeDto : absent du réel
+[DTO-ABSENT] ExecutionDeploiementDto : absent du réel
+[DTO-ABSENT] ExecutionDeploiementListeDto : absent du réel
 [DTO-ABSENT] ExecutionGenerationListeDto : absent du réel
 [DTO-ABSENT] FeuilleTempsListeDto : absent du réel
 [DTO-ABSENT] FonctionDto : absent du réel
@@ -118,6 +123,8 @@
 [DTO-ABSENT] ModifierElementRaidDto : absent du réel
 [DTO-ABSENT] ModifierEntiteOrganisationnelleDto : absent du réel
 [DTO-ABSENT] ModifierEnumerationDto : absent du réel
+[DTO-ABSENT] ModifierEnvironnementDto : absent du réel
+[DTO-ABSENT] ModifierExecutionDeploiementDto : absent du réel
 [DTO-ABSENT] ModifierExecutionGenerationDto : absent du réel
 [DTO-ABSENT] ModifierFeuilleTempsDto : absent du réel
 [DTO-ABSENT] ModifierFonctionDto : absent du réel
@@ -357,6 +364,9 @@
 [DTO-PROPRIETE] EnumerationDto : Stockage:EnumerationStockage absent du réel
 [DTO-PROPRIETE] EnumerationDto : Stockage:StockageEnumerationDto absent du généré
 [DTO-PROPRIETE] EnumerationDto : Valeurs:IReadOnlyList<ValeurEnumerationDto> absent du généré
+[DTO-PROPRIETE] EnvironnementDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] EnvironnementDto : TypeEnvironnement:EnvironnementTypeEnvironnement absent du réel
+[DTO-PROPRIETE] EnvironnementDto : TypeEnvironnement:TypeDeEnvironnement absent du généré
 [DTO-PROPRIETE] ExecutionGenerationDto : Branche:String absent du réel
 [DTO-PROPRIETE] ExecutionGenerationDto : CommitSha:String absent du réel
 [DTO-PROPRIETE] ExecutionGenerationDto : DureeMs:Int64? absent du généré
@@ -613,6 +623,11 @@
 [EF-CHECK] commun.parametre : ck_parametre_type_valeur absent du réel
 [EF-CHECK] commun.parametre : parametre_type_valeur_check absent du généré
 [EF-CHECK] commun.piece_jointe : piece_jointe_taille_octets_check absent du généré
+[EF-CHECK] deploiement.environnement : ck_environnement_type_environnement absent du réel
+[EF-CHECK] deploiement.environnement : environnement_type_environnement_check absent du généré
+[EF-CHECK] deploiement.execution_deploiement : ck_execution_deploiement_dates absent du généré
+[EF-CHECK] deploiement.execution_deploiement : ck_execution_deploiement_statut absent du réel
+[EF-CHECK] deploiement.execution_deploiement : execution_deploiement_statut_check absent du généré
 [EF-CHECK] modelisation.association : association_nature_check absent du généré
 [EF-CHECK] modelisation.association : association_regle_suppression_check absent du généré
 [EF-CHECK] modelisation.association : ck_association_nature absent du réel
@@ -777,6 +792,10 @@
 [EF-FK-NOM] commun.notification.destinataire_id : notification_destinataire_id_fkey (réel) / fk_notification_destinataire_id (généré)
 [EF-FK-NOM] commun.piece_jointe.televerse_par_id : piece_jointe_televerse_par_id_fkey (réel) / fk_piece_jointe_televerse_par_id (généré)
 [EF-FK-NOM] commun.preference_notification.agent_id : preference_notification_agent_id_fkey (réel) / fk_preference_notification_agent_id (généré)
+[EF-FK-NOM] deploiement.environnement.projet_id : environnement_projet_id_fkey (réel) / fk_environnement_projet_id (généré)
+[EF-FK-NOM] deploiement.environnement.responsable_id : environnement_responsable_id_fkey (réel) / fk_environnement_responsable_id (généré)
+[EF-FK-NOM] deploiement.execution_deploiement.deploye_par_id : execution_deploiement_deploye_par_id_fkey (réel) / fk_execution_deploiement_deploye_par_id (généré)
+[EF-FK-NOM] deploiement.execution_deploiement.environnement_id : execution_deploiement_environnement_id_fkey (réel) / fk_execution_deploiement_environnement_id (généré)
 [EF-FK-NOM] modelisation.association.modele_id : association_modele_id_fkey (réel) / fk_association_modele_id (généré)
 [EF-FK-NOM] modelisation.attribut.association_id : attribut_association_id_fkey (réel) / fk_attribut_association_id (généré)
 [EF-FK-NOM] modelisation.attribut.entite_id : attribut_entite_id_fkey (réel) / fk_attribut_entite_id (généré)
@@ -900,6 +919,10 @@
 [EF-INDEX] commun.piece_jointe : ix_piece_jointe_auteur absent du généré
 [EF-INDEX] commun.piece_jointe : ix_piece_jointe_cible absent du généré
 [EF-INDEX] commun.preference_notification : ux_preference_notification absent du généré
+[EF-INDEX] deploiement.environnement : ix_environnement_responsable absent du généré
+[EF-INDEX] deploiement.environnement : ux_environnement_type absent du généré
+[EF-INDEX] deploiement.execution_deploiement : ix_execution_deploiement_deploye_par absent du généré
+[EF-INDEX] deploiement.execution_deploiement : ix_execution_deploiement_environnement absent du généré
 [EF-INDEX] modelisation.association : ix_association_modele absent du généré
 [EF-INDEX] modelisation.attribut : ix_attribut_enumeration absent du généré
 [EF-INDEX] modelisation.attribut : ux_attribut_association absent du généré
@@ -1019,6 +1042,7 @@
 [ENT-COLONNE] projet.element_raid : criticite absent du généré
 [ENT-NAVIGATION] commun.commentaire : Commentaires absent du réel
 [ENT-NAVIGATION] commun.commentaire : Enfants absent du généré
+[ENT-NAVIGATION] deploiement.environnement : ExecutionDeploiements absent du réel
 [ENT-NAVIGATION] modelisation.association : TableBds absent du réel
 [ENT-NAVIGATION] modelisation.attribut : Colonnes absent du réel
 [ENT-NAVIGATION] modelisation.attribut : Entites absent du réel
@@ -1045,6 +1069,8 @@
 [ENT-NAVIGATION] org.agent : DerogationOrdres absent du réel
 [ENT-NAVIGATION] org.agent : ElementRaids absent du réel
 [ENT-NAVIGATION] org.agent : EntiteOrganisationnelle absent du réel
+[ENT-NAVIGATION] org.agent : Environnements absent du réel
+[ENT-NAVIGATION] org.agent : ExecutionDeploiements absent du réel
 [ENT-NAVIGATION] org.agent : ExecutionGenerations absent du réel
 [ENT-NAVIGATION] org.agent : FeuilleTempsFkFeuilleTempsAgent absent du réel
 [ENT-NAVIGATION] org.agent : FeuilleTempsValideur absent du réel
@@ -1092,6 +1118,7 @@
 [ENT-NAVIGATION] projet.projet : ConfigGeneration absent du réel
 [ENT-NAVIGATION] projet.projet : ConfigGenerations absent du généré
 [ENT-NAVIGATION] projet.projet : DepotGitlabs absent du réel
+[ENT-NAVIGATION] projet.projet : Environnements absent du réel
 [ENT-NAVIGATION] projet.projet : SaisieTemps absent du réel
 [ENT-NAVIGATION] projet.type_projet : Projets absent du réel
 [ENT-NAVIGATION] temps.categorie_activite : Chronometres absent du réel
@@ -1103,6 +1130,8 @@
 [ENT-PROPRIETE-TYPE] commun.historique.id : Int64 (réel) / Guid (généré)
 [ENT-PROPRIETE-TYPE] commun.parametre.type_valeur : TypeValeurParametre (réel) / ParametreTypeValeur (généré)
 [ENT-PROPRIETE-TYPE] commun.piece_jointe.taille_octets : Int64 (réel) / Int32 (généré)
+[ENT-PROPRIETE-TYPE] deploiement.environnement.type_environnement : TypeEnvironnement (réel) / EnvironnementTypeEnvironnement (généré)
+[ENT-PROPRIETE-TYPE] deploiement.execution_deploiement.statut : StatutDeploiement (réel) / ExecutionDeploiementStatut (généré)
 [ENT-PROPRIETE-TYPE] modelisation.association.nature : NatureAssociation (réel) / AssociationNature (généré)
 [ENT-PROPRIETE-TYPE] modelisation.association.regle_suppression : RegleSuppression (réel) / AssociationRegleSuppression (généré)
 [ENT-PROPRIETE-TYPE] modelisation.attribut.controle_ui : ControleUi? (réel) / AttributControleUi? (généré)
@@ -1217,19 +1246,23 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Web : Hubs absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Web : Jobs absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Api : Commun absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Api : Deploiement absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Modelisation absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Organisation absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Planification absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Projets absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Temps absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Commun absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Models : Deploiement absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Commun absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Pages : Deploiement absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Services : Commun absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Services : Deploiement absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Modelisation absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Organisation absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Planification absent du réel

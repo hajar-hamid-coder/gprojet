@@ -24,6 +24,12 @@
 [colonne] commun.piece_jointe.taille_octets :
     01-schema.sql         : bigint | NOT NULL | <sans defaut> |  |  | 
     modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] deploiement.environnement.type_environnement :
+    01-schema.sql         : character varying(10) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] deploiement.execution_deploiement.statut :
+    01-schema.sql         : character varying(20) | NOT NULL | 'PLANIFIE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'PLANIFIE'::character varying |  |  | 
 [colonne] modelisation.association.nature :
     01-schema.sql         : character varying(15) | NOT NULL | 'ASSOCIATION'::character varying |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | 'ASSOCIATION'::character varying |  |  | 
@@ -279,6 +285,19 @@
 [contrainte] commun.piece_jointe piece_jointe_televerse_par_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (televerse_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
 [contrainte] commun.preference_notification fk_preference_notification_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
 [contrainte] commun.preference_notification preference_notification_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] deploiement.environnement ck_environnement_type_environnement : seulement dans modele-plateforme.sql (c | CHECK (((type_environnement)::text = ANY ((ARRAY['DEV'::character varying, 'RECETTE'::character varying, 'PREPROD'::character varying, 'PROD'::character varying])::text[]))) | f | f)
+[contrainte] deploiement.environnement environnement_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] deploiement.environnement environnement_responsable_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (responsable_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] deploiement.environnement environnement_type_environnement_check : seulement dans 01-schema.sql (c | CHECK (((type_environnement)::text = ANY ((ARRAY['DEV'::character varying, 'RECETTE'::character varying, 'PREPROD'::character varying, 'PROD'::character varying])::text[]))) | f | f)
+[contrainte] deploiement.environnement fk_environnement_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] deploiement.environnement fk_environnement_responsable_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (responsable_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] deploiement.execution_deploiement ck_execution_deploiement_dates : seulement dans 01-schema.sql (c | CHECK (((fin_le IS NULL) OR (debut_le IS NULL) OR (fin_le >= debut_le))) | f | f)
+[contrainte] deploiement.execution_deploiement ck_execution_deploiement_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['PLANIFIE'::character varying, 'EN_COURS'::character varying, 'REUSSI'::character varying, 'ECHEC'::character varying, 'ANNULE'::character varying])::text[]))) | f | f)
+[contrainte] deploiement.execution_deploiement execution_deploiement_deploye_par_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (deploye_par_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] deploiement.execution_deploiement execution_deploiement_environnement_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (environnement_id) REFERENCES deploiement.environnement(id) ON DELETE CASCADE | f | f)
+[contrainte] deploiement.execution_deploiement execution_deploiement_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['PLANIFIE'::character varying, 'EN_COURS'::character varying, 'REUSSI'::character varying, 'ECHEC'::character varying, 'ANNULE'::character varying])::text[]))) | f | f)
+[contrainte] deploiement.execution_deploiement fk_execution_deploiement_deploye_par_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (deploye_par_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] deploiement.execution_deploiement fk_execution_deploiement_environnement_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (environnement_id) REFERENCES deploiement.environnement(id) ON DELETE CASCADE | f | f)
 [contrainte] modelisation.association association_modele_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine(id) ON DELETE CASCADE | f | f)
 [contrainte] modelisation.association association_nature_check : seulement dans 01-schema.sql (c | CHECK (((nature)::text = ANY ((ARRAY['ASSOCIATION'::character varying, 'COMPOSITION'::character varying, 'AGREGATION'::character varying, 'POLYMORPHE'::character varying])::text[]))) | f | f)
 [contrainte] modelisation.association association_regle_suppression_check : seulement dans 01-schema.sql (c | CHECK (((regle_suppression)::text = ANY ((ARRAY['CASCADE'::character varying, 'RESTRICT'::character varying, 'SET_NULL'::character varying])::text[]))) | f | f)
@@ -675,6 +694,10 @@
 [index] commun.ix_piece_jointe_cible : seulement dans 01-schema.sql (CREATE INDEX ix_piece_jointe_cible ON commun.piece_jointe USING btree (type_cible, cible_id))
 [index] commun.ux_abonnement : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_abonnement ON commun.abonnement USING btree (agent_id, type_cible, cible_id) WHERE (NOT est_supprime))
 [index] commun.ux_preference_notification : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_preference_notification ON commun.preference_notification USING btree (agent_id, type) WHERE (NOT est_supprime))
+[index] deploiement.ix_environnement_responsable : seulement dans 01-schema.sql (CREATE INDEX ix_environnement_responsable ON deploiement.environnement USING btree (responsable_id))
+[index] deploiement.ix_execution_deploiement_deploye_par : seulement dans 01-schema.sql (CREATE INDEX ix_execution_deploiement_deploye_par ON deploiement.execution_deploiement USING btree (deploye_par_id))
+[index] deploiement.ix_execution_deploiement_environnement : seulement dans 01-schema.sql (CREATE INDEX ix_execution_deploiement_environnement ON deploiement.execution_deploiement USING btree (environnement_id, debut_le DESC))
+[index] deploiement.ux_environnement_type : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_environnement_type ON deploiement.environnement USING btree (projet_id, type_environnement) WHERE (NOT est_supprime))
 [index] modelisation.ix_association_modele : seulement dans 01-schema.sql (CREATE INDEX ix_association_modele ON modelisation.association USING btree (modele_id))
 [index] modelisation.ix_attribut_enumeration : seulement dans 01-schema.sql (CREATE INDEX ix_attribut_enumeration ON modelisation.attribut USING btree (enumeration_id))
 [index] modelisation.ix_cle_etrangere_col_ref : seulement dans 01-schema.sql (CREATE INDEX ix_cle_etrangere_col_ref ON modelisation.cle_etrangere USING btree (colonne_referencee_id))

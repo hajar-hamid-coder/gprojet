@@ -844,11 +844,283 @@
       ]
     },
     {
+      "code": "DEPLOIEMENT",
+      "nom": "Deploiement",
+      "schemaBd": "deploiement",
+      "namespace": "Deploiement",
+      "ordre": 2,
+      "enumerations": [
+        {
+          "nom": "environnement_type_environnement",
+          "nomTechnique": "environnement_type_environnement",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "DEV",
+              "libelle": "DEV",
+              "ordre": 1
+            },
+            {
+              "code": "RECETTE",
+              "libelle": "RECETTE",
+              "ordre": 2
+            },
+            {
+              "code": "PREPROD",
+              "libelle": "PREPROD",
+              "ordre": 3
+            },
+            {
+              "code": "PROD",
+              "libelle": "PROD",
+              "ordre": 4
+            }
+          ]
+        },
+        {
+          "nom": "execution_deploiement_statut",
+          "nomTechnique": "execution_deploiement_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "PLANIFIE",
+              "libelle": "PLANIFIE",
+              "ordre": 1
+            },
+            {
+              "code": "EN_COURS",
+              "libelle": "EN_COURS",
+              "ordre": 2
+            },
+            {
+              "code": "REUSSI",
+              "libelle": "REUSSI",
+              "ordre": 3
+            },
+            {
+              "code": "ECHEC",
+              "libelle": "ECHEC",
+              "ordre": 4
+            },
+            {
+              "code": "ANNULE",
+              "libelle": "ANNULE",
+              "ordre": 5
+            }
+          ]
+        }
+      ],
+      "entites": [
+        {
+          "nom": "environnement",
+          "nomTechnique": "environnement",
+          "nomPluriel": "environnements",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "type_environnement",
+              "nomTechnique": "type_environnement",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "enumeration": {
+                "module": "DEPLOIEMENT",
+                "nomTechnique": "environnement_type_environnement"
+              }
+            },
+            {
+              "nom": "nom",
+              "nomTechnique": "nom",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 100
+            },
+            {
+              "nom": "url",
+              "nomTechnique": "url",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "longueur": 500
+            },
+            {
+              "nom": "serveurs",
+              "nomTechnique": "serveurs",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "longueur": 1000
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "nom"
+        },
+        {
+          "nom": "execution_deploiement",
+          "nomTechnique": "execution_deploiement",
+          "nomPluriel": "execution_deploiements",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "version",
+              "nomTechnique": "version",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "longueur": 100
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "enumeration": {
+                "module": "DEPLOIEMENT",
+                "nomTechnique": "execution_deploiement_statut"
+              },
+              "valeurDefaut": "\u0027PLANIFIE\u0027"
+            },
+            {
+              "nom": "debut_le",
+              "nomTechnique": "debut_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            },
+            {
+              "nom": "fin_le",
+              "nomTechnique": "fin_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5
+            },
+            {
+              "nom": "commentaire",
+              "nomTechnique": "commentaire",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6
+            }
+          ],
+          "index": [],
+          "methodes": []
+        }
+      ]
+    },
+    {
       "code": "MODELISATION",
       "nom": "Modelisation",
       "schemaBd": "modelisation",
       "namespace": "Modelisation",
-      "ordre": 2,
+      "ordre": 3,
       "enumerations": [
         {
           "nom": "association_nature",
@@ -4188,7 +4460,7 @@
       "nom": "Organisation",
       "schemaBd": "org",
       "namespace": "Organisation",
-      "ordre": 3,
+      "ordre": 4,
       "enumerations": [
         {
           "nom": "absence_type",
@@ -5031,7 +5303,7 @@
       "nom": "Planification",
       "schemaBd": "planif",
       "namespace": "Planification",
-      "ordre": 4,
+      "ordre": 5,
       "enumerations": [
         {
           "nom": "dependance_tache_type_lien",
@@ -6935,7 +7207,7 @@
       "nom": "Projets",
       "schemaBd": "projet",
       "namespace": "Projets",
-      "ordre": 5,
+      "ordre": 6,
       "enumerations": [
         {
           "nom": "affectation_projet_niveau_cible",
@@ -8465,7 +8737,7 @@
       "nom": "Temps",
       "schemaBd": "temps",
       "namespace": "Temps",
-      "ordre": 6,
+      "ordre": 7,
       "enumerations": [
         {
           "nom": "alerte_charge_type_element",
@@ -10638,6 +10910,124 @@
           "entite": {
             "module": "MODELISATION",
             "nomTechnique": "enumeration"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_environnement_projet",
+      "nomTechnique": "fk_environnement_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "DEPLOIEMENT",
+            "nomTechnique": "environnement"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_environnement_responsable",
+      "nomTechnique": "fk_environnement_responsable",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "responsable"
+        },
+        {
+          "entite": {
+            "module": "DEPLOIEMENT",
+            "nomTechnique": "environnement"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_execution_deploiement_deploye_par",
+      "nomTechnique": "fk_execution_deploiement_deploye_par",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "deploye_par"
+        },
+        {
+          "entite": {
+            "module": "DEPLOIEMENT",
+            "nomTechnique": "execution_deploiement"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_execution_deploiement_environnement",
+      "nomTechnique": "fk_execution_deploiement_environnement",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "DEPLOIEMENT",
+            "nomTechnique": "environnement"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "DEPLOIEMENT",
+            "nomTechnique": "execution_deploiement"
           },
           "cardMin": 1,
           "cardMax": "Un",

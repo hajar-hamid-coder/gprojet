@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-05 15:24 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-05 15:26 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ _Mis à jour le 2026-11-05 15:24 par scripts/backlog.py — ne pas modifier à l
 | P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
 | P11 | Générateur de code | ✅ VALIDEE | opus | 7/7 |
 | P12 | Intégration GitLab | ✅ VALIDEE | sonnet | 6/6 |
-| P13 | Déploiement Docker | ⬜ NON_DEMARREE | sonnet | 0/5 |
+| P13 | Déploiement Docker | 🔄 EN_COURS | sonnet | 0/5 |
 | P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P15 | Qualité, recette et DevSecOps | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -766,12 +766,12 @@ _Mis à jour le 2026-11-05 15:24 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P13 · Déploiement Docker
-> **Statut phase** : NON_DEMARREE · **Modèle conseillé** : sonnet
+> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
 
 **Objectif** : environnements, déploiements via pipeline, validation avant production, DORA. **Livrable** : module Déploiement.
 
 ### P13-T01 · Environnements : modèle et API
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : tables `environnement` et `deploiement` (modélisées dans le module Modélisation, migration, MLD mis à jour) ; CRUD environnements (dev, recette, préprod, prod : URL, serveurs, responsable).
 **Test de validation** : `comparer-schema.py` à 0 écart ; tests CRUD.

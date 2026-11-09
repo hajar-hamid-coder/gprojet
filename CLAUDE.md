@@ -11,7 +11,7 @@ Hors périmètre : facturation, budget, coûts financiers, IA dans le produit.
 | 25 modules fonctionnels | `../Documentation/01-fonctionnalites.md` |
 | Architecture, couches, stack | `../Documentation/02-architecture.md` |
 | MCD + métamodèle du générateur | `../Documentation/03-mcd.md` |
-| MLD (65 tables, règles d'intégrité) | `../Documentation/04-mld.md` |
+| MLD (67 tables, règles d'intégrité) | `../Documentation/04-mld.md` |
 | Schéma SQL de référence | `database/01-schema.sql`, `02-donnees-reference.sql`, `03-tests-integrite.sql` |
 | **Charte graphique (obligatoire)** | `design/charte-hcp/README.md` + `design/charte-hcp/app.css` (copie de la GED HCP) |
 | Base de développement | `gprojet` sur `localhost:5432` (vide au départ), connexion par la variable `ConnectionStrings__Gp` définie dans `.claude/settings.local.json` (non versionné) |

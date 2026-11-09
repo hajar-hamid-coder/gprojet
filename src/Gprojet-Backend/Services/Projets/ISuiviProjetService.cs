@@ -29,5 +29,11 @@ public interface ISuiviProjetService
     /// <summary>Même règle que l'écriture (habilitation et statut), sans lever d'exception : sert aux indicateurs de la fiche projet.</summary>
     Task<bool> PeutEcrireAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct = default);
 
+    /// <summary>Lève 403 si l'acteur n'est pas habilité à écrire dans le projet, 422 si le projet est clos ou archivé.</summary>
+    Task ExigerEcritureAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct = default);
+
+    /// <summary>Lève 422 si le responsable n'est pas un agent actif de l'équipe ni le chef de l'entité détentrice (null accepté).</summary>
+    Task ExigerResponsableAdmissibleAsync(Projet projet, Guid? responsableId, DateOnly jour, CancellationToken ct = default);
+
     Task SupprimerRaidAsync(Projet projet, ElementRaid element, Guid acteurId, DateOnly jour, CancellationToken ct = default);
 }
