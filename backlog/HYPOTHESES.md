@@ -1670,3 +1670,31 @@
 **Hypothèse retenue par défaut** : L'exécution est retrouvée par le seul pipeline_id (unique par instance GitLab, webhook protégé par X-Gitlab-Token) ; pas de comparaison project.id / dépôt lié, pas d'index unique sur pipeline_id
 **Impact si l'hypothèse est fausse** : Un porteur du secret avec charge forgée pourrait clore un déploiement : ajouter le contrôle project.id == dépôt lié (défense en profondeur)
 **Réponse utilisateur** : _en attente_
+
+### H-239 · P13-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 10:18
+**Question** : Où conserver l'état de santé des environnements ?
+**Hypothèse retenue par défaut** : En mémoire, sans table (perdu au redémarrage, non partagé entre réplicas) ; recréé par la sonde périodique
+**Impact si l'hypothèse est fausse** : Ajouter etat_sante, derniere_sonde_le, latence_ms avec migration si on veut persister
+**Réponse utilisateur** : _en attente_
+
+### H-240 · P13-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 10:19
+**Question** : Que signifie « KO après le délai » ?
+**Hypothèse retenue par défaut** : KO immédiat sur timeout (5 s, Deploiement:TimeoutSondeSecondes) ou erreur réseau, sans seuil de N échecs ; sonde immédiate limitée à une par 10 s
+**Impact si l'hypothèse est fausse** : Faux KO possibles sur coupure brève
+**Réponse utilisateur** : _en attente_
+
+### H-241 · P13-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 10:19
+**Question** : Quelles cibles SSRF autoriser ?
+**Hypothèse retenue par défaut** : http/https seulement ; loopback, lien local (169.254.x, métadonnées cloud), non spécifiée, multicast refusés ; RFC1918 autorisé (réseau interne de l'État) ; AutoriserHotesLocaux réservé aux tests
+**Impact si l'hypothèse est fausse** : Un utilisateur peut faire sonder un hôte interne en /health (aucun contenu renvoyé)
+**Réponse utilisateur** : _en attente_
+
+### H-242 · P13-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 10:19
+**Question** : Version déployée, journaux, chemin /health ?
+**Hypothèse retenue par défaut** : Dernier déploiement REUSSI (version, pipeline_url) ; lien vers le dernier succès après un échec ; /health ajouté à l'URL saisie ; job Quartz persistant dont l'intervalle peut ne pas se mettre à jour
+**Impact si l'hypothèse est fausse** : Lien de journaux trompeur après échec ; URL déjà en /health donne /health/health
+**Réponse utilisateur** : _en attente_

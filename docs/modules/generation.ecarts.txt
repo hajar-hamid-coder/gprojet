@@ -364,6 +364,7 @@
 [DTO-PROPRIETE] EnumerationDto : Stockage:EnumerationStockage absent du réel
 [DTO-PROPRIETE] EnumerationDto : Stockage:StockageEnumerationDto absent du généré
 [DTO-PROPRIETE] EnumerationDto : Valeurs:IReadOnlyList<ValeurEnumerationDto> absent du généré
+[DTO-PROPRIETE] EnvironnementDto : Etat:EtatEnvironnementDto absent du généré
 [DTO-PROPRIETE] EnvironnementDto : ProjetLibelle:String absent du réel
 [DTO-PROPRIETE] EnvironnementDto : TypeEnvironnement:EnvironnementTypeEnvironnement absent du réel
 [DTO-PROPRIETE] EnvironnementDto : TypeEnvironnement:TypeDeEnvironnement absent du généré
@@ -1224,6 +1225,7 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Authentification absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Courriel absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Deploiement absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Evenements absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Gitlab absent du généré

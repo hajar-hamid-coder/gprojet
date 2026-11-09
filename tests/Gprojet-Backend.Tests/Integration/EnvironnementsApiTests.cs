@@ -6,7 +6,9 @@ using Gprojet.Backend.Contracts.Deploiement;
 using Gprojet.Backend.Contracts.Projets;
 using Gprojet.Backend.Infrastructure.Authentification;
 using Microsoft.AspNetCore.Hosting;
+using Gprojet.Backend.Common;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
 
 namespace Gprojet.Backend.Tests.Integration;
@@ -89,6 +91,24 @@ public sealed class EnvironnementsApiTests(PgTestFixture pg) : IAsyncLifetime
     {
         b.UseEnvironment("Development");
         b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
+    });
+
+    private sealed class SondeFactice(bool ok) : ISondeSante
+    {
+        public int Appels;
+
+        public Task<ResultatSonde> SonderAsync(string urlEnvironnement, CancellationToken ct = default)
+        {
+            Appels++;
+            return Task.FromResult(new ResultatSonde(ok, ok ? 200 : 500, 12, DateTimeOffset.UtcNow));
+        }
+    }
+
+    private WebApplicationFactory<Program> Fabrique(ISondeSante sonde) => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
+    {
+        b.UseEnvironment("Development");
+        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
+        b.ConfigureServices(s => s.AddSingleton(sonde));
     });
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
@@ -223,5 +243,42 @@ public sealed class EnvironnementsApiTests(PgTestFixture pg) : IAsyncLifetime
         var autre = await ProjetEnCoursAsync(f);
         var cree = (await (await PostAsync(f, p, "chefS", Dev())).Content.ReadFromJsonAsync<EnvironnementDto>())!;
         (await Client(f, "chefS").PutAsJsonAsync(Url(autre, $"environnements/{cree.Id}"), Dev())).StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    public async Task Etat_inconnu_puis_sonde_immediate_version_deployee_et_perimetre()
+    {
+        var sonde = new SondeFactice(true);
+        await using var f = Fabrique(sonde);
+        var p = await ProjetEnCoursAsync(f);
+        var env = (await (await PostAsync(f, p, "chefS", Dev())).Content.ReadFromJsonAsync<EnvironnementDto>())!;
+        var sansUrl = (await (await PostAsync(f, p, "chefS", new(TypeDeEnvironnement.Prod, "Production"))).Content.ReadFromJsonAsync<EnvironnementDto>())!;
+
+        var etat = (await Client(f, "a2").GetFromJsonAsync<EtatEnvironnementDto>(Url(p, $"environnements/{env.Id}/etat")))!;
+        etat.Should().Match<EtatEnvironnementDto>(e => e.Sante == EtatDeSante.Inconnu && e.VersionDeployee == null && e.DerniereSondeLe == null);
+
+        await Executer($"INSERT INTO deploiement.execution_deploiement (environnement_id, version, statut, debut_le, fin_le, pipeline_url) VALUES ('{env.Id}', 'v1.2.0', 'REUSSI', now() - interval '1 hour', now(), 'https://gitlab.exemple.ma/p/-/pipelines/7'), ('{env.Id}', 'v1.3.0', 'ECHEC', now(), now(), NULL);");
+
+        (await Client(f, "a2").PostAsync(Url(p, $"environnements/{env.Id}/etat/sonder"), null)).StatusCode.Should().Be(HttpStatusCode.Forbidden, "observateur : lecture seule");
+        sonde.Appels.Should().Be(0);
+        (await Client(f, "chefS2").PostAsync(Url(p, $"environnements/{env.Id}/etat/sonder"), null)).StatusCode.Should().Be(HttpStatusCode.NotFound);
+        (await Client(f, "chefS2").GetAsync(Url(p, $"environnements/{env.Id}/etat"))).StatusCode.Should().Be(HttpStatusCode.NotFound);
+        (await Client(f, "chefS").GetAsync(Url(Guid.NewGuid(), $"environnements/{env.Id}/etat"))).StatusCode.Should().Be(HttpStatusCode.NotFound);
+
+        var r = await Client(f, "chefS").PostAsync(Url(p, $"environnements/{env.Id}/etat/sonder"), null);
+        r.StatusCode.Should().Be(HttpStatusCode.OK, await r.Content.ReadAsStringAsync());
+        (await r.Content.ReadFromJsonAsync<EtatEnvironnementDto>())!.Should().Match<EtatEnvironnementDto>(e =>
+            e.Sante == EtatDeSante.Ok && e.CodeHttp == 200 && e.VersionDeployee == "v1.2.0" && e.JournauxUrl == "https://gitlab.exemple.ma/p/-/pipelines/7");
+
+        (await Client(f, "chefS").PostAsync(Url(p, $"environnements/{env.Id}/etat/sonder"), null)).StatusCode.Should().Be(HttpStatusCode.OK);
+        sonde.Appels.Should().Be(1, "sonde immédiate limitée en fréquence");
+
+        var liste = (await Client(f, "a2").GetFromJsonAsync<List<EnvironnementDto>>(Url(p, "environnements")))!;
+        liste.Single(e => e.Id == env.Id).Etat!.Sante.Should().Be(EtatDeSante.Ok);
+        liste.Single(e => e.Id == sansUrl.Id).Etat!.Sante.Should().Be(EtatDeSante.Inconnu);
+
+        var autreUrl = await Client(f, "chefS").PutAsJsonAsync(Url(p, $"environnements/{env.Id}"), Dev(null, "https://autre.exemple.ma"));
+        autreUrl.StatusCode.Should().Be(HttpStatusCode.OK);
+        (await Client(f, "chefS").GetFromJsonAsync<EtatEnvironnementDto>(Url(p, $"environnements/{env.Id}/etat")))!.Sante.Should().Be(EtatDeSante.Inconnu, "l'URL a changé : ancienne sonde périmée");
     }
 }

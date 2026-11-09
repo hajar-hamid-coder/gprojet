@@ -41,6 +41,15 @@ public static class PlanificationJobs
                 $"0 {heureResume.Minute} {heureResume.Hour} * * ?",
                 c => c.InTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Africa/Casablanca"))));
 
+        var intervalle = configuration.GetValue("Deploiement:IntervalleSondeSecondes", 60);
+        if (intervalle > 0)
+        {
+            var cleSonde = new JobKey("sonde-environnements", "gprojet");
+            q.AddJob<SondeEnvironnementsJob>(j => j.WithIdentity(cleSonde).StoreDurably());
+            q.AddTrigger(t => t.WithIdentity("sonde-environnements-periodique", "gprojet").ForJob(cleSonde)
+                .WithSimpleSchedule(x => x.WithInterval(TimeSpan.FromSeconds(intervalle)).RepeatForever()));
+        }
+
         var cleRapport = new JobKey("rapport-planifie", "gprojet");
         q.AddJob<RapportPlanifieJob>(j => j.WithIdentity(cleRapport).StoreDurably());
         foreach (var (periodicite, cleCron, defaut) in new[]

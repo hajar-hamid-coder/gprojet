@@ -3,6 +3,8 @@ using Gprojet.Backend.Common.Evenements;
 using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Infrastructure.Authentification;
 using Gprojet.Backend.Infrastructure.Courriel;
+using Gprojet.Backend.Infrastructure.Deploiement;
+using Microsoft.Extensions.Options;
 using Gprojet.Backend.Infrastructure.Evenements;
 using Gprojet.Backend.Common.Gitlab;
 using Gprojet.Backend.Infrastructure.Generation;
@@ -29,6 +31,9 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddSingleton<IAnalyseurFichier, AnalyseurAucunControle>(); // H-008 : ClamAV remplace cette implémentation neutre
         services.AddOptions<GitlabOptions>().BindConfiguration("Gitlab");
         services.AddHttpClient<IClientGitlab, ClientGitlab>();
+        services.AddOptions<DeploiementOptions>().BindConfiguration("Deploiement");
+        services.AddHttpClient<ISondeSante, SondeSante>()
+            .ConfigurePrimaryHttpMessageHandler(sp => SondeSante.CreerHandler(sp.GetRequiredService<IOptions<DeploiementOptions>>().Value));
         services.AddScoped<ContexteRequete>();
         services.AddHttpContextAccessor();
         services.AddScoped<ICurrentUser, UtilisateurCourant>();

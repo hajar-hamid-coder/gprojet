@@ -963,3 +963,14 @@
 - **2026-11-09 09:45** — NOTE P13-T02 — exécuteur OK (essai 1) : DeploiementsApi+Client 15/15, lot 142/142, comparer-schema 0 écart, Dogfooding 1/1
 - **2026-11-09 10:05** — Hypothèse H-238 créée pour P13-T02 (bloquante : non).
 - **2026-11-09 10:05** — NOTE P13-T02 — vérificateur OK (essai 1) : DeploiementsApi+Client 15/15, Webhooks 3/3, Architecture 27, Entites 61, Perimetre 23, AntiFuite 14, Dogfooding 1/1, comparer-schema 0 écart ; réserve : pas de contrôle du dépôt de l'événement pipeline (hypothèse)
+- **2026-11-09 10:05** — NOTE P13-T02 — commit 552db79
+- **2026-11-09 10:05** — P13-T02 EN_COURS → A_VALIDER — preuve : DeploiementsApiTests+ClientGitlab 15/15 (EN_COURS puis REUSSI sur webhook pipeline success, ECHEC/ANNULE, 409, 403/404/422, tickets inclus exacts); Webhooks 3/3, Architecture 27, Entites 61, Perimetre 23, AntiFuite 14, Dogfooding 1/1; comparer-schema 0 écart; aucun avis NuGet; vérificateur OK; commit 552db79
+- **2026-11-09 10:05** — P13-T03 NON_FAIT → EN_COURS
+- **2026-11-09 10:05** — NOTE P13-T03 — délégué à executeur-sonnet (essai 1)
+- **2026-11-09 10:16** — NOTE P13-T03 — Reprise de session : exécuteur sonnet (essai 1) toujours en cours, 20 fichiers non commités cohérents avec la tâche (sonde, état, job Quartz) ; instance pg-test laissée en place car utilisée par l'exécuteur → attente de son rapport puis vérificateur
+- **2026-11-09 10:19** — Hypothèse H-239 créée pour P13-T03 (bloquante : non).
+- **2026-11-09 10:19** — Hypothèse H-240 créée pour P13-T03 (bloquante : non).
+- **2026-11-09 10:19** — Hypothèse H-241 créée pour P13-T03 (bloquante : non).
+- **2026-11-09 10:19** — Hypothèse H-242 créée pour P13-T03 (bloquante : non).
+- **2026-11-09 10:19** — NOTE P13-T03 — exécuteur OK (essai 1) : SondeSante 28/28, Environnements+Deploiements API 17/17, Architecture+Entites+Perimetre 111/111, AntiFuite 13/13, Dogfooding 4/4
+- **2026-11-09 10:57** — NOTE P13-T03 — vérificateur OK (essai 1) : SondeSante 28/28, Environnements+Deploiements 17/17, Architecture 27, Entites 61, Perimetre 23, Dogfooding 1/1 ; AntiFuite 13/14 une fois (500 sur DELETE liens, code non modifié par T03, 1/1 relancé seul ; exécutions concurrentes sur la même instance pg-test suspectées) ; SSRF relu OK

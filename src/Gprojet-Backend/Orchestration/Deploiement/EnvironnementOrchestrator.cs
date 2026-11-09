@@ -18,13 +18,18 @@ namespace Gprojet.Backend.Orchestration.Deploiement;
 public sealed class EnvironnementOrchestrator(
     IProjetRepository projets,
     IEnvironnementRepository environnements,
+    IDeploiementRepository deploiements,
     IEnvironnementService service,
+    EtatSanteEnvironnements etats,
+    ISondeSante sonde,
     IPerimetreCourant perimetre,
     ICurrentUser utilisateur,
     IHorloge horloge,
     IUnitOfWork unite,
     IValidator<SaisieEnvironnementDto> validateur)
 {
+    private static readonly TimeSpan DelaiMinimalSonde = TimeSpan.FromSeconds(10);
+
     public async Task<IReadOnlyList<EnvironnementDto>> ListerAsync(Guid projetId, CancellationToken ct = default)
     {
         if (!await projets.EstVisibleAsync(projetId, await perimetre.ObtenirAsync(ct), ct))
@@ -32,8 +37,59 @@ public sealed class EnvironnementOrchestrator(
             throw Introuvable();
         }
 
-        return [.. (await environnements.ListerAsync(projetId, ct)).Select(e =>
-            EnvironnementMapper.VersDto(e) with { ResponsableLibelle = e.Responsable is { } r ? $"{r.Prenom} {r.Nom}" : null })];
+        var liste = await environnements.ListerAsync(projetId, ct);
+        var resultat = new List<EnvironnementDto>(liste.Count);
+        foreach (var e in liste)
+        {
+            resultat.Add(EnvironnementMapper.VersDto(e) with
+            {
+                ResponsableLibelle = e.Responsable is { } r ? $"{r.Prenom} {r.Nom}" : null,
+                Etat = await EtatDeAsync(e, ct),
+            });
+        }
+
+        return resultat;
+    }
+
+    public async Task<EtatEnvironnementDto> ObtenirEtatAsync(Guid projetId, Guid environnementId, CancellationToken ct = default)
+    {
+        if (!await projets.EstVisibleAsync(projetId, await perimetre.ObtenirAsync(ct), ct))
+        {
+            throw Introuvable();
+        }
+
+        return await EtatDeAsync(await environnements.ObtenirAsync(projetId, environnementId, ct) ?? throw new IntrouvableException("Environnement introuvable."), ct);
+    }
+
+    /// <summary>Sonde immédiate (droit d'écriture). Limitée en fréquence : une sonde de moins de 10 s est renvoyée telle quelle.</summary>
+    public async Task<EtatEnvironnementDto> SonderAsync(Guid projetId, Guid environnementId, CancellationToken ct = default)
+    {
+        var projet = await projets.ObtenirPourSuiviAsync(projetId, await perimetre.ObtenirAsync(ct), ct) ?? throw Introuvable();
+        var environnement = await environnements.ObtenirAsync(projetId, environnementId, ct) ?? throw new IntrouvableException("Environnement introuvable.");
+        await service.ExigerDroitSondeAsync(projet, utilisateur.Id, horloge.Aujourdhui, ct);
+        if (environnement.Url is not null && !(etats.Lire(environnement.Id, environnement.Url) is { } recente && horloge.Maintenant - recente.Le < DelaiMinimalSonde))
+        {
+            etats.Enregistrer(environnement.Id, environnement.Url, await sonde.SonderAsync(environnement.Url, ct));
+        }
+
+        return await EtatDeAsync(environnement, ct);
+    }
+
+    /// <summary>Sonde périodique (job système, hors périmètre utilisateur) de tous les environnements non supprimés qui ont une URL ; retourne le nombre de sondes.</summary>
+    public async Task<int> SonderTousAsync(CancellationToken ct = default)
+    {
+        var cibles = await environnements.ListerSondablesAsync(ct);
+        await Parallel.ForEachAsync(cibles, new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = ct }, async (e, c) =>
+            etats.Enregistrer(e.Id, e.Url!, await sonde.SonderAsync(e.Url!, c)));
+        return cibles.Count;
+    }
+
+    private async Task<EtatEnvironnementDto> EtatDeAsync(Environnement e, CancellationToken ct)
+    {
+        var deploiement = await deploiements.DerniereReussieAsync(e.Id, ct);
+        var s = etats.Lire(e.Id, e.Url);
+        return new EtatEnvironnementDto(e.Id, deploiement?.Version, deploiement?.FinLe, deploiement?.PipelineUrl,
+            s is null ? EtatDeSante.Inconnu : s.Ok ? EtatDeSante.Ok : EtatDeSante.Ko, s?.CodeHttp, s?.LatenceMs, s?.Le, s?.Motif);
     }
 
     public async Task<EnvironnementDto> CreerAsync(Guid projetId, SaisieEnvironnementDto dto, CancellationToken ct = default)

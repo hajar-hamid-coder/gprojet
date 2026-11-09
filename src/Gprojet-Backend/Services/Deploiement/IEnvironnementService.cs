@@ -16,4 +16,7 @@ public interface IEnvironnementService
     Task ModifierAsync(Projet projet, Environnement existant, Environnement saisie, Guid acteurId, DateOnly jour, CancellationToken ct = default);
 
     Task SupprimerAsync(Projet projet, Environnement environnement, Guid acteurId, DateOnly jour, CancellationToken ct = default);
+
+    /// <summary>Droit de lancer une sonde immédiate : même habilitation que l'écriture (403 pour un observateur, 422 si projet clos ou archivé).</summary>
+    Task ExigerDroitSondeAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct = default);
 }

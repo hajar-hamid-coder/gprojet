@@ -19,6 +19,14 @@ public sealed class EnvironnementsController(EnvironnementOrchestrator orchestra
     public async Task<ActionResult<IReadOnlyList<EnvironnementDto>>> Lister(Guid projetId, CancellationToken ct) =>
         Ok(await orchestrateur.ListerAsync(projetId, ct));
 
+    [HttpGet("{environnementId:guid}/etat")]
+    public async Task<ActionResult<EtatEnvironnementDto>> Etat(Guid projetId, Guid environnementId, CancellationToken ct) =>
+        Ok(await orchestrateur.ObtenirEtatAsync(projetId, environnementId, ct));
+
+    [HttpPost("{environnementId:guid}/etat/sonder")]
+    public async Task<ActionResult<EtatEnvironnementDto>> Sonder(Guid projetId, Guid environnementId, CancellationToken ct) =>
+        Ok(await orchestrateur.SonderAsync(projetId, environnementId, ct));
+
     [HttpPost]
     public async Task<ActionResult<EnvironnementDto>> Creer(Guid projetId, SaisieEnvironnementDto dto, CancellationToken ct)
     {

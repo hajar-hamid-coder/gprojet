@@ -1,6 +1,6 @@
 namespace Gprojet.Backend.Contracts.Deploiement;
 
-/// <summary>Environnement d'un projet ; <see cref="ResponsableLibelle"/> (« Prénom Nom ») n'est renseigné que dans la liste.</summary>
+/// <summary>Environnement d'un projet ; <see cref="ResponsableLibelle"/> (« Prénom Nom ») n'est renseigné que dans la liste, comme <see cref="Etat"/> (version déployée et santé).</summary>
 public sealed record EnvironnementDto(
     Guid Id,
     Guid ProjetId,
@@ -10,4 +10,5 @@ public sealed record EnvironnementDto(
     string? Serveurs,
     Guid? ResponsableId,
     uint Version,
-    string? ResponsableLibelle = null);
+    string? ResponsableLibelle = null,
+    EtatEnvironnementDto? Etat = null);

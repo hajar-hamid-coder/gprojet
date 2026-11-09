@@ -31,6 +31,9 @@ public sealed class EnvironnementService(IEnvironnementRepository environnements
         environnements.Supprimer(environnement);
     }
 
+    public Task ExigerDroitSondeAsync(Projet projet, Guid acteurId, DateOnly jour, CancellationToken ct = default) =>
+        suivi.ExigerEcritureAsync(projet, acteurId, jour, ct);
+
     private async Task ControlerAsync(Projet projet, Environnement saisie, Guid? sauf, Guid acteurId, DateOnly jour, CancellationToken ct)
     {
         await suivi.ExigerEcritureAsync(projet, acteurId, jour, ct);

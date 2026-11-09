@@ -14,4 +14,7 @@ internal sealed class EnvironnementRepository(GpDbContext db) : RepositoryBase<E
 
     public Task<bool> ExisteTypeAsync(Guid projetId, TypeEnvironnement type, Guid? sauf, CancellationToken ct = default) =>
         Db.Set<Environnement>().AnyAsync(e => e.ProjetId == projetId && e.TypeEnvironnement == type && e.Id != sauf, ct);
+
+    public async Task<IReadOnlyList<Environnement>> ListerSondablesAsync(CancellationToken ct = default) =>
+        await Db.Set<Environnement>().AsNoTracking().Where(e => e.Url != null).ToListAsync(ct);
 }
