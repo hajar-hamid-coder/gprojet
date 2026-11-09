@@ -5,6 +5,7 @@ using Gprojet.Backend.Contracts.Gitlab;
 using Gprojet.Backend.Entities.Commun;
 using Gprojet.Backend.Repositories;
 using Gprojet.Backend.Services.Commun.Evenements;
+using Gprojet.Backend.Services.Deploiement;
 using Gprojet.Backend.Services.Gitlab;
 using Gprojet.Backend.Services.Organisation;
 
@@ -17,6 +18,7 @@ namespace Gprojet.Backend.Orchestration.Gitlab;
 /// </summary>
 public sealed class WebhookGitlabOrchestrator(
     IWebhookGitlabService service,
+    IDeploiementService deploiements,
     IPerimetreService perimetres,
     IHorloge horloge,
     IUnitOfWork unite,
@@ -25,6 +27,18 @@ public sealed class WebhookGitlabOrchestrator(
     public async Task<ResumeWebhookGitlabDto> TraiterAsync(string corps, CancellationToken ct = default)
     {
         var evenement = LecteurEvenementGitlab.Lire(corps);
+        if (evenement.Pipeline is { } pipeline)
+        {
+            // Indépendant de l'auteur du pipeline : le déploiement suit son pipeline, même déclenché par un compte inconnu de la plateforme.
+            await unite.ExecuterDansTransactionAsync(async c =>
+            {
+                if (await deploiements.AppliquerPipelineAsync(pipeline.Id, pipeline.Statut, horloge.Maintenant, c))
+                {
+                    await unite.CommitAsync(c);
+                }
+            }, ct);
+        }
+
         if (await service.IdentifierAgentAsync(evenement.Emails, ct) is not { } agentId)
         {
             return new ResumeWebhookGitlabDto(0, 0, 0);

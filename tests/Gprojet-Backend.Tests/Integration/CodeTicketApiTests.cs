@@ -97,6 +97,8 @@ public sealed class CodeTicketApiTests(PgTestFixture pg) : IAsyncLifetime
         public Task<IReadOnlyList<GitlabMergeRequestResume>> ListerMergeRequestsDeBrancheAsync(long depotId, string branche, CancellationToken ct = default) =>
             Task.FromResult<IReadOnlyList<GitlabMergeRequestResume>>([new GitlabMergeRequestResume(3, "MR", "opened", "http://gl/m/3")]);
 
+        public Task<GitlabPipeline> CreerPipelineAsync(long depotId, string reference, IReadOnlyDictionary<string, string> variables, CancellationToken ct = default) => throw new NotSupportedException();
+
         public Task<GitlabPipeline?> DernierPipelineAsync(long depotId, string branche, CancellationToken ct = default) =>
             Task.FromResult<GitlabPipeline?>(new GitlabPipeline(1, "failed", "http://gl/p/1"));
 

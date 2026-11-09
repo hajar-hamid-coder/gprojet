@@ -952,3 +952,14 @@
 - **2026-11-09 09:01** — Hypothèse H-233 créée pour P13-T01 (bloquante : non).
 - **2026-11-09 09:01** — NOTE P13-T01 — exécuteur OK (essai 1) : comparer-schema 0 écart (67 tables), EnvironnementsApi 9/9, lot 142/142, Dogfooding 1/1
 - **2026-11-09 09:18** — NOTE P13-T01 — vérificateur OK (essai 1) : comparer-schema 0 écart, EnvironnementsApi 9/9, Architecture 27, Entites 61, ModeleEf 5, ModelePlateforme 1, Perimetre 23, AntiFuite 14, Dogfooding 1/1, aucun avis
+- **2026-11-09 09:18** — NOTE P13-T01 — commit 2a92280
+- **2026-11-09 09:18** — P13-T01 EN_COURS → A_VALIDER — preuve : comparer-schema.py → 0 écart (67 tables); EnvironnementsApiTests 9/9 (CRUD, 409 doublon de type, 400 URL, 403 observateur, 404 hors périmètre); Architecture 27, EntitesTests 61, ModeleEf 5, ModelePlateforme 1, Perimetre 23, AntiFuite 14, Dogfooding 1/1; aucun avis NuGet; vérificateur OK; commit 2a92280
+- **2026-11-09 09:18** — P13-T02 NON_FAIT → EN_COURS
+- **2026-11-09 09:18** — NOTE P13-T02 — délégué à executeur-sonnet (essai 1)
+- **2026-11-09 09:45** — Hypothèse H-234 créée pour P13-T02 (bloquante : non).
+- **2026-11-09 09:45** — Hypothèse H-235 créée pour P13-T02 (bloquante : non).
+- **2026-11-09 09:45** — Hypothèse H-236 créée pour P13-T02 (bloquante : non).
+- **2026-11-09 09:45** — Hypothèse H-237 créée pour P13-T02 (bloquante : non).
+- **2026-11-09 09:45** — NOTE P13-T02 — exécuteur OK (essai 1) : DeploiementsApi+Client 15/15, lot 142/142, comparer-schema 0 écart, Dogfooding 1/1
+- **2026-11-09 10:05** — Hypothèse H-238 créée pour P13-T02 (bloquante : non).
+- **2026-11-09 10:05** — NOTE P13-T02 — vérificateur OK (essai 1) : DeploiementsApi+Client 15/15, Webhooks 3/3, Architecture 27, Entites 61, Perimetre 23, AntiFuite 14, Dogfooding 1/1, comparer-schema 0 écart ; réserve : pas de contrôle du dépôt de l'événement pipeline (hypothèse)

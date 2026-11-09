@@ -1635,3 +1635,38 @@
 **Hypothèse retenue par défaut** : Responsable = agent actif de l'équipe ou chef de l'entité (règle du RAID) ; projet clos = 422 ; non habilité = 403
 **Impact si l'hypothèse est fausse** : Règle à ajuster
 **Réponse utilisateur** : _en attente_
+
+### H-234 · P13-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 09:45
+**Question** : Comment déclencher le déploiement dans GitLab ?
+**Hypothèse retenue par défaut** : Création d'un pipeline sur le tag avec variables DEPLOY_ENV et DEPLOY_VERSION (pas de play de job manuel) ; le .gitlab-ci.yml du projet branche son job sur ces variables
+**Impact si l'hypothèse est fausse** : Remplacer CreerPipelineAsync par un play de job si le pipeline cible impose un job manuel nommé
+**Réponse utilisateur** : _en attente_
+
+### H-235 · P13-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 09:45
+**Question** : Qui peut déployer en PROD ?
+**Hypothèse retenue par défaut** : Rôle hiérarchique autre qu'Agent (chef de service, division, direction) en plus du droit d'écriture projet ; chef de projet non hiérarchique refusé (403)
+**Impact si l'hypothèse est fausse** : Ajouter le rôle ChefProjet si on veut l'autoriser
+**Réponse utilisateur** : _en attente_
+
+### H-236 · P13-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 09:45
+**Question** : Où stocker pipeline et tickets inclus ?
+**Hypothèse retenue par défaut** : 3 colonnes sur execution_deploiement (pipeline_id varchar, pipeline_url, tickets_inclus texte séparé par virgules), sans nouvelle table ; statut REUSSI du schéma exposé comme Reussi ; liste vide au premier déploiement ; pas d'index sur pipeline_id
+**Impact si l'hypothèse est fausse** : Migration si bigint ou jsonb voulu ; index à ajouter si l'historique grossit
+**Réponse utilisateur** : _en attente_
+
+### H-237 · P13-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 09:45
+**Question** : Course entre webhook terminal et enregistrement du pipeline_id ?
+**Hypothèse retenue par défaut** : Un webhook terminal reçu avant l'enregistrement du pipeline_id est ignoré (négligeable, non couvert)
+**Impact si l'hypothèse est fausse** : Statut resté EN_COURS dans ce cas rare ; UI absente (API seule)
+**Réponse utilisateur** : _en attente_
+
+### H-238 · P13-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 10:05
+**Question** : Le webhook pipeline vérifie-t-il le dépôt de l'événement ?
+**Hypothèse retenue par défaut** : L'exécution est retrouvée par le seul pipeline_id (unique par instance GitLab, webhook protégé par X-Gitlab-Token) ; pas de comparaison project.id / dépôt lié, pas d'index unique sur pipeline_id
+**Impact si l'hypothèse est fausse** : Un porteur du secret avec charge forgée pourrait clore un déploiement : ajouter le contrôle project.id == dépôt lié (défense en profondeur)
+**Réponse utilisateur** : _en attente_

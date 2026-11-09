@@ -95,7 +95,7 @@ internal static class LecteurEvenementGitlab
         var message = Texte(racine, "commit", "message") ?? "";
         var element = new ElementGitlab(Borner($"pipeline:{projet}:{id}", MaxReference), Borner($"Pipeline #{id} : {statut}", MaxLibelle), adresse,
             $"{Texte(attributs, "ref")} {message}", null);
-        return new EvenementGitlab(ActionGitlab.Aucune, Emails([Texte(racine, "user", "email"), Texte(racine, "commit", "author", "email")]), [element]);
+        return new EvenementGitlab(ActionGitlab.Aucune, Emails([Texte(racine, "user", "email"), Texte(racine, "commit", "author", "email")]), [element], new PipelineTermine(id, statut));
     }
 
     private static string[] Emails(IEnumerable<string?> emails) => [.. emails.OfType<string>().Where(e => e.Contains('@', StringComparison.Ordinal))];

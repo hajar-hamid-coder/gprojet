@@ -15,6 +15,8 @@ public sealed class ExecutionDeploiementConfiguration : ConfigurationEntiteAudit
         });
 
         builder.Property(e => e.Version).HasMaxLength(100);
+        builder.Property(e => e.PipelineId).HasMaxLength(30);
+        builder.Property(e => e.PipelineUrl).HasMaxLength(500);
         builder.Property(e => e.Statut).HasMaxLength(20).HasDefaultValueSql("'PLANIFIE'");
 
         builder.HasOne(e => e.Environnement).WithMany().HasForeignKey(e => e.EnvironnementId).OnDelete(DeleteBehavior.Cascade);

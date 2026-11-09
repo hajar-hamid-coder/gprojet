@@ -50,6 +50,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IEquipeProjetService, EquipeProjetService>();
         services.AddScoped<ISuiviProjetService, SuiviProjetService>();
         services.AddScoped<IEnvironnementService, EnvironnementService>();
+        services.AddScoped<IDeploiementService, DeploiementService>();
         services.AddScoped<IReportingService, ReportingService>();
         services.AddScoped<ICommentaireService, CommentaireService>();
         services.AddScoped<IHistoriqueService, HistoriqueService>();

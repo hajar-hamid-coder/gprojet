@@ -91,6 +91,8 @@ public sealed class DepotsGitlabApiTests(PgTestFixture pg) : IAsyncLifetime
 
         public Task<IReadOnlyList<GitlabMergeRequestResume>> ListerMergeRequestsDeBrancheAsync(long depotId, string branche, CancellationToken ct = default) => throw new NotSupportedException();
 
+        public Task<GitlabPipeline> CreerPipelineAsync(long depotId, string reference, IReadOnlyDictionary<string, string> variables, CancellationToken ct = default) => throw new NotSupportedException();
+
         public Task<GitlabPipeline?> DernierPipelineAsync(long depotId, string branche, CancellationToken ct = default) => throw new NotSupportedException();
 
         public Task<IReadOnlyList<GitlabTag>> ListerTagsAsync(long depotId, CancellationToken ct = default) => throw new NotSupportedException();

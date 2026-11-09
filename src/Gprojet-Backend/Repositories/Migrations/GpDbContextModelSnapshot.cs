@@ -759,6 +759,16 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("modifie_par");
 
+                    b.Property<string>("PipelineId")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("pipeline_id");
+
+                    b.Property<string>("PipelineUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("pipeline_url");
+
                     b.Property<string>("Statut")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -773,6 +783,10 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Property<Guid?>("SupprimePar")
                         .HasColumnType("uuid")
                         .HasColumnName("supprime_par");
+
+                    b.Property<string>("TicketsInclus")
+                        .HasColumnType("text")
+                        .HasColumnName("tickets_inclus");
 
                     b.Property<string>("Version")
                         .IsRequired()

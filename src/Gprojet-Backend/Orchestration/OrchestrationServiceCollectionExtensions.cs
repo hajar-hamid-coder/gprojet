@@ -81,7 +81,9 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisieRaidDto>, SaisieRaidDtoValidator>();
         services.AddScoped<SuiviProjetOrchestrator>();
         services.AddSingleton<IValidator<SaisieEnvironnementDto>, SaisieEnvironnementDtoValidator>();
+        services.AddSingleton<IValidator<DeclencherDeploiementDto>, DeclencherDeploiementDtoValidator>();
         services.AddScoped<EnvironnementOrchestrator>();
+        services.AddScoped<DeploiementOrchestrator>();
         services.AddScoped<AlertesAffectationOrchestrator>();
         services.AddScoped<AlertesChargeOrchestrator>();
         services.AddScoped<SyntheseTempsOrchestrator>();

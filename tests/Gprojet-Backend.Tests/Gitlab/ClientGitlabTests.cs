@@ -128,4 +128,18 @@ public sealed class ClientGitlabTests : IDisposable
         release.Should().Contain("\"tag_name\"").And.Contain("\"milestones\"").And.Contain("P1 - Etude");
         _serveur.LogEntries.Should().OnlyContain(e => e.RequestMessage!.Headers!["PRIVATE-TOKEN"].Contains(Jeton));
     }
+
+    [Fact]
+    public async Task Creation_de_pipeline_envoie_la_reference_et_les_variables_et_lit_le_pipeline()
+    {
+        _serveur.Given(Request.Create().WithPath("/api/v4/projects/5/pipeline").UsingPost())
+            .RespondWith(Response.Create().WithStatusCode(201).WithHeader("Content-Type", "application/json")
+                .WithBody("""{"id":901,"status":"created","web_url":"http://gl/g/p/-/pipelines/901"}"""));
+
+        var pipeline = await Client().CreerPipelineAsync(5, "v2.0", new Dictionary<string, string> { ["DEPLOY_ENV"] = "recette" });
+
+        pipeline.Should().Be(new GitlabPipeline(901, "created", "http://gl/g/p/-/pipelines/901"));
+        var corps = _serveur.LogEntries.Single().RequestMessage!.Body!;
+        corps.Should().Contain("\"ref\":\"v2.0\"").And.Contain("\"key\":\"DEPLOY_ENV\"").And.Contain("\"value\":\"recette\"");
+    }
 }

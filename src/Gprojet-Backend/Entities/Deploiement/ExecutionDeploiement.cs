@@ -19,6 +19,14 @@ public class ExecutionDeploiement : EntiteAuditable
 
     public string? Commentaire { get; set; }
 
+    /// <summary>Identifiant du pipeline GitLab déclenché (texte).</summary>
+    public string? PipelineId { get; set; }
+
+    public string? PipelineUrl { get; set; }
+
+    /// <summary>Numéros de ticket livrés, séparés par des virgules.</summary>
+    public string? TicketsInclus { get; set; }
+
     public Environnement Environnement { get; set; } = null!;
 
     public Agent? DeployePar { get; set; }

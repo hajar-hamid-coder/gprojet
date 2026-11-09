@@ -1477,6 +1477,9 @@ CREATE TABLE deploiement.execution_deploiement (
     fin_le           timestamptz,
     deploye_par_id   uuid REFERENCES org.agent(id) ON DELETE SET NULL,
     commentaire      text,
+    pipeline_id      varchar(30),                    -- pipeline GitLab déclenché (identifiant en texte) ; sert à rattacher le webhook
+    pipeline_url     varchar(500),
+    tickets_inclus   text,                           -- numéros de ticket séparés par des virgules (livrés depuis la dernière version réussie)
     cree_le          timestamptz NOT NULL DEFAULT now(),
     cree_par         uuid,
     modifie_le       timestamptz,

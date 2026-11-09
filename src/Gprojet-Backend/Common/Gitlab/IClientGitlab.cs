@@ -43,6 +43,9 @@ public interface IClientGitlab
     /// <summary>Dernier pipeline de la branche, ou null s'il n'y en a pas.</summary>
     Task<GitlabPipeline?> DernierPipelineAsync(long depotId, string branche, CancellationToken ct = default);
 
+    /// <summary>Crée un pipeline sur la référence (tag ou branche) avec des variables ; renvoie le pipeline créé.</summary>
+    Task<GitlabPipeline> CreerPipelineAsync(long depotId, string reference, IReadOnlyDictionary<string, string> variables, CancellationToken ct = default);
+
     Task<IReadOnlyList<GitlabTag>> ListerTagsAsync(long depotId, CancellationToken ct = default);
 
     Task CreerTagAsync(long depotId, string tag, string reference, CancellationToken ct = default);

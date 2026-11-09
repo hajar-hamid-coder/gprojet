@@ -94,6 +94,10 @@ public sealed class ClientGitlab : IClientGitlab
     public async Task<GitlabPipeline?> DernierPipelineAsync(long depotId, string branche, CancellationToken ct = default) =>
         (await LireAsync<List<GitlabPipeline>>($"projects/{depotId}/pipelines?ref={Uri.EscapeDataString(branche)}&per_page=1", ct))?.FirstOrDefault();
 
+    public async Task<GitlabPipeline> CreerPipelineAsync(long depotId, string reference, IReadOnlyDictionary<string, string> variables, CancellationToken ct = default) =>
+        await EcrireAsync<GitlabPipeline>($"projects/{depotId}/pipeline",
+            new { @ref = reference, variables = variables.Select(v => new { key = v.Key, value = v.Value }) }, ct);
+
     public Task<IReadOnlyList<GitlabTag>> ListerTagsAsync(long depotId, CancellationToken ct = default) =>
         ListerToutAsync<GitlabTag>($"projects/{depotId}/repository/tags", ct);
 
