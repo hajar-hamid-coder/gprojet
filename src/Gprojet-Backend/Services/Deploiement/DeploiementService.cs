@@ -16,7 +16,7 @@ public sealed class DeploiementService(
     IReleaseGitlabService releases,
     ISuiviProjetService suivi) : IDeploiementService
 {
-    public async Task<ExecutionDeploiement> PreparerAsync(Projet projet, Environnement environnement, string version, Perimetre perimetre, DateTimeOffset maintenant, CancellationToken ct = default)
+    public async Task<ExecutionDeploiement> PreparerAsync(Projet projet, Environnement environnement, string version, Perimetre perimetre, DateTimeOffset maintenant, bool estRollback = false, CancellationToken ct = default)
     {
         await suivi.ExigerEcritureAsync(projet, perimetre.AgentId, perimetre.Date, ct);
         if (!NomTag.EstValide(version))
@@ -40,21 +40,78 @@ public sealed class DeploiementService(
         }
 
         // Le cas d'usage tient le verrou du projet : deux demandes simultanées ne passent pas ce contrôle ensemble.
-        if (await deploiements.ExisteEnCoursAsync(environnement.Id, ct))
+        var prod = environnement.TypeEnvironnement == TypeEnvironnement.Prod;
+        if (await deploiements.ExisteEnCoursAsync(environnement.Id, ct) || (prod && await deploiements.ExisteEnAttenteAsync(environnement.Id, ct)))
         {
-            throw new ConflitException("Un déploiement est déjà en cours sur cet environnement.");
+            throw new ConflitException("Un déploiement est déjà en cours ou en attente d'approbation sur cet environnement.");
         }
 
         var execution = new ExecutionDeploiement
         {
             EnvironnementId = environnement.Id,
             Version = version,
-            Statut = StatutDeploiement.EnCours,
+            // PROD : PLANIFIE tant qu'un tiers hiérarchique n'a pas approuvé ; aucun appel GitLab avant.
+            Statut = prod ? StatutDeploiement.Planifie : StatutDeploiement.EnCours,
+            EstRollback = estRollback,
             DebutLe = maintenant,
             DeployeParId = perimetre.AgentId,
         };
         deploiements.Ajouter(execution);
         return execution;
+    }
+
+    public async Task<ExecutionDeploiement> ResoudreRollbackAsync(Environnement environnement, CancellationToken ct = default)
+    {
+        var actuelle = await deploiements.DerniereReussieAsync(environnement.Id, ct);
+        var cible = actuelle is null ? null : await deploiements.PrecedenteReussieAsync(environnement.Id, actuelle.Version, ct);
+        return cible ?? throw new RegleMetierException("Aucune version précédente réussie sur cet environnement : rollback impossible.");
+    }
+
+    public async Task ApprouverAsync(ExecutionDeploiement execution, Perimetre perimetre, DateTimeOffset maintenant, CancellationToken ct = default)
+    {
+        ExigerApprobateur(execution, perimetre);
+        if (!gitlab.EstConfigure)
+        {
+            throw new RegleMetierException("GitLab n'est pas configuré.");
+        }
+
+        if (await deploiements.ExisteEnCoursAsync(execution.EnvironnementId, ct))
+        {
+            throw new ConflitException("Un déploiement est déjà en cours sur cet environnement.");
+        }
+
+        execution.Statut = StatutDeploiement.EnCours;
+        execution.ApprouveParId = perimetre.AgentId;
+        execution.ApprouveLe = maintenant;
+    }
+
+    public void Refuser(ExecutionDeploiement execution, string? motif, Perimetre perimetre, DateTimeOffset maintenant)
+    {
+        ExigerApprobateur(execution, perimetre);
+        execution.Statut = StatutDeploiement.Annule;
+        execution.ApprouveParId = perimetre.AgentId;
+        execution.ApprouveLe = maintenant;
+        execution.FinLe = maintenant < execution.DebutLe ? execution.DebutLe : maintenant;
+        execution.Commentaire = string.IsNullOrWhiteSpace(motif) ? "Déploiement refusé." : $"Déploiement refusé : {motif.Trim()}";
+    }
+
+    // Séparation des tâches : chef (service, division, direction) dont le périmètre contient le projet (déjà garanti par le verrou), jamais le demandeur.
+    private static void ExigerApprobateur(ExecutionDeploiement execution, Perimetre perimetre)
+    {
+        if (perimetre.Role == RoleHierarchique.Agent)
+        {
+            throw new AccesRefuseException("L'approbation d'un déploiement est réservée aux chefs (service, division, direction).");
+        }
+
+        if (execution.DeployeParId == perimetre.AgentId)
+        {
+            throw new AccesRefuseException("Vous ne pouvez pas approuver ou refuser votre propre demande de déploiement.");
+        }
+
+        if (execution.Statut != StatutDeploiement.Planifie)
+        {
+            throw new ConflitException("Ce déploiement n'est pas en attente d'approbation.");
+        }
     }
 
     public async Task DeclencherAsync(Projet projet, ExecutionDeploiement execution, Environnement environnement, Perimetre perimetre, DateTimeOffset maintenant, CancellationToken ct = default)
@@ -63,7 +120,7 @@ public sealed class DeploiementService(
         {
             var depot = (await depots.ListerAsync(projet.Id, ct)).OrderBy(d => d.TypeDepot).First();
             var precedente = await deploiements.DerniereReussieAsync(environnement.Id, ct);
-            if (precedente is not null && precedente.Version != execution.Version)
+            if (!execution.EstRollback && precedente is not null && precedente.Version != execution.Version)
             {
                 var notes = await releases.NotesAsync(projet, execution.Version, precedente.Version, perimetre, ct);
                 execution.TicketsInclus = notes.Tickets.Count == 0 ? null : string.Join(',', notes.Tickets);

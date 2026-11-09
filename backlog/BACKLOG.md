@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-09 10:05 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-09 10:57 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ _Mis à jour le 2026-11-09 10:05 par scripts/backlog.py — ne pas modifier à l
 | P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
 | P11 | Générateur de code | ✅ VALIDEE | opus | 7/7 |
 | P12 | Intégration GitLab | ✅ VALIDEE | sonnet | 6/6 |
-| P13 | Déploiement Docker | 🔄 EN_COURS | sonnet | 2/5 |
+| P13 | Déploiement Docker | 🔄 EN_COURS | sonnet | 3/5 |
 | P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P15 | Qualité, recette et DevSecOps | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -783,13 +783,13 @@ _Mis à jour le 2026-11-09 10:05 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : test avec serveur GitLab simulé : déclenchement → déploiement `EN_COURS` puis `SUCCES` sur webhook pipeline.
 
 ### P13-T03 · État des environnements
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P13-T01
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P13-T01
 
 **Explication** : sonde de santé périodique des URL d'environnement, version déployée, lien vers les journaux.
 **Test de validation** : test avec un serveur local : `/health` 200 → OK ; arrêt → KO après le délai.
 
 ### P13-T04 · Validation avant production et rollback
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P13-T02
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P13-T02
 
 **Explication** : déploiement en production soumis à approbation hiérarchique ; rollback = redéploiement du tag précédent.
 **Test de validation** : tests : déploiement prod sans approbation → refusé ; rollback cible le tag précédent réussi.

@@ -1480,6 +1480,9 @@ CREATE TABLE deploiement.execution_deploiement (
     pipeline_id      varchar(30),                    -- pipeline GitLab déclenché (identifiant en texte) ; sert à rattacher le webhook
     pipeline_url     varchar(500),
     tickets_inclus   text,                           -- numéros de ticket séparés par des virgules (livrés depuis la dernière version réussie)
+    approuve_par_id  uuid REFERENCES org.agent(id) ON DELETE SET NULL,  -- approbateur d'un déploiement PROD (P13-T04) ; distinct de deploye_par_id
+    approuve_le      timestamptz,
+    est_rollback     boolean NOT NULL DEFAULT false, -- redéploiement d'une version précédente réussie
     cree_le          timestamptz NOT NULL DEFAULT now(),
     cree_par         uuid,
     modifie_le       timestamptz,
@@ -1491,3 +1494,4 @@ CREATE TABLE deploiement.execution_deploiement (
 );
 CREATE INDEX ix_execution_deploiement_environnement ON deploiement.execution_deploiement (environnement_id, debut_le DESC);
 CREATE INDEX ix_execution_deploiement_deploye_par ON deploiement.execution_deploiement (deploye_par_id);
+CREATE INDEX ix_execution_deploiement_approuve_par ON deploiement.execution_deploiement (approuve_par_id);

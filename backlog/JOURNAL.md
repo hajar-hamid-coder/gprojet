@@ -974,3 +974,14 @@
 - **2026-11-09 10:19** — Hypothèse H-242 créée pour P13-T03 (bloquante : non).
 - **2026-11-09 10:19** — NOTE P13-T03 — exécuteur OK (essai 1) : SondeSante 28/28, Environnements+Deploiements API 17/17, Architecture+Entites+Perimetre 111/111, AntiFuite 13/13, Dogfooding 4/4
 - **2026-11-09 10:57** — NOTE P13-T03 — vérificateur OK (essai 1) : SondeSante 28/28, Environnements+Deploiements 17/17, Architecture 27, Entites 61, Perimetre 23, Dogfooding 1/1 ; AntiFuite 13/14 une fois (500 sur DELETE liens, code non modifié par T03, 1/1 relancé seul ; exécutions concurrentes sur la même instance pg-test suspectées) ; SSRF relu OK
+- **2026-11-09 10:57** — NOTE P13-T03 — commit 67e91a3
+- **2026-11-09 10:57** — P13-T03 EN_COURS → A_VALIDER — preuve : SondeSanteTests 28/28 (/health 200 OK, arrêt/timeout/500/302 KO, cibles SSRF refusées); Environnements+Deploiements API 17/17; Architecture 27, Entites 61, Perimetre 23, Dogfooding 1/1; AntiFuite 13/14 une fois puis 1/1 seul (500 non reproductible, hors code T03); aucun avis NuGet; vérificateur OK; commit 67e91a3
+- **2026-11-09 10:57** — P13-T04 NON_FAIT → EN_COURS
+- **2026-11-09 10:57** — NOTE P13-T04 — délégué à executeur-sonnet (essai 1)
+- **2026-11-09 11:46** — Hypothèse H-243 créée pour P13-T04 (bloquante : non).
+- **2026-11-09 11:46** — Hypothèse H-244 créée pour P13-T04 (bloquante : non).
+- **2026-11-09 11:46** — Hypothèse H-245 créée pour P13-T04 (bloquante : non).
+- **2026-11-09 11:46** — Hypothèse H-246 créée pour P13-T04 (bloquante : non).
+- **2026-11-09 11:46** — NOTE P13-T04 — exécuteur OK (essai 1) : DeploiementsApi 12/12, lot 121/121, ModelePlateforme+ModelisationApi 23/23, comparer-schema 0 écart, AntiFuite 14/14, Dogfooding 4/4
+- **2026-11-09 12:08** — Hypothèse H-247 créée pour P13-T04 (bloquante : non).
+- **2026-11-09 12:08** — NOTE P13-T04 — vérificateur OK (essai 1) : DeploiementsApi 12/12, Environnements 10/10, Architecture|Entites|Perimetre|ModeleEf|ModelePlateforme|Dogfooding 118/118, AntiFuite 14/14, comparer-schema 0 écart, aucun avis ; contournement de l'approbation PROD impossible

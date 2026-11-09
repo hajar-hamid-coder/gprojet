@@ -73,7 +73,7 @@ on relit le diff, puis on met à jour les deux tableaux ci-dessous (le test éch
 | Tests d'architecture générés réussis | 13 |
 | Tests bUnit générés réussis | 248 |
 | Listes GET de l'API générée en 200 (base vierge) | 62 / 62 |
-| Écarts avec le code réel | 1272 |
+| Écarts avec le code réel | 1275 |
 
 Lecture : 62 entités (une par table d'entité du modèle) produisent chacune entité, configuration EF, 4 DTO et 2 validateurs, mapper, repository
 (interface et implémentation), service (interface et implémentation), orchestrateur, contrôleur, et côté front client d'API, service, modèle de
@@ -99,7 +99,7 @@ Aucune correction n'est un contournement dans le test : le squelette compile par
 
 ### Écarts restants
 
-Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 1272), toutes **assumées** :
+Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 1275), toutes **assumées** :
 
 | Code | Nombre | Décision | Justification |
 |---|---|---|---|
@@ -109,9 +109,9 @@ Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 1272), 
 | `ENT-CLASSE` | 1 | assumé | `modelisation.entite_interface` : N:N pure, mappée par le générateur en navigations « skip » (`UsingEntity`, sans classe) ; le code réel en fait une classe `EntiteInterface`. Les deux sont valides. |
 | `ENT-COLONNE` | 1 | assumé | `projet.element_raid.criticite` : colonne générée (`GENERATED ALWAYS AS … STORED`). Le métamodèle marque l'attribut calculé mais ne porte pas l'expression : le générateur ne le mappe pas (pas de `HasComputedColumnSql` possible). |
 | `ENT-PROPRIETE-TYPE` | 86 | assumé | 57 énumérations nommées par la rétro-ingénierie `{table}_{colonne}` (`ProjetStatut`) au lieu du nom du domaine choisi à la main (`StatutProjet`) : le schéma ne porte pas ce nom. 17 `smallint` et 4 `bigint` (dont `historique.id`, les 2 identifiants GitLab de `depot_gitlab`, identité 64 bits contre la convention PK `uuid` du générateur) et 1 `inet` : le métamodèle n'a qu'`ENTIER` et pas de type adresse. 4 `jsonb` lus en `string` ou `List<string>` par le code réel contre `JsonDocument` généré. 2 `type_cible` : énumération du code réel sans `CHECK` en base, donc texte dans le modèle. 1 `patte.card_min` : énumération `ZERO` / `UN` déclarée au P10-T06 (même CHECK), entier dans le code réel. |
-| `ENT-NAVIGATION` | 83 | assumé | 75 navigations générées absentes du réel : le générateur déclare les deux sens de chaque association navigable ; le code manuel ne déclare que celles qu'il utilise. 8 du réel absentes du généré : 6 vers les N:N porteuses non mappées (H-194), et 2 nommées ou déclarées à la main (`Commentaire.Enfants`, `Projet.ConfigGenerations`). |
-| `EF-FK-NOM` | 111 | assumé | Convention de nommage du MLD (`fk_{table}_{colonne}`) contre les noms par défaut de PostgreSQL (`{table}_{colonne}_fkey`) du schéma de référence : déjà justifié au P10-T06 (docs/modules/modelisation.md). Mêmes colonnes, même cible, même `ON DELETE` partout. |
-| `EF-INDEX` | 130 | assumé | 124 index du réel absents du généré : index sur FK, partiels (`WHERE NOT est_supprime`, prédicats métier), d'expression ou de recherche ; le métamodèle n'exprime un index que sur des attributs, sans prédicat (le modèle de la plateforme n'en porte que 2), écarts déjà listés au P10-T06. 6 index uniques générés absents du réel : unicités d'attribut nommées `ux_{table}_{colonne}` par le MLD là où le réel les nomme autrement (`ux_agent_keycloak`, filtré). |
+| `ENT-NAVIGATION` | 84 | assumé | 76 navigations générées absentes du réel : le générateur déclare les deux sens de chaque association navigable ; le code manuel ne déclare que celles qu'il utilise. 8 du réel absentes du généré : 6 vers les N:N porteuses non mappées (H-194), et 2 nommées ou déclarées à la main (`Commentaire.Enfants`, `Projet.ConfigGenerations`). |
+| `EF-FK-NOM` | 112 | assumé | Convention de nommage du MLD (`fk_{table}_{colonne}`) contre les noms par défaut de PostgreSQL (`{table}_{colonne}_fkey`) du schéma de référence : déjà justifié au P10-T06 (docs/modules/modelisation.md). Mêmes colonnes, même cible, même `ON DELETE` partout. |
+| `EF-INDEX` | 131 | assumé | 125 index du réel absents du généré : index sur FK, partiels (`WHERE NOT est_supprime`, prédicats métier), d'expression ou de recherche ; le métamodèle n'exprime un index que sur des attributs, sans prédicat (le modèle de la plateforme n'en porte que 2), écarts déjà listés au P10-T06. 6 index uniques générés absents du réel : unicités d'attribut nommées `ux_{table}_{colonne}` par le MLD là où le réel les nomme autrement (`ux_agent_keycloak`, filtré). |
 | `EF-INDEX-DEFINITION` | 11 | assumé | Index uniques du réel filtrés `WHERE NOT est_supprime`, générés sans filtre (H-193 ; H-179 pour les prédicats métier retirés). |
 | `EF-CHECK` | 168 | assumé | Noms : `ck_{table}_{colonne}` du MLD (58) contre les noms par défaut de PostgreSQL (110), et CHECK métier du réel que le métamodèle n'exprime pas (bornes croisées, dates ordonnées…) : écarts du P10-T06. |
 | `DTO-ABSENT` | 183 | assumé | Les DTO du réel sont des DTO de cas d'usage (`Saisie{X}Dto` commun à la création et à la modification, DTO de projection), pas le quatuor CRUD générique : 55 `Creer{X}Dto`, 55 `Modifier{X}Dto`, 62 `{X}ListeDto` et 11 `{X}Dto` n'existent pas sous ce nom. |

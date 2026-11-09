@@ -14,4 +14,7 @@ public sealed record DeploiementDto(
     string? Commentaire,
     string? PipelineUrl,
     string[] TicketsInclus,
+    bool EstRollback,
+    Guid? ApprouveParId,
+    DateTimeOffset? ApprouveLe,
     string? DeployeParLibelle = null);

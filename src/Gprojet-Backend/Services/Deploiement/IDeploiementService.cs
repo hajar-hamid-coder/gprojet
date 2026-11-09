@@ -12,10 +12,22 @@ namespace Gprojet.Backend.Services.Deploiement;
 public interface IDeploiementService
 {
     /// <summary>
-    /// Contrôles puis exécution <c>EN_COURS</c> ajoutée. Écriture sur le projet (403 observateur, 422 projet clos), tag invalide (400), PROD réservé
+    /// Contrôles puis exécution ajoutée : <c>EN_COURS</c>, ou <c>PLANIFIE</c> (en attente d'approbation, aucun appel GitLab) pour la PROD. Écriture sur le projet (403 observateur, 422 projet clos), tag invalide (400), PROD réservé
     /// aux chefs hiérarchiques (403), GitLab non configuré ou sans dépôt (422), déjà un déploiement en cours sur l'environnement (409).
     /// </summary>
-    Task<ExecutionDeploiement> PreparerAsync(Projet projet, Environnement environnement, string version, Perimetre perimetre, DateTimeOffset maintenant, CancellationToken ct = default);
+    Task<ExecutionDeploiement> PreparerAsync(Projet projet, Environnement environnement, string version, Perimetre perimetre, DateTimeOffset maintenant, bool estRollback = false, CancellationToken ct = default);
+
+    /// <summary>Cible d'un rollback : dernière exécution réussie de l'environnement dont la version diffère de celle actuellement déployée ; 422 s'il n'y en a pas.</summary>
+    Task<ExecutionDeploiement> ResoudreRollbackAsync(Environnement environnement, CancellationToken ct = default);
+
+    /// <summary>
+    /// Approbation d'un déploiement <c>PLANIFIE</c> : chef non demandeur (403 sinon), déjà traité (409), déjà un déploiement en cours (409) ; passe <c>EN_COURS</c>.
+    /// L'appelant enchaîne avec <see cref="DeclencherAsync"/>.
+    /// </summary>
+    Task ApprouverAsync(ExecutionDeploiement execution, Perimetre perimetre, DateTimeOffset maintenant, CancellationToken ct = default);
+
+    /// <summary>Refus d'un déploiement <c>PLANIFIE</c> (mêmes conditions que l'approbation) : passe <c>ANNULE</c>, motif dans le commentaire.</summary>
+    void Refuser(ExecutionDeploiement execution, string? motif, Perimetre perimetre, DateTimeOffset maintenant);
 
     /// <summary>
     /// Calcule les tickets inclus (fusionnés entre la dernière version réussie de l'environnement et celle-ci, dans le périmètre) puis crée le pipeline.

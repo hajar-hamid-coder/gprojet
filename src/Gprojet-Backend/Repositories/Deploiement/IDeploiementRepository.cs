@@ -17,6 +17,12 @@ public interface IDeploiementRepository
     /// <summary>Dernière exécution réussie de l'environnement ; null s'il n'y en a pas.</summary>
     Task<ExecutionDeploiement?> DerniereReussieAsync(Guid environnementId, CancellationToken ct = default);
 
+    /// <summary>Vrai si une exécution PROD attend déjà son approbation sur l'environnement (statut PLANIFIE).</summary>
+    Task<bool> ExisteEnAttenteAsync(Guid environnementId, CancellationToken ct = default);
+
+    /// <summary>Dernière exécution réussie de l'environnement dont la version diffère de <paramref name="versionActuelle"/> ; null s'il n'y en a pas.</summary>
+    Task<ExecutionDeploiement?> PrecedenteReussieAsync(Guid environnementId, string versionActuelle, CancellationToken ct = default);
+
     /// <summary>Exécution portant ce pipeline GitLab (suivie par le contexte, pour mise à jour).</summary>
     Task<ExecutionDeploiement?> ObtenirParPipelineAsync(string pipelineId, CancellationToken ct = default);
 

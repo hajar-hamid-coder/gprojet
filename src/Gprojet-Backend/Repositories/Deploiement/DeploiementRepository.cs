@@ -23,6 +23,13 @@ internal sealed class DeploiementRepository(GpDbContext db) : RepositoryBase<Exe
     public Task<bool> ExisteEnCoursAsync(Guid environnementId, CancellationToken ct = default) =>
         Db.Set<ExecutionDeploiement>().AnyAsync(e => e.EnvironnementId == environnementId && e.Statut == StatutDeploiement.EnCours, ct);
 
+    public Task<bool> ExisteEnAttenteAsync(Guid environnementId, CancellationToken ct = default) =>
+        Db.Set<ExecutionDeploiement>().AnyAsync(e => e.EnvironnementId == environnementId && e.Statut == StatutDeploiement.Planifie, ct);
+
+    public Task<ExecutionDeploiement?> PrecedenteReussieAsync(Guid environnementId, string versionActuelle, CancellationToken ct = default) =>
+        Db.Set<ExecutionDeploiement>().AsNoTracking().Where(e => e.EnvironnementId == environnementId && e.Statut == StatutDeploiement.Reussi && e.Version != versionActuelle)
+            .OrderByDescending(e => e.FinLe).ThenByDescending(e => e.Id).FirstOrDefaultAsync(ct);
+
     public Task<ExecutionDeploiement?> DerniereReussieAsync(Guid environnementId, CancellationToken ct = default) =>
         Db.Set<ExecutionDeploiement>().AsNoTracking().Where(e => e.EnvironnementId == environnementId && e.Statut == StatutDeploiement.Reussi)
             .OrderByDescending(e => e.FinLe).ThenByDescending(e => e.Id).FirstOrDefaultAsync(ct);

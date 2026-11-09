@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Gprojet.Backend.Web.Controllers.Deploiement;
 
 /// <summary>
-/// Déploiements d'un projet : déclenchement (écriture projet, PROD réservé aux chefs) et historique paginé. Projet hors périmètre : 404 (PeutVoirProjet) ;
+/// Déploiements d'un projet : déclenchement (écriture projet, PROD réservé aux chefs et soumis à l'approbation d'un autre chef), rollback et historique paginé. Projet hors périmètre : 404 (PeutVoirProjet) ;
 /// échec GitLab : 502 (l'exécution reste visible en ECHEC) ; déjà un déploiement en cours sur l'environnement : 409.
 /// </summary>
 [ApiController]
@@ -29,6 +29,23 @@ public sealed class DeploiementsController(DeploiementOrchestrator orchestrateur
     public async Task<ActionResult<DeploiementDto>> Declencher(Guid projetId, DeclencherDeploiementDto dto, CancellationToken ct)
     {
         var deploiement = await orchestrateur.DeclencherAsync(projetId, dto, ct);
+        return Created($"/api/projets/{projetId}/deploiements/{deploiement.Id}", deploiement);
+    }
+
+    /// <summary>Approuve un déploiement PROD en attente (chef distinct du demandeur) : le pipeline GitLab est alors déclenché.</summary>
+    [HttpPost("{id:guid}/approuver")]
+    public async Task<ActionResult<DeploiementDto>> Approuver(Guid projetId, Guid id, CancellationToken ct) =>
+        Ok(await orchestrateur.ApprouverAsync(projetId, id, ct));
+
+    [HttpPost("{id:guid}/refuser")]
+    public async Task<ActionResult<DeploiementDto>> Refuser(Guid projetId, Guid id, RefuserDeploiementDto? dto, CancellationToken ct) =>
+        Ok(await orchestrateur.RefuserAsync(projetId, id, dto, ct));
+
+    /// <summary>Rollback : redéploie la version précédente réussie de l'environnement (422 s'il n'y en a pas ; PROD soumis à approbation).</summary>
+    [HttpPost("~/api/projets/{projetId:guid}/environnements/{environnementId:guid}/rollback")]
+    public async Task<ActionResult<DeploiementDto>> Rollback(Guid projetId, Guid environnementId, CancellationToken ct)
+    {
+        var deploiement = await orchestrateur.RollbackAsync(projetId, environnementId, ct);
         return Created($"/api/projets/{projetId}/deploiements/{deploiement.Id}", deploiement);
     }
 }

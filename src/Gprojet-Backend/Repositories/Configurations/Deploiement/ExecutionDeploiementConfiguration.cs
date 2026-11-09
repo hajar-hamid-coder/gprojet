@@ -22,6 +22,10 @@ public sealed class ExecutionDeploiementConfiguration : ConfigurationEntiteAudit
         builder.HasOne(e => e.Environnement).WithMany().HasForeignKey(e => e.EnvironnementId).OnDelete(DeleteBehavior.Cascade);
         builder.HasOne(e => e.DeployePar).WithMany().HasForeignKey(e => e.DeployeParId).OnDelete(DeleteBehavior.SetNull);
 
+        builder.HasOne(e => e.ApprouvePar).WithMany().HasForeignKey(e => e.ApprouveParId).OnDelete(DeleteBehavior.SetNull);
+        builder.Property(e => e.EstRollback).HasDefaultValue(false);
+
+        builder.HasIndex(e => e.ApprouveParId, "ix_execution_deploiement_approuve_par");
         builder.HasIndex(e => new { e.EnvironnementId, e.DebutLe }, "ix_execution_deploiement_environnement").IsDescending(false, true);
         builder.HasIndex(e => e.DeployeParId, "ix_execution_deploiement_deploye_par");
     }

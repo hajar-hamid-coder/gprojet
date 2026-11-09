@@ -1698,3 +1698,38 @@
 **Hypothèse retenue par défaut** : Dernier déploiement REUSSI (version, pipeline_url) ; lien vers le dernier succès après un échec ; /health ajouté à l'URL saisie ; job Quartz persistant dont l'intervalle peut ne pas se mettre à jour
 **Impact si l'hypothèse est fausse** : Lien de journaux trompeur après échec ; URL déjà en /health donne /health/health
 **Réponse utilisateur** : _en attente_
+
+### H-243 · P13-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 11:46
+**Question** : Quel statut pour « en attente d'approbation » et pour un refus ?
+**Hypothèse retenue par défaut** : PLANIFIE réutilisé pour l'attente, ANNULE pour un refus (motif dans commentaire), sans nouveau statut
+**Impact si l'hypothèse est fausse** : Ajouter EN_ATTENTE_APPROBATION et REFUSE au CHECK, à l'enum et migrer si on veut distinguer
+**Réponse utilisateur** : _en attente_
+
+### H-244 · P13-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 11:46
+**Question** : Qui approuve un déploiement en PROD ?
+**Hypothèse retenue par défaut** : Tout chef (ChefService, ChefDivision, Directeur) dont le périmètre contient le projet, jamais l'auteur de la demande (séparation des tâches) ; agents et observateurs 403 ; sans délégation ni quorum
+**Impact si l'hypothèse est fausse** : Règle à ajuster dans ExigerApprobateur
+**Réponse utilisateur** : _en attente_
+
+### H-245 · P13-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 11:46
+**Question** : Le rollback PROD exige-t-il une approbation, quelle cible ?
+**Hypothèse retenue par défaut** : Oui, même règle sans dispense d'urgence ; cible = dernière version REUSSI différente de l'actuelle (un second rollback vise donc la version remplacée) ; tickets inclus vides
+**Impact si l'hypothèse est fausse** : Dérogation d'urgence à ajouter ; cible à restreindre
+**Réponse utilisateur** : _en attente_
+
+### H-246 · P13-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 11:46
+**Question** : Expiration et notification des demandes d'approbation ?
+**Hypothèse retenue par défaut** : Pas d'expiration ; aucune notification des approbateurs (à brancher via événements de domaine) ; date de début conservée à l'approbation
+**Impact si l'hypothèse est fausse** : L'approbateur doit consulter l'historique pour voir les demandes PLANIFIE
+**Réponse utilisateur** : _en attente_
+
+### H-247 · P13-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 12:07
+**Question** : Approuver une demande PROD sur un projet clos ou après arrêt du processus ?
+**Hypothèse retenue par défaut** : ApprouverAsync ne revérifie pas l'écriture projet (vérifiée à la demande) : un projet clos avec demande en attente peut encore être approuvé ; une exécution EN_COURS sans pipeline après arrêt entre commit et appel GitLab n'est pas reprise (comme T02)
+**Impact si l'hypothèse est fausse** : Ajouter ExigerEcriture à l'approbation et une reprise des exécutions orphelines
+**Réponse utilisateur** : _en attente_

@@ -15,7 +15,7 @@ using Npgsql;
 namespace Gprojet.Backend.Tests.Integration;
 
 /// <summary>
-/// Déclenchement des déploiements (P13-T02) sur pg-test, client GitLab simulé. D1 → V1 → S1 (chefS ; a1 membre, a2 observateur) et une direction D2
+/// Déclenchement des déploiements (P13-T02) sur pg-test, client GitLab simulé (P13-T04 : approbation PROD et rollback). D1 → V1 → S1 (chefS ; a1 membre, a2 observateur) et une direction D2
 /// étrangère (ext). Pipeline créé sur le tag avec DEPLOY_ENV ; le webhook pipeline (même secret que WebhooksGitlabApiTests) fait passer EN_COURS à REUSSI.
 /// </summary>
 [Collection(PgTestGroupe.Nom)]
@@ -422,5 +422,165 @@ public sealed class DeploiementsApiTests(PgTestFixture pg) : IAsyncLifetime
         (await Declencher(chef, p, "v1.0", env)).StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity);
         gitlab.Appels.Should().BeEmpty();
         (await ScalarAsync($"SELECT count(*) FROM deploiement.execution_deploiement WHERE environnement_id IN ('{env}', '{envSans}')")).Should().Be("0");
+    }
+
+    private static Task<HttpResponseMessage> Approuver(HttpClient c, Guid p, Guid id) => c.PostAsync($"/api/projets/{p}/deploiements/{id}/approuver", null);
+
+    private static Task<HttpResponseMessage> Refuser(HttpClient c, Guid p, Guid id, string? motif = null) =>
+        c.PostAsJsonAsync($"/api/projets/{p}/deploiements/{id}/refuser", new RefuserDeploiementDto(motif));
+
+    private static Task<HttpResponseMessage> Rollback(HttpClient c, Guid p, Guid env) => c.PostAsync($"/api/projets/{p}/environnements/{env}/rollback", null);
+
+    private static async Task<DeploiementDto> OkAsync(HttpResponseMessage r)
+    {
+        r.StatusCode.Should().Be(HttpStatusCode.OK, await r.Content.ReadAsStringAsync());
+        return (await r.Content.ReadFromJsonAsync<DeploiementDto>())!;
+    }
+
+    /// <summary>Déploie la version sur l'environnement et fait réussir le pipeline (PROD : approuvé par chefV).</summary>
+    private async Task ReussirAsync(WebApplicationFactory<Program> f, GitlabFictif gitlab, Guid p, Guid env, string version, bool prod = false)
+    {
+        var d = await LireAsync(await Declencher(Client(f, "chefS"), p, version, env));
+        if (prod)
+        {
+            d = await OkAsync(await Approuver(Client(f, "chefV"), p, d.Id));
+        }
+
+        d.Statut.Should().Be(StatutDuDeploiement.EnCours);
+        (await WebhookPipelineAsync(f.CreateClient(), gitlab.DernierPipeline, "success")).StatusCode.Should().Be(HttpStatusCode.OK);
+    }
+
+    [Fact]
+    public async Task Prod_sans_approbation_ne_declenche_rien_et_seul_un_chef_tiers_du_perimetre_approuve()
+    {
+        var gitlab = new GitlabFictif();
+        await using var f = Fabrique(gitlab);
+        var (p, _) = await ProjetAsync(f);
+        var prod = await EnvironnementAsync(f, p, TypeDeEnvironnement.Prod);
+        var (autre, _) = await ProjetAsync(f);
+
+        var demande = await LireAsync(await Declencher(Client(f, "chefS"), p, "v1.0", prod));
+
+        demande.Statut.Should().Be(StatutDuDeploiement.Planifie);
+        demande.ApprouveParId.Should().BeNull();
+        gitlab.Appels.Should().BeEmpty("aucun appel GitLab sans approbation");
+        (await Declencher(Client(f, "chefS"), p, "v1.1", prod)).StatusCode.Should().Be(HttpStatusCode.Conflict, "une demande PROD à la fois");
+
+        (await Approuver(Client(f, "chefS"), p, demande.Id)).StatusCode.Should().Be(HttpStatusCode.Forbidden, "auto-approbation");
+        (await Approuver(Client(f, "a1"), p, demande.Id)).StatusCode.Should().Be(HttpStatusCode.Forbidden, "agent");
+        (await Approuver(Client(f, "a2"), p, demande.Id)).StatusCode.Should().Be(HttpStatusCode.Forbidden, "observateur");
+        (await Approuver(Client(f, "ext"), p, demande.Id)).StatusCode.Should().Be(HttpStatusCode.NotFound, "hors périmètre");
+        (await Approuver(Client(f, "chefV"), autre, demande.Id)).StatusCode.Should().Be(HttpStatusCode.NotFound, "déploiement d'un autre projet");
+        (await Approuver(Client(f, "chefV"), p, Guid.NewGuid())).StatusCode.Should().Be(HttpStatusCode.NotFound);
+        gitlab.Appels.Should().BeEmpty();
+
+        var approuve = await OkAsync(await Approuver(Client(f, "chefV"), p, demande.Id));
+
+        approuve.Statut.Should().Be(StatutDuDeploiement.EnCours);
+        approuve.ApprouveParId.Should().Be(Id("chefV"));
+        approuve.ApprouveLe.Should().NotBeNull();
+        approuve.PipelineUrl.Should().NotBeNull();
+        gitlab.Appels.Should().Equal("pipeline:v1.0:DEPLOY_ENV=prod,DEPLOY_VERSION=v1.0");
+        (await Approuver(Client(f, "dir"), p, demande.Id)).StatusCode.Should().Be(HttpStatusCode.Conflict, "double approbation");
+        (await Refuser(Client(f, "dir"), p, demande.Id)).StatusCode.Should().Be(HttpStatusCode.Conflict, "déjà traité");
+        gitlab.Appels.Should().HaveCount(1);
+    }
+
+    [Fact]
+    public async Task Refus_annule_sans_appel_GitLab_libere_l_environnement_et_ferme_la_porte_a_l_approbation()
+    {
+        var gitlab = new GitlabFictif();
+        await using var f = Fabrique(gitlab);
+        var (p, _) = await ProjetAsync(f);
+        var prod = await EnvironnementAsync(f, p, TypeDeEnvironnement.Prod);
+        var demande = await LireAsync(await Declencher(Client(f, "chefS"), p, "v1.0", prod));
+
+        (await Refuser(Client(f, "chefS"), p, demande.Id)).StatusCode.Should().Be(HttpStatusCode.Forbidden, "le demandeur ne refuse pas sa propre demande");
+        (await Refuser(Client(f, "a1"), p, demande.Id)).StatusCode.Should().Be(HttpStatusCode.Forbidden);
+        (await Refuser(Client(f, "ext"), p, demande.Id)).StatusCode.Should().Be(HttpStatusCode.NotFound);
+        var refuse = await OkAsync(await Refuser(Client(f, "dir"), p, demande.Id, "Gel de production"));
+
+        refuse.Statut.Should().Be(StatutDuDeploiement.Annule);
+        refuse.Commentaire.Should().Contain("Gel de production");
+        refuse.ApprouveParId.Should().Be(Id("dir"));
+        refuse.FinLe.Should().NotBeNull();
+        (await Approuver(Client(f, "chefV"), p, demande.Id)).StatusCode.Should().Be(HttpStatusCode.Conflict);
+        gitlab.Appels.Should().BeEmpty();
+        (await Declencher(Client(f, "chefS"), p, "v1.0", prod)).StatusCode.Should().Be(HttpStatusCode.Created, "nouvelle demande possible");
+    }
+
+    [Fact]
+    public async Task Les_autres_environnements_restent_sans_approbation()
+    {
+        var gitlab = new GitlabFictif();
+        await using var f = Fabrique(gitlab);
+        var (p, _) = await ProjetAsync(f);
+        foreach (var type in new[] { TypeDeEnvironnement.Dev, TypeDeEnvironnement.Recette, TypeDeEnvironnement.Preprod })
+        {
+            var env = await EnvironnementAsync(f, p, type);
+            (await LireAsync(await Declencher(Client(f, "chefS"), p, "v1.0", env))).Statut.Should().Be(StatutDuDeploiement.EnCours, type.ToString());
+        }
+
+        gitlab.Appels.Should().HaveCount(3);
+    }
+
+    [Fact]
+    public async Task Rollback_cible_le_tag_precedent_reussi_marque_et_trace_dans_l_historique()
+    {
+        var gitlab = new GitlabFictif();
+        await using var f = Fabrique(gitlab);
+        var (p, _) = await ProjetAsync(f);
+        var env = await EnvironnementAsync(f, p, TypeDeEnvironnement.Recette);
+        var chef = Client(f, "chefS");
+
+        (await Rollback(chef, p, env)).StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity, "aucune version déployée");
+        await ReussirAsync(f, gitlab, p, env, "v1.0");
+        (await Rollback(chef, p, env)).StatusCode.Should().Be(HttpStatusCode.UnprocessableEntity, "une seule version réussie : pas de précédente");
+        await ReussirAsync(f, gitlab, p, env, "v2.0");
+        var avant = gitlab.Appels.Count;
+
+        (await Rollback(Client(f, "a2"), p, env)).StatusCode.Should().Be(HttpStatusCode.Forbidden, "observateur");
+        (await Rollback(Client(f, "ext"), p, env)).StatusCode.Should().Be(HttpStatusCode.NotFound, "hors périmètre");
+        (await Rollback(chef, p, Guid.NewGuid())).StatusCode.Should().Be(HttpStatusCode.NotFound);
+        gitlab.Appels.Should().HaveCount(avant);
+
+        var r = await Rollback(Client(f, "a1"), p, env);
+        r.StatusCode.Should().Be(HttpStatusCode.Created, await r.Content.ReadAsStringAsync());
+        var d = (await r.Content.ReadFromJsonAsync<DeploiementDto>())!;
+        d.Version.Should().Be("v1.0");
+        d.EstRollback.Should().BeTrue();
+        d.Statut.Should().Be(StatutDuDeploiement.EnCours);
+        d.DeployeParId.Should().Be(Id("a1"));
+        gitlab.Appels.Last().Should().Be("pipeline:v1.0:DEPLOY_ENV=recette,DEPLOY_VERSION=v1.0");
+        (await Rollback(chef, p, env)).StatusCode.Should().Be(HttpStatusCode.Conflict, "rollback déjà en cours");
+
+        var historique = (await chef.GetFromJsonAsync<PageDto<DeploiementDto>>($"/api/projets/{p}/deploiements?environnementId={env}"))!;
+        historique.Elements.Select(e => (e.Version, e.EstRollback)).Should().Equal(("v1.0", true), ("v2.0", false), ("v1.0", false));
+    }
+
+    [Fact]
+    public async Task Rollback_en_production_est_soumis_a_approbation_comme_un_deploiement()
+    {
+        var gitlab = new GitlabFictif();
+        await using var f = Fabrique(gitlab);
+        var (p, _) = await ProjetAsync(f);
+        var prod = await EnvironnementAsync(f, p, TypeDeEnvironnement.Prod);
+        await ReussirAsync(f, gitlab, p, prod, "v1.0", prod: true);
+        await ReussirAsync(f, gitlab, p, prod, "v2.0", prod: true);
+        var avant = gitlab.Appels.Count;
+
+        (await Rollback(Client(f, "a1"), p, prod)).StatusCode.Should().Be(HttpStatusCode.Forbidden, "PROD réservé aux chefs");
+        var r = await Rollback(Client(f, "chefS"), p, prod);
+        r.StatusCode.Should().Be(HttpStatusCode.Created, await r.Content.ReadAsStringAsync());
+        var demande = (await r.Content.ReadFromJsonAsync<DeploiementDto>())!;
+
+        demande.Statut.Should().Be(StatutDuDeploiement.Planifie);
+        demande.EstRollback.Should().BeTrue();
+        demande.Version.Should().Be("v1.0");
+        gitlab.Appels.Should().HaveCount(avant, "pas d'appel GitLab avant approbation");
+        (await Approuver(Client(f, "chefS"), p, demande.Id)).StatusCode.Should().Be(HttpStatusCode.Forbidden);
+
+        (await OkAsync(await Approuver(Client(f, "dir"), p, demande.Id))).Statut.Should().Be(StatutDuDeploiement.EnCours);
+        gitlab.Appels.Last().Should().Be("pipeline:v1.0:DEPLOY_ENV=prod,DEPLOY_VERSION=v1.0");
     }
 }

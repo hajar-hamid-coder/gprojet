@@ -27,7 +27,17 @@ public class ExecutionDeploiement : EntiteAuditable
     /// <summary>Numéros de ticket livrés, séparés par des virgules.</summary>
     public string? TicketsInclus { get; set; }
 
+    /// <summary>Approbateur d'un déploiement PROD (jamais le demandeur).</summary>
+    public Guid? ApprouveParId { get; set; }
+
+    public DateTimeOffset? ApprouveLe { get; set; }
+
+    /// <summary>Redéploiement d'une version précédente réussie.</summary>
+    public bool EstRollback { get; set; }
+
     public Environnement Environnement { get; set; } = null!;
 
     public Agent? DeployePar { get; set; }
+
+    public Agent? ApprouvePar { get; set; }
 }

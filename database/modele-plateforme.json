@@ -1152,6 +1152,35 @@
               "estFiltrable": false,
               "estTriable": true,
               "ordre": 9
+            },
+            {
+              "nom": "approuve_le",
+              "nomTechnique": "approuve_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 10
+            },
+            {
+              "nom": "est_rollback",
+              "nomTechnique": "est_rollback",
+              "typeLogique": "Booleen",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 11,
+              "valeurDefaut": "false"
             }
           ],
           "index": [],
@@ -11013,6 +11042,36 @@
           "entite": {
             "module": "DEPLOIEMENT",
             "nomTechnique": "environnement"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_execution_deploiement_approuve_par",
+      "nomTechnique": "fk_execution_deploiement_approuve_par",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "approuve_par"
+        },
+        {
+          "entite": {
+            "module": "DEPLOIEMENT",
+            "nomTechnique": "execution_deploiement"
           },
           "cardMin": 0,
           "cardMax": "Un",

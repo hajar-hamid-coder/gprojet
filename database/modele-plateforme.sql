@@ -4,7 +4,7 @@
 --   * Unicité : index uniques, partiels WHERE NOT est_supprime (suppression logique)
 --   * Clés étrangères en fin de script (références circulaires et réflexives)
 --   * Réexécutable : IF NOT EXISTS, une table existante n'est pas modifiée
--- Tables : 67 ; clés étrangères : 121
+-- Tables : 67 ; clés étrangères : 122
 -- =============================================================================
 
 CREATE SCHEMA IF NOT EXISTS commun;
@@ -174,6 +174,9 @@ CREATE TABLE IF NOT EXISTS deploiement.execution_deploiement (
     pipeline_id varchar(30),
     pipeline_url varchar(500),
     tickets_inclus text,
+    approuve_le timestamptz,
+    est_rollback boolean NOT NULL DEFAULT false,
+    approuve_par_id uuid,
     deploye_par_id uuid,
     environnement_id uuid NOT NULL,
     PRIMARY KEY (id),
@@ -1399,6 +1402,7 @@ ALTER TABLE commun.piece_jointe DROP CONSTRAINT IF EXISTS fk_piece_jointe_televe
 ALTER TABLE commun.preference_notification DROP CONSTRAINT IF EXISTS fk_preference_notification_agent_id, ADD CONSTRAINT fk_preference_notification_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE CASCADE;
 ALTER TABLE deploiement.environnement DROP CONSTRAINT IF EXISTS fk_environnement_projet_id, ADD CONSTRAINT fk_environnement_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
 ALTER TABLE deploiement.environnement DROP CONSTRAINT IF EXISTS fk_environnement_responsable_id, ADD CONSTRAINT fk_environnement_responsable_id FOREIGN KEY (responsable_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE deploiement.execution_deploiement DROP CONSTRAINT IF EXISTS fk_execution_deploiement_approuve_par_id, ADD CONSTRAINT fk_execution_deploiement_approuve_par_id FOREIGN KEY (approuve_par_id) REFERENCES org.agent (id) ON DELETE SET NULL;
 ALTER TABLE deploiement.execution_deploiement DROP CONSTRAINT IF EXISTS fk_execution_deploiement_deploye_par_id, ADD CONSTRAINT fk_execution_deploiement_deploye_par_id FOREIGN KEY (deploye_par_id) REFERENCES org.agent (id) ON DELETE SET NULL;
 ALTER TABLE deploiement.execution_deploiement DROP CONSTRAINT IF EXISTS fk_execution_deploiement_environnement_id, ADD CONSTRAINT fk_execution_deploiement_environnement_id FOREIGN KEY (environnement_id) REFERENCES deploiement.environnement (id) ON DELETE CASCADE;
 ALTER TABLE modelisation.association DROP CONSTRAINT IF EXISTS fk_association_modele_id, ADD CONSTRAINT fk_association_modele_id FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine (id) ON DELETE CASCADE;

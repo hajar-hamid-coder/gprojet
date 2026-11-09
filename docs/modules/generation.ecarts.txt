@@ -795,6 +795,7 @@
 [EF-FK-NOM] commun.preference_notification.agent_id : preference_notification_agent_id_fkey (réel) / fk_preference_notification_agent_id (généré)
 [EF-FK-NOM] deploiement.environnement.projet_id : environnement_projet_id_fkey (réel) / fk_environnement_projet_id (généré)
 [EF-FK-NOM] deploiement.environnement.responsable_id : environnement_responsable_id_fkey (réel) / fk_environnement_responsable_id (généré)
+[EF-FK-NOM] deploiement.execution_deploiement.approuve_par_id : execution_deploiement_approuve_par_id_fkey (réel) / fk_execution_deploiement_approuve_par_id (généré)
 [EF-FK-NOM] deploiement.execution_deploiement.deploye_par_id : execution_deploiement_deploye_par_id_fkey (réel) / fk_execution_deploiement_deploye_par_id (généré)
 [EF-FK-NOM] deploiement.execution_deploiement.environnement_id : execution_deploiement_environnement_id_fkey (réel) / fk_execution_deploiement_environnement_id (généré)
 [EF-FK-NOM] modelisation.association.modele_id : association_modele_id_fkey (réel) / fk_association_modele_id (généré)
@@ -922,6 +923,7 @@
 [EF-INDEX] commun.preference_notification : ux_preference_notification absent du généré
 [EF-INDEX] deploiement.environnement : ix_environnement_responsable absent du généré
 [EF-INDEX] deploiement.environnement : ux_environnement_type absent du généré
+[EF-INDEX] deploiement.execution_deploiement : ix_execution_deploiement_approuve_par absent du généré
 [EF-INDEX] deploiement.execution_deploiement : ix_execution_deploiement_deploye_par absent du généré
 [EF-INDEX] deploiement.execution_deploiement : ix_execution_deploiement_environnement absent du généré
 [EF-INDEX] modelisation.association : ix_association_modele absent du généré
@@ -1071,7 +1073,8 @@
 [ENT-NAVIGATION] org.agent : ElementRaids absent du réel
 [ENT-NAVIGATION] org.agent : EntiteOrganisationnelle absent du réel
 [ENT-NAVIGATION] org.agent : Environnements absent du réel
-[ENT-NAVIGATION] org.agent : ExecutionDeploiements absent du réel
+[ENT-NAVIGATION] org.agent : ExecutionDeploiementsApprouvePar absent du réel
+[ENT-NAVIGATION] org.agent : ExecutionDeploiementsDeployePar absent du réel
 [ENT-NAVIGATION] org.agent : ExecutionGenerations absent du réel
 [ENT-NAVIGATION] org.agent : FeuilleTempsFkFeuilleTempsAgent absent du réel
 [ENT-NAVIGATION] org.agent : FeuilleTempsValideur absent du réel

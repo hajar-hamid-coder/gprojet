@@ -716,6 +716,14 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasColumnName("id")
                         .HasDefaultValueSql("uuidv7()");
 
+                    b.Property<DateTimeOffset?>("ApprouveLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("approuve_le");
+
+                    b.Property<Guid?>("ApprouveParId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("approuve_par_id");
+
                     b.Property<string>("Commentaire")
                         .HasColumnType("text")
                         .HasColumnName("commentaire");
@@ -741,6 +749,12 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Property<Guid>("EnvironnementId")
                         .HasColumnType("uuid")
                         .HasColumnName("environnement_id");
+
+                    b.Property<bool>("EstRollback")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("est_rollback");
 
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("boolean")
@@ -802,6 +816,9 @@ namespace Gprojet.Backend.Repositories.Migrations
 
                     b.HasKey("Id")
                         .HasName("execution_deploiement_pkey");
+
+                    b.HasIndex(new[] { "ApprouveParId" }, "ix_execution_deploiement_approuve_par")
+                        .HasDatabaseName("ix_execution_deploiement_approuve_par");
 
                     b.HasIndex(new[] { "DeployeParId" }, "ix_execution_deploiement_deploye_par")
                         .HasDatabaseName("ix_execution_deploiement_deploye_par");
@@ -6795,6 +6812,12 @@ namespace Gprojet.Backend.Repositories.Migrations
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Deploiement.ExecutionDeploiement", b =>
                 {
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "ApprouvePar")
+                        .WithMany()
+                        .HasForeignKey("ApprouveParId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("execution_deploiement_approuve_par_id_fkey");
+
                     b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "DeployePar")
                         .WithMany()
                         .HasForeignKey("DeployeParId")
@@ -6807,6 +6830,8 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("execution_deploiement_environnement_id_fkey");
+
+                    b.Navigation("ApprouvePar");
 
                     b.Navigation("DeployePar");
 

@@ -40,14 +40,14 @@ python scripts/comparer-schema.py --gauche database/01-schema.sql --droite datab
 `cmp_droite`), puis appliquent **les mêmes requêtes, la même exclusion** (`__EFMigrationsHistory`, schéma `quartz`) que le mode par défaut, qui
 reste inchangé (`0 écart` pour la migration EF, `--auto-test` toujours vert). Aucune exclusion n'a été ajoutée pour P10-T06.
 
-Résultat (2026-11-02) : objets comparés côté référence : schéma=8, extension=2, relation=68, colonne=1025, contrainte=840, index=213, trigger=1,
-fonction=1, lignes=67 ; **657 écarts**, code de sortie 1. La sortie est identique, ligne pour ligne, à `database/modele-plateforme.ecarts.txt`.
+Résultat (2026-11-02) : objets comparés côté référence : schéma=8, extension=2, relation=68, colonne=1031, contrainte=842, index=214, trigger=1,
+fonction=1, lignes=67 ; **660 écarts**, code de sortie 1. La sortie est identique, ligne pour ligne, à `database/modele-plateforme.ecarts.txt`.
 
-En lecture sémantique (appariement par table + définition, nom ignoré), ces 657 lignes se ramènent à :
+En lecture sémantique (appariement par table + définition, nom ignoré), ces 660 lignes se ramènent à :
 
-- **189 objets identiques au nom près** (121 clés étrangères, 59 CHECK d'énumération, 9 index uniques), soit 378 lignes : toutes les clés étrangères
+- **190 objets identiques au nom près** (122 clés étrangères, 59 CHECK d'énumération, 9 index uniques), soit 380 lignes : toutes les clés étrangères
   (colonnes, cible, `ON DELETE`) et tous les CHECK d'énumération sont restitués ;
-- **279 lignes d'écarts de fond**, tous dus à ce que le métamodèle ou le générateur ne savent pas exprimer (détail ci-dessous) ;
+- **280 lignes d'écarts de fond**, tous dus à ce que le métamodèle ou le générateur ne savent pas exprimer (détail ci-dessous) ;
 - aucun écart où le schéma régénéré serait **plus strict** que la référence (c'est l'objet de l'ajustement « unicités conditionnelles »).
 
 ### Ajustements apportés au modèle rétro-ingéniéré
@@ -64,19 +64,19 @@ Tous sont dans `AjustementsModelePlateforme` (code de test versionné, chaque ci
 
 Déjà fidèles sans ajustement : rôles des pattes (noms des colonnes de FK, réflexives), règles `ON DELETE`, options audit / suppression logique
 (colonnes présentes) et concurrence (`xmin`, option par défaut, sauf l'historique), longueurs `varchar`, précisions `numeric`, valeurs par défaut de la liste blanche,
-nullabilité, les 67 tables et leurs 1025 colonnes au type près.
+nullabilité, les 67 tables et leurs 1031 colonnes au type près.
 
 ### Écarts irréductibles
 
-Nombre de lignes de `database/modele-plateforme.ecarts.txt` par cause (total 657) :
+Nombre de lignes de `database/modele-plateforme.ecarts.txt` par cause (total 660) :
 
 | Catégorie | Lignes | Écart | Justification | Conséquence pour le générateur |
 |---|---:|---|---|---|
-| contrainte | 242 | 121 clés étrangères : `fk_<table>_<colonne>` au lieu du nom automatique PostgreSQL (`<table>_<colonne>_fkey`) ; définition identique | convention de nommage du générateur (T03) ; le format d'échange ne porte pas les noms de contraintes (le MLD persisté permet de surcharger un nom de FK, mais ce n'est pas le modèle) | aucune ; une convention de nommage paramétrable serait à décider si l'on veut 0 écart nominal |
+| contrainte | 244 | 122 clés étrangères : `fk_<table>_<colonne>` au lieu du nom automatique PostgreSQL (`<table>_<colonne>_fkey`) ; définition identique | convention de nommage du générateur (T03) ; le format d'échange ne porte pas les noms de contraintes (le MLD persisté permet de surcharger un nom de FK, mais ce n'est pas le modèle) | aucune ; une convention de nommage paramétrable serait à décider si l'on veut 0 écart nominal |
 | contrainte | 118 | 59 CHECK d'énumération : `ck_<table>_<colonne>` au lieu de `<table>_<colonne>_check` ; définition identique | idem | idem |
 | contrainte | 55 | CHECK métier absents : bornes (`BETWEEN 0 AND 100`, `> 0`), ordre de dates, `a <> b`, implications (`statut <> 'REJETEE' OR motif IS NOT NULL`), motifs regex, `num_nonnulls`, `EXTRACT(isodow …)` | le métamodèle n'a pas de contrainte d'entité ; `valeur_min` / `valeur_max` / `regex_validation` de l'attribut sont des règles d'interface, non traduites en SQL | à envisager : traduire `valeur_min` / `valeur_max` / `regex_validation` en CHECK, et une « contrainte d'entité » (expression) pour le reste |
 | index | 18 | 9 index uniques identiques au nom près (`ux_entite_code` au lieu de `ux_entite_organisationnelle_code`…) | convention de nommage `ux_<table>_<colonnes>` | aucune |
-| index | 96 | index non uniques absents (dont 2 GiST sur `ltree`) ; 93 portent sur au moins une colonne `*_id` | `INDEX_ENTITE` existe dans le métamodèle mais n'est traduit ni par la transformation MCD → MLD ni par le MPD ; `index_attribut` ne peut viser qu'un attribut, pas une colonne de FK issue d'une patte ; pas de méthode d'index | **à faire** : traduire `INDEX_ENTITE` (artefact « INDEX → CREATE INDEX » de 03-mcd.md), permettre un index sur une patte, indexer d'office les colonnes de FK |
+| index | 97 | index non uniques absents (dont 2 GiST sur `ltree`) ; 94 portent sur au moins une colonne `*_id` | `INDEX_ENTITE` existe dans le métamodèle mais n'est traduit ni par la transformation MCD → MLD ni par le MPD ; `index_attribut` ne peut viser qu'un attribut, pas une colonne de FK issue d'une patte ; pas de méthode d'index | **à faire** : traduire `INDEX_ENTITE` (artefact « INDEX → CREATE INDEX » de 03-mcd.md), permettre un index sur une patte, indexer d'office les colonnes de FK |
 | index | 24 | index uniques multi-colonnes absents (`(module_id, nom_technique)`, `(agent_id, semaine_debut)`…) | même cause (unicité composite = `INDEX_ENTITE` unique, non traduit ; la plupart mêlent une colonne de FK) | idem |
 | index | 4 | unicités conditionnelles retirées par ajustement (voir ci-dessus) | prédicat métier non exprimable | à envisager : prédicat sur `INDEX_ENTITE` ; côté rétro-ingénierie, ignorer ces index au lieu d'en faire des unicités |
 | index | 4 | `ux_agent_keycloak` (`WHERE keycloak_sub IS NOT NULL`) et `ux_entite_responsable` (`… IS NOT NULL AND NOT est_supprime`) : régénérés `WHERE NOT est_supprime` sous un autre nom | le générateur ne produit que le filtre `WHERE NOT est_supprime` ; pour `responsable_id` c'est équivalent (NULL jamais en collision) ; pour `keycloak_sub`, la référence compte aussi les lignes supprimées | aucune (écart de forme) |
