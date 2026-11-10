@@ -998,3 +998,4 @@
 - **2026-11-10 08:35** — NOTE P13-T05 — commit 223b31c
 - **2026-11-10 08:35** — Phase P13 terminée par Claude : en attente de validation utilisateur (`/valider-phase P13`).
 - **2026-11-10 08:35** — P13-T05 EN_COURS → A_VALIDER — preuve : CalculateurDoraTests 6/6 chiffrés (fréquence, délai, taux d'échec 0,4, MTTR, classement) + DeploiementsApi 19/19 ; front 277/277 dont 12 bUnit des pages ; Environnements 10, Architecture 27, Entites 61, Perimetre 23, AntiFuite 14, Dogfooding 1/1 ; aucun avis NuGet ; vérificateur OK ; commit 223b31c
+- **2026-11-10 08:40** — Phase P13 VALIDÉE par l'utilisateur.
