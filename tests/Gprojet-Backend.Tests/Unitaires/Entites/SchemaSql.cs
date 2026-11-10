@@ -14,6 +14,9 @@ public static partial class SchemaSql
         ["commun"] = "Commun",
         ["modelisation"] = "Modelisation",
         ["deploiement"] = "Deploiement",
+        ["cadrage"] = "Cadrage",
+        ["exigences"] = "Exigences",
+        ["conception"] = "Conception",
     };
 
     private static readonly Lazy<string> Contenu = new(() => File.ReadAllText(Chemin()));

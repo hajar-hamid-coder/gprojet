@@ -999,3 +999,14 @@
 - **2026-11-10 08:35** — Phase P13 terminée par Claude : en attente de validation utilisateur (`/valider-phase P13`).
 - **2026-11-10 08:35** — P13-T05 EN_COURS → A_VALIDER — preuve : CalculateurDoraTests 6/6 chiffrés (fréquence, délai, taux d'échec 0,4, MTTR, classement) + DeploiementsApi 19/19 ; front 277/277 dont 12 bUnit des pages ; Environnements 10, Architecture 27, Entites 61, Perimetre 23, AntiFuite 14, Dogfooding 1/1 ; aucun avis NuGet ; vérificateur OK ; commit 223b31c
 - **2026-11-10 08:40** — Phase P13 VALIDÉE par l'utilisateur.
+- **2026-11-10 09:05** — Phase P14 lancée par l'utilisateur.
+- **2026-11-10 09:05** — P14-T01 NON_FAIT → EN_COURS
+- **2026-11-10 09:05** — NOTE P14-T01 — délégué à executeur-opus (essai 1)
+- **2026-11-10 09:06** — NOTE P14-T01 — Reprise de session : arbre de code propre, aucun commit de la tâche, exécuteur opus (essai 1) toujours en cours → attente de son rapport puis vérificateur
+- **2026-11-10 09:40** — NOTE P14-T01 — Reprise de session : 23 fichiers non commités cohérents (schémas cadrage/exigences/conception, entités, migration, modèle plateforme), exécuteur opus en attente de ses tests de fond ; .pgtest laissé en place (utilisé par l'exécuteur) → attente de son rapport puis vérificateur
+- **2026-11-10 09:42** — Hypothèse H-252 créée pour P14-T01 (bloquante : non).
+- **2026-11-10 09:42** — Hypothèse H-253 créée pour P14-T01 (bloquante : non).
+- **2026-11-10 09:42** — Hypothèse H-254 créée pour P14-T01 (bloquante : non).
+- **2026-11-10 09:42** — Hypothèse H-255 créée pour P14-T01 (bloquante : non).
+- **2026-11-10 09:42** — NOTE P14-T01 — exécuteur OK (essai 1) : 14 tables (81 au total), comparer-schema 0 écart, lot 130/130, ModelisationApi 22/22, AntiFuite 14/14, Dogfooding 1/1, tester-schema 23/23, cohérence 0 erreur ; CLAUDE.md non modifié (compteur 67 à corriger)
+- **2026-11-10 09:53** — NOTE P14-T01 — vérificateur OK (essai 1) : comparer-schema 0 écart (81 tables), tester-schema 23/23, Entites 74, ModeleEf 5, ModelePlateforme 1 (cohérence 0 erreur), ModelisationApi 22, Architecture 27+3, Perimetre 23, Dogfooding 1/1, aucun avis ; AntiFuite non rejoué par le vérificateur (14/14 chez l'exécuteur)

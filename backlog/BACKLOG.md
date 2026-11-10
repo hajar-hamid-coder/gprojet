@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-10 08:40 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-10 09:05 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ _Mis à jour le 2026-11-10 08:40 par scripts/backlog.py — ne pas modifier à l
 | P11 | Générateur de code | ✅ VALIDEE | opus | 7/7 |
 | P12 | Intégration GitLab | ✅ VALIDEE | sonnet | 6/6 |
 | P13 | Déploiement Docker | ✅ VALIDEE | sonnet | 5/5 |
-| P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
+| P14 | Cadrage, exigences et conception des écrans | 🔄 EN_COURS | sonnet | 0/6 |
 | P15 | Qualité, recette et DevSecOps | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -803,12 +803,12 @@ _Mis à jour le 2026-11-10 08:40 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P14 · Cadrage, exigences et conception des écrans
-> **Statut phase** : NON_DEMARREE · **Modèle conseillé** : sonnet
+> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
 
 **Objectif** : modules Brainstorming, Analyse / exigences, Conception des écrans, traçabilité. **Livrable** : de l'idée à l'écran spécifié.
 
 ### P14-T01 · Modèle de données cadrage / exigences / écrans
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : modéliser (dans le module Modélisation) puis migrer : idée, session d'atelier, post-it, vote, exigence, user story, critère d'acceptation, règle de gestion, glossaire, demande de changement, écran, champ d'écran, action d'écran, liens de traçabilité ; mettre à jour MLD et schéma de référence.
 **Test de validation** : `comparer-schema.py` à 0 écart ; contrôle de cohérence du modèle (P10-T02) à 0 défaut.

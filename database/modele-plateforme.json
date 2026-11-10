@@ -4,11 +4,580 @@
   "namespaceRacine": "Gprojet",
   "modules": [
     {
+      "code": "CADRAGE",
+      "nom": "Cadrage",
+      "schemaBd": "cadrage",
+      "namespace": "Cadrage",
+      "ordre": 1,
+      "enumerations": [
+        {
+          "nom": "idee_statut",
+          "nomTechnique": "idee_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "PROPOSEE",
+              "libelle": "PROPOSEE",
+              "ordre": 1
+            },
+            {
+              "code": "RETENUE",
+              "libelle": "RETENUE",
+              "ordre": 2
+            },
+            {
+              "code": "ECARTEE",
+              "libelle": "ECARTEE",
+              "ordre": 3
+            },
+            {
+              "code": "CONVERTIE",
+              "libelle": "CONVERTIE",
+              "ordre": 4
+            }
+          ]
+        },
+        {
+          "nom": "session_atelier_statut",
+          "nomTechnique": "session_atelier_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "PLANIFIEE",
+              "libelle": "PLANIFIEE",
+              "ordre": 1
+            },
+            {
+              "code": "EN_COURS",
+              "libelle": "EN_COURS",
+              "ordre": 2
+            },
+            {
+              "code": "TERMINEE",
+              "libelle": "TERMINEE",
+              "ordre": 3
+            }
+          ]
+        },
+        {
+          "nom": "session_atelier_type_atelier",
+          "nomTechnique": "session_atelier_type_atelier",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "LIBRE",
+              "libelle": "LIBRE",
+              "ordre": 1
+            },
+            {
+              "code": "SWOT",
+              "libelle": "SWOT",
+              "ordre": 2
+            },
+            {
+              "code": "CINQ_POURQUOI",
+              "libelle": "CINQ_POURQUOI",
+              "ordre": 3
+            },
+            {
+              "code": "PERSONA",
+              "libelle": "PERSONA",
+              "ordre": 4
+            },
+            {
+              "code": "EMPATHY_MAP",
+              "libelle": "EMPATHY_MAP",
+              "ordre": 5
+            },
+            {
+              "code": "LEAN_CANVAS",
+              "libelle": "LEAN_CANVAS",
+              "ordre": 6
+            },
+            {
+              "code": "MOSCOW",
+              "libelle": "MOSCOW",
+              "ordre": 7
+            },
+            {
+              "code": "PARTIES_PRENANTES",
+              "libelle": "PARTIES_PRENANTES",
+              "ordre": 8
+            }
+          ]
+        }
+      ],
+      "entites": [
+        {
+          "nom": "idee",
+          "nomTechnique": "idee",
+          "nomPluriel": "idees",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "numero",
+              "nomTechnique": "numero",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "titre",
+              "nomTechnique": "titre",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 200
+            },
+            {
+              "nom": "contexte",
+              "nomTechnique": "contexte",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            },
+            {
+              "nom": "problematique",
+              "nomTechnique": "problematique",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5
+            },
+            {
+              "nom": "objectifs",
+              "nomTechnique": "objectifs",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6
+            },
+            {
+              "nom": "beneficiaires",
+              "nomTechnique": "beneficiaires",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7
+            },
+            {
+              "nom": "contraintes_reglementaires",
+              "nomTechnique": "contraintes_reglementaires",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 9,
+              "enumeration": {
+                "module": "CADRAGE",
+                "nomTechnique": "idee_statut"
+              },
+              "valeurDefaut": "\u0027PROPOSEE\u0027"
+            },
+            {
+              "nom": "valeur",
+              "nomTechnique": "valeur",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 10
+            },
+            {
+              "nom": "effort",
+              "nomTechnique": "effort",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 11
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "titre"
+        },
+        {
+          "nom": "post_it",
+          "nomTechnique": "post_it",
+          "nomPluriel": "post_its",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "libelle",
+              "nomTechnique": "libelle",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "longueur": 500
+            },
+            {
+              "nom": "groupe",
+              "nomTechnique": "groupe",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 100
+            },
+            {
+              "nom": "position_x",
+              "nomTechnique": "position_x",
+              "typeLogique": "Decimal",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "precisionNum": 10,
+              "echelle": 2,
+              "valeurDefaut": "0"
+            },
+            {
+              "nom": "position_y",
+              "nomTechnique": "position_y",
+              "typeLogique": "Decimal",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "precisionNum": 10,
+              "echelle": 2,
+              "valeurDefaut": "0"
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "libelle"
+        },
+        {
+          "nom": "session_atelier",
+          "nomTechnique": "session_atelier",
+          "nomPluriel": "session_ateliers",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "titre",
+              "nomTechnique": "titre",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "longueur": 200
+            },
+            {
+              "nom": "type_atelier",
+              "nomTechnique": "type_atelier",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "enumeration": {
+                "module": "CADRAGE",
+                "nomTechnique": "session_atelier_type_atelier"
+              },
+              "valeurDefaut": "\u0027LIBRE\u0027"
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "enumeration": {
+                "module": "CADRAGE",
+                "nomTechnique": "session_atelier_statut"
+              },
+              "valeurDefaut": "\u0027PLANIFIEE\u0027"
+            },
+            {
+              "nom": "debut_le",
+              "nomTechnique": "debut_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5
+            },
+            {
+              "nom": "fin_le",
+              "nomTechnique": "fin_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6
+            },
+            {
+              "nom": "duree_minuteur_min",
+              "nomTechnique": "duree_minuteur_min",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7
+            },
+            {
+              "nom": "est_anonyme",
+              "nomTechnique": "est_anonyme",
+              "typeLogique": "Booleen",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8,
+              "valeurDefaut": "false"
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "titre"
+        },
+        {
+          "nom": "vote",
+          "nomTechnique": "vote",
+          "nomPluriel": "votes",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "poids",
+              "nomTechnique": "poids",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "valeurDefaut": "1"
+            }
+          ],
+          "index": [],
+          "methodes": []
+        }
+      ]
+    },
+    {
       "code": "COMMUN",
       "nom": "Commun",
       "schemaBd": "commun",
       "namespace": "Commun",
-      "ordre": 1,
+      "ordre": 2,
       "enumerations": [
         {
           "nom": "historique_action",
@@ -844,11 +1413,554 @@
       ]
     },
     {
+      "code": "CONCEPTION",
+      "nom": "Conception",
+      "schemaBd": "conception",
+      "namespace": "Conception",
+      "ordre": 3,
+      "enumerations": [
+        {
+          "nom": "action_ecran_type_action",
+          "nomTechnique": "action_ecran_type_action",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "CREER",
+              "libelle": "CREER",
+              "ordre": 1
+            },
+            {
+              "code": "MODIFIER",
+              "libelle": "MODIFIER",
+              "ordre": 2
+            },
+            {
+              "code": "SUPPRIMER",
+              "libelle": "SUPPRIMER",
+              "ordre": 3
+            },
+            {
+              "code": "VALIDER",
+              "libelle": "VALIDER",
+              "ordre": 4
+            },
+            {
+              "code": "EXPORTER",
+              "libelle": "EXPORTER",
+              "ordre": 5
+            },
+            {
+              "code": "NAVIGUER",
+              "libelle": "NAVIGUER",
+              "ordre": 6
+            },
+            {
+              "code": "AUTRE",
+              "libelle": "AUTRE",
+              "ordre": 7
+            }
+          ]
+        },
+        {
+          "nom": "champ_ecran_type_champ",
+          "nomTechnique": "champ_ecran_type_champ",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "TEXTE",
+              "libelle": "TEXTE",
+              "ordre": 1
+            },
+            {
+              "code": "ZONE_TEXTE",
+              "libelle": "ZONE_TEXTE",
+              "ordre": 2
+            },
+            {
+              "code": "NOMBRE",
+              "libelle": "NOMBRE",
+              "ordre": 3
+            },
+            {
+              "code": "DATE",
+              "libelle": "DATE",
+              "ordre": 4
+            },
+            {
+              "code": "LISTE",
+              "libelle": "LISTE",
+              "ordre": 5
+            },
+            {
+              "code": "CASE_A_COCHER",
+              "libelle": "CASE_A_COCHER",
+              "ordre": 6
+            },
+            {
+              "code": "FICHIER",
+              "libelle": "FICHIER",
+              "ordre": 7
+            }
+          ]
+        },
+        {
+          "nom": "ecran_statut",
+          "nomTechnique": "ecran_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "BROUILLON",
+              "libelle": "BROUILLON",
+              "ordre": 1
+            },
+            {
+              "code": "A_VALIDER",
+              "libelle": "A_VALIDER",
+              "ordre": 2
+            },
+            {
+              "code": "VALIDE",
+              "libelle": "VALIDE",
+              "ordre": 3
+            }
+          ]
+        },
+        {
+          "nom": "ecran_type_ecran",
+          "nomTechnique": "ecran_type_ecran",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "LISTE",
+              "libelle": "LISTE",
+              "ordre": 1
+            },
+            {
+              "code": "DETAIL",
+              "libelle": "DETAIL",
+              "ordre": 2
+            },
+            {
+              "code": "FORMULAIRE",
+              "libelle": "FORMULAIRE",
+              "ordre": 3
+            },
+            {
+              "code": "TABLEAU_DE_BORD",
+              "libelle": "TABLEAU_DE_BORD",
+              "ordre": 4
+            },
+            {
+              "code": "AUTRE",
+              "libelle": "AUTRE",
+              "ordre": 5
+            }
+          ]
+        }
+      ],
+      "entites": [
+        {
+          "nom": "action_ecran",
+          "nomTechnique": "action_ecran",
+          "nomPluriel": "action_ecrans",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "ordre",
+              "nomTechnique": "ordre",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "valeurDefaut": "0"
+            },
+            {
+              "nom": "libelle",
+              "nomTechnique": "libelle",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 150
+            },
+            {
+              "nom": "type_action",
+              "nomTechnique": "type_action",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "enumeration": {
+                "module": "CONCEPTION",
+                "nomTechnique": "action_ecran_type_action"
+              }
+            },
+            {
+              "nom": "endpoint_api",
+              "nomTechnique": "endpoint_api",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "longueur": 300
+            },
+            {
+              "nom": "message",
+              "nomTechnique": "message",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6,
+              "longueur": 500
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "libelle"
+        },
+        {
+          "nom": "champ_ecran",
+          "nomTechnique": "champ_ecran",
+          "nomPluriel": "champ_ecrans",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "ordre",
+              "nomTechnique": "ordre",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "valeurDefaut": "0"
+            },
+            {
+              "nom": "libelle",
+              "nomTechnique": "libelle",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 150
+            },
+            {
+              "nom": "nom_technique",
+              "nomTechnique": "nom_technique",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "longueur": 100
+            },
+            {
+              "nom": "type_champ",
+              "nomTechnique": "type_champ",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "enumeration": {
+                "module": "CONCEPTION",
+                "nomTechnique": "champ_ecran_type_champ"
+              },
+              "valeurDefaut": "\u0027TEXTE\u0027"
+            },
+            {
+              "nom": "est_obligatoire",
+              "nomTechnique": "est_obligatoire",
+              "typeLogique": "Booleen",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6,
+              "valeurDefaut": "false"
+            },
+            {
+              "nom": "regle_validation",
+              "nomTechnique": "regle_validation",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7,
+              "longueur": 500
+            },
+            {
+              "nom": "source",
+              "nomTechnique": "source",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8,
+              "longueur": 200
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "libelle"
+        },
+        {
+          "nom": "ecran",
+          "nomTechnique": "ecran",
+          "nomPluriel": "ecrans",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "numero",
+              "nomTechnique": "numero",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "nom",
+              "nomTechnique": "nom",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 150
+            },
+            {
+              "nom": "module_fonctionnel",
+              "nomTechnique": "module_fonctionnel",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "longueur": 100
+            },
+            {
+              "nom": "description",
+              "nomTechnique": "description",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5
+            },
+            {
+              "nom": "profils_autorises",
+              "nomTechnique": "profils_autorises",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6,
+              "longueur": 500
+            },
+            {
+              "nom": "type_ecran",
+              "nomTechnique": "type_ecran",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7,
+              "enumeration": {
+                "module": "CONCEPTION",
+                "nomTechnique": "ecran_type_ecran"
+              },
+              "valeurDefaut": "\u0027FORMULAIRE\u0027"
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8,
+              "enumeration": {
+                "module": "CONCEPTION",
+                "nomTechnique": "ecran_statut"
+              },
+              "valeurDefaut": "\u0027BROUILLON\u0027"
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "nom"
+        }
+      ]
+    },
+    {
       "code": "DEPLOIEMENT",
       "nom": "Deploiement",
       "schemaBd": "deploiement",
       "namespace": "Deploiement",
-      "ordre": 2,
+      "ordre": 4,
       "enumerations": [
         {
           "nom": "environnement_type_environnement",
@@ -1189,11 +2301,892 @@
       ]
     },
     {
+      "code": "EXIGENCES",
+      "nom": "Exigences",
+      "schemaBd": "exigences",
+      "namespace": "Exigences",
+      "ordre": 5,
+      "enumerations": [
+        {
+          "nom": "demande_changement_statut",
+          "nomTechnique": "demande_changement_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "SOUMISE",
+              "libelle": "SOUMISE",
+              "ordre": 1
+            },
+            {
+              "code": "EN_ANALYSE",
+              "libelle": "EN_ANALYSE",
+              "ordre": 2
+            },
+            {
+              "code": "ACCEPTEE",
+              "libelle": "ACCEPTEE",
+              "ordre": 3
+            },
+            {
+              "code": "REJETEE",
+              "libelle": "REJETEE",
+              "ordre": 4
+            },
+            {
+              "code": "REALISEE",
+              "libelle": "REALISEE",
+              "ordre": 5
+            }
+          ]
+        },
+        {
+          "nom": "exigence_priorite",
+          "nomTechnique": "exigence_priorite",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "MUST",
+              "libelle": "MUST",
+              "ordre": 1
+            },
+            {
+              "code": "SHOULD",
+              "libelle": "SHOULD",
+              "ordre": 2
+            },
+            {
+              "code": "COULD",
+              "libelle": "COULD",
+              "ordre": 3
+            },
+            {
+              "code": "WONT",
+              "libelle": "WONT",
+              "ordre": 4
+            }
+          ]
+        },
+        {
+          "nom": "exigence_statut",
+          "nomTechnique": "exigence_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "BROUILLON",
+              "libelle": "BROUILLON",
+              "ordre": 1
+            },
+            {
+              "code": "A_VALIDER",
+              "libelle": "A_VALIDER",
+              "ordre": 2
+            },
+            {
+              "code": "VALIDEE",
+              "libelle": "VALIDEE",
+              "ordre": 3
+            },
+            {
+              "code": "REJETEE",
+              "libelle": "REJETEE",
+              "ordre": 4
+            },
+            {
+              "code": "OBSOLETE",
+              "libelle": "OBSOLETE",
+              "ordre": 5
+            }
+          ]
+        },
+        {
+          "nom": "exigence_type_exigence",
+          "nomTechnique": "exigence_type_exigence",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "FONCTIONNELLE",
+              "libelle": "FONCTIONNELLE",
+              "ordre": 1
+            },
+            {
+              "code": "NON_FONCTIONNELLE",
+              "libelle": "NON_FONCTIONNELLE",
+              "ordre": 2
+            }
+          ]
+        },
+        {
+          "nom": "user_story_priorite",
+          "nomTechnique": "user_story_priorite",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "MUST",
+              "libelle": "MUST",
+              "ordre": 1
+            },
+            {
+              "code": "SHOULD",
+              "libelle": "SHOULD",
+              "ordre": 2
+            },
+            {
+              "code": "COULD",
+              "libelle": "COULD",
+              "ordre": 3
+            },
+            {
+              "code": "WONT",
+              "libelle": "WONT",
+              "ordre": 4
+            }
+          ]
+        },
+        {
+          "nom": "user_story_statut",
+          "nomTechnique": "user_story_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "BROUILLON",
+              "libelle": "BROUILLON",
+              "ordre": 1
+            },
+            {
+              "code": "PRETE",
+              "libelle": "PRETE",
+              "ordre": 2
+            },
+            {
+              "code": "REALISEE",
+              "libelle": "REALISEE",
+              "ordre": 3
+            },
+            {
+              "code": "ABANDONNEE",
+              "libelle": "ABANDONNEE",
+              "ordre": 4
+            }
+          ]
+        }
+      ],
+      "entites": [
+        {
+          "nom": "critere_acceptation",
+          "nomTechnique": "critere_acceptation",
+          "nomPluriel": "critere_acceptations",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "ordre",
+              "nomTechnique": "ordre",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "valeurDefaut": "0"
+            },
+            {
+              "nom": "etant_donne",
+              "nomTechnique": "etant_donne",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3
+            },
+            {
+              "nom": "quand",
+              "nomTechnique": "quand",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            },
+            {
+              "nom": "alors",
+              "nomTechnique": "alors",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5
+            }
+          ],
+          "index": [],
+          "methodes": []
+        },
+        {
+          "nom": "demande_changement",
+          "nomTechnique": "demande_changement",
+          "nomPluriel": "demande_changements",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "numero",
+              "nomTechnique": "numero",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "titre",
+              "nomTechnique": "titre",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 250
+            },
+            {
+              "nom": "description",
+              "nomTechnique": "description",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            },
+            {
+              "nom": "analyse_impact",
+              "nomTechnique": "analyse_impact",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5
+            },
+            {
+              "nom": "impact_charge_jh",
+              "nomTechnique": "impact_charge_jh",
+              "typeLogique": "Decimal",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6,
+              "precisionNum": 8,
+              "echelle": 2
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7,
+              "enumeration": {
+                "module": "EXIGENCES",
+                "nomTechnique": "demande_changement_statut"
+              },
+              "valeurDefaut": "\u0027SOUMISE\u0027"
+            },
+            {
+              "nom": "decide_le",
+              "nomTechnique": "decide_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8
+            },
+            {
+              "nom": "motif_decision",
+              "nomTechnique": "motif_decision",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 9
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "titre"
+        },
+        {
+          "nom": "exigence",
+          "nomTechnique": "exigence",
+          "nomPluriel": "exigences",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "numero",
+              "nomTechnique": "numero",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "type_exigence",
+              "nomTechnique": "type_exigence",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "enumeration": {
+                "module": "EXIGENCES",
+                "nomTechnique": "exigence_type_exigence"
+              }
+            },
+            {
+              "nom": "titre",
+              "nomTechnique": "titre",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "longueur": 250
+            },
+            {
+              "nom": "description",
+              "nomTechnique": "description",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5
+            },
+            {
+              "nom": "priorite",
+              "nomTechnique": "priorite",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6,
+              "enumeration": {
+                "module": "EXIGENCES",
+                "nomTechnique": "exigence_priorite"
+              },
+              "valeurDefaut": "\u0027SHOULD\u0027"
+            },
+            {
+              "nom": "source",
+              "nomTechnique": "source",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7,
+              "longueur": 200
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8,
+              "enumeration": {
+                "module": "EXIGENCES",
+                "nomTechnique": "exigence_statut"
+              },
+              "valeurDefaut": "\u0027BROUILLON\u0027"
+            },
+            {
+              "nom": "valide_le",
+              "nomTechnique": "valide_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 9
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "titre"
+        },
+        {
+          "nom": "lien_tracabilite",
+          "nomTechnique": "lien_tracabilite",
+          "nomPluriel": "lien_tracabilites",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            }
+          ],
+          "index": [],
+          "methodes": []
+        },
+        {
+          "nom": "regle_gestion",
+          "nomTechnique": "regle_gestion",
+          "nomPluriel": "regle_gestions",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "numero",
+              "nomTechnique": "numero",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "titre",
+              "nomTechnique": "titre",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 250
+            },
+            {
+              "nom": "description",
+              "nomTechnique": "description",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "titre"
+        },
+        {
+          "nom": "terme_glossaire",
+          "nomTechnique": "terme_glossaire",
+          "nomPluriel": "terme_glossaires",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "terme",
+              "nomTechnique": "terme",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "longueur": 150
+            },
+            {
+              "nom": "definition",
+              "nomTechnique": "definition",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3
+            },
+            {
+              "nom": "synonymes",
+              "nomTechnique": "synonymes",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "longueur": 500
+            }
+          ],
+          "index": [],
+          "methodes": []
+        },
+        {
+          "nom": "user_story",
+          "nomTechnique": "user_story",
+          "nomPluriel": "user_storys",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "numero",
+              "nomTechnique": "numero",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "en_tant_que",
+              "nomTechnique": "en_tant_que",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 200
+            },
+            {
+              "nom": "je_veux",
+              "nomTechnique": "je_veux",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            },
+            {
+              "nom": "afin_de",
+              "nomTechnique": "afin_de",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5
+            },
+            {
+              "nom": "priorite",
+              "nomTechnique": "priorite",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6,
+              "enumeration": {
+                "module": "EXIGENCES",
+                "nomTechnique": "user_story_priorite"
+              },
+              "valeurDefaut": "\u0027SHOULD\u0027"
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7,
+              "enumeration": {
+                "module": "EXIGENCES",
+                "nomTechnique": "user_story_statut"
+              },
+              "valeurDefaut": "\u0027BROUILLON\u0027"
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "numero"
+        }
+      ]
+    },
+    {
       "code": "MODELISATION",
       "nom": "Modelisation",
       "schemaBd": "modelisation",
       "namespace": "Modelisation",
-      "ordre": 3,
+      "ordre": 6,
       "enumerations": [
         {
           "nom": "association_nature",
@@ -4533,7 +6526,7 @@
       "nom": "Organisation",
       "schemaBd": "org",
       "namespace": "Organisation",
-      "ordre": 4,
+      "ordre": 7,
       "enumerations": [
         {
           "nom": "absence_type",
@@ -5376,7 +7369,7 @@
       "nom": "Planification",
       "schemaBd": "planif",
       "namespace": "Planification",
-      "ordre": 5,
+      "ordre": 8,
       "enumerations": [
         {
           "nom": "dependance_tache_type_lien",
@@ -7280,7 +9273,7 @@
       "nom": "Projets",
       "schemaBd": "projet",
       "namespace": "Projets",
-      "ordre": 6,
+      "ordre": 9,
       "enumerations": [
         {
           "nom": "affectation_projet_niveau_cible",
@@ -8810,7 +10803,7 @@
       "nom": "Temps",
       "schemaBd": "temps",
       "namespace": "Temps",
-      "ordre": 7,
+      "ordre": 10,
       "enumerations": [
         {
           "nom": "alerte_charge_type_element",
@@ -9629,6 +11622,65 @@
       "attributs": []
     },
     {
+      "nom": "fk_action_ecran_ecran",
+      "nomTechnique": "fk_action_ecran_ecran",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "CONCEPTION",
+            "nomTechnique": "ecran"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "CONCEPTION",
+            "nomTechnique": "action_ecran"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_action_ecran_ecran_cible",
+      "nomTechnique": "fk_action_ecran_ecran_cible",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "CONCEPTION",
+            "nomTechnique": "ecran"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "ecran_cible"
+        },
+        {
+          "entite": {
+            "module": "CONCEPTION",
+            "nomTechnique": "action_ecran"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_affectation_projet_affecte_par",
       "nomTechnique": "fk_affectation_projet_affecte_par",
       "nature": "Association",
@@ -10033,6 +12085,64 @@
           "entite": {
             "module": "PLANIF",
             "nomTechnique": "baseline"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_champ_ecran_attribut",
+      "nomTechnique": "fk_champ_ecran_attribut",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "MODELISATION",
+            "nomTechnique": "attribut"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "CONCEPTION",
+            "nomTechnique": "champ_ecran"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_champ_ecran_ecran",
+      "nomTechnique": "fk_champ_ecran_ecran",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "CONCEPTION",
+            "nomTechnique": "ecran"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "CONCEPTION",
+            "nomTechnique": "champ_ecran"
           },
           "cardMin": 1,
           "cardMax": "Un",
@@ -10488,6 +12598,35 @@
       "attributs": []
     },
     {
+      "nom": "fk_critere_acceptation_user_story",
+      "nomTechnique": "fk_critere_acceptation_user_story",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "user_story"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "critere_acceptation"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_delegation_delegant",
       "nomTechnique": "fk_delegation_delegant",
       "nature": "Association",
@@ -10568,6 +12707,124 @@
           "entite": {
             "module": "ORG",
             "nomTechnique": "delegation"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_demande_changement_decideur",
+      "nomTechnique": "fk_demande_changement_decideur",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "decideur"
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "demande_changement"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_demande_changement_demandeur",
+      "nomTechnique": "fk_demande_changement_demandeur",
+      "nature": "Association",
+      "regleSuppression": "Restrict",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "demandeur"
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "demande_changement"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_demande_changement_exigence",
+      "nomTechnique": "fk_demande_changement_exigence",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "exigence"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "demande_changement"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_demande_changement_projet",
+      "nomTechnique": "fk_demande_changement_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "demande_changement"
           },
           "cardMin": 1,
           "cardMax": "Un",
@@ -10715,6 +12972,64 @@
           "entite": {
             "module": "MODELISATION",
             "nomTechnique": "diagramme"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_ecran_entite",
+      "nomTechnique": "fk_ecran_entite",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "MODELISATION",
+            "nomTechnique": "entite"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "CONCEPTION",
+            "nomTechnique": "ecran"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_ecran_projet",
+      "nomTechnique": "fk_ecran_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "CONCEPTION",
+            "nomTechnique": "ecran"
           },
           "cardMin": 1,
           "cardMax": "Un",
@@ -11201,6 +13516,123 @@
       "attributs": []
     },
     {
+      "nom": "fk_exigence_idee",
+      "nomTechnique": "fk_exigence_idee",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "idee"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "exigence"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_exigence_post_it",
+      "nomTechnique": "fk_exigence_post_it",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "post_it"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "exigence"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_exigence_projet",
+      "nomTechnique": "fk_exigence_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "exigence"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_exigence_valide_par",
+      "nomTechnique": "fk_exigence_valide_par",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "valide_par"
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "exigence"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_feuille_temps_agent",
       "nomTechnique": "fk_feuille_temps_agent",
       "nature": "Association",
@@ -11252,6 +13684,65 @@
             "nomTechnique": "feuille_temps"
           },
           "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_idee_auteur",
+      "nomTechnique": "fk_idee_auteur",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "auteur"
+        },
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "idee"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_idee_projet",
+      "nomTechnique": "fk_idee_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "idee"
+          },
+          "cardMin": 1,
           "cardMax": "Un",
           "estNavigable": true,
           "ordre": 2
@@ -11399,6 +13890,151 @@
             "nomTechnique": "lien_ticket"
           },
           "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_lien_tracabilite_ecran",
+      "nomTechnique": "fk_lien_tracabilite_ecran",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "CONCEPTION",
+            "nomTechnique": "ecran"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "lien_tracabilite"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_lien_tracabilite_entite",
+      "nomTechnique": "fk_lien_tracabilite_entite",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "MODELISATION",
+            "nomTechnique": "entite"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "lien_tracabilite"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_lien_tracabilite_exigence",
+      "nomTechnique": "fk_lien_tracabilite_exigence",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "exigence"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "lien_tracabilite"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_lien_tracabilite_regle_gestion",
+      "nomTechnique": "fk_lien_tracabilite_regle_gestion",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "regle_gestion"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "lien_tracabilite"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_lien_tracabilite_ticket",
+      "nomTechnique": "fk_lien_tracabilite_ticket",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "ticket"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "lien_tracabilite"
+          },
+          "cardMin": 0,
           "cardMax": "Un",
           "estNavigable": true,
           "ordre": 2
@@ -11817,6 +14453,66 @@
       "attributs": []
     },
     {
+      "nom": "fk_post_it_auteur",
+      "nomTechnique": "fk_post_it_auteur",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "auteur"
+        },
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "post_it"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_post_it_session",
+      "nomTechnique": "fk_post_it_session",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "session_atelier"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "session"
+        },
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "post_it"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_preference_notification_agent",
       "nomTechnique": "fk_preference_notification_agent",
       "nature": "Composition",
@@ -12054,6 +14750,35 @@
       "attributs": []
     },
     {
+      "nom": "fk_regle_gestion_projet",
+      "nomTechnique": "fk_regle_gestion_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "regle_gestion"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_saisie_temps_agent",
       "nomTechnique": "fk_saisie_temps_agent",
       "nature": "Association",
@@ -12222,6 +14947,65 @@
             "nomTechnique": "saisie_temps"
           },
           "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_session_atelier_animateur",
+      "nomTechnique": "fk_session_atelier_animateur",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "animateur"
+        },
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "session_atelier"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_session_atelier_projet",
+      "nomTechnique": "fk_session_atelier_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "session_atelier"
+          },
+          "cardMin": 1,
           "cardMax": "Un",
           "estNavigable": true,
           "ordre": 2
@@ -12489,6 +15273,35 @@
             "nomTechnique": "template_generation"
           },
           "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_terme_glossaire_projet",
+      "nomTechnique": "fk_terme_glossaire_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "terme_glossaire"
+          },
+          "cardMin": 1,
           "cardMax": "Un",
           "estNavigable": true,
           "ordre": 2
@@ -12792,6 +15605,93 @@
       "attributs": []
     },
     {
+      "nom": "fk_user_story_exigence",
+      "nomTechnique": "fk_user_story_exigence",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "exigence"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "user_story"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_user_story_projet",
+      "nomTechnique": "fk_user_story_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "user_story"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_user_story_ticket",
+      "nomTechnique": "fk_user_story_ticket",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "ticket"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "user_story"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_valeur_enumeration_enumeration",
       "nomTechnique": "fk_valeur_enumeration_enumeration",
       "nature": "Composition",
@@ -12872,6 +15772,93 @@
             "nomTechnique": "validation_phase"
           },
           "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_vote_agent",
+      "nomTechnique": "fk_vote_agent",
+      "nature": "Association",
+      "regleSuppression": "Restrict",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "vote"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_vote_idee",
+      "nomTechnique": "fk_vote_idee",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "idee"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "vote"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_vote_post_it",
+      "nomTechnique": "fk_vote_post_it",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "post_it"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "CADRAGE",
+            "nomTechnique": "vote"
+          },
+          "cardMin": 0,
           "cardMax": "Un",
           "estNavigable": true,
           "ordre": 2

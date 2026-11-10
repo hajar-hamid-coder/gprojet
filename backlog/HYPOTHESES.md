@@ -1761,3 +1761,31 @@
 **Hypothèse retenue par défaut** : Approbation/refus PROD sur la page Historique ; Sonder, Déployer, Rollback sur la page Environnements ; cartes DORA sans graphique Chart.js ; dialogue de saisie sans FluentValidation partagé
 **Impact si l'hypothèse est fausse** : CSS et pages vérifiés par bUnit seulement, revue visuelle requise
 **Réponse utilisateur** : _en attente_
+
+### H-252 · P14-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 09:42
+**Question** : Quels schémas et quelles tables pour cadrage, exigences et écrans ?
+**Hypothèse retenue par défaut** : 14 tables dans 3 schémas : cadrage (idee, session_atelier, post_it, vote), exigences au pluriel (exigence, user_story, critere_acceptation, regle_gestion, terme_glossaire, demande_changement, lien_tracabilite), conception (ecran, champ_ecran, action_ecran) ; 81 tables au total ; analyse est un mot réservé PostgreSQL et un schéma exigence ferait collision avec l'entité (CS0118)
+**Impact si l'hypothèse est fausse** : Renommer un schéma impose une nouvelle migration et une régénération
+**Réponse utilisateur** : _en attente_
+
+### H-253 · P14-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 09:42
+**Question** : Comment modéliser la traçabilité ?
+**Hypothèse retenue par défaut** : Une seule table typée exigences.lien_tracabilite : exigence_id et une cible parmi écran, ticket, entité du modèle, règle de gestion (clés étrangères réelles, num_nonnulls = 1, index unique partiel par cible) ; cas d'utilisation, test et merge request hors périmètre
+**Impact si l'hypothèse est fausse** : Colonnes ou tables à ajouter en P15 (recette) ou pour les MR
+**Réponse utilisateur** : _en attente_
+
+### H-254 · P14-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 09:42
+**Question** : Périmètre, numérotation et rattachement des idées ?
+**Hypothèse retenue par défaut** : projet_id sur les racines seulement (les enfants passent par leur parent) ; idée rattachée à un projet existant (NOT NULL) ; numéro (projet_id, numero) jamais réutilisé, comme ticket ; un vote par agent et par cible
+**Impact si l'hypothèse est fausse** : Dénormaliser projet_id pour le reporting ; idées avant création du projet impossibles
+**Réponse utilisateur** : _en attente_
+
+### H-255 · P14-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 09:42
+**Question** : Conversions et cohérence inter-projets ?
+**Hypothèse retenue par défaut** : Idée ou post-it vers exigence en SET NULL ; user story vers ticket par user_story.ticket_id ; post_it.contenu renommé libelle ; la cohérence de projet entre cibles est laissée aux services des tâches suivantes
+**Impact si l'hypothèse est fausse** : Risque de liens inter-projets tant que les services ne les contrôlent pas
+**Réponse utilisateur** : _en attente_

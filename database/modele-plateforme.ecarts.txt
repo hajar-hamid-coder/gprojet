@@ -1,5 +1,26 @@
 [extension] ltree @public : seulement dans 01-schema.sql ()
 [relation] commun.historique_id_seq : seulement dans 01-schema.sql (S | p)
+[colonne] cadrage.idee.effort :
+    01-schema.sql         : smallint | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NULL | <sans defaut> |  |  | 
+[colonne] cadrage.idee.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'PROPOSEE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'PROPOSEE'::character varying |  |  | 
+[colonne] cadrage.idee.valeur :
+    01-schema.sql         : smallint | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NULL | <sans defaut> |  |  | 
+[colonne] cadrage.session_atelier.duree_minuteur_min :
+    01-schema.sql         : smallint | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NULL | <sans defaut> |  |  | 
+[colonne] cadrage.session_atelier.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'PLANIFIEE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'PLANIFIEE'::character varying |  |  | 
+[colonne] cadrage.session_atelier.type_atelier :
+    01-schema.sql         : character varying(20) | NOT NULL | 'LIBRE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'LIBRE'::character varying |  |  | 
+[colonne] cadrage.vote.poids :
+    01-schema.sql         : smallint | NOT NULL | 1 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 1 |  |  | 
 [colonne] commun.historique.action :
     01-schema.sql         : character varying(15) | NOT NULL | <sans defaut> |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
@@ -24,12 +45,51 @@
 [colonne] commun.piece_jointe.taille_octets :
     01-schema.sql         : bigint | NOT NULL | <sans defaut> |  |  | 
     modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] conception.action_ecran.ordre :
+    01-schema.sql         : smallint | NOT NULL | 0 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 0 |  |  | 
+[colonne] conception.action_ecran.type_action :
+    01-schema.sql         : character varying(15) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] conception.champ_ecran.ordre :
+    01-schema.sql         : smallint | NOT NULL | 0 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 0 |  |  | 
+[colonne] conception.champ_ecran.type_champ :
+    01-schema.sql         : character varying(15) | NOT NULL | 'TEXTE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'TEXTE'::character varying |  |  | 
+[colonne] conception.ecran.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+[colonne] conception.ecran.type_ecran :
+    01-schema.sql         : character varying(20) | NOT NULL | 'FORMULAIRE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'FORMULAIRE'::character varying |  |  | 
 [colonne] deploiement.environnement.type_environnement :
     01-schema.sql         : character varying(10) | NOT NULL | <sans defaut> |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
 [colonne] deploiement.execution_deploiement.statut :
     01-schema.sql         : character varying(20) | NOT NULL | 'PLANIFIE'::character varying |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | 'PLANIFIE'::character varying |  |  | 
+[colonne] exigences.critere_acceptation.ordre :
+    01-schema.sql         : smallint | NOT NULL | 0 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 0 |  |  | 
+[colonne] exigences.demande_changement.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'SOUMISE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'SOUMISE'::character varying |  |  | 
+[colonne] exigences.exigence.priorite :
+    01-schema.sql         : character varying(10) | NOT NULL | 'SHOULD'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'SHOULD'::character varying |  |  | 
+[colonne] exigences.exigence.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+[colonne] exigences.exigence.type_exigence :
+    01-schema.sql         : character varying(20) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] exigences.user_story.priorite :
+    01-schema.sql         : character varying(10) | NOT NULL | 'SHOULD'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'SHOULD'::character varying |  |  | 
+[colonne] exigences.user_story.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'BROUILLON'::character varying |  |  | 
 [colonne] modelisation.association.nature :
     01-schema.sql         : character varying(15) | NOT NULL | 'ASSOCIATION'::character varying |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | 'ASSOCIATION'::character varying |  |  | 
@@ -268,6 +328,36 @@
 [colonne] temps.saisie_temps.source :
     01-schema.sql         : character varying(10) | NOT NULL | 'MANUEL'::character varying |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | 'MANUEL'::character varying |  |  | 
+[contrainte] cadrage.idee ck_idee_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['PROPOSEE'::character varying, 'RETENUE'::character varying, 'ECARTEE'::character varying, 'CONVERTIE'::character varying])::text[]))) | f | f)
+[contrainte] cadrage.idee fk_idee_auteur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (auteur_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] cadrage.idee fk_idee_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] cadrage.idee idee_auteur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (auteur_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] cadrage.idee idee_effort_check : seulement dans 01-schema.sql (c | CHECK (((effort >= 1) AND (effort <= 5))) | f | f)
+[contrainte] cadrage.idee idee_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] cadrage.idee idee_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['PROPOSEE'::character varying, 'RETENUE'::character varying, 'ECARTEE'::character varying, 'CONVERTIE'::character varying])::text[]))) | f | f)
+[contrainte] cadrage.idee idee_valeur_check : seulement dans 01-schema.sql (c | CHECK (((valeur >= 1) AND (valeur <= 5))) | f | f)
+[contrainte] cadrage.post_it fk_post_it_auteur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (auteur_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] cadrage.post_it fk_post_it_session_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (session_id) REFERENCES cadrage.session_atelier(id) ON DELETE CASCADE | f | f)
+[contrainte] cadrage.post_it post_it_auteur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (auteur_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] cadrage.post_it post_it_session_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (session_id) REFERENCES cadrage.session_atelier(id) ON DELETE CASCADE | f | f)
+[contrainte] cadrage.session_atelier ck_session_atelier_dates : seulement dans 01-schema.sql (c | CHECK (((fin_le IS NULL) OR (debut_le IS NULL) OR (fin_le >= debut_le))) | f | f)
+[contrainte] cadrage.session_atelier ck_session_atelier_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['PLANIFIEE'::character varying, 'EN_COURS'::character varying, 'TERMINEE'::character varying])::text[]))) | f | f)
+[contrainte] cadrage.session_atelier ck_session_atelier_type_atelier : seulement dans modele-plateforme.sql (c | CHECK (((type_atelier)::text = ANY ((ARRAY['LIBRE'::character varying, 'SWOT'::character varying, 'CINQ_POURQUOI'::character varying, 'PERSONA'::character varying, 'EMPATHY_MAP'::character varying, 'LEAN_CANVAS'::character varying, 'MOSCOW'::character varying, 'PARTIES_PRENANTES'::character varying])::text[]))) | f | f)
+[contrainte] cadrage.session_atelier fk_session_atelier_animateur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (animateur_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] cadrage.session_atelier fk_session_atelier_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] cadrage.session_atelier session_atelier_animateur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (animateur_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] cadrage.session_atelier session_atelier_duree_minuteur_min_check : seulement dans 01-schema.sql (c | CHECK ((duree_minuteur_min > 0)) | f | f)
+[contrainte] cadrage.session_atelier session_atelier_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] cadrage.session_atelier session_atelier_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['PLANIFIEE'::character varying, 'EN_COURS'::character varying, 'TERMINEE'::character varying])::text[]))) | f | f)
+[contrainte] cadrage.session_atelier session_atelier_type_atelier_check : seulement dans 01-schema.sql (c | CHECK (((type_atelier)::text = ANY ((ARRAY['LIBRE'::character varying, 'SWOT'::character varying, 'CINQ_POURQUOI'::character varying, 'PERSONA'::character varying, 'EMPATHY_MAP'::character varying, 'LEAN_CANVAS'::character varying, 'MOSCOW'::character varying, 'PARTIES_PRENANTES'::character varying])::text[]))) | f | f)
+[contrainte] cadrage.vote ck_vote_cible : seulement dans 01-schema.sql (c | CHECK ((num_nonnulls(post_it_id, idee_id) = 1)) | f | f)
+[contrainte] cadrage.vote fk_vote_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] cadrage.vote fk_vote_idee_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (idee_id) REFERENCES cadrage.idee(id) ON DELETE CASCADE | f | f)
+[contrainte] cadrage.vote fk_vote_post_it_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (post_it_id) REFERENCES cadrage.post_it(id) ON DELETE CASCADE | f | f)
+[contrainte] cadrage.vote vote_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] cadrage.vote vote_idee_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (idee_id) REFERENCES cadrage.idee(id) ON DELETE CASCADE | f | f)
+[contrainte] cadrage.vote vote_poids_check : seulement dans 01-schema.sql (c | CHECK (((poids >= 1) AND (poids <= 10))) | f | f)
+[contrainte] cadrage.vote vote_post_it_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (post_it_id) REFERENCES cadrage.post_it(id) ON DELETE CASCADE | f | f)
 [contrainte] commun.abonnement abonnement_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
 [contrainte] commun.abonnement fk_abonnement_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
 [contrainte] commun.commentaire commentaire_auteur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (auteur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
@@ -285,6 +375,26 @@
 [contrainte] commun.piece_jointe piece_jointe_televerse_par_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (televerse_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
 [contrainte] commun.preference_notification fk_preference_notification_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
 [contrainte] commun.preference_notification preference_notification_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] conception.action_ecran action_ecran_ecran_cible_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ecran_cible_id) REFERENCES conception.ecran(id) ON DELETE SET NULL | f | f)
+[contrainte] conception.action_ecran action_ecran_ecran_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ecran_id) REFERENCES conception.ecran(id) ON DELETE CASCADE | f | f)
+[contrainte] conception.action_ecran action_ecran_type_action_check : seulement dans 01-schema.sql (c | CHECK (((type_action)::text = ANY ((ARRAY['CREER'::character varying, 'MODIFIER'::character varying, 'SUPPRIMER'::character varying, 'VALIDER'::character varying, 'EXPORTER'::character varying, 'NAVIGUER'::character varying, 'AUTRE'::character varying])::text[]))) | f | f)
+[contrainte] conception.action_ecran ck_action_ecran_type_action : seulement dans modele-plateforme.sql (c | CHECK (((type_action)::text = ANY ((ARRAY['CREER'::character varying, 'MODIFIER'::character varying, 'SUPPRIMER'::character varying, 'VALIDER'::character varying, 'EXPORTER'::character varying, 'NAVIGUER'::character varying, 'AUTRE'::character varying])::text[]))) | f | f)
+[contrainte] conception.action_ecran fk_action_ecran_ecran_cible_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (ecran_cible_id) REFERENCES conception.ecran(id) ON DELETE SET NULL | f | f)
+[contrainte] conception.action_ecran fk_action_ecran_ecran_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (ecran_id) REFERENCES conception.ecran(id) ON DELETE CASCADE | f | f)
+[contrainte] conception.champ_ecran champ_ecran_attribut_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (attribut_id) REFERENCES modelisation.attribut(id) ON DELETE SET NULL | f | f)
+[contrainte] conception.champ_ecran champ_ecran_ecran_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ecran_id) REFERENCES conception.ecran(id) ON DELETE CASCADE | f | f)
+[contrainte] conception.champ_ecran champ_ecran_type_champ_check : seulement dans 01-schema.sql (c | CHECK (((type_champ)::text = ANY ((ARRAY['TEXTE'::character varying, 'ZONE_TEXTE'::character varying, 'NOMBRE'::character varying, 'DATE'::character varying, 'LISTE'::character varying, 'CASE_A_COCHER'::character varying, 'FICHIER'::character varying])::text[]))) | f | f)
+[contrainte] conception.champ_ecran ck_champ_ecran_type_champ : seulement dans modele-plateforme.sql (c | CHECK (((type_champ)::text = ANY ((ARRAY['TEXTE'::character varying, 'ZONE_TEXTE'::character varying, 'NOMBRE'::character varying, 'DATE'::character varying, 'LISTE'::character varying, 'CASE_A_COCHER'::character varying, 'FICHIER'::character varying])::text[]))) | f | f)
+[contrainte] conception.champ_ecran fk_champ_ecran_attribut_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (attribut_id) REFERENCES modelisation.attribut(id) ON DELETE SET NULL | f | f)
+[contrainte] conception.champ_ecran fk_champ_ecran_ecran_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (ecran_id) REFERENCES conception.ecran(id) ON DELETE CASCADE | f | f)
+[contrainte] conception.ecran ck_ecran_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'A_VALIDER'::character varying, 'VALIDE'::character varying])::text[]))) | f | f)
+[contrainte] conception.ecran ck_ecran_type_ecran : seulement dans modele-plateforme.sql (c | CHECK (((type_ecran)::text = ANY ((ARRAY['LISTE'::character varying, 'DETAIL'::character varying, 'FORMULAIRE'::character varying, 'TABLEAU_DE_BORD'::character varying, 'AUTRE'::character varying])::text[]))) | f | f)
+[contrainte] conception.ecran ecran_entite_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE SET NULL | f | f)
+[contrainte] conception.ecran ecran_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] conception.ecran ecran_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'A_VALIDER'::character varying, 'VALIDE'::character varying])::text[]))) | f | f)
+[contrainte] conception.ecran ecran_type_ecran_check : seulement dans 01-schema.sql (c | CHECK (((type_ecran)::text = ANY ((ARRAY['LISTE'::character varying, 'DETAIL'::character varying, 'FORMULAIRE'::character varying, 'TABLEAU_DE_BORD'::character varying, 'AUTRE'::character varying])::text[]))) | f | f)
+[contrainte] conception.ecran fk_ecran_entite_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE SET NULL | f | f)
+[contrainte] conception.ecran fk_ecran_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
 [contrainte] deploiement.environnement ck_environnement_type_environnement : seulement dans modele-plateforme.sql (c | CHECK (((type_environnement)::text = ANY ((ARRAY['DEV'::character varying, 'RECETTE'::character varying, 'PREPROD'::character varying, 'PROD'::character varying])::text[]))) | f | f)
 [contrainte] deploiement.environnement environnement_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
 [contrainte] deploiement.environnement environnement_responsable_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (responsable_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
@@ -300,6 +410,59 @@
 [contrainte] deploiement.execution_deploiement fk_execution_deploiement_approuve_par_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (approuve_par_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
 [contrainte] deploiement.execution_deploiement fk_execution_deploiement_deploye_par_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (deploye_par_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
 [contrainte] deploiement.execution_deploiement fk_execution_deploiement_environnement_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (environnement_id) REFERENCES deploiement.environnement(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.critere_acceptation critere_acceptation_user_story_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (user_story_id) REFERENCES exigences.user_story(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.critere_acceptation fk_critere_acceptation_user_story_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (user_story_id) REFERENCES exigences.user_story(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.demande_changement ck_demande_changement_motif : seulement dans 01-schema.sql (c | CHECK ((((statut)::text <> 'REJETEE'::text) OR (motif_decision IS NOT NULL))) | f | f)
+[contrainte] exigences.demande_changement ck_demande_changement_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['SOUMISE'::character varying, 'EN_ANALYSE'::character varying, 'ACCEPTEE'::character varying, 'REJETEE'::character varying, 'REALISEE'::character varying])::text[]))) | f | f)
+[contrainte] exigences.demande_changement demande_changement_decideur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (decideur_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.demande_changement demande_changement_demandeur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (demandeur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] exigences.demande_changement demande_changement_exigence_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (exigence_id) REFERENCES exigences.exigence(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.demande_changement demande_changement_impact_charge_jh_check : seulement dans 01-schema.sql (c | CHECK ((impact_charge_jh >= (0)::numeric)) | f | f)
+[contrainte] exigences.demande_changement demande_changement_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.demande_changement demande_changement_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['SOUMISE'::character varying, 'EN_ANALYSE'::character varying, 'ACCEPTEE'::character varying, 'REJETEE'::character varying, 'REALISEE'::character varying])::text[]))) | f | f)
+[contrainte] exigences.demande_changement fk_demande_changement_decideur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (decideur_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.demande_changement fk_demande_changement_demandeur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (demandeur_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] exigences.demande_changement fk_demande_changement_exigence_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (exigence_id) REFERENCES exigences.exigence(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.demande_changement fk_demande_changement_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.exigence ck_exigence_priorite : seulement dans modele-plateforme.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['MUST'::character varying, 'SHOULD'::character varying, 'COULD'::character varying, 'WONT'::character varying])::text[]))) | f | f)
+[contrainte] exigences.exigence ck_exigence_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'A_VALIDER'::character varying, 'VALIDEE'::character varying, 'REJETEE'::character varying, 'OBSOLETE'::character varying])::text[]))) | f | f)
+[contrainte] exigences.exigence ck_exigence_type_exigence : seulement dans modele-plateforme.sql (c | CHECK (((type_exigence)::text = ANY ((ARRAY['FONCTIONNELLE'::character varying, 'NON_FONCTIONNELLE'::character varying])::text[]))) | f | f)
+[contrainte] exigences.exigence exigence_idee_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (idee_id) REFERENCES cadrage.idee(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.exigence exigence_post_it_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (post_it_id) REFERENCES cadrage.post_it(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.exigence exigence_priorite_check : seulement dans 01-schema.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['MUST'::character varying, 'SHOULD'::character varying, 'COULD'::character varying, 'WONT'::character varying])::text[]))) | f | f)
+[contrainte] exigences.exigence exigence_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.exigence exigence_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'A_VALIDER'::character varying, 'VALIDEE'::character varying, 'REJETEE'::character varying, 'OBSOLETE'::character varying])::text[]))) | f | f)
+[contrainte] exigences.exigence exigence_type_exigence_check : seulement dans 01-schema.sql (c | CHECK (((type_exigence)::text = ANY ((ARRAY['FONCTIONNELLE'::character varying, 'NON_FONCTIONNELLE'::character varying])::text[]))) | f | f)
+[contrainte] exigences.exigence exigence_valide_par_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (valide_par_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.exigence fk_exigence_idee_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (idee_id) REFERENCES cadrage.idee(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.exigence fk_exigence_post_it_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (post_it_id) REFERENCES cadrage.post_it(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.exigence fk_exigence_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.exigence fk_exigence_valide_par_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (valide_par_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.lien_tracabilite ck_lien_tracabilite_cible : seulement dans 01-schema.sql (c | CHECK ((num_nonnulls(ecran_id, ticket_id, entite_id, regle_gestion_id) = 1)) | f | f)
+[contrainte] exigences.lien_tracabilite fk_lien_tracabilite_ecran_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (ecran_id) REFERENCES conception.ecran(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.lien_tracabilite fk_lien_tracabilite_entite_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.lien_tracabilite fk_lien_tracabilite_exigence_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (exigence_id) REFERENCES exigences.exigence(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.lien_tracabilite fk_lien_tracabilite_regle_gestion_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (regle_gestion_id) REFERENCES exigences.regle_gestion(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.lien_tracabilite fk_lien_tracabilite_ticket_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.lien_tracabilite lien_tracabilite_ecran_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ecran_id) REFERENCES conception.ecran(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.lien_tracabilite lien_tracabilite_entite_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_id) REFERENCES modelisation.entite(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.lien_tracabilite lien_tracabilite_exigence_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (exigence_id) REFERENCES exigences.exigence(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.lien_tracabilite lien_tracabilite_regle_gestion_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (regle_gestion_id) REFERENCES exigences.regle_gestion(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.lien_tracabilite lien_tracabilite_ticket_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.regle_gestion fk_regle_gestion_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.regle_gestion regle_gestion_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.terme_glossaire fk_terme_glossaire_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.terme_glossaire terme_glossaire_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.user_story ck_user_story_priorite : seulement dans modele-plateforme.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['MUST'::character varying, 'SHOULD'::character varying, 'COULD'::character varying, 'WONT'::character varying])::text[]))) | f | f)
+[contrainte] exigences.user_story ck_user_story_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'PRETE'::character varying, 'REALISEE'::character varying, 'ABANDONNEE'::character varying])::text[]))) | f | f)
+[contrainte] exigences.user_story fk_user_story_exigence_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (exigence_id) REFERENCES exigences.exigence(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.user_story fk_user_story_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.user_story fk_user_story_ticket_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.user_story user_story_exigence_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (exigence_id) REFERENCES exigences.exigence(id) ON DELETE SET NULL | f | f)
+[contrainte] exigences.user_story user_story_priorite_check : seulement dans 01-schema.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['MUST'::character varying, 'SHOULD'::character varying, 'COULD'::character varying, 'WONT'::character varying])::text[]))) | f | f)
+[contrainte] exigences.user_story user_story_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] exigences.user_story user_story_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'PRETE'::character varying, 'REALISEE'::character varying, 'ABANDONNEE'::character varying])::text[]))) | f | f)
+[contrainte] exigences.user_story user_story_ticket_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE SET NULL | f | f)
 [contrainte] modelisation.association association_modele_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine(id) ON DELETE CASCADE | f | f)
 [contrainte] modelisation.association association_nature_check : seulement dans 01-schema.sql (c | CHECK (((nature)::text = ANY ((ARRAY['ASSOCIATION'::character varying, 'COMPOSITION'::character varying, 'AGREGATION'::character varying, 'POLYMORPHE'::character varying])::text[]))) | f | f)
 [contrainte] modelisation.association association_regle_suppression_check : seulement dans 01-schema.sql (c | CHECK (((regle_suppression)::text = ANY ((ARRAY['CASCADE'::character varying, 'RESTRICT'::character varying, 'SET_NULL'::character varying])::text[]))) | f | f)
@@ -685,6 +848,16 @@
 [contrainte] temps.saisie_temps saisie_temps_source_check : seulement dans 01-schema.sql (c | CHECK (((source)::text = ANY ((ARRAY['MANUEL'::character varying, 'CHRONO'::character varying, 'GITLAB'::character varying])::text[]))) | f | f)
 [contrainte] temps.saisie_temps saisie_temps_tache_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (tache_id) REFERENCES planif.tache(id) ON DELETE RESTRICT | f | f)
 [contrainte] temps.saisie_temps saisie_temps_ticket_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE RESTRICT | f | f)
+[index] cadrage.ix_idee_auteur : seulement dans 01-schema.sql (CREATE INDEX ix_idee_auteur ON cadrage.idee USING btree (auteur_id))
+[index] cadrage.ix_post_it_auteur : seulement dans 01-schema.sql (CREATE INDEX ix_post_it_auteur ON cadrage.post_it USING btree (auteur_id))
+[index] cadrage.ix_post_it_session : seulement dans 01-schema.sql (CREATE INDEX ix_post_it_session ON cadrage.post_it USING btree (session_id))
+[index] cadrage.ix_session_atelier_animateur : seulement dans 01-schema.sql (CREATE INDEX ix_session_atelier_animateur ON cadrage.session_atelier USING btree (animateur_id))
+[index] cadrage.ix_session_atelier_projet : seulement dans 01-schema.sql (CREATE INDEX ix_session_atelier_projet ON cadrage.session_atelier USING btree (projet_id))
+[index] cadrage.ix_vote_idee : seulement dans 01-schema.sql (CREATE INDEX ix_vote_idee ON cadrage.vote USING btree (idee_id))
+[index] cadrage.ix_vote_post_it : seulement dans 01-schema.sql (CREATE INDEX ix_vote_post_it ON cadrage.vote USING btree (post_it_id))
+[index] cadrage.ux_idee_numero : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_idee_numero ON cadrage.idee USING btree (projet_id, numero))
+[index] cadrage.ux_vote_idee : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_vote_idee ON cadrage.vote USING btree (agent_id, idee_id) WHERE (NOT est_supprime))
+[index] cadrage.ux_vote_post_it : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_vote_post_it ON cadrage.vote USING btree (agent_id, post_it_id) WHERE (NOT est_supprime))
 [index] commun.ix_abonnement_cible : seulement dans 01-schema.sql (CREATE INDEX ix_abonnement_cible ON commun.abonnement USING btree (type_cible, cible_id) WHERE (NOT est_supprime))
 [index] commun.ix_commentaire_auteur : seulement dans 01-schema.sql (CREATE INDEX ix_commentaire_auteur ON commun.commentaire USING btree (auteur_id))
 [index] commun.ix_commentaire_cible : seulement dans 01-schema.sql (CREATE INDEX ix_commentaire_cible ON commun.commentaire USING btree (type_cible, cible_id, cree_le))
@@ -696,11 +869,39 @@
 [index] commun.ix_piece_jointe_cible : seulement dans 01-schema.sql (CREATE INDEX ix_piece_jointe_cible ON commun.piece_jointe USING btree (type_cible, cible_id))
 [index] commun.ux_abonnement : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_abonnement ON commun.abonnement USING btree (agent_id, type_cible, cible_id) WHERE (NOT est_supprime))
 [index] commun.ux_preference_notification : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_preference_notification ON commun.preference_notification USING btree (agent_id, type) WHERE (NOT est_supprime))
+[index] conception.ix_action_ecran_cible : seulement dans 01-schema.sql (CREATE INDEX ix_action_ecran_cible ON conception.action_ecran USING btree (ecran_cible_id))
+[index] conception.ix_action_ecran_ecran : seulement dans 01-schema.sql (CREATE INDEX ix_action_ecran_ecran ON conception.action_ecran USING btree (ecran_id, ordre))
+[index] conception.ix_champ_ecran_attribut : seulement dans 01-schema.sql (CREATE INDEX ix_champ_ecran_attribut ON conception.champ_ecran USING btree (attribut_id))
+[index] conception.ix_ecran_entite : seulement dans 01-schema.sql (CREATE INDEX ix_ecran_entite ON conception.ecran USING btree (entite_id))
+[index] conception.ux_champ_ecran_nom : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_champ_ecran_nom ON conception.champ_ecran USING btree (ecran_id, nom_technique) WHERE (NOT est_supprime))
+[index] conception.ux_ecran_numero : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_ecran_numero ON conception.ecran USING btree (projet_id, numero))
 [index] deploiement.ix_environnement_responsable : seulement dans 01-schema.sql (CREATE INDEX ix_environnement_responsable ON deploiement.environnement USING btree (responsable_id))
 [index] deploiement.ix_execution_deploiement_approuve_par : seulement dans 01-schema.sql (CREATE INDEX ix_execution_deploiement_approuve_par ON deploiement.execution_deploiement USING btree (approuve_par_id))
 [index] deploiement.ix_execution_deploiement_deploye_par : seulement dans 01-schema.sql (CREATE INDEX ix_execution_deploiement_deploye_par ON deploiement.execution_deploiement USING btree (deploye_par_id))
 [index] deploiement.ix_execution_deploiement_environnement : seulement dans 01-schema.sql (CREATE INDEX ix_execution_deploiement_environnement ON deploiement.execution_deploiement USING btree (environnement_id, debut_le DESC))
 [index] deploiement.ux_environnement_type : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_environnement_type ON deploiement.environnement USING btree (projet_id, type_environnement) WHERE (NOT est_supprime))
+[index] exigences.ix_critere_acceptation_user_story : seulement dans 01-schema.sql (CREATE INDEX ix_critere_acceptation_user_story ON exigences.critere_acceptation USING btree (user_story_id, ordre))
+[index] exigences.ix_demande_changement_decideur : seulement dans 01-schema.sql (CREATE INDEX ix_demande_changement_decideur ON exigences.demande_changement USING btree (decideur_id))
+[index] exigences.ix_demande_changement_demandeur : seulement dans 01-schema.sql (CREATE INDEX ix_demande_changement_demandeur ON exigences.demande_changement USING btree (demandeur_id))
+[index] exigences.ix_demande_changement_exigence : seulement dans 01-schema.sql (CREATE INDEX ix_demande_changement_exigence ON exigences.demande_changement USING btree (exigence_id))
+[index] exigences.ix_exigence_idee : seulement dans 01-schema.sql (CREATE INDEX ix_exigence_idee ON exigences.exigence USING btree (idee_id))
+[index] exigences.ix_exigence_post_it : seulement dans 01-schema.sql (CREATE INDEX ix_exigence_post_it ON exigences.exigence USING btree (post_it_id))
+[index] exigences.ix_exigence_valide_par : seulement dans 01-schema.sql (CREATE INDEX ix_exigence_valide_par ON exigences.exigence USING btree (valide_par_id))
+[index] exigences.ix_lien_tracabilite_ecran : seulement dans 01-schema.sql (CREATE INDEX ix_lien_tracabilite_ecran ON exigences.lien_tracabilite USING btree (ecran_id))
+[index] exigences.ix_lien_tracabilite_entite : seulement dans 01-schema.sql (CREATE INDEX ix_lien_tracabilite_entite ON exigences.lien_tracabilite USING btree (entite_id))
+[index] exigences.ix_lien_tracabilite_regle : seulement dans 01-schema.sql (CREATE INDEX ix_lien_tracabilite_regle ON exigences.lien_tracabilite USING btree (regle_gestion_id))
+[index] exigences.ix_lien_tracabilite_ticket : seulement dans 01-schema.sql (CREATE INDEX ix_lien_tracabilite_ticket ON exigences.lien_tracabilite USING btree (ticket_id))
+[index] exigences.ix_user_story_exigence : seulement dans 01-schema.sql (CREATE INDEX ix_user_story_exigence ON exigences.user_story USING btree (exigence_id))
+[index] exigences.ix_user_story_ticket : seulement dans 01-schema.sql (CREATE INDEX ix_user_story_ticket ON exigences.user_story USING btree (ticket_id))
+[index] exigences.ux_demande_changement_numero : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_demande_changement_numero ON exigences.demande_changement USING btree (projet_id, numero))
+[index] exigences.ux_exigence_numero : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_exigence_numero ON exigences.exigence USING btree (projet_id, numero))
+[index] exigences.ux_lien_tracabilite_ecran : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_lien_tracabilite_ecran ON exigences.lien_tracabilite USING btree (exigence_id, ecran_id) WHERE (NOT est_supprime))
+[index] exigences.ux_lien_tracabilite_entite : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_lien_tracabilite_entite ON exigences.lien_tracabilite USING btree (exigence_id, entite_id) WHERE (NOT est_supprime))
+[index] exigences.ux_lien_tracabilite_regle : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_lien_tracabilite_regle ON exigences.lien_tracabilite USING btree (exigence_id, regle_gestion_id) WHERE (NOT est_supprime))
+[index] exigences.ux_lien_tracabilite_ticket : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_lien_tracabilite_ticket ON exigences.lien_tracabilite USING btree (exigence_id, ticket_id) WHERE (NOT est_supprime))
+[index] exigences.ux_regle_gestion_numero : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_regle_gestion_numero ON exigences.regle_gestion USING btree (projet_id, numero))
+[index] exigences.ux_terme_glossaire : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_terme_glossaire ON exigences.terme_glossaire USING btree (projet_id, terme) WHERE (NOT est_supprime))
+[index] exigences.ux_user_story_numero : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_user_story_numero ON exigences.user_story USING btree (projet_id, numero))
 [index] modelisation.ix_association_modele : seulement dans 01-schema.sql (CREATE INDEX ix_association_modele ON modelisation.association USING btree (modele_id))
 [index] modelisation.ix_attribut_enumeration : seulement dans 01-schema.sql (CREATE INDEX ix_attribut_enumeration ON modelisation.attribut USING btree (enumeration_id))
 [index] modelisation.ix_cle_etrangere_col_ref : seulement dans 01-schema.sql (CREATE INDEX ix_cle_etrangere_col_ref ON modelisation.cle_etrangere USING btree (colonne_referencee_id))

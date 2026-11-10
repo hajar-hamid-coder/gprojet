@@ -4,16 +4,101 @@
 --   * Unicité : index uniques, partiels WHERE NOT est_supprime (suppression logique)
 --   * Clés étrangères en fin de script (références circulaires et réflexives)
 --   * Réexécutable : IF NOT EXISTS, une table existante n'est pas modifiée
--- Tables : 67 ; clés étrangères : 122
+-- Tables : 81 ; clés étrangères : 156
 -- =============================================================================
 
+CREATE SCHEMA IF NOT EXISTS cadrage;
 CREATE SCHEMA IF NOT EXISTS commun;
+CREATE SCHEMA IF NOT EXISTS conception;
 CREATE SCHEMA IF NOT EXISTS deploiement;
+CREATE SCHEMA IF NOT EXISTS exigences;
 CREATE SCHEMA IF NOT EXISTS modelisation;
 CREATE SCHEMA IF NOT EXISTS org;
 CREATE SCHEMA IF NOT EXISTS planif;
 CREATE SCHEMA IF NOT EXISTS projet;
 CREATE SCHEMA IF NOT EXISTS temps;
+
+CREATE TABLE IF NOT EXISTS cadrage.idee (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    numero integer NOT NULL,
+    titre varchar(200) NOT NULL,
+    contexte text,
+    problematique text,
+    objectifs text,
+    beneficiaires text,
+    contraintes_reglementaires text,
+    statut varchar(30) NOT NULL DEFAULT 'PROPOSEE',
+    valeur integer,
+    effort integer,
+    auteur_id uuid,
+    projet_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_idee_statut CHECK (statut IN ('PROPOSEE', 'RETENUE', 'ECARTEE', 'CONVERTIE'))
+);
+
+CREATE TABLE IF NOT EXISTS cadrage.post_it (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    libelle varchar(500) NOT NULL,
+    groupe varchar(100),
+    position_x numeric(10,2) NOT NULL DEFAULT 0,
+    position_y numeric(10,2) NOT NULL DEFAULT 0,
+    auteur_id uuid,
+    session_id uuid NOT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS cadrage.session_atelier (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    titre varchar(200) NOT NULL,
+    type_atelier varchar(30) NOT NULL DEFAULT 'LIBRE',
+    statut varchar(30) NOT NULL DEFAULT 'PLANIFIEE',
+    debut_le timestamptz,
+    fin_le timestamptz,
+    duree_minuteur_min integer,
+    est_anonyme boolean NOT NULL DEFAULT false,
+    animateur_id uuid,
+    projet_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_session_atelier_statut CHECK (statut IN ('PLANIFIEE', 'EN_COURS', 'TERMINEE')),
+    CONSTRAINT ck_session_atelier_type_atelier CHECK (type_atelier IN ('LIBRE', 'SWOT', 'CINQ_POURQUOI', 'PERSONA', 'EMPATHY_MAP', 'LEAN_CANVAS', 'MOSCOW', 'PARTIES_PRENANTES'))
+);
+
+CREATE TABLE IF NOT EXISTS cadrage.vote (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    poids integer NOT NULL DEFAULT 1,
+    agent_id uuid NOT NULL,
+    idee_id uuid,
+    post_it_id uuid,
+    PRIMARY KEY (id)
+);
 
 CREATE TABLE IF NOT EXISTS commun.abonnement (
     id uuid NOT NULL DEFAULT uuidv7(),
@@ -138,6 +223,71 @@ CREATE TABLE IF NOT EXISTS commun.preference_notification (
     PRIMARY KEY (id)
 );
 
+CREATE TABLE IF NOT EXISTS conception.action_ecran (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    ordre integer NOT NULL DEFAULT 0,
+    libelle varchar(150) NOT NULL,
+    type_action varchar(30) NOT NULL,
+    endpoint_api varchar(300),
+    message varchar(500),
+    ecran_id uuid NOT NULL,
+    ecran_cible_id uuid,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_action_ecran_type_action CHECK (type_action IN ('CREER', 'MODIFIER', 'SUPPRIMER', 'VALIDER', 'EXPORTER', 'NAVIGUER', 'AUTRE'))
+);
+
+CREATE TABLE IF NOT EXISTS conception.champ_ecran (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    ordre integer NOT NULL DEFAULT 0,
+    libelle varchar(150) NOT NULL,
+    nom_technique varchar(100) NOT NULL,
+    type_champ varchar(30) NOT NULL DEFAULT 'TEXTE',
+    est_obligatoire boolean NOT NULL DEFAULT false,
+    regle_validation varchar(500),
+    source varchar(200),
+    attribut_id uuid,
+    ecran_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_champ_ecran_type_champ CHECK (type_champ IN ('TEXTE', 'ZONE_TEXTE', 'NOMBRE', 'DATE', 'LISTE', 'CASE_A_COCHER', 'FICHIER'))
+);
+
+CREATE TABLE IF NOT EXISTS conception.ecran (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    numero integer NOT NULL,
+    nom varchar(150) NOT NULL,
+    module_fonctionnel varchar(100),
+    description text,
+    profils_autorises varchar(500),
+    type_ecran varchar(30) NOT NULL DEFAULT 'FORMULAIRE',
+    statut varchar(30) NOT NULL DEFAULT 'BROUILLON',
+    entite_id uuid,
+    projet_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_ecran_statut CHECK (statut IN ('BROUILLON', 'A_VALIDER', 'VALIDE')),
+    CONSTRAINT ck_ecran_type_ecran CHECK (type_ecran IN ('LISTE', 'DETAIL', 'FORMULAIRE', 'TABLEAU_DE_BORD', 'AUTRE'))
+);
+
 CREATE TABLE IF NOT EXISTS deploiement.environnement (
     id uuid NOT NULL DEFAULT uuidv7(),
     cree_le timestamptz NOT NULL DEFAULT now(),
@@ -181,6 +331,147 @@ CREATE TABLE IF NOT EXISTS deploiement.execution_deploiement (
     environnement_id uuid NOT NULL,
     PRIMARY KEY (id),
     CONSTRAINT ck_execution_deploiement_statut CHECK (statut IN ('PLANIFIE', 'EN_COURS', 'REUSSI', 'ECHEC', 'ANNULE'))
+);
+
+CREATE TABLE IF NOT EXISTS exigences.critere_acceptation (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    ordre integer NOT NULL DEFAULT 0,
+    etant_donne text NOT NULL,
+    quand text NOT NULL,
+    alors text NOT NULL,
+    user_story_id uuid NOT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS exigences.demande_changement (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    numero integer NOT NULL,
+    titre varchar(250) NOT NULL,
+    description text NOT NULL,
+    analyse_impact text,
+    impact_charge_jh numeric(8,2),
+    statut varchar(30) NOT NULL DEFAULT 'SOUMISE',
+    decide_le timestamptz,
+    motif_decision text,
+    decideur_id uuid,
+    demandeur_id uuid NOT NULL,
+    exigence_id uuid,
+    projet_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_demande_changement_statut CHECK (statut IN ('SOUMISE', 'EN_ANALYSE', 'ACCEPTEE', 'REJETEE', 'REALISEE'))
+);
+
+CREATE TABLE IF NOT EXISTS exigences.exigence (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    numero integer NOT NULL,
+    type_exigence varchar(30) NOT NULL,
+    titre varchar(250) NOT NULL,
+    description text,
+    priorite varchar(30) NOT NULL DEFAULT 'SHOULD',
+    source varchar(200),
+    statut varchar(30) NOT NULL DEFAULT 'BROUILLON',
+    valide_le timestamptz,
+    idee_id uuid,
+    post_it_id uuid,
+    projet_id uuid NOT NULL,
+    valide_par_id uuid,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_exigence_priorite CHECK (priorite IN ('MUST', 'SHOULD', 'COULD', 'WONT')),
+    CONSTRAINT ck_exigence_statut CHECK (statut IN ('BROUILLON', 'A_VALIDER', 'VALIDEE', 'REJETEE', 'OBSOLETE')),
+    CONSTRAINT ck_exigence_type_exigence CHECK (type_exigence IN ('FONCTIONNELLE', 'NON_FONCTIONNELLE'))
+);
+
+CREATE TABLE IF NOT EXISTS exigences.lien_tracabilite (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    ecran_id uuid,
+    entite_id uuid,
+    exigence_id uuid NOT NULL,
+    regle_gestion_id uuid,
+    ticket_id uuid,
+    PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS exigences.regle_gestion (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    numero integer NOT NULL,
+    titre varchar(250) NOT NULL,
+    description text NOT NULL,
+    projet_id uuid NOT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS exigences.terme_glossaire (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    terme varchar(150) NOT NULL,
+    definition text NOT NULL,
+    synonymes varchar(500),
+    projet_id uuid NOT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS exigences.user_story (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    numero integer NOT NULL,
+    en_tant_que varchar(200) NOT NULL,
+    je_veux text NOT NULL,
+    afin_de text,
+    priorite varchar(30) NOT NULL DEFAULT 'SHOULD',
+    statut varchar(30) NOT NULL DEFAULT 'BROUILLON',
+    exigence_id uuid,
+    projet_id uuid NOT NULL,
+    ticket_id uuid,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_user_story_priorite CHECK (priorite IN ('MUST', 'SHOULD', 'COULD', 'WONT')),
+    CONSTRAINT ck_user_story_statut CHECK (statut IN ('BROUILLON', 'PRETE', 'REALISEE', 'ABANDONNEE'))
 );
 
 CREATE TABLE IF NOT EXISTS modelisation.association (
@@ -1394,17 +1685,51 @@ CREATE TABLE IF NOT EXISTS temps.saisie_temps (
 );
 
 -- Clés étrangères
+ALTER TABLE cadrage.idee DROP CONSTRAINT IF EXISTS fk_idee_auteur_id, ADD CONSTRAINT fk_idee_auteur_id FOREIGN KEY (auteur_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE cadrage.idee DROP CONSTRAINT IF EXISTS fk_idee_projet_id, ADD CONSTRAINT fk_idee_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE cadrage.post_it DROP CONSTRAINT IF EXISTS fk_post_it_auteur_id, ADD CONSTRAINT fk_post_it_auteur_id FOREIGN KEY (auteur_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE cadrage.post_it DROP CONSTRAINT IF EXISTS fk_post_it_session_id, ADD CONSTRAINT fk_post_it_session_id FOREIGN KEY (session_id) REFERENCES cadrage.session_atelier (id) ON DELETE CASCADE;
+ALTER TABLE cadrage.session_atelier DROP CONSTRAINT IF EXISTS fk_session_atelier_animateur_id, ADD CONSTRAINT fk_session_atelier_animateur_id FOREIGN KEY (animateur_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE cadrage.session_atelier DROP CONSTRAINT IF EXISTS fk_session_atelier_projet_id, ADD CONSTRAINT fk_session_atelier_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE cadrage.vote DROP CONSTRAINT IF EXISTS fk_vote_agent_id, ADD CONSTRAINT fk_vote_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
+ALTER TABLE cadrage.vote DROP CONSTRAINT IF EXISTS fk_vote_idee_id, ADD CONSTRAINT fk_vote_idee_id FOREIGN KEY (idee_id) REFERENCES cadrage.idee (id) ON DELETE CASCADE;
+ALTER TABLE cadrage.vote DROP CONSTRAINT IF EXISTS fk_vote_post_it_id, ADD CONSTRAINT fk_vote_post_it_id FOREIGN KEY (post_it_id) REFERENCES cadrage.post_it (id) ON DELETE CASCADE;
 ALTER TABLE commun.abonnement DROP CONSTRAINT IF EXISTS fk_abonnement_agent_id, ADD CONSTRAINT fk_abonnement_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE CASCADE;
 ALTER TABLE commun.commentaire DROP CONSTRAINT IF EXISTS fk_commentaire_auteur_id, ADD CONSTRAINT fk_commentaire_auteur_id FOREIGN KEY (auteur_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
 ALTER TABLE commun.commentaire DROP CONSTRAINT IF EXISTS fk_commentaire_parent_id, ADD CONSTRAINT fk_commentaire_parent_id FOREIGN KEY (parent_id) REFERENCES commun.commentaire (id) ON DELETE CASCADE;
 ALTER TABLE commun.notification DROP CONSTRAINT IF EXISTS fk_notification_destinataire_id, ADD CONSTRAINT fk_notification_destinataire_id FOREIGN KEY (destinataire_id) REFERENCES org.agent (id) ON DELETE CASCADE;
 ALTER TABLE commun.piece_jointe DROP CONSTRAINT IF EXISTS fk_piece_jointe_televerse_par_id, ADD CONSTRAINT fk_piece_jointe_televerse_par_id FOREIGN KEY (televerse_par_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
 ALTER TABLE commun.preference_notification DROP CONSTRAINT IF EXISTS fk_preference_notification_agent_id, ADD CONSTRAINT fk_preference_notification_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE CASCADE;
+ALTER TABLE conception.action_ecran DROP CONSTRAINT IF EXISTS fk_action_ecran_ecran_cible_id, ADD CONSTRAINT fk_action_ecran_ecran_cible_id FOREIGN KEY (ecran_cible_id) REFERENCES conception.ecran (id) ON DELETE SET NULL;
+ALTER TABLE conception.action_ecran DROP CONSTRAINT IF EXISTS fk_action_ecran_ecran_id, ADD CONSTRAINT fk_action_ecran_ecran_id FOREIGN KEY (ecran_id) REFERENCES conception.ecran (id) ON DELETE CASCADE;
+ALTER TABLE conception.champ_ecran DROP CONSTRAINT IF EXISTS fk_champ_ecran_attribut_id, ADD CONSTRAINT fk_champ_ecran_attribut_id FOREIGN KEY (attribut_id) REFERENCES modelisation.attribut (id) ON DELETE SET NULL;
+ALTER TABLE conception.champ_ecran DROP CONSTRAINT IF EXISTS fk_champ_ecran_ecran_id, ADD CONSTRAINT fk_champ_ecran_ecran_id FOREIGN KEY (ecran_id) REFERENCES conception.ecran (id) ON DELETE CASCADE;
+ALTER TABLE conception.ecran DROP CONSTRAINT IF EXISTS fk_ecran_entite_id, ADD CONSTRAINT fk_ecran_entite_id FOREIGN KEY (entite_id) REFERENCES modelisation.entite (id) ON DELETE SET NULL;
+ALTER TABLE conception.ecran DROP CONSTRAINT IF EXISTS fk_ecran_projet_id, ADD CONSTRAINT fk_ecran_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
 ALTER TABLE deploiement.environnement DROP CONSTRAINT IF EXISTS fk_environnement_projet_id, ADD CONSTRAINT fk_environnement_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
 ALTER TABLE deploiement.environnement DROP CONSTRAINT IF EXISTS fk_environnement_responsable_id, ADD CONSTRAINT fk_environnement_responsable_id FOREIGN KEY (responsable_id) REFERENCES org.agent (id) ON DELETE SET NULL;
 ALTER TABLE deploiement.execution_deploiement DROP CONSTRAINT IF EXISTS fk_execution_deploiement_approuve_par_id, ADD CONSTRAINT fk_execution_deploiement_approuve_par_id FOREIGN KEY (approuve_par_id) REFERENCES org.agent (id) ON DELETE SET NULL;
 ALTER TABLE deploiement.execution_deploiement DROP CONSTRAINT IF EXISTS fk_execution_deploiement_deploye_par_id, ADD CONSTRAINT fk_execution_deploiement_deploye_par_id FOREIGN KEY (deploye_par_id) REFERENCES org.agent (id) ON DELETE SET NULL;
 ALTER TABLE deploiement.execution_deploiement DROP CONSTRAINT IF EXISTS fk_execution_deploiement_environnement_id, ADD CONSTRAINT fk_execution_deploiement_environnement_id FOREIGN KEY (environnement_id) REFERENCES deploiement.environnement (id) ON DELETE CASCADE;
+ALTER TABLE exigences.critere_acceptation DROP CONSTRAINT IF EXISTS fk_critere_acceptation_user_story_id, ADD CONSTRAINT fk_critere_acceptation_user_story_id FOREIGN KEY (user_story_id) REFERENCES exigences.user_story (id) ON DELETE CASCADE;
+ALTER TABLE exigences.demande_changement DROP CONSTRAINT IF EXISTS fk_demande_changement_decideur_id, ADD CONSTRAINT fk_demande_changement_decideur_id FOREIGN KEY (decideur_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE exigences.demande_changement DROP CONSTRAINT IF EXISTS fk_demande_changement_demandeur_id, ADD CONSTRAINT fk_demande_changement_demandeur_id FOREIGN KEY (demandeur_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
+ALTER TABLE exigences.demande_changement DROP CONSTRAINT IF EXISTS fk_demande_changement_exigence_id, ADD CONSTRAINT fk_demande_changement_exigence_id FOREIGN KEY (exigence_id) REFERENCES exigences.exigence (id) ON DELETE SET NULL;
+ALTER TABLE exigences.demande_changement DROP CONSTRAINT IF EXISTS fk_demande_changement_projet_id, ADD CONSTRAINT fk_demande_changement_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE exigences.exigence DROP CONSTRAINT IF EXISTS fk_exigence_idee_id, ADD CONSTRAINT fk_exigence_idee_id FOREIGN KEY (idee_id) REFERENCES cadrage.idee (id) ON DELETE SET NULL;
+ALTER TABLE exigences.exigence DROP CONSTRAINT IF EXISTS fk_exigence_post_it_id, ADD CONSTRAINT fk_exigence_post_it_id FOREIGN KEY (post_it_id) REFERENCES cadrage.post_it (id) ON DELETE SET NULL;
+ALTER TABLE exigences.exigence DROP CONSTRAINT IF EXISTS fk_exigence_projet_id, ADD CONSTRAINT fk_exigence_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE exigences.exigence DROP CONSTRAINT IF EXISTS fk_exigence_valide_par_id, ADD CONSTRAINT fk_exigence_valide_par_id FOREIGN KEY (valide_par_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE exigences.lien_tracabilite DROP CONSTRAINT IF EXISTS fk_lien_tracabilite_ecran_id, ADD CONSTRAINT fk_lien_tracabilite_ecran_id FOREIGN KEY (ecran_id) REFERENCES conception.ecran (id) ON DELETE CASCADE;
+ALTER TABLE exigences.lien_tracabilite DROP CONSTRAINT IF EXISTS fk_lien_tracabilite_entite_id, ADD CONSTRAINT fk_lien_tracabilite_entite_id FOREIGN KEY (entite_id) REFERENCES modelisation.entite (id) ON DELETE CASCADE;
+ALTER TABLE exigences.lien_tracabilite DROP CONSTRAINT IF EXISTS fk_lien_tracabilite_exigence_id, ADD CONSTRAINT fk_lien_tracabilite_exigence_id FOREIGN KEY (exigence_id) REFERENCES exigences.exigence (id) ON DELETE CASCADE;
+ALTER TABLE exigences.lien_tracabilite DROP CONSTRAINT IF EXISTS fk_lien_tracabilite_regle_gestion_id, ADD CONSTRAINT fk_lien_tracabilite_regle_gestion_id FOREIGN KEY (regle_gestion_id) REFERENCES exigences.regle_gestion (id) ON DELETE CASCADE;
+ALTER TABLE exigences.lien_tracabilite DROP CONSTRAINT IF EXISTS fk_lien_tracabilite_ticket_id, ADD CONSTRAINT fk_lien_tracabilite_ticket_id FOREIGN KEY (ticket_id) REFERENCES planif.ticket (id) ON DELETE CASCADE;
+ALTER TABLE exigences.regle_gestion DROP CONSTRAINT IF EXISTS fk_regle_gestion_projet_id, ADD CONSTRAINT fk_regle_gestion_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE exigences.terme_glossaire DROP CONSTRAINT IF EXISTS fk_terme_glossaire_projet_id, ADD CONSTRAINT fk_terme_glossaire_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE exigences.user_story DROP CONSTRAINT IF EXISTS fk_user_story_exigence_id, ADD CONSTRAINT fk_user_story_exigence_id FOREIGN KEY (exigence_id) REFERENCES exigences.exigence (id) ON DELETE SET NULL;
+ALTER TABLE exigences.user_story DROP CONSTRAINT IF EXISTS fk_user_story_projet_id, ADD CONSTRAINT fk_user_story_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE exigences.user_story DROP CONSTRAINT IF EXISTS fk_user_story_ticket_id, ADD CONSTRAINT fk_user_story_ticket_id FOREIGN KEY (ticket_id) REFERENCES planif.ticket (id) ON DELETE SET NULL;
 ALTER TABLE modelisation.association DROP CONSTRAINT IF EXISTS fk_association_modele_id, ADD CONSTRAINT fk_association_modele_id FOREIGN KEY (modele_id) REFERENCES modelisation.modele_domaine (id) ON DELETE CASCADE;
 ALTER TABLE modelisation.attribut DROP CONSTRAINT IF EXISTS fk_attribut_association_id, ADD CONSTRAINT fk_attribut_association_id FOREIGN KEY (association_id) REFERENCES modelisation.association (id) ON DELETE CASCADE;
 ALTER TABLE modelisation.attribut DROP CONSTRAINT IF EXISTS fk_attribut_entite_id, ADD CONSTRAINT fk_attribut_entite_id FOREIGN KEY (entite_id) REFERENCES modelisation.entite (id) ON DELETE CASCADE;

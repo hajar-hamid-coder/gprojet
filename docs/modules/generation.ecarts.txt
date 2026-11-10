@@ -1,5 +1,7 @@
 [DTO-ABSENT] AbonnementListeDto : absent du réel
 [DTO-ABSENT] AbsenceListeDto : absent du réel
+[DTO-ABSENT] ActionEcranDto : absent du réel
+[DTO-ABSENT] ActionEcranListeDto : absent du réel
 [DTO-ABSENT] AffectationProjetDto : absent du réel
 [DTO-ABSENT] AffectationProjetListeDto : absent du réel
 [DTO-ABSENT] AgentListeDto : absent du réel
@@ -9,6 +11,8 @@
 [DTO-ABSENT] AttributListeDto : absent du réel
 [DTO-ABSENT] BaselineListeDto : absent du réel
 [DTO-ABSENT] CategorieActiviteListeDto : absent du réel
+[DTO-ABSENT] ChampEcranDto : absent du réel
+[DTO-ABSENT] ChampEcranListeDto : absent du réel
 [DTO-ABSENT] ChronometreListeDto : absent du réel
 [DTO-ABSENT] CleEtrangereListeDto : absent du réel
 [DTO-ABSENT] ColonneListeDto : absent du réel
@@ -19,11 +23,13 @@
 [DTO-ABSENT] CorrespondanceTypeListeDto : absent du réel
 [DTO-ABSENT] CreerAbonnementDto : absent du réel
 [DTO-ABSENT] CreerAbsenceDto : absent du réel
+[DTO-ABSENT] CreerActionEcranDto : absent du réel
 [DTO-ABSENT] CreerAffectationProjetDto : absent du réel
 [DTO-ABSENT] CreerAlerteChargeDto : absent du réel
 [DTO-ABSENT] CreerAssociationDto : absent du réel
 [DTO-ABSENT] CreerAttributDto : absent du réel
 [DTO-ABSENT] CreerBaselineDto : absent du réel
+[DTO-ABSENT] CreerChampEcranDto : absent du réel
 [DTO-ABSENT] CreerChronometreDto : absent du réel
 [DTO-ABSENT] CreerCleEtrangereDto : absent du réel
 [DTO-ABSENT] CreerColonneDto : absent du réel
@@ -31,9 +37,12 @@
 [DTO-ABSENT] CreerCompetenceDto : absent du réel
 [DTO-ABSENT] CreerConfigGenerationDto : absent du réel
 [DTO-ABSENT] CreerCorrespondanceTypeDto : absent du réel
+[DTO-ABSENT] CreerCritereAcceptationDto : absent du réel
+[DTO-ABSENT] CreerDemandeChangementDto : absent du réel
 [DTO-ABSENT] CreerDepotGitlabDto : absent du réel
 [DTO-ABSENT] CreerDerogationOrdreDto : absent du réel
 [DTO-ABSENT] CreerDiagrammeDto : absent du réel
+[DTO-ABSENT] CreerEcranDto : absent du réel
 [DTO-ABSENT] CreerElementDiagrammeDto : absent du réel
 [DTO-ABSENT] CreerElementRaidDto : absent du réel
 [DTO-ABSENT] CreerEntiteOrganisationnelleDto : absent du réel
@@ -41,13 +50,16 @@
 [DTO-ABSENT] CreerEnvironnementDto : absent du réel
 [DTO-ABSENT] CreerExecutionDeploiementDto : absent du réel
 [DTO-ABSENT] CreerExecutionGenerationDto : absent du réel
+[DTO-ABSENT] CreerExigenceDto : absent du réel
 [DTO-ABSENT] CreerFeuilleTempsDto : absent du réel
 [DTO-ABSENT] CreerFonctionDto : absent du réel
 [DTO-ABSENT] CreerHistoriqueDto : absent du réel
+[DTO-ABSENT] CreerIdeeDto : absent du réel
 [DTO-ABSENT] CreerIndexEntiteDto : absent du réel
 [DTO-ABSENT] CreerJalonDto : absent du réel
 [DTO-ABSENT] CreerJourFerieDto : absent du réel
 [DTO-ABSENT] CreerLienTicketDto : absent du réel
+[DTO-ABSENT] CreerLienTracabiliteDto : absent du réel
 [DTO-ABSENT] CreerLivrableDto : absent du réel
 [DTO-ABSENT] CreerMembreProjetDto : absent du réel
 [DTO-ABSENT] CreerMethodeDto : absent du réel
@@ -60,24 +72,36 @@
 [DTO-ABSENT] CreerPatteDto : absent du réel
 [DTO-ABSENT] CreerPhaseDto : absent du réel
 [DTO-ABSENT] CreerPieceJointeDto : absent du réel
+[DTO-ABSENT] CreerPostItDto : absent du réel
 [DTO-ABSENT] CreerPreferenceNotificationDto : absent du réel
 [DTO-ABSENT] CreerRattachementDto : absent du réel
+[DTO-ABSENT] CreerRegleGestionDto : absent du réel
 [DTO-ABSENT] CreerSaisieTempsDto : absent du réel
+[DTO-ABSENT] CreerSessionAtelierDto : absent du réel
 [DTO-ABSENT] CreerStatutWorkflowDto : absent du réel
 [DTO-ABSENT] CreerTableBdDto : absent du réel
 [DTO-ABSENT] CreerTacheDto : absent du réel
 [DTO-ABSENT] CreerTemplateGenerationDto : absent du réel
+[DTO-ABSENT] CreerTermeGlossaireDto : absent du réel
 [DTO-ABSENT] CreerTicketDto : absent du réel
 [DTO-ABSENT] CreerTransitionDto : absent du réel
 [DTO-ABSENT] CreerTypeTicketDto : absent du réel
+[DTO-ABSENT] CreerUserStoryDto : absent du réel
 [DTO-ABSENT] CreerValeurEnumerationDto : absent du réel
 [DTO-ABSENT] CreerValidationPhaseDto : absent du réel
+[DTO-ABSENT] CreerVoteDto : absent du réel
+[DTO-ABSENT] CritereAcceptationDto : absent du réel
+[DTO-ABSENT] CritereAcceptationListeDto : absent du réel
 [DTO-ABSENT] DelegationListeDto : absent du réel
+[DTO-ABSENT] DemandeChangementDto : absent du réel
+[DTO-ABSENT] DemandeChangementListeDto : absent du réel
 [DTO-ABSENT] DepotGitlabDto : absent du réel
 [DTO-ABSENT] DepotGitlabListeDto : absent du réel
 [DTO-ABSENT] DerogationOrdreDto : absent du réel
 [DTO-ABSENT] DerogationOrdreListeDto : absent du réel
 [DTO-ABSENT] DiagrammeListeDto : absent du réel
+[DTO-ABSENT] EcranDto : absent du réel
+[DTO-ABSENT] EcranListeDto : absent du réel
 [DTO-ABSENT] ElementDiagrammeListeDto : absent du réel
 [DTO-ABSENT] ElementRaidListeDto : absent du réel
 [DTO-ABSENT] EntiteListeDto : absent du réel
@@ -87,15 +111,21 @@
 [DTO-ABSENT] ExecutionDeploiementDto : absent du réel
 [DTO-ABSENT] ExecutionDeploiementListeDto : absent du réel
 [DTO-ABSENT] ExecutionGenerationListeDto : absent du réel
+[DTO-ABSENT] ExigenceDto : absent du réel
+[DTO-ABSENT] ExigenceListeDto : absent du réel
 [DTO-ABSENT] FeuilleTempsListeDto : absent du réel
 [DTO-ABSENT] FonctionDto : absent du réel
 [DTO-ABSENT] FonctionListeDto : absent du réel
 [DTO-ABSENT] HistoriqueListeDto : absent du réel
+[DTO-ABSENT] IdeeDto : absent du réel
+[DTO-ABSENT] IdeeListeDto : absent du réel
 [DTO-ABSENT] IndexEntiteDto : absent du réel
 [DTO-ABSENT] IndexEntiteListeDto : absent du réel
 [DTO-ABSENT] JalonListeDto : absent du réel
 [DTO-ABSENT] JourFerieListeDto : absent du réel
 [DTO-ABSENT] LienTicketListeDto : absent du réel
+[DTO-ABSENT] LienTracabiliteDto : absent du réel
+[DTO-ABSENT] LienTracabiliteListeDto : absent du réel
 [DTO-ABSENT] LivrableListeDto : absent du réel
 [DTO-ABSENT] MembreProjetListeDto : absent du réel
 [DTO-ABSENT] MethodeListeDto : absent du réel
@@ -104,21 +134,26 @@
 [DTO-ABSENT] ModelePhaseListeDto : absent du réel
 [DTO-ABSENT] ModifierAbonnementDto : absent du réel
 [DTO-ABSENT] ModifierAbsenceDto : absent du réel
+[DTO-ABSENT] ModifierActionEcranDto : absent du réel
 [DTO-ABSENT] ModifierAffectationProjetDto : absent du réel
 [DTO-ABSENT] ModifierAlerteChargeDto : absent du réel
 [DTO-ABSENT] ModifierAssociationDto : absent du réel
 [DTO-ABSENT] ModifierAttributDto : absent du réel
 [DTO-ABSENT] ModifierBaselineDto : absent du réel
+[DTO-ABSENT] ModifierChampEcranDto : absent du réel
 [DTO-ABSENT] ModifierChronometreDto : absent du réel
 [DTO-ABSENT] ModifierCleEtrangereDto : absent du réel
 [DTO-ABSENT] ModifierColonneDto : absent du réel
 [DTO-ABSENT] ModifierCompetenceDto : absent du réel
 [DTO-ABSENT] ModifierConfigGenerationDto : absent du réel
 [DTO-ABSENT] ModifierCorrespondanceTypeDto : absent du réel
+[DTO-ABSENT] ModifierCritereAcceptationDto : absent du réel
 [DTO-ABSENT] ModifierDelegationDto : absent du réel
+[DTO-ABSENT] ModifierDemandeChangementDto : absent du réel
 [DTO-ABSENT] ModifierDepotGitlabDto : absent du réel
 [DTO-ABSENT] ModifierDerogationOrdreDto : absent du réel
 [DTO-ABSENT] ModifierDiagrammeDto : absent du réel
+[DTO-ABSENT] ModifierEcranDto : absent du réel
 [DTO-ABSENT] ModifierElementDiagrammeDto : absent du réel
 [DTO-ABSENT] ModifierElementRaidDto : absent du réel
 [DTO-ABSENT] ModifierEntiteOrganisationnelleDto : absent du réel
@@ -126,13 +161,16 @@
 [DTO-ABSENT] ModifierEnvironnementDto : absent du réel
 [DTO-ABSENT] ModifierExecutionDeploiementDto : absent du réel
 [DTO-ABSENT] ModifierExecutionGenerationDto : absent du réel
+[DTO-ABSENT] ModifierExigenceDto : absent du réel
 [DTO-ABSENT] ModifierFeuilleTempsDto : absent du réel
 [DTO-ABSENT] ModifierFonctionDto : absent du réel
 [DTO-ABSENT] ModifierHistoriqueDto : absent du réel
+[DTO-ABSENT] ModifierIdeeDto : absent du réel
 [DTO-ABSENT] ModifierIndexEntiteDto : absent du réel
 [DTO-ABSENT] ModifierJalonDto : absent du réel
 [DTO-ABSENT] ModifierJourFerieDto : absent du réel
 [DTO-ABSENT] ModifierLienTicketDto : absent du réel
+[DTO-ABSENT] ModifierLienTracabiliteDto : absent du réel
 [DTO-ABSENT] ModifierLivrableDto : absent du réel
 [DTO-ABSENT] ModifierMembreProjetDto : absent du réel
 [DTO-ABSENT] ModifierMethodeDto : absent du réel
@@ -145,18 +183,24 @@
 [DTO-ABSENT] ModifierPatteDto : absent du réel
 [DTO-ABSENT] ModifierPhaseDto : absent du réel
 [DTO-ABSENT] ModifierPieceJointeDto : absent du réel
+[DTO-ABSENT] ModifierPostItDto : absent du réel
 [DTO-ABSENT] ModifierProjetDto : absent du réel
 [DTO-ABSENT] ModifierRattachementDto : absent du réel
+[DTO-ABSENT] ModifierRegleGestionDto : absent du réel
 [DTO-ABSENT] ModifierSaisieTempsDto : absent du réel
+[DTO-ABSENT] ModifierSessionAtelierDto : absent du réel
 [DTO-ABSENT] ModifierStatutWorkflowDto : absent du réel
 [DTO-ABSENT] ModifierTableBdDto : absent du réel
 [DTO-ABSENT] ModifierTacheDto : absent du réel
 [DTO-ABSENT] ModifierTemplateGenerationDto : absent du réel
+[DTO-ABSENT] ModifierTermeGlossaireDto : absent du réel
 [DTO-ABSENT] ModifierTicketDto : absent du réel
 [DTO-ABSENT] ModifierTransitionDto : absent du réel
 [DTO-ABSENT] ModifierTypeTicketDto : absent du réel
+[DTO-ABSENT] ModifierUserStoryDto : absent du réel
 [DTO-ABSENT] ModifierValeurEnumerationDto : absent du réel
 [DTO-ABSENT] ModifierValidationPhaseDto : absent du réel
+[DTO-ABSENT] ModifierVoteDto : absent du réel
 [DTO-ABSENT] ModuleListeDto : absent du réel
 [DTO-ABSENT] NotificationListeDto : absent du réel
 [DTO-ABSENT] ParametreDto : absent du réel
@@ -165,21 +209,33 @@
 [DTO-ABSENT] PatteListeDto : absent du réel
 [DTO-ABSENT] PhaseListeDto : absent du réel
 [DTO-ABSENT] PieceJointeListeDto : absent du réel
+[DTO-ABSENT] PostItDto : absent du réel
+[DTO-ABSENT] PostItListeDto : absent du réel
 [DTO-ABSENT] PreferenceNotificationListeDto : absent du réel
 [DTO-ABSENT] ProjetListeDto : absent du réel
 [DTO-ABSENT] RattachementListeDto : absent du réel
+[DTO-ABSENT] RegleGestionDto : absent du réel
+[DTO-ABSENT] RegleGestionListeDto : absent du réel
 [DTO-ABSENT] SaisieTempsListeDto : absent du réel
+[DTO-ABSENT] SessionAtelierDto : absent du réel
+[DTO-ABSENT] SessionAtelierListeDto : absent du réel
 [DTO-ABSENT] StatutWorkflowListeDto : absent du réel
 [DTO-ABSENT] TableBdListeDto : absent du réel
 [DTO-ABSENT] TacheListeDto : absent du réel
 [DTO-ABSENT] TemplateGenerationListeDto : absent du réel
+[DTO-ABSENT] TermeGlossaireDto : absent du réel
+[DTO-ABSENT] TermeGlossaireListeDto : absent du réel
 [DTO-ABSENT] TicketListeDto : absent du réel
 [DTO-ABSENT] TransitionListeDto : absent du réel
 [DTO-ABSENT] TypeProjetListeDto : absent du réel
 [DTO-ABSENT] TypeTicketDto : absent du réel
 [DTO-ABSENT] TypeTicketListeDto : absent du réel
+[DTO-ABSENT] UserStoryDto : absent du réel
+[DTO-ABSENT] UserStoryListeDto : absent du réel
 [DTO-ABSENT] ValeurEnumerationListeDto : absent du réel
 [DTO-ABSENT] ValidationPhaseListeDto : absent du réel
+[DTO-ABSENT] VoteDto : absent du réel
+[DTO-ABSENT] VoteListeDto : absent du réel
 [DTO-ABSENT] WorkflowListeDto : absent du réel
 [DTO-PROPRIETE] AbonnementDto : AgentId:Guid absent du réel
 [DTO-PROPRIETE] AbonnementDto : AgentLibelle:String absent du réel
@@ -619,16 +675,51 @@
 [DTO-PROPRIETE] WorkflowDto : Transitions:IReadOnlyList<TransitionDto> absent du généré
 [DTO-PROPRIETE] WorkflowDto : TypeElement:TypeDElement absent du généré
 [DTO-PROPRIETE] WorkflowDto : TypeElement:WorkflowTypeElement absent du réel
+[EF-CHECK] cadrage.idee : ck_idee_statut absent du réel
+[EF-CHECK] cadrage.idee : idee_effort_check absent du généré
+[EF-CHECK] cadrage.idee : idee_statut_check absent du généré
+[EF-CHECK] cadrage.idee : idee_valeur_check absent du généré
+[EF-CHECK] cadrage.session_atelier : ck_session_atelier_dates absent du généré
+[EF-CHECK] cadrage.session_atelier : ck_session_atelier_statut absent du réel
+[EF-CHECK] cadrage.session_atelier : ck_session_atelier_type_atelier absent du réel
+[EF-CHECK] cadrage.session_atelier : session_atelier_duree_minuteur_min_check absent du généré
+[EF-CHECK] cadrage.session_atelier : session_atelier_statut_check absent du généré
+[EF-CHECK] cadrage.session_atelier : session_atelier_type_atelier_check absent du généré
+[EF-CHECK] cadrage.vote : ck_vote_cible absent du généré
+[EF-CHECK] cadrage.vote : vote_poids_check absent du généré
 [EF-CHECK] commun.historique : ck_historique_action absent du réel
 [EF-CHECK] commun.historique : historique_action_check absent du généré
 [EF-CHECK] commun.parametre : ck_parametre_type_valeur absent du réel
 [EF-CHECK] commun.parametre : parametre_type_valeur_check absent du généré
 [EF-CHECK] commun.piece_jointe : piece_jointe_taille_octets_check absent du généré
+[EF-CHECK] conception.action_ecran : action_ecran_type_action_check absent du généré
+[EF-CHECK] conception.action_ecran : ck_action_ecran_type_action absent du réel
+[EF-CHECK] conception.champ_ecran : champ_ecran_type_champ_check absent du généré
+[EF-CHECK] conception.champ_ecran : ck_champ_ecran_type_champ absent du réel
+[EF-CHECK] conception.ecran : ck_ecran_statut absent du réel
+[EF-CHECK] conception.ecran : ck_ecran_type_ecran absent du réel
+[EF-CHECK] conception.ecran : ecran_statut_check absent du généré
+[EF-CHECK] conception.ecran : ecran_type_ecran_check absent du généré
 [EF-CHECK] deploiement.environnement : ck_environnement_type_environnement absent du réel
 [EF-CHECK] deploiement.environnement : environnement_type_environnement_check absent du généré
 [EF-CHECK] deploiement.execution_deploiement : ck_execution_deploiement_dates absent du généré
 [EF-CHECK] deploiement.execution_deploiement : ck_execution_deploiement_statut absent du réel
 [EF-CHECK] deploiement.execution_deploiement : execution_deploiement_statut_check absent du généré
+[EF-CHECK] exigences.demande_changement : ck_demande_changement_motif absent du généré
+[EF-CHECK] exigences.demande_changement : ck_demande_changement_statut absent du réel
+[EF-CHECK] exigences.demande_changement : demande_changement_impact_charge_jh_check absent du généré
+[EF-CHECK] exigences.demande_changement : demande_changement_statut_check absent du généré
+[EF-CHECK] exigences.exigence : ck_exigence_priorite absent du réel
+[EF-CHECK] exigences.exigence : ck_exigence_statut absent du réel
+[EF-CHECK] exigences.exigence : ck_exigence_type_exigence absent du réel
+[EF-CHECK] exigences.exigence : exigence_priorite_check absent du généré
+[EF-CHECK] exigences.exigence : exigence_statut_check absent du généré
+[EF-CHECK] exigences.exigence : exigence_type_exigence_check absent du généré
+[EF-CHECK] exigences.lien_tracabilite : ck_lien_tracabilite_cible absent du généré
+[EF-CHECK] exigences.user_story : ck_user_story_priorite absent du réel
+[EF-CHECK] exigences.user_story : ck_user_story_statut absent du réel
+[EF-CHECK] exigences.user_story : user_story_priorite_check absent du généré
+[EF-CHECK] exigences.user_story : user_story_statut_check absent du généré
 [EF-CHECK] modelisation.association : association_nature_check absent du généré
 [EF-CHECK] modelisation.association : association_regle_suppression_check absent du généré
 [EF-CHECK] modelisation.association : ck_association_nature absent du réel
@@ -787,17 +878,51 @@
 [EF-CHECK] temps.saisie_temps : ck_saisie_ticket_tache absent du généré
 [EF-CHECK] temps.saisie_temps : saisie_temps_duree_h_check absent du généré
 [EF-CHECK] temps.saisie_temps : saisie_temps_source_check absent du généré
+[EF-FK-NOM] cadrage.idee.auteur_id : idee_auteur_id_fkey (réel) / fk_idee_auteur_id (généré)
+[EF-FK-NOM] cadrage.idee.projet_id : idee_projet_id_fkey (réel) / fk_idee_projet_id (généré)
+[EF-FK-NOM] cadrage.post_it.auteur_id : post_it_auteur_id_fkey (réel) / fk_post_it_auteur_id (généré)
+[EF-FK-NOM] cadrage.post_it.session_id : post_it_session_id_fkey (réel) / fk_post_it_session_id (généré)
+[EF-FK-NOM] cadrage.session_atelier.animateur_id : session_atelier_animateur_id_fkey (réel) / fk_session_atelier_animateur_id (généré)
+[EF-FK-NOM] cadrage.session_atelier.projet_id : session_atelier_projet_id_fkey (réel) / fk_session_atelier_projet_id (généré)
+[EF-FK-NOM] cadrage.vote.agent_id : vote_agent_id_fkey (réel) / fk_vote_agent_id (généré)
+[EF-FK-NOM] cadrage.vote.idee_id : vote_idee_id_fkey (réel) / fk_vote_idee_id (généré)
+[EF-FK-NOM] cadrage.vote.post_it_id : vote_post_it_id_fkey (réel) / fk_vote_post_it_id (généré)
 [EF-FK-NOM] commun.abonnement.agent_id : abonnement_agent_id_fkey (réel) / fk_abonnement_agent_id (généré)
 [EF-FK-NOM] commun.commentaire.auteur_id : commentaire_auteur_id_fkey (réel) / fk_commentaire_auteur_id (généré)
 [EF-FK-NOM] commun.commentaire.parent_id : commentaire_parent_id_fkey (réel) / fk_commentaire_parent_id (généré)
 [EF-FK-NOM] commun.notification.destinataire_id : notification_destinataire_id_fkey (réel) / fk_notification_destinataire_id (généré)
 [EF-FK-NOM] commun.piece_jointe.televerse_par_id : piece_jointe_televerse_par_id_fkey (réel) / fk_piece_jointe_televerse_par_id (généré)
 [EF-FK-NOM] commun.preference_notification.agent_id : preference_notification_agent_id_fkey (réel) / fk_preference_notification_agent_id (généré)
+[EF-FK-NOM] conception.action_ecran.ecran_cible_id : action_ecran_ecran_cible_id_fkey (réel) / fk_action_ecran_ecran_cible_id (généré)
+[EF-FK-NOM] conception.action_ecran.ecran_id : action_ecran_ecran_id_fkey (réel) / fk_action_ecran_ecran_id (généré)
+[EF-FK-NOM] conception.champ_ecran.attribut_id : champ_ecran_attribut_id_fkey (réel) / fk_champ_ecran_attribut_id (généré)
+[EF-FK-NOM] conception.champ_ecran.ecran_id : champ_ecran_ecran_id_fkey (réel) / fk_champ_ecran_ecran_id (généré)
+[EF-FK-NOM] conception.ecran.entite_id : ecran_entite_id_fkey (réel) / fk_ecran_entite_id (généré)
+[EF-FK-NOM] conception.ecran.projet_id : ecran_projet_id_fkey (réel) / fk_ecran_projet_id (généré)
 [EF-FK-NOM] deploiement.environnement.projet_id : environnement_projet_id_fkey (réel) / fk_environnement_projet_id (généré)
 [EF-FK-NOM] deploiement.environnement.responsable_id : environnement_responsable_id_fkey (réel) / fk_environnement_responsable_id (généré)
 [EF-FK-NOM] deploiement.execution_deploiement.approuve_par_id : execution_deploiement_approuve_par_id_fkey (réel) / fk_execution_deploiement_approuve_par_id (généré)
 [EF-FK-NOM] deploiement.execution_deploiement.deploye_par_id : execution_deploiement_deploye_par_id_fkey (réel) / fk_execution_deploiement_deploye_par_id (généré)
 [EF-FK-NOM] deploiement.execution_deploiement.environnement_id : execution_deploiement_environnement_id_fkey (réel) / fk_execution_deploiement_environnement_id (généré)
+[EF-FK-NOM] exigences.critere_acceptation.user_story_id : critere_acceptation_user_story_id_fkey (réel) / fk_critere_acceptation_user_story_id (généré)
+[EF-FK-NOM] exigences.demande_changement.decideur_id : demande_changement_decideur_id_fkey (réel) / fk_demande_changement_decideur_id (généré)
+[EF-FK-NOM] exigences.demande_changement.demandeur_id : demande_changement_demandeur_id_fkey (réel) / fk_demande_changement_demandeur_id (généré)
+[EF-FK-NOM] exigences.demande_changement.exigence_id : demande_changement_exigence_id_fkey (réel) / fk_demande_changement_exigence_id (généré)
+[EF-FK-NOM] exigences.demande_changement.projet_id : demande_changement_projet_id_fkey (réel) / fk_demande_changement_projet_id (généré)
+[EF-FK-NOM] exigences.exigence.idee_id : exigence_idee_id_fkey (réel) / fk_exigence_idee_id (généré)
+[EF-FK-NOM] exigences.exigence.post_it_id : exigence_post_it_id_fkey (réel) / fk_exigence_post_it_id (généré)
+[EF-FK-NOM] exigences.exigence.projet_id : exigence_projet_id_fkey (réel) / fk_exigence_projet_id (généré)
+[EF-FK-NOM] exigences.exigence.valide_par_id : exigence_valide_par_id_fkey (réel) / fk_exigence_valide_par_id (généré)
+[EF-FK-NOM] exigences.lien_tracabilite.ecran_id : lien_tracabilite_ecran_id_fkey (réel) / fk_lien_tracabilite_ecran_id (généré)
+[EF-FK-NOM] exigences.lien_tracabilite.entite_id : lien_tracabilite_entite_id_fkey (réel) / fk_lien_tracabilite_entite_id (généré)
+[EF-FK-NOM] exigences.lien_tracabilite.exigence_id : lien_tracabilite_exigence_id_fkey (réel) / fk_lien_tracabilite_exigence_id (généré)
+[EF-FK-NOM] exigences.lien_tracabilite.regle_gestion_id : lien_tracabilite_regle_gestion_id_fkey (réel) / fk_lien_tracabilite_regle_gestion_id (généré)
+[EF-FK-NOM] exigences.lien_tracabilite.ticket_id : lien_tracabilite_ticket_id_fkey (réel) / fk_lien_tracabilite_ticket_id (généré)
+[EF-FK-NOM] exigences.regle_gestion.projet_id : regle_gestion_projet_id_fkey (réel) / fk_regle_gestion_projet_id (généré)
+[EF-FK-NOM] exigences.terme_glossaire.projet_id : terme_glossaire_projet_id_fkey (réel) / fk_terme_glossaire_projet_id (généré)
+[EF-FK-NOM] exigences.user_story.exigence_id : user_story_exigence_id_fkey (réel) / fk_user_story_exigence_id (généré)
+[EF-FK-NOM] exigences.user_story.projet_id : user_story_projet_id_fkey (réel) / fk_user_story_projet_id (généré)
+[EF-FK-NOM] exigences.user_story.ticket_id : user_story_ticket_id_fkey (réel) / fk_user_story_ticket_id (généré)
 [EF-FK-NOM] modelisation.association.modele_id : association_modele_id_fkey (réel) / fk_association_modele_id (généré)
 [EF-FK-NOM] modelisation.attribut.association_id : attribut_association_id_fkey (réel) / fk_attribut_association_id (généré)
 [EF-FK-NOM] modelisation.attribut.entite_id : attribut_entite_id_fkey (réel) / fk_attribut_entite_id (généré)
@@ -910,6 +1035,16 @@
 [EF-INDEX-DEFINITION] projet.type_projet.ux_type_projet_code : (code) unique filtre (réel) / (code) unique (généré)
 [EF-INDEX-DEFINITION] temps.alerte_charge.ux_alerte_charge_element : (type_element,element_id) unique filtre (réel) / (type_element,element_id) unique (généré)
 [EF-INDEX-DEFINITION] temps.categorie_activite.ux_categorie_activite_code : (code) unique filtre (réel) / (code) unique (généré)
+[EF-INDEX] cadrage.idee : ix_idee_auteur absent du généré
+[EF-INDEX] cadrage.idee : ux_idee_numero absent du généré
+[EF-INDEX] cadrage.post_it : ix_post_it_auteur absent du généré
+[EF-INDEX] cadrage.post_it : ix_post_it_session absent du généré
+[EF-INDEX] cadrage.session_atelier : ix_session_atelier_animateur absent du généré
+[EF-INDEX] cadrage.session_atelier : ix_session_atelier_projet absent du généré
+[EF-INDEX] cadrage.vote : ix_vote_idee absent du généré
+[EF-INDEX] cadrage.vote : ix_vote_post_it absent du généré
+[EF-INDEX] cadrage.vote : ux_vote_idee absent du généré
+[EF-INDEX] cadrage.vote : ux_vote_post_it absent du généré
 [EF-INDEX] commun.abonnement : ix_abonnement_cible absent du généré
 [EF-INDEX] commun.abonnement : ux_abonnement absent du généré
 [EF-INDEX] commun.commentaire : ix_commentaire_auteur absent du généré
@@ -921,11 +1056,39 @@
 [EF-INDEX] commun.piece_jointe : ix_piece_jointe_auteur absent du généré
 [EF-INDEX] commun.piece_jointe : ix_piece_jointe_cible absent du généré
 [EF-INDEX] commun.preference_notification : ux_preference_notification absent du généré
+[EF-INDEX] conception.action_ecran : ix_action_ecran_cible absent du généré
+[EF-INDEX] conception.action_ecran : ix_action_ecran_ecran absent du généré
+[EF-INDEX] conception.champ_ecran : ix_champ_ecran_attribut absent du généré
+[EF-INDEX] conception.champ_ecran : ux_champ_ecran_nom absent du généré
+[EF-INDEX] conception.ecran : ix_ecran_entite absent du généré
+[EF-INDEX] conception.ecran : ux_ecran_numero absent du généré
 [EF-INDEX] deploiement.environnement : ix_environnement_responsable absent du généré
 [EF-INDEX] deploiement.environnement : ux_environnement_type absent du généré
 [EF-INDEX] deploiement.execution_deploiement : ix_execution_deploiement_approuve_par absent du généré
 [EF-INDEX] deploiement.execution_deploiement : ix_execution_deploiement_deploye_par absent du généré
 [EF-INDEX] deploiement.execution_deploiement : ix_execution_deploiement_environnement absent du généré
+[EF-INDEX] exigences.critere_acceptation : ix_critere_acceptation_user_story absent du généré
+[EF-INDEX] exigences.demande_changement : ix_demande_changement_decideur absent du généré
+[EF-INDEX] exigences.demande_changement : ix_demande_changement_demandeur absent du généré
+[EF-INDEX] exigences.demande_changement : ix_demande_changement_exigence absent du généré
+[EF-INDEX] exigences.demande_changement : ux_demande_changement_numero absent du généré
+[EF-INDEX] exigences.exigence : ix_exigence_idee absent du généré
+[EF-INDEX] exigences.exigence : ix_exigence_post_it absent du généré
+[EF-INDEX] exigences.exigence : ix_exigence_valide_par absent du généré
+[EF-INDEX] exigences.exigence : ux_exigence_numero absent du généré
+[EF-INDEX] exigences.lien_tracabilite : ix_lien_tracabilite_ecran absent du généré
+[EF-INDEX] exigences.lien_tracabilite : ix_lien_tracabilite_entite absent du généré
+[EF-INDEX] exigences.lien_tracabilite : ix_lien_tracabilite_regle absent du généré
+[EF-INDEX] exigences.lien_tracabilite : ix_lien_tracabilite_ticket absent du généré
+[EF-INDEX] exigences.lien_tracabilite : ux_lien_tracabilite_ecran absent du généré
+[EF-INDEX] exigences.lien_tracabilite : ux_lien_tracabilite_entite absent du généré
+[EF-INDEX] exigences.lien_tracabilite : ux_lien_tracabilite_regle absent du généré
+[EF-INDEX] exigences.lien_tracabilite : ux_lien_tracabilite_ticket absent du généré
+[EF-INDEX] exigences.regle_gestion : ux_regle_gestion_numero absent du généré
+[EF-INDEX] exigences.terme_glossaire : ux_terme_glossaire absent du généré
+[EF-INDEX] exigences.user_story : ix_user_story_exigence absent du généré
+[EF-INDEX] exigences.user_story : ix_user_story_ticket absent du généré
+[EF-INDEX] exigences.user_story : ux_user_story_numero absent du généré
 [EF-INDEX] modelisation.association : ix_association_modele absent du généré
 [EF-INDEX] modelisation.attribut : ix_attribut_enumeration absent du généré
 [EF-INDEX] modelisation.attribut : ux_attribut_association absent du généré
@@ -1043,18 +1206,35 @@
 [EF-INDEX] temps.saisie_temps : ix_saisie_ticket absent du généré
 [ENT-CLASSE] modelisation.entite_interface : EntiteInterface (réel) / (table d'association sans classe) (généré)
 [ENT-COLONNE] projet.element_raid : criticite absent du généré
+[ENT-NAVIGATION] cadrage.idee : Exigences absent du réel
+[ENT-NAVIGATION] cadrage.idee : Votes absent du réel
+[ENT-NAVIGATION] cadrage.post_it : Exigences absent du réel
+[ENT-NAVIGATION] cadrage.post_it : Votes absent du réel
+[ENT-NAVIGATION] cadrage.session_atelier : PostIts absent du réel
 [ENT-NAVIGATION] commun.commentaire : Commentaires absent du réel
 [ENT-NAVIGATION] commun.commentaire : Enfants absent du généré
+[ENT-NAVIGATION] conception.ecran : ActionEcransEcranCible absent du réel
+[ENT-NAVIGATION] conception.ecran : ActionEcransFkActionEcranEcran absent du réel
+[ENT-NAVIGATION] conception.ecran : ChampEcrans absent du réel
+[ENT-NAVIGATION] conception.ecran : LienTracabilites absent du réel
 [ENT-NAVIGATION] deploiement.environnement : ExecutionDeploiements absent du réel
+[ENT-NAVIGATION] exigences.exigence : DemandeChangements absent du réel
+[ENT-NAVIGATION] exigences.exigence : LienTracabilites absent du réel
+[ENT-NAVIGATION] exigences.exigence : UserStorys absent du réel
+[ENT-NAVIGATION] exigences.regle_gestion : LienTracabilites absent du réel
+[ENT-NAVIGATION] exigences.user_story : CritereAcceptations absent du réel
 [ENT-NAVIGATION] modelisation.association : TableBds absent du réel
+[ENT-NAVIGATION] modelisation.attribut : ChampEcrans absent du réel
 [ENT-NAVIGATION] modelisation.attribut : Colonnes absent du réel
 [ENT-NAVIGATION] modelisation.attribut : Entites absent du réel
 [ENT-NAVIGATION] modelisation.attribut : IndexAttributs absent du généré
 [ENT-NAVIGATION] modelisation.colonne : CleEtrangeresColonneReferencee absent du réel
 [ENT-NAVIGATION] modelisation.colonne : CleEtrangeresFkCleEtrangereColonne absent du réel
+[ENT-NAVIGATION] modelisation.entite : Ecrans absent du réel
 [ENT-NAVIGATION] modelisation.entite : EntitesEntiteParent absent du réel
 [ENT-NAVIGATION] modelisation.entite : EntitesInterface absent du réel
 [ENT-NAVIGATION] modelisation.entite : Interfaces absent du réel
+[ENT-NAVIGATION] modelisation.entite : LienTracabilites absent du réel
 [ENT-NAVIGATION] modelisation.entite : TableBds absent du réel
 [ENT-NAVIGATION] modelisation.enumeration : Attributs absent du réel
 [ENT-NAVIGATION] modelisation.index_entite : IndexAttributs absent du généré
@@ -1069,6 +1249,8 @@
 [ENT-NAVIGATION] org.agent : Commentaires absent du réel
 [ENT-NAVIGATION] org.agent : DelegationsDelegant absent du réel
 [ENT-NAVIGATION] org.agent : DelegationsDelegataire absent du réel
+[ENT-NAVIGATION] org.agent : DemandeChangementsDecideur absent du réel
+[ENT-NAVIGATION] org.agent : DemandeChangementsDemandeur absent du réel
 [ENT-NAVIGATION] org.agent : DerogationOrdres absent du réel
 [ENT-NAVIGATION] org.agent : ElementRaids absent du réel
 [ENT-NAVIGATION] org.agent : EntiteOrganisationnelle absent du réel
@@ -1076,19 +1258,24 @@
 [ENT-NAVIGATION] org.agent : ExecutionDeploiementsApprouvePar absent du réel
 [ENT-NAVIGATION] org.agent : ExecutionDeploiementsDeployePar absent du réel
 [ENT-NAVIGATION] org.agent : ExecutionGenerations absent du réel
+[ENT-NAVIGATION] org.agent : Exigences absent du réel
 [ENT-NAVIGATION] org.agent : FeuilleTempsFkFeuilleTempsAgent absent du réel
 [ENT-NAVIGATION] org.agent : FeuilleTempsValideur absent du réel
+[ENT-NAVIGATION] org.agent : Idees absent du réel
 [ENT-NAVIGATION] org.agent : MembreProjetsAffectePar absent du réel
 [ENT-NAVIGATION] org.agent : MembreProjetsFkMembreProjetAgent absent du réel
 [ENT-NAVIGATION] org.agent : PieceJointes absent du réel
+[ENT-NAVIGATION] org.agent : PostIts absent du réel
 [ENT-NAVIGATION] org.agent : PreferenceNotifications absent du réel
 [ENT-NAVIGATION] org.agent : ProjetsChefProjet absent du réel
 [ENT-NAVIGATION] org.agent : ProjetsCreateur absent du réel
 [ENT-NAVIGATION] org.agent : SaisieTemps absent du réel
+[ENT-NAVIGATION] org.agent : SessionAteliers absent du réel
 [ENT-NAVIGATION] org.agent : Taches absent du réel
 [ENT-NAVIGATION] org.agent : TicketsAssigne absent du réel
 [ENT-NAVIGATION] org.agent : TicketsRapporteur absent du réel
 [ENT-NAVIGATION] org.agent : ValidationPhases absent du réel
+[ENT-NAVIGATION] org.agent : Votes absent du réel
 [ENT-NAVIGATION] org.competence : AgentCompetences absent du généré
 [ENT-NAVIGATION] org.entite_organisationnelle : AffectationProjetsEntiteCible absent du réel
 [ENT-NAVIGATION] org.entite_organisationnelle : AffectationProjetsEntiteSource absent du réel
@@ -1113,7 +1300,9 @@
 [ENT-NAVIGATION] planif.ticket : Chronometres absent du réel
 [ENT-NAVIGATION] planif.ticket : LienTicketsCible absent du réel
 [ENT-NAVIGATION] planif.ticket : LienTicketsSource absent du réel
+[ENT-NAVIGATION] planif.ticket : LienTracabilites absent du réel
 [ENT-NAVIGATION] planif.ticket : SaisieTemps absent du réel
+[ENT-NAVIGATION] planif.ticket : UserStorys absent du réel
 [ENT-NAVIGATION] planif.type_ticket : Tickets absent du réel
 [ENT-NAVIGATION] planif.workflow : TypeTickets absent du réel
 [ENT-NAVIGATION] projet.affectation_projet : AffectationProjets absent du réel
@@ -1121,12 +1310,27 @@
 [ENT-NAVIGATION] projet.projet : Chronometres absent du réel
 [ENT-NAVIGATION] projet.projet : ConfigGeneration absent du réel
 [ENT-NAVIGATION] projet.projet : ConfigGenerations absent du généré
+[ENT-NAVIGATION] projet.projet : DemandeChangements absent du réel
 [ENT-NAVIGATION] projet.projet : DepotGitlabs absent du réel
+[ENT-NAVIGATION] projet.projet : Ecrans absent du réel
 [ENT-NAVIGATION] projet.projet : Environnements absent du réel
+[ENT-NAVIGATION] projet.projet : Exigences absent du réel
+[ENT-NAVIGATION] projet.projet : Idees absent du réel
+[ENT-NAVIGATION] projet.projet : RegleGestions absent du réel
 [ENT-NAVIGATION] projet.projet : SaisieTemps absent du réel
+[ENT-NAVIGATION] projet.projet : SessionAteliers absent du réel
+[ENT-NAVIGATION] projet.projet : TermeGlossaires absent du réel
+[ENT-NAVIGATION] projet.projet : UserStorys absent du réel
 [ENT-NAVIGATION] projet.type_projet : Projets absent du réel
 [ENT-NAVIGATION] temps.categorie_activite : Chronometres absent du réel
 [ENT-NAVIGATION] temps.categorie_activite : SaisieTemps absent du réel
+[ENT-PROPRIETE-TYPE] cadrage.idee.effort : Int16? (réel) / Int32? (généré)
+[ENT-PROPRIETE-TYPE] cadrage.idee.statut : StatutIdee (réel) / IdeeStatut (généré)
+[ENT-PROPRIETE-TYPE] cadrage.idee.valeur : Int16? (réel) / Int32? (généré)
+[ENT-PROPRIETE-TYPE] cadrage.session_atelier.duree_minuteur_min : Int16? (réel) / Int32? (généré)
+[ENT-PROPRIETE-TYPE] cadrage.session_atelier.statut : StatutSessionAtelier (réel) / SessionAtelierStatut (généré)
+[ENT-PROPRIETE-TYPE] cadrage.session_atelier.type_atelier : TypeAtelier (réel) / SessionAtelierTypeAtelier (généré)
+[ENT-PROPRIETE-TYPE] cadrage.vote.poids : Int16 (réel) / Int32 (généré)
 [ENT-PROPRIETE-TYPE] commun.abonnement.type_cible : TypeCibleCommentaire (réel) / String (généré)
 [ENT-PROPRIETE-TYPE] commun.commentaire.type_cible : TypeCibleCommentaire (réel) / String (généré)
 [ENT-PROPRIETE-TYPE] commun.historique.action : ActionHistorique (réel) / HistoriqueAction (généré)
@@ -1134,8 +1338,21 @@
 [ENT-PROPRIETE-TYPE] commun.historique.id : Int64 (réel) / Guid (généré)
 [ENT-PROPRIETE-TYPE] commun.parametre.type_valeur : TypeValeurParametre (réel) / ParametreTypeValeur (généré)
 [ENT-PROPRIETE-TYPE] commun.piece_jointe.taille_octets : Int64 (réel) / Int32 (généré)
+[ENT-PROPRIETE-TYPE] conception.action_ecran.ordre : Int16 (réel) / Int32 (généré)
+[ENT-PROPRIETE-TYPE] conception.action_ecran.type_action : TypeAction (réel) / ActionEcranTypeAction (généré)
+[ENT-PROPRIETE-TYPE] conception.champ_ecran.ordre : Int16 (réel) / Int32 (généré)
+[ENT-PROPRIETE-TYPE] conception.champ_ecran.type_champ : TypeChamp (réel) / ChampEcranTypeChamp (généré)
+[ENT-PROPRIETE-TYPE] conception.ecran.statut : StatutEcran (réel) / EcranStatut (généré)
+[ENT-PROPRIETE-TYPE] conception.ecran.type_ecran : TypeEcran (réel) / EcranTypeEcran (généré)
 [ENT-PROPRIETE-TYPE] deploiement.environnement.type_environnement : TypeEnvironnement (réel) / EnvironnementTypeEnvironnement (généré)
 [ENT-PROPRIETE-TYPE] deploiement.execution_deploiement.statut : StatutDeploiement (réel) / ExecutionDeploiementStatut (généré)
+[ENT-PROPRIETE-TYPE] exigences.critere_acceptation.ordre : Int16 (réel) / Int32 (généré)
+[ENT-PROPRIETE-TYPE] exigences.demande_changement.statut : StatutDemandeChangement (réel) / DemandeChangementStatut (généré)
+[ENT-PROPRIETE-TYPE] exigences.exigence.priorite : PrioriteExigence (réel) / ExigencePriorite (généré)
+[ENT-PROPRIETE-TYPE] exigences.exigence.statut : StatutExigence (réel) / ExigenceStatut (généré)
+[ENT-PROPRIETE-TYPE] exigences.exigence.type_exigence : TypeExigence (réel) / ExigenceTypeExigence (généré)
+[ENT-PROPRIETE-TYPE] exigences.user_story.priorite : PrioriteExigence (réel) / UserStoryPriorite (généré)
+[ENT-PROPRIETE-TYPE] exigences.user_story.statut : StatutUserStory (réel) / UserStoryStatut (généré)
 [ENT-PROPRIETE-TYPE] modelisation.association.nature : NatureAssociation (réel) / AssociationNature (généré)
 [ENT-PROPRIETE-TYPE] modelisation.association.regle_suppression : RegleSuppression (réel) / AssociationRegleSuppression (généré)
 [ENT-PROPRIETE-TYPE] modelisation.attribut.controle_ui : ControleUi? (réel) / AttributControleUi? (généré)
@@ -1223,6 +1440,9 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Modelisation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Contracts : Cadrage absent du réel
+[STRUCT-MODULE] src/Gprojet-Backend/Contracts : Conception absent du réel
+[STRUCT-MODULE] src/Gprojet-Backend/Contracts : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Reporting absent du généré
@@ -1235,37 +1455,61 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Jobs absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Modelisation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Stockage absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Mapping : Cadrage absent du réel
+[STRUCT-MODULE] src/Gprojet-Backend/Mapping : Conception absent du réel
+[STRUCT-MODULE] src/Gprojet-Backend/Mapping : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Cadrage absent du réel
+[STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Conception absent du réel
+[STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Audit absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Repositories : Cadrage absent du réel
+[STRUCT-MODULE] src/Gprojet-Backend/Repositories : Conception absent du réel
+[STRUCT-MODULE] src/Gprojet-Backend/Repositories : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Migrations absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Services : Cadrage absent du réel
+[STRUCT-MODULE] src/Gprojet-Backend/Services : Conception absent du réel
+[STRUCT-MODULE] src/Gprojet-Backend/Services : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Web : Hubs absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Web : Jobs absent du généré
+[STRUCT-MODULE] src/Gprojet-Front/Api : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Commun absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Api : Conception absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Deploiement absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Api : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Modelisation absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Organisation absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Planification absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Projets absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Temps absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Models : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Commun absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Models : Conception absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Models : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Front/Pages : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Commun absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Pages : Conception absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Pages : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Front/Services : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Commun absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Services : Conception absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Deploiement absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Services : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Modelisation absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Organisation absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Planification absent du réel

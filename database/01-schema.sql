@@ -25,6 +25,9 @@ CREATE SCHEMA IF NOT EXISTS temps;
 CREATE SCHEMA IF NOT EXISTS commun;
 CREATE SCHEMA IF NOT EXISTS modelisation;
 CREATE SCHEMA IF NOT EXISTS deploiement;
+CREATE SCHEMA IF NOT EXISTS cadrage;
+CREATE SCHEMA IF NOT EXISTS exigences;
+CREATE SCHEMA IF NOT EXISTS conception;
 
 -- =============================================================================
 -- SCHÉMA org — Organisation hiérarchique
@@ -1495,3 +1498,320 @@ CREATE TABLE deploiement.execution_deploiement (
 CREATE INDEX ix_execution_deploiement_environnement ON deploiement.execution_deploiement (environnement_id, debut_le DESC);
 CREATE INDEX ix_execution_deploiement_deploye_par ON deploiement.execution_deploiement (deploye_par_id);
 CREATE INDEX ix_execution_deploiement_approuve_par ON deploiement.execution_deploiement (approuve_par_id);
+
+-- =============================================================================
+-- SCHÉMA cadrage — Brainstorming et cadrage (idées, ateliers, post-its, votes)
+-- =============================================================================
+
+CREATE TABLE cadrage.idee (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    numero               integer NOT NULL,           -- IDE-001 : numéro lisible par projet
+    titre                varchar(200) NOT NULL,
+    contexte             text,
+    problematique        text,
+    objectifs            text,
+    beneficiaires        text,
+    contraintes_reglementaires text,
+    statut               varchar(15) NOT NULL DEFAULT 'PROPOSEE' CHECK (statut IN ('PROPOSEE','RETENUE','ECARTEE','CONVERTIE')),
+    valeur               smallint CHECK (valeur BETWEEN 1 AND 5),   -- priorisation valeur / effort
+    effort               smallint CHECK (effort BETWEEN 1 AND 5),
+    auteur_id            uuid REFERENCES org.agent(id) ON DELETE SET NULL,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_idee_numero ON cadrage.idee (projet_id, numero);   -- jamais réutilisé (traçabilité)
+CREATE INDEX ix_idee_auteur ON cadrage.idee (auteur_id);
+
+CREATE TABLE cadrage.session_atelier (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    titre                varchar(200) NOT NULL,
+    type_atelier         varchar(20) NOT NULL DEFAULT 'LIBRE' CHECK (type_atelier IN ('LIBRE','SWOT','CINQ_POURQUOI','PERSONA','EMPATHY_MAP','LEAN_CANVAS','MOSCOW','PARTIES_PRENANTES')),
+    statut               varchar(15) NOT NULL DEFAULT 'PLANIFIEE' CHECK (statut IN ('PLANIFIEE','EN_COURS','TERMINEE')),
+    animateur_id         uuid REFERENCES org.agent(id) ON DELETE SET NULL,
+    debut_le             timestamptz,
+    fin_le               timestamptz,
+    duree_minuteur_min   smallint CHECK (duree_minuteur_min > 0),
+    est_anonyme          boolean NOT NULL DEFAULT false,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid,
+    CONSTRAINT ck_session_atelier_dates CHECK (fin_le IS NULL OR debut_le IS NULL OR fin_le >= debut_le)
+);
+CREATE INDEX ix_session_atelier_projet ON cadrage.session_atelier (projet_id);
+CREATE INDEX ix_session_atelier_animateur ON cadrage.session_atelier (animateur_id);
+
+CREATE TABLE cadrage.post_it (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    session_id           uuid NOT NULL REFERENCES cadrage.session_atelier(id) ON DELETE CASCADE,
+    auteur_id            uuid REFERENCES org.agent(id) ON DELETE SET NULL,   -- masqué à l'affichage en mode anonyme
+    libelle              varchar(500) NOT NULL,      -- texte du post-it
+    groupe               varchar(100),               -- regroupement ou zone du modèle d'atelier (ex. FORCES en SWOT)
+    position_x           numeric(10,2) NOT NULL DEFAULT 0,
+    position_y           numeric(10,2) NOT NULL DEFAULT 0,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE INDEX ix_post_it_session ON cadrage.post_it (session_id);
+CREATE INDEX ix_post_it_auteur ON cadrage.post_it (auteur_id);
+
+CREATE TABLE cadrage.vote (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    agent_id             uuid NOT NULL REFERENCES org.agent(id) ON DELETE RESTRICT,
+    post_it_id           uuid REFERENCES cadrage.post_it(id) ON DELETE CASCADE,
+    idee_id              uuid REFERENCES cadrage.idee(id) ON DELETE CASCADE,
+    poids                smallint NOT NULL DEFAULT 1 CHECK (poids BETWEEN 1 AND 10),
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid,
+    CONSTRAINT ck_vote_cible CHECK (num_nonnulls(post_it_id, idee_id) = 1)
+);
+CREATE UNIQUE INDEX ux_vote_post_it ON cadrage.vote (agent_id, post_it_id) WHERE NOT est_supprime;   -- un vote par agent et par post-it
+CREATE UNIQUE INDEX ux_vote_idee ON cadrage.vote (agent_id, idee_id) WHERE NOT est_supprime;         -- un vote par agent et par idée
+CREATE INDEX ix_vote_post_it ON cadrage.vote (post_it_id);
+CREATE INDEX ix_vote_idee ON cadrage.vote (idee_id);
+
+-- =============================================================================
+-- SCHÉMA exigences — Exigences, user stories, règles de gestion, glossaire, changements, traçabilité
+-- =============================================================================
+
+CREATE TABLE exigences.exigence (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    numero               integer NOT NULL,           -- EXG-001
+    type_exigence        varchar(20) NOT NULL CHECK (type_exigence IN ('FONCTIONNELLE','NON_FONCTIONNELLE')),
+    titre                varchar(250) NOT NULL,
+    description          text,
+    priorite             varchar(10) NOT NULL DEFAULT 'SHOULD' CHECK (priorite IN ('MUST','SHOULD','COULD','WONT')),
+    source               varchar(200),
+    statut               varchar(15) NOT NULL DEFAULT 'BROUILLON' CHECK (statut IN ('BROUILLON','A_VALIDER','VALIDEE','REJETEE','OBSOLETE')),
+    idee_id              uuid REFERENCES cadrage.idee(id) ON DELETE SET NULL,      -- conversion idée → exigence (lien conservé)
+    post_it_id           uuid REFERENCES cadrage.post_it(id) ON DELETE SET NULL,   -- conversion post-it → exigence
+    valide_par_id        uuid REFERENCES org.agent(id) ON DELETE SET NULL,
+    valide_le            timestamptz,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_exigence_numero ON exigences.exigence (projet_id, numero);
+CREATE INDEX ix_exigence_idee ON exigences.exigence (idee_id);
+CREATE INDEX ix_exigence_post_it ON exigences.exigence (post_it_id);
+CREATE INDEX ix_exigence_valide_par ON exigences.exigence (valide_par_id);
+
+CREATE TABLE exigences.user_story (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    numero               integer NOT NULL,           -- US-001
+    exigence_id          uuid REFERENCES exigences.exigence(id) ON DELETE SET NULL,
+    en_tant_que          varchar(200) NOT NULL,
+    je_veux              text NOT NULL,
+    afin_de              text,
+    priorite             varchar(10) NOT NULL DEFAULT 'SHOULD' CHECK (priorite IN ('MUST','SHOULD','COULD','WONT')),
+    statut               varchar(15) NOT NULL DEFAULT 'BROUILLON' CHECK (statut IN ('BROUILLON','PRETE','REALISEE','ABANDONNEE')),
+    ticket_id            uuid REFERENCES planif.ticket(id) ON DELETE SET NULL,     -- story réalisée par un ticket
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_user_story_numero ON exigences.user_story (projet_id, numero);
+CREATE INDEX ix_user_story_exigence ON exigences.user_story (exigence_id);
+CREATE INDEX ix_user_story_ticket ON exigences.user_story (ticket_id);
+
+CREATE TABLE exigences.critere_acceptation (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    user_story_id        uuid NOT NULL REFERENCES exigences.user_story(id) ON DELETE CASCADE,
+    ordre                smallint NOT NULL DEFAULT 0,
+    etant_donne          text NOT NULL,              -- Gherkin : Étant donné / Quand / Alors
+    quand                text NOT NULL,
+    alors                text NOT NULL,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE INDEX ix_critere_acceptation_user_story ON exigences.critere_acceptation (user_story_id, ordre);
+
+CREATE TABLE exigences.regle_gestion (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    numero               integer NOT NULL,           -- RG-001
+    titre                varchar(250) NOT NULL,
+    description          text NOT NULL,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_regle_gestion_numero ON exigences.regle_gestion (projet_id, numero);
+
+CREATE TABLE exigences.terme_glossaire (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    terme                varchar(150) NOT NULL,
+    definition           text NOT NULL,
+    synonymes            varchar(500),
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_terme_glossaire ON exigences.terme_glossaire (projet_id, terme) WHERE NOT est_supprime;
+
+CREATE TABLE exigences.demande_changement (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    numero               integer NOT NULL,           -- DC-001
+    titre                varchar(250) NOT NULL,
+    description          text NOT NULL,
+    exigence_id          uuid REFERENCES exigences.exigence(id) ON DELETE SET NULL,
+    demandeur_id         uuid NOT NULL REFERENCES org.agent(id) ON DELETE RESTRICT,
+    analyse_impact       text,
+    impact_charge_jh     numeric(8,2) CHECK (impact_charge_jh >= 0),
+    statut               varchar(15) NOT NULL DEFAULT 'SOUMISE' CHECK (statut IN ('SOUMISE','EN_ANALYSE','ACCEPTEE','REJETEE','REALISEE')),
+    decideur_id          uuid REFERENCES org.agent(id) ON DELETE SET NULL,
+    decide_le            timestamptz,
+    motif_decision       text,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid,
+    CONSTRAINT ck_demande_changement_motif CHECK (statut <> 'REJETEE' OR motif_decision IS NOT NULL)
+);
+CREATE UNIQUE INDEX ux_demande_changement_numero ON exigences.demande_changement (projet_id, numero);
+CREATE INDEX ix_demande_changement_exigence ON exigences.demande_changement (exigence_id);
+CREATE INDEX ix_demande_changement_demandeur ON exigences.demande_changement (demandeur_id);
+CREATE INDEX ix_demande_changement_decideur ON exigences.demande_changement (decideur_id);
+
+-- =============================================================================
+-- SCHÉMA conception — Écrans, champs et actions
+-- =============================================================================
+
+CREATE TABLE conception.ecran (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    numero               integer NOT NULL,           -- ECR-001
+    nom                  varchar(150) NOT NULL,
+    module_fonctionnel   varchar(100),
+    description          text,                       -- rôle de l'écran
+    profils_autorises    varchar(500),
+    type_ecran           varchar(20) NOT NULL DEFAULT 'FORMULAIRE' CHECK (type_ecran IN ('LISTE','DETAIL','FORMULAIRE','TABLEAU_DE_BORD','AUTRE')),
+    statut               varchar(15) NOT NULL DEFAULT 'BROUILLON' CHECK (statut IN ('BROUILLON','A_VALIDER','VALIDE')),
+    entite_id            uuid REFERENCES modelisation.entite(id) ON DELETE SET NULL,   -- entité principale (lien écran ↔ MLD)
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_ecran_numero ON conception.ecran (projet_id, numero);
+CREATE INDEX ix_ecran_entite ON conception.ecran (entite_id);
+
+CREATE TABLE conception.champ_ecran (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    ecran_id             uuid NOT NULL REFERENCES conception.ecran(id) ON DELETE CASCADE,
+    ordre                smallint NOT NULL DEFAULT 0,
+    libelle              varchar(150) NOT NULL,
+    nom_technique        varchar(100) NOT NULL,
+    type_champ           varchar(15) NOT NULL DEFAULT 'TEXTE' CHECK (type_champ IN ('TEXTE','ZONE_TEXTE','NOMBRE','DATE','LISTE','CASE_A_COCHER','FICHIER')),
+    est_obligatoire      boolean NOT NULL DEFAULT false,
+    regle_validation     varchar(500),
+    source               varchar(200),
+    attribut_id          uuid REFERENCES modelisation.attribut(id) ON DELETE SET NULL,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_champ_ecran_nom ON conception.champ_ecran (ecran_id, nom_technique) WHERE NOT est_supprime;
+CREATE INDEX ix_champ_ecran_attribut ON conception.champ_ecran (attribut_id);
+
+CREATE TABLE conception.action_ecran (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    ecran_id             uuid NOT NULL REFERENCES conception.ecran(id) ON DELETE CASCADE,
+    ordre                smallint NOT NULL DEFAULT 0,
+    libelle              varchar(150) NOT NULL,
+    type_action          varchar(15) NOT NULL CHECK (type_action IN ('CREER','MODIFIER','SUPPRIMER','VALIDER','EXPORTER','NAVIGUER','AUTRE')),
+    endpoint_api         varchar(300),               -- lien écran ↔ endpoint API (ex. POST /api/projets)
+    message              varchar(500),               -- confirmation ou retour affiché
+    ecran_cible_id       uuid REFERENCES conception.ecran(id) ON DELETE SET NULL,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE INDEX ix_action_ecran_ecran ON conception.action_ecran (ecran_id, ordre);
+CREATE INDEX ix_action_ecran_cible ON conception.action_ecran (ecran_cible_id);
+
+-- ----- Traçabilité : exigence ↔ écran / ticket / entité du modèle / règle de gestion (une cible par lien) -----
+
+CREATE TABLE exigences.lien_tracabilite (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    exigence_id          uuid NOT NULL REFERENCES exigences.exigence(id) ON DELETE CASCADE,
+    ecran_id             uuid REFERENCES conception.ecran(id) ON DELETE CASCADE,
+    ticket_id            uuid REFERENCES planif.ticket(id) ON DELETE CASCADE,
+    entite_id            uuid REFERENCES modelisation.entite(id) ON DELETE CASCADE,
+    regle_gestion_id     uuid REFERENCES exigences.regle_gestion(id) ON DELETE CASCADE,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid,
+    CONSTRAINT ck_lien_tracabilite_cible CHECK (num_nonnulls(ecran_id, ticket_id, entite_id, regle_gestion_id) = 1)
+);
+CREATE UNIQUE INDEX ux_lien_tracabilite_ecran ON exigences.lien_tracabilite (exigence_id, ecran_id) WHERE NOT est_supprime;
+CREATE UNIQUE INDEX ux_lien_tracabilite_ticket ON exigences.lien_tracabilite (exigence_id, ticket_id) WHERE NOT est_supprime;
+CREATE UNIQUE INDEX ux_lien_tracabilite_entite ON exigences.lien_tracabilite (exigence_id, entite_id) WHERE NOT est_supprime;
+CREATE UNIQUE INDEX ux_lien_tracabilite_regle ON exigences.lien_tracabilite (exigence_id, regle_gestion_id) WHERE NOT est_supprime;
+CREATE INDEX ix_lien_tracabilite_ecran ON exigences.lien_tracabilite (ecran_id);
+CREATE INDEX ix_lien_tracabilite_ticket ON exigences.lien_tracabilite (ticket_id);
+CREATE INDEX ix_lien_tracabilite_entite ON exigences.lien_tracabilite (entite_id);
+CREATE INDEX ix_lien_tracabilite_regle ON exigences.lien_tracabilite (regle_gestion_id);

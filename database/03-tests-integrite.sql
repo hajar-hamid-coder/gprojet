@@ -110,3 +110,19 @@ INSERT INTO modelisation.attribut (entite_id, nom, nom_technique, type_logique, 
 SELECT uuid_extract_version(id) FROM modelisation.attribut LIMIT 1;
 \echo '--- T18 xmin disponible pour la concurrence optimiste'
 SELECT xmin IS NOT NULL AS xmin_ok FROM projet.projet LIMIT 1;
+
+-- Cadrage, exigences (P14-T01)
+\echo '--- T19 attendu OK : idee, session, post-it, vote et exigence'
+INSERT INTO cadrage.idee (id, projet_id, numero, titre) VALUES ('00000000-0000-7000-8000-000000000101','00000000-0000-7000-8000-0000000000b1',1,'Portail citoyen');
+INSERT INTO cadrage.session_atelier (id, projet_id, titre, type_atelier) VALUES ('00000000-0000-7000-8000-000000000102','00000000-0000-7000-8000-0000000000b1','Atelier SWOT','SWOT');
+INSERT INTO cadrage.post_it (id, session_id, libelle, groupe) VALUES ('00000000-0000-7000-8000-000000000103','00000000-0000-7000-8000-000000000102','Delais trop longs','FAIBLESSES');
+INSERT INTO cadrage.vote (agent_id, post_it_id) VALUES ('00000000-0000-7000-8000-0000000000a3','00000000-0000-7000-8000-000000000103');
+INSERT INTO exigences.exigence (id, projet_id, numero, type_exigence, titre, post_it_id) VALUES ('00000000-0000-7000-8000-000000000104','00000000-0000-7000-8000-0000000000b1',1,'FONCTIONNELLE','Suivre une demande','00000000-0000-7000-8000-000000000103') RETURNING numero;
+\echo '--- T20 attendu ERREUR : deuxieme vote du meme agent sur le meme post-it'
+INSERT INTO cadrage.vote (agent_id, post_it_id) VALUES ('00000000-0000-7000-8000-0000000000a3','00000000-0000-7000-8000-000000000103');
+\echo '--- T21 attendu ERREUR : vote sur un post-it et une idee a la fois'
+INSERT INTO cadrage.vote (agent_id, post_it_id, idee_id) VALUES ('00000000-0000-7000-8000-0000000000a4','00000000-0000-7000-8000-000000000103','00000000-0000-7000-8000-000000000101');
+\echo '--- T22 attendu ERREUR : lien de tracabilite sans cible'
+INSERT INTO exigences.lien_tracabilite (exigence_id) VALUES ('00000000-0000-7000-8000-000000000104');
+\echo '--- T23 attendu ERREUR : demande de changement rejetee sans motif'
+INSERT INTO exigences.demande_changement (projet_id, numero, titre, description, demandeur_id, statut) VALUES ('00000000-0000-7000-8000-0000000000b1',1,'Ajout export','Exporter en PDF','00000000-0000-7000-8000-0000000000a3','REJETEE');

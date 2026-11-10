@@ -5,26 +5,26 @@
 ### Objet
 
 Vérifier que le métamodèle, la transformation MCD → MLD (`TransformationMcdMld`) et le générateur de MPD (`GenerateurMpdPostgres`) savent redonner le
-schéma de la plateforme elle-même (`database/01-schema.sql`, 67 tables), et consigner tout ce qu'ils ne savent pas exprimer.
+schéma de la plateforme elle-même (`database/01-schema.sql`, 81 tables), et consigner tout ce qu'ils ne savent pas exprimer.
 
 ### Méthode
 
 La chaîne est entièrement rejouée par le test d'intégration `ModelePlateformeTests` (pg-test, deux bases jetables `gp_mpd_*` supprimées à la fin) :
 
 1. `database/01-schema.sql` est chargé dans une base vierge, son catalogue lu par `LecteurCataloguePostgres` ;
-2. rétro-ingénierie (`RetroIngenierieMcd`) : 62 entités, 5 associations N:N, 111 associations binaires, énumérations ;
+2. rétro-ingénierie (`RetroIngenierieMcd`) : 76 entités, 5 associations N:N, 146 associations binaires, énumérations ;
 3. ajustements déclaratifs (`tests/Gprojet-Backend.Tests/Integration/AjustementsModelePlateforme.cs`, voir plus bas) ;
 4. export au format d'échange versionné (format 1) : **`database/modele-plateforme.json`**, le modèle de la plateforme ; le test exige que le fichier du
    dépôt soit celui que la chaîne régénère, octet par octet ;
 5. contrôle de cohérence : aucun défaut de gravité ERREUR ;
-6. MLD (types physiques de `modelisation.correspondance_type`, cible POSTGRESQL) : 67 tables ; MPD : **`database/modele-plateforme.sql`** (vérifié octet
+6. MLD (types physiques de `modelisation.correspondance_type`, cible POSTGRESQL) : 81 tables ; MPD : **`database/modele-plateforme.sql`** (vérifié octet
    par octet, génération déterministe) ;
 7. le MPD est chargé dans la seconde base, et les deux catalogues sont comparés avec les requêtes de `scripts/comparer-schema.py` (portées à
    l'identique dans `ComparateurSchema`, car la CI n'a ni psql ni Python) ; la liste des écarts doit être exactement **`database/modele-plateforme.ecarts.txt`**,
    et leur répartition par catégorie celle du tableau ci-dessous.
 
 Un second test (`ModelisationApiTests.Modele_de_la_plateforme_du_depot_importe_sans_erreur_redonne_le_MPD_du_depot`) importe
-`database/modele-plateforme.json` par l'API (`POST …/modeles/import`) : modèle créé sans défaut ERREUR, MLD persisté de 67 tables, et script
+`database/modele-plateforme.json` par l'API (`POST …/modeles/import`) : modèle créé sans défaut ERREUR, MLD persisté de 81 tables, et script
 `GET …/mpd/sql` identique à `database/modele-plateforme.sql`.
 
 Après une évolution voulue du schéma ou du générateur : `GP_REGENERER_MODELE_PLATEFORME=1 dotnet test --filter ModelePlateformeTests` réécrit
@@ -40,14 +40,14 @@ python scripts/comparer-schema.py --gauche database/01-schema.sql --droite datab
 `cmp_droite`), puis appliquent **les mêmes requêtes, la même exclusion** (`__EFMigrationsHistory`, schéma `quartz`) que le mode par défaut, qui
 reste inchangé (`0 écart` pour la migration EF, `--auto-test` toujours vert). Aucune exclusion n'a été ajoutée pour P10-T06.
 
-Résultat (2026-11-02) : objets comparés côté référence : schéma=8, extension=2, relation=68, colonne=1031, contrainte=842, index=214, trigger=1,
-fonction=1, lignes=67 ; **660 écarts**, code de sortie 1. La sortie est identique, ligne pour ligne, à `database/modele-plateforme.ecarts.txt`.
+Résultat (2026-11-10, P14-T01) : objets comparés côté référence : schéma=11, extension=2, relation=82, colonne=1250, contrainte=1015, index=266, trigger=1,
+fonction=1, lignes=81 ; **821 écarts**, code de sortie 1. La sortie est identique, ligne pour ligne, à `database/modele-plateforme.ecarts.txt`.
 
-En lecture sémantique (appariement par table + définition, nom ignoré), ces 660 lignes se ramènent à :
+En lecture sémantique (appariement par table + définition, nom ignoré), ces 821 lignes se ramènent à :
 
-- **190 objets identiques au nom près** (122 clés étrangères, 59 CHECK d'énumération, 9 index uniques), soit 380 lignes : toutes les clés étrangères
+- **237 objets identiques au nom près** (156 clés étrangères, 72 CHECK d'énumération, 9 index uniques), soit 474 lignes : toutes les clés étrangères
   (colonnes, cible, `ON DELETE`) et tous les CHECK d'énumération sont restitués ;
-- **280 lignes d'écarts de fond**, tous dus à ce que le métamodèle ou le générateur ne savent pas exprimer (détail ci-dessous) ;
+- **347 lignes d'écarts de fond**, tous dus à ce que le métamodèle ou le générateur ne savent pas exprimer (détail ci-dessous) ;
 - aucun écart où le schéma régénéré serait **plus strict** que la référence (c'est l'objet de l'ajustement « unicités conditionnelles »).
 
 ### Ajustements apportés au modèle rétro-ingéniéré
@@ -58,32 +58,32 @@ Tous sont dans `AjustementsModelePlateforme` (code de test versionné, chaque ci
 |---|---|---|
 | Modules : nom lisible et espace de noms relatif au namespace racine `Gprojet` (`org` → `Organisation`…) | aucun | modules métier de CLAUDE.md ; convention du générateur (P11-T07) : `{racine}.Backend.Entities.{module}` redonne `Gprojet.Backend.Entities.Organisation` |
 | `commun.historique` sans jeton de concurrence (P11-T07) | aucun (`xmin` est une colonne système) | l'historique est en ajout seul : le code réel ne lui donne pas de jeton |
-| Nature d'association déduite de la règle : CASCADE → composition, SET NULL → agrégation (57 et 13 associations) | aucun (R8 redonne le même `ON DELETE`) | la nature porte l'intention, la règle n'en est que la conséquence |
+| Nature d'association déduite de la règle : CASCADE → composition, SET NULL → agrégation (79 et 29 associations) | aucun (R8 redonne le même `ON DELETE`) | la nature porte l'intention, la règle n'en est que la conséquence |
 | 4 unicités conditionnelles retirées : `org.rattachement.agent_id` (`WHERE date_fin IS NULL`), `planif.statut_workflow.workflow_id` (`est_initial`), `planif.workflow.type_element` (`est_defaut`), `projet.affectation_projet.projet_id` (`est_active`) | 4 index uniques en moins | la rétro-ingénierie les lit comme des unicités simples ; le schéma régénéré interdisait alors, par exemple, plus d'un rattachement par agent, historique compris |
 | 5 énumérations non reconnues déclarées : `modele_domaine.sgbd_cible`, `config_generation.stack_back` / `stack_front` / `architecture` (IN à une valeur, normalisé `col = 'X'` par PostgreSQL), `patte.card_min` (IN numérique, stockage ENTIER, codes ZERO / UN) | 5 CHECK régénérés, de même définition normalisée | intention exprimée par `CHECK (col IN (…))` dans 01-schema.sql |
 
 Déjà fidèles sans ajustement : rôles des pattes (noms des colonnes de FK, réflexives), règles `ON DELETE`, options audit / suppression logique
 (colonnes présentes) et concurrence (`xmin`, option par défaut, sauf l'historique), longueurs `varchar`, précisions `numeric`, valeurs par défaut de la liste blanche,
-nullabilité, les 67 tables et leurs 1031 colonnes au type près.
+nullabilité, les 81 tables et leurs 1250 colonnes au type près.
 
 ### Écarts irréductibles
 
-Nombre de lignes de `database/modele-plateforme.ecarts.txt` par cause (total 660) :
+Nombre de lignes de `database/modele-plateforme.ecarts.txt` par cause (total 821) :
 
 | Catégorie | Lignes | Écart | Justification | Conséquence pour le générateur |
 |---|---:|---|---|---|
-| contrainte | 244 | 122 clés étrangères : `fk_<table>_<colonne>` au lieu du nom automatique PostgreSQL (`<table>_<colonne>_fkey`) ; définition identique | convention de nommage du générateur (T03) ; le format d'échange ne porte pas les noms de contraintes (le MLD persisté permet de surcharger un nom de FK, mais ce n'est pas le modèle) | aucune ; une convention de nommage paramétrable serait à décider si l'on veut 0 écart nominal |
-| contrainte | 118 | 59 CHECK d'énumération : `ck_<table>_<colonne>` au lieu de `<table>_<colonne>_check` ; définition identique | idem | idem |
-| contrainte | 55 | CHECK métier absents : bornes (`BETWEEN 0 AND 100`, `> 0`), ordre de dates, `a <> b`, implications (`statut <> 'REJETEE' OR motif IS NOT NULL`), motifs regex, `num_nonnulls`, `EXTRACT(isodow …)` | le métamodèle n'a pas de contrainte d'entité ; `valeur_min` / `valeur_max` / `regex_validation` de l'attribut sont des règles d'interface, non traduites en SQL | à envisager : traduire `valeur_min` / `valeur_max` / `regex_validation` en CHECK, et une « contrainte d'entité » (expression) pour le reste |
+| contrainte | 312 | 156 clés étrangères : `fk_<table>_<colonne>` au lieu du nom automatique PostgreSQL (`<table>_<colonne>_fkey`) ; définition identique | convention de nommage du générateur (T03) ; le format d'échange ne porte pas les noms de contraintes (le MLD persisté permet de surcharger un nom de FK, mais ce n'est pas le modèle) | aucune ; une convention de nommage paramétrable serait à décider si l'on veut 0 écart nominal |
+| contrainte | 144 | 72 CHECK d'énumération : `ck_<table>_<colonne>` au lieu de `<table>_<colonne>_check` ; définition identique | idem | idem |
+| contrainte | 64 | CHECK métier absents : bornes (`BETWEEN 0 AND 100`, `> 0`), ordre de dates, `a <> b`, implications (`statut <> 'REJETEE' OR motif IS NOT NULL`), motifs regex, `num_nonnulls`, `EXTRACT(isodow …)` | le métamodèle n'a pas de contrainte d'entité ; `valeur_min` / `valeur_max` / `regex_validation` de l'attribut sont des règles d'interface, non traduites en SQL | à envisager : traduire `valeur_min` / `valeur_max` / `regex_validation` en CHECK, et une « contrainte d'entité » (expression) pour le reste |
 | index | 18 | 9 index uniques identiques au nom près (`ux_entite_code` au lieu de `ux_entite_organisationnelle_code`…) | convention de nommage `ux_<table>_<colonnes>` | aucune |
-| index | 97 | index non uniques absents (dont 2 GiST sur `ltree`) ; 94 portent sur au moins une colonne `*_id` | `INDEX_ENTITE` existe dans le métamodèle mais n'est traduit ni par la transformation MCD → MLD ni par le MPD ; `index_attribut` ne peut viser qu'un attribut, pas une colonne de FK issue d'une patte ; pas de méthode d'index | **à faire** : traduire `INDEX_ENTITE` (artefact « INDEX → CREATE INDEX » de 03-mcd.md), permettre un index sur une patte, indexer d'office les colonnes de FK |
-| index | 24 | index uniques multi-colonnes absents (`(module_id, nom_technique)`, `(agent_id, semaine_debut)`…) | même cause (unicité composite = `INDEX_ENTITE` unique, non traduit ; la plupart mêlent une colonne de FK) | idem |
+| index | 121 | index non uniques absents (dont 2 GiST sur `ltree`) ; 118 portent sur au moins une colonne `*_id` | `INDEX_ENTITE` existe dans le métamodèle mais n'est traduit ni par la transformation MCD → MLD ni par le MPD ; `index_attribut` ne peut viser qu'un attribut, pas une colonne de FK issue d'une patte ; pas de méthode d'index | **à faire** : traduire `INDEX_ENTITE` (artefact « INDEX → CREATE INDEX » de 03-mcd.md), permettre un index sur une patte, indexer d'office les colonnes de FK |
+| index | 38 | index uniques multi-colonnes absents (`(module_id, nom_technique)`, `(agent_id, semaine_debut)`…) | même cause (unicité composite = `INDEX_ENTITE` unique, non traduit ; la plupart mêlent une colonne de FK) | idem |
 | index | 4 | unicités conditionnelles retirées par ajustement (voir ci-dessus) | prédicat métier non exprimable | à envisager : prédicat sur `INDEX_ENTITE` ; côté rétro-ingénierie, ignorer ces index au lieu d'en faire des unicités |
 | index | 4 | `ux_agent_keycloak` (`WHERE keycloak_sub IS NOT NULL`) et `ux_entite_responsable` (`… IS NOT NULL AND NOT est_supprime`) : régénérés `WHERE NOT est_supprime` sous un autre nom | le générateur ne produit que le filtre `WHERE NOT est_supprime` ; pour `responsable_id` c'est équivalent (NULL jamais en collision) ; pour `keycloak_sub`, la référence compte aussi les lignes supprimées | aucune (écart de forme) |
 | index | 1 | `ux_ticket_numero` : régénéré `WHERE NOT est_supprime`, la référence est totale | le générateur rend partielle toute unicité d'une table à suppression logique | à envisager : option « unicité totale » |
 | index | 1 | `ux_agent_email` sur `lower(email)` absent | pas d'index sur expression | à envisager avec la traduction de `INDEX_ENTITE` |
-| colonne | 57 | énumérations en `varchar(30)` au lieu de `varchar(n)` (n de 1 à 20) | la correspondance ENUM → `varchar(30)` est fixe ; la longueur d'un attribut ENUM est ignorée | à envisager : longueur d'énumération = plus long code, ou longueur de l'attribut |
-| colonne | 23 | `integer` au lieu de `smallint` (20) ou `bigint` (`piece_jointe.taille_octets`, `depot_gitlab.groupe_gitlab_id` et `depot_gitlab_id`) | type logique ENTIER unique → `integer` | à envisager : taille d'entier (court / long) |
+| colonne | 70 | énumérations en `varchar(30)` au lieu de `varchar(n)` (n de 1 à 20) | la correspondance ENUM → `varchar(30)` est fixe ; la longueur d'un attribut ENUM est ignorée | à envisager : longueur d'énumération = plus long code, ou longueur de l'attribut |
+| colonne | 30 | `integer` au lieu de `smallint` (27) ou `bigint` (`piece_jointe.taille_octets`, `depot_gitlab.groupe_gitlab_id` et `depot_gitlab_id`) | type logique ENTIER unique → `integer` | à envisager : taille d'entier (court / long) |
 | colonne | 4 | `varchar(n)` au lieu de `char(n)` (empreintes SHA, `commit_sha`) | pas de texte à longueur fixe | aucune (équivalent fonctionnel) |
 | colonne | 2 | `text` au lieu de `ltree` (`entite_organisationnelle.chemin`, `projet.chemin_entite`) | type propre à une extension | à envisager : type physique libre par attribut (surcharge) |
 | colonne | 1 | `text` au lieu de `inet` (`historique.adresse_ip`) | idem | idem |
