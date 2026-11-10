@@ -1,0 +1,291 @@
+@page "/projets/{ProjetId:guid}/brainstorming"
+@using Gprojet.Backend.Contracts.Cadrage
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Cadrage
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject CadrageService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["CadTitre"]</PageTitle>
+<p><a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["CadRetourProjet"]</a></p>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _projet is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["CadErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@T["CadTitre"]</h1>
+        <span class="subtitle">@_projet.Code @_projet.Intitule</span>
+    </div>
+
+    <section class="card-container animate-in cad-page" aria-labelledby="cad-sessions-titre">
+        <h2 id="cad-sessions-titre">@T["CadSessionsTitre"]</h2>
+        @if (_sessions.Count == 0)
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+                <p class="title">@T["CadSessionsVide"]</p>
+                <p class="desc">@T["CadSessionsVideDesc"]</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrapper">
+                <table class="data-table md-table">
+                    <caption>@T["CadSessionsCaption"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["CadColTitre"]</th>
+                            <th scope="col">@T["CadColType"]</th>
+                            <th scope="col">@T["CadColStatut"]</th>
+                            <th scope="col">@T["CadColMode"]</th>
+                            <th scope="col">@T["CadColActions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var s in _sessions)
+                        {
+                            <tr id="cad-session-@s.Id">
+                                <th scope="row">@s.Titre</th>
+                                <td>@T["CadType" + s.TypeAtelier]</td>
+                                <td><span class="status-badge @ApparenceAtelier.Classe(s.Statut)">@T["CadStatutSession" + s.Statut]</span></td>
+                                <td>@(s.EstAnonyme ? T["CadAnonyme"] : T["CadNominatif"])</td>
+                                <td>
+                                    <a class="toolbar-btn cad-ouvrir" href="projets/@ProjetId/brainstorming/@s.Id" aria-label="@T["CadOuvrirTableauAria", s.Titre]">
+                                        <i class="fa-solid fa-note-sticky" aria-hidden="true"></i> @T["CadOuvrirTableau"]
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        @if (_projet.PeutEcrireSuivi)
+        {
+            <form class="cad-formulaire" @onsubmit="CreerSessionAsync" @onsubmit:preventDefault aria-label="@T["CadNouvelleSession"]">
+                <div class="form-group">
+                    <label for="cad-session-titre-champ">@T["CadSessionTitre"]</label>
+                    <input id="cad-session-titre-champ" class="form-input" @bind="_titreSession" @bind:event="oninput" maxlength="200" aria-required="true" />
+                </div>
+                <div class="form-group">
+                    <label for="cad-session-type">@T["CadSessionType"]</label>
+                    <select id="cad-session-type" class="form-input" @bind="_typeSession">
+                        @foreach (var t in Enum.GetValues<TypeDAtelier>())
+                        {
+                            <option value="@t">@T["CadType" + t]</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group cad-case">
+                    <input id="cad-session-anonyme" type="checkbox" @bind="_anonyme" />
+                    <label for="cad-session-anonyme">@T["CadSessionAnonyme"]</label>
+                </div>
+                <button type="submit" class="toolbar-btn primary" disabled="@(_occupe || string.IsNullOrWhiteSpace(_titreSession))">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["CadCreerSession"]
+                </button>
+            </form>
+        }
+    </section>
+
+    <section class="card-container animate-in cad-page" aria-labelledby="cad-idees-titre">
+        <h2 id="cad-idees-titre">@T["CadIdeesTitre"]</h2>
+        @if (_idees.Count == 0)
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+                <p class="title">@T["CadIdeesVide"]</p>
+                <p class="desc">@T["CadIdeesVideDesc"]</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrapper">
+                <table class="data-table md-table">
+                    <caption>@T["CadIdeesCaption"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["CadIdeeCode"]</th>
+                            <th scope="col">@T["CadIdeeTitre"]</th>
+                            <th scope="col">@T["CadIdeeProblematique"]</th>
+                            <th scope="col">@T["CadColStatut"]</th>
+                            @if (_projet.PeutEcrireSuivi)
+                            {
+                                <th scope="col">@T["CadColActions"]</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var i in _idees)
+                        {
+                            <tr id="cad-idee-@i.Id">
+                                <th scope="row">@i.Code</th>
+                                <td>@i.Titre</td>
+                                <td>@(i.Problematique ?? "—")</td>
+                                <td><span class="status-badge @ApparenceAtelier.Classe(i.Statut)">@T["CadStatutIdee" + i.Statut]</span></td>
+                                @if (_projet.PeutEcrireSuivi)
+                                {
+                                    <td>
+                                        @if (i.Statut != StatutDeIdee.Convertie)
+                                        {
+                                            <button type="button" class="toolbar-btn cad-convertir" aria-label="@T["CadConvertirAria", i.Code]" disabled="@_occupe" @onclick="() => _aConvertir = i">
+                                                <i class="fa-solid fa-right-left" aria-hidden="true"></i> @T["CadConvertir"]
+                                            </button>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        @if (_projet.PeutEcrireSuivi)
+        {
+            <form class="cad-formulaire" @onsubmit="CreerIdeeAsync" @onsubmit:preventDefault aria-label="@T["CadIdeeNouvelle"]">
+                <div class="form-group">
+                    <label for="cad-idee-titre-champ">@T["CadIdeeTitre"]</label>
+                    <input id="cad-idee-titre-champ" class="form-input" @bind="_titreIdee" @bind:event="oninput" maxlength="200" aria-required="true" />
+                </div>
+                <div class="form-group">
+                    <label for="cad-idee-problematique">@T["CadIdeeProblematique"]</label>
+                    <input id="cad-idee-problematique" class="form-input" @bind="_problematique" maxlength="4000" />
+                </div>
+                <button type="submit" class="toolbar-btn primary" disabled="@(_occupe || string.IsNullOrWhiteSpace(_titreIdee))">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i> @T["CadIdeeAjouter"]
+                </button>
+            </form>
+        }
+    </section>
+}
+
+@if (_aConvertir is not null)
+{
+    <DialogueConfirmation Titre="@T["CadConvertirTitre"]" Message="@T["CadConvertirMessage", _aConvertir.Titre]" Confirmer="@T["CadConvertir"]"
+                          Erreur="@_erreurDialogue" OnConfirme="ConvertirAsync" OnAnnule="FermerDialogue" />
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private string? _erreurDialogue;
+    private bool _occupe;
+    private ProjetDto? _projet;
+    private IReadOnlyList<SessionAtelierDto> _sessions = [];
+    private IReadOnlyList<IdeeDto> _idees = [];
+    private IdeeDto? _aConvertir;
+    private string _titreSession = "";
+    private TypeDAtelier _typeSession = TypeDAtelier.Libre;
+    private bool _anonyme;
+    private string _titreIdee = "";
+    private string _problematique = "";
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            _sessions = await Service.ListerSessionsAsync(ProjetId);
+            _idees = await Service.ListerIdeesAsync(ProjetId);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private void FermerDialogue()
+    {
+        _aConvertir = null;
+        _erreurDialogue = null;
+    }
+
+    private async Task CreerSessionAsync()
+    {
+        _occupe = true;
+        try
+        {
+            var s = await Service.CreerSessionAsync(ProjetId, _titreSession, _typeSession, _anonyme);
+            _titreSession = "";
+            _anonyme = false;
+            _sessions = await Service.ListerSessionsAsync(ProjetId);
+            Notifications.Succes(T["CadSessionCreee", s.Titre]);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(ex);
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+
+    private async Task CreerIdeeAsync()
+    {
+        _occupe = true;
+        try
+        {
+            var i = await Service.CreerIdeeAsync(ProjetId, _titreIdee, _problematique);
+            _titreIdee = _problematique = "";
+            _idees = await Service.ListerIdeesAsync(ProjetId);
+            Notifications.Succes(T["CadIdeeCreee", i.Code]);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(ex);
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+
+    private async Task ConvertirAsync()
+    {
+        _occupe = true;
+        _erreurDialogue = null;
+        try
+        {
+            var e = await Service.ConvertirIdeeAsync(ProjetId, _aConvertir!.Id);
+            FermerDialogue();
+            _idees = await Service.ListerIdeesAsync(ProjetId);
+            Notifications.Succes(T["CadExigenceCreee", e.Code]);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+}

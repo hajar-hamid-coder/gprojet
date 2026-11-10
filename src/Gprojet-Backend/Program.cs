@@ -42,6 +42,7 @@ app.UseAuthorization();
 // Tout contrôleur exige un utilisateur authentifié (/health*, /openapi, /scalar restent anonymes).
 app.MapControllers().RequireAuthorization();
 app.MapHub<NotificationsHub>(NotificationsHub.Chemin).RequireAuthorization();
+app.MapHub<CadrageHub>(CadrageHub.Chemin).RequireAuthorization();
 app.MapBff(InfrastructureServiceCollectionExtensions.AuthentificationDevAutorisee(app.Environment));
 app.MapOpenApi();
 if (app.Environment.IsDevelopment())

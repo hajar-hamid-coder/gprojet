@@ -1,3 +1,5 @@
+using Gprojet.Backend.Services.Exigences;
+using Gprojet.Backend.Services.Cadrage;
 using Gprojet.Backend.Services.Deploiement;
 using Gprojet.Backend.Services.Generation;
 using Gprojet.Backend.Services.Gitlab;
@@ -52,6 +54,9 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IEnvironnementService, EnvironnementService>();
         services.AddSingleton<EtatSanteEnvironnements>();
         services.AddScoped<IDeploiementService, DeploiementService>();
+        services.AddScoped<IAtelierService, AtelierService>();
+        services.AddScoped<IIdeeService, IdeeService>();
+        services.AddScoped<IExigenceService, ExigenceService>();
         services.AddScoped<IReportingService, ReportingService>();
         services.AddScoped<ICommentaireService, CommentaireService>();
         services.AddScoped<IHistoriqueService, HistoriqueService>();

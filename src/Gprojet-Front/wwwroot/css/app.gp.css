@@ -495,3 +495,24 @@ button.saisie-valeur:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--
 .dep-dora-cartes .stat-hint { font-size: 12px; color: var(--text-secondary); }
 .dep-filtre { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 .dep-filtre .form-input { width: auto; }
+
+/* Brainstorming et tableau blanc (P14-T02) : sessions, idées, post-its */
+.cad-page { padding: 16px 20px; }
+.cad-formulaire { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 12px; }
+.cad-formulaire .form-input { width: auto; min-width: 200px; }
+.cad-case { display: flex; align-items: center; gap: 8px; }
+.tb-barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 20px; }
+.tb-minuteur { display: inline-flex; align-items: center; gap: 8px; }
+.tb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tb-duree { width: 90px; min-width: 0; }
+.tb-ajout { padding: 12px 20px; }
+.tb-texte { flex: 1 1 320px; }
+.tb-texte .form-input { width: 100%; resize: vertical; }
+.tb-mode, .tb-statut { white-space: normal; }
+.tb-colonne { flex: 0 0 260px; }
+.tb-postit { background: color-mix(in srgb, var(--warning) 12%, var(--bg)); }
+.tb-postit:focus-visible { box-shadow: 0 0 0 2px var(--accent-soft); outline: 2px solid var(--accent); }
+.tb-libelle { white-space: pre-wrap; }
+.tb-auteur { font-size: 12px; color: var(--text-secondary); }
+.tb-actions-carte { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.tb-votes-lecture { font-size: 12.5px; color: var(--text-secondary); }

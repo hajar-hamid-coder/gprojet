@@ -1,3 +1,5 @@
+using Gprojet.Backend.Repositories.Exigences;
+using Gprojet.Backend.Repositories.Cadrage;
 using Gprojet.Backend.Repositories.Deploiement;
 using Gprojet.Backend.Repositories.Generation;
 using Gprojet.Backend.Repositories.Modelisation;
@@ -49,6 +51,9 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IDepotGitlabRepository, DepotGitlabRepository>();
         services.AddScoped<IEnvironnementRepository, EnvironnementRepository>();
         services.AddScoped<IDeploiementRepository, DeploiementRepository>();
+        services.AddScoped<IAtelierRepository, AtelierRepository>();
+        services.AddScoped<IIdeeRepository, IdeeRepository>();
+        services.AddScoped<IExigenceRepository, ExigenceRepository>();
         services.AddScoped<IWorkflowRepository, WorkflowRepository>();
         services.AddScoped<IPhaseRepository, PhaseRepository>();
         services.AddScoped<IModeleRepository, ModeleRepository>();

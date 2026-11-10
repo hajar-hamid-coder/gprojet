@@ -1,3 +1,6 @@
+using Gprojet.Backend.Orchestration.Cadrage;
+using Gprojet.Backend.Contracts.Exigences;
+using Gprojet.Backend.Contracts.Cadrage;
 using Gprojet.Backend.Contracts.Deploiement;
 using Gprojet.Backend.Orchestration.Deploiement;
 using Gprojet.Backend.Contracts.Generation;
@@ -85,6 +88,14 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<RefuserDeploiementDto>, RefuserDeploiementDtoValidator>();
         services.AddScoped<EnvironnementOrchestrator>();
         services.AddScoped<DeploiementOrchestrator>();
+        services.AddSingleton<IValidator<SaisieSessionAtelierDto>, SaisieSessionAtelierDtoValidator>();
+        services.AddSingleton<IValidator<DemarrerMinuteurDto>, DemarrerMinuteurDtoValidator>();
+        services.AddSingleton<IValidator<SaisiePostItDto>, SaisiePostItDtoValidator>();
+        services.AddSingleton<IValidator<DeplacerPostItDto>, DeplacerPostItDtoValidator>();
+        services.AddSingleton<IValidator<SaisieIdeeDto>, SaisieIdeeDtoValidator>();
+        services.AddSingleton<IValidator<ConvertirEnExigenceDto>, ConvertirEnExigenceDtoValidator>();
+        services.AddScoped<AtelierOrchestrator>();
+        services.AddScoped<IdeeOrchestrator>();
         services.AddScoped<IndicateursDoraOrchestrator>();
         services.AddScoped<AlertesAffectationOrchestrator>();
         services.AddScoped<AlertesChargeOrchestrator>();

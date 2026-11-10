@@ -1227,4 +1227,115 @@
   <data name="DepDoraRetablissementDetail" xml:space="preserve"><value>{0} rétablissement(s)</value></data>
   <data name="DepDoraHeures" xml:space="preserve"><value>{0} h</value></data>
   <data name="DepDoraNd" xml:space="preserve"><value>Non calculable</value></data>
+  <data name="FpBrainstorming" xml:space="preserve"><value>Brainstorming</value></data>
+  <data name="CadTitre" xml:space="preserve"><value>Brainstorming</value></data>
+  <data name="CadRetourProjet" xml:space="preserve"><value>Retour au projet</value></data>
+  <data name="CadErreur" xml:space="preserve"><value>Impossible de charger le brainstorming</value></data>
+  <data name="CadSessionsTitre" xml:space="preserve"><value>Sessions d'atelier</value></data>
+  <data name="CadSessionsVide" xml:space="preserve"><value>Aucune session d'atelier</value></data>
+  <data name="CadSessionsVideDesc" xml:space="preserve"><value>Créez une session pour brainstormer en équipe.</value></data>
+  <data name="CadSessionsCaption" xml:space="preserve"><value>Sessions d'atelier du projet : titre, type, statut et mode</value></data>
+  <data name="CadColTitre" xml:space="preserve"><value>Titre</value></data>
+  <data name="CadColType" xml:space="preserve"><value>Type</value></data>
+  <data name="CadColStatut" xml:space="preserve"><value>Statut</value></data>
+  <data name="CadColMode" xml:space="preserve"><value>Mode</value></data>
+  <data name="CadColActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="CadOuvrirTableau" xml:space="preserve"><value>Ouvrir le tableau blanc</value></data>
+  <data name="CadOuvrirTableauAria" xml:space="preserve"><value>Ouvrir le tableau blanc de {0}</value></data>
+  <data name="CadNouvelleSession" xml:space="preserve"><value>Nouvelle session</value></data>
+  <data name="CadSessionTitre" xml:space="preserve"><value>Titre de la session</value></data>
+  <data name="CadSessionType" xml:space="preserve"><value>Type d'atelier</value></data>
+  <data name="CadSessionAnonyme" xml:space="preserve"><value>Session anonyme (les auteurs ne sont jamais affichés)</value></data>
+  <data name="CadCreerSession" xml:space="preserve"><value>Créer la session</value></data>
+  <data name="CadAnonyme" xml:space="preserve"><value>Anonyme</value></data>
+  <data name="CadNominatif" xml:space="preserve"><value>Nominatif</value></data>
+  <data name="CadSessionCreee" xml:space="preserve"><value>Session « {0} » créée</value></data>
+  <data name="CadTypeLibre" xml:space="preserve"><value>Libre</value></data>
+  <data name="CadTypeSwot" xml:space="preserve"><value>SWOT</value></data>
+  <data name="CadTypeCinqPourquoi" xml:space="preserve"><value>5 pourquoi</value></data>
+  <data name="CadTypePersona" xml:space="preserve"><value>Persona</value></data>
+  <data name="CadTypeEmpathyMap" xml:space="preserve"><value>Carte d'empathie</value></data>
+  <data name="CadTypeLeanCanvas" xml:space="preserve"><value>Lean Canvas</value></data>
+  <data name="CadTypeMoscow" xml:space="preserve"><value>MoSCoW</value></data>
+  <data name="CadTypePartiesPrenantes" xml:space="preserve"><value>Parties prenantes</value></data>
+  <data name="CadStatutSessionPlanifiee" xml:space="preserve"><value>Planifiée</value></data>
+  <data name="CadStatutSessionEnCours" xml:space="preserve"><value>En cours</value></data>
+  <data name="CadStatutSessionTerminee" xml:space="preserve"><value>Terminée</value></data>
+  <data name="CadIdeesTitre" xml:space="preserve"><value>Fiches d'idées</value></data>
+  <data name="CadIdeesVide" xml:space="preserve"><value>Aucune idée pour le moment</value></data>
+  <data name="CadIdeesVideDesc" xml:space="preserve"><value>Ajoutez une première idée pour lancer le cadrage.</value></data>
+  <data name="CadIdeesCaption" xml:space="preserve"><value>Idées du projet : numéro, titre, problématique et statut</value></data>
+  <data name="CadIdeeCode" xml:space="preserve"><value>N°</value></data>
+  <data name="CadIdeeTitre" xml:space="preserve"><value>Idée</value></data>
+  <data name="CadIdeeProblematique" xml:space="preserve"><value>Problématique</value></data>
+  <data name="CadIdeeNouvelle" xml:space="preserve"><value>Nouvelle idée</value></data>
+  <data name="CadIdeeAjouter" xml:space="preserve"><value>Ajouter l'idée</value></data>
+  <data name="CadIdeeCreee" xml:space="preserve"><value>Idée {0} ajoutée</value></data>
+  <data name="CadStatutIdeeProposee" xml:space="preserve"><value>Proposée</value></data>
+  <data name="CadStatutIdeeRetenue" xml:space="preserve"><value>Retenue</value></data>
+  <data name="CadStatutIdeeEcartee" xml:space="preserve"><value>Écartée</value></data>
+  <data name="CadStatutIdeeConvertie" xml:space="preserve"><value>Convertie</value></data>
+  <data name="CadConvertir" xml:space="preserve"><value>Convertir en exigence</value></data>
+  <data name="CadConvertirAria" xml:space="preserve"><value>Convertir {0} en exigence</value></data>
+  <data name="CadConvertirTitre" xml:space="preserve"><value>Convertir en exigence</value></data>
+  <data name="CadConvertirMessage" xml:space="preserve"><value>Créer une exigence (brouillon) à partir de « {0} » ?</value></data>
+  <data name="CadExigenceCreee" xml:space="preserve"><value>Exigence {0} créée</value></data>
+  <data name="TbTitre" xml:space="preserve"><value>Tableau blanc</value></data>
+  <data name="TbRetour" xml:space="preserve"><value>Retour au brainstorming</value></data>
+  <data name="TbErreur" xml:space="preserve"><value>Impossible de charger le tableau blanc</value></data>
+  <data name="TbIndicateurAnonyme" xml:space="preserve"><value>Mode anonyme : les auteurs des post-its sont masqués</value></data>
+  <data name="TbIndicateurNominatif" xml:space="preserve"><value>Mode nominatif : les auteurs sont affichés</value></data>
+  <data name="TbTempsReel" xml:space="preserve"><value>Temps réel</value></data>
+  <data name="TbTempsReelEtatConnecte" xml:space="preserve"><value>connecté</value></data>
+  <data name="TbTempsReelEtatReconnexion" xml:space="preserve"><value>reconnexion en cours</value></data>
+  <data name="TbTempsReelEtatCoupe" xml:space="preserve"><value>indisponible</value></data>
+  <data name="TbLectureSeule" xml:space="preserve"><value>Session terminée : le tableau est en lecture seule.</value></data>
+  <data name="TbBarreAria" xml:space="preserve"><value>Minuteur et animation de la session</value></data>
+  <data name="TbMinuteur" xml:space="preserve"><value>Minuteur</value></data>
+  <data name="TbMinuteurAucun" xml:space="preserve"><value>Aucun minuteur</value></data>
+  <data name="TbMinuteurRestant" xml:space="preserve"><value>Temps restant : {0}</value></data>
+  <data name="TbMinuteurFini" xml:space="preserve"><value>Minuteur terminé</value></data>
+  <data name="TbMinuteurDuree" xml:space="preserve"><value>Durée (minutes)</value></data>
+  <data name="TbMinuteurDemarrer" xml:space="preserve"><value>Démarrer le minuteur</value></data>
+  <data name="TbMinuteurArreter" xml:space="preserve"><value>Arrêter le minuteur</value></data>
+  <data name="TbOuvrirSession" xml:space="preserve"><value>Ouvrir la session</value></data>
+  <data name="TbCloreSession" xml:space="preserve"><value>Clore la session</value></data>
+  <data name="TbCloreTitre" xml:space="preserve"><value>Clore la session</value></data>
+  <data name="TbCloreMessage" xml:space="preserve"><value>Une session terminée est en lecture seule pour tous les participants. Continuer ?</value></data>
+  <data name="TbNouveauPostIt" xml:space="preserve"><value>Nouveau post-it</value></data>
+  <data name="TbTexte" xml:space="preserve"><value>Texte du post-it</value></data>
+  <data name="TbCompteur" xml:space="preserve"><value>{0} / {1} caractères</value></data>
+  <data name="TbColonneCible" xml:space="preserve"><value>Colonne</value></data>
+  <data name="TbAjouter" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="TbNouvelleColonne" xml:space="preserve"><value>Nouvelle colonne</value></data>
+  <data name="TbAjouterColonne" xml:space="preserve"><value>Ajouter la colonne</value></data>
+  <data name="TbSansGroupe" xml:space="preserve"><value>Sans groupe</value></data>
+  <data name="TbPostItsVide" xml:space="preserve"><value>Aucun post-it pour le moment</value></data>
+  <data name="TbPostItsVideDesc" xml:space="preserve"><value>Ajoutez le premier post-it pour lancer l'atelier.</value></data>
+  <data name="TbAide" xml:space="preserve"><value>Glissez un post-it dans une colonne, ou au clavier : flèches gauche et droite pour changer de colonne, flèches haut et bas pour le monter ou le descendre.</value></data>
+  <data name="TbListeAria" xml:space="preserve"><value>Post-its de la colonne {0}</value></data>
+  <data name="TbPostItAria" xml:space="preserve"><value>Post-it : {0}</value></data>
+  <data name="TbAuteur" xml:space="preserve"><value>Par {0}</value></data>
+  <data name="TbVoterAria" xml:space="preserve"><value>Voter pour le post-it : {0}</value></data>
+  <data name="TbRetirerVoteAria" xml:space="preserve"><value>Retirer mon vote du post-it : {0}</value></data>
+  <data name="TbVotes" xml:space="preserve"><value>{0} votes</value></data>
+  <data name="TbModifier" xml:space="preserve"><value>Modifier</value></data>
+  <data name="TbModifierAria" xml:space="preserve"><value>Modifier le post-it : {0}</value></data>
+  <data name="TbModifierTitre" xml:space="preserve"><value>Modifier le post-it</value></data>
+  <data name="TbEnregistrer" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="TbSupprimer" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="TbSupprimerAria" xml:space="preserve"><value>Supprimer le post-it : {0}</value></data>
+  <data name="TbSupprimerTitre" xml:space="preserve"><value>Supprimer le post-it</value></data>
+  <data name="TbSupprimerMessage" xml:space="preserve"><value>Supprimer le post-it « {0} » et ses votes ?</value></data>
+  <data name="TbConvertirAria" xml:space="preserve"><value>Convertir le post-it en exigence : {0}</value></data>
+  <data name="TbExigenceLiee" xml:space="preserve"><value>Exigence {0}</value></data>
+  <data name="TbAnnoncePostItAjoute" xml:space="preserve"><value>Post-it ajouté : {0}</value></data>
+  <data name="TbAnnoncePostItDeplace" xml:space="preserve"><value>Post-it déplacé : {0}</value></data>
+  <data name="TbAnnoncePostItModifie" xml:space="preserve"><value>Post-it modifié : {0}</value></data>
+  <data name="TbAnnoncePostItSupprime" xml:space="preserve"><value>Un post-it a été supprimé</value></data>
+  <data name="TbAnnonceVote" xml:space="preserve"><value>Le post-it compte maintenant {0} votes</value></data>
+  <data name="TbAnnonceMinuteurDemarre" xml:space="preserve"><value>Minuteur démarré</value></data>
+  <data name="TbAnnonceMinuteurTermine" xml:space="preserve"><value>Minuteur arrêté</value></data>
+  <data name="TbAnnonceSessionOuverte" xml:space="preserve"><value>Session ouverte</value></data>
+  <data name="TbAnnonceSessionClose" xml:space="preserve"><value>Session terminée : lecture seule</value></data>
 </root>

@@ -1,0 +1,478 @@
+@page "/projets/{ProjetId:guid}/brainstorming/{SessionId:guid}"
+@using Gprojet.Backend.Contracts.Cadrage
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Cadrage
+@using Gprojet.Front.Services
+@implements IDisposable
+@inject CadrageService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["TbTitre"]</PageTitle>
+<p><a href="projets/@ProjetId/brainstorming"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["TbRetour"]</a></p>
+
+@* Région vocale : les arrivées temps réel et les actions sont annoncées sans déplacer le focus. Le texte est brut, échappé au rendu. *@
+<div id="tb-annonce" class="sr-only" role="status" aria-live="polite" aria-atomic="true">@_annonce</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _tableau.Session is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["TbErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@Sess.Titre</h1>
+        <span class="status-badge @ApparenceAtelier.Classe(Sess.Statut) tb-statut">@T["CadStatutSession" + Sess.Statut]</span>
+        <span id="tb-mode" class="status-badge @(Sess.EstAnonyme ? "en-attente" : "brouillon") tb-mode">
+            <i class="fa-solid @(Sess.EstAnonyme ? "fa-user-secret" : "fa-user")" aria-hidden="true"></i>
+            @(Sess.EstAnonyme ? T["TbIndicateurAnonyme"] : T["TbIndicateurNominatif"])
+        </span>
+        <span id="tb-temps-reel" class="subtitle" role="status">@T["TbTempsReel"] : @T["TbTempsReelEtat" + _flux]</span>
+    </div>
+
+    @if (Sess.Statut == StatutDeSession.Terminee)
+    {
+        <p id="tb-lecture-seule" class="message-avertissement" role="status"><i class="fa-solid fa-lock" aria-hidden="true"></i> @T["TbLectureSeule"]</p>
+    }
+
+    <section class="card-container animate-in tb-barre" aria-label="@T["TbBarreAria"]">
+        <div class="tb-minuteur">
+            <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+            <strong>@T["TbMinuteur"]</strong>
+            <span id="tb-minuteur" role="timer" aria-live="off">@TexteMinuteur()</span>
+        </div>
+        @if (Sess.PeutAnimer)
+        {
+            <div class="tb-actions">
+                @if (Sess.Statut == StatutDeSession.Planifiee)
+                {
+                    <button type="button" id="tb-ouvrir" class="toolbar-btn primary" disabled="@_occupe" @onclick="OuvrirAsync"><i class="fa-solid fa-play" aria-hidden="true"></i> @T["TbOuvrirSession"]</button>
+                }
+                @if (Sess.Statut == StatutDeSession.EnCours)
+                {
+                    <label for="tb-duree" class="sr-only">@T["TbMinuteurDuree"]</label>
+                    <input id="tb-duree" class="form-input tb-duree" type="number" min="1" max="@LimitesCadrage.MinuteurMaxMinutes" @bind="_duree" aria-label="@T["TbMinuteurDuree"]" />
+                    <button type="button" id="tb-minuteur-demarrer" class="toolbar-btn" disabled="@_occupe" @onclick="DemarrerMinuteurAsync"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> @T["TbMinuteurDemarrer"]</button>
+                    @if (Sess.MinuteurFinLe is not null)
+                    {
+                        <button type="button" id="tb-minuteur-arreter" class="toolbar-btn" disabled="@_occupe" @onclick="ArreterMinuteurAsync"><i class="fa-solid fa-stop" aria-hidden="true"></i> @T["TbMinuteurArreter"]</button>
+                    }
+                    <button type="button" id="tb-clore" class="toolbar-btn" disabled="@_occupe" @onclick="() => _confirmerClore = true"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> @T["TbCloreSession"]</button>
+                }
+            </div>
+        }
+    </section>
+
+    @if (Sess.PeutEcrire)
+    {
+        <section class="card-container animate-in tb-ajout" aria-labelledby="tb-ajout-titre">
+            <h2 id="tb-ajout-titre" class="sr-only">@T["TbNouveauPostIt"]</h2>
+            <form class="cad-formulaire" @onsubmit="AjouterAsync" @onsubmit:preventDefault aria-label="@T["TbNouveauPostIt"]">
+                <div class="form-group tb-texte">
+                    <label for="tb-texte">@T["TbTexte"]</label>
+                    <textarea id="tb-texte" class="form-input" rows="2" maxlength="@LimitesCadrage.LibelleMax" @bind="_texte" @bind:event="oninput" aria-required="true" aria-describedby="tb-compteur"></textarea>
+                    <small id="tb-compteur">@T["TbCompteur", _texte.Length, LimitesCadrage.LibelleMax]</small>
+                </div>
+                <div class="form-group">
+                    <label for="tb-colonne">@T["TbColonneCible"]</label>
+                    <select id="tb-colonne" class="form-input" @bind="_colonneCible">
+                        @foreach (var c in Cols)
+                        {
+                            <option value="@c">@(c.Length == 0 ? T["TbSansGroupe"] : c)</option>
+                        }
+                    </select>
+                </div>
+                <button type="submit" id="tb-ajouter" class="toolbar-btn primary" disabled="@(_occupe || string.IsNullOrWhiteSpace(_texte))"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["TbAjouter"]</button>
+            </form>
+            <form class="cad-formulaire" @onsubmit="AjouterColonne" @onsubmit:preventDefault aria-label="@T["TbNouvelleColonne"]">
+                <div class="form-group">
+                    <label for="tb-nouvelle-colonne">@T["TbNouvelleColonne"]</label>
+                    <input id="tb-nouvelle-colonne" class="form-input" @bind="_nouvelleColonne" @bind:event="oninput" maxlength="@LimitesCadrage.GroupeMax" />
+                </div>
+                <button type="submit" id="tb-ajouter-colonne" class="toolbar-btn" disabled="@string.IsNullOrWhiteSpace(_nouvelleColonne)">@T["TbAjouterColonne"]</button>
+            </form>
+        </section>
+    }
+
+    @if (_tableau.PostIts.Count == 0 && Cols.Count == 1)
+    {
+        <div class="empty-state" role="status">
+            <i class="fa-solid fa-note-sticky" aria-hidden="true"></i>
+            <p class="title">@T["TbPostItsVide"]</p>
+            <p class="desc">@T["TbPostItsVideDesc"]</p>
+        </div>
+    }
+    else
+    {
+        <p id="tb-aide" class="kanban-aide">@T["TbAide"]</p>
+        <div class="kanban tb-tableau" role="group" aria-label="@T["TbTitre"]">
+            @foreach (var col in Cols)
+            {
+                <section class="kanban-col tb-colonne @(_survol == col && _glisse is not null ? "autorise" : "")" data-colonne="@col" aria-labelledby="tb-col-@Indice(Cols, col)"
+                         @ondragenter="() => _survol = col" @ondragover="() => { }" @ondragover:preventDefault="@(_glisse is not null)"
+                         @ondrop="() => DeposerAsync(col)" @ondrop:preventDefault>
+                    <h3 id="tb-col-@Indice(Cols, col)" class="kanban-titre">
+                        <span>@NomColonne(col)</span>
+                        <span class="kanban-compte">@_tableau.DeLaColonne(col).Count</span>
+                    </h3>
+                    <ul class="kanban-liste" aria-label="@T["TbListeAria", NomColonne(col)]">
+                        @foreach (var p in _tableau.DeLaColonne(col))
+                        {
+                            <li @key="p.Id" class="kanban-carte tb-postit" tabindex="0" draggable="@(Sess.PeutEcrire ? "true" : "false")" data-postit="@p.Id"
+                                aria-label="@T["TbPostItAria", p.Libelle]" aria-describedby="tb-aide"
+                                @ondragstart="() => _glisse = p" @ondragend="FinGlisser"
+                                @onkeydown="e => SurToucheAsync(p, e, Cols)">
+                                @* Texte brut : échappé par Razor, jamais interprété comme du HTML. *@
+                                <span class="kanban-texte tb-libelle">@p.Libelle</span>
+                                <span class="kanban-meta">
+                                    @if (p.Auteur is not null)
+                                    {
+                                        <span class="tb-auteur">@T["TbAuteur", p.Auteur]</span>
+                                    }
+                                    @if (p.ExigenceCode is not null)
+                                    {
+                                        <span class="status-badge termine tb-exigence">@T["TbExigenceLiee", p.ExigenceCode]</span>
+                                    }
+                                </span>
+                                <span class="tb-actions-carte" @onkeydown:stopPropagation>
+                                    @if (Sess.PeutEcrire)
+                                    {
+                                        <button type="button" class="toolbar-btn tb-voter" aria-pressed="@(p.AVote ? "true" : "false")" aria-label="@T[p.AVote ? "TbRetirerVoteAria" : "TbVoterAria", p.Libelle]" disabled="@_occupe" @onclick="() => VoterAsync(p)">
+                                            <i class="fa-solid fa-thumbs-up" aria-hidden="true"></i> <span class="tb-votes">@p.NbVotes</span>
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <span class="tb-votes-lecture"><i class="fa-solid fa-thumbs-up" aria-hidden="true"></i> @T["TbVotes", p.NbVotes]</span>
+                                    }
+                                    @if (Sess.PeutEcrire && (p.EstMien || Sess.PeutAnimer))
+                                    {
+                                        <button type="button" class="toolbar-btn tb-modifier" aria-label="@T["TbModifierAria", p.Libelle]" disabled="@_occupe" @onclick="() => _aModifier = p"><i class="fa-solid fa-pen" aria-hidden="true"></i><span class="sr-only">@T["TbModifier"]</span></button>
+                                        <button type="button" class="toolbar-btn tb-supprimer" aria-label="@T["TbSupprimerAria", p.Libelle]" disabled="@_occupe" @onclick="() => _aSupprimer = p"><i class="fa-solid fa-trash" aria-hidden="true"></i><span class="sr-only">@T["TbSupprimer"]</span></button>
+                                    }
+                                    @if (Sess.PeutAnimer && p.ExigenceCode is null)
+                                    {
+                                        <button type="button" class="toolbar-btn tb-convertir" aria-label="@T["TbConvertirAria", p.Libelle]" disabled="@_occupe" @onclick="() => _aConvertir = p"><i class="fa-solid fa-right-left" aria-hidden="true"></i> @T["CadConvertir"]</button>
+                                    }
+                                </span>
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+        </div>
+    }
+}
+
+@if (_aModifier is not null)
+{
+    <DialogueTexte Titre="@T["TbModifierTitre"]" Libelle="@T["TbTexte"]" IdChamp="tb-modifier-texte" Valeur="@_aModifier.Libelle" Confirmer="@T["TbEnregistrer"]"
+                   Obligatoire="true" Max="@LimitesCadrage.LibelleMax" Erreur="@_erreurDialogue" OnValide="ModifierAsync" OnAnnule="FermerDialogues" />
+}
+@if (_aSupprimer is not null)
+{
+    <DialogueConfirmation Titre="@T["TbSupprimerTitre"]" Message="@T["TbSupprimerMessage", _aSupprimer.Libelle]" Confirmer="@T["TbSupprimer"]"
+                          Erreur="@_erreurDialogue" OnConfirme="SupprimerAsync" OnAnnule="FermerDialogues" />
+}
+@if (_aConvertir is not null)
+{
+    <DialogueConfirmation Titre="@T["CadConvertirTitre"]" Message="@T["CadConvertirMessage", _aConvertir.Libelle]" Confirmer="@T["CadConvertir"]"
+                          Erreur="@_erreurDialogue" OnConfirme="ConvertirAsync" OnAnnule="FermerDialogues" />
+}
+@if (_confirmerClore)
+{
+    <DialogueConfirmation Titre="@T["TbCloreTitre"]" Message="@T["TbCloreMessage"]" Confirmer="@T["TbCloreSession"]"
+                          Erreur="@_erreurDialogue" OnConfirme="CloreAsync" OnAnnule="FermerDialogues" />
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private readonly List<string> _colonnesLocales = [];
+    private TableauBlancEtat _tableau = null!;
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private string? _erreurDialogue;
+    private string? _annonce;
+    private bool _occupe;
+    private bool _confirmerClore;
+    private bool _temporise;
+    private EtatFlux _flux = EtatFlux.Coupe;
+    private string _texte = "";
+    private string _colonneCible = "";
+    private string _nouvelleColonne = "";
+    private short _duree = 5;
+    private string? _survol;
+    private PostItDto? _glisse;
+    private PostItDto? _aModifier;
+    private PostItDto? _aSupprimer;
+    private PostItDto? _aConvertir;
+    private System.Threading.Timer? _horloge;
+    private Guid _sessionRejointe;
+
+    private SessionAtelierDto Sess => _tableau.Session!;
+
+    private IReadOnlyList<string> Cols => _tableau.Colonnes(_colonnesLocales);
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    [Parameter] public Guid SessionId { get; set; }
+
+    protected override void OnInitialized()
+    {
+        _tableau = Service.NouveauTableau();
+        Service.EvenementRecu += SurEvenement;
+        Service.EtatFluxChange += SurEtatFlux;
+        _horloge = new System.Threading.Timer(_ => _ = InvokeAsync(Tic), null, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
+    }
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _tableau.Charger(await Service.ObtenirSessionAsync(ProjetId, SessionId), await Service.ListerPostItsAsync(ProjetId, SessionId));
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+            return;
+        }
+
+        // Le temps réel est un plus : s'il est indisponible, le tableau reste utilisable avec les réponses de l'API.
+        try
+        {
+            if (_sessionRejointe != SessionId)
+            {
+                await Service.RejoindreAsync(ProjetId, SessionId);
+                _sessionRejointe = SessionId;
+            }
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            _flux = EtatFlux.Coupe;
+        }
+    }
+
+    private void SurEvenement(EvenementCadrageDto e) => _ = InvokeAsync(() =>
+    {
+        if (_tableau.Appliquer(e) is { } a)
+        {
+            Annoncer(a);
+        }
+
+        StateHasChanged();
+    });
+
+    private void SurEtatFlux(EtatFlux etat) => _ = InvokeAsync(async () =>
+    {
+        var etaitCoupe = _flux == EtatFlux.Reconnexion;
+        _flux = etat;
+        if (etat == EtatFlux.Connecte && etaitCoupe && _etat == Etat.Pret)
+        {
+            // Reconnexion : des événements ont pu être manqués, on recharge l'état serveur.
+            try
+            {
+                _tableau.Charger(await Service.ObtenirSessionAsync(ProjetId, SessionId), await Service.ListerPostItsAsync(ProjetId, SessionId));
+            }
+            catch (Exception ex) when (ex is ApiException or HttpRequestException)
+            {
+                Erreurs.Gerer(ex);
+            }
+        }
+
+        StateHasChanged();
+    });
+
+    private void Annoncer(AnnonceTableau a) => _annonce = a.Argument is null ? T[a.Cle].Value : T[a.Cle, a.Argument].Value;
+
+    private void Tic()
+    {
+        if (_tableau.Restant() is { } r && r <= TimeSpan.Zero && !_temporise)
+        {
+            _temporise = true;
+            Annoncer(new AnnonceTableau("TbMinuteurFini"));
+        }
+        else if (_tableau.Restant() is null or { Ticks: > 0 })
+        {
+            _temporise = false;
+        }
+
+        if (_etat == Etat.Pret && _tableau.Restant() is not null)
+        {
+            StateHasChanged();
+        }
+    }
+
+    private string TexteMinuteur() => _tableau.Restant() switch
+    {
+        null => T["TbMinuteurAucun"],
+        { } r when r <= TimeSpan.Zero => T["TbMinuteurFini"],
+        { } r => T["TbMinuteurRestant", $"{(int)r.TotalMinutes:D2}:{r.Seconds:D2}"],
+    };
+
+    private string NomColonne(string col) => col.Length == 0 ? T["TbSansGroupe"].Value : col;
+
+    private static int Indice(IReadOnlyList<string> colonnes, string c) => colonnes.ToList().IndexOf(c);
+
+    private void FermerDialogues()
+    {
+        _aModifier = _aSupprimer = _aConvertir = null;
+        _confirmerClore = false;
+        _erreurDialogue = null;
+    }
+
+    private void FinGlisser()
+    {
+        _glisse = null;
+        _survol = null;
+    }
+
+    private async Task ActionAsync(Func<Task> action, bool dialogue = false)
+    {
+        _occupe = true;
+        _erreurDialogue = null;
+        try
+        {
+            await action();
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            if (dialogue)
+            {
+                _erreurDialogue = Erreurs.Detail(ex);
+            }
+            else
+            {
+                Erreurs.Gerer(ex);
+            }
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+
+    private Task OuvrirAsync() => ActionAsync(async () => _tableau.MettreAJour(await Service.OuvrirSessionAsync(ProjetId, SessionId)));
+
+    private Task DemarrerMinuteurAsync() => ActionAsync(async () => _tableau.MettreAJour(await Service.DemarrerMinuteurAsync(ProjetId, SessionId, _duree)));
+
+    private Task ArreterMinuteurAsync() => ActionAsync(async () => _tableau.MettreAJour(await Service.ArreterMinuteurAsync(ProjetId, SessionId)));
+
+    private Task CloreAsync() => ActionAsync(async () =>
+    {
+        _tableau.MettreAJour(await Service.CloreSessionAsync(ProjetId, SessionId));
+        FermerDialogues();
+    }, dialogue: true);
+
+    private Task AjouterAsync() => ActionAsync(async () =>
+    {
+        var colonne = _colonneCible;
+        var (x, y, groupe) = _tableau.FinDeColonne(new PostItDto(Guid.Empty, SessionId, "", null, 0, 0), colonne);
+        var p = await Service.AjouterPostItAsync(ProjetId, SessionId, _texte, groupe, x, y);
+        _tableau.Remplacer(p);
+        _texte = "";
+        Annoncer(new AnnonceTableau("TbAnnoncePostItAjoute", p.Libelle));
+    });
+
+    private void AjouterColonne()
+    {
+        var nom = _nouvelleColonne.Trim();
+        if (nom.Length > 0 && !_colonnesLocales.Contains(nom))
+        {
+            _colonnesLocales.Add(nom);
+        }
+
+        _colonneCible = nom;
+        _nouvelleColonne = "";
+    }
+
+    private Task VoterAsync(PostItDto p) => ActionAsync(async () => _tableau.Remplacer(await Service.BasculerVoteAsync(ProjetId, SessionId, p)));
+
+    private Task ModifierAsync(string texte) => ActionAsync(async () =>
+    {
+        _tableau.Remplacer(await Service.ModifierPostItAsync(ProjetId, SessionId, _aModifier!, texte));
+        FermerDialogues();
+    }, dialogue: true);
+
+    private Task SupprimerAsync() => ActionAsync(async () =>
+    {
+        var id = _aSupprimer!.Id;
+        await Service.SupprimerPostItAsync(ProjetId, SessionId, id);
+        _tableau.Retirer(id);
+        FermerDialogues();
+        Annoncer(new AnnonceTableau("TbAnnoncePostItSupprime"));
+    }, dialogue: true);
+
+    private Task ConvertirAsync() => ActionAsync(async () =>
+    {
+        var p = _aConvertir!;
+        var e = await Service.ConvertirPostItAsync(ProjetId, SessionId, p.Id);
+        _tableau.Remplacer(p with { ExigenceCode = e.Code });
+        FermerDialogues();
+        Notifications.Succes(T["CadExigenceCreee", e.Code]);
+    }, dialogue: true);
+
+    private async Task DeposerAsync(string colonne)
+    {
+        var p = _glisse;
+        FinGlisser();
+        if (p is not null && (p.Groupe ?? "") != colonne)
+        {
+            var (x, y, groupe) = _tableau.FinDeColonne(p, colonne);
+            await DeplacerAsync(p, x, y, groupe);
+        }
+    }
+
+    // Alternative clavier au glisser-déposer : flèches gauche / droite (colonne voisine) et haut / bas (rang dans la colonne).
+    private async Task SurToucheAsync(PostItDto p, KeyboardEventArgs e, IReadOnlyList<string> colonnes)
+    {
+        if (_tableau.Session is not { PeutEcrire: true } || _occupe)
+        {
+            return;
+        }
+
+        SensDeplacement? sens = e.Key switch
+        {
+            "ArrowLeft" => SensDeplacement.Gauche,
+            "ArrowRight" => SensDeplacement.Droite,
+            "ArrowUp" => SensDeplacement.Haut,
+            "ArrowDown" => SensDeplacement.Bas,
+            _ => null,
+        };
+        if (sens is { } s && _tableau.CibleClavier(p, s, colonnes) is var (x, y, groupe))
+        {
+            await DeplacerAsync(p, x, y, groupe);
+        }
+    }
+
+    private Task DeplacerAsync(PostItDto p, decimal x, decimal y, string? groupe) => ActionAsync(async () =>
+    {
+        var maj = await Service.DeplacerPostItAsync(ProjetId, SessionId, p.Id, x, y, groupe);
+        _tableau.Remplacer(maj);
+        Annoncer(new AnnonceTableau("TbAnnoncePostItDeplace", maj.Libelle));
+    });
+
+    public void Dispose()
+    {
+        Service.EvenementRecu -= SurEvenement;
+        Service.EtatFluxChange -= SurEtatFlux;
+        _horloge?.Dispose();
+        _ = Service.QuitterAsync(SessionId);
+    }
+}

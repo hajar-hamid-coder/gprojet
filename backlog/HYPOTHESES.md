@@ -1789,3 +1789,31 @@
 **Hypothèse retenue par défaut** : Idée ou post-it vers exigence en SET NULL ; user story vers ticket par user_story.ticket_id ; post_it.contenu renommé libelle ; la cohérence de projet entre cibles est laissée aux services des tâches suivantes
 **Impact si l'hypothèse est fausse** : Risque de liens inter-projets tant que les services ne les contrôlent pas
 **Réponse utilisateur** : _en attente_
+
+### H-256 · P14-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 10:32
+**Question** : Couleur des post-its et votes sur idées ?
+**Hypothèse retenue par défaut** : Pas de colonne couleur (le front regroupe par champ groupe) ; votes sur post-it seulement, limite fixe de 5 votes par agent et par session ; votes sur idée non livrés
+**Impact si l'hypothèse est fausse** : Ajouter une colonne couleur (schéma, MLD, migration) ou l'API de vote d'idée
+**Réponse utilisateur** : _en attente_
+
+### H-257 · P14-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 10:32
+**Question** : Conversion post-it ou idée en ticket ?
+**Hypothèse retenue par défaut** : Non livrée : un ticket exige phase et tâche ; seule la conversion en exigence existe (statut Brouillon, source et lien conservés, 409 si déjà convertie)
+**Impact si l'hypothèse est fausse** : Cas d'usage de conversion en ticket à ajouter
+**Réponse utilisateur** : _en attente_
+
+### H-258 · P14-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 10:33
+**Question** : Mode anonyme et droits des participants ?
+**Hypothèse retenue par défaut** : Anonymat fixé à la création de la session ; l'auteur n'est jamais renvoyé (EstMien ne révèle que l'identité de l'appelant) ; animateur = créateur, chef = rôle hiérarchique non agent ; les autres modifient seulement leurs propres post-its ; session terminée 409, limites 200 post-its
+**Impact si l'hypothèse est fausse** : Règles à ajuster
+**Réponse utilisateur** : _en attente_
+
+### H-259 · P14-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 10:33
+**Question** : Minuteur et orchestration des exigences ?
+**Hypothèse retenue par défaut** : Minuteur calculé par l'horloge serveur, expiration déduite côté client sans job serveur, écriture permise après expiration ; pas d'Orchestration/Exigences ni CRUD d'exigences (conversion portée par AtelierOrchestrator et IdeeOrchestrator)
+**Impact si l'hypothèse est fausse** : Job d'expiration ou refus d'écriture à ajouter ; CRUD exigences en T04
+**Réponse utilisateur** : _en attente_

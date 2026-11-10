@@ -1227,4 +1227,115 @@
   <data name="DepDoraRetablissementDetail" xml:space="preserve"><value>{0} استعادة</value></data>
   <data name="DepDoraHeures" xml:space="preserve"><value>{0} س</value></data>
   <data name="DepDoraNd" xml:space="preserve"><value>غير متاح</value></data>
+  <data name="FpBrainstorming" xml:space="preserve"><value>العصف الذهني</value></data>
+  <data name="CadTitre" xml:space="preserve"><value>العصف الذهني</value></data>
+  <data name="CadRetourProjet" xml:space="preserve"><value>العودة إلى المشروع</value></data>
+  <data name="CadErreur" xml:space="preserve"><value>تعذر تحميل العصف الذهني</value></data>
+  <data name="CadSessionsTitre" xml:space="preserve"><value>جلسات الورشة</value></data>
+  <data name="CadSessionsVide" xml:space="preserve"><value>لا توجد جلسة ورشة</value></data>
+  <data name="CadSessionsVideDesc" xml:space="preserve"><value>أنشئ جلسة للعصف الذهني مع الفريق.</value></data>
+  <data name="CadSessionsCaption" xml:space="preserve"><value>جلسات ورشة المشروع: العنوان والنوع والحالة والنمط</value></data>
+  <data name="CadColTitre" xml:space="preserve"><value>العنوان</value></data>
+  <data name="CadColType" xml:space="preserve"><value>النوع</value></data>
+  <data name="CadColStatut" xml:space="preserve"><value>الحالة</value></data>
+  <data name="CadColMode" xml:space="preserve"><value>النمط</value></data>
+  <data name="CadColActions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="CadOuvrirTableau" xml:space="preserve"><value>فتح السبورة البيضاء</value></data>
+  <data name="CadOuvrirTableauAria" xml:space="preserve"><value>فتح السبورة البيضاء الخاصة بـ {0}</value></data>
+  <data name="CadNouvelleSession" xml:space="preserve"><value>جلسة جديدة</value></data>
+  <data name="CadSessionTitre" xml:space="preserve"><value>عنوان الجلسة</value></data>
+  <data name="CadSessionType" xml:space="preserve"><value>نوع الورشة</value></data>
+  <data name="CadSessionAnonyme" xml:space="preserve"><value>جلسة مجهولة (لا يظهر المؤلفون أبدًا)</value></data>
+  <data name="CadCreerSession" xml:space="preserve"><value>إنشاء الجلسة</value></data>
+  <data name="CadAnonyme" xml:space="preserve"><value>مجهول</value></data>
+  <data name="CadNominatif" xml:space="preserve"><value>اسمي</value></data>
+  <data name="CadSessionCreee" xml:space="preserve"><value>تم إنشاء الجلسة «{0}»</value></data>
+  <data name="CadTypeLibre" xml:space="preserve"><value>حر</value></data>
+  <data name="CadTypeSwot" xml:space="preserve"><value>SWOT</value></data>
+  <data name="CadTypeCinqPourquoi" xml:space="preserve"><value>5 لماذا</value></data>
+  <data name="CadTypePersona" xml:space="preserve"><value>شخصية نموذجية</value></data>
+  <data name="CadTypeEmpathyMap" xml:space="preserve"><value>خريطة التعاطف</value></data>
+  <data name="CadTypeLeanCanvas" xml:space="preserve"><value>Lean Canvas</value></data>
+  <data name="CadTypeMoscow" xml:space="preserve"><value>MoSCoW</value></data>
+  <data name="CadTypePartiesPrenantes" xml:space="preserve"><value>الأطراف المعنية</value></data>
+  <data name="CadStatutSessionPlanifiee" xml:space="preserve"><value>مخططة</value></data>
+  <data name="CadStatutSessionEnCours" xml:space="preserve"><value>جارية</value></data>
+  <data name="CadStatutSessionTerminee" xml:space="preserve"><value>منتهية</value></data>
+  <data name="CadIdeesTitre" xml:space="preserve"><value>بطاقات الأفكار</value></data>
+  <data name="CadIdeesVide" xml:space="preserve"><value>لا توجد أفكار حاليًا</value></data>
+  <data name="CadIdeesVideDesc" xml:space="preserve"><value>أضف فكرة أولى لبدء التأطير.</value></data>
+  <data name="CadIdeesCaption" xml:space="preserve"><value>أفكار المشروع: الرقم والعنوان والإشكالية والحالة</value></data>
+  <data name="CadIdeeCode" xml:space="preserve"><value>الرقم</value></data>
+  <data name="CadIdeeTitre" xml:space="preserve"><value>الفكرة</value></data>
+  <data name="CadIdeeProblematique" xml:space="preserve"><value>الإشكالية</value></data>
+  <data name="CadIdeeNouvelle" xml:space="preserve"><value>فكرة جديدة</value></data>
+  <data name="CadIdeeAjouter" xml:space="preserve"><value>إضافة الفكرة</value></data>
+  <data name="CadIdeeCreee" xml:space="preserve"><value>تمت إضافة الفكرة {0}</value></data>
+  <data name="CadStatutIdeeProposee" xml:space="preserve"><value>مقترحة</value></data>
+  <data name="CadStatutIdeeRetenue" xml:space="preserve"><value>معتمدة</value></data>
+  <data name="CadStatutIdeeEcartee" xml:space="preserve"><value>مستبعدة</value></data>
+  <data name="CadStatutIdeeConvertie" xml:space="preserve"><value>محوّلة</value></data>
+  <data name="CadConvertir" xml:space="preserve"><value>تحويل إلى متطلب</value></data>
+  <data name="CadConvertirAria" xml:space="preserve"><value>تحويل {0} إلى متطلب</value></data>
+  <data name="CadConvertirTitre" xml:space="preserve"><value>تحويل إلى متطلب</value></data>
+  <data name="CadConvertirMessage" xml:space="preserve"><value>إنشاء متطلب (مسودة) انطلاقًا من «{0}»؟</value></data>
+  <data name="CadExigenceCreee" xml:space="preserve"><value>تم إنشاء المتطلب {0}</value></data>
+  <data name="TbTitre" xml:space="preserve"><value>السبورة البيضاء</value></data>
+  <data name="TbRetour" xml:space="preserve"><value>العودة إلى العصف الذهني</value></data>
+  <data name="TbErreur" xml:space="preserve"><value>تعذر تحميل السبورة البيضاء</value></data>
+  <data name="TbIndicateurAnonyme" xml:space="preserve"><value>النمط المجهول: مؤلفو الملاحظات مخفيون</value></data>
+  <data name="TbIndicateurNominatif" xml:space="preserve"><value>النمط الاسمي: يظهر المؤلفون</value></data>
+  <data name="TbTempsReel" xml:space="preserve"><value>الزمن الحقيقي</value></data>
+  <data name="TbTempsReelEtatConnecte" xml:space="preserve"><value>متصل</value></data>
+  <data name="TbTempsReelEtatReconnexion" xml:space="preserve"><value>جارٍ إعادة الاتصال</value></data>
+  <data name="TbTempsReelEtatCoupe" xml:space="preserve"><value>غير متاح</value></data>
+  <data name="TbLectureSeule" xml:space="preserve"><value>الجلسة منتهية: السبورة للقراءة فقط.</value></data>
+  <data name="TbBarreAria" xml:space="preserve"><value>مؤقت الجلسة وتنشيطها</value></data>
+  <data name="TbMinuteur" xml:space="preserve"><value>المؤقت</value></data>
+  <data name="TbMinuteurAucun" xml:space="preserve"><value>لا يوجد مؤقت</value></data>
+  <data name="TbMinuteurRestant" xml:space="preserve"><value>الوقت المتبقي: {0}</value></data>
+  <data name="TbMinuteurFini" xml:space="preserve"><value>انتهى المؤقت</value></data>
+  <data name="TbMinuteurDuree" xml:space="preserve"><value>المدة (بالدقائق)</value></data>
+  <data name="TbMinuteurDemarrer" xml:space="preserve"><value>بدء المؤقت</value></data>
+  <data name="TbMinuteurArreter" xml:space="preserve"><value>إيقاف المؤقت</value></data>
+  <data name="TbOuvrirSession" xml:space="preserve"><value>فتح الجلسة</value></data>
+  <data name="TbCloreSession" xml:space="preserve"><value>إنهاء الجلسة</value></data>
+  <data name="TbCloreTitre" xml:space="preserve"><value>إنهاء الجلسة</value></data>
+  <data name="TbCloreMessage" xml:space="preserve"><value>الجلسة المنتهية للقراءة فقط لجميع المشاركين. المتابعة؟</value></data>
+  <data name="TbNouveauPostIt" xml:space="preserve"><value>ملاحظة لاصقة جديدة</value></data>
+  <data name="TbTexte" xml:space="preserve"><value>نص الملاحظة اللاصقة</value></data>
+  <data name="TbCompteur" xml:space="preserve"><value>{0} / {1} حرفًا</value></data>
+  <data name="TbColonneCible" xml:space="preserve"><value>العمود</value></data>
+  <data name="TbAjouter" xml:space="preserve"><value>إضافة</value></data>
+  <data name="TbNouvelleColonne" xml:space="preserve"><value>عمود جديد</value></data>
+  <data name="TbAjouterColonne" xml:space="preserve"><value>إضافة العمود</value></data>
+  <data name="TbSansGroupe" xml:space="preserve"><value>بدون مجموعة</value></data>
+  <data name="TbPostItsVide" xml:space="preserve"><value>لا توجد ملاحظات لاصقة حاليًا</value></data>
+  <data name="TbPostItsVideDesc" xml:space="preserve"><value>أضف أول ملاحظة لاصقة لبدء الورشة.</value></data>
+  <data name="TbAide" xml:space="preserve"><value>اسحب ملاحظة إلى عمود، أو استخدم لوحة المفاتيح: السهمان الأيسر والأيمن لتغيير العمود، والسهمان الأعلى والأسفل لرفعها أو خفضها.</value></data>
+  <data name="TbListeAria" xml:space="preserve"><value>الملاحظات اللاصقة في العمود {0}</value></data>
+  <data name="TbPostItAria" xml:space="preserve"><value>ملاحظة لاصقة: {0}</value></data>
+  <data name="TbAuteur" xml:space="preserve"><value>بواسطة {0}</value></data>
+  <data name="TbVoterAria" xml:space="preserve"><value>التصويت للملاحظة: {0}</value></data>
+  <data name="TbRetirerVoteAria" xml:space="preserve"><value>سحب صوتي من الملاحظة: {0}</value></data>
+  <data name="TbVotes" xml:space="preserve"><value>{0} أصوات</value></data>
+  <data name="TbModifier" xml:space="preserve"><value>تعديل</value></data>
+  <data name="TbModifierAria" xml:space="preserve"><value>تعديل الملاحظة: {0}</value></data>
+  <data name="TbModifierTitre" xml:space="preserve"><value>تعديل الملاحظة اللاصقة</value></data>
+  <data name="TbEnregistrer" xml:space="preserve"><value>حفظ</value></data>
+  <data name="TbSupprimer" xml:space="preserve"><value>حذف</value></data>
+  <data name="TbSupprimerAria" xml:space="preserve"><value>حذف الملاحظة: {0}</value></data>
+  <data name="TbSupprimerTitre" xml:space="preserve"><value>حذف الملاحظة اللاصقة</value></data>
+  <data name="TbSupprimerMessage" xml:space="preserve"><value>حذف الملاحظة «{0}» وأصواتها؟</value></data>
+  <data name="TbConvertirAria" xml:space="preserve"><value>تحويل الملاحظة إلى متطلب: {0}</value></data>
+  <data name="TbExigenceLiee" xml:space="preserve"><value>المتطلب {0}</value></data>
+  <data name="TbAnnoncePostItAjoute" xml:space="preserve"><value>تمت إضافة ملاحظة: {0}</value></data>
+  <data name="TbAnnoncePostItDeplace" xml:space="preserve"><value>تم نقل الملاحظة: {0}</value></data>
+  <data name="TbAnnoncePostItModifie" xml:space="preserve"><value>تم تعديل الملاحظة: {0}</value></data>
+  <data name="TbAnnoncePostItSupprime" xml:space="preserve"><value>تم حذف ملاحظة</value></data>
+  <data name="TbAnnonceVote" xml:space="preserve"><value>أصبح للملاحظة {0} أصوات</value></data>
+  <data name="TbAnnonceMinuteurDemarre" xml:space="preserve"><value>تم بدء المؤقت</value></data>
+  <data name="TbAnnonceMinuteurTermine" xml:space="preserve"><value>تم إيقاف المؤقت</value></data>
+  <data name="TbAnnonceSessionOuverte" xml:space="preserve"><value>تم فتح الجلسة</value></data>
+  <data name="TbAnnonceSessionClose" xml:space="preserve"><value>انتهت الجلسة: للقراءة فقط</value></data>
 </root>

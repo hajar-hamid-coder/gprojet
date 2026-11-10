@@ -111,13 +111,11 @@
 [DTO-ABSENT] ExecutionDeploiementDto : absent du réel
 [DTO-ABSENT] ExecutionDeploiementListeDto : absent du réel
 [DTO-ABSENT] ExecutionGenerationListeDto : absent du réel
-[DTO-ABSENT] ExigenceDto : absent du réel
 [DTO-ABSENT] ExigenceListeDto : absent du réel
 [DTO-ABSENT] FeuilleTempsListeDto : absent du réel
 [DTO-ABSENT] FonctionDto : absent du réel
 [DTO-ABSENT] FonctionListeDto : absent du réel
 [DTO-ABSENT] HistoriqueListeDto : absent du réel
-[DTO-ABSENT] IdeeDto : absent du réel
 [DTO-ABSENT] IdeeListeDto : absent du réel
 [DTO-ABSENT] IndexEntiteDto : absent du réel
 [DTO-ABSENT] IndexEntiteListeDto : absent du réel
@@ -209,7 +207,6 @@
 [DTO-ABSENT] PatteListeDto : absent du réel
 [DTO-ABSENT] PhaseListeDto : absent du réel
 [DTO-ABSENT] PieceJointeListeDto : absent du réel
-[DTO-ABSENT] PostItDto : absent du réel
 [DTO-ABSENT] PostItListeDto : absent du réel
 [DTO-ABSENT] PreferenceNotificationListeDto : absent du réel
 [DTO-ABSENT] ProjetListeDto : absent du réel
@@ -217,7 +214,6 @@
 [DTO-ABSENT] RegleGestionDto : absent du réel
 [DTO-ABSENT] RegleGestionListeDto : absent du réel
 [DTO-ABSENT] SaisieTempsListeDto : absent du réel
-[DTO-ABSENT] SessionAtelierDto : absent du réel
 [DTO-ABSENT] SessionAtelierListeDto : absent du réel
 [DTO-ABSENT] StatutWorkflowListeDto : absent du réel
 [DTO-ABSENT] TableBdListeDto : absent du réel
@@ -434,6 +430,20 @@
 [DTO-PROPRIETE] ExecutionGenerationDto : Statut:ExecutionGenerationStatut absent du réel
 [DTO-PROPRIETE] ExecutionGenerationDto : Statut:StatutExecutionDto absent du généré
 [DTO-PROPRIETE] ExecutionGenerationDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] ExigenceDto : Code:String absent du généré
+[DTO-PROPRIETE] ExigenceDto : IdeeLibelle:String absent du réel
+[DTO-PROPRIETE] ExigenceDto : PostItLibelle:String absent du réel
+[DTO-PROPRIETE] ExigenceDto : Priorite:ExigencePriorite absent du réel
+[DTO-PROPRIETE] ExigenceDto : Priorite:PrioriteDeExigence absent du généré
+[DTO-PROPRIETE] ExigenceDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] ExigenceDto : Statut:ExigenceStatut absent du réel
+[DTO-PROPRIETE] ExigenceDto : Statut:StatutDeExigence absent du généré
+[DTO-PROPRIETE] ExigenceDto : TypeExigence:ExigenceTypeExigence absent du réel
+[DTO-PROPRIETE] ExigenceDto : TypeExigence:TypeDeExigence absent du généré
+[DTO-PROPRIETE] ExigenceDto : ValideLe:DateTimeOffset? absent du réel
+[DTO-PROPRIETE] ExigenceDto : ValideParId:Guid? absent du réel
+[DTO-PROPRIETE] ExigenceDto : ValideParLibelle:String absent du réel
+[DTO-PROPRIETE] ExigenceDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] FeuilleTempsDto : AgentId:Guid absent du réel
 [DTO-PROPRIETE] FeuilleTempsDto : AgentLibelle:String absent du réel
 [DTO-PROPRIETE] FeuilleTempsDto : DateSoumission:DateTimeOffset? absent du réel
@@ -458,6 +468,18 @@
 [DTO-PROPRIETE] HistoriqueDto : Id:Guid absent du réel
 [DTO-PROPRIETE] HistoriqueDto : Id:Int64 absent du généré
 [DTO-PROPRIETE] HistoriqueDto : TypeCible:String absent du réel
+[DTO-PROPRIETE] IdeeDto : Auteur:String absent du généré
+[DTO-PROPRIETE] IdeeDto : AuteurId:Guid? absent du réel
+[DTO-PROPRIETE] IdeeDto : AuteurLibelle:String absent du réel
+[DTO-PROPRIETE] IdeeDto : Code:String absent du généré
+[DTO-PROPRIETE] IdeeDto : Effort:Int16? absent du généré
+[DTO-PROPRIETE] IdeeDto : Effort:Int32? absent du réel
+[DTO-PROPRIETE] IdeeDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] IdeeDto : Statut:IdeeStatut absent du réel
+[DTO-PROPRIETE] IdeeDto : Statut:StatutDeIdee absent du généré
+[DTO-PROPRIETE] IdeeDto : Valeur:Int16? absent du généré
+[DTO-PROPRIETE] IdeeDto : Valeur:Int32? absent du réel
+[DTO-PROPRIETE] IdeeDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] JalonDto : PhaseLibelle:String absent du réel
 [DTO-PROPRIETE] JalonDto : ProjetLibelle:String absent du réel
 [DTO-PROPRIETE] JalonDto : Statut:JalonStatut absent du réel
@@ -562,6 +584,15 @@
 [DTO-PROPRIETE] PieceJointeDto : TailleOctets:Int32 absent du réel
 [DTO-PROPRIETE] PieceJointeDto : TailleOctets:Int64 absent du généré
 [DTO-PROPRIETE] PieceJointeDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] PostItDto : AVote:Boolean absent du généré
+[DTO-PROPRIETE] PostItDto : Auteur:String absent du généré
+[DTO-PROPRIETE] PostItDto : AuteurId:Guid? absent du réel
+[DTO-PROPRIETE] PostItDto : AuteurLibelle:String absent du réel
+[DTO-PROPRIETE] PostItDto : EstMien:Boolean absent du généré
+[DTO-PROPRIETE] PostItDto : ExigenceCode:String absent du généré
+[DTO-PROPRIETE] PostItDto : NbVotes:Int32 absent du généré
+[DTO-PROPRIETE] PostItDto : SessionLibelle:String absent du réel
+[DTO-PROPRIETE] PostItDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] PreferenceNotificationDto : AgentId:Guid absent du réel
 [DTO-PROPRIETE] PreferenceNotificationDto : AgentLibelle:String absent du réel
 [DTO-PROPRIETE] PreferenceNotificationDto : Id:Guid absent du réel
@@ -603,6 +634,19 @@
 [DTO-PROPRIETE] SaisieTempsDto : Source:SaisieTempsSource absent du réel
 [DTO-PROPRIETE] SaisieTempsDto : TacheLibelle:String absent du réel
 [DTO-PROPRIETE] SaisieTempsDto : TicketLibelle:String absent du réel
+[DTO-PROPRIETE] SessionAtelierDto : AnimateurLibelle:String absent du réel
+[DTO-PROPRIETE] SessionAtelierDto : DureeMinuteurMin:Int16? absent du généré
+[DTO-PROPRIETE] SessionAtelierDto : DureeMinuteurMin:Int32? absent du réel
+[DTO-PROPRIETE] SessionAtelierDto : MaintenantServeur:DateTimeOffset absent du généré
+[DTO-PROPRIETE] SessionAtelierDto : MinuteurFinLe:DateTimeOffset? absent du généré
+[DTO-PROPRIETE] SessionAtelierDto : PeutAnimer:Boolean absent du généré
+[DTO-PROPRIETE] SessionAtelierDto : PeutEcrire:Boolean absent du généré
+[DTO-PROPRIETE] SessionAtelierDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] SessionAtelierDto : Statut:SessionAtelierStatut absent du réel
+[DTO-PROPRIETE] SessionAtelierDto : Statut:StatutDeSession absent du généré
+[DTO-PROPRIETE] SessionAtelierDto : TypeAtelier:SessionAtelierTypeAtelier absent du réel
+[DTO-PROPRIETE] SessionAtelierDto : TypeAtelier:TypeDAtelier absent du généré
+[DTO-PROPRIETE] SessionAtelierDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] StatutWorkflowDto : Categorie:CategorieDeStatut absent du généré
 [DTO-PROPRIETE] StatutWorkflowDto : Categorie:StatutWorkflowCategorie absent du réel
 [DTO-PROPRIETE] StatutWorkflowDto : Ordre:Int16 absent du généré
@@ -1440,9 +1484,7 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Modelisation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Reporting absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Contracts : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Conception absent du réel
-[STRUCT-MODULE] src/Gprojet-Backend/Contracts : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Reporting absent du généré
@@ -1455,28 +1497,21 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Jobs absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Modelisation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Stockage absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Mapping : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Conception absent du réel
-[STRUCT-MODULE] src/Gprojet-Backend/Mapping : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Reporting absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Conception absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Audit absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Repositories : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Conception absent du réel
-[STRUCT-MODULE] src/Gprojet-Backend/Repositories : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Migrations absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Reporting absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Services : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Conception absent du réel
-[STRUCT-MODULE] src/Gprojet-Backend/Services : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Reporting absent du généré
@@ -1492,14 +1527,12 @@
 [STRUCT-MODULE] src/Gprojet-Front/Api : Planification absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Projets absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Temps absent du réel
-[STRUCT-MODULE] src/Gprojet-Front/Models : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Conception absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Reporting absent du généré
-[STRUCT-MODULE] src/Gprojet-Front/Pages : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Conception absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Exigences absent du réel

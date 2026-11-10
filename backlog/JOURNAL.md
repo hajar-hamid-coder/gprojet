@@ -1010,3 +1010,15 @@
 - **2026-11-10 09:42** — Hypothèse H-255 créée pour P14-T01 (bloquante : non).
 - **2026-11-10 09:42** — NOTE P14-T01 — exécuteur OK (essai 1) : 14 tables (81 au total), comparer-schema 0 écart, lot 130/130, ModelisationApi 22/22, AntiFuite 14/14, Dogfooding 1/1, tester-schema 23/23, cohérence 0 erreur ; CLAUDE.md non modifié (compteur 67 à corriger)
 - **2026-11-10 09:53** — NOTE P14-T01 — vérificateur OK (essai 1) : comparer-schema 0 écart (81 tables), tester-schema 23/23, Entites 74, ModeleEf 5, ModelePlateforme 1 (cohérence 0 erreur), ModelisationApi 22, Architecture 27+3, Perimetre 23, Dogfooding 1/1, aucun avis ; AntiFuite non rejoué par le vérificateur (14/14 chez l'exécuteur)
+- **2026-11-10 09:53** — NOTE P14-T01 — commit 3d573f9
+- **2026-11-10 09:53** — P14-T01 EN_COURS → A_VALIDER — preuve : comparer-schema.py → 0 écart (81 tables); contrôle de cohérence du modèle (ModelePlateformeTests) 0 erreur; tester-schema 23/23; Entites 74, ModeleEf 5, ModelisationApi 22, Architecture 27, Perimetre 23, AntiFuite 14, Dogfooding 1/1; aucun avis NuGet; vérificateur OK; commit 3d573f9
+- **2026-11-10 09:54** — P14-T02 NON_FAIT → EN_COURS
+- **2026-11-10 09:54** — NOTE P14-T02 — délégué à executeur-sonnet (essai 1)
+- **2026-11-10 10:32** — Hypothèse H-256 créée pour P14-T02 (bloquante : non).
+- **2026-11-10 10:33** — Hypothèse H-257 créée pour P14-T02 (bloquante : non).
+- **2026-11-10 10:33** — Hypothèse H-258 créée pour P14-T02 (bloquante : non).
+- **2026-11-10 10:33** — Hypothèse H-259 créée pour P14-T02 (bloquante : non).
+- **2026-11-10 10:33** — NOTE P14-T02 — exécuteur OK (essai 1) : CadrageApi 6/6 (SignalR 2 clients), Architecture 27, Entites|Perimetre|Notifications 101, AntiFuite 14/14, Dogfooding 1/1, front 295/295
+- **2026-11-10 10:49** — NOTE P14-T02 — vérificateur KO (essai 1) : conversion post-it/idée → exigence non sûre en concurrence (contrôle d'existence avant le verrou advisory : deux conversions parallèles créent deux exigences) ; mineur : double vote concurrent probablement en 500 au lieu de 409 → renvoyé à l'exécuteur (essai 2)
+- **2026-11-10 10:49** — NOTE P14-T02 — délégué à executeur-sonnet (essai 2, correction)
+- **2026-11-10 13:15** — NOTE P14-T02 — vérificateur OK (essai 2) : CadrageApi 7/7 ×3 passes, Architecture|Entites|Perimetre|Dogfooding 125/125, aucun avis ; (essai 1 : AntiFuite 14/14, front 295/295, resx 1317×3) ; test de mutation du verrou non fait

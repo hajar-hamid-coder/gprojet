@@ -1,3 +1,4 @@
+using Gprojet.Backend.Orchestration.Cadrage;
 using Gprojet.Backend.Contracts.Commun;
 using Gprojet.Backend.Infrastructure;
 using Gprojet.Backend.Infrastructure.Authentification;
@@ -28,6 +29,7 @@ public static class WebServiceCollectionExtensions
 
         services.AddSignalR();
         services.AddSingleton<INotificationDiffuseur, NotificationDiffuseurSignalR>();
+        services.AddSingleton<ICadrageDiffuseur, CadrageDiffuseurSignalR>();
         services.AddControllers();
         services.AddProblemDetails();
         services.AddExceptionHandler<GestionnaireExceptions>();
