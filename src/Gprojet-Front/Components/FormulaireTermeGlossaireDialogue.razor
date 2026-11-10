@@ -1,0 +1,44 @@
+@using Gprojet.Backend.Contracts.Exigences
+@using Gprojet.Front.Models.Exigences
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T[Creation ? "ExgGloAjouterTitre" : "ExgGloModifierTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="glo-terme">@T["ExgGloTerme"]</label>
+            <InputText id="glo-terme" class="form-input" @bind-Value="Formulaire.Terme" maxlength="@LimitesExigences.TermeMax" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.Terme" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="glo-definition">@T["ExgGloDefinition"]</label>
+            <InputTextArea id="glo-definition" class="form-input" @bind-Value="Formulaire.Definition" rows="3" maxlength="@LimitesExigences.TexteMax" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.Definition" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="glo-synonymes">@T["ExgGloSynonymes"]</label>
+            <InputText id="glo-synonymes" class="form-input" @bind-Value="Formulaire.Synonymes" maxlength="@LimitesExigences.SynonymesMax" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireTermeGlossaire Formulaire { get; set; } = default!;
+
+    [Parameter] public bool Creation { get; set; }
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

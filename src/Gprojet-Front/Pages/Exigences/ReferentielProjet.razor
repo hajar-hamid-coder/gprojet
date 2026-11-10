@@ -1,0 +1,262 @@
+@page "/projets/{ProjetId:guid}/referentiel"
+@using Gprojet.Backend.Contracts.Exigences
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Exigences
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject ExigencesService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["ExgRefTitrePage"]</PageTitle>
+<p><a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["DepRetourProjet"]</a>
+    · <a id="ref-lien-exigences" href="projets/@ProjetId/exigences"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> @T["ExgTitrePage"]</a></p>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _projet is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["ExgRefErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@T["ExgRefTitrePage"]</h1>
+        <span class="subtitle">@_projet.Code @_projet.Intitule</span>
+    </div>
+
+    <section class="card-container animate-in exg-page" aria-labelledby="ref-regles-titre">
+        <h2 id="ref-regles-titre" class="md-section-titre">@T["ExgRgTitre"]</h2>
+        @if (_projet.PeutEcrireSuivi)
+        {
+            <button type="button" id="ref-rg-ajouter" class="toolbar-btn primary" disabled="@_occupe" @onclick="OuvrirCreationRegle"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["ExgRgAjouter"]</button>
+        }
+        @if (_regles.Count == 0)
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+                <p class="title">@T["ExgRgVide"]</p>
+                <p class="desc">@T["ExgRgVideDesc"]</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrapper">
+                <table class="data-table md-table gen-table">
+                    <caption>@T["ExgRgCaption"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["ExgColCode"]</th>
+                            <th scope="col">@T["ExgTitre"]</th>
+                            <th scope="col">@T["ExgDescription"]</th>
+                            @if (_projet.PeutEcrireSuivi)
+                            {
+                                <th scope="col">@T["ExgColActions"]</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in _regles)
+                        {
+                            <tr id="ref-rg-@r.Id">
+                                <th scope="row">@r.Code</th>
+                                <td class="exg-texte">@r.Titre</td>
+                                <td class="exg-texte">@r.Description</td>
+                                @if (_projet.PeutEcrireSuivi)
+                                {
+                                    <td class="exg-actions">
+                                        <button type="button" class="toolbar-btn ref-rg-modifier" aria-label="@T["ExgModifierAria", r.Code]" disabled="@_occupe" @onclick="() => OuvrirModificationRegle(r)">@T["ExgModifier"]</button>
+                                        <button type="button" class="toolbar-btn ref-rg-supprimer" aria-label="@T["ExgSupprimerAria", r.Code]" disabled="@_occupe" @onclick="() => { _regle = r; _dialogue = Dlg.SuppressionRegle; }">@T["ExgSupprimer"]</button>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
+    <section class="card-container animate-in exg-page" aria-labelledby="ref-glossaire-titre">
+        <h2 id="ref-glossaire-titre" class="md-section-titre">@T["ExgGloTitre"]</h2>
+        @if (_projet.PeutEcrireSuivi)
+        {
+            <button type="button" id="ref-glo-ajouter" class="toolbar-btn primary" disabled="@_occupe" @onclick="OuvrirCreationTerme"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["ExgGloAjouter"]</button>
+        }
+        @if (_termes.Count == 0)
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-spell-check" aria-hidden="true"></i>
+                <p class="title">@T["ExgGloVide"]</p>
+                <p class="desc">@T["ExgGloVideDesc"]</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrapper">
+                <table class="data-table md-table gen-table">
+                    <caption>@T["ExgGloCaption"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["ExgGloTerme"]</th>
+                            <th scope="col">@T["ExgGloDefinition"]</th>
+                            <th scope="col">@T["ExgGloSynonymes"]</th>
+                            @if (_projet.PeutEcrireSuivi)
+                            {
+                                <th scope="col">@T["ExgColActions"]</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in _termes)
+                        {
+                            <tr id="ref-glo-@t.Id">
+                                <th scope="row">@t.Terme</th>
+                                <td class="exg-texte">@t.Definition</td>
+                                <td class="exg-texte">@(t.Synonymes ?? "—")</td>
+                                @if (_projet.PeutEcrireSuivi)
+                                {
+                                    <td class="exg-actions">
+                                        <button type="button" class="toolbar-btn ref-glo-modifier" aria-label="@T["ExgModifierAria", t.Terme]" disabled="@_occupe" @onclick="() => OuvrirModificationTerme(t)">@T["ExgModifier"]</button>
+                                        <button type="button" class="toolbar-btn ref-glo-supprimer" aria-label="@T["ExgSupprimerAria", t.Terme]" disabled="@_occupe" @onclick="() => { _terme = t; _dialogue = Dlg.SuppressionTerme; }">@T["ExgSupprimer"]</button>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+}
+
+@if (_dialogue == Dlg.Regle)
+{
+    <FormulaireRegleGestionDialogue Formulaire="_formRegle" Creation="_regle is null" Erreur="@_erreurDialogue" OnValide="EnregistrerRegleAsync" OnAnnule="Fermer" />
+}
+@if (_dialogue == Dlg.Terme)
+{
+    <FormulaireTermeGlossaireDialogue Formulaire="_formTerme" Creation="_terme is null" Erreur="@_erreurDialogue" OnValide="EnregistrerTermeAsync" OnAnnule="Fermer" />
+}
+@if (_dialogue == Dlg.SuppressionRegle)
+{
+    <DialogueConfirmation Titre="@T["ExgRgSupprimerTitre"]" Message="@T["ExgSupprimerConfirm", _regle!.Code]" Confirmer="@T["ExgSupprimer"]" Erreur="@_erreurDialogue" OnConfirme="SupprimerRegleAsync" OnAnnule="Fermer" />
+}
+@if (_dialogue == Dlg.SuppressionTerme)
+{
+    <DialogueConfirmation Titre="@T["ExgGloSupprimerTitre"]" Message="@T["ExgSupprimerConfirm", _terme!.Terme]" Confirmer="@T["ExgSupprimer"]" Erreur="@_erreurDialogue" OnConfirme="SupprimerTermeAsync" OnAnnule="Fermer" />
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private enum Dlg { Aucun, Regle, Terme, SuppressionRegle, SuppressionTerme }
+
+    private Etat _etat = Etat.Chargement;
+    private Dlg _dialogue;
+    private string? _messageErreur;
+    private string? _erreurDialogue;
+    private bool _occupe;
+    private ProjetDto? _projet;
+    private IReadOnlyList<RegleGestionDto> _regles = [];
+    private IReadOnlyList<TermeGlossaireDto> _termes = [];
+    private RegleGestionDto? _regle;
+    private TermeGlossaireDto? _terme;
+    private FormulaireRegleGestion _formRegle = new();
+    private FormulaireTermeGlossaire _formTerme = new();
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            _regles = await Service.ListerReglesAsync(ProjetId);
+            _termes = await Service.ListerTermesAsync(ProjetId);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private void Fermer()
+    {
+        _dialogue = Dlg.Aucun;
+        _erreurDialogue = null;
+    }
+
+    private void OuvrirCreationRegle()
+    {
+        _regle = null;
+        _formRegle = new FormulaireRegleGestion();
+        _dialogue = Dlg.Regle;
+    }
+
+    private void OuvrirModificationRegle(RegleGestionDto r)
+    {
+        _regle = r;
+        _formRegle = FormulaireRegleGestion.De(r);
+        _dialogue = Dlg.Regle;
+    }
+
+    private void OuvrirCreationTerme()
+    {
+        _terme = null;
+        _formTerme = new FormulaireTermeGlossaire();
+        _dialogue = Dlg.Terme;
+    }
+
+    private void OuvrirModificationTerme(TermeGlossaireDto t)
+    {
+        _terme = t;
+        _formTerme = FormulaireTermeGlossaire.De(t);
+        _dialogue = Dlg.Terme;
+    }
+
+    private Task EnregistrerRegleAsync() => ActionAsync(async () => { await Service.EnregistrerRegleAsync(ProjetId, _regle?.Id, _formRegle); }, "ExgRgEnregistreOk");
+
+    private Task EnregistrerTermeAsync() => ActionAsync(async () => { await Service.EnregistrerTermeAsync(ProjetId, _terme?.Id, _formTerme); }, "ExgGloEnregistreOk");
+
+    private Task SupprimerRegleAsync() => ActionAsync(() => Service.SupprimerRegleAsync(ProjetId, _regle!.Id), "ExgRgSupprimeOk");
+
+    private Task SupprimerTermeAsync() => ActionAsync(() => Service.SupprimerTermeAsync(ProjetId, _terme!.Id), "ExgGloSupprimeOk");
+
+    private async Task ActionAsync(Func<Task> action, string succes)
+    {
+        _occupe = true;
+        _erreurDialogue = null;
+        try
+        {
+            await action();
+            _dialogue = Dlg.Aucun;
+            Notifications.Succes(T[succes]);
+            _regles = await Service.ListerReglesAsync(ProjetId);
+            _termes = await Service.ListerTermesAsync(ProjetId);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+}

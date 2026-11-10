@@ -31,6 +31,14 @@ public class Exigence : EntiteAuditable
 
     public DateTimeOffset? ValideLe { get; set; }
 
+    /// <summary>Version de l'exigence (1 à la création) ; un changement accepté crée la version suivante sous le même numéro.</summary>
+    public int Version { get; set; } = 1;
+
+    public Guid? VersionPrecedenteId { get; set; }
+
+    /// <summary>Une seule version courante par numéro ; les anciennes sont conservées en lecture seule.</summary>
+    public bool EstCourante { get; set; } = true;
+
     public Projet Projet { get; set; } = null!;
 
     public Idee? Idee { get; set; }

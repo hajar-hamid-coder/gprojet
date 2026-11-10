@@ -2706,6 +2706,35 @@
               "echelle": 2
             },
             {
+              "nom": "titre_propose",
+              "nomTechnique": "titre_propose",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7,
+              "longueur": 250
+            },
+            {
+              "nom": "description_proposee",
+              "nomTechnique": "description_proposee",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8
+            },
+            {
               "nom": "statut",
               "nomTechnique": "statut",
               "typeLogique": "Enum",
@@ -2717,7 +2746,7 @@
               "afficherDansListe": true,
               "estFiltrable": false,
               "estTriable": true,
-              "ordre": 7,
+              "ordre": 9,
               "enumeration": {
                 "module": "EXIGENCES",
                 "nomTechnique": "demande_changement_statut"
@@ -2736,7 +2765,7 @@
               "afficherDansListe": true,
               "estFiltrable": false,
               "estTriable": true,
-              "ordre": 8
+              "ordre": 10
             },
             {
               "nom": "motif_decision",
@@ -2750,7 +2779,7 @@
               "afficherDansListe": true,
               "estFiltrable": false,
               "estTriable": true,
-              "ordre": 9
+              "ordre": 11
             }
           ],
           "index": [],
@@ -2911,6 +2940,36 @@
               "estFiltrable": false,
               "estTriable": true,
               "ordre": 9
+            },
+            {
+              "nom": "version",
+              "nomTechnique": "version",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 10,
+              "valeurDefaut": "1"
+            },
+            {
+              "nom": "est_courante",
+              "nomTechnique": "est_courante",
+              "typeLogique": "Booleen",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 11,
+              "valeurDefaut": "true"
             }
           ],
           "index": [],
@@ -13674,6 +13733,37 @@
           "cardMax": "Un",
           "estNavigable": true,
           "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_exigence_version_precedente",
+      "nomTechnique": "fk_exigence_version_precedente",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "exigence"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "version_precedente"
+        },
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "exigence"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2,
+          "role": "exigence"
         }
       ],
       "attributs": []

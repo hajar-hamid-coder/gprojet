@@ -1845,3 +1845,38 @@
 **Hypothèse retenue par défaut** : 7 sections fixes, Markdown généré en code simple (pas Scriban) ; idées retenues ou converties classées RICE, exigences Must, risques tirés du SWOT, prochaines étapes en compteurs ; contenu échappé, jamais d'auteur cité
 **Impact si l'hypothèse est fausse** : Règles de NoteCadrage à ajuster
 **Réponse utilisateur** : _en attente_
+
+### H-264 · P14-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 15:24
+**Question** : Comment versionner une exigence après une demande de changement ?
+**Hypothèse retenue par défaut** : Numéro stable EXG-nnn + colonne version ; une demande acceptée crée une nouvelle ligne en version+1, courante et Validée ; l'ancienne devient Obsolète, en lecture seule et consultable ; user stories et liens de traçabilité migrent vers la version courante ; idee_id/post_it_id restent sur la v1 (conversion toujours « déjà convertie »)
+**Impact si l'hypothèse est fausse** : Trois colonnes ajoutées à exigence (version, version_precedente_id, est_courante) et deux à demande_changement ; unicité (projet, numéro, version)
+**Réponse utilisateur** : _en attente_
+
+### H-265 · P14-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 15:24
+**Question** : Quels statuts pour les demandes de changement ?
+**Hypothèse retenue par défaut** : CHECK existant conservé (SOUMISE, EN_ANALYSE, ACCEPTEE, REJETEE, REALISEE) : pas de Brouillon, Soumise à la création, Analysée = EN_ANALYSE, Validée = ACCEPTEE, REALISEE inutilisé
+**Impact si l'hypothèse est fausse** : Ajouter BROUILLON au CHECK si voulu
+**Réponse utilisateur** : _en attente_
+
+### H-266 · P14-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 15:24
+**Question** : Qui décide et selon quelles règles ?
+**Hypothèse retenue par défaut** : Chef (rôle non agent) dont le périmètre contient le projet, jamais le demandeur (403) ; accepter exige l'analyse d'impact (422) ; rejet avec motif obligatoire ; décision sous verrou projet, 409 si déjà décidée ; exigence Validée/Rejetée réservée aux chefs, sans séparation des tâches
+**Impact si l'hypothèse est fausse** : Règles à ajuster
+**Réponse utilisateur** : _en attente_
+
+### H-267 · P14-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 15:24
+**Question** : Qu'est-ce qui n'est pas livré ?
+**Hypothèse retenue par défaut** : Estimation des user stories (pas de colonne), conversion user story vers ticket, détail d'impact par composant (une seule colonne impact_charge_jh, 0 à 9999), notification du demandeur à la décision ; critère Gherkin en 3 champs d'une ligne (500 max, 50 par story) ; glossaire unique sans casse ; docs/modules/modelisation.md non recalé
+**Impact si l'hypothèse est fausse** : Fonctions à ajouter ensuite ; la documentation de modélisation affiche encore 821 écarts
+**Réponse utilisateur** : _en attente_
+
+### H-268 · P14-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 15:47
+**Question** : Services/Cadrage/AtelierService utilise Contracts.Cadrage.LimitesCadrage (constantes) : entorse à « Services ne dépend pas de Contracts » ?
+**Hypothèse retenue par défaut** : Dette héritée de P14-T02 : seules deux constantes de limites (post-its par session, votes par agent) sont lues dans Contracts, aucun DTO ; le test d'architecture le tolère ; à déplacer vers Common lors d'une prochaine passe
+**Impact si l'hypothèse est fausse** : Couplage Services→Contracts à supprimer pour respecter strictement les couches
+**Réponse utilisateur** : _en attente_

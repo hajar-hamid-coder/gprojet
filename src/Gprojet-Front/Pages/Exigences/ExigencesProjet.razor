@@ -1,0 +1,262 @@
+@page "/projets/{ProjetId:guid}/exigences"
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Exigences
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Exigences
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject ExigencesService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["ExgTitrePage"]</PageTitle>
+<p><a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["DepRetourProjet"]</a>
+    · <a id="exg-lien-demandes" href="projets/@ProjetId/demandes-changement"><i class="fa-solid fa-code-pull-request" aria-hidden="true"></i> @T["ExgDcTitrePage"]</a>
+    · <a id="exg-lien-referentiel" href="projets/@ProjetId/referentiel"><i class="fa-solid fa-book" aria-hidden="true"></i> @T["ExgRefTitrePage"]</a></p>
+
+@if (_etat == Etat.Chargement && _projet is null)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_projet is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["ExgErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerToutAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@T["ExgTitrePage"]</h1>
+        <span class="subtitle">@_projet.Code @_projet.Intitule</span>
+        @if (_projet.PeutEcrireSuivi)
+        {
+            <button type="button" id="exg-ajouter" class="toolbar-btn primary" @onclick="OuvrirCreation"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["ExgAjouter"]</button>
+        }
+    </div>
+
+    <section class="card-container animate-in exg-page">
+        <form class="exg-filtre" role="search" @onsubmit="RechercherAsync" @onsubmit:preventDefault>
+            <label for="exg-filtre-type">@T["ExgType"]</label>
+            <select id="exg-filtre-type" class="form-input" @onchange="ChangerTypeAsync">
+                <option value="">@T["ExgFiltreTous"]</option>
+                @foreach (var t in Enum.GetValues<TypeDeExigence>())
+                {
+                    <option value="@t" selected="@(t == _type)">@T["ExgType" + t]</option>
+                }
+            </select>
+            <label for="exg-filtre-statut">@T["ExgStatut"]</label>
+            <select id="exg-filtre-statut" class="form-input" @onchange="ChangerStatutAsync">
+                <option value="">@T["ExgFiltreTous"]</option>
+                @foreach (var s in Enum.GetValues<StatutDeExigence>())
+                {
+                    <option value="@s" selected="@(s == _statut)">@T["ExgStatut" + s]</option>
+                }
+            </select>
+            <label for="exg-filtre-priorite">@T["ExgPriorite"]</label>
+            <select id="exg-filtre-priorite" class="form-input" @onchange="ChangerPrioriteAsync">
+                <option value="">@T["ExgFiltreTous"]</option>
+                @foreach (var p in Enum.GetValues<PrioriteDeExigence>())
+                {
+                    <option value="@p" selected="@(p == _priorite)">@T["ExgPriorite" + p]</option>
+                }
+            </select>
+            <label for="exg-recherche">@T["ExgRecherche"]</label>
+            <input id="exg-recherche" class="form-input" type="search" maxlength="100" @bind="_recherche" />
+            <button type="submit" class="toolbar-btn">@T["ExgRechercher"]</button>
+        </form>
+
+        <div aria-live="polite">
+            @if (_etat == Etat.Chargement)
+            {
+                <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+            }
+            else if (_etat == Etat.Erreur)
+            {
+                <div class="empty-state" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    <p class="title">@T["ExgErreur"]</p>
+                    <p class="desc">@_messageErreur</p>
+                    <button type="button" class="toolbar-btn primary" @onclick="ChargerListeAsync">@T["Reessayer"]</button>
+                </div>
+            }
+            else if (_page is { Total: 0 })
+            {
+                <div class="empty-state" role="status">
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+                    <p class="title">@T["ExgVide"]</p>
+                    <p class="desc">@T["ExgVideDesc"]</p>
+                </div>
+            }
+            else if (_page is not null)
+            {
+                <div class="table-wrapper">
+                    <table class="data-table md-table gen-table">
+                        <caption>@T["ExgCaption"]</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">@T["ExgColCode"]</th>
+                                <th scope="col">@T["ExgTitre"]</th>
+                                <th scope="col">@T["ExgType"]</th>
+                                <th scope="col">@T["ExgPriorite"]</th>
+                                <th scope="col">@T["ExgStatut"]</th>
+                                <th scope="col">@T["ExgColVersion"]</th>
+                                <th scope="col">@T["ExgColActions"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var e in _page.Elements)
+                            {
+                                <tr id="exg-@e.Id">
+                                    <th scope="row"><a href="projets/@ProjetId/exigences/@e.Id">@e.Code</a></th>
+                                    <td class="exg-texte">@e.Titre</td>
+                                    <td>@T["ExgType" + e.TypeExigence]</td>
+                                    <td>@T["ExgPriorite" + e.Priorite]</td>
+                                    <td><span class="status-badge @ApparenceExigences.Classe(e.Statut) exg-statut"><i class="fa-solid @ApparenceExigences.Icone(e.Statut)" aria-hidden="true"></i> @T["ExgStatut" + e.Statut]</span></td>
+                                    <td>@e.Version</td>
+                                    <td class="exg-actions">
+                                        <a class="toolbar-btn" href="projets/@ProjetId/exigences/@e.Id" aria-label="@T["ExgOuvrirAria", e.Code]">@T["ExgOuvrir"]</a>
+                                        @if (_projet.PeutEcrireSuivi && e.Statut is not (StatutDeExigence.Validee or StatutDeExigence.Obsolete))
+                                        {
+                                            <button type="button" class="toolbar-btn exg-modifier" aria-label="@T["ExgModifierAria", e.Code]" @onclick="() => OuvrirModification(e)">@T["ExgModifier"]</button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                @if (_page.NombrePages > 1)
+                {
+                    <nav class="gen-pagination" aria-label="@T["ExgPagination"]">
+                        <button type="button" id="exg-precedent" class="toolbar-btn" disabled="@(_numero <= 1)" @onclick="() => AllerAsync(_numero - 1)">
+                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> @T["GenPrecedent"]
+                        </button>
+                        <span role="status">@T["GenPageSur", _numero, _page.NombrePages]</span>
+                        <button type="button" id="exg-suivant" class="toolbar-btn" disabled="@(_numero >= _page.NombrePages)" @onclick="() => AllerAsync(_numero + 1)">
+                            @T["GenSuivant"] <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </nav>
+                }
+            }
+        </div>
+    </section>
+}
+
+@if (_dialogue)
+{
+    <FormulaireExigenceDialogue Formulaire="_formulaire" Creation="_cible is null" Erreur="@_erreurDialogue" OnValide="EnregistrerAsync" OnAnnule="Fermer" />
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    public const int Taille = 10;
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private string? _erreurDialogue;
+    private ProjetDto? _projet;
+    private PageDto<ExigenceDto>? _page;
+    private TypeDeExigence? _type;
+    private StatutDeExigence? _statut;
+    private PrioriteDeExigence? _priorite;
+    private string? _recherche;
+    private int _numero = 1;
+    private bool _dialogue;
+    private ExigenceDto? _cible;
+    private FormulaireExigence _formulaire = new();
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerToutAsync();
+
+    private async Task ChargerToutAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _projet = null;
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+            return;
+        }
+
+        await ChargerListeAsync();
+    }
+
+    private async Task ChargerListeAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _page = await Service.ListerExigencesAsync(ProjetId, _type, _statut, _priorite, _recherche, _numero, Taille);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private Task ChangerTypeAsync(ChangeEventArgs e) { _type = Enum.TryParse<TypeDeExigence>(e.Value?.ToString(), out var v) ? v : null; return AllerAsync(1); }
+
+    private Task ChangerStatutAsync(ChangeEventArgs e) { _statut = Enum.TryParse<StatutDeExigence>(e.Value?.ToString(), out var v) ? v : null; return AllerAsync(1); }
+
+    private Task ChangerPrioriteAsync(ChangeEventArgs e) { _priorite = Enum.TryParse<PrioriteDeExigence>(e.Value?.ToString(), out var v) ? v : null; return AllerAsync(1); }
+
+    private Task RechercherAsync() => AllerAsync(1);
+
+    private Task AllerAsync(int numero)
+    {
+        _numero = numero;
+        return ChargerListeAsync();
+    }
+
+    private void OuvrirCreation()
+    {
+        _erreurDialogue = null;
+        _cible = null;
+        _formulaire = new FormulaireExigence();
+        _dialogue = true;
+    }
+
+    private void OuvrirModification(ExigenceDto e)
+    {
+        _erreurDialogue = null;
+        _cible = e;
+        _formulaire = FormulaireExigence.De(e);
+        _dialogue = true;
+    }
+
+    private void Fermer() => _dialogue = false;
+
+    private async Task EnregistrerAsync()
+    {
+        _erreurDialogue = null;
+        try
+        {
+            var e = await Service.EnregistrerExigenceAsync(ProjetId, _cible?.Id, _formulaire);
+            _dialogue = false;
+            Notifications.Succes(T["ExgEnregistreOk", e.Code]);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+            return;
+        }
+
+        await ChargerListeAsync();
+    }
+}

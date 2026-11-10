@@ -90,10 +90,8 @@
 [DTO-ABSENT] CreerValeurEnumerationDto : absent du réel
 [DTO-ABSENT] CreerValidationPhaseDto : absent du réel
 [DTO-ABSENT] CreerVoteDto : absent du réel
-[DTO-ABSENT] CritereAcceptationDto : absent du réel
 [DTO-ABSENT] CritereAcceptationListeDto : absent du réel
 [DTO-ABSENT] DelegationListeDto : absent du réel
-[DTO-ABSENT] DemandeChangementDto : absent du réel
 [DTO-ABSENT] DemandeChangementListeDto : absent du réel
 [DTO-ABSENT] DepotGitlabDto : absent du réel
 [DTO-ABSENT] DepotGitlabListeDto : absent du réel
@@ -211,7 +209,6 @@
 [DTO-ABSENT] PreferenceNotificationListeDto : absent du réel
 [DTO-ABSENT] ProjetListeDto : absent du réel
 [DTO-ABSENT] RattachementListeDto : absent du réel
-[DTO-ABSENT] RegleGestionDto : absent du réel
 [DTO-ABSENT] RegleGestionListeDto : absent du réel
 [DTO-ABSENT] SaisieTempsListeDto : absent du réel
 [DTO-ABSENT] SessionAtelierListeDto : absent du réel
@@ -219,14 +216,12 @@
 [DTO-ABSENT] TableBdListeDto : absent du réel
 [DTO-ABSENT] TacheListeDto : absent du réel
 [DTO-ABSENT] TemplateGenerationListeDto : absent du réel
-[DTO-ABSENT] TermeGlossaireDto : absent du réel
 [DTO-ABSENT] TermeGlossaireListeDto : absent du réel
 [DTO-ABSENT] TicketListeDto : absent du réel
 [DTO-ABSENT] TransitionListeDto : absent du réel
 [DTO-ABSENT] TypeProjetListeDto : absent du réel
 [DTO-ABSENT] TypeTicketDto : absent du réel
 [DTO-ABSENT] TypeTicketListeDto : absent du réel
-[DTO-ABSENT] UserStoryDto : absent du réel
 [DTO-ABSENT] UserStoryListeDto : absent du réel
 [DTO-ABSENT] ValeurEnumerationListeDto : absent du réel
 [DTO-ABSENT] ValidationPhaseListeDto : absent du réel
@@ -368,10 +363,22 @@
 [DTO-PROPRIETE] CreerWorkflowDto : EstDefaut:Boolean absent du réel
 [DTO-PROPRIETE] CreerWorkflowDto : TypeElement:TypeDElement absent du généré
 [DTO-PROPRIETE] CreerWorkflowDto : TypeElement:WorkflowTypeElement absent du réel
+[DTO-PROPRIETE] CritereAcceptationDto : Ordre:Int16 absent du généré
+[DTO-PROPRIETE] CritereAcceptationDto : Ordre:Int32 absent du réel
+[DTO-PROPRIETE] CritereAcceptationDto : UserStoryLibelle:String absent du réel
+[DTO-PROPRIETE] CritereAcceptationDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] DelegationDto : DelegantLibelle:String absent du réel
 [DTO-PROPRIETE] DelegationDto : DelegantNom:String absent du généré
 [DTO-PROPRIETE] DelegationDto : DelegataireLibelle:String absent du réel
 [DTO-PROPRIETE] DelegationDto : DelegataireNom:String absent du généré
+[DTO-PROPRIETE] DemandeChangementDto : Code:String absent du généré
+[DTO-PROPRIETE] DemandeChangementDto : DecideurLibelle:String absent du réel
+[DTO-PROPRIETE] DemandeChangementDto : DemandeurLibelle:String absent du réel
+[DTO-PROPRIETE] DemandeChangementDto : ExigenceLibelle:String absent du réel
+[DTO-PROPRIETE] DemandeChangementDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] DemandeChangementDto : Statut:DemandeChangementStatut absent du réel
+[DTO-PROPRIETE] DemandeChangementDto : Statut:StatutDeDemandeChangement absent du généré
+[DTO-PROPRIETE] DemandeChangementDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] DiagrammeDto : Contenu:JsonDocument absent du réel
 [DTO-PROPRIETE] DiagrammeDto : Elements:IReadOnlyList<ElementDiagrammeDto> absent du généré
 [DTO-PROPRIETE] DiagrammeDto : Langage:LangageDiagrammeDto? absent du généré
@@ -443,7 +450,9 @@
 [DTO-PROPRIETE] ExigenceDto : ValideLe:DateTimeOffset? absent du réel
 [DTO-PROPRIETE] ExigenceDto : ValideParId:Guid? absent du réel
 [DTO-PROPRIETE] ExigenceDto : ValideParLibelle:String absent du réel
-[DTO-PROPRIETE] ExigenceDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] ExigenceDto : VersionLigne:UInt32 absent du réel
+[DTO-PROPRIETE] ExigenceDto : VersionPrecedenteId:Guid? absent du réel
+[DTO-PROPRIETE] ExigenceDto : VersionPrecedenteLibelle:String absent du réel
 [DTO-PROPRIETE] FeuilleTempsDto : AgentId:Guid absent du réel
 [DTO-PROPRIETE] FeuilleTempsDto : AgentLibelle:String absent du réel
 [DTO-PROPRIETE] FeuilleTempsDto : DateSoumission:DateTimeOffset? absent du réel
@@ -624,6 +633,9 @@
 [DTO-PROPRIETE] RattachementDto : AgentLibelle:String absent du réel
 [DTO-PROPRIETE] RattachementDto : EntiteCode:String absent du généré
 [DTO-PROPRIETE] RattachementDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] RegleGestionDto : Code:String absent du généré
+[DTO-PROPRIETE] RegleGestionDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] RegleGestionDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] SaisieTempsDto : AgentId:Guid absent du réel
 [DTO-PROPRIETE] SaisieTempsDto : AgentLibelle:String absent du réel
 [DTO-PROPRIETE] SaisieTempsDto : CategorieLibelle:String absent du réel
@@ -686,6 +698,8 @@
 [DTO-PROPRIETE] TemplateGenerationDto : Version:Int32 absent du réel
 [DTO-PROPRIETE] TemplateGenerationDto : Version:UInt32 absent du généré
 [DTO-PROPRIETE] TemplateGenerationDto : VersionLigne:UInt32 absent du réel
+[DTO-PROPRIETE] TermeGlossaireDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] TermeGlossaireDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] TicketDto : AssigneLibelle:String absent du réel
 [DTO-PROPRIETE] TicketDto : Priorite:PrioriteProjet absent du généré
 [DTO-PROPRIETE] TicketDto : Priorite:TicketPriorite absent du réel
@@ -701,6 +715,17 @@
 [DTO-PROPRIETE] TransitionDto : StatutDepuisLibelle:String absent du réel
 [DTO-PROPRIETE] TransitionDto : StatutVersLibelle:String absent du réel
 [DTO-PROPRIETE] TransitionDto : WorkflowLibelle:String absent du réel
+[DTO-PROPRIETE] UserStoryDto : Code:String absent du généré
+[DTO-PROPRIETE] UserStoryDto : Criteres:IReadOnlyList<CritereAcceptationDto> absent du généré
+[DTO-PROPRIETE] UserStoryDto : ExigenceLibelle:String absent du réel
+[DTO-PROPRIETE] UserStoryDto : Priorite:PrioriteDeExigence absent du généré
+[DTO-PROPRIETE] UserStoryDto : Priorite:UserStoryPriorite absent du réel
+[DTO-PROPRIETE] UserStoryDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] UserStoryDto : Statut:StatutDeUserStory absent du généré
+[DTO-PROPRIETE] UserStoryDto : Statut:UserStoryStatut absent du réel
+[DTO-PROPRIETE] UserStoryDto : TicketId:Guid? absent du réel
+[DTO-PROPRIETE] UserStoryDto : TicketLibelle:String absent du réel
+[DTO-PROPRIETE] UserStoryDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] ValeurEnumerationDto : EnumerationLibelle:String absent du réel
 [DTO-PROPRIETE] ValeurEnumerationDto : Ordre:Int16 absent du généré
 [DTO-PROPRIETE] ValeurEnumerationDto : Ordre:Int32 absent du réel
@@ -762,6 +787,7 @@
 [EF-CHECK] exigences.exigence : exigence_priorite_check absent du généré
 [EF-CHECK] exigences.exigence : exigence_statut_check absent du généré
 [EF-CHECK] exigences.exigence : exigence_type_exigence_check absent du généré
+[EF-CHECK] exigences.exigence : exigence_version_check absent du généré
 [EF-CHECK] exigences.lien_tracabilite : ck_lien_tracabilite_cible absent du généré
 [EF-CHECK] exigences.user_story : ck_user_story_priorite absent du réel
 [EF-CHECK] exigences.user_story : ck_user_story_statut absent du réel
@@ -960,6 +986,7 @@
 [EF-FK-NOM] exigences.exigence.post_it_id : exigence_post_it_id_fkey (réel) / fk_exigence_post_it_id (généré)
 [EF-FK-NOM] exigences.exigence.projet_id : exigence_projet_id_fkey (réel) / fk_exigence_projet_id (généré)
 [EF-FK-NOM] exigences.exigence.valide_par_id : exigence_valide_par_id_fkey (réel) / fk_exigence_valide_par_id (généré)
+[EF-FK-NOM] exigences.exigence.version_precedente_id : exigence_version_precedente_id_fkey (réel) / fk_exigence_version_precedente_id (généré)
 [EF-FK-NOM] exigences.lien_tracabilite.ecran_id : lien_tracabilite_ecran_id_fkey (réel) / fk_lien_tracabilite_ecran_id (généré)
 [EF-FK-NOM] exigences.lien_tracabilite.entite_id : lien_tracabilite_entite_id_fkey (réel) / fk_lien_tracabilite_entite_id (généré)
 [EF-FK-NOM] exigences.lien_tracabilite.exigence_id : lien_tracabilite_exigence_id_fkey (réel) / fk_lien_tracabilite_exigence_id (généré)
@@ -1122,6 +1149,8 @@
 [EF-INDEX] exigences.exigence : ix_exigence_idee absent du généré
 [EF-INDEX] exigences.exigence : ix_exigence_post_it absent du généré
 [EF-INDEX] exigences.exigence : ix_exigence_valide_par absent du généré
+[EF-INDEX] exigences.exigence : ix_exigence_version_precedente absent du généré
+[EF-INDEX] exigences.exigence : ux_exigence_courante absent du généré
 [EF-INDEX] exigences.exigence : ux_exigence_numero absent du généré
 [EF-INDEX] exigences.lien_tracabilite : ix_lien_tracabilite_ecran absent du généré
 [EF-INDEX] exigences.lien_tracabilite : ix_lien_tracabilite_entite absent du généré
@@ -1266,8 +1295,10 @@
 [ENT-NAVIGATION] conception.ecran : LienTracabilites absent du réel
 [ENT-NAVIGATION] deploiement.environnement : ExecutionDeploiements absent du réel
 [ENT-NAVIGATION] exigences.exigence : DemandeChangements absent du réel
+[ENT-NAVIGATION] exigences.exigence : Exigences absent du réel
 [ENT-NAVIGATION] exigences.exigence : LienTracabilites absent du réel
 [ENT-NAVIGATION] exigences.exigence : UserStorys absent du réel
+[ENT-NAVIGATION] exigences.exigence : VersionPrecedente absent du réel
 [ENT-NAVIGATION] exigences.regle_gestion : LienTracabilites absent du réel
 [ENT-NAVIGATION] exigences.user_story : CritereAcceptations absent du réel
 [ENT-NAVIGATION] modelisation.association : TableBds absent du réel
@@ -1505,7 +1536,6 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Conception absent du réel
-[STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Reporting absent du généré
@@ -1532,13 +1562,11 @@
 [STRUCT-MODULE] src/Gprojet-Front/Api : Temps absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Conception absent du réel
-[STRUCT-MODULE] src/Gprojet-Front/Models : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Conception absent du réel
-[STRUCT-MODULE] src/Gprojet-Front/Pages : Exigences absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Services : Cadrage absent du réel

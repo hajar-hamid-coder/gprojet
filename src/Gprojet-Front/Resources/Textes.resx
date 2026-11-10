@@ -1415,4 +1415,165 @@
   <data name="PriNoteEnCours" xml:space="preserve"><value>Génération de la note en cours…</value></data>
   <data name="PriNoteErreur" xml:space="preserve"><value>Impossible de générer la note de cadrage</value></data>
   <data name="PriNoteAide" xml:space="preserve"><value>Fichier Markdown : contexte, parties prenantes, périmètre, idées priorisées, exigences clés, risques et prochaines étapes.</value></data>
+  <data name="ExgTitrePage" xml:space="preserve"><value>Exigences</value></data>
+  <data name="ExgDcTitrePage" xml:space="preserve"><value>Demandes de changement</value></data>
+  <data name="ExgRefTitrePage" xml:space="preserve"><value>Règles de gestion et glossaire</value></data>
+  <data name="ExgFicheTitre" xml:space="preserve"><value>Fiche d'exigence</value></data>
+  <data name="ExgErreur" xml:space="preserve"><value>Impossible de charger les exigences</value></data>
+  <data name="ExgFicheErreur" xml:space="preserve"><value>Impossible de charger l'exigence</value></data>
+  <data name="ExgDcErreur" xml:space="preserve"><value>Impossible de charger les demandes de changement</value></data>
+  <data name="ExgRefErreur" xml:space="preserve"><value>Impossible de charger les règles et le glossaire</value></data>
+  <data name="ExgRetourListe" xml:space="preserve"><value>Retour aux exigences</value></data>
+  <data name="ExgDemanderChangement" xml:space="preserve"><value>Demander un changement</value></data>
+  <data name="ExgAjouter" xml:space="preserve"><value>Nouvelle exigence</value></data>
+  <data name="ExgAjouterTitre" xml:space="preserve"><value>Nouvelle exigence</value></data>
+  <data name="ExgModifierTitre" xml:space="preserve"><value>Modifier l'exigence</value></data>
+  <data name="ExgFiltreTous" xml:space="preserve"><value>Tous</value></data>
+  <data name="ExgRecherche" xml:space="preserve"><value>Rechercher un titre</value></data>
+  <data name="ExgRechercher" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="ExgVide" xml:space="preserve"><value>Aucune exigence</value></data>
+  <data name="ExgVideDesc" xml:space="preserve"><value>Créez une exigence ou convertissez une idée ou un post-it du brainstorming.</value></data>
+  <data name="ExgCaption" xml:space="preserve"><value>Exigences courantes du projet</value></data>
+  <data name="ExgPagination" xml:space="preserve"><value>Pagination de la liste</value></data>
+  <data name="ExgColCode" xml:space="preserve"><value>Code</value></data>
+  <data name="ExgColVersion" xml:space="preserve"><value>Version</value></data>
+  <data name="ExgColActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="ExgColEtat" xml:space="preserve"><value>État</value></data>
+  <data name="ExgTitre" xml:space="preserve"><value>Titre</value></data>
+  <data name="ExgDescription" xml:space="preserve"><value>Description</value></data>
+  <data name="ExgSource" xml:space="preserve"><value>Source</value></data>
+  <data name="ExgType" xml:space="preserve"><value>Type</value></data>
+  <data name="ExgTypeFonctionnelle" xml:space="preserve"><value>Fonctionnelle</value></data>
+  <data name="ExgTypeNonFonctionnelle" xml:space="preserve"><value>Non fonctionnelle</value></data>
+  <data name="ExgPriorite" xml:space="preserve"><value>Priorité</value></data>
+  <data name="ExgPrioriteMust" xml:space="preserve"><value>Indispensable (Must)</value></data>
+  <data name="ExgPrioriteShould" xml:space="preserve"><value>Importante (Should)</value></data>
+  <data name="ExgPrioriteCould" xml:space="preserve"><value>Souhaitable (Could)</value></data>
+  <data name="ExgPrioriteWont" xml:space="preserve"><value>Reportée (Won't)</value></data>
+  <data name="ExgStatut" xml:space="preserve"><value>Statut</value></data>
+  <data name="ExgStatutBrouillon" xml:space="preserve"><value>Brouillon</value></data>
+  <data name="ExgStatutAValider" xml:space="preserve"><value>À valider</value></data>
+  <data name="ExgStatutValidee" xml:space="preserve"><value>Validée</value></data>
+  <data name="ExgStatutRejetee" xml:space="preserve"><value>Rejetée</value></data>
+  <data name="ExgStatutObsolete" xml:space="preserve"><value>Obsolète</value></data>
+  <data name="ExgOuvrir" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="ExgOuvrirAria" xml:space="preserve"><value>Ouvrir l'exigence {0}</value></data>
+  <data name="ExgModifier" xml:space="preserve"><value>Modifier</value></data>
+  <data name="ExgModifierAria" xml:space="preserve"><value>Modifier {0}</value></data>
+  <data name="ExgSupprimer" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="ExgSupprimerAria" xml:space="preserve"><value>Supprimer {0}</value></data>
+  <data name="ExgSupprimerTitre" xml:space="preserve"><value>Supprimer l'exigence</value></data>
+  <data name="ExgSupprimerConfirm" xml:space="preserve"><value>Supprimer {0} ? Cette action est définitive.</value></data>
+  <data name="ExgEnregistreOk" xml:space="preserve"><value>{0} enregistrée</value></data>
+  <data name="ExgSupprimeOk" xml:space="preserve"><value>{0} supprimée</value></data>
+  <data name="ExgStatutOk" xml:space="preserve"><value>Statut : {0}</value></data>
+  <data name="ExgPasserA" xml:space="preserve"><value>Passer à : {0}</value></data>
+  <data name="ExgActionsAria" xml:space="preserve"><value>Actions sur l'exigence</value></data>
+  <data name="ExgDetail" xml:space="preserve"><value>Détail</value></data>
+  <data name="ExgVersionN" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="ExgAncienneVersion" xml:space="preserve"><value>Ancienne version en lecture seule : elle ne se modifie plus.</value></data>
+  <data name="ExgVoirCourante" xml:space="preserve"><value>Voir la version courante ({0})</value></data>
+  <data name="ExgVersions" xml:space="preserve"><value>Historique des versions</value></data>
+  <data name="ExgVersionsCaption" xml:space="preserve"><value>Versions de l'exigence, de la plus récente à la plus ancienne</value></data>
+  <data name="ExgCourante" xml:space="preserve"><value>Version courante</value></data>
+  <data name="ExgConsulter" xml:space="preserve"><value>Consulter</value></data>
+  <data name="ExgUsTitre" xml:space="preserve"><value>User stories</value></data>
+  <data name="ExgUsAjouter" xml:space="preserve"><value>Nouvelle user story</value></data>
+  <data name="ExgUsAjouterTitre" xml:space="preserve"><value>Nouvelle user story</value></data>
+  <data name="ExgUsModifierTitre" xml:space="preserve"><value>Modifier la user story</value></data>
+  <data name="ExgUsModifierAria" xml:space="preserve"><value>Modifier la user story {0}</value></data>
+  <data name="ExgUsSupprimerAria" xml:space="preserve"><value>Supprimer la user story {0}</value></data>
+  <data name="ExgUsSupprimerTitre" xml:space="preserve"><value>Supprimer la user story</value></data>
+  <data name="ExgUsSupprimerConfirm" xml:space="preserve"><value>Supprimer {0} et ses critères d'acceptation ?</value></data>
+  <data name="ExgUsEnregistreOk" xml:space="preserve"><value>User story enregistrée</value></data>
+  <data name="ExgUsSupprimeOk" xml:space="preserve"><value>{0} supprimée</value></data>
+  <data name="ExgUsVide" xml:space="preserve"><value>Aucune user story</value></data>
+  <data name="ExgUsVideDesc" xml:space="preserve"><value>Détaillez l'exigence par des user stories avec leurs critères d'acceptation.</value></data>
+  <data name="ExgUsEnTantQue" xml:space="preserve"><value>En tant que</value></data>
+  <data name="ExgUsJeVeux" xml:space="preserve"><value>Je veux</value></data>
+  <data name="ExgUsAfinDe" xml:space="preserve"><value>Afin de</value></data>
+  <data name="ExgUsPhrase" xml:space="preserve"><value>En tant que {0}, je veux {1}</value></data>
+  <data name="ExgUsAfin" xml:space="preserve"><value>afin de {0}</value></data>
+  <data name="ExgUsStatutBrouillon" xml:space="preserve"><value>Brouillon</value></data>
+  <data name="ExgUsStatutPrete" xml:space="preserve"><value>Prête</value></data>
+  <data name="ExgUsStatutRealisee" xml:space="preserve"><value>Réalisée</value></data>
+  <data name="ExgUsStatutAbandonnee" xml:space="preserve"><value>Abandonnée</value></data>
+  <data name="ExgCritTitre" xml:space="preserve"><value>Critères d'acceptation</value></data>
+  <data name="ExgCritVide" xml:space="preserve"><value>Aucun critère d'acceptation.</value></data>
+  <data name="ExgCritAide" xml:space="preserve"><value>Forme Gherkin : une clause par champ, sur une seule ligne.</value></data>
+  <data name="ExgCritAjouter" xml:space="preserve"><value>Ajouter un critère</value></data>
+  <data name="ExgCritAjouterAria" xml:space="preserve"><value>Ajouter un critère à {0}</value></data>
+  <data name="ExgCritAjouterTitre" xml:space="preserve"><value>Nouveau critère d'acceptation</value></data>
+  <data name="ExgCritModifierTitre" xml:space="preserve"><value>Modifier le critère d'acceptation</value></data>
+  <data name="ExgCritModifierAria" xml:space="preserve"><value>Modifier un critère de {0}</value></data>
+  <data name="ExgCritSupprimerAria" xml:space="preserve"><value>Supprimer un critère de {0}</value></data>
+  <data name="ExgCritSupprimerTitre" xml:space="preserve"><value>Supprimer le critère</value></data>
+  <data name="ExgCritSupprimerConfirm" xml:space="preserve"><value>Supprimer ce critère de {0} ?</value></data>
+  <data name="ExgCritEnregistreOk" xml:space="preserve"><value>Critère enregistré pour {0}</value></data>
+  <data name="ExgCritSupprimeOk" xml:space="preserve"><value>Critère supprimé de {0}</value></data>
+  <data name="ExgEtantDonne" xml:space="preserve"><value>Étant donné</value></data>
+  <data name="ExgQuand" xml:space="preserve"><value>Quand</value></data>
+  <data name="ExgAlors" xml:space="preserve"><value>Alors</value></data>
+  <data name="ExgDcAjouter" xml:space="preserve"><value>Nouvelle demande</value></data>
+  <data name="ExgDcAjouterTitre" xml:space="preserve"><value>Nouvelle demande de changement</value></data>
+  <data name="ExgDcMotif" xml:space="preserve"><value>Motif de la demande</value></data>
+  <data name="ExgDcExigenceCiblee" xml:space="preserve"><value>Exigence ciblée</value></data>
+  <data name="ExgDcAucuneExigence" xml:space="preserve"><value>Aucune exigence précise</value></data>
+  <data name="ExgDcProposeAide" xml:space="preserve"><value>Si la demande est acceptée, ces champs remplaceront ceux de l'exigence dans sa nouvelle version (laisser vide : inchangé).</value></data>
+  <data name="ExgDcTitrePropose" xml:space="preserve"><value>Nouveau titre proposé</value></data>
+  <data name="ExgDcDescriptionProposee" xml:space="preserve"><value>Nouvelle description proposée</value></data>
+  <data name="ExgDcSoumettre" xml:space="preserve"><value>Soumettre la demande</value></data>
+  <data name="ExgDcCreeeOk" xml:space="preserve"><value>Demande {0} soumise</value></data>
+  <data name="ExgDcVide" xml:space="preserve"><value>Aucune demande de changement</value></data>
+  <data name="ExgDcVideDesc" xml:space="preserve"><value>Une demande de changement documente l'impact avant de modifier une exigence validée.</value></data>
+  <data name="ExgDcCaption" xml:space="preserve"><value>Demandes de changement du projet</value></data>
+  <data name="ExgDcImpactJh" xml:space="preserve"><value>Impact (jours-homme)</value></data>
+  <data name="ExgDcJh" xml:space="preserve"><value>{0} j-h</value></data>
+  <data name="ExgDcDecision" xml:space="preserve"><value>Décision</value></data>
+  <data name="ExgDcDecideLe" xml:space="preserve"><value>Décidée le {0}</value></data>
+  <data name="ExgDcStatutSoumise" xml:space="preserve"><value>Soumise</value></data>
+  <data name="ExgDcStatutEnAnalyse" xml:space="preserve"><value>Analysée</value></data>
+  <data name="ExgDcStatutAcceptee" xml:space="preserve"><value>Validée</value></data>
+  <data name="ExgDcStatutRejetee" xml:space="preserve"><value>Rejetée</value></data>
+  <data name="ExgDcStatutRealisee" xml:space="preserve"><value>Réalisée</value></data>
+  <data name="ExgDcAnalyser" xml:space="preserve"><value>Analyser l'impact</value></data>
+  <data name="ExgDcAnalyserAria" xml:space="preserve"><value>Analyser l'impact de {0}</value></data>
+  <data name="ExgDcAnalyseTitre" xml:space="preserve"><value>Analyse d'impact</value></data>
+  <data name="ExgDcAnalyse" xml:space="preserve"><value>Analyse d'impact</value></data>
+  <data name="ExgDcAnalyseeOk" xml:space="preserve"><value>Analyse de {0} enregistrée</value></data>
+  <data name="ExgDcAccepter" xml:space="preserve"><value>Valider</value></data>
+  <data name="ExgDcAccepterAria" xml:space="preserve"><value>Valider la demande {0}</value></data>
+  <data name="ExgDcAccepterTitre" xml:space="preserve"><value>Valider la demande {0}</value></data>
+  <data name="ExgDcAccepterConfirm" xml:space="preserve"><value>Valider cette demande crée une nouvelle version de l'exigence ciblée ; l'ancienne reste consultable. Confirmer ?</value></data>
+  <data name="ExgDcAccepterConfirmSansExigence" xml:space="preserve"><value>Valider cette demande sans exigence ciblée. Confirmer ?</value></data>
+  <data name="ExgDcAccepteeOk" xml:space="preserve"><value>Demande {0} validée</value></data>
+  <data name="ExgDcRejeter" xml:space="preserve"><value>Rejeter</value></data>
+  <data name="ExgDcRejeterAria" xml:space="preserve"><value>Rejeter la demande {0}</value></data>
+  <data name="ExgDcRejeterTitre" xml:space="preserve"><value>Rejeter la demande {0}</value></data>
+  <data name="ExgDcMotifRejet" xml:space="preserve"><value>Motif du rejet</value></data>
+  <data name="ExgDcRejeteeOk" xml:space="preserve"><value>Demande {0} rejetée</value></data>
+  <data name="ExgRgTitre" xml:space="preserve"><value>Règles de gestion</value></data>
+  <data name="ExgRgAjouter" xml:space="preserve"><value>Nouvelle règle</value></data>
+  <data name="ExgRgAjouterTitre" xml:space="preserve"><value>Nouvelle règle de gestion</value></data>
+  <data name="ExgRgModifierTitre" xml:space="preserve"><value>Modifier la règle de gestion</value></data>
+  <data name="ExgRgSupprimerTitre" xml:space="preserve"><value>Supprimer la règle de gestion</value></data>
+  <data name="ExgRgCaption" xml:space="preserve"><value>Règles de gestion du projet</value></data>
+  <data name="ExgRgVide" xml:space="preserve"><value>Aucune règle de gestion</value></data>
+  <data name="ExgRgVideDesc" xml:space="preserve"><value>Les règles de gestion (RG-001…) sont numérotées par projet.</value></data>
+  <data name="ExgRgEnregistreOk" xml:space="preserve"><value>Règle de gestion enregistrée</value></data>
+  <data name="ExgRgSupprimeOk" xml:space="preserve"><value>Règle de gestion supprimée</value></data>
+  <data name="ExgGloTitre" xml:space="preserve"><value>Glossaire</value></data>
+  <data name="ExgGloAjouter" xml:space="preserve"><value>Nouveau terme</value></data>
+  <data name="ExgGloAjouterTitre" xml:space="preserve"><value>Nouveau terme</value></data>
+  <data name="ExgGloModifierTitre" xml:space="preserve"><value>Modifier le terme</value></data>
+  <data name="ExgGloSupprimerTitre" xml:space="preserve"><value>Supprimer le terme</value></data>
+  <data name="ExgGloCaption" xml:space="preserve"><value>Glossaire du projet</value></data>
+  <data name="ExgGloTerme" xml:space="preserve"><value>Terme</value></data>
+  <data name="ExgGloDefinition" xml:space="preserve"><value>Définition</value></data>
+  <data name="ExgGloSynonymes" xml:space="preserve"><value>Synonymes</value></data>
+  <data name="ExgGloVide" xml:space="preserve"><value>Glossaire vide</value></data>
+  <data name="ExgGloVideDesc" xml:space="preserve"><value>Définissez les termes métier du projet : chaque terme est unique.</value></data>
+  <data name="ExgGloEnregistreOk" xml:space="preserve"><value>Terme enregistré</value></data>
+  <data name="ExgGloSupprimeOk" xml:space="preserve"><value>Terme supprimé</value></data>
+  <data name="FpExigences" xml:space="preserve"><value>Exigences</value></data>
 </root>

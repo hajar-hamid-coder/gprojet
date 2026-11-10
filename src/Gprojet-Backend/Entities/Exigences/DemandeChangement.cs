@@ -22,6 +22,11 @@ public class DemandeChangement : EntiteAuditable
 
     public decimal? ImpactChargeJh { get; set; }
 
+    /// <summary>Champs de l'exigence que la demande modifie (null = inchangé).</summary>
+    public string? TitrePropose { get; set; }
+
+    public string? DescriptionProposee { get; set; }
+
     public StatutDemandeChangement Statut { get; set; } = StatutDemandeChangement.Soumise;
 
     public Guid? DecideurId { get; set; }

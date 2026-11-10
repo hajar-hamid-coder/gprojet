@@ -4,7 +4,7 @@
 --   * Unicité : index uniques, partiels WHERE NOT est_supprime (suppression logique)
 --   * Clés étrangères en fin de script (références circulaires et réflexives)
 --   * Réexécutable : IF NOT EXISTS, une table existante n'est pas modifiée
--- Tables : 81 ; clés étrangères : 156
+-- Tables : 81 ; clés étrangères : 157
 -- =============================================================================
 
 CREATE SCHEMA IF NOT EXISTS cadrage;
@@ -367,6 +367,8 @@ CREATE TABLE IF NOT EXISTS exigences.demande_changement (
     description text NOT NULL,
     analyse_impact text,
     impact_charge_jh numeric(8,2),
+    titre_propose varchar(250),
+    description_proposee text,
     statut varchar(30) NOT NULL DEFAULT 'SOUMISE',
     decide_le timestamptz,
     motif_decision text,
@@ -395,10 +397,13 @@ CREATE TABLE IF NOT EXISTS exigences.exigence (
     source varchar(200),
     statut varchar(30) NOT NULL DEFAULT 'BROUILLON',
     valide_le timestamptz,
+    version integer NOT NULL DEFAULT 1,
+    est_courante boolean NOT NULL DEFAULT true,
     idee_id uuid,
     post_it_id uuid,
     projet_id uuid NOT NULL,
     valide_par_id uuid,
+    version_precedente_id uuid,
     PRIMARY KEY (id),
     CONSTRAINT ck_exigence_priorite CHECK (priorite IN ('MUST', 'SHOULD', 'COULD', 'WONT')),
     CONSTRAINT ck_exigence_statut CHECK (statut IN ('BROUILLON', 'A_VALIDER', 'VALIDEE', 'REJETEE', 'OBSOLETE')),
@@ -1723,6 +1728,7 @@ ALTER TABLE exigences.exigence DROP CONSTRAINT IF EXISTS fk_exigence_idee_id, AD
 ALTER TABLE exigences.exigence DROP CONSTRAINT IF EXISTS fk_exigence_post_it_id, ADD CONSTRAINT fk_exigence_post_it_id FOREIGN KEY (post_it_id) REFERENCES cadrage.post_it (id) ON DELETE SET NULL;
 ALTER TABLE exigences.exigence DROP CONSTRAINT IF EXISTS fk_exigence_projet_id, ADD CONSTRAINT fk_exigence_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
 ALTER TABLE exigences.exigence DROP CONSTRAINT IF EXISTS fk_exigence_valide_par_id, ADD CONSTRAINT fk_exigence_valide_par_id FOREIGN KEY (valide_par_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE exigences.exigence DROP CONSTRAINT IF EXISTS fk_exigence_version_precedente_id, ADD CONSTRAINT fk_exigence_version_precedente_id FOREIGN KEY (version_precedente_id) REFERENCES exigences.exigence (id) ON DELETE SET NULL;
 ALTER TABLE exigences.lien_tracabilite DROP CONSTRAINT IF EXISTS fk_lien_tracabilite_ecran_id, ADD CONSTRAINT fk_lien_tracabilite_ecran_id FOREIGN KEY (ecran_id) REFERENCES conception.ecran (id) ON DELETE CASCADE;
 ALTER TABLE exigences.lien_tracabilite DROP CONSTRAINT IF EXISTS fk_lien_tracabilite_entite_id, ADD CONSTRAINT fk_lien_tracabilite_entite_id FOREIGN KEY (entite_id) REFERENCES modelisation.entite (id) ON DELETE CASCADE;
 ALTER TABLE exigences.lien_tracabilite DROP CONSTRAINT IF EXISTS fk_lien_tracabilite_exigence_id, ADD CONSTRAINT fk_lien_tracabilite_exigence_id FOREIGN KEY (exigence_id) REFERENCES exigences.exigence (id) ON DELETE CASCADE;

@@ -11,7 +11,9 @@ public sealed record ExigenceDto(
     string? Source,
     StatutDeExigence Statut,
     Guid? IdeeId,
-    Guid? PostItId)
+    Guid? PostItId,
+    int Version = 1,
+    bool EstCourante = true)
 {
     /// <summary>Numéro lisible par projet : EXG-001.</summary>
     public string Code => $"EXG-{Numero:D3}";

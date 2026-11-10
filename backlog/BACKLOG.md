@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-10 13:15 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-10 14:10 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ _Mis à jour le 2026-11-10 13:15 par scripts/backlog.py — ne pas modifier à l
 | P11 | Générateur de code | ✅ VALIDEE | opus | 7/7 |
 | P12 | Intégration GitLab | ✅ VALIDEE | sonnet | 6/6 |
 | P13 | Déploiement Docker | ✅ VALIDEE | sonnet | 5/5 |
-| P14 | Cadrage, exigences et conception des écrans | 🔄 EN_COURS | sonnet | 2/6 |
+| P14 | Cadrage, exigences et conception des écrans | 🔄 EN_COURS | sonnet | 3/6 |
 | P15 | Qualité, recette et DevSecOps | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -820,13 +820,13 @@ _Mis à jour le 2026-11-10 13:15 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : test d'intégration SignalR à 2 clients : un post-it ajouté par l'un apparaît chez l'autre ; la conversion crée l'exigence liée.
 
 ### P14-T03 · Modèles d'ateliers et priorisation
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P14-T02
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P14-T02
 
 **Explication** : SWOT, 5 Why, Persona, Lean Canvas, MoSCoW, cartographie des parties prenantes ; scoring RICE, valeur / effort ; note de cadrage générée.
 **Test de validation** : tests : score RICE calculé exact ; la note de cadrage contient les sections du modèle.
 
 ### P14-T04 · Exigences, user stories et changements
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P14-T01
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P14-T01
 
 **Explication** : exigences fonctionnelles / non fonctionnelles numérotées, user stories, critères Gherkin, règles de gestion RG-xxx, glossaire, demandes de changement avec analyse d'impact en jours-homme et validation.
 **Test de validation** : tests : numérotation continue par projet ; une demande de changement validée crée une nouvelle version de l'exigence sans perdre l'ancienne.

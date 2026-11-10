@@ -1611,6 +1611,9 @@ CREATE TABLE exigences.exigence (
     post_it_id           uuid REFERENCES cadrage.post_it(id) ON DELETE SET NULL,   -- conversion post-it → exigence
     valide_par_id        uuid REFERENCES org.agent(id) ON DELETE SET NULL,
     valide_le            timestamptz,
+    version              integer NOT NULL DEFAULT 1 CHECK (version >= 1),         -- une demande de changement acceptée crée la version n+1 (même numéro)
+    version_precedente_id uuid REFERENCES exigences.exigence(id) ON DELETE SET NULL,
+    est_courante         boolean NOT NULL DEFAULT true,                          -- une seule version courante par numéro ; les anciennes restent consultables
     cree_le              timestamptz NOT NULL DEFAULT now(),
     cree_par             uuid,
     modifie_le           timestamptz,
@@ -1619,7 +1622,9 @@ CREATE TABLE exigences.exigence (
     supprime_le          timestamptz,
     supprime_par         uuid
 );
-CREATE UNIQUE INDEX ux_exigence_numero ON exigences.exigence (projet_id, numero);
+CREATE UNIQUE INDEX ux_exigence_numero ON exigences.exigence (projet_id, numero, version);
+CREATE UNIQUE INDEX ux_exigence_courante ON exigences.exigence (projet_id, numero) WHERE est_courante;
+CREATE INDEX ix_exigence_version_precedente ON exigences.exigence (version_precedente_id);
 CREATE INDEX ix_exigence_idee ON exigences.exigence (idee_id);
 CREATE INDEX ix_exigence_post_it ON exigences.exigence (post_it_id);
 CREATE INDEX ix_exigence_valide_par ON exigences.exigence (valide_par_id);
@@ -1706,6 +1711,8 @@ CREATE TABLE exigences.demande_changement (
     demandeur_id         uuid NOT NULL REFERENCES org.agent(id) ON DELETE RESTRICT,
     analyse_impact       text,
     impact_charge_jh     numeric(8,2) CHECK (impact_charge_jh >= 0),
+    titre_propose        varchar(250),               -- champs de l'exigence que la demande modifie (null = inchangé)
+    description_proposee text,
     statut               varchar(15) NOT NULL DEFAULT 'SOUMISE' CHECK (statut IN ('SOUMISE','EN_ANALYSE','ACCEPTEE','REJETEE','REALISEE')),
     decideur_id          uuid REFERENCES org.agent(id) ON DELETE SET NULL,
     decide_le            timestamptz,

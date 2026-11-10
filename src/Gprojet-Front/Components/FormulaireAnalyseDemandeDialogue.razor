@@ -1,0 +1,38 @@
+@using Gprojet.Backend.Contracts.Exigences
+@using Gprojet.Front.Models.Exigences
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T["ExgDcAnalyseTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="an-texte">@T["ExgDcAnalyse"]</label>
+            <InputTextArea id="an-texte" class="form-input" @bind-Value="Formulaire.AnalyseImpact" rows="4" maxlength="@LimitesExigences.TexteMax" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.AnalyseImpact" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="an-jh">@T["ExgDcImpactJh"]</label>
+            <InputNumber id="an-jh" class="form-input" @bind-Value="Formulaire.ImpactChargeJh" step="0.25" min="0" max="@LimitesExigences.ImpactMaxJh" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.ImpactChargeJh" role="alert" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireAnalyseDemande Formulaire { get; set; } = default!;
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

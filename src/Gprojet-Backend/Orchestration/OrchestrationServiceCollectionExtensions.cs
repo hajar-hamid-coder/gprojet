@@ -1,3 +1,4 @@
+using Gprojet.Backend.Orchestration.Exigences;
 using Gprojet.Backend.Orchestration.Cadrage;
 using Gprojet.Backend.Contracts.Exigences;
 using Gprojet.Backend.Contracts.Cadrage;
@@ -95,6 +96,20 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisieIdeeDto>, SaisieIdeeDtoValidator>();
         services.AddSingleton<IValidator<SaisieScoringIdeeDto>, SaisieScoringIdeeDtoValidator>();
         services.AddSingleton<IValidator<ConvertirEnExigenceDto>, ConvertirEnExigenceDtoValidator>();
+        services.AddSingleton<IValidator<SaisieExigenceDto>, SaisieExigenceDtoValidator>();
+        services.AddSingleton<IValidator<ChangerStatutExigenceDto>, ChangerStatutExigenceDtoValidator>();
+        services.AddSingleton<IValidator<SaisieUserStoryDto>, SaisieUserStoryDtoValidator>();
+        services.AddSingleton<IValidator<SaisieCritereAcceptationDto>, SaisieCritereAcceptationDtoValidator>();
+        services.AddSingleton<IValidator<SaisieRegleGestionDto>, SaisieRegleGestionDtoValidator>();
+        services.AddSingleton<IValidator<SaisieTermeGlossaireDto>, SaisieTermeGlossaireDtoValidator>();
+        services.AddSingleton<IValidator<SaisieDemandeChangementDto>, SaisieDemandeChangementDtoValidator>();
+        services.AddSingleton<IValidator<AnalyseDemandeChangementDto>, AnalyseDemandeChangementDtoValidator>();
+        services.AddSingleton<IValidator<DecisionDemandeChangementDto>, DecisionDemandeChangementDtoValidator>();
+        services.AddScoped<AccesProjet>();
+        services.AddScoped<ExigenceOrchestrator>();
+        services.AddScoped<UserStoryOrchestrator>();
+        services.AddScoped<ReferentielExigencesOrchestrator>();
+        services.AddScoped<DemandeChangementOrchestrator>();
         services.AddScoped<AtelierOrchestrator>();
         services.AddScoped<IdeeOrchestrator>();
         services.AddScoped<NoteCadrageOrchestrator>();

@@ -1,0 +1,64 @@
+@using Gprojet.Backend.Contracts.Exigences
+@using Gprojet.Front.Models.Exigences
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T[Creation ? "ExgUsAjouterTitre" : "ExgUsModifierTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="us-en-tant-que">@T["ExgUsEnTantQue"]</label>
+            <InputText id="us-en-tant-que" class="form-input" @bind-Value="Formulaire.EnTantQue" maxlength="@LimitesExigences.EnTantQueMax" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.EnTantQue" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="us-je-veux">@T["ExgUsJeVeux"]</label>
+            <InputTextArea id="us-je-veux" class="form-input" @bind-Value="Formulaire.JeVeux" rows="2" maxlength="@LimitesExigences.TexteMax" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.JeVeux" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="us-afin-de">@T["ExgUsAfinDe"]</label>
+            <InputTextArea id="us-afin-de" class="form-input" @bind-Value="Formulaire.AfinDe" rows="2" maxlength="@LimitesExigences.TexteMax" />
+        </div>
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="us-priorite">@T["ExgPriorite"]</label>
+                <InputSelect id="us-priorite" class="form-input" @bind-Value="Formulaire.Priorite">
+                    @foreach (var p in Enum.GetValues<PrioriteDeExigence>())
+                    {
+                        <option value="@p">@T["ExgPriorite" + p]</option>
+                    }
+                </InputSelect>
+            </div>
+            <div class="form-group">
+                <label for="us-statut">@T["ExgStatut"]</label>
+                <InputSelect id="us-statut" class="form-input" @bind-Value="Formulaire.Statut">
+                    @foreach (var s in Enum.GetValues<StatutDeUserStory>())
+                    {
+                        <option value="@s">@T["ExgUsStatut" + s]</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireUserStory Formulaire { get; set; } = default!;
+
+    [Parameter] public bool Creation { get; set; }
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

@@ -12,6 +12,7 @@ public sealed class ExigenceConfiguration : ConfigurationEntiteAuditable<Exigenc
         {
             t.HasCheckConstraint("exigence_type_exigence_check", "type_exigence IN ('FONCTIONNELLE','NON_FONCTIONNELLE')");
             t.HasCheckConstraint("exigence_priorite_check", "priorite IN ('MUST','SHOULD','COULD','WONT')");
+            t.HasCheckConstraint("exigence_version_check", "version >= 1");
             t.HasCheckConstraint("exigence_statut_check", "statut IN ('BROUILLON','A_VALIDER','VALIDEE','REJETEE','OBSOLETE')");
         });
 
@@ -26,7 +27,13 @@ public sealed class ExigenceConfiguration : ConfigurationEntiteAuditable<Exigenc
         builder.HasOne(e => e.PostIt).WithMany().HasForeignKey(e => e.PostItId).OnDelete(DeleteBehavior.SetNull);
         builder.HasOne(e => e.ValidePar).WithMany().HasForeignKey(e => e.ValideParId).OnDelete(DeleteBehavior.SetNull);
 
-        builder.HasIndex(e => new { e.ProjetId, e.Numero }, "ux_exigence_numero").IsUnique();
+        builder.Property(e => e.Version).HasDefaultValue(1);
+        builder.Property(e => e.EstCourante).HasDefaultValue(true);
+        builder.HasOne<Exigence>().WithMany().HasForeignKey(e => e.VersionPrecedenteId).OnDelete(DeleteBehavior.SetNull);
+
+        builder.HasIndex(e => new { e.ProjetId, e.Numero, e.Version }, "ux_exigence_numero").IsUnique();
+        builder.HasIndex(e => new { e.ProjetId, e.Numero }, "ux_exigence_courante").IsUnique().HasFilter("est_courante");
+        builder.HasIndex(e => e.VersionPrecedenteId, "ix_exigence_version_precedente");
         builder.HasIndex(e => e.IdeeId, "ix_exigence_idee");
         builder.HasIndex(e => e.PostItId, "ix_exigence_post_it");
         builder.HasIndex(e => e.ValideParId, "ix_exigence_valide_par");

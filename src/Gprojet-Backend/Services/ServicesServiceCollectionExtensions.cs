@@ -57,6 +57,9 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IAtelierService, AtelierService>();
         services.AddScoped<IIdeeService, IdeeService>();
         services.AddScoped<IExigenceService, ExigenceService>();
+        services.AddScoped<IUserStoryService, UserStoryService>();
+        services.AddScoped<IReferentielExigencesService, ReferentielExigencesService>();
+        services.AddScoped<IDemandeChangementService, DemandeChangementService>();
         services.AddScoped<IReportingService, ReportingService>();
         services.AddScoped<ICommentaireService, CommentaireService>();
         services.AddScoped<IHistoriqueService, HistoriqueService>();

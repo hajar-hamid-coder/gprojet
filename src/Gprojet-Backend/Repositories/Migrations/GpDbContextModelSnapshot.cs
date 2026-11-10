@@ -1691,6 +1691,10 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasColumnType("text")
                         .HasColumnName("description");
 
+                    b.Property<string>("DescriptionProposee")
+                        .HasColumnType("text")
+                        .HasColumnName("description_proposee");
+
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("boolean")
                         .HasColumnName("est_supprime")
@@ -1746,6 +1750,11 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasColumnType("character varying(250)")
                         .HasColumnName("titre");
 
+                    b.Property<string>("TitrePropose")
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)")
+                        .HasColumnName("titre_propose");
+
                     b.Property<uint>("VersionLigne")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
@@ -1799,6 +1808,12 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("text")
                         .HasColumnName("description");
+
+                    b.Property<bool>("EstCourante")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("est_courante");
 
                     b.Property<bool>("EstSupprime")
                         .HasColumnType("boolean")
@@ -1876,11 +1891,21 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("valide_par_id");
 
+                    b.Property<int>("Version")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(1)
+                        .HasColumnName("version");
+
                     b.Property<uint>("VersionLigne")
                         .IsConcurrencyToken()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("xid")
                         .HasColumnName("xmin");
+
+                    b.Property<Guid?>("VersionPrecedenteId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("version_precedente_id");
 
                     b.HasKey("Id")
                         .HasName("exigence_pkey");
@@ -1894,7 +1919,15 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.HasIndex(new[] { "ValideParId" }, "ix_exigence_valide_par")
                         .HasDatabaseName("ix_exigence_valide_par");
 
-                    b.HasIndex(new[] { "ProjetId", "Numero" }, "ux_exigence_numero")
+                    b.HasIndex(new[] { "VersionPrecedenteId" }, "ix_exigence_version_precedente")
+                        .HasDatabaseName("ix_exigence_version_precedente");
+
+                    b.HasIndex(new[] { "ProjetId", "Numero" }, "ux_exigence_courante")
+                        .IsUnique()
+                        .HasDatabaseName("ux_exigence_courante")
+                        .HasFilter("est_courante");
+
+                    b.HasIndex(new[] { "ProjetId", "Numero", "Version" }, "ux_exigence_numero")
                         .IsUnique()
                         .HasDatabaseName("ux_exigence_numero");
 
@@ -1905,6 +1938,8 @@ namespace Gprojet.Backend.Repositories.Migrations
                             t.HasCheckConstraint("exigence_statut_check", "statut IN ('BROUILLON','A_VALIDER','VALIDEE','REJETEE','OBSOLETE')");
 
                             t.HasCheckConstraint("exigence_type_exigence_check", "type_exigence IN ('FONCTIONNELLE','NON_FONCTIONNELLE')");
+
+                            t.HasCheckConstraint("exigence_version_check", "version >= 1");
                         });
                 });
 
@@ -8501,6 +8536,12 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasForeignKey("ValideParId")
                         .OnDelete(DeleteBehavior.SetNull)
                         .HasConstraintName("exigence_valide_par_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Exigences.Exigence", null)
+                        .WithMany()
+                        .HasForeignKey("VersionPrecedenteId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("exigence_version_precedente_id_fkey");
 
                     b.Navigation("Idee");
 

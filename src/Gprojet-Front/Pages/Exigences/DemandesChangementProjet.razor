@@ -1,0 +1,296 @@
+@page "/projets/{ProjetId:guid}/demandes-changement"
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Exigences
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Exigences
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject ExigencesService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["ExgDcTitrePage"]</PageTitle>
+<p><a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["DepRetourProjet"]</a>
+    · <a id="dc-lien-exigences" href="projets/@ProjetId/exigences"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> @T["ExgTitrePage"]</a></p>
+
+@if (_etat == Etat.Chargement && _projet is null)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_projet is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["ExgDcErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerToutAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@T["ExgDcTitrePage"]</h1>
+        <span class="subtitle">@_projet.Code @_projet.Intitule</span>
+        @if (_projet.PeutEcrireSuivi)
+        {
+            <button type="button" id="dc-ajouter" class="toolbar-btn primary" @onclick="OuvrirCreation"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["ExgDcAjouter"]</button>
+        }
+    </div>
+
+    <section class="card-container animate-in exg-page">
+        <div class="exg-filtre">
+            <label for="dc-filtre-statut">@T["ExgStatut"]</label>
+            <select id="dc-filtre-statut" class="form-input" @onchange="ChangerFiltreAsync">
+                <option value="">@T["ExgFiltreTous"]</option>
+                @foreach (var s in Enum.GetValues<StatutDeDemandeChangement>())
+                {
+                    <option value="@s" selected="@(s == _filtre)">@T["ExgDcStatut" + s]</option>
+                }
+            </select>
+        </div>
+
+        <div aria-live="polite">
+            @if (_etat == Etat.Chargement)
+            {
+                <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+            }
+            else if (_etat == Etat.Erreur)
+            {
+                <div class="empty-state" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    <p class="title">@T["ExgDcErreur"]</p>
+                    <p class="desc">@_messageErreur</p>
+                    <button type="button" class="toolbar-btn primary" @onclick="ChargerListeAsync">@T["Reessayer"]</button>
+                </div>
+            }
+            else if (_page is { Total: 0 })
+            {
+                <div class="empty-state" role="status">
+                    <i class="fa-solid fa-code-pull-request" aria-hidden="true"></i>
+                    <p class="title">@T["ExgDcVide"]</p>
+                    <p class="desc">@T["ExgDcVideDesc"]</p>
+                </div>
+            }
+            else if (_page is not null)
+            {
+                <div class="table-wrapper">
+                    <table class="data-table md-table gen-table">
+                        <caption>@T["ExgDcCaption"]</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">@T["ExgColCode"]</th>
+                                <th scope="col">@T["ExgTitre"]</th>
+                                <th scope="col">@T["ExgDcExigenceCiblee"]</th>
+                                <th scope="col">@T["ExgDcImpactJh"]</th>
+                                <th scope="col">@T["ExgStatut"]</th>
+                                <th scope="col">@T["ExgDcDecision"]</th>
+                                <th scope="col">@T["ExgColActions"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var d in _page.Elements)
+                            {
+                                <tr id="dc-@d.Id">
+                                    <th scope="row">@d.Code</th>
+                                    <td class="exg-texte">@d.Titre</td>
+                                    <td>@CodeExigence(d)</td>
+                                    <td>@(d.ImpactChargeJh is { } jh ? T["ExgDcJh", jh.ToString("0.##")].Value : "—")</td>
+                                    <td><span class="status-badge @ApparenceExigences.Classe(d.Statut) dc-statut"><i class="fa-solid @ApparenceExigences.Icone(d.Statut)" aria-hidden="true"></i> @T["ExgDcStatut" + d.Statut]</span></td>
+                                    <td class="exg-texte">@(d.DecideLe is { } q ? T["ExgDcDecideLe", q.ToLocalTime().ToString("g")].Value + (d.MotifDecision is { } m ? " : " + m : "") : "—")</td>
+                                    <td class="exg-actions">
+                                        @if (_projet.PeutEcrireSuivi && d.Statut is StatutDeDemandeChangement.Soumise or StatutDeDemandeChangement.EnAnalyse)
+                                        {
+                                            <button type="button" class="toolbar-btn dc-analyser" aria-label="@T["ExgDcAnalyserAria", d.Code]" disabled="@_occupe" @onclick="() => OuvrirAnalyse(d)">@T["ExgDcAnalyser"]</button>
+                                        }
+                                        @if (_projet.PeutEcrireSuivi && d.Statut is StatutDeDemandeChangement.Soumise or StatutDeDemandeChangement.EnAnalyse)
+                                        {
+                                            @if (d.Statut == StatutDeDemandeChangement.EnAnalyse)
+                                            {
+                                                <button type="button" class="toolbar-btn primary dc-accepter" aria-label="@T["ExgDcAccepterAria", d.Code]" disabled="@_occupe" @onclick="() => _aAccepter = d">@T["ExgDcAccepter"]</button>
+                                            }
+                                            <button type="button" class="toolbar-btn dc-rejeter" aria-label="@T["ExgDcRejeterAria", d.Code]" disabled="@_occupe" @onclick="() => _aRejeter = d">@T["ExgDcRejeter"]</button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                @if (_page.NombrePages > 1)
+                {
+                    <nav class="gen-pagination" aria-label="@T["ExgPagination"]">
+                        <button type="button" id="dc-precedent" class="toolbar-btn" disabled="@(_numero <= 1)" @onclick="() => AllerAsync(_numero - 1)">
+                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> @T["GenPrecedent"]
+                        </button>
+                        <span role="status">@T["GenPageSur", _numero, _page.NombrePages]</span>
+                        <button type="button" id="dc-suivant" class="toolbar-btn" disabled="@(_numero >= _page.NombrePages)" @onclick="() => AllerAsync(_numero + 1)">
+                            @T["GenSuivant"] <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </nav>
+                }
+            }
+        </div>
+    </section>
+}
+
+@if (_dialogue == Dlg.Creation)
+{
+    <FormulaireDemandeChangementDialogue Formulaire="_formulaire" Exigences="_exigences" Erreur="@_erreurDialogue" OnValide="CreerAsync" OnAnnule="Fermer" />
+}
+@if (_dialogue == Dlg.Analyse)
+{
+    <FormulaireAnalyseDemandeDialogue Formulaire="_analyse" Erreur="@_erreurDialogue" OnValide="AnalyserAsync" OnAnnule="Fermer" />
+}
+@if (_aAccepter is not null)
+{
+    <DialogueConfirmation Titre="@T["ExgDcAccepterTitre", _aAccepter.Code]" Message="@T[_aAccepter.ExigenceId is null ? "ExgDcAccepterConfirmSansExigence" : "ExgDcAccepterConfirm"]" Confirmer="@T["ExgDcAccepter"]"
+                          Erreur="@_erreurDialogue" OnConfirme="AccepterAsync" OnAnnule="Fermer" />
+}
+@if (_aRejeter is not null)
+{
+    <DialogueTexte Titre="@T["ExgDcRejeterTitre", _aRejeter.Code]" Libelle="@T["ExgDcMotifRejet"]" IdChamp="dc-motif" Confirmer="@T["ExgDcRejeter"]"
+                   Obligatoire="true" Max="@LimitesExigences.TexteMax" Erreur="@_erreurDialogue" OnValide="RejeterAsync" OnAnnule="Fermer" />
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private enum Dlg { Aucun, Creation, Analyse }
+
+    public const int Taille = 10;
+
+    private const int TailleListe = 200; // taille maximale de page du serveur : toutes les exigences courantes pour le sélecteur
+
+    private Etat _etat = Etat.Chargement;
+    private Dlg _dialogue;
+    private string? _messageErreur;
+    private string? _erreurDialogue;
+    private bool _occupe;
+    private bool _preselectionFaite;
+    private ProjetDto? _projet;
+    private PageDto<DemandeChangementDto>? _page;
+    private IReadOnlyList<ExigenceDto> _exigences = [];
+    private StatutDeDemandeChangement? _filtre;
+    private int _numero = 1;
+    private DemandeChangementDto? _cible;
+    private DemandeChangementDto? _aAccepter;
+    private DemandeChangementDto? _aRejeter;
+    private FormulaireDemandeChangement _formulaire = new();
+    private FormulaireAnalyseDemande _analyse = new();
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    /// <summary>Exigence pré-sélectionnée à l'ouverture du formulaire (lien « Demander un changement » de la fiche).</summary>
+    [SupplyParameterFromQuery(Name = "exigence")] public Guid? ExigencePreselectionnee { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerToutAsync();
+
+    private async Task ChargerToutAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            _exigences = (await Service.ListerExigencesAsync(ProjetId, null, null, null, null, 1, TailleListe)).Elements;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _projet = null;
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+            return;
+        }
+
+        await ChargerListeAsync();
+        if (ExigencePreselectionnee is { } id && !_preselectionFaite && _projet!.PeutEcrireSuivi)
+        {
+            _preselectionFaite = true;
+            OuvrirCreation();
+            _formulaire.ExigenceId = id;
+        }
+    }
+
+    private async Task ChargerListeAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _page = await Service.ListerDemandesAsync(ProjetId, _filtre, _numero, Taille);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private string CodeExigence(DemandeChangementDto d) => _exigences.FirstOrDefault(e => e.Id == d.ExigenceId)?.Code ?? "—";
+
+    private Task ChangerFiltreAsync(ChangeEventArgs e)
+    {
+        _filtre = Enum.TryParse<StatutDeDemandeChangement>(e.Value?.ToString(), out var v) ? v : null;
+        return AllerAsync(1);
+    }
+
+    private Task AllerAsync(int numero)
+    {
+        _numero = numero;
+        return ChargerListeAsync();
+    }
+
+    private void OuvrirCreation()
+    {
+        _erreurDialogue = null;
+        _formulaire = new FormulaireDemandeChangement();
+        _dialogue = Dlg.Creation;
+    }
+
+    private void OuvrirAnalyse(DemandeChangementDto d)
+    {
+        _erreurDialogue = null;
+        _cible = d;
+        _analyse = FormulaireAnalyseDemande.De(d);
+        _dialogue = Dlg.Analyse;
+    }
+
+    private void Fermer()
+    {
+        _dialogue = Dlg.Aucun;
+        _aAccepter = _aRejeter = null;
+        _erreurDialogue = null;
+    }
+
+    private Task CreerAsync() => ActionAsync(async () => (await Service.CreerDemandeAsync(ProjetId, _formulaire)).Code, "ExgDcCreeeOk");
+
+    private Task AnalyserAsync() => ActionAsync(async () => (await Service.AnalyserDemandeAsync(ProjetId, _cible!.Id, _analyse)).Code, "ExgDcAnalyseeOk");
+
+    private Task AccepterAsync() => ActionAsync(async () => (await Service.AccepterDemandeAsync(ProjetId, _aAccepter!.Id, null)).Code, "ExgDcAccepteeOk");
+
+    private Task RejeterAsync(string motif) => ActionAsync(async () => (await Service.RejeterDemandeAsync(ProjetId, _aRejeter!.Id, motif)).Code, "ExgDcRejeteeOk");
+
+    private async Task ActionAsync(Func<Task<string>> action, string succes)
+    {
+        _occupe = true;
+        _erreurDialogue = null;
+        try
+        {
+            var code = await action();
+            Fermer();
+            Notifications.Succes(T[succes, code]);
+            _exigences = (await Service.ListerExigencesAsync(ProjetId, null, null, null, null, 1, TailleListe)).Elements;
+            await ChargerListeAsync();
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+}

@@ -1,0 +1,60 @@
+@using Gprojet.Backend.Contracts.Exigences
+@using Gprojet.Front.Models.Exigences
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T["ExgDcAjouterTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="dc-titre">@T["ExgTitre"]</label>
+            <InputText id="dc-titre" class="form-input" @bind-Value="Formulaire.Titre" maxlength="@LimitesExigences.TitreMax" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.Titre" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="dc-description">@T["ExgDcMotif"]</label>
+            <InputTextArea id="dc-description" class="form-input" @bind-Value="Formulaire.Description" rows="3" maxlength="@LimitesExigences.TexteMax" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.Description" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="dc-exigence">@T["ExgDcExigenceCiblee"]</label>
+            <InputSelect id="dc-exigence" class="form-input" @bind-Value="Formulaire.ExigenceId">
+                <option value="">@T["ExgDcAucuneExigence"]</option>
+                @foreach (var e in Exigences)
+                {
+                    <option value="@e.Id">@e.Code @e.Titre</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="() => Formulaire.ExigenceId" role="alert" />
+        </div>
+        <p>@T["ExgDcProposeAide"]</p>
+        <div class="form-group">
+            <label for="dc-titre-propose">@T["ExgDcTitrePropose"]</label>
+            <InputText id="dc-titre-propose" class="form-input" @bind-Value="Formulaire.TitrePropose" maxlength="@LimitesExigences.TitreMax" />
+        </div>
+        <div class="form-group">
+            <label for="dc-description-proposee">@T["ExgDcDescriptionProposee"]</label>
+            <InputTextArea id="dc-description-proposee" class="form-input" @bind-Value="Formulaire.DescriptionProposee" rows="3" maxlength="@LimitesExigences.TexteMax" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["ExgDcSoumettre"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireDemandeChangement Formulaire { get; set; } = default!;
+
+    [Parameter] public IReadOnlyList<ExigenceDto> Exigences { get; set; } = [];
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

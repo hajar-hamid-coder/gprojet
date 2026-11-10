@@ -1032,3 +1032,14 @@
 - **2026-11-10 13:50** — Hypothèse H-263 créée pour P14-T03 (bloquante : non).
 - **2026-11-10 13:50** — NOTE P14-T03 — exécuteur OK (essai 1) : lots 136/136 et 80/80, Dogfooding 1/1, front 300/300, comparer-schema 0 écart (81 tables, 3 colonnes ajoutées à idee), verifier-charte OK ; AntiFuite non lancé
 - **2026-11-10 14:10** — NOTE P14-T03 — vérificateur OK (essai 1) : Unitaires.Cadrage 21, CadrageApi 8, Architecture 27, Entites 74, ModeleEf|ModelePlateforme 6, Perimetre 23, Dogfooding 1/1, AntiFuite 14/14, front 300/300, comparer-schema 0 écart, verifier-charte OK, aucun avis
+- **2026-11-10 14:10** — NOTE P14-T03 — commit 7e57b92
+- **2026-11-10 14:10** — P14-T03 EN_COURS → A_VALIDER — preuve : Unitaires.Cadrage 21/21 (RICE (1000×2×0,8)/4 = 400, effort 0 → 400 sans exception, ex æquo, 6 modèles, note : 7 sections dans l'ordre, contenu hostile échappé) + CadrageApi 8/8 ; comparer-schema 0 écart (3 colonnes sur idee) ; Architecture 27, Entites 74, Perimetre 23, Dogfooding 1/1, AntiFuite 14/14, front 300/300 ; aucun avis NuGet ; vérificateur OK ; commit 7e57b92
+- **2026-11-10 14:10** — P14-T04 NON_FAIT → EN_COURS
+- **2026-11-10 14:10** — NOTE P14-T04 — délégué à executeur-sonnet (essai 1)
+- **2026-11-10 15:24** — Hypothèse H-264 créée pour P14-T04 (bloquante : non).
+- **2026-11-10 15:24** — Hypothèse H-265 créée pour P14-T04 (bloquante : non).
+- **2026-11-10 15:24** — Hypothèse H-266 créée pour P14-T04 (bloquante : non).
+- **2026-11-10 15:24** — Hypothèse H-267 créée pour P14-T04 (bloquante : non).
+- **2026-11-10 15:24** — NOTE P14-T04 — exécuteur OK (essai 1) : ExigencesApi+ModelePlateforme 8/8, non-régression 153/153, Dogfooding 1/1, front 319/319, comparer-schema 0 écart (81 tables, colonnes de version ajoutées) ; AntiFuite : plantage de l'hôte une fois (9 passés), relancé 5/5 (suite Projets) → à rejouer
+- **2026-11-10 15:47** — Hypothèse H-268 créée pour P14-T04 (bloquante : non).
+- **2026-11-10 15:47** — NOTE P14-T04 — vérificateur OK (essai 1) : ExigencesApi 7/7 ×3, CadrageApi 8, Architecture 27, Entites 74, ModeleEf|ModelePlateforme 6, Perimetre 23, Dogfooding 1/1, AntiFuite 14/14 (seul), front 319/319, comparer-schema 0 écart, aucun avis ; réserves : AtelierService lit 2 constantes de Contracts (dette T02), modelisation.md non recalé (non contrôlé par test), boutons de décision visibles à tout agent en écriture (serveur 403)

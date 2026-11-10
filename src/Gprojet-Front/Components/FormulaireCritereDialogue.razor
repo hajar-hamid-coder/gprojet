@@ -1,0 +1,46 @@
+@using Gprojet.Backend.Contracts.Exigences
+@using Gprojet.Front.Models.Exigences
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T[Creation ? "ExgCritAjouterTitre" : "ExgCritModifierTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        <p>@T["ExgCritAide"]</p>
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="crit-donne">@T["ExgEtantDonne"]</label>
+            <InputText id="crit-donne" class="form-input" @bind-Value="Formulaire.EtantDonne" maxlength="@LimitesExigences.CritereMax" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.EtantDonne" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="crit-quand">@T["ExgQuand"]</label>
+            <InputText id="crit-quand" class="form-input" @bind-Value="Formulaire.Quand" maxlength="@LimitesExigences.CritereMax" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.Quand" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="crit-alors">@T["ExgAlors"]</label>
+            <InputText id="crit-alors" class="form-input" @bind-Value="Formulaire.Alors" maxlength="@LimitesExigences.CritereMax" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.Alors" role="alert" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireCritere Formulaire { get; set; } = default!;
+
+    [Parameter] public bool Creation { get; set; }
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

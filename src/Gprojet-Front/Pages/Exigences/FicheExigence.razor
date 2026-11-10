@@ -1,0 +1,366 @@
+@page "/projets/{ProjetId:guid}/exigences/{ExigenceId:guid}"
+@using Gprojet.Backend.Contracts.Exigences
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Exigences
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject ExigencesService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["ExgFicheTitre"]</PageTitle>
+<p><a href="projets/@ProjetId/exigences"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["ExgRetourListe"]</a>
+    · <a id="exg-lien-demande" href="projets/@ProjetId/demandes-changement@(_exigence is { EstCourante: true } ? "?exigence=" + _exigence.Id : "")"><i class="fa-solid fa-code-pull-request" aria-hidden="true"></i> @T["ExgDemanderChangement"]</a></p>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _exigence is null || _projet is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["ExgFicheErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@_exigence.Code · @_exigence.Titre</h1>
+        <span class="subtitle">@_projet.Code @_projet.Intitule</span>
+        <span class="status-badge @ApparenceExigences.Classe(_exigence.Statut) exg-statut"><i class="fa-solid @ApparenceExigences.Icone(_exigence.Statut)" aria-hidden="true"></i> @T["ExgStatut" + _exigence.Statut]</span>
+        <span class="status-badge a-faire exg-version">@T["ExgVersionN", _exigence.Version]</span>
+    </div>
+
+    @if (!_exigence.EstCourante)
+    {
+        <div class="message-erreur exg-ancienne" role="status"><i class="fa-solid fa-lock" aria-hidden="true"></i> @T["ExgAncienneVersion"]
+            @if (Courante is { } courante)
+            {
+                <a href="projets/@ProjetId/exigences/@courante.Id">@T["ExgVoirCourante", courante.Version]</a>
+            }
+        </div>
+    }
+
+    <section class="card-container animate-in exg-page" aria-labelledby="exg-detail-titre">
+        <h2 id="exg-detail-titre" class="md-section-titre">@T["ExgDetail"]</h2>
+        <dl class="exg-detail">
+            <dt>@T["ExgType"]</dt><dd>@T["ExgType" + _exigence.TypeExigence]</dd>
+            <dt>@T["ExgPriorite"]</dt><dd>@T["ExgPriorite" + _exigence.Priorite]</dd>
+            <dt>@T["ExgSource"]</dt><dd>@(_exigence.Source ?? "—")</dd>
+            <dt>@T["ExgDescription"]</dt><dd class="exg-texte">@(_exigence.Description ?? "—")</dd>
+        </dl>
+        @if (_exigence.EstCourante && _projet.PeutEcrireSuivi)
+        {
+            <div class="exg-actions" role="group" aria-label="@T["ExgActionsAria"]">
+                @if (_exigence.Statut is not (StatutDeExigence.Validee or StatutDeExigence.Obsolete))
+                {
+                    <button type="button" class="toolbar-btn exg-modifier" disabled="@_occupe" @onclick="OuvrirModification">@T["ExgModifier"]</button>
+                }
+                @foreach (var s in ApparenceExigences.Suivants(_exigence.Statut))
+                {
+                    <button type="button" class="toolbar-btn exg-statut-btn" disabled="@_occupe" @onclick="() => ChangerStatutAsync(s)">
+                        <i class="fa-solid @ApparenceExigences.Icone(s)" aria-hidden="true"></i> @T["ExgPasserA", T["ExgStatut" + s].Value]
+                    </button>
+                }
+                @if (_exigence.Statut == StatutDeExigence.Brouillon && _exigence.Version == 1)
+                {
+                    <button type="button" class="toolbar-btn exg-supprimer" disabled="@_occupe" @onclick="() => _dialogue = Dlg.SuppressionExigence">
+                        <i class="fa-solid fa-trash" aria-hidden="true"></i> @T["ExgSupprimer"]
+                    </button>
+                }
+            </div>
+        }
+    </section>
+
+    <section class="card-container animate-in exg-page" aria-labelledby="exg-versions-titre">
+        <h2 id="exg-versions-titre" class="md-section-titre">@T["ExgVersions"]</h2>
+        <div class="table-wrapper">
+            <table class="data-table md-table gen-table">
+                <caption>@T["ExgVersionsCaption"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["ExgColVersion"]</th>
+                        <th scope="col">@T["ExgTitre"]</th>
+                        <th scope="col">@T["ExgStatut"]</th>
+                        <th scope="col">@T["ExgColEtat"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var v in _versions)
+                    {
+                        <tr id="exg-version-@v.Version">
+                            <th scope="row">@v.Version</th>
+                            <td class="exg-texte">@v.Titre</td>
+                            <td><span class="status-badge @ApparenceExigences.Classe(v.Statut)"><i class="fa-solid @ApparenceExigences.Icone(v.Statut)" aria-hidden="true"></i> @T["ExgStatut" + v.Statut]</span></td>
+                            <td>
+                                @if (v.EstCourante)
+                                {
+                                    <span><i class="fa-solid fa-star" aria-hidden="true"></i> @T["ExgCourante"]</span>
+                                }
+                                else
+                                {
+                                    <a href="projets/@ProjetId/exigences/@v.Id">@T["ExgConsulter"]</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card-container animate-in exg-page" aria-labelledby="exg-stories-titre">
+        <h2 id="exg-stories-titre" class="md-section-titre">@T["ExgUsTitre"]</h2>
+        @if (_exigence.EstCourante && _projet.PeutEcrireSuivi)
+        {
+            <button type="button" id="exg-us-ajouter" class="toolbar-btn primary" disabled="@_occupe" @onclick="OuvrirCreationStory"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["ExgUsAjouter"]</button>
+        }
+        @if (_stories.Count == 0)
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                <p class="title">@T["ExgUsVide"]</p>
+                <p class="desc">@T["ExgUsVideDesc"]</p>
+            </div>
+        }
+        else
+        {
+            <ul class="exg-stories">
+                @foreach (var s in _stories)
+                {
+                    <li id="exg-us-@s.Id" class="exg-s">
+                        <p><strong>@s.Code</strong>
+                            <span class="status-badge @ApparenceExigences.Classe(s.Statut)"><i class="fa-solid @ApparenceExigences.Icone(s.Statut)" aria-hidden="true"></i> @T["ExgUsStatut" + s.Statut]</span>
+                            <span>@T["ExgPriorite" + s.Priorite]</span></p>
+                        <p class="exg-texte">@T["ExgUsPhrase", s.EnTantQue, s.JeVeux]@(s.AfinDe is { } afin ? " " + T["ExgUsAfin", afin].Value : "")</p>
+                        <h3 class="exg-sous-titre">@T["ExgCritTitre"]</h3>
+                        @if (s.Criteres.Count == 0)
+                        {
+                            <p>@T["ExgCritVide"]</p>
+                        }
+                        else
+                        {
+                            <ol class="exg-criteres">
+                                @foreach (var c in s.Criteres)
+                                {
+                                    <li class="exg-texte">
+                                        <strong>@T["ExgEtantDonne"]</strong> @c.EtantDonne
+                                        <strong>@T["ExgQuand"]</strong> @c.Quand
+                                        <strong>@T["ExgAlors"]</strong> @c.Alors
+                                        @if (_projet.PeutEcrireSuivi)
+                                        {
+                                            <button type="button" class="toolbar-btn exg-crit-modifier" aria-label="@T["ExgCritModifierAria", s.Code]" disabled="@_occupe" @onclick="() => OuvrirCritere(s, c)">@T["ExgModifier"]</button>
+                                            <button type="button" class="toolbar-btn exg-crit-supprimer" aria-label="@T["ExgCritSupprimerAria", s.Code]" disabled="@_occupe" @onclick="() => DemanderSuppressionCritere(s, c)">@T["ExgSupprimer"]</button>
+                                        }
+                                    </li>
+                                }
+                            </ol>
+                        }
+                        @if (_projet.PeutEcrireSuivi)
+                        {
+                            <div class="exg-actions">
+                                <button type="button" class="toolbar-btn exg-crit-ajouter" aria-label="@T["ExgCritAjouterAria", s.Code]" disabled="@_occupe" @onclick="() => OuvrirCritere(s, null)">@T["ExgCritAjouter"]</button>
+                                <button type="button" class="toolbar-btn exg-us-modifier" aria-label="@T["ExgUsModifierAria", s.Code]" disabled="@_occupe" @onclick="() => OuvrirModificationStory(s)">@T["ExgModifier"]</button>
+                                <button type="button" class="toolbar-btn exg-us-supprimer" aria-label="@T["ExgUsSupprimerAria", s.Code]" disabled="@_occupe" @onclick="() => DemanderSuppressionStory(s)">@T["ExgSupprimer"]</button>
+                            </div>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+}
+
+@if (_dialogue == Dlg.Exigence)
+{
+    <FormulaireExigenceDialogue Formulaire="_formExigence" Erreur="@_erreurDialogue" OnValide="EnregistrerExigenceAsync" OnAnnule="Fermer" />
+}
+@if (_dialogue == Dlg.Story)
+{
+    <FormulaireUserStoryDialogue Formulaire="_formStory" Creation="_story is null" Erreur="@_erreurDialogue" OnValide="EnregistrerStoryAsync" OnAnnule="Fermer" />
+}
+@if (_dialogue == Dlg.Critere)
+{
+    <FormulaireCritereDialogue Formulaire="_formCritere" Creation="_critere is null" Erreur="@_erreurDialogue" OnValide="EnregistrerCritereAsync" OnAnnule="Fermer" />
+}
+@if (_dialogue == Dlg.SuppressionExigence)
+{
+    <DialogueConfirmation Titre="@T["ExgSupprimerTitre"]" Message="@T["ExgSupprimerConfirm", _exigence!.Code]" Confirmer="@T["ExgSupprimer"]" Erreur="@_erreurDialogue" OnConfirme="SupprimerExigenceAsync" OnAnnule="Fermer" />
+}
+@if (_dialogue == Dlg.SuppressionStory)
+{
+    <DialogueConfirmation Titre="@T["ExgUsSupprimerTitre"]" Message="@T["ExgUsSupprimerConfirm", _story!.Code]" Confirmer="@T["ExgSupprimer"]" Erreur="@_erreurDialogue" OnConfirme="SupprimerStoryAsync" OnAnnule="Fermer" />
+}
+@if (_dialogue == Dlg.SuppressionCritere)
+{
+    <DialogueConfirmation Titre="@T["ExgCritSupprimerTitre"]" Message="@T["ExgCritSupprimerConfirm", _story!.Code]" Confirmer="@T["ExgSupprimer"]" Erreur="@_erreurDialogue" OnConfirme="SupprimerCritereAsync" OnAnnule="Fermer" />
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private enum Dlg { Aucun, Exigence, Story, Critere, SuppressionExigence, SuppressionStory, SuppressionCritere }
+
+    private Etat _etat = Etat.Chargement;
+    private Dlg _dialogue;
+    private string? _messageErreur;
+    private string? _erreurDialogue;
+    private bool _occupe;
+    private ProjetDto? _projet;
+    private ExigenceDto? _exigence;
+    private IReadOnlyList<ExigenceDto> _versions = [];
+    private IReadOnlyList<UserStoryDto> _stories = [];
+    private ExigenceDto? Courante => _versions.FirstOrDefault(v => v.EstCourante);
+    private UserStoryDto? _story;
+    private CritereAcceptationDto? _critere;
+    private FormulaireExigence _formExigence = new();
+    private FormulaireUserStory _formStory = new();
+    private FormulaireCritere _formCritere = new();
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    [Parameter] public Guid ExigenceId { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            _exigence = await Service.ObtenirExigenceAsync(ProjetId, ExigenceId);
+            _versions = await Service.ListerVersionsAsync(ProjetId, ExigenceId);
+            _stories = _exigence.EstCourante ? await Service.ListerUserStoriesAsync(ProjetId, ExigenceId) : [];
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private void Fermer()
+    {
+        _dialogue = Dlg.Aucun;
+        _erreurDialogue = null;
+    }
+
+    private void OuvrirModification()
+    {
+        _formExigence = FormulaireExigence.De(_exigence!);
+        _dialogue = Dlg.Exigence;
+    }
+
+    private void OuvrirCreationStory()
+    {
+        _story = null;
+        _formStory = new FormulaireUserStory { ExigenceId = ExigenceId };
+        _dialogue = Dlg.Story;
+    }
+
+    private void OuvrirModificationStory(UserStoryDto s)
+    {
+        _story = s;
+        _formStory = FormulaireUserStory.De(s);
+        _dialogue = Dlg.Story;
+    }
+
+    private void OuvrirCritere(UserStoryDto s, CritereAcceptationDto? c)
+    {
+        _story = s;
+        _critere = c;
+        _formCritere = c is null ? new FormulaireCritere() : FormulaireCritere.De(c);
+        _dialogue = Dlg.Critere;
+    }
+
+    private void DemanderSuppressionStory(UserStoryDto s)
+    {
+        _story = s;
+        _dialogue = Dlg.SuppressionStory;
+    }
+
+    private void DemanderSuppressionCritere(UserStoryDto s, CritereAcceptationDto c)
+    {
+        _story = s;
+        _critere = c;
+        _dialogue = Dlg.SuppressionCritere;
+    }
+
+    private Task EnregistrerExigenceAsync() => DansDialogueAsync(async () => { await Service.EnregistrerExigenceAsync(ProjetId, ExigenceId, _formExigence); }, "ExgEnregistreOk", () => _exigence!.Code);
+
+    private Task EnregistrerStoryAsync() => DansDialogueAsync(async () => { await Service.EnregistrerUserStoryAsync(ProjetId, _story?.Id, _formStory); }, "ExgUsEnregistreOk", () => "");
+
+    private Task EnregistrerCritereAsync() => DansDialogueAsync(async () => { await Service.EnregistrerCritereAsync(ProjetId, _story!.Id, _critere?.Id, _formCritere); }, "ExgCritEnregistreOk", () => _story!.Code);
+
+    private Task SupprimerStoryAsync() => DansDialogueAsync(() => Service.SupprimerUserStoryAsync(ProjetId, _story!.Id), "ExgUsSupprimeOk", () => _story!.Code);
+
+    private Task SupprimerCritereAsync() => DansDialogueAsync(() => Service.SupprimerCritereAsync(ProjetId, _story!.Id, _critere!.Id), "ExgCritSupprimeOk", () => _story!.Code);
+
+    private async Task SupprimerExigenceAsync()
+    {
+        var code = _exigence!.Code;
+        if (await ExecuterAsync(() => Service.SupprimerExigenceAsync(ProjetId, ExigenceId)))
+        {
+            Notifications.Succes(T["ExgSupprimeOk", code]);
+            Navigation.NavigateTo($"projets/{ProjetId}/exigences");
+        }
+    }
+
+    private async Task DansDialogueAsync(Func<Task> action, string succes, Func<string> arg)
+    {
+        if (await ExecuterAsync(action))
+        {
+            Notifications.Succes(T[succes, arg()]);
+            await ChargerAsync();
+        }
+    }
+
+    private async Task<bool> ExecuterAsync(Func<Task> action)
+    {
+        _occupe = true;
+        _erreurDialogue = null;
+        try
+        {
+            await action();
+            _dialogue = Dlg.Aucun;
+            return true;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(e);
+            return false;
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+
+    private async Task ChangerStatutAsync(StatutDeExigence statut)
+    {
+        _occupe = true;
+        try
+        {
+            _exigence = await Service.ChangerStatutAsync(ProjetId, ExigenceId, statut);
+            Notifications.Succes(T["ExgStatutOk", T["ExgStatut" + statut].Value]);
+            _versions = await Service.ListerVersionsAsync(ProjetId, ExigenceId);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+}

@@ -28,6 +28,7 @@ builder.Services.AddHttpClient<DiagrammesApiClient>(c => c.BaseAddress = new Uri
 builder.Services.AddHttpClient<GenerationApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<DeploiementsApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<CadrageApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
+builder.Services.AddHttpClient<ExigencesApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<GitlabApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<BffApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 
@@ -60,6 +61,7 @@ builder.Services.AddScoped<GitlabService>();
 builder.Services.AddScoped<DeploiementService>();
 builder.Services.AddScoped<IFluxCadrage, FluxCadrageSignalR>();
 builder.Services.AddScoped<CadrageService>();
+builder.Services.AddScoped<ExigencesService>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<DelegationsState>();
 

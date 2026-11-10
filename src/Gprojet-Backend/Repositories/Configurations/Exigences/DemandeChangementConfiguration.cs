@@ -16,6 +16,7 @@ public sealed class DemandeChangementConfiguration : ConfigurationEntiteAuditabl
         });
 
         builder.Property(e => e.Titre).HasMaxLength(250);
+        builder.Property(e => e.TitrePropose).HasMaxLength(250);
         builder.Property(e => e.ImpactChargeJh).HasPrecision(8, 2);
         builder.Property(e => e.Statut).HasMaxLength(15).HasDefaultValueSql("'SOUMISE'");
 
