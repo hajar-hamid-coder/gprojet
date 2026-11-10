@@ -1,0 +1,116 @@
+@using Gprojet.Backend.Contracts.Deploiement
+@using Gprojet.Front.Api
+@using Gprojet.Front.Services
+@inject DeploiementService Service
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+@* Quatre indicateurs DORA de l'environnement choisi (PROD par défaut) sur 30 ou 90 jours ; valeur non calculable = libellé explicite. *@
+<section class="gen-bloc" aria-labelledby="dep-dora-titre">
+    <div class="dep-dora-entete">
+        <h2 id="dep-dora-titre" class="md-section-titre">@T["DepDoraTitre"]</h2>
+        <label for="dep-dora-jours">@T["DepDoraFenetre"]</label>
+        <select id="dep-dora-jours" class="form-input" value="@_jours" @onchange="ChangerFenetreAsync">
+            <option value="30">@T["DepDoraJours", 30]</option>
+            <option value="90">@T["DepDoraJours", 90]</option>
+        </select>
+    </div>
+    <div aria-live="polite">
+        @if (_etat == Etat.Chargement)
+        {
+            <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+        }
+        else if (_etat == Etat.Erreur)
+        {
+            <div class="empty-state" role="alert">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                <p class="title">@T["DepDoraErreur"]</p>
+                <p class="desc">@_messageErreur</p>
+                <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+            </div>
+        }
+        else if (_dora is { DeploiementsTermines: 0 })
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                <p class="title">@T["DepDoraVide"]</p>
+                <p class="desc">@T["DepDoraVideDesc", _dora.Jours]</p>
+            </div>
+        }
+        else if (_dora is not null)
+        {
+            <p class="dep-dora-env">@_dora.EnvironnementNom @if (_dora.Classement is not null) { <span id="dep-dora-classement" class="status-badge a-faire">@T["DepDoraClassementVal", T["DepDoraClasse" + _dora.Classement].Value]</span> }</p>
+            <div class="dep-dora-cartes">
+                <div class="stat-card" id="dep-dora-frequence">
+                    <span class="stat-label">@T["DepDoraFrequence"]</span>
+                    <strong class="stat-value">@(_dora.DeploiementsParSemaine is { } f ? T["DepDoraParSemaine", f.ToString("0.##")].Value : T["DepDoraNd"].Value)</strong>
+                    <span class="stat-hint">@T["DepDoraFrequenceDetail", _dora.DeploiementsReussis]</span>
+                </div>
+                <div class="stat-card" id="dep-dora-delai">
+                    <span class="stat-label">@T["DepDoraDelai"]</span>
+                    <strong class="stat-value">@Heures(_dora.DelaiLivraisonMedianH)</strong>
+                    <span class="stat-hint">@T["DepDoraMoyenne", Heures(_dora.DelaiLivraisonMoyenH)]</span>
+                </div>
+                <div class="stat-card" id="dep-dora-taux">
+                    <span class="stat-label">@T["DepDoraTaux"]</span>
+                    <strong class="stat-value">@(_dora.TauxEchec is { } t ? T["DepDoraPourcent", (t * 100).ToString("0.#")].Value : T["DepDoraNd"].Value)</strong>
+                    <span class="stat-hint">@T["DepDoraTauxDetail", _dora.Echecs, _dora.DeploiementsTermines]</span>
+                </div>
+                <div class="stat-card" id="dep-dora-retablissement">
+                    <span class="stat-label">@T["DepDoraRetablissement"]</span>
+                    <strong class="stat-value">@Heures(_dora.TempsRetablissementMedianH)</strong>
+                    <span class="stat-hint">@T["DepDoraRetablissementDetail", _dora.Retablissements]</span>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private IndicateursDoraDto? _dora;
+    private int _jours = 30;
+    private Guid? _environnementChargeId;
+    private bool _premierChargement = true;
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    /// <summary>Environnement mesuré ; null = PROD (choix du serveur).</summary>
+    [Parameter] public Guid? EnvironnementId { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_premierChargement || _environnementChargeId != EnvironnementId)
+        {
+            _premierChargement = false;
+            _environnementChargeId = EnvironnementId;
+            await ChargerAsync();
+        }
+    }
+
+    private string Heures(double? h) => h is { } v ? T["DepDoraHeures", v.ToString("0.##")].Value : T["DepDoraNd"].Value;
+
+    private Task ChangerFenetreAsync(ChangeEventArgs e)
+    {
+        _jours = int.TryParse(e.Value?.ToString(), out var j) && j is 30 or 90 ? j : 30;
+        return ChargerAsync();
+    }
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _dora = await Service.IndicateursAsync(ProjetId, EnvironnementId, _jours);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+}

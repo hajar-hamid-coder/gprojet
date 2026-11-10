@@ -37,4 +37,8 @@ internal sealed class DeploiementRepository(GpDbContext db) : RepositoryBase<Exe
     // Pas d'index sur pipeline_id : la table reste petite (quelques déploiements par jour) ; en créer un si l'historique grossit.
     public Task<ExecutionDeploiement?> ObtenirParPipelineAsync(string pipelineId, CancellationToken ct = default) =>
         Db.Set<ExecutionDeploiement>().FirstOrDefaultAsync(e => e.PipelineId == pipelineId, ct);
+
+    public async Task<IReadOnlyList<ExecutionDeploiement>> ListerDepuisAsync(Guid environnementId, DateTimeOffset depuis, CancellationToken ct = default) =>
+        await Db.Set<ExecutionDeploiement>().AsNoTracking()
+            .Where(e => e.EnvironnementId == environnementId && (e.FinLe ?? e.DebutLe) >= depuis).ToListAsync(ct);
 }

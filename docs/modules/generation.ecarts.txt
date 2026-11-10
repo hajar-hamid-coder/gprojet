@@ -1258,12 +1258,10 @@
 [STRUCT-MODULE] src/Gprojet-Front/Api : Projets absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Temps absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Commun absent du réel
-[STRUCT-MODULE] src/Gprojet-Front/Models : Deploiement absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Commun absent du réel
-[STRUCT-MODULE] src/Gprojet-Front/Pages : Deploiement absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Services : Commun absent du réel

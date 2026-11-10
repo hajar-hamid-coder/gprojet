@@ -985,3 +985,13 @@
 - **2026-11-09 11:46** — NOTE P13-T04 — exécuteur OK (essai 1) : DeploiementsApi 12/12, lot 121/121, ModelePlateforme+ModelisationApi 23/23, comparer-schema 0 écart, AntiFuite 14/14, Dogfooding 4/4
 - **2026-11-09 12:08** — Hypothèse H-247 créée pour P13-T04 (bloquante : non).
 - **2026-11-09 12:08** — NOTE P13-T04 — vérificateur OK (essai 1) : DeploiementsApi 12/12, Environnements 10/10, Architecture|Entites|Perimetre|ModeleEf|ModelePlateforme|Dogfooding 118/118, AntiFuite 14/14, comparer-schema 0 écart, aucun avis ; contournement de l'approbation PROD impossible
+- **2026-11-09 12:08** — NOTE P13-T04 — commit 473dcb7
+- **2026-11-09 12:08** — P13-T04 EN_COURS → A_VALIDER — preuve : DeploiementsApiTests 12/12 (PROD sans approbation : aucun appel GitLab; approbation par tiers → EN_COURS; auto-approbation 403; double approbation 409; rollback v2→v1; 422 sans version précédente); comparer-schema 0 écart; Environnements 10, Architecture|Entites|Perimetre|ModeleEf|ModelePlateforme|Dogfooding 118/118, AntiFuite 14/14; aucun avis NuGet; vérificateur OK; commit 473dcb7
+- **2026-11-09 12:08** — P13-T05 NON_FAIT → EN_COURS
+- **2026-11-09 12:08** — NOTE P13-T05 — délégué à executeur-sonnet (essai 1)
+- **2026-11-09 15:42** — Hypothèse H-248 créée pour P13-T05 (bloquante : non).
+- **2026-11-09 15:42** — Hypothèse H-249 créée pour P13-T05 (bloquante : non).
+- **2026-11-09 15:42** — Hypothèse H-250 créée pour P13-T05 (bloquante : non).
+- **2026-11-09 15:42** — Hypothèse H-251 créée pour P13-T05 (bloquante : non).
+- **2026-11-09 15:42** — NOTE P13-T05 — exécuteur OK (essai 1) : CalculateurDora+DeploiementsApi 19/19, Environnements|Architecture|Entites 98/98, AntiFuite+Perimetre 37/37, Dogfooding 4/4 (avant correctif razor), front 277/277
+- **2026-11-10 08:35** — NOTE P13-T05 — vérificateur OK (essai 1) : CalculateurDora+DeploiementsApi 19/19, Environnements 10, Architecture 27, Entites 61, Perimetre 23, Dogfooding 1/1 (après correctif razor), AntiFuite 14/14, front 277/277, aucun avis

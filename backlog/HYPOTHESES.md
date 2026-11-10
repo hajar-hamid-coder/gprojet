@@ -1733,3 +1733,31 @@
 **Hypothèse retenue par défaut** : ApprouverAsync ne revérifie pas l'écriture projet (vérifiée à la demande) : un projet clos avec demande en attente peut encore être approuvé ; une exécution EN_COURS sans pipeline après arrêt entre commit et appel GitLab n'est pas reprise (comme T02)
 **Impact si l'hypothèse est fausse** : Ajouter ExigerEcriture à l'approbation et une reprise des exécutions orphelines
 **Réponse utilisateur** : _en attente_
+
+### H-248 · P13-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 15:42
+**Question** : Comment calculer fréquence, délai et taux d'échec DORA ?
+**Hypothèse retenue par défaut** : Fenêtre sur FinLe (sinon DebutLe), REUSSI et ECHEC seuls ; fréquence = REUSSI hors rollback par semaine ; délai = médiane et moyenne de FinLe - DebutLe (l'historique ne porte pas les dates des tickets) ; taux d'échec = (ECHEC + REUSSI suivi d'un rollback) / (REUSSI + ECHEC) hors rollbacks
+**Impact si l'hypothèse est fausse** : Écart avec la formule du backlog ; délai à repartir de la date de fusion du premier ticket inclus
+**Réponse utilisateur** : _en attente_
+
+### H-249 · P13-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 15:42
+**Question** : Comment calculer le temps de rétablissement et le classement ?
+**Hypothèse retenue par défaut** : Médiane entre le premier échec d'une série et le REUSSI suivant (échec non rétabli ignoré) ; classement = niveau le plus faible des indicateurs calculables, seuils documentés (fréquence 7/1/0,25 par semaine, délai 24/168/720 h, échec 5/10/15 %, rétablissement 1/24/168 h)
+**Impact si l'hypothèse est fausse** : Seuils à valider avec les parties prenantes
+**Réponse utilisateur** : _en attente_
+
+### H-250 · P13-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 15:42
+**Question** : Quel périmètre et quel environnement pour les indicateurs ?
+**Hypothèse retenue par défaut** : Par projet et par environnement seulement (PROD par défaut), pas d'agrégat par niveau hiérarchique ; jours 1..365 sinon 400
+**Impact si l'hypothèse est fausse** : Agrégat hiérarchique à ajouter suivant le patron du Reporting
+**Réponse utilisateur** : _en attente_
+
+### H-251 · P13-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-09 15:42
+**Question** : Où sont les actions d'approbation et le graphique ?
+**Hypothèse retenue par défaut** : Approbation/refus PROD sur la page Historique ; Sonder, Déployer, Rollback sur la page Environnements ; cartes DORA sans graphique Chart.js ; dialogue de saisie sans FluentValidation partagé
+**Impact si l'hypothèse est fausse** : CSS et pages vérifiés par bUnit seulement, revue visuelle requise
+**Réponse utilisateur** : _en attente_

@@ -14,12 +14,17 @@ namespace Gprojet.Backend.Web.Controllers.Deploiement;
 [ApiController]
 [Authorize(Policy = RolesApplication.PolitiquePeutVoirProjet)]
 [Route("api/projets/{projetId:guid}/deploiements")]
-public sealed class DeploiementsController(DeploiementOrchestrator orchestrateur) : ControllerBase
+public sealed class DeploiementsController(DeploiementOrchestrator orchestrateur, IndicateursDoraOrchestrator dora) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<PageDto<DeploiementDto>>> Lister(
         Guid projetId, [FromQuery] Guid? environnementId, [FromQuery] int page = 1, [FromQuery] int taille = PageRequete.TailleParDefaut, CancellationToken ct = default) =>
         Ok(await orchestrateur.ListerAsync(projetId, environnementId, new PageRequete { Page = page, Taille = taille }, ct));
+
+    /// <summary>Indicateurs DORA (fréquence, délai de livraison, taux d'échec, rétablissement) ; environnement PROD par défaut, fenêtre de 1 à 365 jours.</summary>
+    [HttpGet("indicateurs")]
+    public async Task<ActionResult<IndicateursDoraDto>> Indicateurs(Guid projetId, [FromQuery] Guid? environnementId, [FromQuery] int jours = 30, CancellationToken ct = default) =>
+        Ok(await dora.ObtenirAsync(projetId, environnementId, jours, ct));
 
     [HttpGet("{id:guid}")]
     public async Task<ActionResult<DeploiementDto>> Obtenir(Guid projetId, Guid id, CancellationToken ct) =>

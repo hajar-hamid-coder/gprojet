@@ -1,0 +1,261 @@
+@page "/projets/{ProjetId:guid}/deploiements"
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Deploiement
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Deploiement
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject DeploiementService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["DepHistTitre"]</PageTitle>
+<p><a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["DepRetourProjet"]</a>
+    · <a id="dep-lien-environnements" href="projets/@ProjetId/environnements"><i class="fa-solid fa-server" aria-hidden="true"></i> @T["DepEnvTitre"]</a></p>
+
+@if (_etat == Etat.Chargement && _projet is null)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_projet is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["DepHistErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerToutAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@T["DepHistTitre"]</h1>
+        <span class="subtitle">@_projet.Code @_projet.Intitule</span>
+    </div>
+
+    <div class="card-container animate-in dep-page">
+        <IndicateursDoraCartes ProjetId="ProjetId" EnvironnementId="_filtre" />
+
+        <section class="gen-bloc" aria-labelledby="dep-hist-titre">
+            <h2 id="dep-hist-titre" class="md-section-titre">@T["DepHistTitre"]</h2>
+            <div class="dep-filtre">
+                <label for="dep-filtre-env">@T["DepFiltreEnv"]</label>
+                <select id="dep-filtre-env" class="form-input" @onchange="ChangerFiltreAsync">
+                    <option value="">@T["DepFiltreTous"]</option>
+                    @foreach (var e in _environnements)
+                    {
+                        <option value="@e.Id" selected="@(e.Id == _filtre)">@e.Nom</option>
+                    }
+                </select>
+            </div>
+            <div aria-live="polite">
+                @if (_etat == Etat.Chargement)
+                {
+                    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+                }
+                else if (_etat == Etat.Erreur)
+                {
+                    <div class="empty-state" role="alert">
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <p class="title">@T["DepHistErreur"]</p>
+                        <p class="desc">@_messageErreur</p>
+                        <button type="button" class="toolbar-btn primary" @onclick="ChargerHistoriqueAsync">@T["Reessayer"]</button>
+                    </div>
+                }
+                else if (_page is { Total: 0 })
+                {
+                    <div class="empty-state" role="status">
+                        <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                        <p class="title">@T["DepHistVide"]</p>
+                        <p class="desc">@T["DepHistVideDesc"]</p>
+                    </div>
+                }
+                else if (_page is not null)
+                {
+                    <div class="table-wrapper">
+                        <table class="data-table md-table gen-table">
+                            <caption>@T["DepHistCaption"]</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">@T["DepColVersion"]</th>
+                                    <th scope="col">@T["DepColEnvironnement"]</th>
+                                    <th scope="col">@T["DepColStatut"]</th>
+                                    <th scope="col">@T["DepColQui"]</th>
+                                    <th scope="col">@T["DepColQuand"]</th>
+                                    <th scope="col">@T["DepColDuree"]</th>
+                                    <th scope="col">@T["DepColTickets"]</th>
+                                    <th scope="col">@T["DepColRollback"]</th>
+                                    <th scope="col">@T["DepColApprobation"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var d in _page.Elements)
+                                {
+                                    <tr id="dep-@d.Id">
+                                        <th scope="row">@d.Version</th>
+                                        <td>@d.EnvironnementNom</td>
+                                        <td><span class="status-badge @ApparenceDeploiement.Classe(d.Statut) dep-statut"><i class="fa-solid @ApparenceDeploiement.Icone(d.Statut)" aria-hidden="true"></i> @T["DepStatut" + d.Statut]</span></td>
+                                        <td>@(d.DeployeParLibelle ?? "—")</td>
+                                        <td>@(d.DebutLe is { } q ? q.ToLocalTime().ToString("g") : "—")</td>
+                                        <td>@(ApparenceDeploiement.Duree(d) is { } du ? T["DepDureeMin", Math.Round(du.TotalMinutes, 1).ToString("0.#")].Value : "—")</td>
+                                        <td class="dep-tickets">@(d.TicketsInclus.Length == 0 ? "—" : string.Join(", ", d.TicketsInclus))</td>
+                                        <td>@(d.EstRollback ? T["DepOui"].Value : T["DepNon"].Value)</td>
+                                        <td>
+                                            @if (d.Statut == StatutDuDeploiement.Planifie)
+                                            {
+                                                <span class="dep-attente"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> @T["DepEnAttente"]</span>
+                                                @if (_projet.PeutEcrireSuivi)
+                                                {
+                                                    <button type="button" class="toolbar-btn primary dep-approuver" aria-label="@T["DepApprouverAria", d.Version]" disabled="@_occupe" @onclick="() => ApprouverAsync(d)">@T["DepApprouver"]</button>
+                                                    <button type="button" class="toolbar-btn dep-refuser" aria-label="@T["DepRefuserAria", d.Version]" disabled="@_occupe" @onclick="() => _aRefuser = d">@T["DepRefuser"]</button>
+                                                }
+                                            }
+                                            else if (d.ApprouveLe is { } a)
+                                            {
+                                                <span>@T["DepApprouveLe", a.ToLocalTime().ToString("g")]</span>
+                                            }
+                                            else
+                                            {
+                                                @("—")
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    @if (_page.NombrePages > 1)
+                    {
+                        <nav class="gen-pagination" aria-label="@T["GenPagination"]">
+                            <button type="button" id="dep-precedent" class="toolbar-btn" disabled="@(_numero <= 1)" @onclick="() => AllerAsync(_numero - 1)">
+                                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> @T["GenPrecedent"]
+                            </button>
+                            <span role="status">@T["GenPageSur", _numero, _page.NombrePages]</span>
+                            <button type="button" id="dep-suivant" class="toolbar-btn" disabled="@(_numero >= _page.NombrePages)" @onclick="() => AllerAsync(_numero + 1)">
+                                @T["GenSuivant"] <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+                        </nav>
+                    }
+                }
+            </div>
+        </section>
+    </div>
+}
+
+@if (_aRefuser is not null)
+{
+    <DialogueTexte Titre="@T["DepRefuserTitre", _aRefuser.Version]" Libelle="@T["DepRefuserMotif"]" IdChamp="dep-motif"
+                   Confirmer="@T["DepRefuser"]" Max="500" Erreur="@_erreurDialogue" OnValide="RefuserAsync" OnAnnule="() => _aRefuser = null" />
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    public const int Taille = 10;
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private string? _erreurDialogue;
+    private bool _occupe;
+    private ProjetDto? _projet;
+    private IReadOnlyList<EnvironnementDto> _environnements = [];
+    private PageDto<DeploiementDto>? _page;
+    private Guid? _filtre;
+    private int _numero = 1;
+    private DeploiementDto? _aRefuser;
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerToutAsync();
+
+    private async Task ChargerToutAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            _environnements = await Service.ListerEnvironnementsAsync(ProjetId);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _projet = null;
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+            return;
+        }
+
+        await ChargerHistoriqueAsync();
+    }
+
+    private async Task ChargerHistoriqueAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _page = await Service.ListerDeploiementsAsync(ProjetId, _filtre, _numero, Taille);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private Task ChangerFiltreAsync(ChangeEventArgs e)
+    {
+        _filtre = Guid.TryParse(e.Value?.ToString(), out var id) ? id : null;
+        _numero = 1;
+        return ChargerHistoriqueAsync();
+    }
+
+    private Task AllerAsync(int numero)
+    {
+        _numero = numero;
+        return ChargerHistoriqueAsync();
+    }
+
+    private async Task ApprouverAsync(DeploiementDto d)
+    {
+        _occupe = true;
+        try
+        {
+            await Service.ApprouverAsync(ProjetId, d.Id);
+            Notifications.Succes(T["DepApprouveOk", d.Version]);
+            await ChargerHistoriqueAsync();
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(ex);
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+
+    private async Task RefuserAsync(string motif)
+    {
+        _occupe = true;
+        _erreurDialogue = null;
+        try
+        {
+            var d = _aRefuser!;
+            await Service.RefuserAsync(ProjetId, d.Id, motif);
+            _aRefuser = null;
+            Notifications.Succes(T["DepRefuseOk", d.Version]);
+            await ChargerHistoriqueAsync();
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+}

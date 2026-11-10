@@ -1133,4 +1133,98 @@
   <data name="CoMrOuverte" xml:space="preserve"><value>Open</value></data>
   <data name="CoMrFusionnee" xml:space="preserve"><value>Merged</value></data>
   <data name="CoMrFermee" xml:space="preserve"><value>Closed</value></data>
+  <data name="DepRetourProjet" xml:space="preserve"><value>Back to the project</value></data>
+  <data name="FpEnvironnements" xml:space="preserve"><value>Environments</value></data>
+  <data name="FpDeploiements" xml:space="preserve"><value>Deployments</value></data>
+  <data name="DepEnvTitre" xml:space="preserve"><value>Environments</value></data>
+  <data name="DepEnvCaption" xml:space="preserve"><value>Project environments: type, address, health, deployed version and logs</value></data>
+  <data name="DepEnvErreur" xml:space="preserve"><value>Unable to load the environments</value></data>
+  <data name="DepEnvVide" xml:space="preserve"><value>No environment</value></data>
+  <data name="DepEnvVideDesc" xml:space="preserve"><value>This project has no deployment environment yet.</value></data>
+  <data name="DepColNom" xml:space="preserve"><value>Name</value></data>
+  <data name="DepColType" xml:space="preserve"><value>Type</value></data>
+  <data name="DepColUrl" xml:space="preserve"><value>Address</value></data>
+  <data name="DepColSante" xml:space="preserve"><value>Health</value></data>
+  <data name="DepColVersion" xml:space="preserve"><value>Version</value></data>
+  <data name="DepColJournaux" xml:space="preserve"><value>Logs</value></data>
+  <data name="DepColActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="DepTypeDev" xml:space="preserve"><value>Development</value></data>
+  <data name="DepTypeRecette" xml:space="preserve"><value>Acceptance</value></data>
+  <data name="DepTypePreprod" xml:space="preserve"><value>Pre-production</value></data>
+  <data name="DepTypeProd" xml:space="preserve"><value>Production</value></data>
+  <data name="DepSanteInconnu" xml:space="preserve"><value>Unknown</value></data>
+  <data name="DepSanteOk" xml:space="preserve"><value>Healthy</value></data>
+  <data name="DepSanteKo" xml:space="preserve"><value>Down</value></data>
+  <data name="DepJournaux" xml:space="preserve"><value>Logs</value></data>
+  <data name="DepSonder" xml:space="preserve"><value>Probe</value></data>
+  <data name="DepSonderAria" xml:space="preserve"><value>Probe environment {0}</value></data>
+  <data name="DepDeployer" xml:space="preserve"><value>Deploy</value></data>
+  <data name="DepDeployerAria" xml:space="preserve"><value>Deploy to environment {0}</value></data>
+  <data name="DepDeployerTitre" xml:space="preserve"><value>Deploy to {0}</value></data>
+  <data name="DepVersion" xml:space="preserve"><value>Version to deploy</value></data>
+  <data name="DepVersionAide" xml:space="preserve"><value>Name of a GitLab tag of the project repository. A production deployment waits for another manager's approval.</value></data>
+  <data name="DepChampRequis" xml:space="preserve"><value>The '{0}' field is required.</value></data>
+  <data name="DepRollback" xml:space="preserve"><value>Roll back</value></data>
+  <data name="DepRollbackAria" xml:space="preserve"><value>Roll back environment {0} to the previous version</value></data>
+  <data name="DepRollbackTitre" xml:space="preserve"><value>Confirm the rollback</value></data>
+  <data name="DepRollbackConfirm" xml:space="preserve"><value>Redeploy the last previous successful version of environment '{0}'?</value></data>
+  <data name="DepSondeFaite" xml:space="preserve"><value>Probe of {0} done.</value></data>
+  <data name="DepLance" xml:space="preserve"><value>Deployment of {0} started on {1}.</value></data>
+  <data name="DepEnAttenteApprobation" xml:space="preserve"><value>Production deployment awaiting approval.</value></data>
+  <data name="DepHistTitre" xml:space="preserve"><value>Deployment history</value></data>
+  <data name="DepHistCaption" xml:space="preserve"><value>Project deployments, newest first</value></data>
+  <data name="DepHistErreur" xml:space="preserve"><value>Unable to load the deployments</value></data>
+  <data name="DepHistVide" xml:space="preserve"><value>No deployment</value></data>
+  <data name="DepHistVideDesc" xml:space="preserve"><value>No deployment has been started for this selection yet.</value></data>
+  <data name="DepFiltreEnv" xml:space="preserve"><value>Environment</value></data>
+  <data name="DepFiltreTous" xml:space="preserve"><value>All environments</value></data>
+  <data name="DepColEnvironnement" xml:space="preserve"><value>Environment</value></data>
+  <data name="DepColStatut" xml:space="preserve"><value>Status</value></data>
+  <data name="DepColQui" xml:space="preserve"><value>By</value></data>
+  <data name="DepColQuand" xml:space="preserve"><value>Started</value></data>
+  <data name="DepColDuree" xml:space="preserve"><value>Duration</value></data>
+  <data name="DepColTickets" xml:space="preserve"><value>Included tickets</value></data>
+  <data name="DepColRollback" xml:space="preserve"><value>Rollback</value></data>
+  <data name="DepColApprobation" xml:space="preserve"><value>Approval</value></data>
+  <data name="DepStatutPlanifie" xml:space="preserve"><value>Pending</value></data>
+  <data name="DepStatutEnCours" xml:space="preserve"><value>In progress</value></data>
+  <data name="DepStatutReussi" xml:space="preserve"><value>Succeeded</value></data>
+  <data name="DepStatutEchec" xml:space="preserve"><value>Failed</value></data>
+  <data name="DepStatutAnnule" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="DepDureeMin" xml:space="preserve"><value>{0} min</value></data>
+  <data name="DepOui" xml:space="preserve"><value>Yes</value></data>
+  <data name="DepNon" xml:space="preserve"><value>No</value></data>
+  <data name="DepEnAttente" xml:space="preserve"><value>Awaiting approval</value></data>
+  <data name="DepApprouver" xml:space="preserve"><value>Approve</value></data>
+  <data name="DepApprouverAria" xml:space="preserve"><value>Approve the deployment of {0}</value></data>
+  <data name="DepRefuser" xml:space="preserve"><value>Refuse</value></data>
+  <data name="DepRefuserAria" xml:space="preserve"><value>Refuse the deployment of {0}</value></data>
+  <data name="DepRefuserTitre" xml:space="preserve"><value>Refuse the deployment of {0}</value></data>
+  <data name="DepRefuserMotif" xml:space="preserve"><value>Reason (optional)</value></data>
+  <data name="DepApprouveLe" xml:space="preserve"><value>Approved on {0}</value></data>
+  <data name="DepApprouveOk" xml:space="preserve"><value>Deployment of {0} approved.</value></data>
+  <data name="DepRefuseOk" xml:space="preserve"><value>Deployment of {0} refused.</value></data>
+  <data name="DepDoraTitre" xml:space="preserve"><value>DORA metrics</value></data>
+  <data name="DepDoraFenetre" xml:space="preserve"><value>Period</value></data>
+  <data name="DepDoraJours" xml:space="preserve"><value>{0} days</value></data>
+  <data name="DepDoraErreur" xml:space="preserve"><value>Unable to load the metrics</value></data>
+  <data name="DepDoraVide" xml:space="preserve"><value>No data yet</value></data>
+  <data name="DepDoraVideDesc" xml:space="preserve"><value>No completed deployment in the last {0} days.</value></data>
+  <data name="DepDoraClassementVal" xml:space="preserve"><value>Ranking: {0}</value></data>
+  <data name="DepDoraClasseElite" xml:space="preserve"><value>Elite</value></data>
+  <data name="DepDoraClasseEleve" xml:space="preserve"><value>High</value></data>
+  <data name="DepDoraClasseMoyen" xml:space="preserve"><value>Medium</value></data>
+  <data name="DepDoraClasseFaible" xml:space="preserve"><value>Low</value></data>
+  <data name="DepDoraFrequence" xml:space="preserve"><value>Deployment frequency</value></data>
+  <data name="DepDoraParSemaine" xml:space="preserve"><value>{0} / week</value></data>
+  <data name="DepDoraFrequenceDetail" xml:space="preserve"><value>{0} successful deployment(s)</value></data>
+  <data name="DepDoraDelai" xml:space="preserve"><value>Lead time (median)</value></data>
+  <data name="DepDoraMoyenne" xml:space="preserve"><value>Average: {0}</value></data>
+  <data name="DepDoraTaux" xml:space="preserve"><value>Change failure rate</value></data>
+  <data name="DepDoraPourcent" xml:space="preserve"><value>{0} %</value></data>
+  <data name="DepDoraTauxDetail" xml:space="preserve"><value>{0} failure(s) out of {1} deployment(s)</value></data>
+  <data name="DepDoraRetablissement" xml:space="preserve"><value>Time to restore (median)</value></data>
+  <data name="DepDoraRetablissementDetail" xml:space="preserve"><value>{0} recovery(ies)</value></data>
+  <data name="DepDoraHeures" xml:space="preserve"><value>{0} h</value></data>
+  <data name="DepDoraNd" xml:space="preserve"><value>Not available</value></data>
 </root>

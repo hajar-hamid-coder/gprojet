@@ -85,6 +85,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<RefuserDeploiementDto>, RefuserDeploiementDtoValidator>();
         services.AddScoped<EnvironnementOrchestrator>();
         services.AddScoped<DeploiementOrchestrator>();
+        services.AddScoped<IndicateursDoraOrchestrator>();
         services.AddScoped<AlertesAffectationOrchestrator>();
         services.AddScoped<AlertesChargeOrchestrator>();
         services.AddScoped<SyntheseTempsOrchestrator>();

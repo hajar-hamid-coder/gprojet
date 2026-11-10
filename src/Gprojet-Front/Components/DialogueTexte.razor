@@ -1,0 +1,61 @@
+@inject IStringLocalizer<Textes> T
+
+@* Dialogue à un champ texte (version à déployer, motif de refus). *@
+<Dialogue Titre="@Titre" OnFermer="OnAnnule">
+    <form class="formulaire-corps" @onsubmit="Valider" @onsubmit:preventDefault>
+        @if (!string.IsNullOrEmpty(Aide))
+        {
+            <p>@Aide</p>
+        }
+        @if (_erreur is not null || Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@(_erreur ?? Erreur)</div>
+        }
+        <div class="form-group">
+            <label for="@IdChamp">@Libelle</label>
+            <input id="@IdChamp" class="form-input" @bind="_valeur" maxlength="@Max" aria-required="@(Obligatoire ? "true" : "false")" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@Confirmer</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </form>
+</Dialogue>
+
+@code {
+    private string _valeur = "";
+    private string? _erreur;
+
+    [Parameter, EditorRequired] public string Titre { get; set; } = "";
+
+    [Parameter, EditorRequired] public string Libelle { get; set; } = "";
+
+    [Parameter, EditorRequired] public string Confirmer { get; set; } = "";
+
+    [Parameter] public string IdChamp { get; set; } = "dlg-texte";
+
+    [Parameter] public string? Aide { get; set; }
+
+    [Parameter] public bool Obligatoire { get; set; }
+
+    [Parameter] public int Max { get; set; } = 100;
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback<string> OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+
+    private async Task Valider()
+    {
+        var v = _valeur.Trim();
+        if (Obligatoire && v.Length == 0)
+        {
+            _erreur = T["DepChampRequis", Libelle];
+            return;
+        }
+
+        _erreur = null;
+        await OnValide.InvokeAsync(v);
+    }
+}

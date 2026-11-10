@@ -1,0 +1,195 @@
+@page "/projets/{ProjetId:guid}/environnements"
+@using Gprojet.Backend.Contracts.Deploiement
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Deploiement
+@using Gprojet.Front.Models.Gitlab
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject DeploiementService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["DepEnvTitre"]</PageTitle>
+<p><a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["DepRetourProjet"]</a>
+    · <a id="dep-lien-historique" href="projets/@ProjetId/deploiements"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> @T["DepHistTitre"]</a></p>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _projet is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["DepEnvErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@T["DepEnvTitre"]</h1>
+        <span class="subtitle">@_projet.Code @_projet.Intitule</span>
+    </div>
+
+    <section class="card-container animate-in dep-page" aria-live="polite">
+        @if (_environnements.Count == 0)
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-server" aria-hidden="true"></i>
+                <p class="title">@T["DepEnvVide"]</p>
+                <p class="desc">@T["DepEnvVideDesc"]</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrapper">
+                <table class="data-table md-table dep-table">
+                    <caption>@T["DepEnvCaption"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["DepColNom"]</th>
+                            <th scope="col">@T["DepColType"]</th>
+                            <th scope="col">@T["DepColUrl"]</th>
+                            <th scope="col">@T["DepColSante"]</th>
+                            <th scope="col">@T["DepColVersion"]</th>
+                            <th scope="col">@T["DepColJournaux"]</th>
+                            @if (_projet.PeutEcrireSuivi)
+                            {
+                                <th scope="col">@T["DepColActions"]</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var e in _environnements)
+                        {
+                            <tr id="dep-env-@e.Id">
+                                <th scope="row">@e.Nom</th>
+                                <td>@T["DepType" + e.TypeEnvironnement]</td>
+                                <td>@if (ApparencePipeline.LienSur(e.Url) is { } url) { <a href="@url" target="_blank" rel="noopener noreferrer">@e.Url</a> } else { @(e.Url ?? "—") }</td>
+                                <td><span class="status-badge @ApparenceDeploiement.Classe(Sante(e)) dep-sante"><i class="fa-solid @ApparenceDeploiement.Icone(Sante(e))" aria-hidden="true"></i> @T["DepSante" + Sante(e)]</span></td>
+                                <td>@(e.Etat?.VersionDeployee ?? "—")</td>
+                                <td>@if (ApparencePipeline.LienSur(e.Etat?.JournauxUrl) is { } journaux) { <a class="dep-journaux" href="@journaux" target="_blank" rel="noopener noreferrer">@T["DepJournaux"]</a> } else { @("—") }</td>
+                                @if (_projet.PeutEcrireSuivi)
+                                {
+                                    <td class="dep-actions">
+                                        <button type="button" class="toolbar-btn dep-sonder" aria-label="@T["DepSonderAria", e.Nom]" disabled="@_occupe" @onclick="() => SonderAsync(e)">
+                                            <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> @T["DepSonder"]
+                                        </button>
+                                        <button type="button" class="toolbar-btn primary dep-deployer" aria-label="@T["DepDeployerAria", e.Nom]" disabled="@_occupe" @onclick="() => _aDeployer = e">
+                                            <i class="fa-solid fa-rocket" aria-hidden="true"></i> @T["DepDeployer"]
+                                        </button>
+                                        <button type="button" class="toolbar-btn dep-rollback" aria-label="@T["DepRollbackAria", e.Nom]" disabled="@_occupe" @onclick="() => _aRetablir = e">
+                                            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> @T["DepRollback"]
+                                        </button>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+}
+
+@if (_aDeployer is not null)
+{
+    <DialogueTexte Titre="@T["DepDeployerTitre", _aDeployer.Nom]" Libelle="@T["DepVersion"]" Aide="@T["DepVersionAide"]" IdChamp="dep-version"
+                   Confirmer="@T["DepDeployer"]" Obligatoire="true" Max="100" Erreur="@_erreurDialogue"
+                   OnValide="DeployerAsync" OnAnnule="FermerDialogues" />
+}
+@if (_aRetablir is not null)
+{
+    <DialogueConfirmation Titre="@T["DepRollbackTitre"]" Message="@T["DepRollbackConfirm", _aRetablir.Nom]" Confirmer="@T["DepRollback"]"
+                          Erreur="@_erreurDialogue" OnConfirme="RetablirAsync" OnAnnule="FermerDialogues" />
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private string? _erreurDialogue;
+    private bool _occupe;
+    private ProjetDto? _projet;
+    private IReadOnlyList<EnvironnementDto> _environnements = [];
+    private EnvironnementDto? _aDeployer;
+    private EnvironnementDto? _aRetablir;
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            _environnements = await Service.ListerEnvironnementsAsync(ProjetId);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private static EtatDeSante Sante(EnvironnementDto e) => e.Etat?.Sante ?? EtatDeSante.Inconnu;
+
+    private void FermerDialogues()
+    {
+        _aDeployer = _aRetablir = null;
+        _erreurDialogue = null;
+    }
+
+    private async Task SonderAsync(EnvironnementDto e)
+    {
+        _occupe = true;
+        try
+        {
+            await Service.SonderAsync(ProjetId, e.Id);
+            _environnements = await Service.ListerEnvironnementsAsync(ProjetId);
+            Notifications.Succes(T["DepSondeFaite", e.Nom]);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(ex);
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+
+    private Task DeployerAsync(string version) => ActionAsync(() => Service.DeclencherAsync(ProjetId, _aDeployer!.Id, version));
+
+    private Task RetablirAsync() => ActionAsync(() => Service.RollbackAsync(ProjetId, _aRetablir!.Id));
+
+    private async Task ActionAsync(Func<Task<DeploiementDto>> action)
+    {
+        _occupe = true;
+        _erreurDialogue = null;
+        try
+        {
+            var d = await action();
+            FermerDialogues();
+            Notifications.Succes(d.Statut == StatutDuDeploiement.Planifie ? T["DepEnAttenteApprobation"] : T["DepLance", d.Version, d.EnvironnementNom]);
+            _environnements = await Service.ListerEnvironnementsAsync(ProjetId);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+}

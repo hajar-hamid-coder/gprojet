@@ -1133,4 +1133,98 @@
   <data name="CoMrOuverte" xml:space="preserve"><value>مفتوح</value></data>
   <data name="CoMrFusionnee" xml:space="preserve"><value>مدموج</value></data>
   <data name="CoMrFermee" xml:space="preserve"><value>مغلق</value></data>
+  <data name="DepRetourProjet" xml:space="preserve"><value>العودة إلى المشروع</value></data>
+  <data name="FpEnvironnements" xml:space="preserve"><value>البيئات</value></data>
+  <data name="FpDeploiements" xml:space="preserve"><value>عمليات النشر</value></data>
+  <data name="DepEnvTitre" xml:space="preserve"><value>البيئات</value></data>
+  <data name="DepEnvCaption" xml:space="preserve"><value>بيئات المشروع: النوع والعنوان والحالة والإصدار المنشور والسجلات</value></data>
+  <data name="DepEnvErreur" xml:space="preserve"><value>تعذّر تحميل البيئات</value></data>
+  <data name="DepEnvVide" xml:space="preserve"><value>لا توجد بيئات</value></data>
+  <data name="DepEnvVideDesc" xml:space="preserve"><value>لم يحدد هذا المشروع أي بيئة نشر بعد.</value></data>
+  <data name="DepColNom" xml:space="preserve"><value>الاسم</value></data>
+  <data name="DepColType" xml:space="preserve"><value>النوع</value></data>
+  <data name="DepColUrl" xml:space="preserve"><value>العنوان</value></data>
+  <data name="DepColSante" xml:space="preserve"><value>الحالة</value></data>
+  <data name="DepColVersion" xml:space="preserve"><value>الإصدار</value></data>
+  <data name="DepColJournaux" xml:space="preserve"><value>السجلات</value></data>
+  <data name="DepColActions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="DepTypeDev" xml:space="preserve"><value>التطوير</value></data>
+  <data name="DepTypeRecette" xml:space="preserve"><value>القبول</value></data>
+  <data name="DepTypePreprod" xml:space="preserve"><value>ما قبل الإنتاج</value></data>
+  <data name="DepTypeProd" xml:space="preserve"><value>الإنتاج</value></data>
+  <data name="DepSanteInconnu" xml:space="preserve"><value>غير معروف</value></data>
+  <data name="DepSanteOk" xml:space="preserve"><value>سليم</value></data>
+  <data name="DepSanteKo" xml:space="preserve"><value>متعطل</value></data>
+  <data name="DepJournaux" xml:space="preserve"><value>السجلات</value></data>
+  <data name="DepSonder" xml:space="preserve"><value>فحص</value></data>
+  <data name="DepSonderAria" xml:space="preserve"><value>فحص البيئة {0}</value></data>
+  <data name="DepDeployer" xml:space="preserve"><value>نشر</value></data>
+  <data name="DepDeployerAria" xml:space="preserve"><value>النشر على البيئة {0}</value></data>
+  <data name="DepDeployerTitre" xml:space="preserve"><value>النشر على {0}</value></data>
+  <data name="DepVersion" xml:space="preserve"><value>الإصدار المراد نشره</value></data>
+  <data name="DepVersionAide" xml:space="preserve"><value>اسم وسم GitLab لمستودع المشروع. يتطلب النشر في الإنتاج موافقة رئيس آخر.</value></data>
+  <data name="DepChampRequis" xml:space="preserve"><value>الحقل «{0}» مطلوب.</value></data>
+  <data name="DepRollback" xml:space="preserve"><value>تراجع</value></data>
+  <data name="DepRollbackAria" xml:space="preserve"><value>التراجع إلى الإصدار السابق للبيئة {0}</value></data>
+  <data name="DepRollbackTitre" xml:space="preserve"><value>تأكيد التراجع</value></data>
+  <data name="DepRollbackConfirm" xml:space="preserve"><value>إعادة نشر آخر إصدار سابق ناجح للبيئة «{0}»؟</value></data>
+  <data name="DepSondeFaite" xml:space="preserve"><value>تم فحص {0}.</value></data>
+  <data name="DepLance" xml:space="preserve"><value>بدأ نشر {0} على {1}.</value></data>
+  <data name="DepEnAttenteApprobation" xml:space="preserve"><value>النشر في الإنتاج بانتظار الموافقة.</value></data>
+  <data name="DepHistTitre" xml:space="preserve"><value>سجل عمليات النشر</value></data>
+  <data name="DepHistCaption" xml:space="preserve"><value>عمليات نشر المشروع من الأحدث إلى الأقدم</value></data>
+  <data name="DepHistErreur" xml:space="preserve"><value>تعذّر تحميل عمليات النشر</value></data>
+  <data name="DepHistVide" xml:space="preserve"><value>لا توجد عمليات نشر</value></data>
+  <data name="DepHistVideDesc" xml:space="preserve"><value>لم تبدأ أي عملية نشر لهذا الاختيار بعد.</value></data>
+  <data name="DepFiltreEnv" xml:space="preserve"><value>البيئة</value></data>
+  <data name="DepFiltreTous" xml:space="preserve"><value>كل البيئات</value></data>
+  <data name="DepColEnvironnement" xml:space="preserve"><value>البيئة</value></data>
+  <data name="DepColStatut" xml:space="preserve"><value>الحالة</value></data>
+  <data name="DepColQui" xml:space="preserve"><value>بواسطة</value></data>
+  <data name="DepColQuand" xml:space="preserve"><value>البداية</value></data>
+  <data name="DepColDuree" xml:space="preserve"><value>المدة</value></data>
+  <data name="DepColTickets" xml:space="preserve"><value>التذاكر المضمّنة</value></data>
+  <data name="DepColRollback" xml:space="preserve"><value>تراجع</value></data>
+  <data name="DepColApprobation" xml:space="preserve"><value>الموافقة</value></data>
+  <data name="DepStatutPlanifie" xml:space="preserve"><value>قيد الانتظار</value></data>
+  <data name="DepStatutEnCours" xml:space="preserve"><value>قيد التنفيذ</value></data>
+  <data name="DepStatutReussi" xml:space="preserve"><value>نجح</value></data>
+  <data name="DepStatutEchec" xml:space="preserve"><value>فشل</value></data>
+  <data name="DepStatutAnnule" xml:space="preserve"><value>أُلغي</value></data>
+  <data name="DepDureeMin" xml:space="preserve"><value>{0} د</value></data>
+  <data name="DepOui" xml:space="preserve"><value>نعم</value></data>
+  <data name="DepNon" xml:space="preserve"><value>لا</value></data>
+  <data name="DepEnAttente" xml:space="preserve"><value>بانتظار الموافقة</value></data>
+  <data name="DepApprouver" xml:space="preserve"><value>موافقة</value></data>
+  <data name="DepApprouverAria" xml:space="preserve"><value>الموافقة على نشر {0}</value></data>
+  <data name="DepRefuser" xml:space="preserve"><value>رفض</value></data>
+  <data name="DepRefuserAria" xml:space="preserve"><value>رفض نشر {0}</value></data>
+  <data name="DepRefuserTitre" xml:space="preserve"><value>رفض نشر {0}</value></data>
+  <data name="DepRefuserMotif" xml:space="preserve"><value>السبب (اختياري)</value></data>
+  <data name="DepApprouveLe" xml:space="preserve"><value>تمت الموافقة في {0}</value></data>
+  <data name="DepApprouveOk" xml:space="preserve"><value>تمت الموافقة على نشر {0}.</value></data>
+  <data name="DepRefuseOk" xml:space="preserve"><value>تم رفض نشر {0}.</value></data>
+  <data name="DepDoraTitre" xml:space="preserve"><value>مؤشرات DORA</value></data>
+  <data name="DepDoraFenetre" xml:space="preserve"><value>الفترة</value></data>
+  <data name="DepDoraJours" xml:space="preserve"><value>{0} يومًا</value></data>
+  <data name="DepDoraErreur" xml:space="preserve"><value>تعذّر تحميل المؤشرات</value></data>
+  <data name="DepDoraVide" xml:space="preserve"><value>لا توجد بيانات بعد</value></data>
+  <data name="DepDoraVideDesc" xml:space="preserve"><value>لا توجد عملية نشر مكتملة خلال آخر {0} يومًا.</value></data>
+  <data name="DepDoraClassementVal" xml:space="preserve"><value>التصنيف: {0}</value></data>
+  <data name="DepDoraClasseElite" xml:space="preserve"><value>نخبة</value></data>
+  <data name="DepDoraClasseEleve" xml:space="preserve"><value>مرتفع</value></data>
+  <data name="DepDoraClasseMoyen" xml:space="preserve"><value>متوسط</value></data>
+  <data name="DepDoraClasseFaible" xml:space="preserve"><value>منخفض</value></data>
+  <data name="DepDoraFrequence" xml:space="preserve"><value>وتيرة النشر</value></data>
+  <data name="DepDoraParSemaine" xml:space="preserve"><value>{0} / أسبوع</value></data>
+  <data name="DepDoraFrequenceDetail" xml:space="preserve"><value>{0} عملية نشر ناجحة</value></data>
+  <data name="DepDoraDelai" xml:space="preserve"><value>زمن التسليم (الوسيط)</value></data>
+  <data name="DepDoraMoyenne" xml:space="preserve"><value>المتوسط: {0}</value></data>
+  <data name="DepDoraTaux" xml:space="preserve"><value>معدل الفشل</value></data>
+  <data name="DepDoraPourcent" xml:space="preserve"><value>{0} %</value></data>
+  <data name="DepDoraTauxDetail" xml:space="preserve"><value>{0} فشل من أصل {1} عملية نشر</value></data>
+  <data name="DepDoraRetablissement" xml:space="preserve"><value>زمن الاستعادة (الوسيط)</value></data>
+  <data name="DepDoraRetablissementDetail" xml:space="preserve"><value>{0} استعادة</value></data>
+  <data name="DepDoraHeures" xml:space="preserve"><value>{0} س</value></data>
+  <data name="DepDoraNd" xml:space="preserve"><value>غير متاح</value></data>
 </root>

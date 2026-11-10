@@ -26,5 +26,8 @@ public interface IDeploiementRepository
     /// <summary>Exécution portant ce pipeline GitLab (suivie par le contexte, pour mise à jour).</summary>
     Task<ExecutionDeploiement?> ObtenirParPipelineAsync(string pipelineId, CancellationToken ct = default);
 
+    /// <summary>Exécutions de l'environnement dont l'instant (fin, à défaut début) est postérieur ou égal à <paramref name="depuis"/> : lecture seule pour les indicateurs.</summary>
+    Task<IReadOnlyList<ExecutionDeploiement>> ListerDepuisAsync(Guid environnementId, DateTimeOffset depuis, CancellationToken ct = default);
+
     void Ajouter(ExecutionDeploiement execution);
 }

@@ -583,4 +583,51 @@ public sealed class DeploiementsApiTests(PgTestFixture pg) : IAsyncLifetime
         (await OkAsync(await Approuver(Client(f, "dir"), p, demande.Id))).Statut.Should().Be(StatutDuDeploiement.EnCours);
         gitlab.Appels.Last().Should().Be("pipeline:v1.0:DEPLOY_ENV=prod,DEPLOY_VERSION=v1.0");
     }
+
+    private Task InsererExecutionAsync(Guid env, string statut, int jourRelatif, int dureeMin, bool rollback = false)
+    {
+        var debut = DateTime.UtcNow.Date.AddDays(jourRelatif).AddHours(8);
+        return Executer($"INSERT INTO deploiement.execution_deploiement (environnement_id, version, statut, debut_le, fin_le, est_rollback) VALUES ('{env}', 'v', '{statut}', '{debut:O}', '{debut.AddMinutes(dureeMin):O}', {(rollback ? "true" : "false")})");
+    }
+
+    [Fact]
+    public async Task Indicateurs_dora_ne_comptent_que_l_environnement_et_le_projet_demandes()
+    {
+        var gitlab = new GitlabFictif();
+        await using var f = Fabrique(gitlab);
+        var (p, _) = await ProjetAsync(f);
+        var (autre, _) = await ProjetAsync(f);
+        var prod = await EnvironnementAsync(f, p, TypeDeEnvironnement.Prod);
+        var recette = await EnvironnementAsync(f, p, TypeDeEnvironnement.Recette);
+        var prodAutre = await EnvironnementAsync(f, autre, TypeDeEnvironnement.Prod);
+        await InsererExecutionAsync(prod, "REUSSI", -3, 60);
+        await InsererExecutionAsync(prod, "REUSSI", -2, 120);
+        await InsererExecutionAsync(prod, "ECHEC", -1, 10);
+        await InsererExecutionAsync(recette, "REUSSI", -2, 600);
+        for (var i = 0; i < 5; i++)
+        {
+            await InsererExecutionAsync(prodAutre, "REUSSI", -i - 1, 5);
+        }
+
+        var observateur = Client(f, "a2");
+        var dora = (await observateur.GetFromJsonAsync<IndicateursDoraDto>($"/api/projets/{p}/deploiements/indicateurs?jours=30"))!;
+
+        dora.EnvironnementId.Should().Be(prod, "PROD par défaut");
+        dora.DeploiementsReussis.Should().Be(2);
+        dora.DelaiLivraisonMedianH.Should().BeApproximately(1.5, 1e-9);
+        dora.DeploiementsTermines.Should().Be(3);
+        dora.TauxEchec.Should().BeApproximately(1 / 3.0, 1e-9);
+        dora.Retablissements.Should().Be(0);
+
+        var rec = (await observateur.GetFromJsonAsync<IndicateursDoraDto>($"/api/projets/{p}/deploiements/indicateurs?environnementId={recette}"))!;
+        rec.DeploiementsReussis.Should().Be(1);
+        rec.DelaiLivraisonMedianH.Should().BeApproximately(10, 1e-9);
+
+        (await observateur.GetAsync($"/api/projets/{p}/deploiements/indicateurs?environnementId={prodAutre}")).StatusCode.Should().Be(HttpStatusCode.NotFound, "environnement d'un autre projet");
+        (await Client(f, "ext").GetAsync($"/api/projets/{p}/deploiements/indicateurs")).StatusCode.Should().Be(HttpStatusCode.NotFound, "projet hors périmètre");
+        foreach (var jours in new[] { 0, 366, -5 })
+        {
+            (await observateur.GetAsync($"/api/projets/{p}/deploiements/indicateurs?jours={jours}")).StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        }
+    }
 }
