@@ -93,9 +93,11 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisiePostItDto>, SaisiePostItDtoValidator>();
         services.AddSingleton<IValidator<DeplacerPostItDto>, DeplacerPostItDtoValidator>();
         services.AddSingleton<IValidator<SaisieIdeeDto>, SaisieIdeeDtoValidator>();
+        services.AddSingleton<IValidator<SaisieScoringIdeeDto>, SaisieScoringIdeeDtoValidator>();
         services.AddSingleton<IValidator<ConvertirEnExigenceDto>, ConvertirEnExigenceDtoValidator>();
         services.AddScoped<AtelierOrchestrator>();
         services.AddScoped<IdeeOrchestrator>();
+        services.AddScoped<NoteCadrageOrchestrator>();
         services.AddScoped<IndicateursDoraOrchestrator>();
         services.AddScoped<AlertesAffectationOrchestrator>();
         services.AddScoped<AlertesChargeOrchestrator>();

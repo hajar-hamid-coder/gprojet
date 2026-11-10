@@ -73,7 +73,7 @@ on relit le diff, puis on met à jour les deux tableaux ci-dessous (le test éch
 | Tests d'architecture générés réussis | 13 |
 | Tests bUnit générés réussis | 304 |
 | Listes GET de l'API générée en 200 (base vierge) | 76 / 76 |
-| Écarts avec le code réel | 1550 |
+| Écarts avec le code réel | 1553 |
 
 Lecture : 76 entités (une par table d'entité du modèle) produisent chacune entité, configuration EF, 4 DTO et 2 validateurs, mapper, repository
 (interface et implémentation), service (interface et implémentation), orchestrateur, contrôleur, et côté front client d'API, service, modèle de
@@ -99,7 +99,7 @@ Aucune correction n'est un contournement dans le test : le squelette compile par
 
 ### Écarts restants
 
-Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 1550), toutes **assumées** :
+Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 1553), toutes **assumées** :
 
 | Code | Nombre | Décision | Justification |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 1550), 
 | `EF-FK-NOM` | 146 | assumé | Convention de nommage du MLD (`fk_{table}_{colonne}`) contre les noms par défaut de PostgreSQL (`{table}_{colonne}_fkey`) du schéma de référence : déjà justifié au P10-T06 (docs/modules/modelisation.md). Mêmes colonnes, même cible, même `ON DELETE` partout. |
 | `EF-INDEX` | 169 | assumé | 163 index du réel absents du généré : index sur FK, partiels (`WHERE NOT est_supprime`, prédicats métier), d'expression ou de recherche ; le métamodèle n'exprime un index que sur des attributs, sans prédicat (le modèle de la plateforme n'en porte que 2), écarts déjà listés au P10-T06. 6 index uniques générés absents du réel : unicités d'attribut nommées `ux_{table}_{colonne}` par le MLD là où le réel les nomme autrement (`ux_agent_keycloak`, filtré). |
 | `EF-INDEX-DEFINITION` | 11 | assumé | Index uniques du réel filtrés `WHERE NOT est_supprime`, générés sans filtre (H-193 ; H-179 pour les prédicats métier retirés). |
-| `EF-CHECK` | 203 | assumé | Noms : `ck_{table}_{colonne}` du MLD (71) contre les noms par défaut de PostgreSQL (132), et CHECK métier du réel que le métamodèle n'exprime pas (bornes croisées, dates ordonnées…) : écarts du P10-T06. |
+| `EF-CHECK` | 206 | assumé | Noms : `ck_{table}_{colonne}` du MLD (71) contre les noms par défaut de PostgreSQL (132), et CHECK métier du réel que le métamodèle n'exprime pas (bornes croisées, dates ordonnées…) : écarts du P10-T06. |
 | `DTO-ABSENT` | 235 | assumé | Les DTO du réel sont des DTO de cas d'usage (`Saisie{X}Dto` commun à la création et à la modification, DTO de projection), pas le quatuor CRUD générique : 69 `Creer{X}Dto`, 69 `Modifier{X}Dto`, 76 `{X}ListeDto` et 21 `{X}Dto` n'existent pas sous ce nom. |
 | `DTO-PROPRIETE` | 486 | assumé | Sur les DTO de même nom : 338 propriétés générées absentes du réel (audit, FK, libellés de liste déroulante, `Version`, exposés uniformément) et 148 du réel absentes du généré (collections imbriquées `Statuts`, `Phases`, `Etat`…, champs calculés, énumérations renommées, cf. `ENT-PROPRIETE-TYPE`). |
 

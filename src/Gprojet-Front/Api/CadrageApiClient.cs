@@ -61,6 +61,15 @@ public sealed class CadrageApiClient(HttpClient http) : ApiClientBase(http)
     public Task<IdeeDto?> CreerIdeeAsync(Guid projetId, SaisieIdeeDto dto, CancellationToken ct = default) =>
         PostAsync<IdeeDto>($"{Racine(projetId)}/idees", dto, ct);
 
+    public Task<IdeeDto?> NoterIdeeAsync(Guid projetId, Guid ideeId, SaisieScoringIdeeDto dto, CancellationToken ct = default) =>
+        PutAsync<IdeeDto>($"{Racine(projetId)}/idees/{ideeId}/scoring", dto, ct);
+
+    public async Task<IReadOnlyList<ClassementIdeeDto>> ClasserIdeesAsync(Guid projetId, string methode, CancellationToken ct = default) =>
+        await GetAsync<List<ClassementIdeeDto>>($"{Racine(projetId)}/idees/classement?methode={Uri.EscapeDataString(methode)}", ct) ?? [];
+
+    public Task<byte[]> TelechargerNoteAsync(Guid projetId, CancellationToken ct = default) =>
+        TelechargerAsync($"{Racine(projetId)}/note", ct);
+
     public Task<ExigenceDto?> ConvertirIdeeAsync(Guid projetId, Guid ideeId, ConvertirEnExigenceDto dto, CancellationToken ct = default) =>
         PostAsync<ExigenceDto>($"{Racine(projetId)}/idees/{ideeId}/convertir-exigence", dto, ct);
 }

@@ -94,6 +94,19 @@ else
                         }
                     </select>
                 </div>
+                <p id="cad-modele" class="cad-modele" role="status">
+                    @T["ModeleDesc" + _typeSession]
+                    @if (CatalogueModelesAtelier.Pour(_typeSession) is { } modele)
+                    {
+                        <br />
+                        <strong>@T["ModeleColonnes", NomsColonnes(modele)]</strong>
+                    }
+                    else
+                    {
+                        <br />
+                        <strong>@T["ModeleLibre"]</strong>
+                    }
+                </p>
                 <div class="form-group cad-case">
                     <input id="cad-session-anonyme" type="checkbox" @bind="_anonyme" />
                     <label for="cad-session-anonyme">@T["CadSessionAnonyme"]</label>
@@ -175,6 +188,8 @@ else
             </form>
         }
     </section>
+
+    <PrioriserIdees ProjetId="ProjetId" PeutEcrire="_projet.PeutEcrireSuivi" Version="_version" />
 }
 
 @if (_aConvertir is not null)
@@ -194,6 +209,7 @@ else
     private IReadOnlyList<SessionAtelierDto> _sessions = [];
     private IReadOnlyList<IdeeDto> _idees = [];
     private IdeeDto? _aConvertir;
+    private int _version;
     private string _titreSession = "";
     private TypeDAtelier _typeSession = TypeDAtelier.Libre;
     private bool _anonyme;
@@ -220,6 +236,8 @@ else
             _etat = Etat.Erreur;
         }
     }
+
+    private string NomsColonnes(ModeleAtelier modele) => string.Join(", ", modele.Colonnes.Select(c => T["ModeleCol" + c.Code].Value));
 
     private void FermerDialogue()
     {
@@ -256,6 +274,7 @@ else
             var i = await Service.CreerIdeeAsync(ProjetId, _titreIdee, _problematique);
             _titreIdee = _problematique = "";
             _idees = await Service.ListerIdeesAsync(ProjetId);
+            _version++;
             Notifications.Succes(T["CadIdeeCreee", i.Code]);
         }
         catch (Exception ex) when (ex is ApiException or HttpRequestException)
@@ -277,6 +296,7 @@ else
             var e = await Service.ConvertirIdeeAsync(ProjetId, _aConvertir!.Id);
             FermerDialogue();
             _idees = await Service.ListerIdeesAsync(ProjetId);
+            _version++;
             Notifications.Succes(T["CadExigenceCreee", e.Code]);
         }
         catch (Exception ex) when (ex is ApiException or HttpRequestException)

@@ -1022,3 +1022,13 @@
 - **2026-11-10 10:49** — NOTE P14-T02 — vérificateur KO (essai 1) : conversion post-it/idée → exigence non sûre en concurrence (contrôle d'existence avant le verrou advisory : deux conversions parallèles créent deux exigences) ; mineur : double vote concurrent probablement en 500 au lieu de 409 → renvoyé à l'exécuteur (essai 2)
 - **2026-11-10 10:49** — NOTE P14-T02 — délégué à executeur-sonnet (essai 2, correction)
 - **2026-11-10 13:15** — NOTE P14-T02 — vérificateur OK (essai 2) : CadrageApi 7/7 ×3 passes, Architecture|Entites|Perimetre|Dogfooding 125/125, aucun avis ; (essai 1 : AntiFuite 14/14, front 295/295, resx 1317×3) ; test de mutation du verrou non fait
+- **2026-11-10 13:15** — NOTE P14-T02 — commit ef9d1a4
+- **2026-11-10 13:15** — P14-T02 EN_COURS → A_VALIDER — preuve : CadrageApiTests 7/7 ×3 passes (SignalR 2 clients : post-it visible chez l'autre, pas hors session ni hors périmètre ; conversion crée EXG-001 puis 409 ; conversions et votes concurrents : un seul succès) ; Architecture 27, Entites 74, Perimetre 23, Dogfooding 1/1, AntiFuite 14/14, front 295/295 ; aucun avis NuGet ; vérificateur OK (essai 2) ; commit ef9d1a4
+- **2026-11-10 13:15** — P14-T03 NON_FAIT → EN_COURS
+- **2026-11-10 13:15** — NOTE P14-T03 — délégué à executeur-sonnet (essai 1)
+- **2026-11-10 13:49** — Hypothèse H-260 créée pour P14-T03 (bloquante : non).
+- **2026-11-10 13:49** — Hypothèse H-261 créée pour P14-T03 (bloquante : non).
+- **2026-11-10 13:50** — Hypothèse H-262 créée pour P14-T03 (bloquante : non).
+- **2026-11-10 13:50** — Hypothèse H-263 créée pour P14-T03 (bloquante : non).
+- **2026-11-10 13:50** — NOTE P14-T03 — exécuteur OK (essai 1) : lots 136/136 et 80/80, Dogfooding 1/1, front 300/300, comparer-schema 0 écart (81 tables, 3 colonnes ajoutées à idee), verifier-charte OK ; AntiFuite non lancé
+- **2026-11-10 14:10** — NOTE P14-T03 — vérificateur OK (essai 1) : Unitaires.Cadrage 21, CadrageApi 8, Architecture 27, Entites 74, ModeleEf|ModelePlateforme 6, Perimetre 23, Dogfooding 1/1, AntiFuite 14/14, front 300/300, comparer-schema 0 écart, verifier-charte OK, aucun avis

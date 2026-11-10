@@ -41,6 +41,11 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasColumnType("text")
                         .HasColumnName("beneficiaires");
 
+                    b.Property<decimal?>("Confiance")
+                        .HasPrecision(3, 2)
+                        .HasColumnType("numeric(3,2)")
+                        .HasColumnName("confiance");
+
                     b.Property<string>("Contexte")
                         .HasColumnType("text")
                         .HasColumnName("contexte");
@@ -68,6 +73,11 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasColumnName("est_supprime")
                         .HasDefaultValueSql("false");
 
+                    b.Property<decimal?>("Impact")
+                        .HasPrecision(3, 2)
+                        .HasColumnType("numeric(3,2)")
+                        .HasColumnName("impact");
+
                     b.Property<DateTimeOffset?>("ModifieLe")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("modifie_le");
@@ -91,6 +101,10 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Property<Guid>("ProjetId")
                         .HasColumnType("uuid")
                         .HasColumnName("projet_id");
+
+                    b.Property<int?>("Reach")
+                        .HasColumnType("integer")
+                        .HasColumnName("reach");
 
                     b.Property<string>("Statut")
                         .IsRequired()
@@ -135,7 +149,13 @@ namespace Gprojet.Backend.Repositories.Migrations
 
                     b.ToTable("idee", "cadrage", t =>
                         {
+                            t.HasCheckConstraint("idee_confiance_check", "confiance BETWEEN 0 AND 1");
+
                             t.HasCheckConstraint("idee_effort_check", "effort BETWEEN 1 AND 5");
+
+                            t.HasCheckConstraint("idee_impact_check", "impact IN (0.25, 0.5, 1, 2, 3)");
+
+                            t.HasCheckConstraint("idee_reach_check", "reach >= 0");
 
                             t.HasCheckConstraint("idee_statut_check", "statut IN ('PROPOSEE','RETENUE','ECARTEE','CONVERTIE')");
 

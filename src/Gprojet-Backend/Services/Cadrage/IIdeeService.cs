@@ -11,5 +11,8 @@ public interface IIdeeService
 
     Task ModifierAsync(Projet projet, Idee existante, Idee saisie, Guid acteurId, DateOnly jour, CancellationToken ct = default);
 
+    /// <summary>Critères de priorisation (reach, impact, confiance, valeur, effort de <paramref name="scoring"/>) : écriture du suivi (403), idée convertie (409).</summary>
+    Task NoterAsync(Projet projet, Idee idee, Idee scoring, Guid acteurId, DateOnly jour, CancellationToken ct = default);
+
     Task SupprimerAsync(Projet projet, Idee idee, Guid acteurId, DateOnly jour, CancellationToken ct = default);
 }

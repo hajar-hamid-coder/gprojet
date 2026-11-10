@@ -1516,6 +1516,9 @@ CREATE TABLE cadrage.idee (
     statut               varchar(15) NOT NULL DEFAULT 'PROPOSEE' CHECK (statut IN ('PROPOSEE','RETENUE','ECARTEE','CONVERTIE')),
     valeur               smallint CHECK (valeur BETWEEN 1 AND 5),   -- priorisation valeur / effort
     effort               smallint CHECK (effort BETWEEN 1 AND 5),
+    reach                integer CHECK (reach >= 0),                          -- RICE : personnes touchées par période
+    impact               numeric(3,2) CHECK (impact IN (0.25, 0.5, 1, 2, 3)), -- RICE : échelle Intercom
+    confiance            numeric(3,2) CHECK (confiance BETWEEN 0 AND 1),      -- RICE : 0,5 / 0,8 / 1 ; l'effort RICE est la colonne effort
     auteur_id            uuid REFERENCES org.agent(id) ON DELETE SET NULL,
     cree_le              timestamptz NOT NULL DEFAULT now(),
     cree_par             uuid,

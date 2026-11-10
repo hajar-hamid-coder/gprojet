@@ -1,0 +1,281 @@
+@using System.Globalization
+@using Gprojet.Backend.Contracts.Cadrage
+@using Gprojet.Front.Api
+@using Gprojet.Front.Services
+@using Microsoft.JSInterop
+@inject CadrageService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+@* Priorisation des idées : classement RICE ou valeur ÷ effort (calculé et arrondi par le serveur), saisie des critères, note de cadrage. *@
+<section class="card-container animate-in cad-page" aria-labelledby="pri-titre">
+    <h2 id="pri-titre">@T["PriTitre"]</h2>
+
+    <div class="form-group">
+        <label for="pri-methode">@T["PriMethode"]</label>
+        <select id="pri-methode" class="form-input" value="@_methode" @onchange="ChangerMethodeAsync">
+            <option value="@MethodesClassement.Rice">@T["PriMethodeRice"]</option>
+            <option value="@MethodesClassement.ValeurEffort">@T["PriMethodeValeurEffort"]</option>
+        </select>
+    </div>
+
+    @if (_erreur is not null)
+    {
+        <div class="empty-state" role="alert">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <p class="title">@T["PriErreur"]</p>
+            <p class="desc">@_erreur</p>
+            <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+        </div>
+    }
+    else if (_chargement)
+    {
+        <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+    }
+    else if (_lignes.Count == 0)
+    {
+        <div class="empty-state" role="status">
+            <i class="fa-solid fa-ranking-star" aria-hidden="true"></i>
+            <p class="title">@T["PriVide"]</p>
+            <p class="desc">@T["PriVideDesc"]</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrapper">
+            <table id="pri-classement" class="data-table md-table">
+                <caption>@T["PriCaption"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" aria-sort="@Tri("rang")">
+                            <button type="button" class="toolbar-btn pri-tri" aria-label="@T["PriTrierPar", T["PriColRang"]]" @onclick='() => Trier("rang")'>@T["PriColRang"]</button>
+                        </th>
+                        <th scope="col" aria-sort="@Tri("code")">
+                            <button type="button" class="toolbar-btn pri-tri" aria-label="@T["PriTrierPar", T["CadIdeeCode"]]" @onclick='() => Trier("code")'>@T["CadIdeeCode"]</button>
+                        </th>
+                        <th scope="col">@T["CadIdeeTitre"]</th>
+                        <th scope="col" aria-sort="@Tri("score")">
+                            <button type="button" class="toolbar-btn pri-tri" aria-label="@T["PriTrierPar", T["PriColScore"]]" @onclick='() => Trier("score")'>@T["PriColScore"]</button>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var l in Triees())
+                    {
+                        <tr id="pri-idee-@l.Idee.Id">
+                            <td>@(l.Rang?.ToString(CultureInfo.CurrentCulture) ?? "—")</td>
+                            <th scope="row">@l.Idee.Code</th>
+                            <td>@l.Idee.Titre</td>
+                            <td class="pri-score">@(l.Score is { } s ? s.ToString("0.00", CultureInfo.CurrentCulture) : T["PriNonEvalue"].Value)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @if (PeutEcrire && _lignes.Count > 0)
+    {
+        <form class="cad-formulaire" @onsubmit="EnregistrerAsync" @onsubmit:preventDefault aria-label="@T["PriFormulaire"]">
+            <div class="form-group">
+                <label for="pri-idee">@T["PriIdee"]</label>
+                <select id="pri-idee" class="form-input" value="@_ideeId" @onchange="ChoisirIdee" aria-required="true">
+                    <option value="">@T["PriChoisir"]</option>
+                    @foreach (var l in Notables)
+                    {
+                        <option value="@l.Idee.Id">@l.Idee.Code : @l.Idee.Titre</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="pri-reach">@T["PriReach"]</label>
+                <input id="pri-reach" class="form-input" type="number" min="0" step="1" @bind="_reach" />
+            </div>
+            <div class="form-group">
+                <label for="pri-impact">@T["PriImpact"]</label>
+                <select id="pri-impact" class="form-input" @bind="_impact">
+                    <option value="">@T["PriNonRenseigne"]</option>
+                    <option value="3">@T["PriImpactMassif"]</option>
+                    <option value="2">@T["PriImpactFort"]</option>
+                    <option value="1">@T["PriImpactMoyen"]</option>
+                    <option value="0.5">@T["PriImpactFaible"]</option>
+                    <option value="0.25">@T["PriImpactMinime"]</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="pri-confiance">@T["PriConfiance"]</label>
+                <select id="pri-confiance" class="form-input" @bind="_confiance">
+                    <option value="">@T["PriNonRenseigne"]</option>
+                    <option value="1">@T["PriConfianceHaute"]</option>
+                    <option value="0.8">@T["PriConfianceMoyenne"]</option>
+                    <option value="0.5">@T["PriConfianceBasse"]</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="pri-valeur">@T["PriValeur"]</label>
+                <input id="pri-valeur" class="form-input" type="number" min="1" max="5" step="1" @bind="_valeur" />
+            </div>
+            <div class="form-group">
+                <label for="pri-effort">@T["PriEffort"]</label>
+                <input id="pri-effort" class="form-input" type="number" min="1" max="5" step="1" @bind="_effort" />
+            </div>
+            <button type="submit" id="pri-enregistrer" class="toolbar-btn primary" disabled="@(_occupe || _ideeId.Length == 0)">
+                <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> @T["PriEnregistrer"]
+            </button>
+        </form>
+    }
+
+    <div class="cad-formulaire">
+        <button type="button" id="pri-note" class="toolbar-btn" disabled="@_occupe" aria-describedby="pri-note-aide" @onclick="GenererNoteAsync">
+            <i class="fa-solid fa-file-lines" aria-hidden="true"></i> @T["PriNote"]
+        </button>
+        <small id="pri-note-aide">@T["PriNoteAide"]</small>
+        @if (_noteEnCours)
+        {
+            <span class="texte-secondaire" role="status">@T["PriNoteEnCours"]</span>
+        }
+        @if (_erreurNote is not null)
+        {
+            <span class="texte-secondaire" role="alert">@_erreurNote</span>
+        }
+    </div>
+</section>
+
+@code {
+    private IReadOnlyList<ClassementIdeeDto> _lignes = [];
+    private string _methode = MethodesClassement.Rice;
+    private string? _erreur;
+    private string? _erreurNote;
+    private bool _chargement = true;
+    private bool _occupe;
+    private bool _noteEnCours;
+    private string _tri = "rang";
+    private bool _decroissant;
+    private string _ideeId = "";
+    private int? _reach;
+    private string _impact = "";
+    private string _confiance = "";
+    private short? _valeur;
+    private short? _effort;
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    /// <summary>Droit d'écriture du suivi du projet (le serveur reste juge : observateur 403).</summary>
+    [Parameter] public bool PeutEcrire { get; set; }
+
+    /// <summary>Incrémenté par la page quand les idées changent : le classement est rechargé.</summary>
+    [Parameter] public int Version { get; set; }
+
+    private int _versionVue = -1;
+
+    protected override Task OnParametersSetAsync() => _versionVue == Version ? Task.CompletedTask : ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _versionVue = Version;
+        _chargement = true;
+        _erreur = null;
+        try
+        {
+            _lignes = await Service.ClasserIdeesAsync(ProjetId, _methode);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+        }
+        finally
+        {
+            _chargement = false;
+        }
+    }
+
+    private Task ChangerMethodeAsync(ChangeEventArgs e)
+    {
+        _methode = e.Value?.ToString() == MethodesClassement.ValeurEffort ? MethodesClassement.ValeurEffort : MethodesClassement.Rice;
+        return ChargerAsync();
+    }
+
+    private void Trier(string colonne)
+    {
+        _decroissant = _tri == colonne && !_decroissant;
+        _tri = colonne;
+    }
+
+    private IEnumerable<ClassementIdeeDto> Notables => _lignes.Where(x => x.Idee.Statut != StatutDeIdee.Convertie);
+
+    private string Tri(string colonne) => _tri != colonne ? "none" : _decroissant ? "descending" : "ascending";
+
+    // Les idées non évaluées restent en fin de liste quel que soit le sens du tri.
+    private IEnumerable<ClassementIdeeDto> Triees()
+    {
+        var evaluees = _lignes.Where(l => l.Score is not null);
+        var autres = _lignes.Where(l => l.Score is null).OrderBy(l => l.Idee.Numero);
+        IEnumerable<ClassementIdeeDto> triees = _tri switch
+        {
+            "code" => _decroissant ? _lignes.OrderByDescending(l => l.Idee.Numero) : _lignes.OrderBy(l => l.Idee.Numero),
+            "score" => _decroissant ? evaluees.OrderByDescending(l => l.Score).ThenBy(l => l.Idee.Numero).Concat(autres) : evaluees.OrderBy(l => l.Score).ThenBy(l => l.Idee.Numero).Concat(autres),
+            _ => _decroissant ? evaluees.OrderByDescending(l => l.Rang).Concat(autres) : evaluees.OrderBy(l => l.Rang).Concat(autres),
+        };
+        return triees;
+    }
+
+    private void ChoisirIdee(ChangeEventArgs e)
+    {
+        _ideeId = e.Value?.ToString() ?? "";
+        var idee = _lignes.FirstOrDefault(l => l.Idee.Id.ToString() == _ideeId)?.Idee;
+        _reach = idee?.Reach;
+        _impact = idee?.Impact?.ToString(CultureInfo.InvariantCulture) ?? "";
+        _confiance = idee?.Confiance?.ToString(CultureInfo.InvariantCulture) ?? "";
+        _valeur = idee?.Valeur;
+        _effort = idee?.Effort;
+    }
+
+    private async Task EnregistrerAsync()
+    {
+        if (!Guid.TryParse(_ideeId, out var id))
+        {
+            return;
+        }
+
+        _occupe = true;
+        try
+        {
+            var scoring = new SaisieScoringIdeeDto(_reach, Decimale(_impact), Decimale(_confiance), _valeur, _effort);
+            var idee = await Service.NoterIdeeAsync(ProjetId, id, scoring);
+            Notifications.Succes(T["PriEnregistre", idee.Code]);
+            await ChargerAsync();
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(ex);
+        }
+        finally
+        {
+            _occupe = false;
+        }
+    }
+
+    private static decimal? Decimale(string v) =>
+        decimal.TryParse(v, NumberStyles.Number, CultureInfo.InvariantCulture, out var d) ? d : null;
+
+    private async Task GenererNoteAsync()
+    {
+        _occupe = _noteEnCours = true;
+        _erreurNote = null;
+        try
+        {
+            var octets = await Service.TelechargerNoteAsync(ProjetId);
+            await Js.InvokeVoidAsync("gpTelecharger", "note-de-cadrage.md", "text/markdown", Convert.ToBase64String(octets));
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreurNote = e is ApiException a ? Erreurs.Message(a) : T["PriNoteErreur"].Value;
+        }
+        finally
+        {
+            _occupe = _noteEnCours = false;
+        }
+    }
+}

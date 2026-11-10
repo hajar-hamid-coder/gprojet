@@ -1338,4 +1338,81 @@
   <data name="TbAnnonceMinuteurTermine" xml:space="preserve"><value>Minuteur arrêté</value></data>
   <data name="TbAnnonceSessionOuverte" xml:space="preserve"><value>Session ouverte</value></data>
   <data name="TbAnnonceSessionClose" xml:space="preserve"><value>Session terminée : lecture seule</value></data>
+  <data name="ModeleDescLibre" xml:space="preserve"><value>Tableau sans structure : vous créez vos propres colonnes.</value></data>
+  <data name="ModeleDescSwot" xml:space="preserve"><value>Forces, faiblesses, opportunités et menaces du projet.</value></data>
+  <data name="ModeleDescCinqPourquoi" xml:space="preserve"><value>Remonter à la cause racine en demandant « pourquoi » cinq fois.</value></data>
+  <data name="ModeleDescPersona" xml:space="preserve"><value>Profil, objectifs, frustrations, besoins et scénario d'un utilisateur type.</value></data>
+  <data name="ModeleDescEmpathyMap" xml:space="preserve"><value>Carte d'empathie : tableau libre, vous nommez les colonnes (pense, ressent, dit, fait).</value></data>
+  <data name="ModeleDescLeanCanvas" xml:space="preserve"><value>Les neuf blocs du Lean Canvas, du problème à l'avantage concurrentiel.</value></data>
+  <data name="ModeleDescMoscow" xml:space="preserve"><value>Prioriser les besoins : Must, Should, Could, Won't.</value></data>
+  <data name="ModeleDescPartiesPrenantes" xml:space="preserve"><value>Cartographie pouvoir / intérêt en quatre quadrants.</value></data>
+  <data name="ModeleColonnes" xml:space="preserve"><value>Colonnes du modèle : {0}</value></data>
+  <data name="ModeleLibre" xml:space="preserve"><value>Colonnes libres</value></data>
+  <data name="ModeleColFORCES" xml:space="preserve"><value>Forces</value></data>
+  <data name="ModeleColFAIBLESSES" xml:space="preserve"><value>Faiblesses</value></data>
+  <data name="ModeleColOPPORTUNITES" xml:space="preserve"><value>Opportunités</value></data>
+  <data name="ModeleColMENACES" xml:space="preserve"><value>Menaces</value></data>
+  <data name="ModeleColPOURQUOI_1" xml:space="preserve"><value>Pourquoi 1</value></data>
+  <data name="ModeleColPOURQUOI_2" xml:space="preserve"><value>Pourquoi 2</value></data>
+  <data name="ModeleColPOURQUOI_3" xml:space="preserve"><value>Pourquoi 3</value></data>
+  <data name="ModeleColPOURQUOI_4" xml:space="preserve"><value>Pourquoi 4</value></data>
+  <data name="ModeleColPOURQUOI_5" xml:space="preserve"><value>Pourquoi 5</value></data>
+  <data name="ModeleColCAUSE_RACINE" xml:space="preserve"><value>Cause racine</value></data>
+  <data name="ModeleColPROFIL" xml:space="preserve"><value>Profil</value></data>
+  <data name="ModeleColOBJECTIFS" xml:space="preserve"><value>Objectifs</value></data>
+  <data name="ModeleColFRUSTRATIONS" xml:space="preserve"><value>Frustrations</value></data>
+  <data name="ModeleColBESOINS" xml:space="preserve"><value>Besoins</value></data>
+  <data name="ModeleColSCENARIO" xml:space="preserve"><value>Scénario</value></data>
+  <data name="ModeleColPROBLEME" xml:space="preserve"><value>Problème</value></data>
+  <data name="ModeleColSEGMENTS_CLIENTS" xml:space="preserve"><value>Segments de clientèle</value></data>
+  <data name="ModeleColPROPOSITION_VALEUR" xml:space="preserve"><value>Proposition de valeur unique</value></data>
+  <data name="ModeleColSOLUTION" xml:space="preserve"><value>Solution</value></data>
+  <data name="ModeleColCANAUX" xml:space="preserve"><value>Canaux</value></data>
+  <data name="ModeleColFLUX_REVENUS" xml:space="preserve"><value>Sources de revenus</value></data>
+  <data name="ModeleColSTRUCTURE_COUTS" xml:space="preserve"><value>Structure de coûts</value></data>
+  <data name="ModeleColINDICATEURS_CLES" xml:space="preserve"><value>Indicateurs clés</value></data>
+  <data name="ModeleColAVANTAGE_CONCURRENTIEL" xml:space="preserve"><value>Avantage concurrentiel</value></data>
+  <data name="ModeleColMUST" xml:space="preserve"><value>Must (indispensable)</value></data>
+  <data name="ModeleColSHOULD" xml:space="preserve"><value>Should (important)</value></data>
+  <data name="ModeleColCOULD" xml:space="preserve"><value>Could (souhaitable)</value></data>
+  <data name="ModeleColWONT" xml:space="preserve"><value>Won't (écarté)</value></data>
+  <data name="ModeleColGERER_DE_PRES" xml:space="preserve"><value>Pouvoir fort, intérêt fort : gérer de près</value></data>
+  <data name="ModeleColSATISFAIRE" xml:space="preserve"><value>Pouvoir fort, intérêt faible : satisfaire</value></data>
+  <data name="ModeleColINFORMER" xml:space="preserve"><value>Pouvoir faible, intérêt fort : informer</value></data>
+  <data name="ModeleColSURVEILLER" xml:space="preserve"><value>Pouvoir faible, intérêt faible : surveiller</value></data>
+  <data name="PriTitre" xml:space="preserve"><value>Priorisation des idées</value></data>
+  <data name="PriMethode" xml:space="preserve"><value>Méthode de classement</value></data>
+  <data name="PriMethodeRice" xml:space="preserve"><value>RICE (portée × impact × confiance ÷ effort)</value></data>
+  <data name="PriMethodeValeurEffort" xml:space="preserve"><value>Valeur ÷ effort</value></data>
+  <data name="PriCaption" xml:space="preserve"><value>Classement des idées</value></data>
+  <data name="PriColRang" xml:space="preserve"><value>Rang</value></data>
+  <data name="PriColScore" xml:space="preserve"><value>Score</value></data>
+  <data name="PriNonEvalue" xml:space="preserve"><value>Non évalué</value></data>
+  <data name="PriTrierPar" xml:space="preserve"><value>Trier par {0}</value></data>
+  <data name="PriVide" xml:space="preserve"><value>Aucune idée à classer</value></data>
+  <data name="PriVideDesc" xml:space="preserve"><value>Ajoutez des idées, puis saisissez leurs critères.</value></data>
+  <data name="PriErreur" xml:space="preserve"><value>Impossible de charger le classement</value></data>
+  <data name="PriFormulaire" xml:space="preserve"><value>Critères d'une idée</value></data>
+  <data name="PriIdee" xml:space="preserve"><value>Idée</value></data>
+  <data name="PriChoisir" xml:space="preserve"><value>Choisir une idée</value></data>
+  <data name="PriReach" xml:space="preserve"><value>Portée (personnes touchées)</value></data>
+  <data name="PriImpact" xml:space="preserve"><value>Impact</value></data>
+  <data name="PriConfiance" xml:space="preserve"><value>Confiance</value></data>
+  <data name="PriValeur" xml:space="preserve"><value>Valeur (1 à 5)</value></data>
+  <data name="PriEffort" xml:space="preserve"><value>Effort (1 à 5)</value></data>
+  <data name="PriNonRenseigne" xml:space="preserve"><value>Non renseigné</value></data>
+  <data name="PriImpactMassif" xml:space="preserve"><value>3 : massif</value></data>
+  <data name="PriImpactFort" xml:space="preserve"><value>2 : fort</value></data>
+  <data name="PriImpactMoyen" xml:space="preserve"><value>1 : moyen</value></data>
+  <data name="PriImpactFaible" xml:space="preserve"><value>0,5 : faible</value></data>
+  <data name="PriImpactMinime" xml:space="preserve"><value>0,25 : minime</value></data>
+  <data name="PriConfianceHaute" xml:space="preserve"><value>100 % : élevée</value></data>
+  <data name="PriConfianceMoyenne" xml:space="preserve"><value>80 % : moyenne</value></data>
+  <data name="PriConfianceBasse" xml:space="preserve"><value>50 % : faible</value></data>
+  <data name="PriEnregistrer" xml:space="preserve"><value>Enregistrer les critères</value></data>
+  <data name="PriEnregistre" xml:space="preserve"><value>Critères enregistrés pour {0}</value></data>
+  <data name="PriNote" xml:space="preserve"><value>Générer la note de cadrage</value></data>
+  <data name="PriNoteEnCours" xml:space="preserve"><value>Génération de la note en cours…</value></data>
+  <data name="PriNoteErreur" xml:space="preserve"><value>Impossible de générer la note de cadrage</value></data>
+  <data name="PriNoteAide" xml:space="preserve"><value>Fichier Markdown : contexte, parties prenantes, périmètre, idées priorisées, exigences clés, risques et prochaines étapes.</value></data>
 </root>

@@ -36,6 +36,21 @@ public sealed class IdeeService(IIdeeRepository idees, ISuiviProjetService suivi
         existante.Effort = saisie.Effort;
     }
 
+    public async Task NoterAsync(Projet projet, Idee idee, Idee scoring, Guid acteurId, DateOnly jour, CancellationToken ct = default)
+    {
+        await suivi.ExigerEcritureAsync(projet, acteurId, jour, ct);
+        if (idee.Statut == StatutIdee.Convertie)
+        {
+            throw new ConflitException("Une idée convertie en exigence n'est plus modifiable.");
+        }
+
+        idee.Reach = scoring.Reach;
+        idee.Impact = scoring.Impact;
+        idee.Confiance = scoring.Confiance;
+        idee.Valeur = scoring.Valeur;
+        idee.Effort = scoring.Effort;
+    }
+
     public async Task SupprimerAsync(Projet projet, Idee idee, Guid acteurId, DateOnly jour, CancellationToken ct = default)
     {
         await suivi.ExigerEcritureAsync(projet, acteurId, jour, ct);

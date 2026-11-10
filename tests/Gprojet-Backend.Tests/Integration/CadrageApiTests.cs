@@ -336,6 +336,55 @@ public sealed class CadrageApiTests(PgTestFixture pg) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Modeles_d_atelier_classement_RICE_et_note_de_cadrage_telechargeable()
+    {
+        await using var f = Fabrique();
+        var p = await ProjetAsync(f);
+        var chef = Client(f, "chefS");
+
+        // Session SWOT anonyme : le groupe est validé contre les colonnes du modèle (422).
+        var r = await chef.PostAsJsonAsync(Url(p, "sessions"), new SaisieSessionAtelierDto("SWOT", TypeDAtelier.Swot, EstAnonyme: true));
+        var swot = (await r.Content.ReadFromJsonAsync<SessionAtelierDto>())!;
+        (await chef.PostAsync(Url(p, $"sessions/{swot.Id}/ouverture"), null)).StatusCode.Should().Be(HttpStatusCode.OK);
+        (await Client(f, "a1").PostAsJsonAsync(Url(p, $"sessions/{swot.Id}/post-its"), new SaisiePostItDto("Colonne inconnue", "AUTRE", 0, 0))).StatusCode.Should().Be((HttpStatusCode)422);
+        (await Client(f, "a1").PostAsJsonAsync(Url(p, $"sessions/{swot.Id}/post-its"), new SaisiePostItDto("Dépendance **fournisseur** [x](http://evil)\n# titre", "MENACES", 0, 0))).StatusCode.Should().Be(HttpStatusCode.Created);
+
+        // Scoring : RICE (1000 x 2 x 0,8) / 4 = 400 ; valeur / effort ; erreurs 400 ; observateur 403.
+        var a1 = Client(f, "a1");
+        var i1 = (await (await a1.PostAsJsonAsync(Url(p, "idees"), new SaisieIdeeDto("Portail", Statut: StatutDeIdee.Retenue))).Content.ReadFromJsonAsync<IdeeDto>())!;
+        var i2 = (await (await a1.PostAsJsonAsync(Url(p, "idees"), new SaisieIdeeDto("Messagerie", Statut: StatutDeIdee.Retenue))).Content.ReadFromJsonAsync<IdeeDto>())!;
+        await a1.PostAsJsonAsync(Url(p, "idees"), new SaisieIdeeDto("Sans note"));
+        (await a1.PutAsJsonAsync(Url(p, $"idees/{i1.Id}/scoring"), new SaisieScoringIdeeDto(1000, 2m, 0.8m, 5, 4))).StatusCode.Should().Be(HttpStatusCode.OK);
+        (await a1.PutAsJsonAsync(Url(p, $"idees/{i2.Id}/scoring"), new SaisieScoringIdeeDto(100, 1m, 1m, 5, 2))).StatusCode.Should().Be(HttpStatusCode.OK);
+        foreach (var mauvais in new[] { new SaisieScoringIdeeDto(-1, 1m, 1m, 1, 1), new SaisieScoringIdeeDto(1, 5m, 1m, 1, 1), new SaisieScoringIdeeDto(1, 1m, 2m, 1, 1), new SaisieScoringIdeeDto(1, 1m, 1m, 1, 0) })
+        {
+            (await a1.PutAsJsonAsync(Url(p, $"idees/{i1.Id}/scoring"), mauvais)).StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        }
+
+        (await Client(f, "a2").PutAsJsonAsync(Url(p, $"idees/{i1.Id}/scoring"), new SaisieScoringIdeeDto(1, 1m, 1m, 1, 1))).StatusCode.Should().Be(HttpStatusCode.Forbidden);
+
+        var rice = (await a1.GetFromJsonAsync<List<ClassementIdeeDto>>(Url(p, "idees/classement?methode=rice")))!;
+        rice.Select(c => (c.Idee.Code, c.Rang, c.Score)).Should().Equal(("IDE-001", (int?)1, (decimal?)400m), ("IDE-002", 2, 50m), ("IDE-003", null, null));
+        var ve = (await a1.GetFromJsonAsync<List<ClassementIdeeDto>>(Url(p, "idees/classement?methode=valeur_effort")))!;
+        ve.Select(c => (c.Idee.Code, c.Score)).Should().Equal(("IDE-002", (decimal?)2.5m), ("IDE-001", 1.25m), ("IDE-003", null));
+        (await a1.GetAsync(Url(p, "idees/classement?methode=inconnue"))).StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        (await Client(f, "b1").GetAsync(Url(p, "idees/classement"))).StatusCode.Should().Be(HttpStatusCode.NotFound, "projet hors périmètre");
+
+        // Note de cadrage : fichier Markdown téléchargeable, sections dans l'ordre, contenu hostile échappé, aucun auteur.
+        var note = await a1.GetAsync(Url(p, "note"));
+        note.StatusCode.Should().Be(HttpStatusCode.OK);
+        note.Content.Headers.ContentType!.MediaType.Should().Be("text/markdown");
+        note.Content.Headers.ContentDisposition!.FileName.Should().Match("note-de-cadrage-*.md");
+        var md = await note.Content.ReadAsStringAsync();
+        var positions = Orchestration.Cadrage.NoteCadrage.Sections.Select(t => md.IndexOf(t, StringComparison.Ordinal)).ToList();
+        positions.Should().OnlyContain(x => x >= 0).And.BeInAscendingOrder();
+        md.Should().Contain("1. IDE").And.Contain("score RICE : 400.00").And.Contain("Menaces : Dépendance");
+        md.Should().NotContain("[x](").And.NotContain("\n# titre").And.NotContain("Nom" + "a1");
+        (await Client(f, "b1").GetAsync(Url(p, "note"))).StatusCode.Should().Be(HttpStatusCode.NotFound);
+        (await Client(f, "chefS2").GetAsync(Url(p, "note"))).StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Fact]
     public async Task Le_minuteur_est_calcule_par_le_serveur_et_reserve_a_l_animateur()
     {
         await using var f = Fabrique();

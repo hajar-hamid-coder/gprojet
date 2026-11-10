@@ -720,7 +720,10 @@
 [DTO-PROPRIETE] WorkflowDto : TypeElement:TypeDElement absent du généré
 [DTO-PROPRIETE] WorkflowDto : TypeElement:WorkflowTypeElement absent du réel
 [EF-CHECK] cadrage.idee : ck_idee_statut absent du réel
+[EF-CHECK] cadrage.idee : idee_confiance_check absent du généré
 [EF-CHECK] cadrage.idee : idee_effort_check absent du généré
+[EF-CHECK] cadrage.idee : idee_impact_check absent du généré
+[EF-CHECK] cadrage.idee : idee_reach_check absent du généré
 [EF-CHECK] cadrage.idee : idee_statut_check absent du généré
 [EF-CHECK] cadrage.idee : idee_valeur_check absent du généré
 [EF-CHECK] cadrage.session_atelier : ck_session_atelier_dates absent du généré

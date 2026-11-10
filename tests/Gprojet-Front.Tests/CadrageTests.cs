@@ -73,6 +73,7 @@ public sealed class CadrageTests : BunitContext
     private List<PostItDto> _postIts = [];
     private List<SessionAtelierDto> _sessions = [];
     private List<IdeeDto> _idees = [];
+    private List<ClassementIdeeDto> _classement = [];
 
     public CadrageTests()
     {
@@ -82,6 +83,7 @@ public sealed class CadrageTests : BunitContext
         JSInterop.Mode = JSRuntimeMode.Strict;
         JSInterop.SetupVoid("gpDialogue.ouvrir", _ => true);
         JSInterop.SetupVoid("gpDialogue.fermer", _ => true);
+        JSInterop.SetupVoid("gpTelecharger", _ => true);
         _session = Session();
         Services.AddSingleton<TimeProvider>(_temps);
         Services.AddSingleton<ChargementService>();
@@ -99,8 +101,8 @@ public sealed class CadrageTests : BunitContext
     private static HttpResponseMessage Json<T>(T v, HttpStatusCode s = HttpStatusCode.OK) => new(s) { Content = JsonContent.Create(v, options: Web) };
 
     private static SessionAtelierDto Session(StatutDeSession statut = StatutDeSession.EnCours, bool anonyme = false, bool ecrire = true, bool animer = true,
-        short? duree = null, DateTimeOffset? finMinuteur = null) =>
-        new(SessionId, ProjetId, "Atelier cadrage", TypeDAtelier.Swot, statut, Guid.NewGuid(), anonyme, T0, null, duree, finMinuteur, T0, ecrire, animer);
+        short? duree = null, DateTimeOffset? finMinuteur = null, TypeDAtelier type = TypeDAtelier.Libre) =>
+        new(SessionId, ProjetId, "Atelier cadrage", type, statut, Guid.NewGuid(), anonyme, T0, null, duree, finMinuteur, T0, ecrire, animer);
 
     private static PostItDto PostIt(string libelle, string? groupe = null, decimal y = 10, string? auteur = null, bool mien = false, int votes = 0, bool aVote = false, string? exg = null) =>
         new(Guid.NewGuid(), SessionId, libelle, groupe, 0, y, auteur, mien, votes, aVote, exg);
@@ -123,6 +125,21 @@ public sealed class CadrageTests : BunitContext
         if (chemin.EndsWith("/cadrage/sessions", StringComparison.Ordinal) && r.Method == HttpMethod.Get)
         {
             return Json(_sessions);
+        }
+
+        if (chemin.EndsWith("/idees/classement", StringComparison.Ordinal))
+        {
+            return Json(_classement);
+        }
+
+        if (chemin.EndsWith("/scoring", StringComparison.Ordinal))
+        {
+            return Json(new IdeeDto(Guid.NewGuid(), ProjetId, 1, "Portail", null, null, null, null, null, StatutDeIdee.Proposee, null, 4, null, 1000, 2m, 0.8m));
+        }
+
+        if (chemin.EndsWith("/cadrage/note", StringComparison.Ordinal))
+        {
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent("# Note"u8.ToArray()) };
         }
 
         if (chemin.EndsWith("/cadrage/idees", StringComparison.Ordinal) && r.Method == HttpMethod.Get)
@@ -186,7 +203,7 @@ public sealed class CadrageTests : BunitContext
     public void Brainstorming_vide_erreur_et_chargement()
     {
         var cut = RendreBrainstorming();
-        cut.WaitForAssertion(() => cut.FindAll(".empty-state[role=status] .title").Select(t => t.TextContent).Should().Equal("Aucune session d'atelier", "Aucune idée pour le moment"));
+        cut.WaitForAssertion(() => cut.FindAll(".empty-state[role=status] .title").Select(t => t.TextContent).Should().Equal("Aucune session d'atelier", "Aucune idée pour le moment", "Aucune idée à classer"));
 
         _enErreur = true;
         var erreur = RendreBrainstorming();
@@ -197,7 +214,7 @@ public sealed class CadrageTests : BunitContext
     [Fact]
     public void Brainstorming_liste_sessions_et_idees_avec_mode_et_conversion()
     {
-        _sessions = [Session(anonyme: true)];
+        _sessions = [Session(anonyme: true, type: TypeDAtelier.Swot)];
         _idees =
         [
             new IdeeDto(Guid.NewGuid(), ProjetId, 1, "Portail <i>citoyen</i>", null, "Trop de files", null, null, null, StatutDeIdee.Proposee, null, null, "Aya Alami"),
@@ -227,7 +244,7 @@ public sealed class CadrageTests : BunitContext
         cut.WaitForAssertion(() => cut.FindAll("tbody tr").Count.Should().Be(2));
 
         cut.FindAll("form").Should().BeEmpty();
-        cut.FindAll("button").Should().BeEmpty();
+        cut.FindAll("button.cad-convertir, button[type=submit]").Should().BeEmpty("seule la lecture (tri, note de cadrage) reste");
     }
 
     [Fact]
@@ -243,6 +260,101 @@ public sealed class CadrageTests : BunitContext
 
         cut.WaitForAssertion(() => _requetes.Should().Contain(r => r.Methode == HttpMethod.Post && r.Url.EndsWith("/cadrage/sessions", StringComparison.Ordinal)));
         _requetes.Last(r => r.Methode == HttpMethod.Post).Corps.Should().Contain("Atelier SWOT").And.Contain("\"estAnonyme\":true");
+    }
+
+    private static IdeeDto Idee(int n, string titre, StatutDeIdee statut = StatutDeIdee.Retenue) =>
+        new(Guid.NewGuid(), ProjetId, n, titre, null, null, null, null, null, statut, null, null, null);
+
+    [Fact]
+    public void Brainstorming_choix_du_modele_affiche_description_et_colonnes_dans_la_langue()
+    {
+        var cut = RendreBrainstorming();
+        cut.WaitForAssertion(() => cut.Find("#cad-modele").TextContent.Should().Contain("Colonnes libres"));
+
+        cut.Find("#cad-session-type").Change(TypeDAtelier.Swot.ToString());
+        cut.Find("#cad-modele").TextContent.Should().Contain("Forces, faiblesses, opportunités et menaces").And.Contain("Forces, Faiblesses, Opportunités, Menaces");
+        cut.Find("#cad-session-titre-champ").Input("Atelier");
+        cut.Find("form[aria-label='Nouvelle session']").Submit();
+        cut.WaitForAssertion(() => _requetes.Last(r => r.Methode == HttpMethod.Post).Corps.Should().Contain("\"typeAtelier\":\"Swot\""));
+
+        cut.Find("#cad-session-type").Change(TypeDAtelier.PartiesPrenantes.ToString());
+        cut.Find("#cad-modele").TextContent.Should().Contain("Pouvoir fort, intérêt fort : gérer de près");
+    }
+
+    [Fact]
+    public void Priorisation_classement_avec_valeurs_exactes_libelles_et_tri()
+    {
+        _classement =
+        [
+            new ClassementIdeeDto(1, 400m, Idee(1, "Portail")),
+            new ClassementIdeeDto(2, 8.33m, Idee(3, "Messagerie")),
+            new ClassementIdeeDto(null, null, Idee(2, "Sans note")),
+        ];
+        var cut = RendreBrainstorming();
+        cut.WaitForAssertion(() => cut.Find("#pri-classement"));
+
+        string[] Lignes() => [.. cut.FindAll("#pri-classement tbody tr").Select(tr => tr.TextContent)];
+        Lignes().Should().HaveCount(3);
+        Lignes()[0].Should().Contain("IDE-001").And.Contain("400,00");
+        Lignes()[1].Should().Contain("8,33");
+        Lignes()[2].Should().Contain("Non évalué", "le libellé, pas la couleur seule, porte l'information");
+
+        cut.FindAll("button.pri-tri")[2].Click(); // score : premier clic croissant (non évalués toujours en fin)
+        cut.Find("th[aria-sort=ascending]").TextContent.Should().Contain("Score");
+        cut.FindAll("#pri-classement tbody tr")[0].TextContent.Should().Contain("8,33");
+        cut.FindAll("#pri-classement tbody tr")[2].TextContent.Should().Contain("Non évalué");
+
+        cut.Find("#pri-methode").Change(MethodesClassement.ValeurEffort);
+        cut.WaitForAssertion(() => _requetes.Should().Contain(r => r.Url.EndsWith("/idees/classement?methode=valeur_effort", StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public void Priorisation_vide_et_erreur()
+    {
+        var vide = RendreBrainstorming();
+        vide.WaitForAssertion(() => vide.Find(".empty-state .title:contains('Aucune idée à classer')"));
+
+        _enErreur = true;
+        var erreur = RendreBrainstorming();
+        erreur.WaitForAssertion(() => erreur.Markup.Should().Contain("Impossible de charger le brainstorming"));
+    }
+
+    [Fact]
+    public void Priorisation_saisie_des_criteres_appelle_l_api_et_la_note_est_telechargee()
+    {
+        var idee = Idee(1, "Portail");
+        _classement = [new ClassementIdeeDto(null, null, idee)];
+        var cut = RendreBrainstorming();
+        cut.WaitForAssertion(() => cut.Find("#pri-idee"));
+
+        cut.Find("#pri-enregistrer").HasAttribute("disabled").Should().BeTrue("aucune idée choisie");
+        cut.Find("#pri-idee").Change(idee.Id.ToString());
+        cut.Find("#pri-reach").Change("1000");
+        cut.Find("#pri-impact").Change("2");
+        cut.Find("#pri-confiance").Change("0.8");
+        cut.Find("#pri-valeur").Change("5");
+        cut.Find("#pri-effort").Change("4");
+        cut.Find("form[aria-label=\"Critères d'une idée\"]").Submit();
+        cut.WaitForAssertion(() => _requetes.Should().Contain(r => r.Methode == HttpMethod.Put && r.Url.EndsWith("/scoring", StringComparison.Ordinal)));
+        _requetes.Last(r => r.Methode == HttpMethod.Put).Corps.Should().Contain("\"reach\":1000").And.Contain("\"impact\":2").And.Contain("\"confiance\":0.8").And.Contain("\"effort\":4");
+
+        cut.Find("#pri-note").Click();
+        cut.WaitForAssertion(() => JSInterop.Invocations.Should().ContainSingle(i => i.Identifier == "gpTelecharger"));
+        JSInterop.Invocations["gpTelecharger"].Single().Arguments[1].Should().Be("text/markdown");
+    }
+
+    [Fact]
+    public void Tableau_a_modele_affiche_les_colonnes_du_modele_dans_la_langue_sans_ajout_de_colonne_libre()
+    {
+        _session = Session(type: TypeDAtelier.Swot);
+        _postIts = [PostIt("Notre équipe", "FORCES")];
+        var cut = RendreTableau();
+        cut.WaitForAssertion(() => cut.FindAll(".tb-colonne").Count.Should().Be(5));
+
+        cut.FindAll(".tb-colonne h3").Select(h => h.TextContent).Should().Match(t => t.Any(x => x.Contains("Forces")) && t.Any(x => x.Contains("Menaces")));
+        cut.FindAll(".tb-colonne").Select(c => c.GetAttribute("data-colonne")).Should().Equal("", "FORCES", "FAIBLESSES", "OPPORTUNITES", "MENACES");
+        cut.FindAll("#tb-ajouter-colonne").Should().BeEmpty("le modèle fixe les colonnes");
+        cut.Find("[data-colonne=FORCES]").TextContent.Should().Contain("Notre équipe");
     }
 
     // ---- Tableau blanc ----

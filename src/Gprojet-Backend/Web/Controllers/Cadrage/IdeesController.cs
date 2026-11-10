@@ -17,6 +17,15 @@ public sealed class IdeesController(IdeeOrchestrator orchestrateur) : Controller
     public async Task<ActionResult<IReadOnlyList<IdeeDto>>> Lister(Guid projetId, CancellationToken ct) =>
         Ok(await orchestrateur.ListerAsync(projetId, ct));
 
+    /// <summary>Classement par score. <c>methode</c> : <c>rice</c> (défaut) ou <c>valeur_effort</c> (autre valeur : 400).</summary>
+    [HttpGet("classement")]
+    public async Task<ActionResult<IReadOnlyList<ClassementIdeeDto>>> Classer(Guid projetId, [FromQuery] string? methode, CancellationToken ct) =>
+        Ok(await orchestrateur.ClasserAsync(projetId, methode, ct));
+
+    [HttpPut("{ideeId:guid}/scoring")]
+    public async Task<ActionResult<IdeeDto>> Noter(Guid projetId, Guid ideeId, SaisieScoringIdeeDto dto, CancellationToken ct) =>
+        Ok(await orchestrateur.NoterAsync(projetId, ideeId, dto, ct));
+
     [HttpPost]
     public async Task<ActionResult<IdeeDto>> Creer(Guid projetId, SaisieIdeeDto dto, CancellationToken ct)
     {

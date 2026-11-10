@@ -8,6 +8,8 @@ public interface IExigenceRepository
     /// <summary>Verrou transactionnel des conversions et de la numérotation du projet (même clé que <see cref="ProchainNumeroAsync"/>) : à prendre AVANT tout contrôle d'existence.</summary>
     Task VerrouillerAsync(Guid projetId, CancellationToken ct = default);
 
+    Task<IReadOnlyList<Exigence>> ListerAsync(Guid projetId, CancellationToken ct = default);
+
     Task<bool> ExisteParPostItAsync(Guid postItId, CancellationToken ct = default);
 
     Task<bool> ExisteParIdeeAsync(Guid ideeId, CancellationToken ct = default);

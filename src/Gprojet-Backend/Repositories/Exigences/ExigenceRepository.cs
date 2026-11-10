@@ -5,6 +5,9 @@ namespace Gprojet.Backend.Repositories.Exigences;
 
 internal sealed class ExigenceRepository(GpDbContext db) : RepositoryBase<Exigence>(db), IExigenceRepository
 {
+    public async Task<IReadOnlyList<Exigence>> ListerAsync(Guid projetId, CancellationToken ct = default) =>
+        await Db.Set<Exigence>().AsNoTracking().Where(e => e.ProjetId == projetId).OrderBy(e => e.Numero).ToListAsync(ct);
+
     public Task<bool> ExisteParPostItAsync(Guid postItId, CancellationToken ct = default) =>
         Db.Set<Exigence>().AnyAsync(e => e.PostItId == postItId, ct);
 

@@ -132,6 +132,24 @@ public sealed class CadrageService(CadrageApiClient api, IFluxCadrage flux, Char
         return await api.CreerIdeeAsync(projetId, new SaisieIdeeDto(titre.Trim(), Problematique: string.IsNullOrWhiteSpace(problematique) ? null : problematique.Trim()), ct) ?? throw new ApiException(404);
     }
 
+    public async Task<IdeeDto> NoterIdeeAsync(Guid projetId, Guid ideeId, SaisieScoringIdeeDto scoring, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.NoterIdeeAsync(projetId, ideeId, scoring, ct) ?? throw new ApiException(404);
+    }
+
+    public async Task<IReadOnlyList<ClassementIdeeDto>> ClasserIdeesAsync(Guid projetId, string methode, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.ClasserIdeesAsync(projetId, methode, ct);
+    }
+
+    public async Task<byte[]> TelechargerNoteAsync(Guid projetId, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.TelechargerNoteAsync(projetId, ct);
+    }
+
     public async Task<ExigenceDto> ConvertirIdeeAsync(Guid projetId, Guid ideeId, CancellationToken ct = default)
     {
         using var _ = chargement.Demarrer();

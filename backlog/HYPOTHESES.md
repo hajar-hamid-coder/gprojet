@@ -1817,3 +1817,31 @@
 **Hypothèse retenue par défaut** : Minuteur calculé par l'horloge serveur, expiration déduite côté client sans job serveur, écriture permise après expiration ; pas d'Orchestration/Exigences ni CRUD d'exigences (conversion portée par AtelierOrchestrator et IdeeOrchestrator)
 **Impact si l'hypothèse est fausse** : Job d'expiration ou refus d'écriture à ajouter ; CRUD exigences en T04
 **Réponse utilisateur** : _en attente_
+
+### H-260 · P14-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 13:49
+**Question** : Où stocker le scoring RICE et selon quelles formules ?
+**Hypothèse retenue par défaut** : 3 colonnes ajoutées à cadrage.idee (reach, impact, confiance) ; effort 1..5 partagé entre RICE et valeur/effort ; RICE = R×I×C÷E, impact dans {0,25 ; 0,5 ; 1 ; 2 ; 3}, confiance de 0 à 1 (UI 100/80/50 %), arrondi à 2 décimales AwayFromZero
+**Impact si l'hypothèse est fausse** : Échelle d'effort à changer par migration si on veut des personnes-mois
+**Réponse utilisateur** : _en attente_
+
+### H-261 · P14-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 13:49
+**Question** : Comment classer les idées incomplètes et la priorité MoSCoW ?
+**Hypothèse retenue par défaut** : Idée aux critères incomplets : « Non évalué », sans rang, après les classées ; MoSCoW reste sur l'exigence (priorite), pas de colonne sur l'idée
+**Impact si l'hypothèse est fausse** : Colonne MoSCoW sur idee à ajouter si voulu
+**Réponse utilisateur** : _en attente_
+
+### H-262 · P14-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 13:49
+**Question** : Que fait-on de l'empathy map et des post-its sans groupe ?
+**Hypothèse retenue par défaut** : Type présent au schéma mais hors des 6 modèles : traité comme libre ; post-it sans groupe accepté, seul un groupe hors modèle est refusé (422) ; un post-it existant hors modèle ne peut plus être modifié sans rattachement
+**Impact si l'hypothèse est fausse** : Groupe obligatoire ou entrée de catalogue à ajouter
+**Réponse utilisateur** : _en attente_
+
+### H-263 · P14-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-10 13:50
+**Question** : Quel contenu pour la note de cadrage ?
+**Hypothèse retenue par défaut** : 7 sections fixes, Markdown généré en code simple (pas Scriban) ; idées retenues ou converties classées RICE, exigences Must, risques tirés du SWOT, prochaines étapes en compteurs ; contenu échappé, jamais d'auteur cité
+**Impact si l'hypothèse est fausse** : Règles de NoteCadrage à ajuster
+**Réponse utilisateur** : _en attente_

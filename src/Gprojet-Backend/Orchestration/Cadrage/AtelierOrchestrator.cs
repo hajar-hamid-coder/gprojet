@@ -124,21 +124,33 @@ public sealed class AtelierOrchestrator(
         await validateurPostIt.ValidateAndThrowAsync(dto, ct);
         var postIt = new PostIt { Libelle = dto.Libelle, Groupe = Nettoye(dto.Groupe), PositionX = dto.PositionX, PositionY = dto.PositionY };
         return await EcrirePostItAsync(projetId, sessionId, TypesEvenementCadrage.PostItAjoute,
-            (c, k) => service.AjouterPostItAsync(c.Projet, c.Session, postIt, c.Perimetre.AgentId, c.Jour, k), () => postIt.Id, ct);
+            (c, k) =>
+            {
+                ExigerGroupeDuModele(c.Session, postIt.Groupe);
+                return service.AjouterPostItAsync(c.Projet, c.Session, postIt, c.Perimetre.AgentId, c.Jour, k);
+            }, () => postIt.Id, ct);
     }
 
     public async Task<PostItDto> ModifierPostItAsync(Guid projetId, Guid sessionId, Guid postItId, SaisiePostItDto dto, CancellationToken ct = default)
     {
         await validateurPostIt.ValidateAndThrowAsync(dto, ct);
         return await EcrirePostItAsync(projetId, sessionId, TypesEvenementCadrage.PostItModifie,
-            async (c, k) => await service.ModifierPostItAsync(c.Projet, c.Session, await PostItAsync(sessionId, postItId, k), dto.Libelle, dto.Groupe, c.Perimetre, c.Jour, k), () => postItId, ct);
+            async (c, k) =>
+            {
+                ExigerGroupeDuModele(c.Session, dto.Groupe);
+                await service.ModifierPostItAsync(c.Projet, c.Session, await PostItAsync(sessionId, postItId, k), dto.Libelle, dto.Groupe, c.Perimetre, c.Jour, k);
+            }, () => postItId, ct);
     }
 
     public async Task<PostItDto> DeplacerPostItAsync(Guid projetId, Guid sessionId, Guid postItId, DeplacerPostItDto dto, CancellationToken ct = default)
     {
         await validateurDeplacement.ValidateAndThrowAsync(dto, ct);
         return await EcrirePostItAsync(projetId, sessionId, TypesEvenementCadrage.PostItDeplace,
-            async (c, k) => await service.DeplacerPostItAsync(c.Projet, c.Session, await PostItAsync(sessionId, postItId, k), dto.PositionX, dto.PositionY, dto.Groupe, c.Perimetre.AgentId, c.Jour, k), () => postItId, ct);
+            async (c, k) =>
+            {
+                ExigerGroupeDuModele(c.Session, dto.Groupe);
+                await service.DeplacerPostItAsync(c.Projet, c.Session, await PostItAsync(sessionId, postItId, k), dto.PositionX, dto.PositionY, dto.Groupe, c.Perimetre.AgentId, c.Jour, k);
+            }, () => postItId, ct);
     }
 
     public async Task SupprimerPostItAsync(Guid projetId, Guid sessionId, Guid postItId, CancellationToken ct = default)
@@ -194,6 +206,17 @@ public sealed class AtelierOrchestrator(
     }
 
     // ---------- Aides ----------
+
+    /// <summary>Session à modèle (SWOT, 5 pourquoi…) : le groupe est l'une des colonnes du modèle, ou aucun (422). Session libre : groupes libres.</summary>
+    private static void ExigerGroupeDuModele(SessionAtelier session, string? groupe)
+    {
+        if (!string.IsNullOrWhiteSpace(groupe)
+            && CatalogueModelesAtelier.Pour(Enum.Parse<TypeDAtelier>(session.TypeAtelier.ToString())) is { } modele
+            && !modele.Colonnes.Any(c => c.Code == groupe.Trim()))
+        {
+            throw new RegleMetierException("Ce groupe n'est pas une colonne du modèle d'atelier de la session.");
+        }
+    }
 
     /// <summary>Mutation, enregistrement, puis rendu (lecture dans la même transaction) : la diffusion se fait après la transaction, par l'appelant.</summary>
     private async Task<(TResultat Reponse, EvenementCadrageDto Evenement)> EcrireAsync<TResultat>(

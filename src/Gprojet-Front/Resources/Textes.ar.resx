@@ -1338,4 +1338,81 @@
   <data name="TbAnnonceMinuteurTermine" xml:space="preserve"><value>تم إيقاف المؤقت</value></data>
   <data name="TbAnnonceSessionOuverte" xml:space="preserve"><value>تم فتح الجلسة</value></data>
   <data name="TbAnnonceSessionClose" xml:space="preserve"><value>انتهت الجلسة: للقراءة فقط</value></data>
+  <data name="ModeleDescLibre" xml:space="preserve"><value>لوحة بلا بنية: تنشئ أعمدتك الخاصة.</value></data>
+  <data name="ModeleDescSwot" xml:space="preserve"><value>نقاط القوة والضعف والفرص والتهديدات للمشروع.</value></data>
+  <data name="ModeleDescCinqPourquoi" xml:space="preserve"><value>الوصول إلى السبب الجذري بسؤال «لماذا» خمس مرات.</value></data>
+  <data name="ModeleDescPersona" xml:space="preserve"><value>الملف والأهداف والإحباطات والاحتياجات وسيناريو مستخدم نموذجي.</value></data>
+  <data name="ModeleDescEmpathyMap" xml:space="preserve"><value>خريطة التعاطف: لوحة حرة، تسمي الأعمدة (يفكر، يشعر، يقول، يفعل).</value></data>
+  <data name="ModeleDescLeanCanvas" xml:space="preserve"><value>كتل Lean Canvas التسع، من المشكلة إلى الميزة التنافسية.</value></data>
+  <data name="ModeleDescMoscow" xml:space="preserve"><value>ترتيب الاحتياجات: Must وShould وCould وWon't.</value></data>
+  <data name="ModeleDescPartiesPrenantes" xml:space="preserve"><value>خريطة السلطة / الاهتمام في أربعة أرباع.</value></data>
+  <data name="ModeleColonnes" xml:space="preserve"><value>أعمدة النموذج: {0}</value></data>
+  <data name="ModeleLibre" xml:space="preserve"><value>أعمدة حرة</value></data>
+  <data name="ModeleColFORCES" xml:space="preserve"><value>نقاط القوة</value></data>
+  <data name="ModeleColFAIBLESSES" xml:space="preserve"><value>نقاط الضعف</value></data>
+  <data name="ModeleColOPPORTUNITES" xml:space="preserve"><value>الفرص</value></data>
+  <data name="ModeleColMENACES" xml:space="preserve"><value>التهديدات</value></data>
+  <data name="ModeleColPOURQUOI_1" xml:space="preserve"><value>لماذا 1</value></data>
+  <data name="ModeleColPOURQUOI_2" xml:space="preserve"><value>لماذا 2</value></data>
+  <data name="ModeleColPOURQUOI_3" xml:space="preserve"><value>لماذا 3</value></data>
+  <data name="ModeleColPOURQUOI_4" xml:space="preserve"><value>لماذا 4</value></data>
+  <data name="ModeleColPOURQUOI_5" xml:space="preserve"><value>لماذا 5</value></data>
+  <data name="ModeleColCAUSE_RACINE" xml:space="preserve"><value>السبب الجذري</value></data>
+  <data name="ModeleColPROFIL" xml:space="preserve"><value>الملف</value></data>
+  <data name="ModeleColOBJECTIFS" xml:space="preserve"><value>الأهداف</value></data>
+  <data name="ModeleColFRUSTRATIONS" xml:space="preserve"><value>الإحباطات</value></data>
+  <data name="ModeleColBESOINS" xml:space="preserve"><value>الاحتياجات</value></data>
+  <data name="ModeleColSCENARIO" xml:space="preserve"><value>السيناريو</value></data>
+  <data name="ModeleColPROBLEME" xml:space="preserve"><value>المشكلة</value></data>
+  <data name="ModeleColSEGMENTS_CLIENTS" xml:space="preserve"><value>شرائح العملاء</value></data>
+  <data name="ModeleColPROPOSITION_VALEUR" xml:space="preserve"><value>عرض القيمة الفريد</value></data>
+  <data name="ModeleColSOLUTION" xml:space="preserve"><value>الحل</value></data>
+  <data name="ModeleColCANAUX" xml:space="preserve"><value>القنوات</value></data>
+  <data name="ModeleColFLUX_REVENUS" xml:space="preserve"><value>مصادر الإيرادات</value></data>
+  <data name="ModeleColSTRUCTURE_COUTS" xml:space="preserve"><value>هيكل التكاليف</value></data>
+  <data name="ModeleColINDICATEURS_CLES" xml:space="preserve"><value>المؤشرات الرئيسية</value></data>
+  <data name="ModeleColAVANTAGE_CONCURRENTIEL" xml:space="preserve"><value>الميزة التنافسية</value></data>
+  <data name="ModeleColMUST" xml:space="preserve"><value>Must (ضروري)</value></data>
+  <data name="ModeleColSHOULD" xml:space="preserve"><value>Should (مهم)</value></data>
+  <data name="ModeleColCOULD" xml:space="preserve"><value>Could (مرغوب)</value></data>
+  <data name="ModeleColWONT" xml:space="preserve"><value>Won't (مستبعد)</value></data>
+  <data name="ModeleColGERER_DE_PRES" xml:space="preserve"><value>سلطة عالية، اهتمام عالٍ: إدارة وثيقة</value></data>
+  <data name="ModeleColSATISFAIRE" xml:space="preserve"><value>سلطة عالية، اهتمام منخفض: إرضاء</value></data>
+  <data name="ModeleColINFORMER" xml:space="preserve"><value>سلطة منخفضة، اهتمام عالٍ: إعلام</value></data>
+  <data name="ModeleColSURVEILLER" xml:space="preserve"><value>سلطة منخفضة، اهتمام منخفض: مراقبة</value></data>
+  <data name="PriTitre" xml:space="preserve"><value>ترتيب أولويات الأفكار</value></data>
+  <data name="PriMethode" xml:space="preserve"><value>طريقة الترتيب</value></data>
+  <data name="PriMethodeRice" xml:space="preserve"><value>RICE (المدى × الأثر × الثقة ÷ الجهد)</value></data>
+  <data name="PriMethodeValeurEffort" xml:space="preserve"><value>القيمة ÷ الجهد</value></data>
+  <data name="PriCaption" xml:space="preserve"><value>ترتيب الأفكار</value></data>
+  <data name="PriColRang" xml:space="preserve"><value>الرتبة</value></data>
+  <data name="PriColScore" xml:space="preserve"><value>النتيجة</value></data>
+  <data name="PriNonEvalue" xml:space="preserve"><value>غير مقيَّم</value></data>
+  <data name="PriTrierPar" xml:space="preserve"><value>فرز حسب {0}</value></data>
+  <data name="PriVide" xml:space="preserve"><value>لا توجد أفكار للترتيب</value></data>
+  <data name="PriVideDesc" xml:space="preserve"><value>أضف أفكارًا ثم أدخل معاييرها.</value></data>
+  <data name="PriErreur" xml:space="preserve"><value>تعذر تحميل الترتيب</value></data>
+  <data name="PriFormulaire" xml:space="preserve"><value>معايير فكرة</value></data>
+  <data name="PriIdee" xml:space="preserve"><value>الفكرة</value></data>
+  <data name="PriChoisir" xml:space="preserve"><value>اختر فكرة</value></data>
+  <data name="PriReach" xml:space="preserve"><value>المدى (الأشخاص المعنيون)</value></data>
+  <data name="PriImpact" xml:space="preserve"><value>الأثر</value></data>
+  <data name="PriConfiance" xml:space="preserve"><value>الثقة</value></data>
+  <data name="PriValeur" xml:space="preserve"><value>القيمة (من 1 إلى 5)</value></data>
+  <data name="PriEffort" xml:space="preserve"><value>الجهد (من 1 إلى 5)</value></data>
+  <data name="PriNonRenseigne" xml:space="preserve"><value>غير محدد</value></data>
+  <data name="PriImpactMassif" xml:space="preserve"><value>3: هائل</value></data>
+  <data name="PriImpactFort" xml:space="preserve"><value>2: مرتفع</value></data>
+  <data name="PriImpactMoyen" xml:space="preserve"><value>1: متوسط</value></data>
+  <data name="PriImpactFaible" xml:space="preserve"><value>0.5: منخفض</value></data>
+  <data name="PriImpactMinime" xml:space="preserve"><value>0.25: ضئيل</value></data>
+  <data name="PriConfianceHaute" xml:space="preserve"><value>100%: عالية</value></data>
+  <data name="PriConfianceMoyenne" xml:space="preserve"><value>80%: متوسطة</value></data>
+  <data name="PriConfianceBasse" xml:space="preserve"><value>50%: منخفضة</value></data>
+  <data name="PriEnregistrer" xml:space="preserve"><value>حفظ المعايير</value></data>
+  <data name="PriEnregistre" xml:space="preserve"><value>تم حفظ معايير {0}</value></data>
+  <data name="PriNote" xml:space="preserve"><value>إنشاء مذكرة التأطير</value></data>
+  <data name="PriNoteEnCours" xml:space="preserve"><value>جارٍ إنشاء المذكرة…</value></data>
+  <data name="PriNoteErreur" xml:space="preserve"><value>تعذر إنشاء مذكرة التأطير</value></data>
+  <data name="PriNoteAide" xml:space="preserve"><value>ملف Markdown: السياق وأصحاب المصلحة والنطاق والأفكار المرتبة والمتطلبات الرئيسية والمخاطر والخطوات المقبلة.</value></data>
 </root>

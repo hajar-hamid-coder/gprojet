@@ -89,12 +89,14 @@ else
                     <select id="tb-colonne" class="form-input" @bind="_colonneCible">
                         @foreach (var c in Cols)
                         {
-                            <option value="@c">@(c.Length == 0 ? T["TbSansGroupe"] : c)</option>
+                            <option value="@c">@NomColonne(c)</option>
                         }
                     </select>
                 </div>
                 <button type="submit" id="tb-ajouter" class="toolbar-btn primary" disabled="@(_occupe || string.IsNullOrWhiteSpace(_texte))"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["TbAjouter"]</button>
             </form>
+            @if (Modele is null)
+            {
             <form class="cad-formulaire" @onsubmit="AjouterColonne" @onsubmit:preventDefault aria-label="@T["TbNouvelleColonne"]">
                 <div class="form-group">
                     <label for="tb-nouvelle-colonne">@T["TbNouvelleColonne"]</label>
@@ -102,6 +104,7 @@ else
                 </div>
                 <button type="submit" id="tb-ajouter-colonne" class="toolbar-btn" disabled="@string.IsNullOrWhiteSpace(_nouvelleColonne)">@T["TbAjouterColonne"]</button>
             </form>
+            }
         </section>
     }
 
@@ -223,7 +226,8 @@ else
 
     private SessionAtelierDto Sess => _tableau.Session!;
 
-    private IReadOnlyList<string> Cols => _tableau.Colonnes(_colonnesLocales);
+    // Les colonnes du modèle sont toujours présentes (même vides), dans l'ordre du modèle ; le « sans groupe » reste en tête.
+    private IReadOnlyList<string> Cols => Modele is { } m ? [.. _tableau.Colonnes(_colonnesLocales).Take(1).Concat(m.Colonnes.Select(c => c.Code)).Concat(_tableau.Colonnes(_colonnesLocales).Skip(1).Where(g => m.Colonnes.All(c => c.Code != g)))] : _tableau.Colonnes(_colonnesLocales);
 
     [Parameter] public Guid ProjetId { get; set; }
 
@@ -326,7 +330,10 @@ else
         { } r => T["TbMinuteurRestant", $"{(int)r.TotalMinutes:D2}:{r.Seconds:D2}"],
     };
 
-    private string NomColonne(string col) => col.Length == 0 ? T["TbSansGroupe"].Value : col;
+    // Session à modèle : le groupe est le code d'une colonne du modèle, affiché dans la langue de l'interface.
+    private string NomColonne(string col) => col.Length == 0 ? T["TbSansGroupe"].Value : Modele is not null && Modele.Colonnes.Any(m => m.Code == col) ? T["ModeleCol" + col].Value : col;
+
+    private ModeleAtelier? Modele => _tableau.Session is { } s ? CatalogueModelesAtelier.Pour(s.TypeAtelier) : null;
 
     private static int Indice(IReadOnlyList<string> colonnes, string c) => colonnes.ToList().IndexOf(c);
 

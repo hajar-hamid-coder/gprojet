@@ -501,6 +501,9 @@ button.saisie-valeur:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--
 .cad-formulaire { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 12px; }
 .cad-formulaire .form-input { width: auto; min-width: 200px; }
 .cad-case { display: flex; align-items: center; gap: 8px; }
+.cad-modele { flex-basis: 100%; margin: 0; color: var(--text-secondary); font-size: 0.875rem; }
+.pri-tri { border: 0; background: transparent; font-weight: 600; padding: 0; }
+.pri-score { font-variant-numeric: tabular-nums; }
 .tb-barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 20px; }
 .tb-minuteur { display: inline-flex; align-items: center; gap: 8px; }
 .tb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }

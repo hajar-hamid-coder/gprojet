@@ -13,7 +13,10 @@ public sealed record IdeeDto(
     StatutDeIdee Statut,
     short? Valeur,
     short? Effort,
-    string? Auteur)
+    string? Auteur,
+    int? Reach = null,
+    decimal? Impact = null,
+    decimal? Confiance = null)
 {
     /// <summary>Numéro lisible par projet : IDE-001.</summary>
     public string Code => $"IDE-{Numero:D3}";
