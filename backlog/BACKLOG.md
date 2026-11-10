@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-09 12:08 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-10 08:35 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@ _Mis à jour le 2026-11-09 12:08 par scripts/backlog.py — ne pas modifier à l
 | P10 | Modélisation et diagrammes | ✅ VALIDEE | opus | 9/9 |
 | P11 | Générateur de code | ✅ VALIDEE | opus | 7/7 |
 | P12 | Intégration GitLab | ✅ VALIDEE | sonnet | 6/6 |
-| P13 | Déploiement Docker | 🔄 EN_COURS | sonnet | 4/5 |
+| P13 | Déploiement Docker | 🟡 A_VALIDER | sonnet | 5/5 |
 | P14 | Cadrage, exigences et conception des écrans | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P15 | Qualité, recette et DevSecOps | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -766,7 +766,7 @@ _Mis à jour le 2026-11-09 12:08 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P13 · Déploiement Docker
-> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
+> **Statut phase** : A_VALIDER · **Modèle conseillé** : sonnet
 
 **Objectif** : environnements, déploiements via pipeline, validation avant production, DORA. **Livrable** : module Déploiement.
 
@@ -795,7 +795,7 @@ _Mis à jour le 2026-11-09 12:08 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : déploiement prod sans approbation → refusé ; rollback cible le tag précédent réussi.
 
 ### P13-T05 · Indicateurs DORA et pages
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P13-T04
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P13-T04
 
 **Explication** : fréquence de déploiement, délai de livraison, taux d'échec, temps de rétablissement ; pages environnements et historique.
 **Test de validation** : tests chiffrés sur un historique simulé ; tests bUnit des pages.

@@ -995,3 +995,6 @@
 - **2026-11-09 15:42** — Hypothèse H-251 créée pour P13-T05 (bloquante : non).
 - **2026-11-09 15:42** — NOTE P13-T05 — exécuteur OK (essai 1) : CalculateurDora+DeploiementsApi 19/19, Environnements|Architecture|Entites 98/98, AntiFuite+Perimetre 37/37, Dogfooding 4/4 (avant correctif razor), front 277/277
 - **2026-11-10 08:35** — NOTE P13-T05 — vérificateur OK (essai 1) : CalculateurDora+DeploiementsApi 19/19, Environnements 10, Architecture 27, Entites 61, Perimetre 23, Dogfooding 1/1 (après correctif razor), AntiFuite 14/14, front 277/277, aucun avis
+- **2026-11-10 08:35** — NOTE P13-T05 — commit 223b31c
+- **2026-11-10 08:35** — Phase P13 terminée par Claude : en attente de validation utilisateur (`/valider-phase P13`).
+- **2026-11-10 08:35** — P13-T05 EN_COURS → A_VALIDER — preuve : CalculateurDoraTests 6/6 chiffrés (fréquence, délai, taux d'échec 0,4, MTTR, classement) + DeploiementsApi 19/19 ; front 277/277 dont 12 bUnit des pages ; Environnements 10, Architecture 27, Entites 61, Perimetre 23, AntiFuite 14, Dogfooding 1/1 ; aucun avis NuGet ; vérificateur OK ; commit 223b31c
