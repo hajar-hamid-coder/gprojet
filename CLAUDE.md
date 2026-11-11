@@ -27,7 +27,15 @@ Tu es l'**orchestrateur**. L'utilisateur lance une phase, tu exécutes **toutes*
 - **Réservé à l'utilisateur** : `/lancer-phase`, `/valider-phase`, `/refuser-tache`, `/repondre-hypothese`. Un hook bloque ces commandes si tu les tentes.
 - Pour chaque tâche, suis le skill **`executer-tache`** (ordre, délégation au bon modèle, vérification, commit, preuve).
 - Un hook `Stop` te relance tant qu'il reste une tâche exécutable : ne demande pas « je continue ? », continue.
-- Quand la phase passe `A_VALIDER` : écris le bilan de phase dans ta réponse (tâches, preuves, hypothèses ouvertes, points à vérifier) et demande `/valider-phase Pn`. Ne lance jamais la phase suivante.
+- Quand la phase passe `A_VALIDER` : écris le bilan de phase dans le journal (`backlog.py note`) et dans ta réponse (tâches, preuves, hypothèses ouvertes, points à vérifier), puis applique le **chaînage** ci-dessous.
+
+### Chaînage automatique des phases (`backlog/automatisation.json`)
+
+Réglé par l'utilisateur, jamais par toi. Le contexte de démarrage indique s'il est activé.
+- **Phase terminée, éligible** (chaînage activé, phase absente de `phases_validation_humaine`, aucune tâche `BLOQUE`, aucune hypothèse bloquante ouverte) : relance **toute** la suite de tests de la solution ; si tout passe, `python scripts/backlog.py valider-auto Pn --preuve "<résultats chiffrés>"`, puis `python scripts/backlog.py lancer-auto`, crée la branche `phase/<Pn>-<slug>` et exécute la nouvelle phase. Si un test échoue : corrige dans la tâche concernée (ou crée une hypothèse bloquante) au lieu de valider.
+- **Phase terminée, non éligible** (validation humaine requise) : présente le bilan et demande `/valider-phase Pn`. Après cette validation, le skill `valider-phase` lance la suite automatiquement.
+- **Chaînage désactivé** ou limite atteinte : demande `/valider-phase Pn` puis `/lancer-phase` à l'utilisateur, ne lance rien.
+- Le hook `Stop` te relance pour chacune de ces étapes. Le push vers GitHub reste toujours fait par l'utilisateur.
 
 ### Reprise après interruption (OBLIGATOIRE)
 

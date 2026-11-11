@@ -1,6 +1,7 @@
 # --- Secrets et réglages locaux (ne jamais versionner) ---
 .claude/settings.local.json
 .claude/etat-stop.json
+.claude/etat-auto.json
 *.local.json
 .env
 .env.*

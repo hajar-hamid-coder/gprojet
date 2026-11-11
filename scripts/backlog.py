@@ -4,7 +4,8 @@
 Source unique des statuts : backlog/BACKLOG.md et backlog/HYPOTHESES.md.
 Claude ne modifie jamais ces fichiers à la main : il passe par ce script.
 
-Commandes Claude      : etat, contexte, journal, suivante, voir, tache, note, hypothese-ajouter, stop-check
+Commandes Claude      : etat, contexte, journal, suivante, voir, tache, note, hypothese-ajouter, stop-check,
+                        valider-auto, lancer-auto (chaînage automatique, si activé dans backlog/automatisation.json)
 Commandes utilisateur : lancer-phase, valider-phase, refuser-tache, repondre-hypothese
 """
 from __future__ import annotations
@@ -25,6 +26,8 @@ BACKLOG = RACINE / "backlog" / "BACKLOG.md"
 HYPOTHESES = RACINE / "backlog" / "HYPOTHESES.md"
 JOURNAL = RACINE / "backlog" / "JOURNAL.md"
 ETAT_STOP = RACINE / ".claude" / "etat-stop.json"
+AUTOMATISATION = RACINE / "backlog" / "automatisation.json"
+ETAT_AUTO = RACINE / ".claude" / "etat-auto.json"
 
 STATUTS_TACHE = ("NON_FAIT", "EN_COURS", "A_VALIDER", "VALIDE", "BLOQUE")
 STATUTS_PHASE = ("NON_DEMARREE", "EN_COURS", "A_VALIDER", "VALIDEE")
@@ -299,6 +302,7 @@ def cmd_contexte(_args) -> str:
                 ", ".join(f"{h.id} ({h.tache}{', bloquante' if h.bloquante else ''})" for h in ouvertes)]
     out += ["", "## Environnement", *etat_environnement()]
     ETAT_STOP.unlink(missing_ok=True)  # nouvelle session : le compteur anti-boucle repart de zéro
+    ETAT_AUTO.unlink(missing_ok=True)  # et le nombre de phases lancées automatiquement aussi
     return "\n".join(out)
 
 
@@ -326,6 +330,11 @@ def etat_environnement() -> list[str]:
         if pilotage:
             lignes.append(f"- Fichiers de pilotage modifiés ({len(pilotage)}) : normal, ils changent à chaque transition ; "
                           "ils partent avec le prochain commit de tâche — **ne jamais les stasher ni les restaurer**.")
+    conf = config_auto()
+    lignes.append("- Chaînage automatique : " + (
+        "**activé** — validation par l'utilisateur pour " + (", ".join(conf["phases_validation_humaine"]) or "aucune phase")
+        + (f" ; au plus {conf['max_phases_par_session']} phase(s) par session" if conf["max_phases_par_session"] else "")
+        if conf["chainage_auto"] else "désactivé (lancement et validation par l'utilisateur)"))
     lignes.append("- Base de dev : variable `ConnectionStrings__Gp` "
                   + ("présente" if os.environ.get("ConnectionStrings__Gp") else "**absente** (vérifier `.claude/settings.local.json`)"))
     if (RACINE / ".pgtest" / "data").exists():
@@ -447,10 +456,42 @@ def cmd_hypothese_ajouter(args) -> str:
     return hid
 
 
+def config_auto() -> dict:
+    """Réglages du chaînage automatique (backlog/automatisation.json, versionné, sans secret)."""
+    conf = {"chainage_auto": False, "phases_validation_humaine": [], "max_phases_par_session": None}
+    if AUTOMATISATION.exists():
+        conf.update(json.loads(AUTOMATISATION.read_text(encoding="utf-8")))
+    return conf
+
+
+def refus_auto(p: Phase, conf: dict) -> list[str]:
+    """Raisons pour lesquelles une phase terminée ne peut PAS être validée automatiquement."""
+    raisons = []
+    if not conf["chainage_auto"]:
+        raisons.append("chaînage automatique désactivé (backlog/automatisation.json)")
+    if p.id in conf["phases_validation_humaine"]:
+        raisons.append(f"{p.id} exige la validation de l'utilisateur")
+    if any(t.statut == "BLOQUE" for t in p.taches):
+        raisons.append("des tâches sont BLOQUE")
+    ids = {t.id for t in p.taches}
+    ouvertes = [h.id for h in charger_hypotheses(lire(HYPOTHESES)) if h.tache in ids and h.statut == "OUVERTE" and h.bloquante]
+    if ouvertes:
+        raisons.append("hypothèses bloquantes ouvertes : " + ", ".join(ouvertes))
+    return raisons
+
+
+def lancees_auto() -> int:
+    return json.loads(ETAT_AUTO.read_text(encoding="utf-8")).get("lancees", 0) if ETAT_AUTO.exists() else 0
+
+
 def cmd_lancer_phase(args) -> str:
+    return lancer(args.phase, "par l'utilisateur")
+
+
+def lancer(phase_id: str, auteur: str) -> str:
     lignes = lire(BACKLOG)
     phases = charger_backlog(lignes)
-    p = phase_par_id(phases, args.phase)
+    p = phase_par_id(phases, phase_id)
     if p.statut != "NON_DEMARREE":
         raise ErreurBacklog(f"{p.id} est déjà {p.statut}.")
     if (a := phase_active(phases)) is not None:
@@ -461,24 +502,57 @@ def cmd_lancer_phase(args) -> str:
     p.statut = "EN_COURS"
     sauver_backlog(lignes, phases)
     ETAT_STOP.unlink(missing_ok=True)
-    journaliser(f"Phase {p.id} lancée par l'utilisateur.")
+    journaliser(f"Phase {p.id} lancée {auteur}.")
     return f"Phase {p.id} · {p.titre} lancée (modèle conseillé : {p.modele}, {len(p.taches)} tâches)."
 
 
 def cmd_valider_phase(args) -> str:
+    return valider(args.phase, "par l'utilisateur")
+
+
+def valider(phase_id: str, auteur: str, preuve: str | None = None) -> str:
     lignes = lire(BACKLOG)
     phases = charger_backlog(lignes)
-    p = phase_par_id(phases, args.phase)
+    p = phase_par_id(phases, phase_id)
     if p.statut != "A_VALIDER":
         raise ErreurBacklog(f"{p.id} est {p.statut} : seule une phase A_VALIDER peut être validée.")
     for t in p.taches:
         t.statut = "VALIDE"
     p.statut = "VALIDEE"
     sauver_backlog(lignes, phases)
-    journaliser(f"Phase {p.id} VALIDÉE par l'utilisateur.")
+    journaliser(f"Phase {p.id} VALIDÉE {auteur}." + (f" Preuve : {preuve}" if preuve else ""))
     suivante = next((x for x in phases if x.statut == "NON_DEMARREE"), None)
     return f"Phase {p.id} validée." + (f" Prochaine : {suivante.id} · {suivante.titre} "
                                       f"(modèle conseillé : {suivante.modele})." if suivante else " Projet terminé.")
+
+
+def cmd_valider_auto(args) -> str:
+    phases = charger_backlog(lire(BACKLOG))
+    p = phase_par_id(phases, args.phase)
+    if p.statut != "A_VALIDER":
+        raise ErreurBacklog(f"{p.id} est {p.statut} : seule une phase A_VALIDER peut être validée.")
+    if raisons := refus_auto(p, config_auto()):
+        raise ErreurBacklog("Validation automatique refusée : " + " ; ".join(raisons) + ". Demande /valider-phase à l'utilisateur.")
+    return valider(p.id, "automatiquement (chaînage)", args.preuve)
+
+
+def cmd_lancer_auto(_args) -> str:
+    conf = config_auto()
+    if not conf["chainage_auto"]:
+        raise ErreurBacklog("Chaînage automatique désactivé : attends /lancer-phase de l'utilisateur.")
+    phases = charger_backlog(lire(BACKLOG))
+    suivante = next((x for x in phases if x.statut == "NON_DEMARREE"), None)
+    if suivante is None:
+        return "Projet terminé : plus aucune phase à lancer."
+    plafond = conf["max_phases_par_session"]
+    if plafond is not None and lancees_auto() >= plafond:
+        raise ErreurBacklog(f"Limite de {plafond} phase(s) lancée(s) automatiquement par session atteinte : attends l'utilisateur.")
+    resultat = lancer(suivante.id, "automatiquement (chaînage)")
+    ETAT_AUTO.write_text(json.dumps({"lancees": lancees_auto() + 1}), encoding="utf-8")
+    controle = ("sa validation sera automatique" if suivante.id not in conf["phases_validation_humaine"]
+                else "elle exigera la validation de l'utilisateur à la fin")
+    return (f"{resultat} Exécute-la maintenant (skill `executer-tache`) ; {controle}. "
+            "La session garde son modèle ; chaque tâche reste déléguée au sous-agent de son propre modèle.")
 
 
 def cmd_refuser_tache(args) -> str:
@@ -539,24 +613,50 @@ def cmd_stop_check(_args) -> str:
     phases = charger_backlog(lire(BACKLOG))
     p = phase_active(phases)
     if not p or p.statut != "EN_COURS":
-        ETAT_STOP.unlink(missing_ok=True)
-        return ""
+        return relance_chainage(phases, p)
     idx = index_taches(phases)
     restantes = [t for t in p.taches if t.statut == "EN_COURS"] or executables(p, idx)
     if not restantes:
         ETAT_STOP.unlink(missing_ok=True)
         return ""
-    signature = hashlib.sha1("|".join(f"{t.id}:{t.statut}" for t in p.taches).encode()).hexdigest()
+    t = restantes[0]
+    return bloquer(phases, f"Phase {p.id} non terminée. Prochaine tâche : {t.id} « {t.titre} » (modèle {t.modele}, statut {t.statut}). "
+                           "Continue de façon autonome avec le skill `executer-tache`. Si une précision manque, crée une "
+                           "hypothèse ; si elle est bloquante, passe la tâche en BLOQUE et enchaîne sur la suivante.")
+
+
+def bloquer(phases: list[Phase], raison: str) -> str:
+    """Empêche l'arrêt, sauf après MAX_ARRETS_SANS_PROGRES relances sans aucun changement de statut (anti-boucle)."""
+    signature = hashlib.sha1("|".join(f"{p.id}:{p.statut}:" + ",".join(t.statut for t in p.taches)
+                                      for p in phases).encode()).hexdigest()
     etat = json.loads(ETAT_STOP.read_text(encoding="utf-8")) if ETAT_STOP.exists() else {}
     compte = etat.get("compte", 0) + 1 if etat.get("signature") == signature else 1
     ETAT_STOP.write_text(json.dumps({"signature": signature, "compte": compte}), encoding="utf-8")
     if compte > MAX_ARRETS_SANS_PROGRES:
         return ""  # garde-fou : aucun progrès malgré les relances, on laisse l'utilisateur reprendre la main
-    t = restantes[0]
-    raison = (f"Phase {p.id} non terminée. Prochaine tâche : {t.id} « {t.titre} » (modèle {t.modele}, statut {t.statut}). "
-              "Continue de façon autonome avec le skill `executer-tache`. Si une précision manque, crée une "
-              "hypothèse ; si elle est bloquante, passe la tâche en BLOQUE et enchaîne sur la suivante.")
     return json.dumps({"decision": "block", "reason": raison}, ensure_ascii=False)
+
+
+def relance_chainage(phases: list[Phase], p: Phase | None) -> str:
+    """Phase terminée ou aucune phase active : avec le chaînage automatique, Claude valide et/ou lance la suite."""
+    conf = config_auto()
+    if not conf["chainage_auto"]:
+        ETAT_STOP.unlink(missing_ok=True)
+        return ""
+    if p is not None:  # phase A_VALIDER
+        if refus_auto(p, conf):
+            ETAT_STOP.unlink(missing_ok=True)
+            return ""  # validation humaine requise : présenter le bilan et attendre /valider-phase
+        return bloquer(phases, f"Phase {p.id} terminée et éligible à la validation automatique. Relance toute la suite de tests "
+                               f"de la solution, puis `python scripts/backlog.py valider-auto {p.id} --preuve \"<résultats>\"`, "
+                               "puis `python scripts/backlog.py lancer-auto`, et exécute la phase lancée.")
+    suivante = next((x for x in phases if x.statut == "NON_DEMARREE"), None)
+    plafond = conf["max_phases_par_session"]
+    if suivante is None or (plafond is not None and lancees_auto() >= plafond):
+        ETAT_STOP.unlink(missing_ok=True)
+        return ""
+    return bloquer(phases, f"Chaînage automatique : lance la phase suivante ({suivante.id} · {suivante.titre}) avec "
+                           "`python scripts/backlog.py lancer-auto`, puis exécute-la avec le skill `executer-tache`.")
 
 
 def main() -> int:
@@ -577,6 +677,8 @@ def main() -> int:
     s.add_argument("--question", required=True); s.add_argument("--hypothese", required=True)
     s.add_argument("--impact", required=True)
     s = sub.add_parser("lancer-phase"); s.add_argument("phase")
+    s = sub.add_parser("valider-auto"); s.add_argument("phase"); s.add_argument("--preuve", required=True)
+    sub.add_parser("lancer-auto")
     s = sub.add_parser("valider-phase"); s.add_argument("phase")
     # « ID texte libre » : accepte un seul argument entre guillemets (cas des skills) ou plusieurs
     s = sub.add_parser("refuser-tache"); s.add_argument("texte", nargs="+")

@@ -1,0 +1,6 @@
+{
+  "_aide": "Chaînage automatique des phases. chainage_auto=false : comportement d'origine (l'utilisateur lance et valide chaque phase). chainage_auto=true : Claude lance la phase suivante dès qu'une phase est validée, et valide lui-même les phases terminées SAUF celles listées dans phases_validation_humaine (et seulement si tous les tests passent, sans tâche bloquée ni hypothèse bloquante). max_phases_par_session : null = sans limite. Le push vers GitHub reste toujours manuel.",
+  "chainage_auto": true,
+  "phases_validation_humaine": ["P14", "P15", "P16", "P17", "P18", "P19"],
+  "max_phases_par_session": null
+}

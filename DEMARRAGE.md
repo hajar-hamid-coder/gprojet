@@ -21,6 +21,8 @@ claude --permission-mode auto --model sonnet
 
 ## 3. Cycle de travail
 
+> **Chaînage automatique** (`backlog/automatisation.json`) : quand il est activé, vous n'avez plus à taper `/lancer-phase`. Après votre `/valider-phase Pn`, Claude lance la phase suivante et l'exécute. Les phases absentes de `phases_validation_humaine` sont même validées par Claude, mais seulement si toute la suite de tests passe, sans tâche ni hypothèse bloquante. Pour revenir au mode manuel : `"chainage_auto": false`. Le push vers GitHub reste à faire par vous.
+
 | Vous | Claude |
 |---|---|
 | `/lancer-phase P0` | Exécute toutes les tâches de P0 dans l'ordre, délègue chacune au bon modèle, fait vérifier, commit, passe la tâche `A_VALIDER`. Le hook Stop l'empêche de s'arrêter tant qu'il reste du travail exécutable. |
