@@ -1,0 +1,274 @@
+@page "/projets/{ProjetId:guid}/conception/ecrans"
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Conception
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Conception
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject ConceptionService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["EcrTitrePage"]</PageTitle>
+<p><a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["DepRetourProjet"]</a></p>
+
+@if (_etat == Etat.Chargement && _projet is null)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_projet is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["EcrErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerToutAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@T["EcrTitrePage"]</h1>
+        <span class="subtitle">@_projet.Code @_projet.Intitule</span>
+        @if (_projet.PeutEcrireSuivi)
+        {
+            <button type="button" id="ecr-ajouter" class="toolbar-btn primary" @onclick="OuvrirCreationAsync"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["EcrAjouter"]</button>
+        }
+    </div>
+
+    <section class="card-container animate-in exg-page">
+        <div class="ecr-vues" role="group" aria-label="@T["EcrVues"]">
+            <button type="button" id="ecr-vue-liste" class="toolbar-btn @(_arbre ? null : "primary")" aria-pressed="@(_arbre ? "false" : "true")" @onclick="() => ChangerVueAsync(false)">
+                <i class="fa-solid fa-table-list" aria-hidden="true"></i> @T["EcrVueListe"]
+            </button>
+            <button type="button" id="ecr-vue-arbre" class="toolbar-btn @(_arbre ? "primary" : null)" aria-pressed="@(_arbre ? "true" : "false")" @onclick="() => ChangerVueAsync(true)">
+                <i class="fa-solid fa-sitemap" aria-hidden="true"></i> @T["EcrVueArbre"]
+            </button>
+        </div>
+
+        @if (!_arbre)
+        {
+            <form class="exg-filtre" role="search" @onsubmit="RechercherAsync" @onsubmit:preventDefault>
+                <label for="ecr-filtre-type">@T["EcrType"]</label>
+                <select id="ecr-filtre-type" class="form-input" @onchange="ChangerTypeAsync">
+                    <option value="">@T["EcrFiltreTous"]</option>
+                    @foreach (var t in Enum.GetValues<TypeDeEcran>())
+                    {
+                        <option value="@t" selected="@(t == _type)">@T["EcrType" + t]</option>
+                    }
+                </select>
+                <label for="ecr-filtre-statut">@T["EcrStatut"]</label>
+                <select id="ecr-filtre-statut" class="form-input" @onchange="ChangerStatutAsync">
+                    <option value="">@T["EcrFiltreTous"]</option>
+                    @foreach (var s in Enum.GetValues<StatutDeEcran>())
+                    {
+                        <option value="@s" selected="@(s == _statut)">@T["EcrStatut" + s]</option>
+                    }
+                </select>
+                <label for="ecr-recherche">@T["EcrRecherche"]</label>
+                <input id="ecr-recherche" class="form-input" type="search" maxlength="100" @bind="_recherche" />
+                <button type="submit" class="toolbar-btn">@T["EcrRechercher"]</button>
+            </form>
+        }
+
+        <div aria-live="polite">
+            @if (_etat == Etat.Chargement)
+            {
+                <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+            }
+            else if (_etat == Etat.Erreur)
+            {
+                <div class="empty-state" role="alert">
+                    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    <p class="title">@T["EcrErreur"]</p>
+                    <p class="desc">@_messageErreur</p>
+                    <button type="button" class="toolbar-btn primary" @onclick="ChargerVueAsync">@T["Reessayer"]</button>
+                </div>
+            }
+            else if (_arbre)
+            {
+                <ArbreEcrans Arborescence="_arborescence" ProjetId="ProjetId" />
+            }
+            else if (_page is { Total: 0 })
+            {
+                <div class="empty-state" role="status">
+                    <i class="fa-solid fa-display" aria-hidden="true"></i>
+                    <p class="title">@T["EcrVide"]</p>
+                    <p class="desc">@T["EcrVideDesc"]</p>
+                </div>
+            }
+            else if (_page is not null)
+            {
+                <div class="table-wrapper">
+                    <table class="data-table md-table gen-table">
+                        <caption>@T["EcrCaption"]</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">@T["EcrColCode"]</th>
+                                <th scope="col">@T["EcrNom"]</th>
+                                <th scope="col">@T["EcrModule"]</th>
+                                <th scope="col">@T["EcrType"]</th>
+                                <th scope="col">@T["EcrStatut"]</th>
+                                <th scope="col">@T["EcrColChamps"]</th>
+                                <th scope="col">@T["EcrColActions"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var e in _page.Elements)
+                            {
+                                <tr id="ecr-@e.Id">
+                                    <th scope="row"><a href="projets/@ProjetId/conception/ecrans/@e.Id">@e.Code</a></th>
+                                    <td class="exg-texte">@e.Nom</td>
+                                    <td>@(e.ModuleFonctionnel ?? "—")</td>
+                                    <td>@T["EcrType" + e.TypeEcran]</td>
+                                    <td><span class="status-badge @ApparenceEcrans.Classe(e.Statut)"><i class="fa-solid @ApparenceEcrans.Icone(e.Statut)" aria-hidden="true"></i> @T["EcrStatut" + e.Statut]</span></td>
+                                    <td>@e.NombreChamps</td>
+                                    <td>@e.NombreActions</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                @if (_page.NombrePages > 1)
+                {
+                    <nav class="gen-pagination" aria-label="@T["EcrPagination"]">
+                        <button type="button" id="ecr-precedent" class="toolbar-btn" disabled="@(_numero <= 1)" @onclick="() => AllerAsync(_numero - 1)">
+                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> @T["GenPrecedent"]
+                        </button>
+                        <span role="status">@T["GenPageSur", _numero, _page.NombrePages]</span>
+                        <button type="button" id="ecr-suivant" class="toolbar-btn" disabled="@(_numero >= _page.NombrePages)" @onclick="() => AllerAsync(_numero + 1)">
+                            @T["GenSuivant"] <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </nav>
+                }
+            }
+        </div>
+    </section>
+}
+
+@if (_dialogue)
+{
+    <FormulaireEcranDialogue Formulaire="_formulaire" Entites="_entites" Creation="true" Erreur="@_erreurDialogue" OnValide="EnregistrerAsync" OnAnnule="Fermer" />
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    public const int Taille = 10;
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private string? _erreurDialogue;
+    private ProjetDto? _projet;
+    private PageDto<EcranDto>? _page;
+    private ArborescenceEcransDto _arborescence = new([]);
+    private IReadOnlyList<OptionEntite> _entites = [];
+    private TypeDeEcran? _type;
+    private StatutDeEcran? _statut;
+    private string? _recherche;
+    private int _numero = 1;
+    private bool _arbre;
+    private bool _dialogue;
+    private FormulaireEcran _formulaire = new();
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerToutAsync();
+
+    private async Task ChargerToutAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _projet = null;
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+            return;
+        }
+
+        await ChargerVueAsync();
+    }
+
+    private async Task ChargerVueAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            if (_arbre)
+            {
+                _arborescence = await Service.ArborescenceAsync(ProjetId);
+            }
+            else
+            {
+                _page = await Service.ListerAsync(ProjetId, _type, _statut, _recherche, _numero, Taille);
+            }
+
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private Task ChangerVueAsync(bool arbre)
+    {
+        _arbre = arbre;
+        return ChargerVueAsync();
+    }
+
+    private Task ChangerTypeAsync(ChangeEventArgs e) { _type = Enum.TryParse<TypeDeEcran>(e.Value?.ToString(), out var v) ? v : null; return AllerAsync(1); }
+
+    private Task ChangerStatutAsync(ChangeEventArgs e) { _statut = Enum.TryParse<StatutDeEcran>(e.Value?.ToString(), out var v) ? v : null; return AllerAsync(1); }
+
+    private Task RechercherAsync() => AllerAsync(1);
+
+    private Task AllerAsync(int numero)
+    {
+        _numero = numero;
+        return ChargerVueAsync();
+    }
+
+    private async Task OuvrirCreationAsync()
+    {
+        _erreurDialogue = null;
+        _formulaire = new FormulaireEcran();
+        try
+        {
+            _entites = await Service.ListerEntitesAsync(ProjetId);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _entites = []; // les entités sont facultatives : l'écran se crée sans lien avec le modèle
+        }
+
+        _dialogue = true;
+    }
+
+    private void Fermer() => _dialogue = false;
+
+    private async Task EnregistrerAsync()
+    {
+        _erreurDialogue = null;
+        try
+        {
+            var fiche = await Service.EnregistrerEcranAsync(ProjetId, null, _formulaire);
+            _dialogue = false;
+            Notifications.Succes(T["EcrEnregistreOk", fiche.Ecran.Code]);
+            Navigation.NavigateTo($"projets/{ProjetId}/conception/ecrans/{fiche.Ecran.Id}");
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+        }
+    }
+}

@@ -27,4 +27,8 @@ public class Ecran : EntiteAuditable
     public Projet Projet { get; set; } = null!;
 
     public Entite? Entite { get; set; }
+
+    public ICollection<ChampEcran> Champs { get; } = [];
+
+    public ICollection<ActionEcran> Actions { get; } = [];
 }

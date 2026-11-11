@@ -1,0 +1,495 @@
+@page "/projets/{ProjetId:guid}/conception/ecrans/{EcranId:guid}"
+@using Gprojet.Backend.Contracts.Conception
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Conception
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject ConceptionService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["EcrFicheTitre"]</PageTitle>
+<p><a href="projets/@ProjetId/conception/ecrans"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["EcrRetourInventaire"]</a></p>
+
+@if (_etat == Etat.Chargement && _fiche is null)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_fiche is null || _projet is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["EcrErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@Ecran.Code @Ecran.Nom</h1>
+        <span class="status-badge @ApparenceEcrans.Classe(Ecran.Statut)"><i class="fa-solid @ApparenceEcrans.Icone(Ecran.Statut)" aria-hidden="true"></i> @T["EcrStatut" + Ecran.Statut]</span>
+        @if (Ecriture)
+        {
+            <button type="button" id="ecr-modifier" class="toolbar-btn" @onclick="OuvrirModificationEcranAsync">@T["EcrModifier"]</button>
+            <button type="button" id="ecr-supprimer" class="toolbar-btn" @onclick="() => _dialogue = Boite.SupprimerEcran">@T["EcrSupprimer"]</button>
+        }
+    </div>
+
+    <section class="card-container animate-in exg-page" aria-labelledby="ecr-resume-titre">
+        <h2 id="ecr-resume-titre" class="sr-only">@T["EcrResume"]</h2>
+        <dl class="exg-detail">
+            <dt>@T["EcrType"]</dt><dd>@T["EcrType" + Ecran.TypeEcran]</dd>
+            <dt>@T["EcrModule"]</dt><dd>@(Ecran.ModuleFonctionnel ?? "—")</dd>
+            <dt>@T["EcrEntite"]</dt><dd>@(NomEntite(Ecran.EntiteId) ?? "—")</dd>
+            <dt>@T["EcrProfils"]</dt><dd>@(Ecran.ProfilsAutorises ?? "—")</dd>
+            <dt>@T["EcrDescription"]</dt><dd class="exg-texte">@(Ecran.Description ?? "—")</dd>
+        </dl>
+    </section>
+
+    <section class="card-container exg-page" aria-labelledby="ecr-champs-titre">
+        <div class="ecr-entete">
+            <h2 id="ecr-champs-titre">@T["EcrChamps"]</h2>
+            @if (Ecriture)
+            {
+                <button type="button" id="ecr-champ-ajouter" class="toolbar-btn primary" @onclick="() => OuvrirChampAsync(null)"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["EcrChampAjouter"]</button>
+                <button type="button" id="ecr-depuis-entite" class="toolbar-btn" disabled="@(Ecran.EntiteId is null)" title="@(Ecran.EntiteId is null ? T["EcrDepuisEntiteSans"].Value : null)" @onclick="DepuisEntiteAsync">
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> @T["EcrDepuisEntite"]
+                </button>
+            }
+        </div>
+        <p class="sr-only" role="status" aria-live="polite">@_annonce</p>
+        @if (_fiche.Champs.Count == 0)
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-table-cells" aria-hidden="true"></i>
+                <p class="title">@T["EcrChampsVide"]</p>
+                <p class="desc">@T["EcrChampsVideDesc"]</p>
+            </div>
+        }
+        else
+        {
+            @if (Ecriture)
+            {
+                <p class="kanban-aide">@T["EcrChampsAide"]</p>
+            }
+            <div class="table-wrapper">
+                <table class="data-table md-table gen-table ecr-champs">
+                    <caption>@T["EcrChampsCaption"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["EcrColOrdre"]</th>
+                            <th scope="col">@T["EcrChampLibelle"]</th>
+                            <th scope="col">@T["EcrChampNomTechnique"]</th>
+                            <th scope="col">@T["EcrChampComposant"]</th>
+                            <th scope="col">@T["EcrColContraintes"]</th>
+                            @if (Ecriture)
+                            {
+                                <th scope="col">@T["EcrColActions"]</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in _fiche.Champs)
+                        {
+                            <tr @key="c.Id" id="champ-@c.NomTechnique" class="@(_survol == c.Id ? "survol" : null)" draggable="@(Ecriture ? "true" : null)"
+                                @ondragstart="() => _glisse = c.Id" @ondragover="() => { }" @ondragover:preventDefault="Ecriture"
+                                @ondragenter="() => _survol = c.Id" @ondragleave="() => _survol = null"
+                                @ondrop="() => DeposerAsync(c.Id)" @ondrop:preventDefault>
+                                <td>@c.Ordre</td>
+                                <th scope="row">@c.Libelle</th>
+                                <td><code>@c.NomTechnique</code></td>
+                                <td><i class="fa-solid @ApparenceEcrans.IconeComposant(c.TypeChamp)" aria-hidden="true"></i> @T["EcrComposant" + c.TypeChamp]</td>
+                                <td class="ecr-contraintes">
+                                    @if (c.Contraintes.Obligatoire)
+                                    {
+                                        <span class="status-badge en-attente">@T["EcrObligatoire"]</span>
+                                    }
+                                    @if (c.Contraintes.ObligatoireHerite)
+                                    {
+                                        <span class="status-badge en-cours">@T["EcrHerite"]</span>
+                                    }
+                                    @if (c.Contraintes.LongueurMax is { } l)
+                                    {
+                                        <span class="ecr-contrainte">@T["EcrLongueurMax", l]</span>
+                                    }
+                                    @if (c.Contraintes.EstUnique)
+                                    {
+                                        <span class="ecr-contrainte">@T["EcrContrainteUnique"]</span>
+                                    }
+                                </td>
+                                @if (Ecriture)
+                                {
+                                    <td class="exg-actions">
+                                        <button type="button" class="toolbar-btn ecr-monter" aria-label="@T["EcrMonterAria", c.Libelle]" disabled="@(c.Ordre <= 1)" @onclick="() => DecalerAsync(c, -1)"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+                                        <button type="button" class="toolbar-btn ecr-descendre" aria-label="@T["EcrDescendreAria", c.Libelle]" disabled="@(c.Ordre >= _fiche.Champs.Count)" @onclick="() => DecalerAsync(c, 1)"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+                                        <button type="button" class="toolbar-btn ecr-champ-modifier" aria-label="@T["EcrModifierChampAria", c.Libelle]" @onclick="() => OuvrirChampAsync(c)">@T["EcrModifier"]</button>
+                                        <button type="button" class="toolbar-btn ecr-champ-supprimer" aria-label="@T["EcrSupprimerChampAria", c.Libelle]" @onclick="() => DemanderSuppressionChamp(c)">@T["EcrSupprimer"]</button>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
+    <section class="card-container exg-page" aria-labelledby="ecr-wf-titre">
+        <h2 id="ecr-wf-titre">@T["EcrWireframeTitre"]</h2>
+        <WireframeEcran Champs="_fiche.Champs" Editable="Ecriture" OnGlisse="id => _glisse = id" OnDepose="DeposerAsync" />
+    </section>
+
+    <section class="card-container exg-page" aria-labelledby="ecr-actions-titre">
+        <div class="ecr-entete">
+            <h2 id="ecr-actions-titre">@T["EcrActions"]</h2>
+            @if (Ecriture)
+            {
+                <button type="button" id="ecr-action-ajouter" class="toolbar-btn primary" @onclick="() => OuvrirActionAsync(null)"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["EcrActionAjouter"]</button>
+            }
+        </div>
+        @if (_fiche.Actions.Count == 0)
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                <p class="title">@T["EcrActionsVide"]</p>
+            </div>
+        }
+        else
+        {
+            <ul class="ecr-actions-liste">
+                @foreach (var a in _fiche.Actions)
+                {
+                    <li @key="a.Id" id="action-@a.Id">
+                        <span class="status-badge en-cours">@T["EcrAction" + a.TypeAction]</span>
+                        <strong>@a.Libelle</strong>
+                        @if (a.EcranCibleId is { } cible)
+                        {
+                            <a href="projets/@ProjetId/conception/ecrans/@cible"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> @T["EcrParcoursVers", CodeCible(cible)]</a>
+                        }
+                        @if (a.EndpointApi is not null)
+                        {
+                            <code>@a.EndpointApi</code>
+                        }
+                        @if (Ecriture)
+                        {
+                            <button type="button" class="toolbar-btn ecr-action-modifier" aria-label="@T["EcrModifierActionAria", a.Libelle]" @onclick="() => OuvrirActionAsync(a)">@T["EcrModifier"]</button>
+                            <button type="button" class="toolbar-btn ecr-action-supprimer" aria-label="@T["EcrSupprimerActionAria", a.Libelle]" @onclick="() => DemanderSuppressionAction(a)">@T["EcrSupprimer"]</button>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+}
+
+@if (_dialogue == Boite.Ecran)
+{
+    <FormulaireEcranDialogue Formulaire="_formEcran" Entites="_entites" Creation="false" Erreur="@_erreurDialogue" OnValide="EnregistrerEcranAsync" OnAnnule="Fermer" />
+}
+else if (_dialogue == Boite.Champ)
+{
+    <FormulaireChampDialogue Formulaire="_formChamp" Attributs="_attributs" Creation="_cibleChamp is null" Erreur="@_erreurDialogue" OnValide="EnregistrerChampAsync" OnAnnule="Fermer" />
+}
+else if (_dialogue == Boite.Action)
+{
+    <FormulaireActionDialogue Formulaire="_formAction" Ecrans="_ecrans" Creation="_cibleAction is null" Erreur="@_erreurDialogue" OnValide="EnregistrerActionAsync" OnAnnule="Fermer" />
+}
+else if (_dialogue == Boite.SupprimerEcran)
+{
+    <DialogueConfirmation Titre="@T["EcrSupprimerTitre"]" Message="@T["EcrSupprimerConfirm", _fiche!.Ecran.Code]" Confirmer="@T["EcrSupprimer"]" Erreur="@_erreurDialogue" OnConfirme="SupprimerEcranAsync" OnAnnule="Fermer" />
+}
+else if (_dialogue == Boite.SupprimerChamp)
+{
+    <DialogueConfirmation Titre="@T["EcrSupprimerChampTitre"]" Message="@T["EcrSupprimerChampConfirm", _cibleChamp!.Libelle]" Confirmer="@T["EcrSupprimer"]" Erreur="@_erreurDialogue" OnConfirme="SupprimerChampAsync" OnAnnule="Fermer" />
+}
+else if (_dialogue == Boite.SupprimerAction)
+{
+    <DialogueConfirmation Titre="@T["EcrSupprimerActionTitre"]" Message="@T["EcrSupprimerActionConfirm", _cibleAction!.Libelle]" Confirmer="@T["EcrSupprimer"]" Erreur="@_erreurDialogue" OnConfirme="SupprimerActionAsync" OnAnnule="Fermer" />
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private enum Boite { Aucun, Ecran, Champ, Action, SupprimerEcran, SupprimerChamp, SupprimerAction }
+
+    private EcranDto Ecran => _fiche!.Ecran;
+
+    private bool Ecriture => _projet!.PeutEcrireSuivi;
+
+    private Etat _etat = Etat.Chargement;
+    private Boite _dialogue;
+    private string? _messageErreur;
+    private string? _erreurDialogue;
+    private string _annonce = "";
+    private ProjetDto? _projet;
+    private FicheEcranDto? _fiche;
+    private IReadOnlyList<OptionEntite> _entites = [];
+    private IReadOnlyList<AttributDto> _attributs = [];
+    private IReadOnlyList<NoeudEcranDto> _ecrans = [];
+    private FormulaireEcran _formEcran = new();
+    private FormulaireChamp _formChamp = new();
+    private FormulaireAction _formAction = new();
+    private ChampEcranDto? _cibleChamp;
+    private ActionEcranDto? _cibleAction;
+    private Guid? _glisse;
+    private Guid? _survol;
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    [Parameter] public Guid EcranId { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            _fiche = await Service.ObtenirAsync(ProjetId, EcranId);
+            await ChargerEcransAsync();
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _fiche = null;
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private async Task ChargerEcransAsync()
+    {
+        try
+        {
+            _ecrans = [.. (await Service.ArborescenceAsync(ProjetId)).Modules.SelectMany(m => m.Ecrans)];
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _ecrans = []; // les codes des écrans cibles retombent sur « ECR »
+        }
+    }
+
+    private string? NomEntite(Guid? id) => id is { } i ? _entites.FirstOrDefault(e => e.EntiteId == i)?.Libelle ?? T["EcrEntiteLiee"].Value : null;
+
+    private string CodeCible(Guid id) => _ecrans.FirstOrDefault(e => e.Id == id)?.Code ?? "ECR";
+
+    private void Fermer() => _dialogue = Boite.Aucun;
+
+    private async Task ChargerEntitesAsync()
+    {
+        try
+        {
+            _entites = await Service.ListerEntitesAsync(ProjetId);
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _entites = [];
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (premier)
+        {
+            await ChargerEntitesAsync();
+            StateHasChanged();
+        }
+    }
+
+    // ---- Écran ----
+
+    private async Task OuvrirModificationEcranAsync()
+    {
+        _erreurDialogue = null;
+        _formEcran = FormulaireEcran.De(_fiche!.Ecran);
+        await ChargerEntitesAsync();
+        _dialogue = Boite.Ecran;
+    }
+
+    private async Task EnregistrerEcranAsync()
+    {
+        _erreurDialogue = null;
+        try
+        {
+            _fiche = await Service.EnregistrerEcranAsync(ProjetId, EcranId, _formEcran);
+            _dialogue = Boite.Aucun;
+            Notifications.Succes(T["EcrEnregistreOk", _fiche.Ecran.Code]);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+        }
+    }
+
+    private async Task SupprimerEcranAsync()
+    {
+        _erreurDialogue = null;
+        try
+        {
+            await Service.SupprimerEcranAsync(ProjetId, EcranId);
+            Notifications.Succes(T["EcrSupprimeOk"]);
+            Navigation.NavigateTo($"projets/{ProjetId}/conception/ecrans");
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+        }
+    }
+
+    // ---- Champs ----
+
+    private async Task OuvrirChampAsync(ChampEcranDto? champ)
+    {
+        _erreurDialogue = null;
+        _cibleChamp = champ;
+        _formChamp = champ is null ? new FormulaireChamp() : FormulaireChamp.De(champ);
+        _attributs = [];
+        if (_fiche!.Ecran.EntiteId is { } entiteId && _entites.FirstOrDefault(e => e.EntiteId == entiteId) is { } entite)
+        {
+            try
+            {
+                _attributs = await Service.ListerAttributsAsync(ProjetId, entite.ModeleId, entiteId);
+            }
+            catch (Exception e) when (e is ApiException or HttpRequestException)
+            {
+                _attributs = []; // un champ libre reste possible
+            }
+        }
+
+        _dialogue = Boite.Champ;
+    }
+
+    private async Task EnregistrerChampAsync()
+    {
+        _erreurDialogue = null;
+        try
+        {
+            _fiche = await Service.EnregistrerChampAsync(ProjetId, EcranId, _cibleChamp?.Id, _formChamp);
+            _dialogue = Boite.Aucun;
+            Notifications.Succes(T["EcrChampEnregistreOk"]);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+        }
+    }
+
+    private void DemanderSuppressionChamp(ChampEcranDto c)
+    {
+        _erreurDialogue = null;
+        _cibleChamp = c;
+        _dialogue = Boite.SupprimerChamp;
+    }
+
+    private async Task SupprimerChampAsync()
+    {
+        _erreurDialogue = null;
+        try
+        {
+            _fiche = await Service.SupprimerChampAsync(ProjetId, EcranId, _cibleChamp!.Id);
+            _dialogue = Boite.Aucun;
+            Notifications.Succes(T["EcrChampSupprimeOk"]);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+        }
+    }
+
+    private async Task DepuisEntiteAsync()
+    {
+        try
+        {
+            var avant = _fiche!.Champs.Count;
+            _fiche = await Service.CreerChampsDepuisEntiteAsync(ProjetId, EcranId, _fiche.Ecran.EntiteId!.Value);
+            Notifications.Succes(T["EcrDepuisEntiteOk", _fiche.Champs.Count - avant]);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            Notifications.Erreur(Erreurs.Detail(ex));
+        }
+    }
+
+    private Task DecalerAsync(ChampEcranDto c, int delta) =>
+        ReordonnerAsync(ApparenceEcrans.Decaler([.. _fiche!.Champs.Select(x => x.Id)], c.Id, delta), c.Libelle);
+
+    // Glisser-déposer : le champ glissé passe avant le champ visé (le serveur renumérote ; l'alternative clavier est Monter / Descendre).
+    private async Task DeposerAsync(Guid avant)
+    {
+        var id = _glisse;
+        _glisse = null;
+        _survol = null;
+        if (id is { } glisse && glisse != avant)
+        {
+            await ReordonnerAsync(ApparenceEcrans.Deplacer([.. _fiche!.Champs.Select(x => x.Id)], glisse, avant), _fiche.Champs.First(c => c.Id == glisse).Libelle);
+        }
+    }
+
+    private async Task ReordonnerAsync(IReadOnlyList<Guid> ordre, string libelle)
+    {
+        try
+        {
+            _fiche = await Service.ReordonnerChampsAsync(ProjetId, EcranId, ordre);
+            _annonce = T["EcrChampDeplace", libelle, _fiche.Champs.First(c => c.Libelle == libelle).Ordre];
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            Notifications.Erreur(Erreurs.Detail(ex));
+        }
+    }
+
+    // ---- Actions ----
+
+    private async Task OuvrirActionAsync(ActionEcranDto? action)
+    {
+        _erreurDialogue = null;
+        _cibleAction = action;
+        _formAction = action is null ? new FormulaireAction() : FormulaireAction.De(action);
+        await ChargerEcransAsync();
+        _dialogue = Boite.Action;
+    }
+
+    private async Task EnregistrerActionAsync()
+    {
+        _erreurDialogue = null;
+        try
+        {
+            _fiche = await Service.EnregistrerActionAsync(ProjetId, EcranId, _cibleAction?.Id, _formAction);
+            _dialogue = Boite.Aucun;
+            Notifications.Succes(T["EcrActionEnregistreOk"]);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+        }
+    }
+
+    private void DemanderSuppressionAction(ActionEcranDto a)
+    {
+        _erreurDialogue = null;
+        _cibleAction = a;
+        _dialogue = Boite.SupprimerAction;
+    }
+
+    private async Task SupprimerActionAsync()
+    {
+        _erreurDialogue = null;
+        try
+        {
+            _fiche = await Service.SupprimerActionAsync(ProjetId, EcranId, _cibleAction!.Id);
+            _dialogue = Boite.Aucun;
+            Notifications.Succes(T["EcrActionSupprimeOk"]);
+        }
+        catch (Exception ex) when (ex is ApiException or HttpRequestException)
+        {
+            _erreurDialogue = Erreurs.Detail(ex);
+        }
+    }
+}

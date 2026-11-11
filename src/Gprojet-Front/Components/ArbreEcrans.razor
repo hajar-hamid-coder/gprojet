@@ -1,0 +1,170 @@
+@using Gprojet.Backend.Contracts.Conception
+@using Gprojet.Front.Models.Conception
+@using Microsoft.AspNetCore.Components.Web
+@inject IStringLocalizer<Textes> T
+@inject NavigationManager Navigation
+
+@* Arbre ARIA des écrans par module fonctionnel ; sous chaque écran, ses parcours (actions de navigation). Clavier : flèches, Début/Fin, Entrée ouvre la fiche. *@
+@if (Arborescence.Modules.Count == 0)
+{
+    <div class="empty-state" role="status">
+        <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
+        <p class="title">@T["EcrVide"]</p>
+        <p class="desc">@T["EcrVideDesc"]</p>
+    </div>
+}
+else
+{
+    <ul class="arbre-org arbre-ecrans" role="tree" aria-label="@T["EcrArbreTitre"]">
+        @foreach (var m in Arborescence.Modules)
+        {
+            <li role="treeitem" @key="CleM(m)" tabindex="@Tab(CleM(m))" aria-level="1" aria-expanded="@(Deplie(CleM(m)) ? "true" : "false")" aria-labelledby="@Id(CleM(m))"
+                @ref="_elements[CleM(m)]" @onkeydown="e => ToucheAsync(e, CleM(m))" @onkeydown:stopPropagation @onfocus="() => _actif = CleM(m)">
+                <div class="arbre-ligne" @onclick="() => Basculer(CleM(m))">
+                    <span class="arbre-bascule" aria-hidden="true"><i class="fa-solid @(Deplie(CleM(m)) ? "fa-chevron-down" : "fa-chevron-right")"></i></span>
+                    <span class="arbre-libelle" id="@Id(CleM(m))">@(m.Module ?? T["EcrSansModule"].Value)</span>
+                    <span class="arbre-sigle">(@m.Ecrans.Count)</span>
+                </div>
+                @if (Deplie(CleM(m)))
+                {
+                    <ul role="group">
+                        @foreach (var e in m.Ecrans)
+                        {
+                            <li role="treeitem" @key="CleE(e)" tabindex="@Tab(CleE(e))" aria-level="2" aria-labelledby="@Id(CleE(e))"
+                                aria-expanded="@(e.Liens.Count == 0 ? null : (Deplie(CleE(e)) ? "true" : "false"))"
+                                @ref="_elements[CleE(e)]" @onkeydown="x => ToucheAsync(x, CleE(e))" @onkeydown:stopPropagation @onfocus="() => _actif = CleE(e)">
+                                <div class="arbre-ligne" @onclick="() => Ouvrir(e.Id)">
+                                    @if (e.Liens.Count != 0)
+                                    {
+                                        <span class="arbre-bascule" aria-hidden="true" @onclick="() => Basculer(CleE(e))" @onclick:stopPropagation><i class="fa-solid @(Deplie(CleE(e)) ? "fa-chevron-down" : "fa-chevron-right")"></i></span>
+                                    }
+                                    else
+                                    {
+                                        <span class="arbre-bascule" aria-hidden="true"></span>
+                                    }
+                                    <span class="arbre-libelle" id="@Id(CleE(e))">@e.Code @e.Nom</span>
+                                    <span class="status-badge @ApparenceEcrans.Classe(e.Statut)"><i class="fa-solid @ApparenceEcrans.Icone(e.Statut)" aria-hidden="true"></i> @T["EcrStatut" + e.Statut]</span>
+                                    <a class="arbre-sigle" href="projets/@ProjetId/conception/ecrans/@e.Id" tabindex="-1">@T["EcrOuvrir"]</a>
+                                </div>
+                                @if (e.Liens.Count != 0 && Deplie(CleE(e)))
+                                {
+                                    <ul role="group">
+                                        @foreach (var l in e.Liens)
+                                        {
+                                            <li role="treeitem" @key="CleL(l)" tabindex="@Tab(CleL(l))" aria-level="3" aria-labelledby="@Id(CleL(l))"
+                                                @ref="_elements[CleL(l)]" @onkeydown="x => ToucheAsync(x, CleL(l))" @onkeydown:stopPropagation @onfocus="() => _actif = CleL(l)">
+                                                <div class="arbre-ligne" @onclick="() => Ouvrir(l.EcranCibleId)">
+                                                    <span class="arbre-bascule" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                                                    <span class="arbre-libelle" id="@Id(CleL(l))">@l.Libelle</span>
+                                                    <span class="arbre-sigle">@T["EcrParcoursVers", CodeDe(l.EcranCibleId)]</span>
+                                                </div>
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private sealed record Noeud(string Cle, string? Parent, Guid? EcranId, bool AEnfants);
+
+    private readonly HashSet<string> _replies = [];
+    private readonly Dictionary<string, ElementReference> _elements = [];
+    private string? _actif;
+
+    [Parameter, EditorRequired] public ArborescenceEcransDto Arborescence { get; set; } = new([]);
+
+    [Parameter, EditorRequired] public Guid ProjetId { get; set; }
+
+    private string Id(string cle) => "arbre-ecr-" + cle.Replace(':', '-');
+
+    private static string CleM(ModuleEcransDto m) => "m:" + (m.Module ?? "");
+
+    private static string CleE(NoeudEcranDto e) => "e:" + e.Id;
+
+    private static string CleL(LienParcoursDto l) => "l:" + l.ActionId;
+
+    private bool Deplie(string cle) => !_replies.Contains(cle);
+
+    private string? Premier => Arborescence.Modules.Count == 0 ? null : "m:" + (Arborescence.Modules[0].Module ?? "");
+
+    private int Tab(string cle) => (_actif ?? Premier) == cle ? 0 : -1;
+
+    private string CodeDe(Guid ecranId) =>
+        Arborescence.Modules.SelectMany(m => m.Ecrans).FirstOrDefault(e => e.Id == ecranId)?.Code ?? "";
+
+    private void Basculer(string cle)
+    {
+        if (!_replies.Remove(cle))
+        {
+            _replies.Add(cle);
+        }
+    }
+
+    private void Ouvrir(Guid ecranId) => Navigation.NavigateTo($"projets/{ProjetId}/conception/ecrans/{ecranId}");
+
+    private IEnumerable<Noeud> Tous()
+    {
+        foreach (var m in Arborescence.Modules)
+        {
+            var cleM = CleM(m);
+            yield return new Noeud(cleM, null, null, m.Ecrans.Count != 0);
+            foreach (var e in m.Ecrans)
+            {
+                var cleE = CleE(e);
+                yield return new Noeud(CleE(e), CleM(m), e.Id, e.Liens.Count != 0);
+                foreach (var l in e.Liens)
+                {
+                    yield return new Noeud("l:" + l.ActionId, CleE(e), l.EcranCibleId, false);
+                }
+            }
+        }
+    }
+
+    private List<Noeud> Visibles()
+    {
+        var tous = Tous().ToList();
+        var parCle = tous.ToDictionary(n => n.Cle);
+        bool Visible(Noeud n) => n.Parent is null || (Deplie(n.Parent) && Visible(parCle[n.Parent]));
+        return [.. tous.Where(Visible)];
+    }
+
+    private async Task ToucheAsync(KeyboardEventArgs e, string cle)
+    {
+        var visibles = Visibles();
+        var i = visibles.FindIndex(n => n.Cle == cle);
+        var n = visibles[i];
+        string? cible = null;
+        switch (e.Key)
+        {
+            case "ArrowDown": cible = i + 1 < visibles.Count ? visibles[i + 1].Cle : null; break;
+            case "ArrowUp": cible = i > 0 ? visibles[i - 1].Cle : null; break;
+            case "Home": cible = visibles[0].Cle; break;
+            case "End": cible = visibles[^1].Cle; break;
+            case "ArrowRight":
+                if (n.AEnfants && !Deplie(cle)) { Basculer(cle); }
+                else if (n.AEnfants) { cible = visibles[i + 1].Cle; }
+                break;
+            case "ArrowLeft":
+                if (n.AEnfants && Deplie(cle)) { Basculer(cle); }
+                else { cible = n.Parent; }
+                break;
+            case "Enter" or " ":
+                if (n.EcranId is { } ecran) { Ouvrir(ecran); }
+                else { Basculer(cle); }
+                break;
+        }
+
+        if (cible is not null && _elements.TryGetValue(cible, out var element))
+        {
+            _actif = cible;
+            await element.FocusAsync();
+        }
+    }
+}

@@ -17,7 +17,7 @@ public sealed class ActionEcranConfiguration : ConfigurationEntiteAuditable<Acti
         builder.Property(e => e.EndpointApi).HasMaxLength(300);
         builder.Property(e => e.Message).HasMaxLength(500);
 
-        builder.HasOne(e => e.Ecran).WithMany().HasForeignKey(e => e.EcranId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne(e => e.Ecran).WithMany(x => x.Actions).HasForeignKey(e => e.EcranId).OnDelete(DeleteBehavior.Cascade);
         builder.HasOne(e => e.EcranCible).WithMany().HasForeignKey(e => e.EcranCibleId).OnDelete(DeleteBehavior.SetNull);
 
         builder.HasIndex(e => new { e.EcranId, e.Ordre }, "ix_action_ecran_ecran");

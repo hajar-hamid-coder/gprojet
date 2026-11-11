@@ -19,6 +19,7 @@ public sealed class GenerationService(IGenerationRepository depot) : IGeneration
         var templates = ResolutionTemplates.Resoudre(TemplatesEmbarques.Tous, await depot.ListerTemplatesAsync(config?.Id, ct), config?.Id);
         var types = new CorrespondancesTypes(await depot.CorrespondancesAsync(CibleCorrespondance.Postgresql, ct),
             await depot.CorrespondancesAsync(CibleCorrespondance.Csharp, ct));
-        return MoteurGeneration.Generer(complet, types, config, templates);
+        var ecrans = await depot.ListerEcransAsync(complet.ProjetId, ct);
+        return MoteurGeneration.Generer(complet, types, config, templates, ecrans: ecrans);
     }
 }

@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-10 14:10 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-10 15:47 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ _Mis à jour le 2026-11-10 14:10 par scripts/backlog.py — ne pas modifier à l
 | P11 | Générateur de code | ✅ VALIDEE | opus | 7/7 |
 | P12 | Intégration GitLab | ✅ VALIDEE | sonnet | 6/6 |
 | P13 | Déploiement Docker | ✅ VALIDEE | sonnet | 5/5 |
-| P14 | Cadrage, exigences et conception des écrans | 🔄 EN_COURS | sonnet | 3/6 |
+| P14 | Cadrage, exigences et conception des écrans | 🔄 EN_COURS | sonnet | 4/6 |
 | P15 | Qualité, recette et DevSecOps | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
@@ -826,13 +826,13 @@ _Mis à jour le 2026-11-10 14:10 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : score RICE calculé exact ; la note de cadrage contient les sections du modèle.
 
 ### P14-T04 · Exigences, user stories et changements
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P14-T01
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P14-T01
 
 **Explication** : exigences fonctionnelles / non fonctionnelles numérotées, user stories, critères Gherkin, règles de gestion RG-xxx, glossaire, demandes de changement avec analyse d'impact en jours-homme et validation.
 **Test de validation** : tests : numérotation continue par projet ; une demande de changement validée crée une nouvelle version de l'exigence sans perdre l'ancienne.
 
 ### P14-T05 · Conception des écrans
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P14-T04
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P14-T04
 
 **Explication** : inventaire des écrans, fiche écran (composants, champs liés aux attributs du modèle, actions, règles), arborescence et parcours, wireframes simples en glisser-déposer ; ces fiches alimentent les templates de pages du générateur.
 **Test de validation** : tests : un champ lié à un attribut obligatoire hérite de la contrainte ; génération de page (P11) utilisant la fiche écran → ordre des champs respecté.

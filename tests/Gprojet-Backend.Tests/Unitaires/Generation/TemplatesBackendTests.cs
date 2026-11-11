@@ -146,6 +146,9 @@ public sealed partial class TemplatesBackendTests
         public Task<IReadOnlyDictionary<TypeLogique, string>> CorrespondancesAsync(CibleCorrespondance cible, CancellationToken ct = default) =>
             Task.FromResult(cible == CibleCorrespondance.Postgresql ? MoteurGenerationTests.Types.Postgresql : MoteurGenerationTests.Types.Csharp);
 
+        public Task<IReadOnlyList<Gprojet.Backend.Entities.Conception.Ecran>> ListerEcransAsync(Guid projetId, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<Gprojet.Backend.Entities.Conception.Ecran>>([]);
+
         public void AjouterExecution(ExecutionGeneration execution) => throw new NotSupportedException();
 
         public void Ajouter(Gprojet.Backend.Entities.EntiteAuditable entite) => throw new NotSupportedException();

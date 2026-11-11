@@ -1,0 +1,50 @@
+@using Gprojet.Backend.Contracts.Conception
+@using Gprojet.Front.Models.Conception
+@inject IStringLocalizer<Textes> T
+
+@* Wireframe simple : un bloc par champ, dans l'ordre de la fiche (grille à deux colonnes). Les blocs se réordonnent au glisser-déposer ; l'alternative clavier est
+   la liste des champs (boutons Monter / Descendre). Le schéma ne stocke pas de position x/y : l'ordre fait foi. *@
+@if (Champs.Count == 0)
+{
+    <p class="fiche-attente" role="status">@T["EcrWireframeVide"]</p>
+}
+else
+{
+    <ol class="wireframe" aria-label="@T["EcrWireframeTitre"]">
+        @foreach (var c in Champs)
+        {
+            <li @key="c.Id" class="wf-bloc wf-@c.TypeChamp.ToString().ToLowerInvariant() @(_survol == c.Id ? "survol" : null)" draggable="@(Editable ? "true" : null)" data-champ="@c.NomTechnique"
+                @ondragstart="() => OnGlisse.InvokeAsync(c.Id)" @ondragover="() => { }" @ondragover:preventDefault="Editable"
+                @ondragenter="() => _survol = c.Id" @ondragleave="() => _survol = null"
+                @ondrop="() => Deposer(c.Id)" @ondrop:preventDefault>
+                <span class="wf-etiquette">
+                    <span>@c.Libelle</span>
+                    @if (c.Contraintes.Obligatoire)
+                    {
+                        <span aria-hidden="true">*</span>
+                        <span class="sr-only">@T["EcrObligatoire"]</span>
+                    }
+                </span>
+                <span class="wf-controle" aria-hidden="true"><i class="fa-solid @ApparenceEcrans.IconeComposant(c.TypeChamp)"></i> @T["EcrComposant" + c.TypeChamp]</span>
+            </li>
+        }
+    </ol>
+}
+
+@code {
+    private Guid? _survol;
+
+    [Parameter, EditorRequired] public IReadOnlyList<ChampEcranDto> Champs { get; set; } = [];
+
+    [Parameter] public bool Editable { get; set; }
+
+    [Parameter] public EventCallback<Guid> OnGlisse { get; set; }
+
+    [Parameter] public EventCallback<Guid> OnDepose { get; set; }
+
+    private Task Deposer(Guid avant)
+    {
+        _survol = null;
+        return OnDepose.InvokeAsync(avant);
+    }
+}

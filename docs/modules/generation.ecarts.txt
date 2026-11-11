@@ -1,6 +1,5 @@
 [DTO-ABSENT] AbonnementListeDto : absent du réel
 [DTO-ABSENT] AbsenceListeDto : absent du réel
-[DTO-ABSENT] ActionEcranDto : absent du réel
 [DTO-ABSENT] ActionEcranListeDto : absent du réel
 [DTO-ABSENT] AffectationProjetDto : absent du réel
 [DTO-ABSENT] AffectationProjetListeDto : absent du réel
@@ -11,7 +10,6 @@
 [DTO-ABSENT] AttributListeDto : absent du réel
 [DTO-ABSENT] BaselineListeDto : absent du réel
 [DTO-ABSENT] CategorieActiviteListeDto : absent du réel
-[DTO-ABSENT] ChampEcranDto : absent du réel
 [DTO-ABSENT] ChampEcranListeDto : absent du réel
 [DTO-ABSENT] ChronometreListeDto : absent du réel
 [DTO-ABSENT] CleEtrangereListeDto : absent du réel
@@ -98,7 +96,6 @@
 [DTO-ABSENT] DerogationOrdreDto : absent du réel
 [DTO-ABSENT] DerogationOrdreListeDto : absent du réel
 [DTO-ABSENT] DiagrammeListeDto : absent du réel
-[DTO-ABSENT] EcranDto : absent du réel
 [DTO-ABSENT] EcranListeDto : absent du réel
 [DTO-ABSENT] ElementDiagrammeListeDto : absent du réel
 [DTO-ABSENT] ElementRaidListeDto : absent du réel
@@ -238,6 +235,11 @@
 [DTO-PROPRIETE] AbsenceDto : AgentLibelle:String absent du réel
 [DTO-PROPRIETE] AbsenceDto : Type:AbsenceType absent du réel
 [DTO-PROPRIETE] AbsenceDto : Type:TypeAbsenceDto absent du généré
+[DTO-PROPRIETE] ActionEcranDto : EcranCibleLibelle:String absent du réel
+[DTO-PROPRIETE] ActionEcranDto : EcranLibelle:String absent du réel
+[DTO-PROPRIETE] ActionEcranDto : TypeAction:ActionEcranTypeAction absent du réel
+[DTO-PROPRIETE] ActionEcranDto : TypeAction:TypeDeAction absent du généré
+[DTO-PROPRIETE] ActionEcranDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] AgentDto : Competences:IReadOnlyList<AgentCompetenceDto> absent du généré
 [DTO-PROPRIETE] AgentDto : EntiteCode:String absent du généré
 [DTO-PROPRIETE] AgentDto : EntiteLibelle:String absent du réel
@@ -266,6 +268,12 @@
 [DTO-PROPRIETE] BaselineDto : CreePar:Guid? absent du généré
 [DTO-PROPRIETE] BaselineDto : ProjetLibelle:String absent du réel
 [DTO-PROPRIETE] BaselineDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] ChampEcranDto : AttributLibelle:String absent du réel
+[DTO-PROPRIETE] ChampEcranDto : Contraintes:ContraintesChampDto absent du généré
+[DTO-PROPRIETE] ChampEcranDto : EcranLibelle:String absent du réel
+[DTO-PROPRIETE] ChampEcranDto : TypeChamp:ChampEcranTypeChamp absent du réel
+[DTO-PROPRIETE] ChampEcranDto : TypeChamp:TypeDeChamp absent du généré
+[DTO-PROPRIETE] ChampEcranDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] ChronometreDto : AgentId:Guid absent du réel
 [DTO-PROPRIETE] ChronometreDto : AgentLibelle:String absent du réel
 [DTO-PROPRIETE] ChronometreDto : CategorieLibelle:String absent du réel
@@ -390,6 +398,16 @@
 [DTO-PROPRIETE] DiagrammeDto : Version:Int32 absent du réel
 [DTO-PROPRIETE] DiagrammeDto : Version:UInt32 absent du généré
 [DTO-PROPRIETE] DiagrammeDto : VersionLigne:UInt32 absent du réel
+[DTO-PROPRIETE] EcranDto : Code:String absent du généré
+[DTO-PROPRIETE] EcranDto : EntiteLibelle:String absent du réel
+[DTO-PROPRIETE] EcranDto : NombreActions:Int32 absent du généré
+[DTO-PROPRIETE] EcranDto : NombreChamps:Int32 absent du généré
+[DTO-PROPRIETE] EcranDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] EcranDto : Statut:EcranStatut absent du réel
+[DTO-PROPRIETE] EcranDto : Statut:StatutDeEcran absent du généré
+[DTO-PROPRIETE] EcranDto : TypeEcran:EcranTypeEcran absent du réel
+[DTO-PROPRIETE] EcranDto : TypeEcran:TypeDeEcran absent du généré
+[DTO-PROPRIETE] EcranDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] ElementDiagrammeDto : DiagrammeLibelle:String absent du réel
 [DTO-PROPRIETE] ElementDiagrammeDto : Style:JsonDocument absent du réel
 [DTO-PROPRIETE] ElementDiagrammeDto : TypeElement:ElementDiagrammeTypeElement absent du réel
@@ -1291,7 +1309,9 @@
 [ENT-NAVIGATION] commun.commentaire : Enfants absent du généré
 [ENT-NAVIGATION] conception.ecran : ActionEcransEcranCible absent du réel
 [ENT-NAVIGATION] conception.ecran : ActionEcransFkActionEcranEcran absent du réel
+[ENT-NAVIGATION] conception.ecran : Actions absent du généré
 [ENT-NAVIGATION] conception.ecran : ChampEcrans absent du réel
+[ENT-NAVIGATION] conception.ecran : Champs absent du généré
 [ENT-NAVIGATION] conception.ecran : LienTracabilites absent du réel
 [ENT-NAVIGATION] deploiement.environnement : ExecutionDeploiements absent du réel
 [ENT-NAVIGATION] exigences.exigence : DemandeChangements absent du réel
@@ -1518,7 +1538,6 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Modelisation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Reporting absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Contracts : Conception absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Reporting absent du généré
@@ -1531,20 +1550,16 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Jobs absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Modelisation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Stockage absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Mapping : Conception absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Reporting absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Conception absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Audit absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Repositories : Conception absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Migrations absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Reporting absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Services : Conception absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Reporting absent du généré
@@ -1561,12 +1576,10 @@
 [STRUCT-MODULE] src/Gprojet-Front/Api : Projets absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Temps absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Commun absent du réel
-[STRUCT-MODULE] src/Gprojet-Front/Models : Conception absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Commun absent du réel
-[STRUCT-MODULE] src/Gprojet-Front/Pages : Conception absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Services : Cadrage absent du réel

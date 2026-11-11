@@ -1,5 +1,6 @@
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities;
+using Gprojet.Backend.Entities.Conception;
 using Gprojet.Backend.Entities.Modelisation;
 
 namespace Gprojet.Backend.Repositories.Generation;
@@ -16,6 +17,9 @@ public interface IGenerationRepository
 
     /// <summary>Types physiques par type logique pour une cible (<c>modelisation.correspondance_type</c>).</summary>
     Task<IReadOnlyDictionary<TypeLogique, string>> CorrespondancesAsync(CibleCorrespondance cible, CancellationToken ct = default);
+
+    /// <summary>Écrans du projet liés à une entité, avec champs ordonnés (attribut chargé) et actions (non suivis) : fiches écran du modèle de rendu.</summary>
+    Task<IReadOnlyList<Ecran>> ListerEcransAsync(Guid projetId, CancellationToken ct = default);
 
     void AjouterExecution(ExecutionGeneration execution);
 

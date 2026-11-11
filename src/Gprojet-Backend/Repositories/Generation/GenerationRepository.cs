@@ -1,5 +1,6 @@
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Entities;
+using Gprojet.Backend.Entities.Conception;
 using Gprojet.Backend.Entities.Modelisation;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,6 +17,12 @@ internal sealed class GenerationRepository(GpDbContext db) : IGenerationReposito
     public async Task<IReadOnlyDictionary<TypeLogique, string>> CorrespondancesAsync(CibleCorrespondance cible, CancellationToken ct = default) =>
         (await db.Set<CorrespondanceType>().AsNoTracking().Where(c => c.Cible == cible).ToListAsync(ct))
             .ToDictionary(c => ValeurEnumSql.DepuisSql<TypeLogique>(c.TypeLogique), c => c.TypePhysique);
+
+    public async Task<IReadOnlyList<Ecran>> ListerEcransAsync(Guid projetId, CancellationToken ct = default) =>
+        await db.Set<Ecran>().AsNoTracking().Where(e => e.ProjetId == projetId && e.EntiteId != null)
+            .Include(e => e.Champs.OrderBy(c => c.Ordre)).ThenInclude(c => c.Attribut)
+            .Include(e => e.Actions.OrderBy(a => a.Ordre))
+            .OrderBy(e => e.Numero).AsSplitQuery().ToListAsync(ct);
 
     public void AjouterExecution(ExecutionGeneration execution) => db.Add(execution);
 

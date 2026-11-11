@@ -1043,3 +1043,14 @@
 - **2026-11-10 15:24** — NOTE P14-T04 — exécuteur OK (essai 1) : ExigencesApi+ModelePlateforme 8/8, non-régression 153/153, Dogfooding 1/1, front 319/319, comparer-schema 0 écart (81 tables, colonnes de version ajoutées) ; AntiFuite : plantage de l'hôte une fois (9 passés), relancé 5/5 (suite Projets) → à rejouer
 - **2026-11-10 15:47** — Hypothèse H-268 créée pour P14-T04 (bloquante : non).
 - **2026-11-10 15:47** — NOTE P14-T04 — vérificateur OK (essai 1) : ExigencesApi 7/7 ×3, CadrageApi 8, Architecture 27, Entites 74, ModeleEf|ModelePlateforme 6, Perimetre 23, Dogfooding 1/1, AntiFuite 14/14 (seul), front 319/319, comparer-schema 0 écart, aucun avis ; réserves : AtelierService lit 2 constantes de Contracts (dette T02), modelisation.md non recalé (non contrôlé par test), boutons de décision visibles à tout agent en écriture (serveur 403)
+- **2026-11-10 15:47** — NOTE P14-T04 — commit 97898ca
+- **2026-11-10 15:47** — P14-T04 EN_COURS → A_VALIDER — preuve : ExigencesApiTests 7/7 ×3 passes (numérotation EXG/US/RG/DC continue par projet, 8 créations parallèles sans doublon ; demande acceptée → version 2 courante + version 1 conservée consultable ; séparation des tâches 403 ; double décision 409) ; comparer-schema 0 écart ; CadrageApi 8, Architecture 27, Entites 74, Perimetre 23, Dogfooding 1/1, AntiFuite 14/14, front 319/319 ; aucun avis NuGet ; vérificateur OK ; commit 97898ca
+- **2026-11-10 15:47** — P14-T05 NON_FAIT → EN_COURS
+- **2026-11-10 15:47** — NOTE P14-T05 — délégué à executeur-sonnet (essai 1)
+- **2026-11-11 08:49** — NOTE P14-T05 — exécuteur sonnet (essai 1) bloqué par le watchdog de flux (stalled 600 s) pendant l'exploration : reprise via SendMessage sans repartir de zéro
+- **2026-11-11 09:14** — Hypothèse H-269 créée pour P14-T05 (bloquante : non).
+- **2026-11-11 09:14** — Hypothèse H-270 créée pour P14-T05 (bloquante : non).
+- **2026-11-11 09:14** — Hypothèse H-271 créée pour P14-T05 (bloquante : non).
+- **2026-11-11 09:14** — Hypothèse H-272 créée pour P14-T05 (bloquante : non).
+- **2026-11-11 09:14** — NOTE P14-T05 — exécuteur OK (essai 1, repris après blocage du flux) : Conception|FicheEcran|EcransApi 27, lot 300/300 (Generation, Architecture, Entites, Perimetre), AntiFuite 14/14, Dogfooding 1/1, front 332/332 ; ÉCHEC OpenAPI signalé : DocumentationOrganisationTests.Le_tableau_des_endpoints_correspond_exactement_a_lopenapi (/openapi/v1.json 500, JsonException Guid) — non élucidé, à départager par le vérificateur
+- **2026-11-11 09:41** — NOTE P14-T05 — vérificateur OK (essai 1) : EcransApi 7, Conception 18, FicheEcran 3, Generation 174, Architecture 27, Entites 74, Perimetre 23, Dogfooding 1/1, AntiFuite 14/14, front 332/332 ; test OpenAPI en échec = régression de P13-T05 (223b31c : IndicateursDoraDto Guid EnvironnementId = default), pas de T05 → correctif séparé ; réserve : NU1902 WebUtilities 2.3.0 transitif sur restauration neuve

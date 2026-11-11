@@ -1576,4 +1576,125 @@
   <data name="ExgGloEnregistreOk" xml:space="preserve"><value>Terme enregistré</value></data>
   <data name="ExgGloSupprimeOk" xml:space="preserve"><value>Terme supprimé</value></data>
   <data name="FpExigences" xml:space="preserve"><value>Exigences</value></data>
+  <data name="FpEcrans" xml:space="preserve"><value>Écrans</value></data>
+  <data name="EcrTitrePage" xml:space="preserve"><value>Conception des écrans</value></data>
+  <data name="EcrFicheTitre" xml:space="preserve"><value>Fiche écran</value></data>
+  <data name="EcrCaption" xml:space="preserve"><value>Inventaire des écrans du projet</value></data>
+  <data name="EcrErreur" xml:space="preserve"><value>Impossible de charger les écrans.</value></data>
+  <data name="EcrVide" xml:space="preserve"><value>Aucun écran</value></data>
+  <data name="EcrVideDesc" xml:space="preserve"><value>Créez le premier écran de l'application : chaque écran reçoit un numéro ECR-nnn.</value></data>
+  <data name="EcrAjouter" xml:space="preserve"><value>Nouvel écran</value></data>
+  <data name="EcrAjouterTitre" xml:space="preserve"><value>Nouvel écran</value></data>
+  <data name="EcrModifierTitre" xml:space="preserve"><value>Modifier l'écran</value></data>
+  <data name="EcrEnregistreOk" xml:space="preserve"><value>Écran {0} enregistré</value></data>
+  <data name="EcrSupprimeOk" xml:space="preserve"><value>Écran supprimé</value></data>
+  <data name="EcrRetourInventaire" xml:space="preserve"><value>Retour à l'inventaire des écrans</value></data>
+  <data name="EcrVues" xml:space="preserve"><value>Mode d'affichage</value></data>
+  <data name="EcrVueListe" xml:space="preserve"><value>Liste</value></data>
+  <data name="EcrVueArbre" xml:space="preserve"><value>Arborescence</value></data>
+  <data name="EcrArbreTitre" xml:space="preserve"><value>Arborescence des écrans par module</value></data>
+  <data name="EcrSansModule" xml:space="preserve"><value>Sans module</value></data>
+  <data name="EcrOuvrir" xml:space="preserve"><value>Ouvrir</value></data>
+  <data name="EcrParcoursVers" xml:space="preserve"><value>vers {0}</value></data>
+  <data name="EcrColCode" xml:space="preserve"><value>Code</value></data>
+  <data name="EcrColChamps" xml:space="preserve"><value>Champs</value></data>
+  <data name="EcrColActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="EcrColOrdre" xml:space="preserve"><value>Ordre</value></data>
+  <data name="EcrColContraintes" xml:space="preserve"><value>Contraintes</value></data>
+  <data name="EcrNom" xml:space="preserve"><value>Nom de l'écran</value></data>
+  <data name="EcrType" xml:space="preserve"><value>Type</value></data>
+  <data name="EcrStatut" xml:space="preserve"><value>Statut</value></data>
+  <data name="EcrModule" xml:space="preserve"><value>Module fonctionnel</value></data>
+  <data name="EcrEntite" xml:space="preserve"><value>Entité du modèle</value></data>
+  <data name="EcrEntiteLiee" xml:space="preserve"><value>Entité liée</value></data>
+  <data name="EcrAucuneEntite" xml:space="preserve"><value>Aucune entité</value></data>
+  <data name="EcrDescription" xml:space="preserve"><value>Description</value></data>
+  <data name="EcrProfils" xml:space="preserve"><value>Profils autorisés</value></data>
+  <data name="EcrFiltreTous" xml:space="preserve"><value>Tous</value></data>
+  <data name="EcrRecherche" xml:space="preserve"><value>Nom</value></data>
+  <data name="EcrRechercher" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="EcrPagination" xml:space="preserve"><value>Pagination des écrans</value></data>
+  <data name="EcrModifier" xml:space="preserve"><value>Modifier</value></data>
+  <data name="EcrSupprimer" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="EcrResume" xml:space="preserve"><value>Résumé de l'écran</value></data>
+  <data name="EcrSupprimerTitre" xml:space="preserve"><value>Supprimer l'écran</value></data>
+  <data name="EcrSupprimerConfirm" xml:space="preserve"><value>Supprimer l'écran {0} avec ses champs et ses actions ?</value></data>
+  <data name="EcrChamps" xml:space="preserve"><value>Champs</value></data>
+  <data name="EcrChampsCaption" xml:space="preserve"><value>Champs de l'écran dans l'ordre d'affichage</value></data>
+  <data name="EcrChampsVide" xml:space="preserve"><value>Aucun champ</value></data>
+  <data name="EcrChampsVideDesc" xml:space="preserve"><value>Ajoutez des champs ou créez-les depuis l'entité du modèle.</value></data>
+  <data name="EcrChampsAide" xml:space="preserve"><value>Glissez une ligne ou un bloc du wireframe pour réordonner ; les boutons Monter et Descendre font de même au clavier.</value></data>
+  <data name="EcrChampAjouter" xml:space="preserve"><value>Ajouter un champ</value></data>
+  <data name="EcrChampAjouterTitre" xml:space="preserve"><value>Nouveau champ</value></data>
+  <data name="EcrChampModifierTitre" xml:space="preserve"><value>Modifier le champ</value></data>
+  <data name="EcrChampEnregistreOk" xml:space="preserve"><value>Champ enregistré</value></data>
+  <data name="EcrChampSupprimeOk" xml:space="preserve"><value>Champ supprimé</value></data>
+  <data name="EcrChampDeplace" xml:space="preserve"><value>Champ {0} en position {1}</value></data>
+  <data name="EcrChampAttribut" xml:space="preserve"><value>Attribut du modèle</value></data>
+  <data name="EcrChampLibre" xml:space="preserve"><value>Champ libre (sans attribut)</value></data>
+  <data name="EcrChampLibelle" xml:space="preserve"><value>Libellé</value></data>
+  <data name="EcrChampNomTechnique" xml:space="preserve"><value>Nom technique</value></data>
+  <data name="EcrChampComposant" xml:space="preserve"><value>Composant</value></data>
+  <data name="EcrComposantDefaut" xml:space="preserve"><value>Par défaut (selon l'attribut)</value></data>
+  <data name="EcrChampObligatoire" xml:space="preserve"><value>Obligatoire</value></data>
+  <data name="EcrChampRegle" xml:space="preserve"><value>Règle de validation</value></data>
+  <data name="EcrChampSource" xml:space="preserve"><value>Source des valeurs</value></data>
+  <data name="EcrObligatoire" xml:space="preserve"><value>Obligatoire</value></data>
+  <data name="EcrObligatoireHerite" xml:space="preserve"><value>L'attribut lié est obligatoire : ce champ ne peut pas être facultatif.</value></data>
+  <data name="EcrHerite" xml:space="preserve"><value>hérité de l'attribut</value></data>
+  <data name="EcrHeritageTitre" xml:space="preserve"><value>Contraintes de l'attribut (lecture seule)</value></data>
+  <data name="EcrContrainteObligatoire" xml:space="preserve"><value>Obligatoire</value></data>
+  <data name="EcrContrainteLongueur" xml:space="preserve"><value>Longueur maximale</value></data>
+  <data name="EcrContrainteUnique" xml:space="preserve"><value>Unique</value></data>
+  <data name="EcrLongueurMax" xml:space="preserve"><value>max {0} caractères</value></data>
+  <data name="EcrDepuisEntite" xml:space="preserve"><value>Créer les champs depuis l'entité</value></data>
+  <data name="EcrDepuisEntiteSans" xml:space="preserve"><value>Liez d'abord l'écran à une entité du modèle.</value></data>
+  <data name="EcrDepuisEntiteOk" xml:space="preserve"><value>{0} champ(s) créé(s)</value></data>
+  <data name="EcrMonterAria" xml:space="preserve"><value>Monter le champ {0}</value></data>
+  <data name="EcrDescendreAria" xml:space="preserve"><value>Descendre le champ {0}</value></data>
+  <data name="EcrModifierChampAria" xml:space="preserve"><value>Modifier le champ {0}</value></data>
+  <data name="EcrSupprimerChampAria" xml:space="preserve"><value>Supprimer le champ {0}</value></data>
+  <data name="EcrSupprimerChampTitre" xml:space="preserve"><value>Supprimer le champ</value></data>
+  <data name="EcrSupprimerChampConfirm" xml:space="preserve"><value>Supprimer le champ « {0} » ?</value></data>
+  <data name="EcrWireframeTitre" xml:space="preserve"><value>Wireframe de l'écran</value></data>
+  <data name="EcrWireframeVide" xml:space="preserve"><value>Le wireframe apparaît dès qu'un champ existe.</value></data>
+  <data name="EcrActions" xml:space="preserve"><value>Actions et parcours</value></data>
+  <data name="EcrActionsVide" xml:space="preserve"><value>Aucune action</value></data>
+  <data name="EcrActionAjouter" xml:space="preserve"><value>Ajouter une action</value></data>
+  <data name="EcrActionAjouterTitre" xml:space="preserve"><value>Nouvelle action</value></data>
+  <data name="EcrActionModifierTitre" xml:space="preserve"><value>Modifier l'action</value></data>
+  <data name="EcrActionEnregistreOk" xml:space="preserve"><value>Action enregistrée</value></data>
+  <data name="EcrActionSupprimeOk" xml:space="preserve"><value>Action supprimée</value></data>
+  <data name="EcrActionLibelle" xml:space="preserve"><value>Libellé</value></data>
+  <data name="EcrActionType" xml:space="preserve"><value>Type d'action</value></data>
+  <data name="EcrActionCible" xml:space="preserve"><value>Écran cible (parcours)</value></data>
+  <data name="EcrAucuneCible" xml:space="preserve"><value>Aucun écran cible</value></data>
+  <data name="EcrActionEndpoint" xml:space="preserve"><value>Endpoint d'API</value></data>
+  <data name="EcrActionMessage" xml:space="preserve"><value>Message affiché</value></data>
+  <data name="EcrModifierActionAria" xml:space="preserve"><value>Modifier l'action {0}</value></data>
+  <data name="EcrSupprimerActionAria" xml:space="preserve"><value>Supprimer l'action {0}</value></data>
+  <data name="EcrSupprimerActionTitre" xml:space="preserve"><value>Supprimer l'action</value></data>
+  <data name="EcrSupprimerActionConfirm" xml:space="preserve"><value>Supprimer l'action « {0} » ?</value></data>
+  <data name="EcrTypeListe" xml:space="preserve"><value>Liste</value></data>
+  <data name="EcrTypeDetail" xml:space="preserve"><value>Détail</value></data>
+  <data name="EcrTypeFormulaire" xml:space="preserve"><value>Formulaire</value></data>
+  <data name="EcrTypeTableauDeBord" xml:space="preserve"><value>Tableau de bord</value></data>
+  <data name="EcrTypeAutre" xml:space="preserve"><value>Autre</value></data>
+  <data name="EcrStatutBrouillon" xml:space="preserve"><value>Brouillon</value></data>
+  <data name="EcrStatutAValider" xml:space="preserve"><value>À valider</value></data>
+  <data name="EcrStatutValide" xml:space="preserve"><value>Validé</value></data>
+  <data name="EcrComposantTexte" xml:space="preserve"><value>Champ de saisie</value></data>
+  <data name="EcrComposantZoneTexte" xml:space="preserve"><value>Zone de texte</value></data>
+  <data name="EcrComposantNombre" xml:space="preserve"><value>Nombre</value></data>
+  <data name="EcrComposantDate" xml:space="preserve"><value>Date</value></data>
+  <data name="EcrComposantListe" xml:space="preserve"><value>Liste de choix</value></data>
+  <data name="EcrComposantCaseACocher" xml:space="preserve"><value>Case à cocher</value></data>
+  <data name="EcrComposantFichier" xml:space="preserve"><value>Fichier</value></data>
+  <data name="EcrActionCreer" xml:space="preserve"><value>Créer</value></data>
+  <data name="EcrActionModifier" xml:space="preserve"><value>Modifier</value></data>
+  <data name="EcrActionSupprimer" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="EcrActionValider" xml:space="preserve"><value>Valider</value></data>
+  <data name="EcrActionExporter" xml:space="preserve"><value>Exporter</value></data>
+  <data name="EcrActionNaviguer" xml:space="preserve"><value>Naviguer</value></data>
+  <data name="EcrActionAutre" xml:space="preserve"><value>Autre</value></data>
 </root>

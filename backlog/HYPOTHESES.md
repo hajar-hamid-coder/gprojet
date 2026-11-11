@@ -1880,3 +1880,31 @@
 **Hypothèse retenue par défaut** : Dette héritée de P14-T02 : seules deux constantes de limites (post-its par session, votes par agent) sont lues dans Contracts, aucun DTO ; le test d'architecture le tolère ; à déplacer vers Common lors d'une prochaine passe
 **Impact si l'hypothèse est fausse** : Couplage Services→Contracts à supprimer pour respecter strictement les couches
 **Réponse utilisateur** : _en attente_
+
+### H-269 · P14-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-11 09:14
+**Question** : Comment représenter l'arborescence des écrans ?
+**Hypothèse retenue par défaut** : conception.ecran n'a pas de parent : arbre = modules fonctionnels puis écrans, parcours portés par action_ecran.ecran_cible_id ; boucles de parcours permises, aucun contrôle de cycle
+**Impact si l'hypothèse est fausse** : Colonne parent, migration et contrôle de cycle à ajouter si l'arborescence stricte est voulue
+**Réponse utilisateur** : _en attente_
+
+### H-270 · P14-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-11 09:14
+**Question** : Positions du wireframe, longueur et visibilité des champs ?
+**Hypothèse retenue par défaut** : Positions x/y non stockées (ordre des champs en grille à deux colonnes, le glisser-déposer renumérote) ; longueur effective = celle de l'attribut, surcharge validée en unitaire mais non exposée par l'API ; lecture seule et visibilité non gérées
+**Impact si l'hypothèse est fausse** : Colonnes dédiées sur champ_ecran et migration
+**Réponse utilisateur** : _en attente_
+
+### H-271 · P14-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-11 09:14
+**Question** : Comment la fiche écran alimente-t-elle le générateur ?
+**Hypothèse retenue par défaut** : Par ecran.entite_id (écran de plus petit numéro si plusieurs), seulement pour les entités du modèle généré ; le template front-page-edition ne consomme que l'ordre et l'obligatoire effectif, puis les attributs absents de la fiche ; composant et actions exposés dans entite.ecran mais inutilisés par les templates ; sans fiche la sortie est inchangée
+**Impact si l'hypothèse est fausse** : Correspondance par nom technique et templates liste/détail à étendre
+**Réponse utilisateur** : _en attente_
+
+### H-272 · P14-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-11 09:14
+**Question** : Quelles entités pour une fiche écran ?
+**Hypothèse retenue par défaut** : Le front liste les entités de tous les modèles du projet (Entité (Modèle vN)) ; le serveur impose seulement un modèle du même projet
+**Impact si l'hypothèse est fausse** : Restreindre à un modèle précis
+**Réponse utilisateur** : _en attente_

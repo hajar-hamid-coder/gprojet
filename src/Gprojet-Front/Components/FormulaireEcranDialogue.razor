@@ -1,0 +1,80 @@
+@using Gprojet.Backend.Contracts.Conception
+@using Gprojet.Front.Models.Conception
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T[Creation ? "EcrAjouterTitre" : "EcrModifierTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="ecr-nom">@T["EcrNom"]</label>
+            <InputText id="ecr-nom" class="form-input" @bind-Value="Formulaire.Nom" maxlength="@LimitesConception.NomMax" aria-required="true" />
+            <ValidationMessage For="() => Formulaire.Nom" role="alert" />
+        </div>
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="ecr-type">@T["EcrType"]</label>
+                <InputSelect id="ecr-type" class="form-input" @bind-Value="Formulaire.TypeEcran">
+                    @foreach (var t in Enum.GetValues<TypeDeEcran>())
+                    {
+                        <option value="@t">@T["EcrType" + t]</option>
+                    }
+                </InputSelect>
+            </div>
+            <div class="form-group">
+                <label for="ecr-statut">@T["EcrStatut"]</label>
+                <InputSelect id="ecr-statut" class="form-input" @bind-Value="Formulaire.Statut">
+                    @foreach (var s in Enum.GetValues<StatutDeEcran>())
+                    {
+                        <option value="@s">@T["EcrStatut" + s]</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="ecr-module">@T["EcrModule"]</label>
+            <InputText id="ecr-module" class="form-input" @bind-Value="Formulaire.ModuleFonctionnel" maxlength="@LimitesConception.ModuleMax" />
+        </div>
+        <div class="form-group">
+            <label for="ecr-entite">@T["EcrEntite"]</label>
+            <InputSelect id="ecr-entite" class="form-input" @bind-Value="Formulaire.EntiteId">
+                <option value="">@T["EcrAucuneEntite"]</option>
+                @foreach (var e in Entites)
+                {
+                    <option value="@e.EntiteId">@e.Libelle</option>
+                }
+            </InputSelect>
+        </div>
+        <div class="form-group">
+            <label for="ecr-description">@T["EcrDescription"]</label>
+            <InputTextArea id="ecr-description" class="form-input" @bind-Value="Formulaire.Description" rows="3" maxlength="@LimitesConception.DescriptionMax" />
+            <ValidationMessage For="() => Formulaire.Description" role="alert" />
+        </div>
+        <div class="form-group">
+            <label for="ecr-profils">@T["EcrProfils"]</label>
+            <InputText id="ecr-profils" class="form-input" @bind-Value="Formulaire.ProfilsAutorises" maxlength="@LimitesConception.ProfilsMax" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireEcran Formulaire { get; set; } = default!;
+
+    [Parameter] public IReadOnlyList<OptionEntite> Entites { get; set; } = [];
+
+    [Parameter] public bool Creation { get; set; }
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

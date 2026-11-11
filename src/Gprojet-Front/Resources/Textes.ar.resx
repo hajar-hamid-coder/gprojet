@@ -1576,4 +1576,125 @@
   <data name="ExgGloEnregistreOk" xml:space="preserve"><value>تم حفظ المصطلح</value></data>
   <data name="ExgGloSupprimeOk" xml:space="preserve"><value>تم حذف المصطلح</value></data>
   <data name="FpExigences" xml:space="preserve"><value>المتطلبات</value></data>
+  <data name="FpEcrans" xml:space="preserve"><value>الشاشات</value></data>
+  <data name="EcrTitrePage" xml:space="preserve"><value>تصميم الشاشات</value></data>
+  <data name="EcrFicheTitre" xml:space="preserve"><value>بطاقة الشاشة</value></data>
+  <data name="EcrCaption" xml:space="preserve"><value>جرد شاشات المشروع</value></data>
+  <data name="EcrErreur" xml:space="preserve"><value>تعذّر تحميل الشاشات.</value></data>
+  <data name="EcrVide" xml:space="preserve"><value>لا توجد شاشات</value></data>
+  <data name="EcrVideDesc" xml:space="preserve"><value>أنشئ أول شاشة للتطبيق: تحصل كل شاشة على رقم ECR-nnn.</value></data>
+  <data name="EcrAjouter" xml:space="preserve"><value>شاشة جديدة</value></data>
+  <data name="EcrAjouterTitre" xml:space="preserve"><value>شاشة جديدة</value></data>
+  <data name="EcrModifierTitre" xml:space="preserve"><value>تعديل الشاشة</value></data>
+  <data name="EcrEnregistreOk" xml:space="preserve"><value>تم حفظ الشاشة {0}</value></data>
+  <data name="EcrSupprimeOk" xml:space="preserve"><value>تم حذف الشاشة</value></data>
+  <data name="EcrRetourInventaire" xml:space="preserve"><value>العودة إلى جرد الشاشات</value></data>
+  <data name="EcrVues" xml:space="preserve"><value>طريقة العرض</value></data>
+  <data name="EcrVueListe" xml:space="preserve"><value>قائمة</value></data>
+  <data name="EcrVueArbre" xml:space="preserve"><value>شجرة</value></data>
+  <data name="EcrArbreTitre" xml:space="preserve"><value>شجرة الشاشات حسب الوحدة</value></data>
+  <data name="EcrSansModule" xml:space="preserve"><value>بدون وحدة</value></data>
+  <data name="EcrOuvrir" xml:space="preserve"><value>فتح</value></data>
+  <data name="EcrParcoursVers" xml:space="preserve"><value>إلى {0}</value></data>
+  <data name="EcrColCode" xml:space="preserve"><value>الرمز</value></data>
+  <data name="EcrColChamps" xml:space="preserve"><value>الحقول</value></data>
+  <data name="EcrColActions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="EcrColOrdre" xml:space="preserve"><value>الترتيب</value></data>
+  <data name="EcrColContraintes" xml:space="preserve"><value>القيود</value></data>
+  <data name="EcrNom" xml:space="preserve"><value>اسم الشاشة</value></data>
+  <data name="EcrType" xml:space="preserve"><value>النوع</value></data>
+  <data name="EcrStatut" xml:space="preserve"><value>الحالة</value></data>
+  <data name="EcrModule" xml:space="preserve"><value>الوحدة الوظيفية</value></data>
+  <data name="EcrEntite" xml:space="preserve"><value>كيان النموذج</value></data>
+  <data name="EcrEntiteLiee" xml:space="preserve"><value>كيان مرتبط</value></data>
+  <data name="EcrAucuneEntite" xml:space="preserve"><value>بدون كيان</value></data>
+  <data name="EcrDescription" xml:space="preserve"><value>الوصف</value></data>
+  <data name="EcrProfils" xml:space="preserve"><value>الملفات المسموح لها</value></data>
+  <data name="EcrFiltreTous" xml:space="preserve"><value>الكل</value></data>
+  <data name="EcrRecherche" xml:space="preserve"><value>الاسم</value></data>
+  <data name="EcrRechercher" xml:space="preserve"><value>بحث</value></data>
+  <data name="EcrPagination" xml:space="preserve"><value>ترقيم صفحات الشاشات</value></data>
+  <data name="EcrModifier" xml:space="preserve"><value>تعديل</value></data>
+  <data name="EcrSupprimer" xml:space="preserve"><value>حذف</value></data>
+  <data name="EcrResume" xml:space="preserve"><value>ملخص الشاشة</value></data>
+  <data name="EcrSupprimerTitre" xml:space="preserve"><value>حذف الشاشة</value></data>
+  <data name="EcrSupprimerConfirm" xml:space="preserve"><value>حذف الشاشة {0} مع حقولها وإجراءاتها؟</value></data>
+  <data name="EcrChamps" xml:space="preserve"><value>الحقول</value></data>
+  <data name="EcrChampsCaption" xml:space="preserve"><value>حقول الشاشة بترتيب العرض</value></data>
+  <data name="EcrChampsVide" xml:space="preserve"><value>لا توجد حقول</value></data>
+  <data name="EcrChampsVideDesc" xml:space="preserve"><value>أضف حقولاً أو أنشئها من كيان النموذج.</value></data>
+  <data name="EcrChampsAide" xml:space="preserve"><value>اسحب صفاً أو كتلة من الهيكل لإعادة الترتيب؛ وزرّا الأعلى والأسفل يفعلان ذلك بلوحة المفاتيح.</value></data>
+  <data name="EcrChampAjouter" xml:space="preserve"><value>إضافة حقل</value></data>
+  <data name="EcrChampAjouterTitre" xml:space="preserve"><value>حقل جديد</value></data>
+  <data name="EcrChampModifierTitre" xml:space="preserve"><value>تعديل الحقل</value></data>
+  <data name="EcrChampEnregistreOk" xml:space="preserve"><value>تم حفظ الحقل</value></data>
+  <data name="EcrChampSupprimeOk" xml:space="preserve"><value>تم حذف الحقل</value></data>
+  <data name="EcrChampDeplace" xml:space="preserve"><value>الحقل {0} في الموضع {1}</value></data>
+  <data name="EcrChampAttribut" xml:space="preserve"><value>سمة النموذج</value></data>
+  <data name="EcrChampLibre" xml:space="preserve"><value>حقل حر (بدون سمة)</value></data>
+  <data name="EcrChampLibelle" xml:space="preserve"><value>التسمية</value></data>
+  <data name="EcrChampNomTechnique" xml:space="preserve"><value>الاسم التقني</value></data>
+  <data name="EcrChampComposant" xml:space="preserve"><value>المكوّن</value></data>
+  <data name="EcrComposantDefaut" xml:space="preserve"><value>افتراضي (حسب السمة)</value></data>
+  <data name="EcrChampObligatoire" xml:space="preserve"><value>إلزامي</value></data>
+  <data name="EcrChampRegle" xml:space="preserve"><value>قاعدة التحقق</value></data>
+  <data name="EcrChampSource" xml:space="preserve"><value>مصدر القيم</value></data>
+  <data name="EcrObligatoire" xml:space="preserve"><value>إلزامي</value></data>
+  <data name="EcrObligatoireHerite" xml:space="preserve"><value>السمة المرتبطة إلزامية: لا يمكن أن يكون هذا الحقل اختيارياً.</value></data>
+  <data name="EcrHerite" xml:space="preserve"><value>موروث من السمة</value></data>
+  <data name="EcrHeritageTitre" xml:space="preserve"><value>قيود السمة (للقراءة فقط)</value></data>
+  <data name="EcrContrainteObligatoire" xml:space="preserve"><value>إلزامي</value></data>
+  <data name="EcrContrainteLongueur" xml:space="preserve"><value>الطول الأقصى</value></data>
+  <data name="EcrContrainteUnique" xml:space="preserve"><value>فريد</value></data>
+  <data name="EcrLongueurMax" xml:space="preserve"><value>الحد الأقصى {0} حرفاً</value></data>
+  <data name="EcrDepuisEntite" xml:space="preserve"><value>إنشاء الحقول من الكيان</value></data>
+  <data name="EcrDepuisEntiteSans" xml:space="preserve"><value>اربط الشاشة أولاً بكيان من النموذج.</value></data>
+  <data name="EcrDepuisEntiteOk" xml:space="preserve"><value>تم إنشاء {0} حقل</value></data>
+  <data name="EcrMonterAria" xml:space="preserve"><value>نقل الحقل {0} إلى الأعلى</value></data>
+  <data name="EcrDescendreAria" xml:space="preserve"><value>نقل الحقل {0} إلى الأسفل</value></data>
+  <data name="EcrModifierChampAria" xml:space="preserve"><value>تعديل الحقل {0}</value></data>
+  <data name="EcrSupprimerChampAria" xml:space="preserve"><value>حذف الحقل {0}</value></data>
+  <data name="EcrSupprimerChampTitre" xml:space="preserve"><value>حذف الحقل</value></data>
+  <data name="EcrSupprimerChampConfirm" xml:space="preserve"><value>حذف الحقل «{0}»؟</value></data>
+  <data name="EcrWireframeTitre" xml:space="preserve"><value>الهيكل التخطيطي للشاشة</value></data>
+  <data name="EcrWireframeVide" xml:space="preserve"><value>يظهر الهيكل التخطيطي بمجرد وجود حقل.</value></data>
+  <data name="EcrActions" xml:space="preserve"><value>الإجراءات والمسارات</value></data>
+  <data name="EcrActionsVide" xml:space="preserve"><value>لا توجد إجراءات</value></data>
+  <data name="EcrActionAjouter" xml:space="preserve"><value>إضافة إجراء</value></data>
+  <data name="EcrActionAjouterTitre" xml:space="preserve"><value>إجراء جديد</value></data>
+  <data name="EcrActionModifierTitre" xml:space="preserve"><value>تعديل الإجراء</value></data>
+  <data name="EcrActionEnregistreOk" xml:space="preserve"><value>تم حفظ الإجراء</value></data>
+  <data name="EcrActionSupprimeOk" xml:space="preserve"><value>تم حذف الإجراء</value></data>
+  <data name="EcrActionLibelle" xml:space="preserve"><value>التسمية</value></data>
+  <data name="EcrActionType" xml:space="preserve"><value>نوع الإجراء</value></data>
+  <data name="EcrActionCible" xml:space="preserve"><value>الشاشة الهدف (المسار)</value></data>
+  <data name="EcrAucuneCible" xml:space="preserve"><value>بدون شاشة هدف</value></data>
+  <data name="EcrActionEndpoint" xml:space="preserve"><value>نقطة نهاية الواجهة</value></data>
+  <data name="EcrActionMessage" xml:space="preserve"><value>الرسالة المعروضة</value></data>
+  <data name="EcrModifierActionAria" xml:space="preserve"><value>تعديل الإجراء {0}</value></data>
+  <data name="EcrSupprimerActionAria" xml:space="preserve"><value>حذف الإجراء {0}</value></data>
+  <data name="EcrSupprimerActionTitre" xml:space="preserve"><value>حذف الإجراء</value></data>
+  <data name="EcrSupprimerActionConfirm" xml:space="preserve"><value>حذف الإجراء «{0}»؟</value></data>
+  <data name="EcrTypeListe" xml:space="preserve"><value>قائمة</value></data>
+  <data name="EcrTypeDetail" xml:space="preserve"><value>تفاصيل</value></data>
+  <data name="EcrTypeFormulaire" xml:space="preserve"><value>نموذج</value></data>
+  <data name="EcrTypeTableauDeBord" xml:space="preserve"><value>لوحة قيادة</value></data>
+  <data name="EcrTypeAutre" xml:space="preserve"><value>أخرى</value></data>
+  <data name="EcrStatutBrouillon" xml:space="preserve"><value>مسودة</value></data>
+  <data name="EcrStatutAValider" xml:space="preserve"><value>للمصادقة</value></data>
+  <data name="EcrStatutValide" xml:space="preserve"><value>مصادق عليها</value></data>
+  <data name="EcrComposantTexte" xml:space="preserve"><value>حقل إدخال</value></data>
+  <data name="EcrComposantZoneTexte" xml:space="preserve"><value>منطقة نص</value></data>
+  <data name="EcrComposantNombre" xml:space="preserve"><value>رقم</value></data>
+  <data name="EcrComposantDate" xml:space="preserve"><value>تاريخ</value></data>
+  <data name="EcrComposantListe" xml:space="preserve"><value>قائمة اختيار</value></data>
+  <data name="EcrComposantCaseACocher" xml:space="preserve"><value>خانة اختيار</value></data>
+  <data name="EcrComposantFichier" xml:space="preserve"><value>ملف</value></data>
+  <data name="EcrActionCreer" xml:space="preserve"><value>إنشاء</value></data>
+  <data name="EcrActionModifier" xml:space="preserve"><value>تعديل</value></data>
+  <data name="EcrActionSupprimer" xml:space="preserve"><value>حذف</value></data>
+  <data name="EcrActionValider" xml:space="preserve"><value>مصادقة</value></data>
+  <data name="EcrActionExporter" xml:space="preserve"><value>تصدير</value></data>
+  <data name="EcrActionNaviguer" xml:space="preserve"><value>تنقّل</value></data>
+  <data name="EcrActionAutre" xml:space="preserve"><value>أخرى</value></data>
 </root>

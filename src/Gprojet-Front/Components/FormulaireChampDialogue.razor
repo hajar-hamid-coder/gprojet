@@ -1,0 +1,115 @@
+@using Gprojet.Backend.Contracts.Conception
+@using Gprojet.Backend.Contracts.Modelisation
+@using Gprojet.Front.Models.Conception
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+@* Champ d'écran. Les contraintes de l'attribut lié (obligatoire, longueur, unicité) sont affichées en lecture seule : un champ hérite de son attribut,
+   peut être plus strict, jamais moins (le serveur refuse l'inverse). *@
+<Dialogue Titre="@T[Creation ? "EcrChampAjouterTitre" : "EcrChampModifierTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-group">
+            <label for="chp-attribut">@T["EcrChampAttribut"]</label>
+            <select id="chp-attribut" class="form-input" @onchange="ChoisirAttribut">
+                <option value="">@T["EcrChampLibre"]</option>
+                @foreach (var a in Attributs)
+                {
+                    <option value="@a.Id" selected="@(a.Id == Formulaire.AttributId)">@(a.LibelleUi ?? a.Nom)</option>
+                }
+            </select>
+        </div>
+        @if (Selection is { } s)
+        {
+            <dl class="chp-heritage" aria-label="@T["EcrHeritageTitre"]">
+                <dt>@T["EcrContrainteObligatoire"]</dt>
+                <dd>@(s.EstObligatoire ? T["Oui"] : T["Non"]) <span class="status-badge en-cours">@T["EcrHerite"]</span></dd>
+                <dt>@T["EcrContrainteLongueur"]</dt>
+                <dd>@(s.Longueur is { } l ? l.ToString() : "—") <span class="status-badge en-cours">@T["EcrHerite"]</span></dd>
+                <dt>@T["EcrContrainteUnique"]</dt>
+                <dd>@(s.EstUnique ? T["Oui"] : T["Non"]) <span class="status-badge en-cours">@T["EcrHerite"]</span></dd>
+            </dl>
+        }
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="chp-libelle">@T["EcrChampLibelle"]</label>
+                <InputText id="chp-libelle" class="form-input" @bind-Value="Formulaire.Libelle" maxlength="@LimitesConception.LibelleMax" aria-required="true" />
+                <ValidationMessage For="() => Formulaire.Libelle" role="alert" />
+            </div>
+            <div class="form-group">
+                <label for="chp-nom">@T["EcrChampNomTechnique"]</label>
+                <InputText id="chp-nom" class="form-input" @bind-Value="Formulaire.NomTechnique" maxlength="@LimitesConception.NomTechniqueMax" aria-required="true" />
+                <ValidationMessage For="() => Formulaire.NomTechnique" role="alert" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="chp-composant">@T["EcrChampComposant"]</label>
+            <InputSelect id="chp-composant" class="form-input" @bind-Value="Formulaire.TypeChamp">
+                <option value="">@T["EcrComposantDefaut"]</option>
+                @foreach (var t in Enum.GetValues<TypeDeChamp>())
+                {
+                    <option value="@t">@T["EcrComposant" + t]</option>
+                }
+            </InputSelect>
+        </div>
+        <div class="form-group">
+            <label class="checkbox-label">
+                <InputCheckbox id="chp-obligatoire" @bind-Value="Formulaire.EstObligatoire" disabled="@Formulaire.ObligatoireHerite" />
+                @T["EcrChampObligatoire"]
+            </label>
+            @if (Formulaire.ObligatoireHerite)
+            {
+                <span class="form-aide">@T["EcrObligatoireHerite"]</span>
+            }
+        </div>
+        <div class="form-group">
+            <label for="chp-regle">@T["EcrChampRegle"]</label>
+            <InputText id="chp-regle" class="form-input" @bind-Value="Formulaire.RegleValidation" maxlength="@LimitesConception.RegleMax" />
+        </div>
+        <div class="form-group">
+            <label for="chp-source">@T["EcrChampSource"]</label>
+            <InputText id="chp-source" class="form-input" @bind-Value="Formulaire.Source" maxlength="@LimitesConception.SourceMax" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireChamp Formulaire { get; set; } = default!;
+
+    [Parameter] public IReadOnlyList<AttributDto> Attributs { get; set; } = [];
+
+    [Parameter] public bool Creation { get; set; }
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+
+    private AttributDto? Selection => Formulaire.AttributId is { } id ? Attributs.FirstOrDefault(a => a.Id == id) : null;
+
+    private void ChoisirAttribut(ChangeEventArgs e)
+    {
+        var a = Guid.TryParse(e.Value?.ToString(), out var id) ? Attributs.FirstOrDefault(x => x.Id == id) : null;
+        Formulaire.AttributId = a?.Id;
+        Formulaire.ObligatoireHerite = a?.EstObligatoire == true;
+        if (Formulaire.ObligatoireHerite)
+        {
+            Formulaire.EstObligatoire = true;
+        }
+
+        if (a is not null)
+        {
+            Formulaire.Libelle = string.IsNullOrWhiteSpace(Formulaire.Libelle) ? a.LibelleUi ?? a.Nom : Formulaire.Libelle;
+            Formulaire.NomTechnique = string.IsNullOrWhiteSpace(Formulaire.NomTechnique) ? a.NomTechnique : Formulaire.NomTechnique;
+        }
+    }
+}

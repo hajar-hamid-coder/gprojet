@@ -1,7 +1,9 @@
 using System.Collections.Frozen;
 using System.Globalization;
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Entities.Conception;
 using Gprojet.Backend.Entities.Modelisation;
+using Gprojet.Backend.Services.Conception;
 using Gprojet.Backend.Services.Modelisation;
 using Scriban.Runtime;
 
@@ -31,7 +33,10 @@ namespace Gprojet.Backend.Services.Generation;
 /// suppression_effective, concurrence_effective (options de la racine de la hiérarchie), jeton (propriété du jeton de concurrence des DTO :
 /// Version, ou VersionLigne si la lignée a un attribut Version), attributs_lignee et navigations_lignee (ancêtres puis
 /// entité : DTO), namespaces_lies (namespaces des autres modules référencés par énumération ou navigation, triés), uniques [{nom, proprietes}]
-/// et checks [{nom, expression}] (contraintes du MLD), index [{nom, est_unique, proprietes}] (index du modèle).</item>
+/// et checks [{nom, expression}] (contraintes du MLD), index [{nom, est_unique, proprietes}] (index du modèle) ; fiche écran (P14-T05) : <c>ecran</c>
+/// (null sans écran lié à l'entité) {numero, nom, type, statut, champs [{ordre, libelle, nom_technique, propriete (attribut lié, sinon null), composant,
+/// est_obligatoire (contrainte effective, héritée de l'attribut), obligatoire_herite, longueur, regle_validation, source}], actions [{ordre, libelle,
+/// type, endpoint_api, message, ecran_cible (numéro)}]}.</item>
 /// <item><c>attribut</c> : nom, nom_technique, propriete, libelle, type_logique, type_cs (suffixe <c>?</c> si non obligatoire), type_cs_base, type_sql,
 /// colonne, colonne_nullable, est_nullable, longueur, precision, echelle, est_identifiant, est_obligatoire, est_unique, est_calcule, valeur_defaut,
 /// visibilite, regex, valeur_min, valeur_max, controle_ui, afficher_dans_liste, est_filtrable, est_triable, ordre, enumeration (classe),
@@ -63,11 +68,11 @@ internal sealed class ModeleRendu
     /// <summary>Modules (ordre, code, id) et leurs entités (nom technique, id), avec le libellé d'élément des erreurs.</summary>
     public IReadOnlyList<(string Element, ScriptObject Module, List<(string Element, ScriptObject Entite)> Entites)> Modules { get; }
 
-    public static ModeleRendu Construire(ModeleDomaine modele, CorrespondancesTypes types, ConfigGeneration? config)
+    public static ModeleRendu Construire(ModeleDomaine modele, CorrespondancesTypes types, ConfigGeneration? config, IReadOnlyList<Ecran>? ecrans = null)
     {
         ArgumentNullException.ThrowIfNull(modele);
         ArgumentNullException.ThrowIfNull(types);
-        var c = new Construction(modele, types);
+        var c = new Construction(modele, types, ecrans ?? []);
         var cfg = config ?? new ConfigGeneration();
         var configRendu = Objet(
             ("stack_back", Sql(cfg.StackBack)), ("stack_front", Sql(cfg.StackFront)), ("architecture", Sql(cfg.Architecture)),
@@ -139,6 +144,7 @@ internal sealed class ModeleRendu
             "bool", "byte", "short", "int", "long", "decimal", "double", "float", "Guid", "DateOnly", "TimeOnly", "DateTime", "DateTimeOffset", "TimeSpan",
         }.ToFrozenSet(StringComparer.Ordinal);
 
+        private readonly IReadOnlyList<Ecran> _ecrans;
         private readonly ModeleDomaine _modele;
         private readonly CorrespondancesTypes _types;
         private readonly IReadOnlyList<TableCalculee> _tables;
@@ -154,8 +160,9 @@ internal sealed class ModeleRendu
         /// <summary>FK d'une table d'entité par patte référencée (R2, R5) : colonne et table porteuse (la première rencontrée).</summary>
         private readonly Dictionary<Guid, (ColonneCalculee Colonne, TableCalculee Table)> _fkParPatte = [];
 
-        public Construction(ModeleDomaine modele, CorrespondancesTypes types)
+        public Construction(ModeleDomaine modele, CorrespondancesTypes types, IReadOnlyList<Ecran> ecrans)
         {
+            _ecrans = ecrans;
             _modele = modele;
             _types = types;
             _tables = TransformationMcdMld.Calculer(modele, types.Postgresql);
@@ -317,7 +324,33 @@ internal sealed class ModeleRendu
                 ("attributs_lignee", Tableau(ancetres.SelectMany(x => Attributs(x.Attributs)))),
                 ("navigations_lignee", Tableau(ancetres.SelectMany(Navigations))),
                 ("namespaces_lies", Tableau(namespacesLies)),
-                ("uniques", Tableau(uniques)), ("checks", Tableau(checks)), ("index", Tableau(index)));
+                ("uniques", Tableau(uniques)), ("checks", Tableau(checks)), ("index", Tableau(index)), ("ecran", FicheEcran(e)));
+        }
+
+        /// <summary>Fiche écran de l'entité (écran de plus petit numéro qui la cible), null sans écran : champs dans l'ordre de la fiche, contraintes effectives, actions.</summary>
+        private ScriptObject? FicheEcran(Entite e)
+        {
+            var ecran = _ecrans.Where(x => x.EntiteId == e.Id).OrderBy(x => x.Numero).FirstOrDefault();
+            if (ecran is null)
+            {
+                return null;
+            }
+
+            var champs = ecran.Champs.OrderBy(c => c.Ordre).ThenBy(c => c.Id).Select(c =>
+            {
+                var k = ContraintesChamp.Calculer(c.Attribut, c.EstObligatoire);
+                return Objet(
+                    ("ordre", (int)c.Ordre), ("libelle", c.Libelle), ("nom_technique", c.NomTechnique),
+                    ("propriete", c.Attribut is null ? null : FonctionsNommage.Pascal(c.Attribut.NomTechnique)), ("composant", Sql(c.TypeChamp)),
+                    ("est_obligatoire", k.Obligatoire), ("obligatoire_herite", k.ObligatoireHerite), ("longueur", k.LongueurMax),
+                    ("regle_validation", c.RegleValidation), ("source", c.Source));
+            });
+            var actions = ecran.Actions.OrderBy(a => a.Ordre).ThenBy(a => a.Id).Select(a => Objet(
+                ("ordre", (int)a.Ordre), ("libelle", a.Libelle), ("type", Sql(a.TypeAction)), ("endpoint_api", a.EndpointApi), ("message", a.Message),
+                ("ecran_cible", _ecrans.Where(x => x.Id == a.EcranCibleId).Select(x => (int?)x.Numero).FirstOrDefault())));
+            return Objet(
+                ("numero", ecran.Numero), ("nom", ecran.Nom), ("type", Sql(ecran.TypeEcran)), ("statut", Sql(ecran.Statut)),
+                ("champs", Tableau(champs)), ("actions", Tableau(actions)));
         }
 
         /// <summary>Attribut source de la colonne <c>id</c> (R1) : c'est la propriété Id de l'entité, jamais redéclarée.</summary>

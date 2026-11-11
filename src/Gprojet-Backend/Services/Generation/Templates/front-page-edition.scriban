@@ -29,6 +29,29 @@
       attrs = attrs | array.add a
     end
   end
+  requis_fiche = []
+  if entite.ecran
+    # Fiche écran (P14-T05) : ordre de la fiche, puis attributs absents de la fiche dans l'ordre du modèle ; obligatoire effectif (hérité de l'attribut).
+    ordonnes = []
+    for ch in entite.ecran.champs
+      if ch.propriete
+        for a in attrs
+          if a.propriete == ch.propriete && !(ordonnes | array.contains a)
+            ordonnes = ordonnes | array.add a
+            if ch.est_obligatoire
+              requis_fiche = requis_fiche | array.add a.propriete
+            end
+          end
+        end
+      end
+    end
+    for a in attrs
+      if !(ordonnes | array.contains a)
+        ordonnes = ordonnes | array.add a
+      end
+    end
+    attrs = ordonnes
+  end
   liens = []
   noms_liens = []
   services = [module.namespace]
@@ -112,7 +135,7 @@ else
     <form class="formulaire-genere animate-in" novalidate @onsubmit="EnregistrerAsync" @onsubmit:preventDefault>
 {{~ for a in attrs ~}}
 {{~ ctl = controle a ~}}
-{{~ requis = !a.est_nullable ~}}
+{{~ requis = !a.est_nullable || (requis_fiche | array.contains a.propriete) ~}}
 {{~ if ctl == "CASE" ~}}
         <div class="form-group">
             <label class="checkbox-label"><input type="checkbox" id="champ-{{ a.propriete }}" @bind="_f.{{ a.propriete }}" /> @T["{{ cle }}.Attr.{{ a.propriete }}"]</label>

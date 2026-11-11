@@ -1,3 +1,4 @@
+using Gprojet.Backend.Services.Conception;
 using Gprojet.Backend.Services.Exigences;
 using Gprojet.Backend.Services.Cadrage;
 using Gprojet.Backend.Services.Deploiement;
@@ -57,6 +58,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IAtelierService, AtelierService>();
         services.AddScoped<IIdeeService, IdeeService>();
         services.AddScoped<IExigenceService, ExigenceService>();
+        services.AddScoped<IEcranService, EcranService>();
         services.AddScoped<IUserStoryService, UserStoryService>();
         services.AddScoped<IReferentielExigencesService, ReferentielExigencesService>();
         services.AddScoped<IDemandeChangementService, DemandeChangementService>();

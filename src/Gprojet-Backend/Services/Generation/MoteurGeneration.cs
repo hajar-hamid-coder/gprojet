@@ -1,4 +1,5 @@
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Entities.Conception;
 using Gprojet.Backend.Entities.Modelisation;
 using Scriban;
 using Scriban.Parsing;
@@ -29,7 +30,7 @@ internal static class MoteurGeneration
     private static readonly string[] FonctionsRetirees = ["date", "timespan", "include"];
 
     public static ResultatGeneration Generer(ModeleDomaine modele, CorrespondancesTypes types, ConfigGeneration? config,
-        IEnumerable<DefinitionTemplate> templates, LimitesGeneration? limites = null)
+        IEnumerable<DefinitionTemplate> templates, LimitesGeneration? limites = null, IReadOnlyList<Ecran>? ecrans = null)
     {
         ArgumentNullException.ThrowIfNull(templates);
         limites ??= LimitesGeneration.Defaut;
@@ -37,7 +38,7 @@ internal static class MoteurGeneration
         ModeleRendu rendu;
         try
         {
-            rendu = ModeleRendu.Construire(modele, types, config);
+            rendu = ModeleRendu.Construire(modele, types, config, ecrans);
         }
         catch (Exception ex) when (ex is InvalidOperationException or RegleMetierException) // MLD ou MPD (types physiques) invalide
         {

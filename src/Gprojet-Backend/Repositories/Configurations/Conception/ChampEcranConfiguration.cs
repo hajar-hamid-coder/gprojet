@@ -19,7 +19,7 @@ public sealed class ChampEcranConfiguration : ConfigurationEntiteAuditable<Champ
         builder.Property(e => e.RegleValidation).HasMaxLength(500);
         builder.Property(e => e.Source).HasMaxLength(200);
 
-        builder.HasOne(e => e.Ecran).WithMany().HasForeignKey(e => e.EcranId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasOne(e => e.Ecran).WithMany(x => x.Champs).HasForeignKey(e => e.EcranId).OnDelete(DeleteBehavior.Cascade);
         builder.HasOne(e => e.Attribut).WithMany().HasForeignKey(e => e.AttributId).OnDelete(DeleteBehavior.SetNull);
 
         builder.HasIndex(e => new { e.EcranId, e.NomTechnique }, "ux_champ_ecran_nom").IsUnique().HasFilter("NOT est_supprime");

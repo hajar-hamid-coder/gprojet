@@ -1,0 +1,66 @@
+@using Gprojet.Backend.Contracts.Conception
+@using Gprojet.Front.Models.Conception
+@using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T[Creation ? "EcrActionAjouterTitre" : "EcrActionModifierTitre"]" OnFermer="OnAnnule">
+    <EditForm Model="Formulaire" OnValidSubmit="() => OnValide.InvokeAsync()" class="formulaire-corps">
+        <ValidationFluent Valider="Formulaire.Valider" />
+        @if (Erreur is not null)
+        {
+            <div class="message-erreur" role="alert">@Erreur</div>
+        }
+        <div class="form-ligne">
+            <div class="form-group">
+                <label for="act-libelle">@T["EcrActionLibelle"]</label>
+                <InputText id="act-libelle" class="form-input" @bind-Value="Formulaire.Libelle" maxlength="@LimitesConception.LibelleMax" aria-required="true" />
+                <ValidationMessage For="() => Formulaire.Libelle" role="alert" />
+            </div>
+            <div class="form-group">
+                <label for="act-type">@T["EcrActionType"]</label>
+                <InputSelect id="act-type" class="form-input" @bind-Value="Formulaire.TypeAction">
+                    @foreach (var t in Enum.GetValues<TypeDeAction>())
+                    {
+                        <option value="@t">@T["EcrAction" + t]</option>
+                    }
+                </InputSelect>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="act-cible">@T["EcrActionCible"]</label>
+            <InputSelect id="act-cible" class="form-input" @bind-Value="Formulaire.EcranCibleId">
+                <option value="">@T["EcrAucuneCible"]</option>
+                @foreach (var e in Ecrans)
+                {
+                    <option value="@e.Id">@e.Code @e.Nom</option>
+                }
+            </InputSelect>
+        </div>
+        <div class="form-group">
+            <label for="act-endpoint">@T["EcrActionEndpoint"]</label>
+            <InputText id="act-endpoint" class="form-input" @bind-Value="Formulaire.EndpointApi" maxlength="@LimitesConception.EndpointMax" />
+        </div>
+        <div class="form-group">
+            <label for="act-message">@T["EcrActionMessage"]</label>
+            <InputText id="act-message" class="form-input" @bind-Value="Formulaire.Message" maxlength="@LimitesConception.MessageMax" />
+        </div>
+        <div class="formulaire-actions">
+            <button type="submit" class="toolbar-btn primary">@T["OrgEnregistrer"]</button>
+            <button type="button" class="toolbar-btn" @onclick="OnAnnule">@T["Annuler"]</button>
+        </div>
+    </EditForm>
+</Dialogue>
+
+@code {
+    [Parameter, EditorRequired] public FormulaireAction Formulaire { get; set; } = default!;
+
+    [Parameter] public IReadOnlyList<NoeudEcranDto> Ecrans { get; set; } = [];
+
+    [Parameter] public bool Creation { get; set; }
+
+    [Parameter] public string? Erreur { get; set; }
+
+    [Parameter] public EventCallback OnValide { get; set; }
+
+    [Parameter] public EventCallback OnAnnule { get; set; }
+}

@@ -1,3 +1,5 @@
+using Gprojet.Backend.Contracts.Conception;
+using Gprojet.Backend.Orchestration.Conception;
 using Gprojet.Backend.Orchestration.Exigences;
 using Gprojet.Backend.Orchestration.Cadrage;
 using Gprojet.Backend.Contracts.Exigences;
@@ -105,6 +107,11 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisieDemandeChangementDto>, SaisieDemandeChangementDtoValidator>();
         services.AddSingleton<IValidator<AnalyseDemandeChangementDto>, AnalyseDemandeChangementDtoValidator>();
         services.AddSingleton<IValidator<DecisionDemandeChangementDto>, DecisionDemandeChangementDtoValidator>();
+        services.AddSingleton<IValidator<SaisieEcranDto>, SaisieEcranDtoValidator>();
+        services.AddSingleton<IValidator<SaisieChampEcranDto>, SaisieChampEcranDtoValidator>();
+        services.AddSingleton<IValidator<SaisieActionEcranDto>, SaisieActionEcranDtoValidator>();
+        services.AddSingleton<IValidator<ReordonnerChampsDto>, ReordonnerChampsDtoValidator>();
+        services.AddScoped<EcranOrchestrator>();
         services.AddScoped<AccesProjet>();
         services.AddScoped<ExigenceOrchestrator>();
         services.AddScoped<UserStoryOrchestrator>();
