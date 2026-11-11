@@ -667,7 +667,7 @@
 [DTO-PROPRIETE] SessionAtelierDto : AnimateurLibelle:String absent du réel
 [DTO-PROPRIETE] SessionAtelierDto : DureeMinuteurMin:Int16? absent du généré
 [DTO-PROPRIETE] SessionAtelierDto : DureeMinuteurMin:Int32? absent du réel
-[DTO-PROPRIETE] SessionAtelierDto : MaintenantServeur:DateTimeOffset absent du généré
+[DTO-PROPRIETE] SessionAtelierDto : MaintenantServeur:DateTimeOffset? absent du généré
 [DTO-PROPRIETE] SessionAtelierDto : MinuteurFinLe:DateTimeOffset? absent du généré
 [DTO-PROPRIETE] SessionAtelierDto : PeutAnimer:Boolean absent du généré
 [DTO-PROPRIETE] SessionAtelierDto : PeutEcrire:Boolean absent du généré

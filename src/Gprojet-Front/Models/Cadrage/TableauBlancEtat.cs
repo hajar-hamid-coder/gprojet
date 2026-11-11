@@ -38,7 +38,7 @@ public sealed class TableauBlancEtat(TimeProvider temps)
     public void MettreAJour(SessionAtelierDto session)
     {
         Session = session;
-        _decalage = session.MaintenantServeur - temps.GetUtcNow();
+        _decalage = (session.MaintenantServeur ?? temps.GetUtcNow()) - temps.GetUtcNow();
     }
 
     /// <summary>Insère ou remplace un post-it renvoyé par l'API à l'appelant.</summary>

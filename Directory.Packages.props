@@ -67,6 +67,8 @@
     <PackageVersion Include="OpenTelemetry.Api" Version="1.20.1" />
     <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.20.1" />
     <PackageVersion Include="Scriban.Signed" Version="7.5.3" />
+    <!-- WebUtilities 2.3.0 transitif (WireMock.Net) vulnérable GHSA-6527-9fp8-r4x6 (corrigé en 2.3.14) : version corrigée directe, à retirer quand WireMock aura corrigé. -->
+    <PackageVersion Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" />
     <PackageVersion Include="PdfPig" Version="0.1.16" />
   </ItemGroup>
 

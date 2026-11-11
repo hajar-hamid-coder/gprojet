@@ -17,5 +17,5 @@ public sealed record IndicateursDoraDto(
     int Retablissements,
     double? TempsRetablissementMedianH,
     string? Classement,
-    Guid EnvironnementId = default,
+    Guid? EnvironnementId = null,
     string? EnvironnementNom = null);

@@ -17,6 +17,6 @@ public sealed record SessionAtelierDto(
     DateTimeOffset? FinLe,
     short? DureeMinuteurMin,
     DateTimeOffset? MinuteurFinLe = null,
-    DateTimeOffset MaintenantServeur = default,
+    DateTimeOffset? MaintenantServeur = null,
     bool PeutEcrire = false,
     bool PeutAnimer = false);
