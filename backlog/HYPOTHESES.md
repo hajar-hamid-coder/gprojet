@@ -1908,3 +1908,31 @@
 **Hypothèse retenue par défaut** : Le front liste les entités de tous les modèles du projet (Entité (Modèle vN)) ; le serveur impose seulement un modèle du même projet
 **Impact si l'hypothèse est fausse** : Restreindre à un modèle précis
 **Réponse utilisateur** : _en attente_
+
+### H-273 · P14-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-11 15:28
+**Question** : Comment traiter les maillons cas d'utilisation et test, et les merge requests ?
+**Hypothèse retenue par défaut** : Aucune table pour cas d'utilisation et test (recette en P15) : colonnes « non disponibles », hors détection, trou ExigenceSansTest jamais émis ; les MR se déduisent des commentaires [gitlab:chemin!iid] des tickets liés du même projet, en lecture seule, sans créer de trou
+**Impact si l'hypothèse est fausse** : Brancher ces maillons quand ils seront modélisés
+**Réponse utilisateur** : _en attente_
+
+### H-274 · P14-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-11 15:28
+**Question** : Quelles exigences et quels maillons entrent dans la détection de trous ?
+**Hypothèse retenue par défaut** : Seules les exigences courantes À valider ou Validée comptent ; écran et entité exigés pour une exigence fonctionnelle, ticket exigé pour toute exigence prise en compte ; entité sans exigence = entité principale d'un écran ; règles de gestion affichées sans créer de trou ; tous les écrans comptent
+**Impact si l'hypothèse est fausse** : Le nombre de trous change (règles centralisées dans DetecteurTrousTracabilite)
+**Réponse utilisateur** : _en attente_
+
+### H-275 · P14-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-11 15:28
+**Question** : Où l'utilisateur crée-t-il les liens de traçabilité ?
+**Hypothèse retenue par défaut** : Ni API ni écran de création ou suppression des liens exigences.lien_tracabilite n'existe : la matrice ne lit que des liens existants, les tests les insèrent en SQL
+**Impact si l'hypothèse est fausse** : En usage réel la matrice reste vide tant qu'un écran de gestion des liens n'existe pas : à planifier
+**Réponse utilisateur** : _en attente_
+
+### H-276 · P14-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-11 15:28
+**Question** : Plafond et export ?
+**Hypothèse retenue par défaut** : Au-delà de 5000 exigences ou écrans : 400 plutôt qu'une troncature ; export CSV seul, séparateur point-virgule, UTF-8 avec BOM, libellés en français côté serveur ; formules neutralisées
+**Impact si l'hypothèse est fausse** : Pagination et traduction de l'export à ajouter si besoin
+**Réponse utilisateur** : _en attente_

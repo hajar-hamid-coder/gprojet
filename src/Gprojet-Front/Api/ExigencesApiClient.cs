@@ -96,4 +96,13 @@ public sealed class ExigencesApiClient(HttpClient http) : ApiClientBase(http)
 
     public Task<DemandeChangementDto?> RejeterDemandeAsync(Guid projetId, Guid id, DecisionDemandeChangementDto dto, CancellationToken ct = default) =>
         PostAsync<DemandeChangementDto>($"{Racine(projetId, "demandes-changement")}/{id}/rejet", dto, ct);
+
+    public Task<MatriceTracabiliteDto?> MatriceTracabiliteAsync(Guid projetId, CancellationToken ct = default) =>
+        GetAsync<MatriceTracabiliteDto>($"{Racine(projetId, "exigences")}/tracabilite", ct);
+
+    public Task<TrousTracabiliteDto?> TrousTracabiliteAsync(Guid projetId, CancellationToken ct = default) =>
+        GetAsync<TrousTracabiliteDto>($"{Racine(projetId, "exigences")}/tracabilite/trous", ct);
+
+    public Task<byte[]> ExporterTracabiliteAsync(Guid projetId, CancellationToken ct = default) =>
+        TelechargerAsync($"{Racine(projetId, "exigences")}/tracabilite/export?format=csv", ct);
 }

@@ -114,6 +114,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<EcranOrchestrator>();
         services.AddScoped<AccesProjet>();
         services.AddScoped<ExigenceOrchestrator>();
+        services.AddScoped<TracabiliteOrchestrator>();
         services.AddScoped<UserStoryOrchestrator>();
         services.AddScoped<ReferentielExigencesOrchestrator>();
         services.AddScoped<DemandeChangementOrchestrator>();

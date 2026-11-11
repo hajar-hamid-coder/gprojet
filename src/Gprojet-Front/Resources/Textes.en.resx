@@ -1697,4 +1697,36 @@
   <data name="EcrActionExporter" xml:space="preserve"><value>Export</value></data>
   <data name="EcrActionNaviguer" xml:space="preserve"><value>Navigate</value></data>
   <data name="EcrActionAutre" xml:space="preserve"><value>Other</value></data>
+  <data name="FpTracabilite" xml:space="preserve"><value>Traceability</value></data>
+  <data name="TrcTitrePage" xml:space="preserve"><value>Traceability matrix</value></data>
+  <data name="TrcErreur" xml:space="preserve"><value>Unable to load the traceability matrix</value></data>
+  <data name="TrcExport" xml:space="preserve"><value>Export to CSV</value></data>
+  <data name="TrcCouvertures" xml:space="preserve"><value>Coverage by column</value></data>
+  <data name="TrcColCasUtilisation" xml:space="preserve"><value>Use cases</value></data>
+  <data name="TrcColEcran" xml:space="preserve"><value>Screens</value></data>
+  <data name="TrcColEntite" xml:space="preserve"><value>Entities</value></data>
+  <data name="TrcColTicket" xml:space="preserve"><value>Tickets</value></data>
+  <data name="TrcColTest" xml:space="preserve"><value>Tests</value></data>
+  <data name="TrcColMergeRequest" xml:space="preserve"><value>Merge requests</value></data>
+  <data name="TrcColRegleGestion" xml:space="preserve"><value>Business rules</value></data>
+  <data name="TrcTauxCouverture" xml:space="preserve"><value>Coverage: {0}%</value></data>
+  <data name="TrcNonDisponible" xml:space="preserve"><value>Not available</value></data>
+  <data name="TrcTrous" xml:space="preserve"><value>Traceability gaps ({0})</value></data>
+  <data name="TrcFiltreType" xml:space="preserve"><value>Gap type</value></data>
+  <data name="TrcFiltreTous" xml:space="preserve"><value>All</value></data>
+  <data name="TrcTrouExigenceSansEcran" xml:space="preserve"><value>Requirement without screen</value></data>
+  <data name="TrcTrouExigenceSansEntite" xml:space="preserve"><value>Requirement without entity</value></data>
+  <data name="TrcTrouExigenceSansTicket" xml:space="preserve"><value>Requirement without ticket</value></data>
+  <data name="TrcTrouExigenceSansTest" xml:space="preserve"><value>Requirement without test</value></data>
+  <data name="TrcTrouEcranSansExigence" xml:space="preserve"><value>Screen without requirement</value></data>
+  <data name="TrcTrouEntiteSansExigence" xml:space="preserve"><value>Entity without requirement</value></data>
+  <data name="TrcAucunTrou" xml:space="preserve"><value>No traceability gap</value></data>
+  <data name="TrcVide" xml:space="preserve"><value>No current requirement</value></data>
+  <data name="TrcVideDesc" xml:space="preserve"><value>Create requirements, then link them to screens, entities and tickets.</value></data>
+  <data name="TrcCaption" xml:space="preserve"><value>Requirements and linked items, by type</value></data>
+  <data name="TrcColExigence" xml:space="preserve"><value>Requirement</value></data>
+  <data name="TrcColCouverture" xml:space="preserve"><value>Coverage</value></data>
+  <data name="TrcCouvertureCouverte" xml:space="preserve"><value>Covered</value></data>
+  <data name="TrcCouvertureIncomplete" xml:space="preserve"><value>Incomplete</value></data>
+  <data name="TrcCouvertureNonConcernee" xml:space="preserve"><value>Not applicable</value></data>
 </root>

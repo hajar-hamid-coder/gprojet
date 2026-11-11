@@ -1054,3 +1054,15 @@
 - **2026-11-11 09:14** — Hypothèse H-272 créée pour P14-T05 (bloquante : non).
 - **2026-11-11 09:14** — NOTE P14-T05 — exécuteur OK (essai 1, repris après blocage du flux) : Conception|FicheEcran|EcransApi 27, lot 300/300 (Generation, Architecture, Entites, Perimetre), AntiFuite 14/14, Dogfooding 1/1, front 332/332 ; ÉCHEC OpenAPI signalé : DocumentationOrganisationTests.Le_tableau_des_endpoints_correspond_exactement_a_lopenapi (/openapi/v1.json 500, JsonException Guid) — non élucidé, à départager par le vérificateur
 - **2026-11-11 09:41** — NOTE P14-T05 — vérificateur OK (essai 1) : EcransApi 7, Conception 18, FicheEcran 3, Generation 174, Architecture 27, Entites 74, Perimetre 23, Dogfooding 1/1, AntiFuite 14/14, front 332/332 ; test OpenAPI en échec = régression de P13-T05 (223b31c : IndicateursDoraDto Guid EnvironnementId = default), pas de T05 → correctif séparé ; réserve : NU1902 WebUtilities 2.3.0 transitif sur restauration neuve
+- **2026-11-11 09:41** — NOTE P14-T05 — commit a34bbea
+- **2026-11-11 09:41** — P14-T05 EN_COURS → A_VALIDER — preuve : ContraintesChamp/EcransApi/FicheEcranGeneration 27 (champ lié à un attribut obligatoire hérite de la contrainte, false explicite → 422 ; page générée respecte l'ordre de la fiche) ; Generation 174, Architecture 27, Entites 74, Perimetre 23, Dogfooding 1/1, AntiFuite 14/14, front 332/332 ; aucun avis NuGet sur l'arbre ; vérificateur OK ; commit a34bbea ; hors tâche : test OpenAPI en échec depuis P13-T05 (correctif à suivre)
+- **2026-11-11 12:51** — NOTE P14-T06 — Reprise de session : correctif hors tâche (OpenAPI/NU1902) commité ; arbre de code propre, T06 non démarrée → démarrage
+- **2026-11-11 12:51** — P14-T06 NON_FAIT → EN_COURS
+- **2026-11-11 12:51** — NOTE P14-T06 — délégué à executeur-opus (essai 1)
+- **2026-11-11 15:27** — NOTE P14-T06 — exécuteur opus (essai 1) bloqué par le watchdog de flux (stalled 600 s) à l'étape finale (front complet) après Dogfooding OK : reprise via SendMessage
+- **2026-11-11 15:28** — Hypothèse H-273 créée pour P14-T06 (bloquante : non).
+- **2026-11-11 15:28** — Hypothèse H-274 créée pour P14-T06 (bloquante : non).
+- **2026-11-11 15:28** — Hypothèse H-275 créée pour P14-T06 (bloquante : non).
+- **2026-11-11 15:28** — Hypothèse H-276 créée pour P14-T06 (bloquante : non).
+- **2026-11-11 15:28** — NOTE P14-T06 — exécuteur OK (essai 1, repris après blocage du flux) : Tracabilite 22/22 (3 trous exacts), non-régression 164/164, AntiFuite 14/14, Dogfooding+Tracabilite+Architecture+OpenAPI 51/51, front 338/338 ; risque : aucun écran/API pour créer les liens → matrice vide en usage réel
+- **2026-11-11 15:44** — NOTE P14-T06 — vérificateur OK (essai 1) : Tracabilite 22/22 ×2, Entites 74, Perimetre 23, OpenAPI 1, Architecture 27, Webhooks 3, Dogfooding 1/1, AntiFuite 14/14, front 338/338, restore --no-cache sans avis ; risque confirmé : aucun contrôleur ni page ne crée de lien_tracabilite

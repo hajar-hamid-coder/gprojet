@@ -55,6 +55,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IAtelierRepository, AtelierRepository>();
         services.AddScoped<IIdeeRepository, IdeeRepository>();
         services.AddScoped<IExigenceRepository, ExigenceRepository>();
+        services.AddScoped<ITracabiliteRepository, TracabiliteRepository>();
         services.AddScoped<IEcranRepository, EcranRepository>();
         services.AddScoped<IUserStoryRepository, UserStoryRepository>();
         services.AddScoped<IRegleGestionRepository, RegleGestionRepository>();

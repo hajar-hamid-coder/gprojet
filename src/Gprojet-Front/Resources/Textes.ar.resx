@@ -1697,4 +1697,36 @@
   <data name="EcrActionExporter" xml:space="preserve"><value>تصدير</value></data>
   <data name="EcrActionNaviguer" xml:space="preserve"><value>تنقّل</value></data>
   <data name="EcrActionAutre" xml:space="preserve"><value>أخرى</value></data>
+  <data name="FpTracabilite" xml:space="preserve"><value>التتبع</value></data>
+  <data name="TrcTitrePage" xml:space="preserve"><value>مصفوفة التتبع</value></data>
+  <data name="TrcErreur" xml:space="preserve"><value>تعذر تحميل مصفوفة التتبع</value></data>
+  <data name="TrcExport" xml:space="preserve"><value>تصدير بصيغة CSV</value></data>
+  <data name="TrcCouvertures" xml:space="preserve"><value>التغطية حسب العمود</value></data>
+  <data name="TrcColCasUtilisation" xml:space="preserve"><value>حالات الاستخدام</value></data>
+  <data name="TrcColEcran" xml:space="preserve"><value>الشاشات</value></data>
+  <data name="TrcColEntite" xml:space="preserve"><value>الكيانات</value></data>
+  <data name="TrcColTicket" xml:space="preserve"><value>التذاكر</value></data>
+  <data name="TrcColTest" xml:space="preserve"><value>الاختبارات</value></data>
+  <data name="TrcColMergeRequest" xml:space="preserve"><value>طلبات الدمج</value></data>
+  <data name="TrcColRegleGestion" xml:space="preserve"><value>قواعد التسيير</value></data>
+  <data name="TrcTauxCouverture" xml:space="preserve"><value>التغطية: {0}٪</value></data>
+  <data name="TrcNonDisponible" xml:space="preserve"><value>غير متاح</value></data>
+  <data name="TrcTrous" xml:space="preserve"><value>ثغرات التتبع ({0})</value></data>
+  <data name="TrcFiltreType" xml:space="preserve"><value>نوع الثغرة</value></data>
+  <data name="TrcFiltreTous" xml:space="preserve"><value>الكل</value></data>
+  <data name="TrcTrouExigenceSansEcran" xml:space="preserve"><value>متطلب بدون شاشة</value></data>
+  <data name="TrcTrouExigenceSansEntite" xml:space="preserve"><value>متطلب بدون كيان</value></data>
+  <data name="TrcTrouExigenceSansTicket" xml:space="preserve"><value>متطلب بدون تذكرة</value></data>
+  <data name="TrcTrouExigenceSansTest" xml:space="preserve"><value>متطلب بدون اختبار</value></data>
+  <data name="TrcTrouEcranSansExigence" xml:space="preserve"><value>شاشة بدون متطلب</value></data>
+  <data name="TrcTrouEntiteSansExigence" xml:space="preserve"><value>كيان بدون متطلب</value></data>
+  <data name="TrcAucunTrou" xml:space="preserve"><value>لا توجد ثغرات في التتبع</value></data>
+  <data name="TrcVide" xml:space="preserve"><value>لا يوجد متطلب حالي</value></data>
+  <data name="TrcVideDesc" xml:space="preserve"><value>أنشئ متطلبات ثم اربطها بالشاشات والكيانات والتذاكر.</value></data>
+  <data name="TrcCaption" xml:space="preserve"><value>المتطلبات والعناصر المرتبطة حسب النوع</value></data>
+  <data name="TrcColExigence" xml:space="preserve"><value>المتطلب</value></data>
+  <data name="TrcColCouverture" xml:space="preserve"><value>التغطية</value></data>
+  <data name="TrcCouvertureCouverte" xml:space="preserve"><value>مغطى</value></data>
+  <data name="TrcCouvertureIncomplete" xml:space="preserve"><value>غير مكتمل</value></data>
+  <data name="TrcCouvertureNonConcernee" xml:space="preserve"><value>غير معني</value></data>
 </root>

@@ -1697,4 +1697,36 @@
   <data name="EcrActionExporter" xml:space="preserve"><value>Exporter</value></data>
   <data name="EcrActionNaviguer" xml:space="preserve"><value>Naviguer</value></data>
   <data name="EcrActionAutre" xml:space="preserve"><value>Autre</value></data>
+  <data name="FpTracabilite" xml:space="preserve"><value>Traçabilité</value></data>
+  <data name="TrcTitrePage" xml:space="preserve"><value>Matrice de traçabilité</value></data>
+  <data name="TrcErreur" xml:space="preserve"><value>Impossible de charger la matrice de traçabilité</value></data>
+  <data name="TrcExport" xml:space="preserve"><value>Exporter en CSV</value></data>
+  <data name="TrcCouvertures" xml:space="preserve"><value>Couverture par colonne</value></data>
+  <data name="TrcColCasUtilisation" xml:space="preserve"><value>Cas d'utilisation</value></data>
+  <data name="TrcColEcran" xml:space="preserve"><value>Écrans</value></data>
+  <data name="TrcColEntite" xml:space="preserve"><value>Entités</value></data>
+  <data name="TrcColTicket" xml:space="preserve"><value>Tickets</value></data>
+  <data name="TrcColTest" xml:space="preserve"><value>Tests</value></data>
+  <data name="TrcColMergeRequest" xml:space="preserve"><value>Merge requests</value></data>
+  <data name="TrcColRegleGestion" xml:space="preserve"><value>Règles de gestion</value></data>
+  <data name="TrcTauxCouverture" xml:space="preserve"><value>Couverture : {0} %</value></data>
+  <data name="TrcNonDisponible" xml:space="preserve"><value>Non disponible</value></data>
+  <data name="TrcTrous" xml:space="preserve"><value>Trous de traçabilité ({0})</value></data>
+  <data name="TrcFiltreType" xml:space="preserve"><value>Type de trou</value></data>
+  <data name="TrcFiltreTous" xml:space="preserve"><value>Tous</value></data>
+  <data name="TrcTrouExigenceSansEcran" xml:space="preserve"><value>Exigence sans écran</value></data>
+  <data name="TrcTrouExigenceSansEntite" xml:space="preserve"><value>Exigence sans entité</value></data>
+  <data name="TrcTrouExigenceSansTicket" xml:space="preserve"><value>Exigence sans ticket</value></data>
+  <data name="TrcTrouExigenceSansTest" xml:space="preserve"><value>Exigence sans test</value></data>
+  <data name="TrcTrouEcranSansExigence" xml:space="preserve"><value>Écran sans exigence</value></data>
+  <data name="TrcTrouEntiteSansExigence" xml:space="preserve"><value>Entité sans exigence</value></data>
+  <data name="TrcAucunTrou" xml:space="preserve"><value>Aucun trou de traçabilité</value></data>
+  <data name="TrcVide" xml:space="preserve"><value>Aucune exigence courante</value></data>
+  <data name="TrcVideDesc" xml:space="preserve"><value>Créez des exigences puis liez-les aux écrans, entités et tickets.</value></data>
+  <data name="TrcCaption" xml:space="preserve"><value>Exigences et éléments liés, par type</value></data>
+  <data name="TrcColExigence" xml:space="preserve"><value>Exigence</value></data>
+  <data name="TrcColCouverture" xml:space="preserve"><value>Couverture</value></data>
+  <data name="TrcCouvertureCouverte" xml:space="preserve"><value>Couverte</value></data>
+  <data name="TrcCouvertureIncomplete" xml:space="preserve"><value>Incomplète</value></data>
+  <data name="TrcCouvertureNonConcernee" xml:space="preserve"><value>Non concernée</value></data>
 </root>

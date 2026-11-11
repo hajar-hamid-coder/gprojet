@@ -1,0 +1,228 @@
+@page "/projets/{ProjetId:guid}/exigences/tracabilite"
+@using Gprojet.Backend.Contracts.Exigences
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Exigences
+@using Gprojet.Front.Services
+@using Microsoft.JSInterop
+@inject ProjetsService Projets
+@inject ExigencesService Service
+@inject GestionnaireErreursUi Erreurs
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["TrcTitrePage"]</PageTitle>
+<p><a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["DepRetourProjet"]</a></p>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _projet is null || _matrice is null || _trous is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["TrcErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@T["TrcTitrePage"]</h1>
+        <span class="subtitle">@_projet.Code @_projet.Intitule</span>
+        <button type="button" id="trc-export" class="toolbar-btn" disabled="@_export" aria-busy="@(_export ? "true" : "false")" @onclick="ExporterAsync">
+            <i class="fa-solid fa-file-csv" aria-hidden="true"></i> @T["TrcExport"]
+        </button>
+    </div>
+    @if (_erreurExport is not null)
+    {
+        <p class="texte-secondaire" role="alert">@_erreurExport</p>
+    }
+
+    <section class="stats-grid reporting-stats animate-in" aria-label="@T["TrcCouvertures"]">
+        @foreach (var c in _matrice.Colonnes)
+        {
+            <div class="stat-card" id="trc-col-@c.Colonne">
+                <div class="stat-top"><span class="stat-label">@T["TrcCol" + c.Colonne]</span></div>
+                @if (c.Disponible)
+                {
+                    <div class="stat-value">@c.Couvertes / @c.Concernees</div>
+                    <div class="stat-bar" role="img" aria-label="@T["TrcTauxCouverture", Pourcentage(c)]">
+                        <div class="stat-bar-fill @(c.Couvertes == c.Concernees ? "success" : "warning")" style="width: @Pourcentage(c)%"></div>
+                    </div>
+                }
+                else
+                {
+                    <div class="trc-non-disponible">@T["TrcNonDisponible"]</div>
+                }
+            </div>
+        }
+    </section>
+
+    <section class="card-container animate-in exg-page" aria-labelledby="trc-trous-titre">
+        <div class="ecr-entete">
+            <h2 id="trc-trous-titre">@T["TrcTrous", _trous.Total]</h2>
+            <label for="trc-filtre">@T["TrcFiltreType"]</label>
+            <select id="trc-filtre" class="form-input trc-filtre" @onchange="ChangerFiltre">
+                <option value="">@T["TrcFiltreTous"]</option>
+                @foreach (var t in TotauxActifs)
+                {
+                    <option value="@t.Type" selected="@(t.Type == _filtre)">@T["TrcTrou" + t.Type] (@t.Nombre)</option>
+                }
+            </select>
+        </div>
+        <div aria-live="polite">
+            @if (TrousAffiches.Count == 0)
+            {
+                <div class="empty-state" role="status">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <p class="title">@T["TrcAucunTrou"]</p>
+                </div>
+            }
+            else
+            {
+                <ul class="trc-trous" id="trc-liste-trous">
+                    @foreach (var t in TrousAffiches)
+                    {
+                        <li>
+                            <span class="status-badge urgent"><i class="fa-solid fa-link-slash" aria-hidden="true"></i> @T["TrcTrou" + t.Type]</span>
+                            <a href="@Lien(t)">@t.Code</a>
+                            <span class="exg-texte">@t.Libelle</span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </section>
+
+    <section class="card-container animate-in exg-page">
+        @if (_matrice.Lignes.Count == 0)
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-table-cells" aria-hidden="true"></i>
+                <p class="title">@T["TrcVide"]</p>
+                <p class="desc">@T["TrcVideDesc"]</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrapper">
+                <table class="data-table md-table gen-table" id="trc-matrice">
+                    <caption>@T["TrcCaption"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["TrcColExigence"]</th>
+                            <th scope="col">@T["TrcColCouverture"]</th>
+                            @foreach (var c in _matrice.Colonnes)
+                            {
+                                <th scope="col">@T["TrcCol" + c.Colonne]</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var l in _matrice.Lignes)
+                        {
+                            <tr id="trc-@l.ExigenceId">
+                                <th scope="row"><a href="projets/@ProjetId/exigences/@l.ExigenceId">@l.Code</a> <span class="exg-texte">@l.Titre</span></th>
+                                <td><span class="status-badge @ApparenceTracabilite.Classe(l.Couverture)"><i class="fa-solid @ApparenceTracabilite.Icone(l.Couverture)" aria-hidden="true"></i> @T["TrcCouverture" + l.Couverture]</span></td>
+                                @foreach (var c in _matrice.Colonnes)
+                                {
+                                    <td>
+                                        @if (!c.Disponible)
+                                        {
+                                            <span class="texte-secondaire">@T["TrcNonDisponible"]</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="trc-compteur">@ApparenceTracabilite.Elements(l, c.Colonne).Count</span>
+                                            @if (ApparenceTracabilite.Elements(l, c.Colonne).Count != 0)
+                                            {
+                                                <ul class="trc-codes">
+                                                    @foreach (var e in ApparenceTracabilite.Elements(l, c.Colonne))
+                                                    {
+                                                        <li title="@e.Libelle">@e.Code</li>
+                                                    }
+                                                </ul>
+                                            }
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private string? _erreurExport;
+    private bool _export;
+    private ProjetDto? _projet;
+    private MatriceTracabiliteDto? _matrice;
+    private TrousTracabiliteDto? _trous;
+    private TypeDeTrouTracabilite? _filtre;
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    private IReadOnlyList<TrouTracabiliteDto> TrousAffiches =>
+        _trous is null ? [] : [.. _trous.Trous.Where(t => _filtre is null || t.Type == _filtre)];
+
+    private IEnumerable<TotalTrousDto> TotauxActifs => _trous?.Totaux.Where(t => t.Actif) ?? [];
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            (_matrice, _trous) = await Service.TracabiliteAsync(ProjetId);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private void ChangerFiltre(ChangeEventArgs e) =>
+        _filtre = Enum.TryParse<TypeDeTrouTracabilite>(e.Value?.ToString(), out var v) ? v : null;
+
+    private static int Pourcentage(CouvertureColonneDto c) => c.Concernees == 0 ? 100 : c.Couvertes * 100 / c.Concernees;
+
+    private string Lien(TrouTracabiliteDto t) => t.Type switch
+    {
+        TypeDeTrouTracabilite.EcranSansExigence => $"projets/{ProjetId}/conception/ecrans/{t.ObjetId}",
+        TypeDeTrouTracabilite.EntiteSansExigence => $"projets/{ProjetId}/modelisation",
+        _ => $"projets/{ProjetId}/exigences/{t.ObjetId}",
+    };
+
+    private async Task ExporterAsync()
+    {
+        _export = true;
+        _erreurExport = null;
+        try
+        {
+            var octets = await Service.ExporterTracabiliteAsync(ProjetId);
+            await Js.InvokeVoidAsync("gpTelecharger", $"tracabilite-{_projet?.Code}.csv", "text/csv", Convert.ToBase64String(octets));
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _erreurExport = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+        }
+        finally
+        {
+            _export = false;
+        }
+    }
+}

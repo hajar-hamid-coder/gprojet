@@ -63,7 +63,7 @@ public sealed partial class WebhookGitlabService(
             return null;
         }
 
-        var marque = $"[gitlab:{element.Reference}]";
+        var marque = MarqueGitlab.Formater(element.Reference);
         var lienCree = !(await commentairesLecture.ListerAsync(TypeCibleCommentaire.Ticket, ticket.Id, ct)).Any(c => c.Contenu.Contains(marque, StringComparison.Ordinal));
         if (lienCree)
         {

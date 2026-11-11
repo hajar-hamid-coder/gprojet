@@ -142,4 +142,20 @@ public sealed class ExigencesService(ExigencesApiClient api, ChargementService c
         using var _ = chargement.Demarrer();
         return await api.RejeterDemandeAsync(projetId, id, new DecisionDemandeChangementDto(motif.Trim()), ct) ?? throw new ApiException(404);
     }
+
+    /// <summary>Matrice de traçabilité et trous, chargés ensemble (deux appels en parallèle).</summary>
+    public async Task<(MatriceTracabiliteDto Matrice, TrousTracabiliteDto Trous)> TracabiliteAsync(Guid projetId, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        var matrice = api.MatriceTracabiliteAsync(projetId, ct);
+        var trous = api.TrousTracabiliteAsync(projetId, ct);
+        await Task.WhenAll(matrice, trous);
+        return (await matrice ?? throw new ApiException(404), await trous ?? throw new ApiException(404));
+    }
+
+    public async Task<byte[]> ExporterTracabiliteAsync(Guid projetId, CancellationToken ct = default)
+    {
+        using var _ = chargement.Demarrer();
+        return await api.ExporterTracabiliteAsync(projetId, ct);
+    }
 }
