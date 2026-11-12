@@ -126,3 +126,24 @@ INSERT INTO cadrage.vote (agent_id, post_it_id, idee_id) VALUES ('00000000-0000-
 INSERT INTO exigences.lien_tracabilite (exigence_id) VALUES ('00000000-0000-7000-8000-000000000104');
 \echo '--- T23 attendu ERREUR : demande de changement rejetee sans motif'
 INSERT INTO exigences.demande_changement (projet_id, numero, titre, description, demandeur_id, statut) VALUES ('00000000-0000-7000-8000-0000000000b1',1,'Ajout export','Exporter en PDF','00000000-0000-7000-8000-0000000000a3','REJETEE');
+
+-- Qualite, securite (P15-T01)
+\echo '--- T24 attendu OK : plan, cas, campagne, execution, vulnerabilite, checklist et menace'
+INSERT INTO qualite.plan_test (id, projet_id, numero, titre) VALUES ('00000000-0000-7000-8000-000000000201','00000000-0000-7000-8000-0000000000b1',1,'Recette V1');
+INSERT INTO qualite.cas_test (id, plan_test_id, projet_id, numero, titre, exigence_id) VALUES ('00000000-0000-7000-8000-000000000202','00000000-0000-7000-8000-000000000201','00000000-0000-7000-8000-0000000000b1',1,'Suivre une demande','00000000-0000-7000-8000-000000000104');
+INSERT INTO qualite.campagne_test (id, projet_id, plan_test_id, numero, titre, version) VALUES ('00000000-0000-7000-8000-000000000203','00000000-0000-7000-8000-0000000000b1','00000000-0000-7000-8000-000000000201',1,'VABF V1','1.0.0');
+INSERT INTO qualite.execution_test (campagne_id, cas_test_id, statut, execute_le) VALUES ('00000000-0000-7000-8000-000000000203','00000000-0000-7000-8000-000000000202','PASSE',now());
+INSERT INTO securite.vulnerabilite (ticket_id, projet_id, cvss_score, criticite, cwe, cve) SELECT id, projet_id, 9.8, 'CRITIQUE', 'CWE-89', 'CVE-2026-12345' FROM planif.ticket LIMIT 1;
+INSERT INTO securite.checklist_securite (id, projet_id, referentiel, titre) VALUES ('00000000-0000-7000-8000-000000000204','00000000-0000-7000-8000-0000000000b1','OWASP_TOP10','OWASP Top 10 - Conception');
+INSERT INTO securite.point_controle (checklist_id, code, libelle) VALUES ('00000000-0000-7000-8000-000000000204','A01:2021','Controle d''acces defaillant');
+INSERT INTO securite.menace (projet_id, numero, titre, categorie_stride, probabilite, impact) VALUES ('00000000-0000-7000-8000-0000000000b1',1,'Usurpation de session','USURPATION',3,4) RETURNING numero;
+\echo '--- T25 attendu ERREUR : execution en echec sans date d execution'
+INSERT INTO qualite.execution_test (campagne_id, cas_test_id, statut) VALUES ('00000000-0000-7000-8000-000000000203','00000000-0000-7000-8000-000000000202','ECHEC');
+\echo '--- T26 attendu ERREUR : identifiant CVE mal forme'
+UPDATE securite.vulnerabilite SET cve = 'CVE-26-1';
+\echo '--- T27 attendu ERREUR : deuxieme detail de vulnerabilite pour le meme ticket'
+INSERT INTO securite.vulnerabilite (ticket_id, projet_id) SELECT id, projet_id FROM planif.ticket LIMIT 1;
+\echo '--- T28 attendu ERREUR : cas de test automatise sans nom automatise'
+INSERT INTO qualite.cas_test (plan_test_id, projet_id, numero, titre, type_cas) VALUES ('00000000-0000-7000-8000-000000000201','00000000-0000-7000-8000-0000000000b1',2,'Import JUnit','AUTOMATISE');
+\echo '--- T29 attendu ERREUR : campagne validee sans date de validation'
+UPDATE qualite.campagne_test SET statut = 'VALIDEE';

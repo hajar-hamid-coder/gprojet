@@ -28,6 +28,8 @@ CREATE SCHEMA IF NOT EXISTS deploiement;
 CREATE SCHEMA IF NOT EXISTS cadrage;
 CREATE SCHEMA IF NOT EXISTS exigences;
 CREATE SCHEMA IF NOT EXISTS conception;
+CREATE SCHEMA IF NOT EXISTS qualite;
+CREATE SCHEMA IF NOT EXISTS securite;
 
 -- =============================================================================
 -- SCHÉMA org — Organisation hiérarchique
@@ -1825,3 +1827,211 @@ CREATE INDEX ix_lien_tracabilite_ecran ON exigences.lien_tracabilite (ecran_id);
 CREATE INDEX ix_lien_tracabilite_ticket ON exigences.lien_tracabilite (ticket_id);
 CREATE INDEX ix_lien_tracabilite_entite ON exigences.lien_tracabilite (entite_id);
 CREATE INDEX ix_lien_tracabilite_regle ON exigences.lien_tracabilite (regle_gestion_id);
+
+-- =============================================================================
+-- SCHÉMA qualite — Recette : plans, cas de test, campagnes, exécutions
+-- =============================================================================
+
+CREATE TABLE qualite.plan_test (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    numero               integer NOT NULL,           -- PT-001
+    titre                varchar(200) NOT NULL,
+    description          text,
+    version_cible        varchar(100),
+    statut               varchar(15) NOT NULL DEFAULT 'BROUILLON' CHECK (statut IN ('BROUILLON','VALIDE','ARCHIVE')),
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_plan_test_numero ON qualite.plan_test (projet_id, numero);
+
+CREATE TABLE qualite.cas_test (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    plan_test_id         uuid NOT NULL REFERENCES qualite.plan_test(id) ON DELETE CASCADE,
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,   -- dénormalisé (numérotation, périmètre)
+    numero               integer NOT NULL,           -- CT-001
+    titre                varchar(250) NOT NULL,
+    preconditions        text,
+    etapes               text,                       -- une étape par ligne (exécution pas à pas)
+    resultat_attendu     text,
+    priorite             varchar(10) NOT NULL DEFAULT 'NORMALE' CHECK (priorite IN ('BASSE','NORMALE','HAUTE','CRITIQUE')),
+    type_cas             varchar(10) NOT NULL DEFAULT 'MANUEL' CHECK (type_cas IN ('MANUEL','AUTOMATISE')),
+    nom_automatise       varchar(300),               -- classname.name du rapport JUnit (import des pipelines)
+    statut               varchar(10) NOT NULL DEFAULT 'ACTIF' CHECK (statut IN ('ACTIF','OBSOLETE')),
+    exigence_id          uuid REFERENCES exigences.exigence(id) ON DELETE SET NULL,                -- couverture des exigences
+    critere_acceptation_id uuid REFERENCES exigences.critere_acceptation(id) ON DELETE SET NULL,   -- cas généré depuis un critère
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid,
+    CONSTRAINT ck_cas_test_automatise CHECK (type_cas <> 'AUTOMATISE' OR nom_automatise IS NOT NULL)
+);
+CREATE UNIQUE INDEX ux_cas_test_numero ON qualite.cas_test (projet_id, numero);
+CREATE UNIQUE INDEX ux_cas_test_nom_automatise ON qualite.cas_test (plan_test_id, nom_automatise) WHERE NOT est_supprime AND nom_automatise IS NOT NULL;
+CREATE INDEX ix_cas_test_plan ON qualite.cas_test (plan_test_id);
+CREATE INDEX ix_cas_test_exigence ON qualite.cas_test (exigence_id);
+CREATE INDEX ix_cas_test_critere ON qualite.cas_test (critere_acceptation_id);
+
+CREATE TABLE qualite.campagne_test (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    plan_test_id         uuid NOT NULL REFERENCES qualite.plan_test(id) ON DELETE CASCADE,
+    numero               integer NOT NULL,           -- CAM-001
+    titre                varchar(200) NOT NULL,
+    type_campagne        varchar(15) NOT NULL DEFAULT 'VABF' CHECK (type_campagne IN ('VABF','VSR','NON_REGRESSION','AUTRE')),
+    version              varchar(100) NOT NULL,      -- version ou tag recetté
+    environnement_id     uuid REFERENCES deploiement.environnement(id) ON DELETE SET NULL,
+    statut               varchar(15) NOT NULL DEFAULT 'PLANIFIEE' CHECK (statut IN ('PLANIFIEE','EN_COURS','TERMINEE','VALIDEE')),
+    debut_le             timestamptz,
+    fin_le               timestamptz,
+    reserves             text,                       -- réserves portées au PV de recette
+    valide_par_id        uuid REFERENCES org.agent(id) ON DELETE SET NULL,   -- validation métier du PV
+    valide_le            timestamptz,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid,
+    CONSTRAINT ck_campagne_test_dates CHECK (fin_le IS NULL OR debut_le IS NULL OR fin_le >= debut_le),
+    CONSTRAINT ck_campagne_test_validation CHECK (statut <> 'VALIDEE' OR valide_le IS NOT NULL)
+);
+CREATE UNIQUE INDEX ux_campagne_test_numero ON qualite.campagne_test (projet_id, numero);
+CREATE INDEX ix_campagne_test_plan ON qualite.campagne_test (plan_test_id);
+CREATE INDEX ix_campagne_test_environnement ON qualite.campagne_test (environnement_id);
+CREATE INDEX ix_campagne_test_valide_par ON qualite.campagne_test (valide_par_id);
+
+CREATE TABLE qualite.execution_test (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    campagne_id          uuid NOT NULL REFERENCES qualite.campagne_test(id) ON DELETE CASCADE,
+    cas_test_id          uuid NOT NULL REFERENCES qualite.cas_test(id) ON DELETE CASCADE,
+    statut               varchar(15) NOT NULL DEFAULT 'NON_EXECUTE' CHECK (statut IN ('NON_EXECUTE','PASSE','ECHEC','BLOQUE','NON_APPLICABLE')),
+    source               varchar(15) NOT NULL DEFAULT 'MANUELLE' CHECK (source IN ('MANUELLE','AUTOMATIQUE')),
+    executeur_id         uuid REFERENCES org.agent(id) ON DELETE SET NULL,
+    execute_le           timestamptz,
+    duree_ms             integer CHECK (duree_ms >= 0),
+    etape_en_echec       smallint CHECK (etape_en_echec > 0),   -- rang de l'étape du cas en échec (exécution pas à pas)
+    commentaire          text,
+    pipeline_id          varchar(30),                -- pipeline GitLab d'origine (résultats automatisés)
+    ticket_id            uuid REFERENCES planif.ticket(id) ON DELETE SET NULL,   -- anomalie de recette créée depuis l'échec
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid,
+    CONSTRAINT ck_execution_test_date CHECK (statut = 'NON_EXECUTE' OR execute_le IS NOT NULL)
+);
+CREATE INDEX ix_execution_test_campagne ON qualite.execution_test (campagne_id, cas_test_id);   -- plusieurs passages par cas (re-test)
+CREATE INDEX ix_execution_test_cas ON qualite.execution_test (cas_test_id);
+CREATE INDEX ix_execution_test_executeur ON qualite.execution_test (executeur_id);
+CREATE INDEX ix_execution_test_ticket ON qualite.execution_test (ticket_id);
+
+-- =============================================================================
+-- SCHÉMA securite — Vulnérabilités, checklists de sécurité, menaces STRIDE
+-- =============================================================================
+
+CREATE TABLE securite.vulnerabilite (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    ticket_id            uuid NOT NULL REFERENCES planif.ticket(id) ON DELETE CASCADE,   -- détail 1:1 d'un ticket VULNERABILITE
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,   -- dénormalisé (dédoublonnage, périmètre)
+    source               varchar(15) NOT NULL DEFAULT 'MANUELLE' CHECK (source IN ('MANUELLE','SAST','DAST','DEPENDANCES','CONTENEURS','SECRETS','PENTEST')),
+    cvss_vecteur         varchar(200),               -- CVSS:3.1/AV:N/AC:L/...
+    cvss_score           numeric(3,1) CHECK (cvss_score BETWEEN 0 AND 10),
+    criticite            varchar(10) NOT NULL DEFAULT 'MOYENNE' CHECK (criticite IN ('AUCUNE','FAIBLE','MOYENNE','ELEVEE','CRITIQUE')),
+    cwe                  varchar(20) CHECK (cwe ~ '^CWE-[0-9]+$'),
+    cve                  varchar(30) CHECK (cve ~ '^CVE-[0-9]{4}-[0-9]{4,}$'),
+    actif                varchar(250),               -- composant, image, dépendance ou URL concerné
+    emplacement          varchar(500),               -- fichier:ligne, paquet@version, point d'entrée
+    outil                varchar(100),               -- scanner d'origine
+    empreinte            varchar(64),                -- empreinte stable du constat importé (dédoublonnage)
+    detectee_le          timestamptz NOT NULL DEFAULT now(),
+    echeance_correction  date,                       -- SLA de correction selon la criticité
+    corrigee_le          timestamptz,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_vulnerabilite_ticket ON securite.vulnerabilite (ticket_id);
+CREATE UNIQUE INDEX ux_vulnerabilite_empreinte ON securite.vulnerabilite (projet_id, empreinte) WHERE NOT est_supprime AND empreinte IS NOT NULL;
+CREATE INDEX ix_vulnerabilite_projet ON securite.vulnerabilite (projet_id, criticite);
+
+CREATE TABLE securite.checklist_securite (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    phase_id             uuid REFERENCES planif.phase(id) ON DELETE SET NULL,
+    referentiel          varchar(15) NOT NULL CHECK (referentiel IN ('OWASP_TOP10','ASVS','NATIONAL','AUTRE')),
+    titre                varchar(200) NOT NULL,
+    statut               varchar(10) NOT NULL DEFAULT 'EN_COURS' CHECK (statut IN ('EN_COURS','TERMINEE')),
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE INDEX ix_checklist_securite_projet ON securite.checklist_securite (projet_id);
+CREATE INDEX ix_checklist_securite_phase ON securite.checklist_securite (phase_id);
+
+CREATE TABLE securite.point_controle (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    checklist_id         uuid NOT NULL REFERENCES securite.checklist_securite(id) ON DELETE CASCADE,
+    ordre                smallint NOT NULL DEFAULT 0,
+    code                 varchar(30) NOT NULL,       -- A01:2021, V2.1.1…
+    libelle              varchar(500) NOT NULL,
+    statut               varchar(15) NOT NULL DEFAULT 'A_VERIFIER' CHECK (statut IN ('A_VERIFIER','CONFORME','NON_CONFORME','NON_APPLICABLE')),
+    commentaire          text,
+    verifie_par_id       uuid REFERENCES org.agent(id) ON DELETE SET NULL,
+    verifie_le           timestamptz,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_point_controle_code ON securite.point_controle (checklist_id, code) WHERE NOT est_supprime;
+CREATE INDEX ix_point_controle_checklist ON securite.point_controle (checklist_id, ordre);
+CREATE INDEX ix_point_controle_verifie_par ON securite.point_controle (verifie_par_id);
+
+CREATE TABLE securite.menace (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    numero               integer NOT NULL,           -- MEN-001
+    titre                varchar(250) NOT NULL,
+    description          text,
+    categorie_stride     varchar(20) NOT NULL CHECK (categorie_stride IN ('USURPATION','ALTERATION','REPUDIATION','DIVULGATION','DENI_DE_SERVICE','ELEVATION_PRIVILEGES')),
+    element_cible        varchar(250),               -- composant ou flux visé du diagramme
+    diagramme_id         uuid REFERENCES modelisation.diagramme(id) ON DELETE SET NULL,   -- diagramme d'architecture analysé
+    probabilite          smallint CHECK (probabilite BETWEEN 1 AND 5),   -- analyse de risques simplifiée
+    impact               smallint CHECK (impact BETWEEN 1 AND 5),
+    contre_mesure        text,
+    statut               varchar(15) NOT NULL DEFAULT 'IDENTIFIEE' CHECK (statut IN ('IDENTIFIEE','ATTENUEE','ACCEPTEE','TRANSFEREE')),
+    ticket_id            uuid REFERENCES planif.ticket(id) ON DELETE SET NULL,   -- action de traitement
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_menace_numero ON securite.menace (projet_id, numero);
+CREATE INDEX ix_menace_diagramme ON securite.menace (diagramme_id);
+CREATE INDEX ix_menace_ticket ON securite.menace (ticket_id);

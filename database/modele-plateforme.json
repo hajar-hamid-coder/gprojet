@@ -10904,11 +10904,1632 @@
       ]
     },
     {
+      "code": "QUALITE",
+      "nom": "Qualite",
+      "schemaBd": "qualite",
+      "namespace": "Qualite",
+      "ordre": 10,
+      "enumerations": [
+        {
+          "nom": "campagne_test_statut",
+          "nomTechnique": "campagne_test_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "PLANIFIEE",
+              "libelle": "PLANIFIEE",
+              "ordre": 1
+            },
+            {
+              "code": "EN_COURS",
+              "libelle": "EN_COURS",
+              "ordre": 2
+            },
+            {
+              "code": "TERMINEE",
+              "libelle": "TERMINEE",
+              "ordre": 3
+            },
+            {
+              "code": "VALIDEE",
+              "libelle": "VALIDEE",
+              "ordre": 4
+            }
+          ]
+        },
+        {
+          "nom": "campagne_test_type_campagne",
+          "nomTechnique": "campagne_test_type_campagne",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "VABF",
+              "libelle": "VABF",
+              "ordre": 1
+            },
+            {
+              "code": "VSR",
+              "libelle": "VSR",
+              "ordre": 2
+            },
+            {
+              "code": "NON_REGRESSION",
+              "libelle": "NON_REGRESSION",
+              "ordre": 3
+            },
+            {
+              "code": "AUTRE",
+              "libelle": "AUTRE",
+              "ordre": 4
+            }
+          ]
+        },
+        {
+          "nom": "cas_test_priorite",
+          "nomTechnique": "cas_test_priorite",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "BASSE",
+              "libelle": "BASSE",
+              "ordre": 1
+            },
+            {
+              "code": "NORMALE",
+              "libelle": "NORMALE",
+              "ordre": 2
+            },
+            {
+              "code": "HAUTE",
+              "libelle": "HAUTE",
+              "ordre": 3
+            },
+            {
+              "code": "CRITIQUE",
+              "libelle": "CRITIQUE",
+              "ordre": 4
+            }
+          ]
+        },
+        {
+          "nom": "cas_test_statut",
+          "nomTechnique": "cas_test_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "ACTIF",
+              "libelle": "ACTIF",
+              "ordre": 1
+            },
+            {
+              "code": "OBSOLETE",
+              "libelle": "OBSOLETE",
+              "ordre": 2
+            }
+          ]
+        },
+        {
+          "nom": "cas_test_type_cas",
+          "nomTechnique": "cas_test_type_cas",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "MANUEL",
+              "libelle": "MANUEL",
+              "ordre": 1
+            },
+            {
+              "code": "AUTOMATISE",
+              "libelle": "AUTOMATISE",
+              "ordre": 2
+            }
+          ]
+        },
+        {
+          "nom": "execution_test_source",
+          "nomTechnique": "execution_test_source",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "MANUELLE",
+              "libelle": "MANUELLE",
+              "ordre": 1
+            },
+            {
+              "code": "AUTOMATIQUE",
+              "libelle": "AUTOMATIQUE",
+              "ordre": 2
+            }
+          ]
+        },
+        {
+          "nom": "execution_test_statut",
+          "nomTechnique": "execution_test_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "NON_EXECUTE",
+              "libelle": "NON_EXECUTE",
+              "ordre": 1
+            },
+            {
+              "code": "PASSE",
+              "libelle": "PASSE",
+              "ordre": 2
+            },
+            {
+              "code": "ECHEC",
+              "libelle": "ECHEC",
+              "ordre": 3
+            },
+            {
+              "code": "BLOQUE",
+              "libelle": "BLOQUE",
+              "ordre": 4
+            },
+            {
+              "code": "NON_APPLICABLE",
+              "libelle": "NON_APPLICABLE",
+              "ordre": 5
+            }
+          ]
+        },
+        {
+          "nom": "plan_test_statut",
+          "nomTechnique": "plan_test_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "BROUILLON",
+              "libelle": "BROUILLON",
+              "ordre": 1
+            },
+            {
+              "code": "VALIDE",
+              "libelle": "VALIDE",
+              "ordre": 2
+            },
+            {
+              "code": "ARCHIVE",
+              "libelle": "ARCHIVE",
+              "ordre": 3
+            }
+          ]
+        }
+      ],
+      "entites": [
+        {
+          "nom": "campagne_test",
+          "nomTechnique": "campagne_test",
+          "nomPluriel": "campagne_tests",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "numero",
+              "nomTechnique": "numero",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "titre",
+              "nomTechnique": "titre",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 200
+            },
+            {
+              "nom": "type_campagne",
+              "nomTechnique": "type_campagne",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "enumeration": {
+                "module": "QUALITE",
+                "nomTechnique": "campagne_test_type_campagne"
+              },
+              "valeurDefaut": "\u0027VABF\u0027"
+            },
+            {
+              "nom": "version",
+              "nomTechnique": "version",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "longueur": 100
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6,
+              "enumeration": {
+                "module": "QUALITE",
+                "nomTechnique": "campagne_test_statut"
+              },
+              "valeurDefaut": "\u0027PLANIFIEE\u0027"
+            },
+            {
+              "nom": "debut_le",
+              "nomTechnique": "debut_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7
+            },
+            {
+              "nom": "fin_le",
+              "nomTechnique": "fin_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8
+            },
+            {
+              "nom": "reserves",
+              "nomTechnique": "reserves",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 9
+            },
+            {
+              "nom": "valide_le",
+              "nomTechnique": "valide_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 10
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "titre"
+        },
+        {
+          "nom": "cas_test",
+          "nomTechnique": "cas_test",
+          "nomPluriel": "cas_tests",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "numero",
+              "nomTechnique": "numero",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "titre",
+              "nomTechnique": "titre",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 250
+            },
+            {
+              "nom": "preconditions",
+              "nomTechnique": "preconditions",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            },
+            {
+              "nom": "etapes",
+              "nomTechnique": "etapes",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5
+            },
+            {
+              "nom": "resultat_attendu",
+              "nomTechnique": "resultat_attendu",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6
+            },
+            {
+              "nom": "priorite",
+              "nomTechnique": "priorite",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7,
+              "enumeration": {
+                "module": "QUALITE",
+                "nomTechnique": "cas_test_priorite"
+              },
+              "valeurDefaut": "\u0027NORMALE\u0027"
+            },
+            {
+              "nom": "type_cas",
+              "nomTechnique": "type_cas",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8,
+              "enumeration": {
+                "module": "QUALITE",
+                "nomTechnique": "cas_test_type_cas"
+              },
+              "valeurDefaut": "\u0027MANUEL\u0027"
+            },
+            {
+              "nom": "nom_automatise",
+              "nomTechnique": "nom_automatise",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 9,
+              "longueur": 300
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 10,
+              "enumeration": {
+                "module": "QUALITE",
+                "nomTechnique": "cas_test_statut"
+              },
+              "valeurDefaut": "\u0027ACTIF\u0027"
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "titre"
+        },
+        {
+          "nom": "execution_test",
+          "nomTechnique": "execution_test",
+          "nomPluriel": "execution_tests",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "enumeration": {
+                "module": "QUALITE",
+                "nomTechnique": "execution_test_statut"
+              },
+              "valeurDefaut": "\u0027NON_EXECUTE\u0027"
+            },
+            {
+              "nom": "source",
+              "nomTechnique": "source",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "enumeration": {
+                "module": "QUALITE",
+                "nomTechnique": "execution_test_source"
+              },
+              "valeurDefaut": "\u0027MANUELLE\u0027"
+            },
+            {
+              "nom": "execute_le",
+              "nomTechnique": "execute_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            },
+            {
+              "nom": "duree_ms",
+              "nomTechnique": "duree_ms",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5
+            },
+            {
+              "nom": "etape_en_echec",
+              "nomTechnique": "etape_en_echec",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6
+            },
+            {
+              "nom": "commentaire",
+              "nomTechnique": "commentaire",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7
+            },
+            {
+              "nom": "pipeline_id",
+              "nomTechnique": "pipeline_id",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8,
+              "longueur": 30
+            }
+          ],
+          "index": [],
+          "methodes": []
+        },
+        {
+          "nom": "plan_test",
+          "nomTechnique": "plan_test",
+          "nomPluriel": "plan_tests",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "numero",
+              "nomTechnique": "numero",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "titre",
+              "nomTechnique": "titre",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 200
+            },
+            {
+              "nom": "description",
+              "nomTechnique": "description",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            },
+            {
+              "nom": "version_cible",
+              "nomTechnique": "version_cible",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "longueur": 100
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6,
+              "enumeration": {
+                "module": "QUALITE",
+                "nomTechnique": "plan_test_statut"
+              },
+              "valeurDefaut": "\u0027BROUILLON\u0027"
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "titre"
+        }
+      ]
+    },
+    {
+      "code": "SECURITE",
+      "nom": "Securite",
+      "schemaBd": "securite",
+      "namespace": "Securite",
+      "ordre": 11,
+      "enumerations": [
+        {
+          "nom": "checklist_securite_referentiel",
+          "nomTechnique": "checklist_securite_referentiel",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "OWASP_TOP10",
+              "libelle": "OWASP_TOP10",
+              "ordre": 1
+            },
+            {
+              "code": "ASVS",
+              "libelle": "ASVS",
+              "ordre": 2
+            },
+            {
+              "code": "NATIONAL",
+              "libelle": "NATIONAL",
+              "ordre": 3
+            },
+            {
+              "code": "AUTRE",
+              "libelle": "AUTRE",
+              "ordre": 4
+            }
+          ]
+        },
+        {
+          "nom": "checklist_securite_statut",
+          "nomTechnique": "checklist_securite_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "EN_COURS",
+              "libelle": "EN_COURS",
+              "ordre": 1
+            },
+            {
+              "code": "TERMINEE",
+              "libelle": "TERMINEE",
+              "ordre": 2
+            }
+          ]
+        },
+        {
+          "nom": "menace_categorie_stride",
+          "nomTechnique": "menace_categorie_stride",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "USURPATION",
+              "libelle": "USURPATION",
+              "ordre": 1
+            },
+            {
+              "code": "ALTERATION",
+              "libelle": "ALTERATION",
+              "ordre": 2
+            },
+            {
+              "code": "REPUDIATION",
+              "libelle": "REPUDIATION",
+              "ordre": 3
+            },
+            {
+              "code": "DIVULGATION",
+              "libelle": "DIVULGATION",
+              "ordre": 4
+            },
+            {
+              "code": "DENI_DE_SERVICE",
+              "libelle": "DENI_DE_SERVICE",
+              "ordre": 5
+            },
+            {
+              "code": "ELEVATION_PRIVILEGES",
+              "libelle": "ELEVATION_PRIVILEGES",
+              "ordre": 6
+            }
+          ]
+        },
+        {
+          "nom": "menace_statut",
+          "nomTechnique": "menace_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "IDENTIFIEE",
+              "libelle": "IDENTIFIEE",
+              "ordre": 1
+            },
+            {
+              "code": "ATTENUEE",
+              "libelle": "ATTENUEE",
+              "ordre": 2
+            },
+            {
+              "code": "ACCEPTEE",
+              "libelle": "ACCEPTEE",
+              "ordre": 3
+            },
+            {
+              "code": "TRANSFEREE",
+              "libelle": "TRANSFEREE",
+              "ordre": 4
+            }
+          ]
+        },
+        {
+          "nom": "point_controle_statut",
+          "nomTechnique": "point_controle_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "A_VERIFIER",
+              "libelle": "A_VERIFIER",
+              "ordre": 1
+            },
+            {
+              "code": "CONFORME",
+              "libelle": "CONFORME",
+              "ordre": 2
+            },
+            {
+              "code": "NON_CONFORME",
+              "libelle": "NON_CONFORME",
+              "ordre": 3
+            },
+            {
+              "code": "NON_APPLICABLE",
+              "libelle": "NON_APPLICABLE",
+              "ordre": 4
+            }
+          ]
+        },
+        {
+          "nom": "vulnerabilite_criticite",
+          "nomTechnique": "vulnerabilite_criticite",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "AUCUNE",
+              "libelle": "AUCUNE",
+              "ordre": 1
+            },
+            {
+              "code": "FAIBLE",
+              "libelle": "FAIBLE",
+              "ordre": 2
+            },
+            {
+              "code": "MOYENNE",
+              "libelle": "MOYENNE",
+              "ordre": 3
+            },
+            {
+              "code": "ELEVEE",
+              "libelle": "ELEVEE",
+              "ordre": 4
+            },
+            {
+              "code": "CRITIQUE",
+              "libelle": "CRITIQUE",
+              "ordre": 5
+            }
+          ]
+        },
+        {
+          "nom": "vulnerabilite_source",
+          "nomTechnique": "vulnerabilite_source",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "MANUELLE",
+              "libelle": "MANUELLE",
+              "ordre": 1
+            },
+            {
+              "code": "SAST",
+              "libelle": "SAST",
+              "ordre": 2
+            },
+            {
+              "code": "DAST",
+              "libelle": "DAST",
+              "ordre": 3
+            },
+            {
+              "code": "DEPENDANCES",
+              "libelle": "DEPENDANCES",
+              "ordre": 4
+            },
+            {
+              "code": "CONTENEURS",
+              "libelle": "CONTENEURS",
+              "ordre": 5
+            },
+            {
+              "code": "SECRETS",
+              "libelle": "SECRETS",
+              "ordre": 6
+            },
+            {
+              "code": "PENTEST",
+              "libelle": "PENTEST",
+              "ordre": 7
+            }
+          ]
+        }
+      ],
+      "entites": [
+        {
+          "nom": "checklist_securite",
+          "nomTechnique": "checklist_securite",
+          "nomPluriel": "checklist_securites",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "referentiel",
+              "nomTechnique": "referentiel",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "enumeration": {
+                "module": "SECURITE",
+                "nomTechnique": "checklist_securite_referentiel"
+              }
+            },
+            {
+              "nom": "titre",
+              "nomTechnique": "titre",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 200
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "enumeration": {
+                "module": "SECURITE",
+                "nomTechnique": "checklist_securite_statut"
+              },
+              "valeurDefaut": "\u0027EN_COURS\u0027"
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "titre"
+        },
+        {
+          "nom": "menace",
+          "nomTechnique": "menace",
+          "nomPluriel": "menaces",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "numero",
+              "nomTechnique": "numero",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "titre",
+              "nomTechnique": "titre",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 250
+            },
+            {
+              "nom": "description",
+              "nomTechnique": "description",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            },
+            {
+              "nom": "categorie_stride",
+              "nomTechnique": "categorie_stride",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "enumeration": {
+                "module": "SECURITE",
+                "nomTechnique": "menace_categorie_stride"
+              }
+            },
+            {
+              "nom": "element_cible",
+              "nomTechnique": "element_cible",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6,
+              "longueur": 250
+            },
+            {
+              "nom": "probabilite",
+              "nomTechnique": "probabilite",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7
+            },
+            {
+              "nom": "impact",
+              "nomTechnique": "impact",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8
+            },
+            {
+              "nom": "contre_mesure",
+              "nomTechnique": "contre_mesure",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 9
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 10,
+              "enumeration": {
+                "module": "SECURITE",
+                "nomTechnique": "menace_statut"
+              },
+              "valeurDefaut": "\u0027IDENTIFIEE\u0027"
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "titre"
+        },
+        {
+          "nom": "point_controle",
+          "nomTechnique": "point_controle",
+          "nomPluriel": "point_controles",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "ordre",
+              "nomTechnique": "ordre",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "valeurDefaut": "0"
+            },
+            {
+              "nom": "code",
+              "nomTechnique": "code",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 30
+            },
+            {
+              "nom": "libelle",
+              "nomTechnique": "libelle",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "longueur": 500
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "enumeration": {
+                "module": "SECURITE",
+                "nomTechnique": "point_controle_statut"
+              },
+              "valeurDefaut": "\u0027A_VERIFIER\u0027"
+            },
+            {
+              "nom": "commentaire",
+              "nomTechnique": "commentaire",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6
+            },
+            {
+              "nom": "verifie_le",
+              "nomTechnique": "verifie_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "libelle"
+        },
+        {
+          "nom": "vulnerabilite",
+          "nomTechnique": "vulnerabilite",
+          "nomPluriel": "vulnerabilites",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "source",
+              "nomTechnique": "source",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "enumeration": {
+                "module": "SECURITE",
+                "nomTechnique": "vulnerabilite_source"
+              },
+              "valeurDefaut": "\u0027MANUELLE\u0027"
+            },
+            {
+              "nom": "cvss_vecteur",
+              "nomTechnique": "cvss_vecteur",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 200
+            },
+            {
+              "nom": "cvss_score",
+              "nomTechnique": "cvss_score",
+              "typeLogique": "Decimal",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "precisionNum": 3,
+              "echelle": 1
+            },
+            {
+              "nom": "criticite",
+              "nomTechnique": "criticite",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "enumeration": {
+                "module": "SECURITE",
+                "nomTechnique": "vulnerabilite_criticite"
+              },
+              "valeurDefaut": "\u0027MOYENNE\u0027"
+            },
+            {
+              "nom": "cwe",
+              "nomTechnique": "cwe",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6,
+              "longueur": 20
+            },
+            {
+              "nom": "cve",
+              "nomTechnique": "cve",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7,
+              "longueur": 30
+            },
+            {
+              "nom": "actif",
+              "nomTechnique": "actif",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8,
+              "longueur": 250
+            },
+            {
+              "nom": "emplacement",
+              "nomTechnique": "emplacement",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 9,
+              "longueur": 500
+            },
+            {
+              "nom": "outil",
+              "nomTechnique": "outil",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 10,
+              "longueur": 100
+            },
+            {
+              "nom": "empreinte",
+              "nomTechnique": "empreinte",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 11,
+              "longueur": 64
+            },
+            {
+              "nom": "detectee_le",
+              "nomTechnique": "detectee_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 12,
+              "valeurDefaut": "now()"
+            },
+            {
+              "nom": "echeance_correction",
+              "nomTechnique": "echeance_correction",
+              "typeLogique": "Date",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 13
+            },
+            {
+              "nom": "corrigee_le",
+              "nomTechnique": "corrigee_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 14
+            }
+          ],
+          "index": [],
+          "methodes": []
+        }
+      ]
+    },
+    {
       "code": "TEMPS",
       "nom": "Temps",
       "schemaBd": "temps",
       "namespace": "Temps",
-      "ordre": 10,
+      "ordre": 12,
       "enumerations": [
         {
           "nom": "alerte_charge_type_element",
@@ -12200,6 +13821,239 @@
       "attributs": []
     },
     {
+      "nom": "fk_campagne_test_environnement",
+      "nomTechnique": "fk_campagne_test_environnement",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "DEPLOIEMENT",
+            "nomTechnique": "environnement"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "campagne_test"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_campagne_test_plan_test",
+      "nomTechnique": "fk_campagne_test_plan_test",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "plan_test"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "campagne_test"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_campagne_test_projet",
+      "nomTechnique": "fk_campagne_test_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "campagne_test"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_campagne_test_valide_par",
+      "nomTechnique": "fk_campagne_test_valide_par",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "valide_par"
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "campagne_test"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_cas_test_critere_acceptation",
+      "nomTechnique": "fk_cas_test_critere_acceptation",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "critere_acceptation"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "cas_test"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_cas_test_exigence",
+      "nomTechnique": "fk_cas_test_exigence",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "EXIGENCES",
+            "nomTechnique": "exigence"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "cas_test"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_cas_test_plan_test",
+      "nomTechnique": "fk_cas_test_plan_test",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "plan_test"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "cas_test"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_cas_test_projet",
+      "nomTechnique": "fk_cas_test_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "cas_test"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_champ_ecran_attribut",
       "nomTechnique": "fk_champ_ecran_attribut",
       "nature": "Agregation",
@@ -12248,6 +14102,64 @@
           "entite": {
             "module": "CONCEPTION",
             "nomTechnique": "champ_ecran"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_checklist_securite_phase",
+      "nomTechnique": "fk_checklist_securite_phase",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "phase"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "SECURITE",
+            "nomTechnique": "checklist_securite"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_checklist_securite_projet",
+      "nomTechnique": "fk_checklist_securite_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "SECURITE",
+            "nomTechnique": "checklist_securite"
           },
           "cardMin": 1,
           "cardMax": "Un",
@@ -13621,6 +15533,124 @@
       "attributs": []
     },
     {
+      "nom": "fk_execution_test_campagne",
+      "nomTechnique": "fk_execution_test_campagne",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "campagne_test"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "campagne"
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "execution_test"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_execution_test_cas_test",
+      "nomTechnique": "fk_execution_test_cas_test",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "cas_test"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "execution_test"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_execution_test_executeur",
+      "nomTechnique": "fk_execution_test_executeur",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "executeur"
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "execution_test"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_execution_test_ticket",
+      "nomTechnique": "fk_execution_test_ticket",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "ticket"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "execution_test"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_exigence_idee",
       "nomTechnique": "fk_exigence_idee",
       "nature": "Agregation",
@@ -14296,6 +16326,93 @@
       "attributs": []
     },
     {
+      "nom": "fk_menace_diagramme",
+      "nomTechnique": "fk_menace_diagramme",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "MODELISATION",
+            "nomTechnique": "diagramme"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "SECURITE",
+            "nomTechnique": "menace"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_menace_projet",
+      "nomTechnique": "fk_menace_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "SECURITE",
+            "nomTechnique": "menace"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_menace_ticket",
+      "nomTechnique": "fk_menace_ticket",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "ticket"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "SECURITE",
+            "nomTechnique": "menace"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_methode_entite",
       "nomTechnique": "fk_methode_entite",
       "nature": "Composition",
@@ -14581,6 +16698,95 @@
             "nomTechnique": "piece_jointe"
           },
           "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_plan_test_projet",
+      "nomTechnique": "fk_plan_test_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "QUALITE",
+            "nomTechnique": "plan_test"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_point_controle_checklist",
+      "nomTechnique": "fk_point_controle_checklist",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "SECURITE",
+            "nomTechnique": "checklist_securite"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "checklist"
+        },
+        {
+          "entite": {
+            "module": "SECURITE",
+            "nomTechnique": "point_controle"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_point_controle_verifie_par",
+      "nomTechnique": "fk_point_controle_verifie_par",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "verifie_par"
+        },
+        {
+          "entite": {
+            "module": "SECURITE",
+            "nomTechnique": "point_controle"
+          },
+          "cardMin": 0,
           "cardMax": "Un",
           "estNavigable": true,
           "ordre": 2
@@ -15995,6 +18201,64 @@
             "nomTechnique": "vote"
           },
           "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_vulnerabilite_projet",
+      "nomTechnique": "fk_vulnerabilite_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "SECURITE",
+            "nomTechnique": "vulnerabilite"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_vulnerabilite_ticket",
+      "nomTechnique": "fk_vulnerabilite_ticket",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "ticket"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "SECURITE",
+            "nomTechnique": "vulnerabilite"
+          },
+          "cardMin": 1,
           "cardMax": "Un",
           "estNavigable": true,
           "ordre": 2

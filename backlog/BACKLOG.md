@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-12 08:37 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-12 08:38 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -851,7 +851,7 @@ _Mis à jour le 2026-11-12 08:37 par scripts/backlog.py — ne pas modifier à l
 **Objectif** : recette outillée et sécurité intégrée au cycle. **Livrable** : modules Qualité et Sécurité.
 
 ### P15-T01 · Modèle de données qualité et sécurité
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : plan de test, cas de test, campagne, exécution, détail de vulnérabilité (CVSS, CWE, CVE, actif, SLA), checklist de sécurité, menace STRIDE ; migration, MLD.
 **Test de validation** : `comparer-schema.py` à 0 écart ; contrôle de cohérence à 0 défaut.

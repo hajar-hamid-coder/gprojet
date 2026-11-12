@@ -40,7 +40,7 @@ public sealed class ModelePlateformeTests(PgTestFixture pg)
             var json = JsonSerializer.Serialize(EchangeModeleMapper.VersEchange(modele), FormatEchangeModele.Options) + "\n";
             ControleCoherence.Controler(modele).Where(d => d.Gravite == GraviteDefaut.Erreur).Should().BeEmpty();
             var mld = TransformationMcdMld.Calculer(modele, types);
-            mld.Should().HaveCount(81);
+            mld.Should().HaveCount(89);
             var sql = GenerateurMpdPostgres.Generer(mld);
             sql.Should().Be(GenerateurMpdPostgres.Generer(TransformationMcdMld.Calculer(modele, types)), "la génération est déterministe");
 
@@ -52,8 +52,8 @@ public sealed class ModelePlateformeTests(PgTestFixture pg)
             Fichier("modele-plateforme.ecarts.txt", string.Concat(ecarts.Select(e => e + "\n")));
             // Répartition justifiée dans docs/modules/modelisation.md (§ Écarts irréductibles) : la changer, c'est revoir le document.
             ecarts.GroupBy(e => e[1..e.IndexOf(']', StringComparison.Ordinal)]).ToDictionary(g => g.Key, g => g.Count()).Should().BeEquivalentTo(
-                new Dictionary<string, int> { ["extension"] = 1, ["relation"] = 1, ["colonne"] = 110, ["contrainte"] = 526, ["index"] = 189, ["trigger"] = 1, ["fonction"] = 1 });
-            ecarts.Should().HaveCount(829);
+                new Dictionary<string, int> { ["extension"] = 1, ["relation"] = 1, ["colonne"] = 129, ["contrainte"] = 611, ["index"] = 215, ["trigger"] = 1, ["fonction"] = 1 });
+            ecarts.Should().HaveCount(959);
         });
     }
 

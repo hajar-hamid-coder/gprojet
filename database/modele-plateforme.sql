@@ -4,7 +4,7 @@
 --   * Unicité : index uniques, partiels WHERE NOT est_supprime (suppression logique)
 --   * Clés étrangères en fin de script (références circulaires et réflexives)
 --   * Réexécutable : IF NOT EXISTS, une table existante n'est pas modifiée
--- Tables : 81 ; clés étrangères : 157
+-- Tables : 89 ; clés étrangères : 179
 -- =============================================================================
 
 CREATE SCHEMA IF NOT EXISTS cadrage;
@@ -16,6 +16,8 @@ CREATE SCHEMA IF NOT EXISTS modelisation;
 CREATE SCHEMA IF NOT EXISTS org;
 CREATE SCHEMA IF NOT EXISTS planif;
 CREATE SCHEMA IF NOT EXISTS projet;
+CREATE SCHEMA IF NOT EXISTS qualite;
+CREATE SCHEMA IF NOT EXISTS securite;
 CREATE SCHEMA IF NOT EXISTS temps;
 
 CREATE TABLE IF NOT EXISTS cadrage.idee (
@@ -1594,6 +1596,201 @@ CREATE TABLE IF NOT EXISTS projet.type_projet (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS ux_type_projet_code ON projet.type_projet (code) WHERE NOT est_supprime;
 
+CREATE TABLE IF NOT EXISTS qualite.campagne_test (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    numero integer NOT NULL,
+    titre varchar(200) NOT NULL,
+    type_campagne varchar(30) NOT NULL DEFAULT 'VABF',
+    version varchar(100) NOT NULL,
+    statut varchar(30) NOT NULL DEFAULT 'PLANIFIEE',
+    debut_le timestamptz,
+    fin_le timestamptz,
+    reserves text,
+    valide_le timestamptz,
+    environnement_id uuid,
+    plan_test_id uuid NOT NULL,
+    projet_id uuid NOT NULL,
+    valide_par_id uuid,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_campagne_test_statut CHECK (statut IN ('PLANIFIEE', 'EN_COURS', 'TERMINEE', 'VALIDEE')),
+    CONSTRAINT ck_campagne_test_type_campagne CHECK (type_campagne IN ('VABF', 'VSR', 'NON_REGRESSION', 'AUTRE'))
+);
+
+CREATE TABLE IF NOT EXISTS qualite.cas_test (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    numero integer NOT NULL,
+    titre varchar(250) NOT NULL,
+    preconditions text,
+    etapes text,
+    resultat_attendu text,
+    priorite varchar(30) NOT NULL DEFAULT 'NORMALE',
+    type_cas varchar(30) NOT NULL DEFAULT 'MANUEL',
+    nom_automatise varchar(300),
+    statut varchar(30) NOT NULL DEFAULT 'ACTIF',
+    critere_acceptation_id uuid,
+    exigence_id uuid,
+    plan_test_id uuid NOT NULL,
+    projet_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_cas_test_priorite CHECK (priorite IN ('BASSE', 'NORMALE', 'HAUTE', 'CRITIQUE')),
+    CONSTRAINT ck_cas_test_statut CHECK (statut IN ('ACTIF', 'OBSOLETE')),
+    CONSTRAINT ck_cas_test_type_cas CHECK (type_cas IN ('MANUEL', 'AUTOMATISE'))
+);
+
+CREATE TABLE IF NOT EXISTS qualite.execution_test (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    statut varchar(30) NOT NULL DEFAULT 'NON_EXECUTE',
+    source varchar(30) NOT NULL DEFAULT 'MANUELLE',
+    execute_le timestamptz,
+    duree_ms integer,
+    etape_en_echec integer,
+    commentaire text,
+    pipeline_id varchar(30),
+    campagne_id uuid NOT NULL,
+    cas_test_id uuid NOT NULL,
+    executeur_id uuid,
+    ticket_id uuid,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_execution_test_source CHECK (source IN ('MANUELLE', 'AUTOMATIQUE')),
+    CONSTRAINT ck_execution_test_statut CHECK (statut IN ('NON_EXECUTE', 'PASSE', 'ECHEC', 'BLOQUE', 'NON_APPLICABLE'))
+);
+
+CREATE TABLE IF NOT EXISTS qualite.plan_test (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    numero integer NOT NULL,
+    titre varchar(200) NOT NULL,
+    description text,
+    version_cible varchar(100),
+    statut varchar(30) NOT NULL DEFAULT 'BROUILLON',
+    projet_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_plan_test_statut CHECK (statut IN ('BROUILLON', 'VALIDE', 'ARCHIVE'))
+);
+
+CREATE TABLE IF NOT EXISTS securite.checklist_securite (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    referentiel varchar(30) NOT NULL,
+    titre varchar(200) NOT NULL,
+    statut varchar(30) NOT NULL DEFAULT 'EN_COURS',
+    phase_id uuid,
+    projet_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_checklist_securite_referentiel CHECK (referentiel IN ('OWASP_TOP10', 'ASVS', 'NATIONAL', 'AUTRE')),
+    CONSTRAINT ck_checklist_securite_statut CHECK (statut IN ('EN_COURS', 'TERMINEE'))
+);
+
+CREATE TABLE IF NOT EXISTS securite.menace (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    numero integer NOT NULL,
+    titre varchar(250) NOT NULL,
+    description text,
+    categorie_stride varchar(30) NOT NULL,
+    element_cible varchar(250),
+    probabilite integer,
+    impact integer,
+    contre_mesure text,
+    statut varchar(30) NOT NULL DEFAULT 'IDENTIFIEE',
+    diagramme_id uuid,
+    projet_id uuid NOT NULL,
+    ticket_id uuid,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_menace_categorie_stride CHECK (categorie_stride IN ('USURPATION', 'ALTERATION', 'REPUDIATION', 'DIVULGATION', 'DENI_DE_SERVICE', 'ELEVATION_PRIVILEGES')),
+    CONSTRAINT ck_menace_statut CHECK (statut IN ('IDENTIFIEE', 'ATTENUEE', 'ACCEPTEE', 'TRANSFEREE'))
+);
+
+CREATE TABLE IF NOT EXISTS securite.point_controle (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    ordre integer NOT NULL DEFAULT 0,
+    code varchar(30) NOT NULL,
+    libelle varchar(500) NOT NULL,
+    statut varchar(30) NOT NULL DEFAULT 'A_VERIFIER',
+    commentaire text,
+    verifie_le timestamptz,
+    checklist_id uuid NOT NULL,
+    verifie_par_id uuid,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_point_controle_statut CHECK (statut IN ('A_VERIFIER', 'CONFORME', 'NON_CONFORME', 'NON_APPLICABLE'))
+);
+
+CREATE TABLE IF NOT EXISTS securite.vulnerabilite (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    source varchar(30) NOT NULL DEFAULT 'MANUELLE',
+    cvss_vecteur varchar(200),
+    cvss_score numeric(3,1),
+    criticite varchar(30) NOT NULL DEFAULT 'MOYENNE',
+    cwe varchar(20),
+    cve varchar(30),
+    actif varchar(250),
+    emplacement varchar(500),
+    outil varchar(100),
+    empreinte varchar(64),
+    detectee_le timestamptz NOT NULL DEFAULT now(),
+    echeance_correction date,
+    corrigee_le timestamptz,
+    projet_id uuid NOT NULL,
+    ticket_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_vulnerabilite_criticite CHECK (criticite IN ('AUCUNE', 'FAIBLE', 'MOYENNE', 'ELEVEE', 'CRITIQUE')),
+    CONSTRAINT ck_vulnerabilite_source CHECK (source IN ('MANUELLE', 'SAST', 'DAST', 'DEPENDANCES', 'CONTENEURS', 'SECRETS', 'PENTEST'))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS ux_vulnerabilite_ticket_id ON securite.vulnerabilite (ticket_id) WHERE NOT est_supprime;
+
 CREATE TABLE IF NOT EXISTS temps.alerte_charge (
     id uuid NOT NULL DEFAULT uuidv7(),
     cree_le timestamptz NOT NULL DEFAULT now(),
@@ -1836,6 +2033,28 @@ ALTER TABLE projet.projet DROP CONSTRAINT IF EXISTS fk_projet_createur_id, ADD C
 ALTER TABLE projet.projet DROP CONSTRAINT IF EXISTS fk_projet_entite_creatrice_id, ADD CONSTRAINT fk_projet_entite_creatrice_id FOREIGN KEY (entite_creatrice_id) REFERENCES org.entite_organisationnelle (id) ON DELETE RESTRICT;
 ALTER TABLE projet.projet DROP CONSTRAINT IF EXISTS fk_projet_entite_porteuse_id, ADD CONSTRAINT fk_projet_entite_porteuse_id FOREIGN KEY (entite_porteuse_id) REFERENCES org.entite_organisationnelle (id) ON DELETE RESTRICT;
 ALTER TABLE projet.projet DROP CONSTRAINT IF EXISTS fk_projet_type_projet_id, ADD CONSTRAINT fk_projet_type_projet_id FOREIGN KEY (type_projet_id) REFERENCES projet.type_projet (id) ON DELETE RESTRICT;
+ALTER TABLE qualite.campagne_test DROP CONSTRAINT IF EXISTS fk_campagne_test_environnement_id, ADD CONSTRAINT fk_campagne_test_environnement_id FOREIGN KEY (environnement_id) REFERENCES deploiement.environnement (id) ON DELETE SET NULL;
+ALTER TABLE qualite.campagne_test DROP CONSTRAINT IF EXISTS fk_campagne_test_plan_test_id, ADD CONSTRAINT fk_campagne_test_plan_test_id FOREIGN KEY (plan_test_id) REFERENCES qualite.plan_test (id) ON DELETE CASCADE;
+ALTER TABLE qualite.campagne_test DROP CONSTRAINT IF EXISTS fk_campagne_test_projet_id, ADD CONSTRAINT fk_campagne_test_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE qualite.campagne_test DROP CONSTRAINT IF EXISTS fk_campagne_test_valide_par_id, ADD CONSTRAINT fk_campagne_test_valide_par_id FOREIGN KEY (valide_par_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE qualite.cas_test DROP CONSTRAINT IF EXISTS fk_cas_test_critere_acceptation_id, ADD CONSTRAINT fk_cas_test_critere_acceptation_id FOREIGN KEY (critere_acceptation_id) REFERENCES exigences.critere_acceptation (id) ON DELETE SET NULL;
+ALTER TABLE qualite.cas_test DROP CONSTRAINT IF EXISTS fk_cas_test_exigence_id, ADD CONSTRAINT fk_cas_test_exigence_id FOREIGN KEY (exigence_id) REFERENCES exigences.exigence (id) ON DELETE SET NULL;
+ALTER TABLE qualite.cas_test DROP CONSTRAINT IF EXISTS fk_cas_test_plan_test_id, ADD CONSTRAINT fk_cas_test_plan_test_id FOREIGN KEY (plan_test_id) REFERENCES qualite.plan_test (id) ON DELETE CASCADE;
+ALTER TABLE qualite.cas_test DROP CONSTRAINT IF EXISTS fk_cas_test_projet_id, ADD CONSTRAINT fk_cas_test_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE qualite.execution_test DROP CONSTRAINT IF EXISTS fk_execution_test_campagne_id, ADD CONSTRAINT fk_execution_test_campagne_id FOREIGN KEY (campagne_id) REFERENCES qualite.campagne_test (id) ON DELETE CASCADE;
+ALTER TABLE qualite.execution_test DROP CONSTRAINT IF EXISTS fk_execution_test_cas_test_id, ADD CONSTRAINT fk_execution_test_cas_test_id FOREIGN KEY (cas_test_id) REFERENCES qualite.cas_test (id) ON DELETE CASCADE;
+ALTER TABLE qualite.execution_test DROP CONSTRAINT IF EXISTS fk_execution_test_executeur_id, ADD CONSTRAINT fk_execution_test_executeur_id FOREIGN KEY (executeur_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE qualite.execution_test DROP CONSTRAINT IF EXISTS fk_execution_test_ticket_id, ADD CONSTRAINT fk_execution_test_ticket_id FOREIGN KEY (ticket_id) REFERENCES planif.ticket (id) ON DELETE SET NULL;
+ALTER TABLE qualite.plan_test DROP CONSTRAINT IF EXISTS fk_plan_test_projet_id, ADD CONSTRAINT fk_plan_test_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE securite.checklist_securite DROP CONSTRAINT IF EXISTS fk_checklist_securite_phase_id, ADD CONSTRAINT fk_checklist_securite_phase_id FOREIGN KEY (phase_id) REFERENCES planif.phase (id) ON DELETE SET NULL;
+ALTER TABLE securite.checklist_securite DROP CONSTRAINT IF EXISTS fk_checklist_securite_projet_id, ADD CONSTRAINT fk_checklist_securite_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE securite.menace DROP CONSTRAINT IF EXISTS fk_menace_diagramme_id, ADD CONSTRAINT fk_menace_diagramme_id FOREIGN KEY (diagramme_id) REFERENCES modelisation.diagramme (id) ON DELETE SET NULL;
+ALTER TABLE securite.menace DROP CONSTRAINT IF EXISTS fk_menace_projet_id, ADD CONSTRAINT fk_menace_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE securite.menace DROP CONSTRAINT IF EXISTS fk_menace_ticket_id, ADD CONSTRAINT fk_menace_ticket_id FOREIGN KEY (ticket_id) REFERENCES planif.ticket (id) ON DELETE SET NULL;
+ALTER TABLE securite.point_controle DROP CONSTRAINT IF EXISTS fk_point_controle_checklist_id, ADD CONSTRAINT fk_point_controle_checklist_id FOREIGN KEY (checklist_id) REFERENCES securite.checklist_securite (id) ON DELETE CASCADE;
+ALTER TABLE securite.point_controle DROP CONSTRAINT IF EXISTS fk_point_controle_verifie_par_id, ADD CONSTRAINT fk_point_controle_verifie_par_id FOREIGN KEY (verifie_par_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE securite.vulnerabilite DROP CONSTRAINT IF EXISTS fk_vulnerabilite_projet_id, ADD CONSTRAINT fk_vulnerabilite_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE securite.vulnerabilite DROP CONSTRAINT IF EXISTS fk_vulnerabilite_ticket_id, ADD CONSTRAINT fk_vulnerabilite_ticket_id FOREIGN KEY (ticket_id) REFERENCES planif.ticket (id) ON DELETE CASCADE;
 ALTER TABLE temps.alerte_charge DROP CONSTRAINT IF EXISTS fk_alerte_charge_projet_id, ADD CONSTRAINT fk_alerte_charge_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE RESTRICT;
 ALTER TABLE temps.chronometre DROP CONSTRAINT IF EXISTS fk_chronometre_agent_id, ADD CONSTRAINT fk_chronometre_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
 ALTER TABLE temps.chronometre DROP CONSTRAINT IF EXISTS fk_chronometre_categorie_id, ADD CONSTRAINT fk_chronometre_categorie_id FOREIGN KEY (categorie_id) REFERENCES temps.categorie_activite (id) ON DELETE RESTRICT;

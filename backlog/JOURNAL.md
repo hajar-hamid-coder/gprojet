@@ -1071,3 +1071,7 @@
 - **2026-11-11 15:44** — P14-T06 EN_COURS → A_VALIDER — preuve : Tracabilite 22/22 (3 trous connus signalés exactement : EXG-002 sans écran, EXG-003 sans ticket, ECR-003 sans exigence ; version obsolète/rejetée exclues ; aucune fuite inter-projets ; CSV neutralisé ; nombre de requêtes SQL fixe) ; Entites 74, Perimetre 23, OpenAPI 1, Architecture 27, Webhooks 3, Dogfooding 1/1, AntiFuite 14/14, front 338/338 ; restore --no-cache sans avis ; vérificateur OK ; commit a2576a5
 - **2026-11-12 08:37** — Phase P14 VALIDÉE par l'utilisateur.
 - **2026-11-12 08:37** — Phase P15 lancée automatiquement (chaînage).
+- **2026-11-12 08:38** — P15-T01 NON_FAIT → EN_COURS
+- **2026-11-12 08:38** — NOTE P15-T01 — délégué à executeur-opus (essai 1)
+- **2026-11-12 09:52** — NOTE P15-T01 — Reprise de session : exécuteur opus terminé sans rapport, 22 fichiers non commités cohérents (Qualite/Securite, migration, schéma) → verificateur sur l'état actuel
+- **2026-11-12 10:02** — NOTE P15-T01 — vérificateur OK (essai 1) : comparer-schema 0 écart, tester-schema 29/29, tests 325/325

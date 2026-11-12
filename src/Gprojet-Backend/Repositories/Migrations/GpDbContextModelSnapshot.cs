@@ -7713,6 +7713,966 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.ToTable("type_projet", "projet");
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Qualite.CampagneTest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<DateTimeOffset?>("DebutLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("debut_le");
+
+                    b.Property<Guid?>("EnvironnementId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("environnement_id");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("FinLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fin_le");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("integer")
+                        .HasColumnName("numero");
+
+                    b.Property<Guid>("PlanTestId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("plan_test_id");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<string>("Reserves")
+                        .HasColumnType("text")
+                        .HasColumnName("reserves");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("statut")
+                        .HasDefaultValueSql("'PLANIFIEE'");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("titre");
+
+                    b.Property<string>("TypeCampagne")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("type_campagne")
+                        .HasDefaultValueSql("'VABF'");
+
+                    b.Property<DateTimeOffset?>("ValideLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("valide_le");
+
+                    b.Property<Guid?>("ValideParId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("valide_par_id");
+
+                    b.Property<string>("Version")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("version");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("campagne_test_pkey");
+
+                    b.HasIndex(new[] { "EnvironnementId" }, "ix_campagne_test_environnement")
+                        .HasDatabaseName("ix_campagne_test_environnement");
+
+                    b.HasIndex(new[] { "PlanTestId" }, "ix_campagne_test_plan")
+                        .HasDatabaseName("ix_campagne_test_plan");
+
+                    b.HasIndex(new[] { "ValideParId" }, "ix_campagne_test_valide_par")
+                        .HasDatabaseName("ix_campagne_test_valide_par");
+
+                    b.HasIndex(new[] { "ProjetId", "Numero" }, "ux_campagne_test_numero")
+                        .IsUnique()
+                        .HasDatabaseName("ux_campagne_test_numero");
+
+                    b.ToTable("campagne_test", "qualite", t =>
+                        {
+                            t.HasCheckConstraint("campagne_test_statut_check", "statut IN ('PLANIFIEE','EN_COURS','TERMINEE','VALIDEE')");
+
+                            t.HasCheckConstraint("campagne_test_type_campagne_check", "type_campagne IN ('VABF','VSR','NON_REGRESSION','AUTRE')");
+
+                            t.HasCheckConstraint("ck_campagne_test_dates", "fin_le IS NULL OR debut_le IS NULL OR fin_le >= debut_le");
+
+                            t.HasCheckConstraint("ck_campagne_test_validation", "statut <> 'VALIDEE' OR valide_le IS NOT NULL");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Qualite.CasTest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<Guid?>("CritereAcceptationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("critere_acceptation_id");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<string>("Etapes")
+                        .HasColumnType("text")
+                        .HasColumnName("etapes");
+
+                    b.Property<Guid?>("ExigenceId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("exigence_id");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<string>("NomAutomatise")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("nom_automatise");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("integer")
+                        .HasColumnName("numero");
+
+                    b.Property<Guid>("PlanTestId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("plan_test_id");
+
+                    b.Property<string>("Preconditions")
+                        .HasColumnType("text")
+                        .HasColumnName("preconditions");
+
+                    b.Property<string>("Priorite")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("priorite")
+                        .HasDefaultValueSql("'NORMALE'");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<string>("ResultatAttendu")
+                        .HasColumnType("text")
+                        .HasColumnName("resultat_attendu");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("statut")
+                        .HasDefaultValueSql("'ACTIF'");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)")
+                        .HasColumnName("titre");
+
+                    b.Property<string>("TypeCas")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("type_cas")
+                        .HasDefaultValueSql("'MANUEL'");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("cas_test_pkey");
+
+                    b.HasIndex(new[] { "CritereAcceptationId" }, "ix_cas_test_critere")
+                        .HasDatabaseName("ix_cas_test_critere");
+
+                    b.HasIndex(new[] { "ExigenceId" }, "ix_cas_test_exigence")
+                        .HasDatabaseName("ix_cas_test_exigence");
+
+                    b.HasIndex(new[] { "PlanTestId" }, "ix_cas_test_plan")
+                        .HasDatabaseName("ix_cas_test_plan");
+
+                    b.HasIndex(new[] { "PlanTestId", "NomAutomatise" }, "ux_cas_test_nom_automatise")
+                        .IsUnique()
+                        .HasDatabaseName("ux_cas_test_nom_automatise")
+                        .HasFilter("NOT est_supprime AND nom_automatise IS NOT NULL");
+
+                    b.HasIndex(new[] { "ProjetId", "Numero" }, "ux_cas_test_numero")
+                        .IsUnique()
+                        .HasDatabaseName("ux_cas_test_numero");
+
+                    b.ToTable("cas_test", "qualite", t =>
+                        {
+                            t.HasCheckConstraint("cas_test_priorite_check", "priorite IN ('BASSE','NORMALE','HAUTE','CRITIQUE')");
+
+                            t.HasCheckConstraint("cas_test_statut_check", "statut IN ('ACTIF','OBSOLETE')");
+
+                            t.HasCheckConstraint("cas_test_type_cas_check", "type_cas IN ('MANUEL','AUTOMATISE')");
+
+                            t.HasCheckConstraint("ck_cas_test_automatise", "type_cas <> 'AUTOMATISE' OR nom_automatise IS NOT NULL");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Qualite.ExecutionTest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<Guid>("CampagneId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("campagne_id");
+
+                    b.Property<Guid>("CasTestId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cas_test_id");
+
+                    b.Property<string>("Commentaire")
+                        .HasColumnType("text")
+                        .HasColumnName("commentaire");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<int?>("DureeMs")
+                        .HasColumnType("integer")
+                        .HasColumnName("duree_ms");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<short?>("EtapeEnEchec")
+                        .HasColumnType("smallint")
+                        .HasColumnName("etape_en_echec");
+
+                    b.Property<DateTimeOffset?>("ExecuteLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("execute_le");
+
+                    b.Property<Guid?>("ExecuteurId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("executeur_id");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<string>("PipelineId")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("pipeline_id");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("source")
+                        .HasDefaultValueSql("'MANUELLE'");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("statut")
+                        .HasDefaultValueSql("'NON_EXECUTE'");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<Guid?>("TicketId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ticket_id");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("execution_test_pkey");
+
+                    b.HasIndex(new[] { "CampagneId", "CasTestId" }, "ix_execution_test_campagne")
+                        .HasDatabaseName("ix_execution_test_campagne");
+
+                    b.HasIndex(new[] { "CasTestId" }, "ix_execution_test_cas")
+                        .HasDatabaseName("ix_execution_test_cas");
+
+                    b.HasIndex(new[] { "ExecuteurId" }, "ix_execution_test_executeur")
+                        .HasDatabaseName("ix_execution_test_executeur");
+
+                    b.HasIndex(new[] { "TicketId" }, "ix_execution_test_ticket")
+                        .HasDatabaseName("ix_execution_test_ticket");
+
+                    b.ToTable("execution_test", "qualite", t =>
+                        {
+                            t.HasCheckConstraint("ck_execution_test_date", "statut = 'NON_EXECUTE' OR execute_le IS NOT NULL");
+
+                            t.HasCheckConstraint("execution_test_duree_ms_check", "duree_ms >= 0");
+
+                            t.HasCheckConstraint("execution_test_etape_en_echec_check", "etape_en_echec > 0");
+
+                            t.HasCheckConstraint("execution_test_source_check", "source IN ('MANUELLE','AUTOMATIQUE')");
+
+                            t.HasCheckConstraint("execution_test_statut_check", "statut IN ('NON_EXECUTE','PASSE','ECHEC','BLOQUE','NON_APPLICABLE')");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Qualite.PlanTest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text")
+                        .HasColumnName("description");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("integer")
+                        .HasColumnName("numero");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("statut")
+                        .HasDefaultValueSql("'BROUILLON'");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("titre");
+
+                    b.Property<string>("VersionCible")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("version_cible");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("plan_test_pkey");
+
+                    b.HasIndex(new[] { "ProjetId", "Numero" }, "ux_plan_test_numero")
+                        .IsUnique()
+                        .HasDatabaseName("ux_plan_test_numero");
+
+                    b.ToTable("plan_test", "qualite", t =>
+                        {
+                            t.HasCheckConstraint("plan_test_statut_check", "statut IN ('BROUILLON','VALIDE','ARCHIVE')");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Securite.ChecklistSecurite", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<Guid?>("PhaseId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("phase_id");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<string>("Referentiel")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("referentiel");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("statut")
+                        .HasDefaultValueSql("'EN_COURS'");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("titre");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("checklist_securite_pkey");
+
+                    b.HasIndex(new[] { "PhaseId" }, "ix_checklist_securite_phase")
+                        .HasDatabaseName("ix_checklist_securite_phase");
+
+                    b.HasIndex(new[] { "ProjetId" }, "ix_checklist_securite_projet")
+                        .HasDatabaseName("ix_checklist_securite_projet");
+
+                    b.ToTable("checklist_securite", "securite", t =>
+                        {
+                            t.HasCheckConstraint("checklist_securite_referentiel_check", "referentiel IN ('OWASP_TOP10','ASVS','NATIONAL','AUTRE')");
+
+                            t.HasCheckConstraint("checklist_securite_statut_check", "statut IN ('EN_COURS','TERMINEE')");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Securite.Menace", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<string>("CategorieStride")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("categorie_stride");
+
+                    b.Property<string>("ContreMesure")
+                        .HasColumnType("text")
+                        .HasColumnName("contre_mesure");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text")
+                        .HasColumnName("description");
+
+                    b.Property<Guid?>("DiagrammeId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("diagramme_id");
+
+                    b.Property<string>("ElementCible")
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)")
+                        .HasColumnName("element_cible");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<short?>("Impact")
+                        .HasColumnType("smallint")
+                        .HasColumnName("impact");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("integer")
+                        .HasColumnName("numero");
+
+                    b.Property<short?>("Probabilite")
+                        .HasColumnType("smallint")
+                        .HasColumnName("probabilite");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("statut")
+                        .HasDefaultValueSql("'IDENTIFIEE'");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<Guid?>("TicketId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ticket_id");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)")
+                        .HasColumnName("titre");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("menace_pkey");
+
+                    b.HasIndex(new[] { "DiagrammeId" }, "ix_menace_diagramme")
+                        .HasDatabaseName("ix_menace_diagramme");
+
+                    b.HasIndex(new[] { "TicketId" }, "ix_menace_ticket")
+                        .HasDatabaseName("ix_menace_ticket");
+
+                    b.HasIndex(new[] { "ProjetId", "Numero" }, "ux_menace_numero")
+                        .IsUnique()
+                        .HasDatabaseName("ux_menace_numero");
+
+                    b.ToTable("menace", "securite", t =>
+                        {
+                            t.HasCheckConstraint("menace_categorie_stride_check", "categorie_stride IN ('USURPATION','ALTERATION','REPUDIATION','DIVULGATION','DENI_DE_SERVICE','ELEVATION_PRIVILEGES')");
+
+                            t.HasCheckConstraint("menace_impact_check", "impact BETWEEN 1 AND 5");
+
+                            t.HasCheckConstraint("menace_probabilite_check", "probabilite BETWEEN 1 AND 5");
+
+                            t.HasCheckConstraint("menace_statut_check", "statut IN ('IDENTIFIEE','ATTENUEE','ACCEPTEE','TRANSFEREE')");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Securite.PointControle", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<Guid>("ChecklistId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("checklist_id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("code");
+
+                    b.Property<string>("Commentaire")
+                        .HasColumnType("text")
+                        .HasColumnName("commentaire");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("libelle");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<short>("Ordre")
+                        .HasColumnType("smallint")
+                        .HasColumnName("ordre")
+                        .HasDefaultValueSql("0");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("statut")
+                        .HasDefaultValueSql("'A_VERIFIER'");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<DateTimeOffset?>("VerifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("verifie_le");
+
+                    b.Property<Guid?>("VerifieParId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("verifie_par_id");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("point_controle_pkey");
+
+                    b.HasIndex(new[] { "ChecklistId", "Ordre" }, "ix_point_controle_checklist")
+                        .HasDatabaseName("ix_point_controle_checklist");
+
+                    b.HasIndex(new[] { "VerifieParId" }, "ix_point_controle_verifie_par")
+                        .HasDatabaseName("ix_point_controle_verifie_par");
+
+                    b.HasIndex(new[] { "ChecklistId", "Code" }, "ux_point_controle_code")
+                        .IsUnique()
+                        .HasDatabaseName("ux_point_controle_code")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("point_controle", "securite", t =>
+                        {
+                            t.HasCheckConstraint("point_controle_statut_check", "statut IN ('A_VERIFIER','CONFORME','NON_CONFORME','NON_APPLICABLE')");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Securite.Vulnerabilite", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<string>("Actif")
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)")
+                        .HasColumnName("actif");
+
+                    b.Property<DateTimeOffset?>("CorrigeeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("corrigee_le");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<string>("Criticite")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("criticite")
+                        .HasDefaultValueSql("'MOYENNE'");
+
+                    b.Property<string>("Cve")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("cve");
+
+                    b.Property<decimal?>("CvssScore")
+                        .HasPrecision(3, 1)
+                        .HasColumnType("numeric(3,1)")
+                        .HasColumnName("cvss_score");
+
+                    b.Property<string>("CvssVecteur")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("cvss_vecteur");
+
+                    b.Property<string>("Cwe")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("cwe");
+
+                    b.Property<DateTimeOffset>("DetecteeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("detectee_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<DateOnly?>("EcheanceCorrection")
+                        .HasColumnType("date")
+                        .HasColumnName("echeance_correction");
+
+                    b.Property<string>("Emplacement")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("emplacement");
+
+                    b.Property<string>("Empreinte")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("empreinte");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<string>("Outil")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("outil");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("source")
+                        .HasDefaultValueSql("'MANUELLE'");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<Guid>("TicketId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ticket_id");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("vulnerabilite_pkey");
+
+                    b.HasIndex(new[] { "ProjetId", "Criticite" }, "ix_vulnerabilite_projet")
+                        .HasDatabaseName("ix_vulnerabilite_projet");
+
+                    b.HasIndex(new[] { "ProjetId", "Empreinte" }, "ux_vulnerabilite_empreinte")
+                        .IsUnique()
+                        .HasDatabaseName("ux_vulnerabilite_empreinte")
+                        .HasFilter("NOT est_supprime AND empreinte IS NOT NULL");
+
+                    b.HasIndex(new[] { "TicketId" }, "ux_vulnerabilite_ticket")
+                        .IsUnique()
+                        .HasDatabaseName("ux_vulnerabilite_ticket");
+
+                    b.ToTable("vulnerabilite", "securite", t =>
+                        {
+                            t.HasCheckConstraint("vulnerabilite_criticite_check", "criticite IN ('AUCUNE','FAIBLE','MOYENNE','ELEVEE','CRITIQUE')");
+
+                            t.HasCheckConstraint("vulnerabilite_cve_check", "cve ~ '^CVE-[0-9]{4}-[0-9]{4,}$'");
+
+                            t.HasCheckConstraint("vulnerabilite_cvss_score_check", "cvss_score BETWEEN 0 AND 10");
+
+                            t.HasCheckConstraint("vulnerabilite_cwe_check", "cwe ~ '^CWE-[0-9]+$'");
+
+                            t.HasCheckConstraint("vulnerabilite_source_check", "source IN ('MANUELLE','SAST','DAST','DEPENDANCES','CONTENEURS','SECRETS','PENTEST')");
+                        });
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Temps.AlerteCharge", b =>
                 {
                     b.Property<Guid>("Id")
@@ -8362,7 +9322,7 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasConstraintName("action_ecran_ecran_cible_id_fkey");
 
                     b.HasOne("Gprojet.Backend.Entities.Conception.Ecran", "Ecran")
-                        .WithMany()
+                        .WithMany("Actions")
                         .HasForeignKey("EcranId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -8382,7 +9342,7 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasConstraintName("champ_ecran_attribut_id_fkey");
 
                     b.HasOne("Gprojet.Backend.Entities.Conception.Ecran", "Ecran")
-                        .WithMany()
+                        .WithMany("Champs")
                         .HasForeignKey("EcranId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
@@ -9640,6 +10600,218 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Navigation("TypeProjet");
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Qualite.CampagneTest", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Deploiement.Environnement", "Environnement")
+                        .WithMany()
+                        .HasForeignKey("EnvironnementId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("campagne_test_environnement_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Qualite.PlanTest", "PlanTest")
+                        .WithMany()
+                        .HasForeignKey("PlanTestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("campagne_test_plan_test_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("campagne_test_projet_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "ValidePar")
+                        .WithMany()
+                        .HasForeignKey("ValideParId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("campagne_test_valide_par_id_fkey");
+
+                    b.Navigation("Environnement");
+
+                    b.Navigation("PlanTest");
+
+                    b.Navigation("Projet");
+
+                    b.Navigation("ValidePar");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Qualite.CasTest", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Exigences.CritereAcceptation", "CritereAcceptation")
+                        .WithMany()
+                        .HasForeignKey("CritereAcceptationId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("cas_test_critere_acceptation_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Exigences.Exigence", "Exigence")
+                        .WithMany()
+                        .HasForeignKey("ExigenceId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("cas_test_exigence_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Qualite.PlanTest", "PlanTest")
+                        .WithMany("Cas")
+                        .HasForeignKey("PlanTestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("cas_test_plan_test_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("cas_test_projet_id_fkey");
+
+                    b.Navigation("CritereAcceptation");
+
+                    b.Navigation("Exigence");
+
+                    b.Navigation("PlanTest");
+
+                    b.Navigation("Projet");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Qualite.ExecutionTest", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Qualite.CampagneTest", "Campagne")
+                        .WithMany("Executions")
+                        .HasForeignKey("CampagneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("execution_test_campagne_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Qualite.CasTest", "CasTest")
+                        .WithMany()
+                        .HasForeignKey("CasTestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("execution_test_cas_test_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Executeur")
+                        .WithMany()
+                        .HasForeignKey("ExecuteurId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("execution_test_executeur_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Ticket", "Ticket")
+                        .WithMany()
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("execution_test_ticket_id_fkey");
+
+                    b.Navigation("Campagne");
+
+                    b.Navigation("CasTest");
+
+                    b.Navigation("Executeur");
+
+                    b.Navigation("Ticket");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Qualite.PlanTest", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("plan_test_projet_id_fkey");
+
+                    b.Navigation("Projet");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Securite.ChecklistSecurite", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Phase", "Phase")
+                        .WithMany()
+                        .HasForeignKey("PhaseId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("checklist_securite_phase_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("checklist_securite_projet_id_fkey");
+
+                    b.Navigation("Phase");
+
+                    b.Navigation("Projet");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Securite.Menace", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Modelisation.Diagramme", "Diagramme")
+                        .WithMany()
+                        .HasForeignKey("DiagrammeId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("menace_diagramme_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("menace_projet_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Ticket", "Ticket")
+                        .WithMany()
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("menace_ticket_id_fkey");
+
+                    b.Navigation("Diagramme");
+
+                    b.Navigation("Projet");
+
+                    b.Navigation("Ticket");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Securite.PointControle", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Securite.ChecklistSecurite", "Checklist")
+                        .WithMany("Points")
+                        .HasForeignKey("ChecklistId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("point_controle_checklist_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "VerifiePar")
+                        .WithMany()
+                        .HasForeignKey("VerifieParId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("point_controle_verifie_par_id_fkey");
+
+                    b.Navigation("Checklist");
+
+                    b.Navigation("VerifiePar");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Securite.Vulnerabilite", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("vulnerabilite_projet_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Ticket", "Ticket")
+                        .WithOne()
+                        .HasForeignKey("Gprojet.Backend.Entities.Securite.Vulnerabilite", "TicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("vulnerabilite_ticket_id_fkey");
+
+                    b.Navigation("Projet");
+
+                    b.Navigation("Ticket");
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Temps.AlerteCharge", b =>
                 {
                     b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
@@ -9777,6 +10949,13 @@ namespace Gprojet.Backend.Repositories.Migrations
             modelBuilder.Entity("Gprojet.Backend.Entities.Commun.Commentaire", b =>
                 {
                     b.Navigation("Enfants");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Conception.Ecran", b =>
+                {
+                    b.Navigation("Actions");
+
+                    b.Navigation("Champs");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Modelisation.Association", b =>
@@ -9922,6 +11101,21 @@ namespace Gprojet.Backend.Repositories.Migrations
             modelBuilder.Entity("Gprojet.Backend.Entities.Projets.TypeProjet", b =>
                 {
                     b.Navigation("ModelePhases");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Qualite.CampagneTest", b =>
+                {
+                    b.Navigation("Executions");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Qualite.PlanTest", b =>
+                {
+                    b.Navigation("Cas");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Securite.ChecklistSecurite", b =>
+                {
+                    b.Navigation("Points");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Temps.FeuilleTemps", b =>

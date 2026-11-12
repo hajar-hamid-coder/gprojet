@@ -9,8 +9,14 @@
 [DTO-ABSENT] AssociationListeDto : absent du réel
 [DTO-ABSENT] AttributListeDto : absent du réel
 [DTO-ABSENT] BaselineListeDto : absent du réel
+[DTO-ABSENT] CampagneTestDto : absent du réel
+[DTO-ABSENT] CampagneTestListeDto : absent du réel
+[DTO-ABSENT] CasTestDto : absent du réel
+[DTO-ABSENT] CasTestListeDto : absent du réel
 [DTO-ABSENT] CategorieActiviteListeDto : absent du réel
 [DTO-ABSENT] ChampEcranListeDto : absent du réel
+[DTO-ABSENT] ChecklistSecuriteDto : absent du réel
+[DTO-ABSENT] ChecklistSecuriteListeDto : absent du réel
 [DTO-ABSENT] ChronometreListeDto : absent du réel
 [DTO-ABSENT] CleEtrangereListeDto : absent du réel
 [DTO-ABSENT] ColonneListeDto : absent du réel
@@ -27,7 +33,10 @@
 [DTO-ABSENT] CreerAssociationDto : absent du réel
 [DTO-ABSENT] CreerAttributDto : absent du réel
 [DTO-ABSENT] CreerBaselineDto : absent du réel
+[DTO-ABSENT] CreerCampagneTestDto : absent du réel
+[DTO-ABSENT] CreerCasTestDto : absent du réel
 [DTO-ABSENT] CreerChampEcranDto : absent du réel
+[DTO-ABSENT] CreerChecklistSecuriteDto : absent du réel
 [DTO-ABSENT] CreerChronometreDto : absent du réel
 [DTO-ABSENT] CreerCleEtrangereDto : absent du réel
 [DTO-ABSENT] CreerColonneDto : absent du réel
@@ -48,6 +57,7 @@
 [DTO-ABSENT] CreerEnvironnementDto : absent du réel
 [DTO-ABSENT] CreerExecutionDeploiementDto : absent du réel
 [DTO-ABSENT] CreerExecutionGenerationDto : absent du réel
+[DTO-ABSENT] CreerExecutionTestDto : absent du réel
 [DTO-ABSENT] CreerExigenceDto : absent du réel
 [DTO-ABSENT] CreerFeuilleTempsDto : absent du réel
 [DTO-ABSENT] CreerFonctionDto : absent du réel
@@ -60,6 +70,7 @@
 [DTO-ABSENT] CreerLienTracabiliteDto : absent du réel
 [DTO-ABSENT] CreerLivrableDto : absent du réel
 [DTO-ABSENT] CreerMembreProjetDto : absent du réel
+[DTO-ABSENT] CreerMenaceDto : absent du réel
 [DTO-ABSENT] CreerMethodeDto : absent du réel
 [DTO-ABSENT] CreerModeleDomaineDto : absent du réel
 [DTO-ABSENT] CreerModelePhaseDto : absent du réel
@@ -70,6 +81,8 @@
 [DTO-ABSENT] CreerPatteDto : absent du réel
 [DTO-ABSENT] CreerPhaseDto : absent du réel
 [DTO-ABSENT] CreerPieceJointeDto : absent du réel
+[DTO-ABSENT] CreerPlanTestDto : absent du réel
+[DTO-ABSENT] CreerPointControleDto : absent du réel
 [DTO-ABSENT] CreerPostItDto : absent du réel
 [DTO-ABSENT] CreerPreferenceNotificationDto : absent du réel
 [DTO-ABSENT] CreerRattachementDto : absent du réel
@@ -88,6 +101,7 @@
 [DTO-ABSENT] CreerValeurEnumerationDto : absent du réel
 [DTO-ABSENT] CreerValidationPhaseDto : absent du réel
 [DTO-ABSENT] CreerVoteDto : absent du réel
+[DTO-ABSENT] CreerVulnerabiliteDto : absent du réel
 [DTO-ABSENT] CritereAcceptationListeDto : absent du réel
 [DTO-ABSENT] DelegationListeDto : absent du réel
 [DTO-ABSENT] DemandeChangementListeDto : absent du réel
@@ -106,6 +120,8 @@
 [DTO-ABSENT] ExecutionDeploiementDto : absent du réel
 [DTO-ABSENT] ExecutionDeploiementListeDto : absent du réel
 [DTO-ABSENT] ExecutionGenerationListeDto : absent du réel
+[DTO-ABSENT] ExecutionTestDto : absent du réel
+[DTO-ABSENT] ExecutionTestListeDto : absent du réel
 [DTO-ABSENT] ExigenceListeDto : absent du réel
 [DTO-ABSENT] FeuilleTempsListeDto : absent du réel
 [DTO-ABSENT] FonctionDto : absent du réel
@@ -121,6 +137,8 @@
 [DTO-ABSENT] LienTracabiliteListeDto : absent du réel
 [DTO-ABSENT] LivrableListeDto : absent du réel
 [DTO-ABSENT] MembreProjetListeDto : absent du réel
+[DTO-ABSENT] MenaceDto : absent du réel
+[DTO-ABSENT] MenaceListeDto : absent du réel
 [DTO-ABSENT] MethodeListeDto : absent du réel
 [DTO-ABSENT] ModeleDomaineDto : absent du réel
 [DTO-ABSENT] ModeleDomaineListeDto : absent du réel
@@ -133,7 +151,10 @@
 [DTO-ABSENT] ModifierAssociationDto : absent du réel
 [DTO-ABSENT] ModifierAttributDto : absent du réel
 [DTO-ABSENT] ModifierBaselineDto : absent du réel
+[DTO-ABSENT] ModifierCampagneTestDto : absent du réel
+[DTO-ABSENT] ModifierCasTestDto : absent du réel
 [DTO-ABSENT] ModifierChampEcranDto : absent du réel
+[DTO-ABSENT] ModifierChecklistSecuriteDto : absent du réel
 [DTO-ABSENT] ModifierChronometreDto : absent du réel
 [DTO-ABSENT] ModifierCleEtrangereDto : absent du réel
 [DTO-ABSENT] ModifierColonneDto : absent du réel
@@ -154,6 +175,7 @@
 [DTO-ABSENT] ModifierEnvironnementDto : absent du réel
 [DTO-ABSENT] ModifierExecutionDeploiementDto : absent du réel
 [DTO-ABSENT] ModifierExecutionGenerationDto : absent du réel
+[DTO-ABSENT] ModifierExecutionTestDto : absent du réel
 [DTO-ABSENT] ModifierExigenceDto : absent du réel
 [DTO-ABSENT] ModifierFeuilleTempsDto : absent du réel
 [DTO-ABSENT] ModifierFonctionDto : absent du réel
@@ -166,6 +188,7 @@
 [DTO-ABSENT] ModifierLienTracabiliteDto : absent du réel
 [DTO-ABSENT] ModifierLivrableDto : absent du réel
 [DTO-ABSENT] ModifierMembreProjetDto : absent du réel
+[DTO-ABSENT] ModifierMenaceDto : absent du réel
 [DTO-ABSENT] ModifierMethodeDto : absent du réel
 [DTO-ABSENT] ModifierModeleDomaineDto : absent du réel
 [DTO-ABSENT] ModifierModelePhaseDto : absent du réel
@@ -176,6 +199,8 @@
 [DTO-ABSENT] ModifierPatteDto : absent du réel
 [DTO-ABSENT] ModifierPhaseDto : absent du réel
 [DTO-ABSENT] ModifierPieceJointeDto : absent du réel
+[DTO-ABSENT] ModifierPlanTestDto : absent du réel
+[DTO-ABSENT] ModifierPointControleDto : absent du réel
 [DTO-ABSENT] ModifierPostItDto : absent du réel
 [DTO-ABSENT] ModifierProjetDto : absent du réel
 [DTO-ABSENT] ModifierRattachementDto : absent du réel
@@ -194,6 +219,7 @@
 [DTO-ABSENT] ModifierValeurEnumerationDto : absent du réel
 [DTO-ABSENT] ModifierValidationPhaseDto : absent du réel
 [DTO-ABSENT] ModifierVoteDto : absent du réel
+[DTO-ABSENT] ModifierVulnerabiliteDto : absent du réel
 [DTO-ABSENT] ModuleListeDto : absent du réel
 [DTO-ABSENT] NotificationListeDto : absent du réel
 [DTO-ABSENT] ParametreDto : absent du réel
@@ -202,6 +228,10 @@
 [DTO-ABSENT] PatteListeDto : absent du réel
 [DTO-ABSENT] PhaseListeDto : absent du réel
 [DTO-ABSENT] PieceJointeListeDto : absent du réel
+[DTO-ABSENT] PlanTestDto : absent du réel
+[DTO-ABSENT] PlanTestListeDto : absent du réel
+[DTO-ABSENT] PointControleDto : absent du réel
+[DTO-ABSENT] PointControleListeDto : absent du réel
 [DTO-ABSENT] PostItListeDto : absent du réel
 [DTO-ABSENT] PreferenceNotificationListeDto : absent du réel
 [DTO-ABSENT] ProjetListeDto : absent du réel
@@ -224,6 +254,8 @@
 [DTO-ABSENT] ValidationPhaseListeDto : absent du réel
 [DTO-ABSENT] VoteDto : absent du réel
 [DTO-ABSENT] VoteListeDto : absent du réel
+[DTO-ABSENT] VulnerabiliteDto : absent du réel
+[DTO-ABSENT] VulnerabiliteListeDto : absent du réel
 [DTO-ABSENT] WorkflowListeDto : absent du réel
 [DTO-PROPRIETE] AbonnementDto : AgentId:Guid absent du réel
 [DTO-PROPRIETE] AbonnementDto : AgentLibelle:String absent du réel
@@ -957,6 +989,47 @@
 [EF-CHECK] projet.projet : projet_mode_ordonnancement_check absent du généré
 [EF-CHECK] projet.projet : projet_priorite_check absent du généré
 [EF-CHECK] projet.projet : projet_statut_check absent du généré
+[EF-CHECK] qualite.campagne_test : campagne_test_statut_check absent du généré
+[EF-CHECK] qualite.campagne_test : campagne_test_type_campagne_check absent du généré
+[EF-CHECK] qualite.campagne_test : ck_campagne_test_dates absent du généré
+[EF-CHECK] qualite.campagne_test : ck_campagne_test_statut absent du réel
+[EF-CHECK] qualite.campagne_test : ck_campagne_test_type_campagne absent du réel
+[EF-CHECK] qualite.campagne_test : ck_campagne_test_validation absent du généré
+[EF-CHECK] qualite.cas_test : cas_test_priorite_check absent du généré
+[EF-CHECK] qualite.cas_test : cas_test_statut_check absent du généré
+[EF-CHECK] qualite.cas_test : cas_test_type_cas_check absent du généré
+[EF-CHECK] qualite.cas_test : ck_cas_test_automatise absent du généré
+[EF-CHECK] qualite.cas_test : ck_cas_test_priorite absent du réel
+[EF-CHECK] qualite.cas_test : ck_cas_test_statut absent du réel
+[EF-CHECK] qualite.cas_test : ck_cas_test_type_cas absent du réel
+[EF-CHECK] qualite.execution_test : ck_execution_test_date absent du généré
+[EF-CHECK] qualite.execution_test : ck_execution_test_source absent du réel
+[EF-CHECK] qualite.execution_test : ck_execution_test_statut absent du réel
+[EF-CHECK] qualite.execution_test : execution_test_duree_ms_check absent du généré
+[EF-CHECK] qualite.execution_test : execution_test_etape_en_echec_check absent du généré
+[EF-CHECK] qualite.execution_test : execution_test_source_check absent du généré
+[EF-CHECK] qualite.execution_test : execution_test_statut_check absent du généré
+[EF-CHECK] qualite.plan_test : ck_plan_test_statut absent du réel
+[EF-CHECK] qualite.plan_test : plan_test_statut_check absent du généré
+[EF-CHECK] securite.checklist_securite : checklist_securite_referentiel_check absent du généré
+[EF-CHECK] securite.checklist_securite : checklist_securite_statut_check absent du généré
+[EF-CHECK] securite.checklist_securite : ck_checklist_securite_referentiel absent du réel
+[EF-CHECK] securite.checklist_securite : ck_checklist_securite_statut absent du réel
+[EF-CHECK] securite.menace : ck_menace_categorie_stride absent du réel
+[EF-CHECK] securite.menace : ck_menace_statut absent du réel
+[EF-CHECK] securite.menace : menace_categorie_stride_check absent du généré
+[EF-CHECK] securite.menace : menace_impact_check absent du généré
+[EF-CHECK] securite.menace : menace_probabilite_check absent du généré
+[EF-CHECK] securite.menace : menace_statut_check absent du généré
+[EF-CHECK] securite.point_controle : ck_point_controle_statut absent du réel
+[EF-CHECK] securite.point_controle : point_controle_statut_check absent du généré
+[EF-CHECK] securite.vulnerabilite : ck_vulnerabilite_criticite absent du réel
+[EF-CHECK] securite.vulnerabilite : ck_vulnerabilite_source absent du réel
+[EF-CHECK] securite.vulnerabilite : vulnerabilite_criticite_check absent du généré
+[EF-CHECK] securite.vulnerabilite : vulnerabilite_cve_check absent du généré
+[EF-CHECK] securite.vulnerabilite : vulnerabilite_cvss_score_check absent du généré
+[EF-CHECK] securite.vulnerabilite : vulnerabilite_cwe_check absent du généré
+[EF-CHECK] securite.vulnerabilite : vulnerabilite_source_check absent du généré
 [EF-CHECK] temps.alerte_charge : alerte_charge_type_element_check absent du généré
 [EF-CHECK] temps.alerte_charge : ck_alerte_charge_type_element absent du réel
 [EF-CHECK] temps.feuille_temps : ck_feuille_rejet absent du généré
@@ -1102,6 +1175,28 @@
 [EF-FK-NOM] projet.projet.entite_creatrice_id : projet_entite_creatrice_id_fkey (réel) / fk_projet_entite_creatrice_id (généré)
 [EF-FK-NOM] projet.projet.entite_porteuse_id : projet_entite_porteuse_id_fkey (réel) / fk_projet_entite_porteuse_id (généré)
 [EF-FK-NOM] projet.projet.type_projet_id : projet_type_projet_id_fkey (réel) / fk_projet_type_projet_id (généré)
+[EF-FK-NOM] qualite.campagne_test.environnement_id : campagne_test_environnement_id_fkey (réel) / fk_campagne_test_environnement_id (généré)
+[EF-FK-NOM] qualite.campagne_test.plan_test_id : campagne_test_plan_test_id_fkey (réel) / fk_campagne_test_plan_test_id (généré)
+[EF-FK-NOM] qualite.campagne_test.projet_id : campagne_test_projet_id_fkey (réel) / fk_campagne_test_projet_id (généré)
+[EF-FK-NOM] qualite.campagne_test.valide_par_id : campagne_test_valide_par_id_fkey (réel) / fk_campagne_test_valide_par_id (généré)
+[EF-FK-NOM] qualite.cas_test.critere_acceptation_id : cas_test_critere_acceptation_id_fkey (réel) / fk_cas_test_critere_acceptation_id (généré)
+[EF-FK-NOM] qualite.cas_test.exigence_id : cas_test_exigence_id_fkey (réel) / fk_cas_test_exigence_id (généré)
+[EF-FK-NOM] qualite.cas_test.plan_test_id : cas_test_plan_test_id_fkey (réel) / fk_cas_test_plan_test_id (généré)
+[EF-FK-NOM] qualite.cas_test.projet_id : cas_test_projet_id_fkey (réel) / fk_cas_test_projet_id (généré)
+[EF-FK-NOM] qualite.execution_test.campagne_id : execution_test_campagne_id_fkey (réel) / fk_execution_test_campagne_id (généré)
+[EF-FK-NOM] qualite.execution_test.cas_test_id : execution_test_cas_test_id_fkey (réel) / fk_execution_test_cas_test_id (généré)
+[EF-FK-NOM] qualite.execution_test.executeur_id : execution_test_executeur_id_fkey (réel) / fk_execution_test_executeur_id (généré)
+[EF-FK-NOM] qualite.execution_test.ticket_id : execution_test_ticket_id_fkey (réel) / fk_execution_test_ticket_id (généré)
+[EF-FK-NOM] qualite.plan_test.projet_id : plan_test_projet_id_fkey (réel) / fk_plan_test_projet_id (généré)
+[EF-FK-NOM] securite.checklist_securite.phase_id : checklist_securite_phase_id_fkey (réel) / fk_checklist_securite_phase_id (généré)
+[EF-FK-NOM] securite.checklist_securite.projet_id : checklist_securite_projet_id_fkey (réel) / fk_checklist_securite_projet_id (généré)
+[EF-FK-NOM] securite.menace.diagramme_id : menace_diagramme_id_fkey (réel) / fk_menace_diagramme_id (généré)
+[EF-FK-NOM] securite.menace.projet_id : menace_projet_id_fkey (réel) / fk_menace_projet_id (généré)
+[EF-FK-NOM] securite.menace.ticket_id : menace_ticket_id_fkey (réel) / fk_menace_ticket_id (généré)
+[EF-FK-NOM] securite.point_controle.checklist_id : point_controle_checklist_id_fkey (réel) / fk_point_controle_checklist_id (généré)
+[EF-FK-NOM] securite.point_controle.verifie_par_id : point_controle_verifie_par_id_fkey (réel) / fk_point_controle_verifie_par_id (généré)
+[EF-FK-NOM] securite.vulnerabilite.projet_id : vulnerabilite_projet_id_fkey (réel) / fk_vulnerabilite_projet_id (généré)
+[EF-FK-NOM] securite.vulnerabilite.ticket_id : vulnerabilite_ticket_id_fkey (réel) / fk_vulnerabilite_ticket_id (généré)
 [EF-FK-NOM] temps.alerte_charge.projet_id : alerte_charge_projet_id_fkey (réel) / fk_alerte_charge_projet_id (généré)
 [EF-FK-NOM] temps.chronometre.agent_id : chronometre_agent_id_fkey (réel) / fk_chronometre_agent_id (généré)
 [EF-FK-NOM] temps.chronometre.categorie_id : chronometre_categorie_id_fkey (réel) / fk_chronometre_categorie_id (généré)
@@ -1283,6 +1378,32 @@
 [EF-INDEX] projet.projet : ix_projet_entite_porteuse absent du généré
 [EF-INDEX] projet.projet : ix_projet_statut absent du généré
 [EF-INDEX] projet.projet : ix_projet_type absent du généré
+[EF-INDEX] qualite.campagne_test : ix_campagne_test_environnement absent du généré
+[EF-INDEX] qualite.campagne_test : ix_campagne_test_plan absent du généré
+[EF-INDEX] qualite.campagne_test : ix_campagne_test_valide_par absent du généré
+[EF-INDEX] qualite.campagne_test : ux_campagne_test_numero absent du généré
+[EF-INDEX] qualite.cas_test : ix_cas_test_critere absent du généré
+[EF-INDEX] qualite.cas_test : ix_cas_test_exigence absent du généré
+[EF-INDEX] qualite.cas_test : ix_cas_test_plan absent du généré
+[EF-INDEX] qualite.cas_test : ux_cas_test_nom_automatise absent du généré
+[EF-INDEX] qualite.cas_test : ux_cas_test_numero absent du généré
+[EF-INDEX] qualite.execution_test : ix_execution_test_campagne absent du généré
+[EF-INDEX] qualite.execution_test : ix_execution_test_cas absent du généré
+[EF-INDEX] qualite.execution_test : ix_execution_test_executeur absent du généré
+[EF-INDEX] qualite.execution_test : ix_execution_test_ticket absent du généré
+[EF-INDEX] qualite.plan_test : ux_plan_test_numero absent du généré
+[EF-INDEX] securite.checklist_securite : ix_checklist_securite_phase absent du généré
+[EF-INDEX] securite.checklist_securite : ix_checklist_securite_projet absent du généré
+[EF-INDEX] securite.menace : ix_menace_diagramme absent du généré
+[EF-INDEX] securite.menace : ix_menace_ticket absent du généré
+[EF-INDEX] securite.menace : ux_menace_numero absent du généré
+[EF-INDEX] securite.point_controle : ix_point_controle_checklist absent du généré
+[EF-INDEX] securite.point_controle : ix_point_controle_verifie_par absent du généré
+[EF-INDEX] securite.point_controle : ux_point_controle_code absent du généré
+[EF-INDEX] securite.vulnerabilite : ix_vulnerabilite_projet absent du généré
+[EF-INDEX] securite.vulnerabilite : ux_vulnerabilite_empreinte absent du généré
+[EF-INDEX] securite.vulnerabilite : ux_vulnerabilite_ticket absent du généré
+[EF-INDEX] securite.vulnerabilite : ux_vulnerabilite_ticket_id absent du réel
 [EF-INDEX] temps.alerte_charge : ix_alerte_charge_projet absent du généré
 [EF-INDEX] temps.chronometre : ix_chronometre_categorie absent du généré
 [EF-INDEX] temps.chronometre : ix_chronometre_projet absent du généré
@@ -1313,7 +1434,10 @@
 [ENT-NAVIGATION] conception.ecran : ChampEcrans absent du réel
 [ENT-NAVIGATION] conception.ecran : Champs absent du généré
 [ENT-NAVIGATION] conception.ecran : LienTracabilites absent du réel
+[ENT-NAVIGATION] deploiement.environnement : CampagneTests absent du réel
 [ENT-NAVIGATION] deploiement.environnement : ExecutionDeploiements absent du réel
+[ENT-NAVIGATION] exigences.critere_acceptation : CasTests absent du réel
+[ENT-NAVIGATION] exigences.exigence : CasTests absent du réel
 [ENT-NAVIGATION] exigences.exigence : DemandeChangements absent du réel
 [ENT-NAVIGATION] exigences.exigence : Exigences absent du réel
 [ENT-NAVIGATION] exigences.exigence : LienTracabilites absent du réel
@@ -1328,6 +1452,7 @@
 [ENT-NAVIGATION] modelisation.attribut : IndexAttributs absent du généré
 [ENT-NAVIGATION] modelisation.colonne : CleEtrangeresColonneReferencee absent du réel
 [ENT-NAVIGATION] modelisation.colonne : CleEtrangeresFkCleEtrangereColonne absent du réel
+[ENT-NAVIGATION] modelisation.diagramme : Menaces absent du réel
 [ENT-NAVIGATION] modelisation.entite : Ecrans absent du réel
 [ENT-NAVIGATION] modelisation.entite : EntitesEntiteParent absent du réel
 [ENT-NAVIGATION] modelisation.entite : EntitesInterface absent du réel
@@ -1343,6 +1468,7 @@
 [ENT-NAVIGATION] org.agent : AffectationProjetsAffectePar absent du réel
 [ENT-NAVIGATION] org.agent : AffectationProjetsReponduPar absent du réel
 [ENT-NAVIGATION] org.agent : AgentCompetences absent du généré
+[ENT-NAVIGATION] org.agent : CampagneTests absent du réel
 [ENT-NAVIGATION] org.agent : Chronometre absent du réel
 [ENT-NAVIGATION] org.agent : Commentaires absent du réel
 [ENT-NAVIGATION] org.agent : DelegationsDelegant absent du réel
@@ -1356,6 +1482,7 @@
 [ENT-NAVIGATION] org.agent : ExecutionDeploiementsApprouvePar absent du réel
 [ENT-NAVIGATION] org.agent : ExecutionDeploiementsDeployePar absent du réel
 [ENT-NAVIGATION] org.agent : ExecutionGenerations absent du réel
+[ENT-NAVIGATION] org.agent : ExecutionTests absent du réel
 [ENT-NAVIGATION] org.agent : Exigences absent du réel
 [ENT-NAVIGATION] org.agent : FeuilleTempsFkFeuilleTempsAgent absent du réel
 [ENT-NAVIGATION] org.agent : FeuilleTempsValideur absent du réel
@@ -1363,6 +1490,7 @@
 [ENT-NAVIGATION] org.agent : MembreProjetsAffectePar absent du réel
 [ENT-NAVIGATION] org.agent : MembreProjetsFkMembreProjetAgent absent du réel
 [ENT-NAVIGATION] org.agent : PieceJointes absent du réel
+[ENT-NAVIGATION] org.agent : PointControles absent du réel
 [ENT-NAVIGATION] org.agent : PostIts absent du réel
 [ENT-NAVIGATION] org.agent : PreferenceNotifications absent du réel
 [ENT-NAVIGATION] org.agent : ProjetsChefProjet absent du réel
@@ -1385,6 +1513,7 @@
 [ENT-NAVIGATION] org.entite_organisationnelle : Rattachements absent du réel
 [ENT-NAVIGATION] org.fonction : Agents absent du réel
 [ENT-NAVIGATION] planif.baseline : BaselineTaches absent du généré
+[ENT-NAVIGATION] planif.phase : ChecklistSecurites absent du réel
 [ENT-NAVIGATION] planif.phase : Jalons absent du réel
 [ENT-NAVIGATION] planif.statut_workflow : Taches absent du réel
 [ENT-NAVIGATION] planif.statut_workflow : Tickets absent du réel
@@ -1396,15 +1525,21 @@
 [ENT-NAVIGATION] planif.tache : DerogationOrdresPredecesseur absent du réel
 [ENT-NAVIGATION] planif.tache : SaisieTemps absent du réel
 [ENT-NAVIGATION] planif.ticket : Chronometres absent du réel
+[ENT-NAVIGATION] planif.ticket : ExecutionTests absent du réel
 [ENT-NAVIGATION] planif.ticket : LienTicketsCible absent du réel
 [ENT-NAVIGATION] planif.ticket : LienTicketsSource absent du réel
 [ENT-NAVIGATION] planif.ticket : LienTracabilites absent du réel
+[ENT-NAVIGATION] planif.ticket : Menaces absent du réel
 [ENT-NAVIGATION] planif.ticket : SaisieTemps absent du réel
 [ENT-NAVIGATION] planif.ticket : UserStorys absent du réel
+[ENT-NAVIGATION] planif.ticket : Vulnerabilite absent du réel
 [ENT-NAVIGATION] planif.type_ticket : Tickets absent du réel
 [ENT-NAVIGATION] planif.workflow : TypeTickets absent du réel
 [ENT-NAVIGATION] projet.affectation_projet : AffectationProjets absent du réel
 [ENT-NAVIGATION] projet.projet : AlerteCharges absent du réel
+[ENT-NAVIGATION] projet.projet : CampagneTests absent du réel
+[ENT-NAVIGATION] projet.projet : CasTests absent du réel
+[ENT-NAVIGATION] projet.projet : ChecklistSecurites absent du réel
 [ENT-NAVIGATION] projet.projet : Chronometres absent du réel
 [ENT-NAVIGATION] projet.projet : ConfigGeneration absent du réel
 [ENT-NAVIGATION] projet.projet : ConfigGenerations absent du généré
@@ -1414,12 +1549,23 @@
 [ENT-NAVIGATION] projet.projet : Environnements absent du réel
 [ENT-NAVIGATION] projet.projet : Exigences absent du réel
 [ENT-NAVIGATION] projet.projet : Idees absent du réel
+[ENT-NAVIGATION] projet.projet : Menaces absent du réel
+[ENT-NAVIGATION] projet.projet : PlanTests absent du réel
 [ENT-NAVIGATION] projet.projet : RegleGestions absent du réel
 [ENT-NAVIGATION] projet.projet : SaisieTemps absent du réel
 [ENT-NAVIGATION] projet.projet : SessionAteliers absent du réel
 [ENT-NAVIGATION] projet.projet : TermeGlossaires absent du réel
 [ENT-NAVIGATION] projet.projet : UserStorys absent du réel
+[ENT-NAVIGATION] projet.projet : Vulnerabilites absent du réel
 [ENT-NAVIGATION] projet.type_projet : Projets absent du réel
+[ENT-NAVIGATION] qualite.campagne_test : ExecutionTests absent du réel
+[ENT-NAVIGATION] qualite.campagne_test : Executions absent du généré
+[ENT-NAVIGATION] qualite.cas_test : ExecutionTests absent du réel
+[ENT-NAVIGATION] qualite.plan_test : CampagneTests absent du réel
+[ENT-NAVIGATION] qualite.plan_test : Cas absent du généré
+[ENT-NAVIGATION] qualite.plan_test : CasTests absent du réel
+[ENT-NAVIGATION] securite.checklist_securite : PointControles absent du réel
+[ENT-NAVIGATION] securite.checklist_securite : Points absent du généré
 [ENT-NAVIGATION] temps.categorie_activite : Chronometres absent du réel
 [ENT-NAVIGATION] temps.categorie_activite : SaisieTemps absent du réel
 [ENT-PROPRIETE-TYPE] cadrage.idee.effort : Int16? (réel) / Int32? (généré)
@@ -1525,6 +1671,25 @@
 [ENT-PROPRIETE-TYPE] projet.projet.mode_ordonnancement : ModeOrdonnancement (réel) / ProjetModeOrdonnancement (généré)
 [ENT-PROPRIETE-TYPE] projet.projet.priorite : Priorite (réel) / ProjetPriorite (généré)
 [ENT-PROPRIETE-TYPE] projet.projet.statut : StatutProjet (réel) / ProjetStatut (généré)
+[ENT-PROPRIETE-TYPE] qualite.campagne_test.statut : StatutCampagne (réel) / CampagneTestStatut (généré)
+[ENT-PROPRIETE-TYPE] qualite.campagne_test.type_campagne : TypeCampagne (réel) / CampagneTestTypeCampagne (généré)
+[ENT-PROPRIETE-TYPE] qualite.cas_test.priorite : Priorite (réel) / CasTestPriorite (généré)
+[ENT-PROPRIETE-TYPE] qualite.cas_test.statut : StatutCasTest (réel) / CasTestStatut (généré)
+[ENT-PROPRIETE-TYPE] qualite.cas_test.type_cas : TypeCasTest (réel) / CasTestTypeCas (généré)
+[ENT-PROPRIETE-TYPE] qualite.execution_test.etape_en_echec : Int16? (réel) / Int32? (généré)
+[ENT-PROPRIETE-TYPE] qualite.execution_test.source : SourceExecutionTest (réel) / ExecutionTestSource (généré)
+[ENT-PROPRIETE-TYPE] qualite.execution_test.statut : StatutExecutionTest (réel) / ExecutionTestStatut (généré)
+[ENT-PROPRIETE-TYPE] qualite.plan_test.statut : StatutPlanTest (réel) / PlanTestStatut (généré)
+[ENT-PROPRIETE-TYPE] securite.checklist_securite.referentiel : ReferentielSecurite (réel) / ChecklistSecuriteReferentiel (généré)
+[ENT-PROPRIETE-TYPE] securite.checklist_securite.statut : StatutChecklistSecurite (réel) / ChecklistSecuriteStatut (généré)
+[ENT-PROPRIETE-TYPE] securite.menace.categorie_stride : CategorieStride (réel) / MenaceCategorieStride (généré)
+[ENT-PROPRIETE-TYPE] securite.menace.impact : Int16? (réel) / Int32? (généré)
+[ENT-PROPRIETE-TYPE] securite.menace.probabilite : Int16? (réel) / Int32? (généré)
+[ENT-PROPRIETE-TYPE] securite.menace.statut : StatutMenace (réel) / MenaceStatut (généré)
+[ENT-PROPRIETE-TYPE] securite.point_controle.ordre : Int16 (réel) / Int32 (généré)
+[ENT-PROPRIETE-TYPE] securite.point_controle.statut : StatutPointControle (réel) / PointControleStatut (généré)
+[ENT-PROPRIETE-TYPE] securite.vulnerabilite.criticite : CriticiteVulnerabilite (réel) / VulnerabiliteCriticite (généré)
+[ENT-PROPRIETE-TYPE] securite.vulnerabilite.source : SourceVulnerabilite (réel) / VulnerabiliteSource (généré)
 [ENT-PROPRIETE-TYPE] temps.alerte_charge.type_element : TypeElementCharge (réel) / AlerteChargeTypeElement (généré)
 [ENT-PROPRIETE-TYPE] temps.feuille_temps.statut : StatutFeuilleTemps (réel) / FeuilleTempsStatut (généré)
 [ENT-PROPRIETE-TYPE] temps.saisie_temps.source : SourceSaisie (réel) / SaisieTempsSource (généré)
@@ -1540,7 +1705,9 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Gitlab absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Contracts : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Contracts : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Authentification absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Courriel absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Deploiement absent du généré
@@ -1552,17 +1719,25 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Stockage absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Gitlab absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Mapping : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Mapping : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Gitlab absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Audit absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Migrations absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Repositories : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Repositories : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Gitlab absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Services : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Services : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Web : Hubs absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Web : Jobs absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Api : Cadrage absent du réel
@@ -1574,14 +1749,20 @@
 [STRUCT-MODULE] src/Gprojet-Front/Api : Organisation absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Planification absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Projets absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Api : Qualite absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Api : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Temps absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Gitlab absent du généré
+[STRUCT-MODULE] src/Gprojet-Front/Models : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Front/Models : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Generation absent du généré
+[STRUCT-MODULE] src/Gprojet-Front/Pages : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Front/Pages : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Conception absent du réel
@@ -1591,4 +1772,6 @@
 [STRUCT-MODULE] src/Gprojet-Front/Services : Organisation absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Planification absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Projets absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Services : Qualite absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Services : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Temps absent du réel

@@ -33,15 +33,15 @@ public class EntitesTests
     }
 
     [Fact]
-    public void Quatre_vingt_un_types_entites()
+    public void Quatre_vingt_neuf_types_entites()
     {
         var entites = Backend.GetTypes()
             .Where(t => t is { IsClass: true, IsAbstract: false, IsNested: false }
                         && t.Namespace?.StartsWith("Gprojet.Backend.Entities", StringComparison.Ordinal) == true)
             .ToList();
 
-        entites.Should().HaveCount(81);
-        SchemaSql.Tables().Should().HaveCount(81);
+        entites.Should().HaveCount(89);
+        SchemaSql.Tables().Should().HaveCount(89);
         SchemaSql.Tables().Select(t => Entite(t.Schema, t.Table)).Should().BeEquivalentTo(entites);
     }
 

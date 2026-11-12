@@ -319,6 +319,63 @@
 [colonne] projet.projet.statut :
     01-schema.sql         : character varying(20) | NOT NULL | 'BROUILLON'::character varying |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+[colonne] qualite.campagne_test.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'PLANIFIEE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'PLANIFIEE'::character varying |  |  | 
+[colonne] qualite.campagne_test.type_campagne :
+    01-schema.sql         : character varying(15) | NOT NULL | 'VABF'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'VABF'::character varying |  |  | 
+[colonne] qualite.cas_test.priorite :
+    01-schema.sql         : character varying(10) | NOT NULL | 'NORMALE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'NORMALE'::character varying |  |  | 
+[colonne] qualite.cas_test.statut :
+    01-schema.sql         : character varying(10) | NOT NULL | 'ACTIF'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'ACTIF'::character varying |  |  | 
+[colonne] qualite.cas_test.type_cas :
+    01-schema.sql         : character varying(10) | NOT NULL | 'MANUEL'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'MANUEL'::character varying |  |  | 
+[colonne] qualite.execution_test.etape_en_echec :
+    01-schema.sql         : smallint | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NULL | <sans defaut> |  |  | 
+[colonne] qualite.execution_test.source :
+    01-schema.sql         : character varying(15) | NOT NULL | 'MANUELLE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'MANUELLE'::character varying |  |  | 
+[colonne] qualite.execution_test.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'NON_EXECUTE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'NON_EXECUTE'::character varying |  |  | 
+[colonne] qualite.plan_test.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'BROUILLON'::character varying |  |  | 
+[colonne] securite.checklist_securite.referentiel :
+    01-schema.sql         : character varying(15) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] securite.checklist_securite.statut :
+    01-schema.sql         : character varying(10) | NOT NULL | 'EN_COURS'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'EN_COURS'::character varying |  |  | 
+[colonne] securite.menace.categorie_stride :
+    01-schema.sql         : character varying(20) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] securite.menace.impact :
+    01-schema.sql         : smallint | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NULL | <sans defaut> |  |  | 
+[colonne] securite.menace.probabilite :
+    01-schema.sql         : smallint | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NULL | <sans defaut> |  |  | 
+[colonne] securite.menace.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'IDENTIFIEE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'IDENTIFIEE'::character varying |  |  | 
+[colonne] securite.point_controle.ordre :
+    01-schema.sql         : smallint | NOT NULL | 0 |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | 0 |  |  | 
+[colonne] securite.point_controle.statut :
+    01-schema.sql         : character varying(15) | NOT NULL | 'A_VERIFIER'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'A_VERIFIER'::character varying |  |  | 
+[colonne] securite.vulnerabilite.criticite :
+    01-schema.sql         : character varying(10) | NOT NULL | 'MOYENNE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'MOYENNE'::character varying |  |  | 
+[colonne] securite.vulnerabilite.source :
+    01-schema.sql         : character varying(15) | NOT NULL | 'MANUELLE'::character varying |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | 'MANUELLE'::character varying |  |  | 
 [colonne] temps.alerte_charge.type_element :
     01-schema.sql         : character varying(10) | NOT NULL | <sans defaut> |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
@@ -814,6 +871,91 @@
 [contrainte] projet.projet projet_priorite_check : seulement dans 01-schema.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'NORMALE'::character varying, 'HAUTE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
 [contrainte] projet.projet projet_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'EN_AFFECTATION'::character varying, 'EN_COURS'::character varying, 'SUSPENDU'::character varying, 'CLOTURE'::character varying, 'ARCHIVE'::character varying])::text[]))) | f | f)
 [contrainte] projet.projet projet_type_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (type_projet_id) REFERENCES projet.type_projet(id) ON DELETE RESTRICT | f | f)
+[contrainte] qualite.campagne_test campagne_test_environnement_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (environnement_id) REFERENCES deploiement.environnement(id) ON DELETE SET NULL | f | f)
+[contrainte] qualite.campagne_test campagne_test_plan_test_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (plan_test_id) REFERENCES qualite.plan_test(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.campagne_test campagne_test_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.campagne_test campagne_test_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['PLANIFIEE'::character varying, 'EN_COURS'::character varying, 'TERMINEE'::character varying, 'VALIDEE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.campagne_test campagne_test_type_campagne_check : seulement dans 01-schema.sql (c | CHECK (((type_campagne)::text = ANY ((ARRAY['VABF'::character varying, 'VSR'::character varying, 'NON_REGRESSION'::character varying, 'AUTRE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.campagne_test campagne_test_valide_par_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (valide_par_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] qualite.campagne_test ck_campagne_test_dates : seulement dans 01-schema.sql (c | CHECK (((fin_le IS NULL) OR (debut_le IS NULL) OR (fin_le >= debut_le))) | f | f)
+[contrainte] qualite.campagne_test ck_campagne_test_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['PLANIFIEE'::character varying, 'EN_COURS'::character varying, 'TERMINEE'::character varying, 'VALIDEE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.campagne_test ck_campagne_test_type_campagne : seulement dans modele-plateforme.sql (c | CHECK (((type_campagne)::text = ANY ((ARRAY['VABF'::character varying, 'VSR'::character varying, 'NON_REGRESSION'::character varying, 'AUTRE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.campagne_test ck_campagne_test_validation : seulement dans 01-schema.sql (c | CHECK ((((statut)::text <> 'VALIDEE'::text) OR (valide_le IS NOT NULL))) | f | f)
+[contrainte] qualite.campagne_test fk_campagne_test_environnement_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (environnement_id) REFERENCES deploiement.environnement(id) ON DELETE SET NULL | f | f)
+[contrainte] qualite.campagne_test fk_campagne_test_plan_test_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (plan_test_id) REFERENCES qualite.plan_test(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.campagne_test fk_campagne_test_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.campagne_test fk_campagne_test_valide_par_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (valide_par_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] qualite.cas_test cas_test_critere_acceptation_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (critere_acceptation_id) REFERENCES exigences.critere_acceptation(id) ON DELETE SET NULL | f | f)
+[contrainte] qualite.cas_test cas_test_exigence_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (exigence_id) REFERENCES exigences.exigence(id) ON DELETE SET NULL | f | f)
+[contrainte] qualite.cas_test cas_test_plan_test_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (plan_test_id) REFERENCES qualite.plan_test(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.cas_test cas_test_priorite_check : seulement dans 01-schema.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'NORMALE'::character varying, 'HAUTE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.cas_test cas_test_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.cas_test cas_test_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['ACTIF'::character varying, 'OBSOLETE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.cas_test cas_test_type_cas_check : seulement dans 01-schema.sql (c | CHECK (((type_cas)::text = ANY ((ARRAY['MANUEL'::character varying, 'AUTOMATISE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.cas_test ck_cas_test_automatise : seulement dans 01-schema.sql (c | CHECK ((((type_cas)::text <> 'AUTOMATISE'::text) OR (nom_automatise IS NOT NULL))) | f | f)
+[contrainte] qualite.cas_test ck_cas_test_priorite : seulement dans modele-plateforme.sql (c | CHECK (((priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'NORMALE'::character varying, 'HAUTE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.cas_test ck_cas_test_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['ACTIF'::character varying, 'OBSOLETE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.cas_test ck_cas_test_type_cas : seulement dans modele-plateforme.sql (c | CHECK (((type_cas)::text = ANY ((ARRAY['MANUEL'::character varying, 'AUTOMATISE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.cas_test fk_cas_test_critere_acceptation_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (critere_acceptation_id) REFERENCES exigences.critere_acceptation(id) ON DELETE SET NULL | f | f)
+[contrainte] qualite.cas_test fk_cas_test_exigence_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (exigence_id) REFERENCES exigences.exigence(id) ON DELETE SET NULL | f | f)
+[contrainte] qualite.cas_test fk_cas_test_plan_test_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (plan_test_id) REFERENCES qualite.plan_test(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.cas_test fk_cas_test_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.execution_test ck_execution_test_date : seulement dans 01-schema.sql (c | CHECK ((((statut)::text = 'NON_EXECUTE'::text) OR (execute_le IS NOT NULL))) | f | f)
+[contrainte] qualite.execution_test ck_execution_test_source : seulement dans modele-plateforme.sql (c | CHECK (((source)::text = ANY ((ARRAY['MANUELLE'::character varying, 'AUTOMATIQUE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.execution_test ck_execution_test_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['NON_EXECUTE'::character varying, 'PASSE'::character varying, 'ECHEC'::character varying, 'BLOQUE'::character varying, 'NON_APPLICABLE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.execution_test execution_test_campagne_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (campagne_id) REFERENCES qualite.campagne_test(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.execution_test execution_test_cas_test_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (cas_test_id) REFERENCES qualite.cas_test(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.execution_test execution_test_duree_ms_check : seulement dans 01-schema.sql (c | CHECK ((duree_ms >= 0)) | f | f)
+[contrainte] qualite.execution_test execution_test_etape_en_echec_check : seulement dans 01-schema.sql (c | CHECK ((etape_en_echec > 0)) | f | f)
+[contrainte] qualite.execution_test execution_test_executeur_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (executeur_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] qualite.execution_test execution_test_source_check : seulement dans 01-schema.sql (c | CHECK (((source)::text = ANY ((ARRAY['MANUELLE'::character varying, 'AUTOMATIQUE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.execution_test execution_test_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['NON_EXECUTE'::character varying, 'PASSE'::character varying, 'ECHEC'::character varying, 'BLOQUE'::character varying, 'NON_APPLICABLE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.execution_test execution_test_ticket_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE SET NULL | f | f)
+[contrainte] qualite.execution_test fk_execution_test_campagne_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (campagne_id) REFERENCES qualite.campagne_test(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.execution_test fk_execution_test_cas_test_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (cas_test_id) REFERENCES qualite.cas_test(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.execution_test fk_execution_test_executeur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (executeur_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] qualite.execution_test fk_execution_test_ticket_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE SET NULL | f | f)
+[contrainte] qualite.plan_test ck_plan_test_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'VALIDE'::character varying, 'ARCHIVE'::character varying])::text[]))) | f | f)
+[contrainte] qualite.plan_test fk_plan_test_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.plan_test plan_test_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] qualite.plan_test plan_test_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['BROUILLON'::character varying, 'VALIDE'::character varying, 'ARCHIVE'::character varying])::text[]))) | f | f)
+[contrainte] securite.checklist_securite checklist_securite_phase_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (phase_id) REFERENCES planif.phase(id) ON DELETE SET NULL | f | f)
+[contrainte] securite.checklist_securite checklist_securite_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] securite.checklist_securite checklist_securite_referentiel_check : seulement dans 01-schema.sql (c | CHECK (((referentiel)::text = ANY ((ARRAY['OWASP_TOP10'::character varying, 'ASVS'::character varying, 'NATIONAL'::character varying, 'AUTRE'::character varying])::text[]))) | f | f)
+[contrainte] securite.checklist_securite checklist_securite_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['EN_COURS'::character varying, 'TERMINEE'::character varying])::text[]))) | f | f)
+[contrainte] securite.checklist_securite ck_checklist_securite_referentiel : seulement dans modele-plateforme.sql (c | CHECK (((referentiel)::text = ANY ((ARRAY['OWASP_TOP10'::character varying, 'ASVS'::character varying, 'NATIONAL'::character varying, 'AUTRE'::character varying])::text[]))) | f | f)
+[contrainte] securite.checklist_securite ck_checklist_securite_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['EN_COURS'::character varying, 'TERMINEE'::character varying])::text[]))) | f | f)
+[contrainte] securite.checklist_securite fk_checklist_securite_phase_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (phase_id) REFERENCES planif.phase(id) ON DELETE SET NULL | f | f)
+[contrainte] securite.checklist_securite fk_checklist_securite_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] securite.menace ck_menace_categorie_stride : seulement dans modele-plateforme.sql (c | CHECK (((categorie_stride)::text = ANY ((ARRAY['USURPATION'::character varying, 'ALTERATION'::character varying, 'REPUDIATION'::character varying, 'DIVULGATION'::character varying, 'DENI_DE_SERVICE'::character varying, 'ELEVATION_PRIVILEGES'::character varying])::text[]))) | f | f)
+[contrainte] securite.menace ck_menace_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['IDENTIFIEE'::character varying, 'ATTENUEE'::character varying, 'ACCEPTEE'::character varying, 'TRANSFEREE'::character varying])::text[]))) | f | f)
+[contrainte] securite.menace fk_menace_diagramme_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (diagramme_id) REFERENCES modelisation.diagramme(id) ON DELETE SET NULL | f | f)
+[contrainte] securite.menace fk_menace_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] securite.menace fk_menace_ticket_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE SET NULL | f | f)
+[contrainte] securite.menace menace_categorie_stride_check : seulement dans 01-schema.sql (c | CHECK (((categorie_stride)::text = ANY ((ARRAY['USURPATION'::character varying, 'ALTERATION'::character varying, 'REPUDIATION'::character varying, 'DIVULGATION'::character varying, 'DENI_DE_SERVICE'::character varying, 'ELEVATION_PRIVILEGES'::character varying])::text[]))) | f | f)
+[contrainte] securite.menace menace_diagramme_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (diagramme_id) REFERENCES modelisation.diagramme(id) ON DELETE SET NULL | f | f)
+[contrainte] securite.menace menace_impact_check : seulement dans 01-schema.sql (c | CHECK (((impact >= 1) AND (impact <= 5))) | f | f)
+[contrainte] securite.menace menace_probabilite_check : seulement dans 01-schema.sql (c | CHECK (((probabilite >= 1) AND (probabilite <= 5))) | f | f)
+[contrainte] securite.menace menace_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] securite.menace menace_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['IDENTIFIEE'::character varying, 'ATTENUEE'::character varying, 'ACCEPTEE'::character varying, 'TRANSFEREE'::character varying])::text[]))) | f | f)
+[contrainte] securite.menace menace_ticket_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE SET NULL | f | f)
+[contrainte] securite.point_controle ck_point_controle_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['A_VERIFIER'::character varying, 'CONFORME'::character varying, 'NON_CONFORME'::character varying, 'NON_APPLICABLE'::character varying])::text[]))) | f | f)
+[contrainte] securite.point_controle fk_point_controle_checklist_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (checklist_id) REFERENCES securite.checklist_securite(id) ON DELETE CASCADE | f | f)
+[contrainte] securite.point_controle fk_point_controle_verifie_par_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (verifie_par_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] securite.point_controle point_controle_checklist_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (checklist_id) REFERENCES securite.checklist_securite(id) ON DELETE CASCADE | f | f)
+[contrainte] securite.point_controle point_controle_statut_check : seulement dans 01-schema.sql (c | CHECK (((statut)::text = ANY ((ARRAY['A_VERIFIER'::character varying, 'CONFORME'::character varying, 'NON_CONFORME'::character varying, 'NON_APPLICABLE'::character varying])::text[]))) | f | f)
+[contrainte] securite.point_controle point_controle_verifie_par_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (verifie_par_id) REFERENCES org.agent(id) ON DELETE SET NULL | f | f)
+[contrainte] securite.vulnerabilite ck_vulnerabilite_criticite : seulement dans modele-plateforme.sql (c | CHECK (((criticite)::text = ANY ((ARRAY['AUCUNE'::character varying, 'FAIBLE'::character varying, 'MOYENNE'::character varying, 'ELEVEE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
+[contrainte] securite.vulnerabilite ck_vulnerabilite_source : seulement dans modele-plateforme.sql (c | CHECK (((source)::text = ANY ((ARRAY['MANUELLE'::character varying, 'SAST'::character varying, 'DAST'::character varying, 'DEPENDANCES'::character varying, 'CONTENEURS'::character varying, 'SECRETS'::character varying, 'PENTEST'::character varying])::text[]))) | f | f)
+[contrainte] securite.vulnerabilite fk_vulnerabilite_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] securite.vulnerabilite fk_vulnerabilite_ticket_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE CASCADE | f | f)
+[contrainte] securite.vulnerabilite vulnerabilite_criticite_check : seulement dans 01-schema.sql (c | CHECK (((criticite)::text = ANY ((ARRAY['AUCUNE'::character varying, 'FAIBLE'::character varying, 'MOYENNE'::character varying, 'ELEVEE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
+[contrainte] securite.vulnerabilite vulnerabilite_cve_check : seulement dans 01-schema.sql (c | CHECK (((cve)::text ~ '^CVE-[0-9]{4}-[0-9]{4,}$'::text)) | f | f)
+[contrainte] securite.vulnerabilite vulnerabilite_cvss_score_check : seulement dans 01-schema.sql (c | CHECK (((cvss_score >= (0)::numeric) AND (cvss_score <= (10)::numeric))) | f | f)
+[contrainte] securite.vulnerabilite vulnerabilite_cwe_check : seulement dans 01-schema.sql (c | CHECK (((cwe)::text ~ '^CWE-[0-9]+$'::text)) | f | f)
+[contrainte] securite.vulnerabilite vulnerabilite_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] securite.vulnerabilite vulnerabilite_source_check : seulement dans 01-schema.sql (c | CHECK (((source)::text = ANY ((ARRAY['MANUELLE'::character varying, 'SAST'::character varying, 'DAST'::character varying, 'DEPENDANCES'::character varying, 'CONTENEURS'::character varying, 'SECRETS'::character varying, 'PENTEST'::character varying])::text[]))) | f | f)
+[contrainte] securite.vulnerabilite vulnerabilite_ticket_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE CASCADE | f | f)
 [contrainte] temps.alerte_charge alerte_charge_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE RESTRICT | f | f)
 [contrainte] temps.alerte_charge alerte_charge_type_element_check : seulement dans 01-schema.sql (c | CHECK (((type_element)::text = ANY ((ARRAY['PROJET'::character varying, 'PHASE'::character varying, 'TACHE'::character varying])::text[]))) | f | f)
 [contrainte] temps.alerte_charge ck_alerte_charge_type_element : seulement dans modele-plateforme.sql (c | CHECK (((type_element)::text = ANY ((ARRAY['PROJET'::character varying, 'PHASE'::character varying, 'TACHE'::character varying])::text[]))) | f | f)
@@ -1029,6 +1171,32 @@
 [index] projet.ux_depot_gitlab_type : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_depot_gitlab_type ON projet.depot_gitlab USING btree (projet_id, type_depot) WHERE (NOT est_supprime))
 [index] projet.ux_membre_projet_agent : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_membre_projet_agent ON projet.membre_projet USING btree (projet_id, agent_id) WHERE (NOT est_supprime))
 [index] projet.ux_modele_phase_ordre : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_modele_phase_ordre ON projet.modele_phase USING btree (type_projet_id, ordre) WHERE (NOT est_supprime))
+[index] qualite.ix_campagne_test_environnement : seulement dans 01-schema.sql (CREATE INDEX ix_campagne_test_environnement ON qualite.campagne_test USING btree (environnement_id))
+[index] qualite.ix_campagne_test_plan : seulement dans 01-schema.sql (CREATE INDEX ix_campagne_test_plan ON qualite.campagne_test USING btree (plan_test_id))
+[index] qualite.ix_campagne_test_valide_par : seulement dans 01-schema.sql (CREATE INDEX ix_campagne_test_valide_par ON qualite.campagne_test USING btree (valide_par_id))
+[index] qualite.ix_cas_test_critere : seulement dans 01-schema.sql (CREATE INDEX ix_cas_test_critere ON qualite.cas_test USING btree (critere_acceptation_id))
+[index] qualite.ix_cas_test_exigence : seulement dans 01-schema.sql (CREATE INDEX ix_cas_test_exigence ON qualite.cas_test USING btree (exigence_id))
+[index] qualite.ix_cas_test_plan : seulement dans 01-schema.sql (CREATE INDEX ix_cas_test_plan ON qualite.cas_test USING btree (plan_test_id))
+[index] qualite.ix_execution_test_campagne : seulement dans 01-schema.sql (CREATE INDEX ix_execution_test_campagne ON qualite.execution_test USING btree (campagne_id, cas_test_id))
+[index] qualite.ix_execution_test_cas : seulement dans 01-schema.sql (CREATE INDEX ix_execution_test_cas ON qualite.execution_test USING btree (cas_test_id))
+[index] qualite.ix_execution_test_executeur : seulement dans 01-schema.sql (CREATE INDEX ix_execution_test_executeur ON qualite.execution_test USING btree (executeur_id))
+[index] qualite.ix_execution_test_ticket : seulement dans 01-schema.sql (CREATE INDEX ix_execution_test_ticket ON qualite.execution_test USING btree (ticket_id))
+[index] qualite.ux_campagne_test_numero : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_campagne_test_numero ON qualite.campagne_test USING btree (projet_id, numero))
+[index] qualite.ux_cas_test_nom_automatise : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_cas_test_nom_automatise ON qualite.cas_test USING btree (plan_test_id, nom_automatise) WHERE ((NOT est_supprime) AND (nom_automatise IS NOT NULL)))
+[index] qualite.ux_cas_test_numero : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_cas_test_numero ON qualite.cas_test USING btree (projet_id, numero))
+[index] qualite.ux_plan_test_numero : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_plan_test_numero ON qualite.plan_test USING btree (projet_id, numero))
+[index] securite.ix_checklist_securite_phase : seulement dans 01-schema.sql (CREATE INDEX ix_checklist_securite_phase ON securite.checklist_securite USING btree (phase_id))
+[index] securite.ix_checklist_securite_projet : seulement dans 01-schema.sql (CREATE INDEX ix_checklist_securite_projet ON securite.checklist_securite USING btree (projet_id))
+[index] securite.ix_menace_diagramme : seulement dans 01-schema.sql (CREATE INDEX ix_menace_diagramme ON securite.menace USING btree (diagramme_id))
+[index] securite.ix_menace_ticket : seulement dans 01-schema.sql (CREATE INDEX ix_menace_ticket ON securite.menace USING btree (ticket_id))
+[index] securite.ix_point_controle_checklist : seulement dans 01-schema.sql (CREATE INDEX ix_point_controle_checklist ON securite.point_controle USING btree (checklist_id, ordre))
+[index] securite.ix_point_controle_verifie_par : seulement dans 01-schema.sql (CREATE INDEX ix_point_controle_verifie_par ON securite.point_controle USING btree (verifie_par_id))
+[index] securite.ix_vulnerabilite_projet : seulement dans 01-schema.sql (CREATE INDEX ix_vulnerabilite_projet ON securite.vulnerabilite USING btree (projet_id, criticite))
+[index] securite.ux_menace_numero : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_menace_numero ON securite.menace USING btree (projet_id, numero))
+[index] securite.ux_point_controle_code : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_point_controle_code ON securite.point_controle USING btree (checklist_id, code) WHERE (NOT est_supprime))
+[index] securite.ux_vulnerabilite_empreinte : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_vulnerabilite_empreinte ON securite.vulnerabilite USING btree (projet_id, empreinte) WHERE ((NOT est_supprime) AND (empreinte IS NOT NULL)))
+[index] securite.ux_vulnerabilite_ticket : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_vulnerabilite_ticket ON securite.vulnerabilite USING btree (ticket_id))
+[index] securite.ux_vulnerabilite_ticket_id : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_vulnerabilite_ticket_id ON securite.vulnerabilite USING btree (ticket_id) WHERE (NOT est_supprime))
 [index] temps.ix_alerte_charge_projet : seulement dans 01-schema.sql (CREATE INDEX ix_alerte_charge_projet ON temps.alerte_charge USING btree (projet_id))
 [index] temps.ix_chronometre_categorie : seulement dans 01-schema.sql (CREATE INDEX ix_chronometre_categorie ON temps.chronometre USING btree (categorie_id))
 [index] temps.ix_chronometre_projet : seulement dans 01-schema.sql (CREATE INDEX ix_chronometre_projet ON temps.chronometre USING btree (projet_id))
