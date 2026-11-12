@@ -1069,3 +1069,5 @@
 - **2026-11-11 15:44** — NOTE P14-T06 — commit a2576a5
 - **2026-11-11 15:44** — Phase P14 terminée par Claude : en attente de validation utilisateur (`/valider-phase P14`).
 - **2026-11-11 15:44** — P14-T06 EN_COURS → A_VALIDER — preuve : Tracabilite 22/22 (3 trous connus signalés exactement : EXG-002 sans écran, EXG-003 sans ticket, ECR-003 sans exigence ; version obsolète/rejetée exclues ; aucune fuite inter-projets ; CSV neutralisé ; nombre de requêtes SQL fixe) ; Entites 74, Perimetre 23, OpenAPI 1, Architecture 27, Webhooks 3, Dogfooding 1/1, AntiFuite 14/14, front 338/338 ; restore --no-cache sans avis ; vérificateur OK ; commit a2576a5
+- **2026-11-12 08:37** — Phase P14 VALIDÉE par l'utilisateur.
+- **2026-11-12 08:37** — Phase P15 lancée automatiquement (chaînage).

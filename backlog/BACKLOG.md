@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-11 15:44 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-12 08:37 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -37,8 +37,8 @@ _Mis à jour le 2026-11-11 15:44 par scripts/backlog.py — ne pas modifier à l
 | P11 | Générateur de code | ✅ VALIDEE | opus | 7/7 |
 | P12 | Intégration GitLab | ✅ VALIDEE | sonnet | 6/6 |
 | P13 | Déploiement Docker | ✅ VALIDEE | sonnet | 5/5 |
-| P14 | Cadrage, exigences et conception des écrans | 🟡 A_VALIDER | sonnet | 6/6 |
-| P15 | Qualité, recette et DevSecOps | ⬜ NON_DEMARREE | sonnet | 0/6 |
+| P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
+| P15 | Qualité, recette et DevSecOps | 🔄 EN_COURS | sonnet | 0/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
@@ -803,42 +803,42 @@ _Mis à jour le 2026-11-11 15:44 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P14 · Cadrage, exigences et conception des écrans
-> **Statut phase** : A_VALIDER · **Modèle conseillé** : sonnet
+> **Statut phase** : VALIDEE · **Modèle conseillé** : sonnet
 
 **Objectif** : modules Brainstorming, Analyse / exigences, Conception des écrans, traçabilité. **Livrable** : de l'idée à l'écran spécifié.
 
 ### P14-T01 · Modèle de données cadrage / exigences / écrans
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : modéliser (dans le module Modélisation) puis migrer : idée, session d'atelier, post-it, vote, exigence, user story, critère d'acceptation, règle de gestion, glossaire, demande de changement, écran, champ d'écran, action d'écran, liens de traçabilité ; mettre à jour MLD et schéma de référence.
 **Test de validation** : `comparer-schema.py` à 0 écart ; contrôle de cohérence du modèle (P10-T02) à 0 défaut.
 
 ### P14-T02 · Brainstorming et tableau blanc
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P14-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P14-T01
 
 **Explication** : fiches idées, tableau blanc collaboratif temps réel (SignalR) : post-its, regroupements, votes, minuteur, mode anonyme ; conversion post-it → exigence / tâche.
 **Test de validation** : test d'intégration SignalR à 2 clients : un post-it ajouté par l'un apparaît chez l'autre ; la conversion crée l'exigence liée.
 
 ### P14-T03 · Modèles d'ateliers et priorisation
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P14-T02
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P14-T02
 
 **Explication** : SWOT, 5 Why, Persona, Lean Canvas, MoSCoW, cartographie des parties prenantes ; scoring RICE, valeur / effort ; note de cadrage générée.
 **Test de validation** : tests : score RICE calculé exact ; la note de cadrage contient les sections du modèle.
 
 ### P14-T04 · Exigences, user stories et changements
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P14-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P14-T01
 
 **Explication** : exigences fonctionnelles / non fonctionnelles numérotées, user stories, critères Gherkin, règles de gestion RG-xxx, glossaire, demandes de changement avec analyse d'impact en jours-homme et validation.
 **Test de validation** : tests : numérotation continue par projet ; une demande de changement validée crée une nouvelle version de l'exigence sans perdre l'ancienne.
 
 ### P14-T05 · Conception des écrans
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P14-T04
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P14-T04
 
 **Explication** : inventaire des écrans, fiche écran (composants, champs liés aux attributs du modèle, actions, règles), arborescence et parcours, wireframes simples en glisser-déposer ; ces fiches alimentent les templates de pages du générateur.
 **Test de validation** : tests : un champ lié à un attribut obligatoire hérite de la contrainte ; génération de page (P11) utilisant la fiche écran → ordre des champs respecté.
 
 ### P14-T06 · Matrice de traçabilité
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P14-T05
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 6 · **Dépend de** : P14-T05
 
 **Explication** : matrice exigence ↔ cas d'utilisation ↔ écran ↔ entité ↔ ticket ↔ test ↔ MR, détection des trous (exigence sans test, écran sans exigence…), export.
 **Test de validation** : jeu de données avec 3 trous connus → la matrice signale exactement ces 3 trous.
@@ -846,7 +846,7 @@ _Mis à jour le 2026-11-11 15:44 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P15 · Qualité, recette et DevSecOps
-> **Statut phase** : NON_DEMARREE · **Modèle conseillé** : sonnet
+> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
 
 **Objectif** : recette outillée et sécurité intégrée au cycle. **Livrable** : modules Qualité et Sécurité.
 
