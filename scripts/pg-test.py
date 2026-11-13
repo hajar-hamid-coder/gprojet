@@ -8,7 +8,8 @@
                                                 --vide et --demo sont incompatibles)
   python scripts/pg-test.py sql "SELECT 1"      exécute une requête sur gp_test
   python scripts/pg-test.py fichier chemin.sql  exécute un fichier SQL sur gp_test
-  python scripts/pg-test.py arreter             stoppe et supprime l'instance
+  python scripts/pg-test.py arreter [--force]   stoppe et supprime l'instance (laissée en marche si une
+                                                autre suite de tests l'utilise, sauf --force)
   python scripts/pg-test.py chaine              affiche la chaîne de connexion Npgsql
 
 Binaires : variable PG_BIN, sinon C:\\Program Files\\PostgreSQL\\18\\bin, sinon le PATH.
@@ -75,7 +76,25 @@ def demarrer(vide: bool, demo: bool = False) -> None:
     print(f"Instance de test prête ({mode}). {CHAINE}")
 
 
-def arreter() -> None:
+def autres_suites_de_tests() -> list[int]:
+    """PID des testhost en cours, hormis celui qui appelle ce script (la fixture lance python depuis son testhost)."""
+    try:
+        if os.name == "nt":
+            sortie = lancer("tasklist", "/FI", "IMAGENAME eq testhost.exe", "/FO", "CSV", "/NH", verifier=False).stdout
+            pids = [int(l.split('","')[1]) for l in sortie.splitlines() if l.startswith('"testhost')]
+        else:
+            pids = [int(p) for p in lancer("pgrep", "-f", "testhost", verifier=False).stdout.split()]
+    except (OSError, ValueError, IndexError):
+        return []
+    return [p for p in pids if p != os.getppid()]
+
+
+def arreter(force: bool = False) -> None:
+    # Deux suites de tests partagent cette instance : la première qui finit ne doit pas la supprimer sous l'autre.
+    if not force and (autres := autres_suites_de_tests()):
+        print(f"Instance laissée en marche : une autre suite de tests l'utilise (testhost {', '.join(map(str, autres))}). "
+              "Elle sera arrêtée par la dernière suite, ou avec : python scripts/pg-test.py arreter --force")
+        return
     if en_marche():
         lancer(binaire("pg_ctl"), "-D", str(DONNEES), "-m", "fast", "-w", "stop")
     shutil.rmtree(DONNEES.parent, ignore_errors=True)
@@ -92,7 +111,7 @@ def main() -> int:
         if cmd == "demarrer":
             demarrer("--vide" in reste, "--demo" in reste)
         elif cmd == "arreter":
-            arreter()
+            arreter("--force" in reste)
         elif cmd == "chaine":
             print(CHAINE)
         elif cmd == "sql":

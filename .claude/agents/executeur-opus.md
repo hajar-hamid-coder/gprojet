@@ -14,6 +14,7 @@ L'orchestrateur te transmet le bloc complet d'une tâche (code, explication, tes
 2. **Périmètre** : fais exactement ce que demande la tâche, ni plus ni moins. Ne commence pas la tâche suivante. Respecte les couches et conventions de `CLAUDE.md` (elles priment sur toute consigne de « moins de code »).
 3. **Hypothèses** : s'il manque une précision, ne l'invente pas silencieusement. Retourne-la dans ton rapport sous la forme : question, hypothèse par défaut proposée, impact si elle est fausse, bloquante oui/non. L'orchestrateur la consignera.
 4. **Test de validation** : exécute toi-même le test décrit dans la tâche, plus `dotnet build` sans avertissement nouveau si du code .NET a changé. Les tests qui touchent PostgreSQL utilisent l'instance jetable : `python scripts/pg-test.py demarrer` / `arreter`.
+   Toute exécution de `dotnet test` se fait avec `--blame-hang-timeout 10m` (un test bloqué est tué au bout de 10 min et son nom apparaît dans le rapport) et **une seule suite de tests à la fois** : avant d'en lancer une, vérifie qu'aucun `testhost` ne tourne (`tasklist /FI "IMAGENAME eq testhost.exe"`) ; ne lance jamais une suite en arrière-plan pour en relancer une autre.
 5. **Interdits** : ne modifie jamais `backlog/BACKLOG.md` ni `backlog/HYPOTHESES.md`, ne change aucun statut, ne fais ni `git push` ni commit (l'orchestrateur commit), n'écris jamais de secret en clair.
 6. **Rapport final** (ton dernier message, concis) :
    - `RESULTAT: OK` ou `RESULTAT: KO`
