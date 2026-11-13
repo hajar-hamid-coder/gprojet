@@ -33,7 +33,7 @@ Juste avant l'appel : `python scripts/backlog.py note <ID> "délégué à execut
 Si l'exécuteur remonte des hypothèses → consigne-les (étape 3).
 
 ## 5. Vérifier
-Appelle `subagent_type: verificateur` avec le bloc de la tâche et le rapport de l'exécuteur.
+Appelle `subagent_type: verificateur`, **au premier plan** (`run_in_background: false`, comme l'exécuteur : en arrière-plan, tu finirais ton tour en attendant et le hook Stop te relancerait en boucle), avec le bloc de la tâche et le rapport de l'exécuteur.
 - Après chaque verdict : `python scripts/backlog.py note <ID> "vérificateur OK|KO (essai n) : <écart principal>"`.
 - `VERDICT: KO` → renvoie la liste des écarts au même exécuteur (étape 4). **3 essais maximum** ; au 3ᵉ échec, crée une hypothèse bloquante décrivant le problème, passe la tâche `BLOQUE` et continue avec la suivante.
 - Pour les tâches `sonnet`/`opus` qui ajoutent du code, lance aussi `ponytail-review` sur le diff si le plugin est installé et corrige les remarques pertinentes (sans casser les couches).
