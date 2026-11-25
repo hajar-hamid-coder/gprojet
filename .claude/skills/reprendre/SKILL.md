@@ -26,6 +26,7 @@ git stash list 2>/dev/null | head -5 || true
 ## Procédure (dans l'ordre, sans demander l'autorisation à l'utilisateur sauf au cas 1 et au cas 2)
 
 ### 0. Remettre l'environnement d'aplomb
+- Suite complète (`python scripts/tests-complets.py --etat`) : `EN_COURS` avec un `testhost` actif → ne lance rien, attends la fin ; `INTERROMPUE` (session coupée) → relance `python scripts/tests-complets.py --force` en arrière-plan.
 - Dossier `.pgtest/` signalé → `python scripts/pg-test.py arreter` (il laisse l'instance en marche si une suite de tests l'utilise encore : dans ce cas, attends la fin de cette suite au lieu d'en lancer une autre).
 - `BACKLOG.xlsx` en retard → `python scripts/backlog_excel.py`.
 - `ConnectionStrings__Gp` absente → le signaler à l'utilisateur (ne jamais chercher ni écrire le mot de passe), puis continuer avec ce qui ne touche pas la base de dev.

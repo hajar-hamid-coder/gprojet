@@ -18,5 +18,5 @@ La phase ci-dessus vient d'être lancée par l'utilisateur. Travaille maintenant
 2. Boucle : `python scripts/backlog.py suivante` → applique le skill `executer-tache` → recommence.
 3. Ne pose pas de question à l'utilisateur pendant la phase : consigne les doutes en hypothèses (bloquantes ou non) et continue.
 4. Quand `suivante` répond `AUCUNE` :
-   - si la phase est `A_VALIDER` : rafraîchis le graphe (`/graphify .` si graphify est installé), puis présente le **bilan de phase** (tableau des tâches avec preuves, hypothèses ouvertes, points à vérifier manuellement, commits) et demande : « Validez-vous la phase avec `/valider-phase $0` ? »
+   - si la phase est `A_VALIDER` : lance la suite complète (`python scripts/tests-complets.py` en arrière-plan, `run_in_background: true` ; le hook Stop te laisse attendre sans relance et sa fin te réveille) et corrige si elle échoue ; puis rafraîchis le graphe (`/graphify .` si graphify est installé), puis présente le **bilan de phase** (tableau des tâches avec preuves, hypothèses ouvertes, points à vérifier manuellement, commits) et demande : « Validez-vous la phase avec `/valider-phase $0` ? »
    - si des tâches sont `BLOQUE` : liste les hypothèses bloquantes et demande `/repondre-hypothese`.

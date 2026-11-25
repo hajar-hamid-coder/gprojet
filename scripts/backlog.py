@@ -28,6 +28,7 @@ JOURNAL = RACINE / "backlog" / "JOURNAL.md"
 ETAT_STOP = RACINE / ".claude" / "etat-stop.json"
 AUTOMATISATION = RACINE / "backlog" / "automatisation.json"
 ETAT_AUTO = RACINE / ".claude" / "etat-auto.json"
+SUITE_ETAT = RACINE / ".claude" / "tests-complets.json"  # écrit par scripts/tests-complets.py
 
 STATUTS_TACHE = ("NON_FAIT", "EN_COURS", "A_VALIDER", "VALIDE", "BLOQUE")
 STATUTS_PHASE = ("NON_DEMARREE", "EN_COURS", "A_VALIDER", "VALIDEE")
@@ -306,6 +307,68 @@ def cmd_contexte(_args) -> str:
     return "\n".join(out)
 
 
+def suites_en_cours(age_max_h: int = 3) -> list[int]:
+    """PID des `testhost` récents : une suite de tests tourne (même sans Claude). Les plus vieux sont des résidus."""
+    try:
+        if os.name == "nt":
+            cmd = ["powershell", "-NoProfile", "-Command",
+                   "Get-Process testhost -ErrorAction SilentlyContinue | Where-Object "
+                   f"{{ $_.StartTime -gt (Get-Date).AddHours(-{age_max_h}) }} | ForEach-Object {{ $_.Id }}"]
+        else:
+            cmd = ["pgrep", "-f", "testhost"]
+        return [int(x) for x in subprocess.run(cmd, capture_output=True, text=True, timeout=20).stdout.split() if x.isdigit()]
+    except (OSError, subprocess.TimeoutExpired):
+        return []
+
+
+def pid_vivant(pid: int | None) -> bool:
+    if not pid:
+        return False
+    try:
+        if os.name == "nt":
+            sortie = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
+                                    capture_output=True, text=True, timeout=20).stdout
+            return f'"{pid}"' in sortie
+        os.kill(pid, 0)
+        return True
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def etat_suite(phase_id: str | None = None) -> dict | None:
+    """État de la dernière suite complète ; EN_COURS devient INTERROMPUE si son processus n'existe plus."""
+    if not SUITE_ETAT.exists():
+        return None
+    try:
+        e = json.loads(SUITE_ETAT.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+    if phase_id and e.get("phase") != phase_id:
+        return None
+    if e.get("statut") == "EN_COURS" and not pid_vivant(e.get("pid")):
+        e["statut"] = "INTERROMPUE"
+    return e
+
+
+def gate_suite(phases: list["Phase"], p: "Phase") -> str | None:
+    """Phase terminée : la suite complète doit avoir réussi avant bilan ou validation.
+    None = suite réussie, on continue ; "" = une suite tourne, Claude attend sans être relancé ; sinon un blocage motivé."""
+    e = etat_suite(p.id)
+    if suites_en_cours() or (e and e["statut"] == "EN_COURS"):
+        return ""
+    if e and e["statut"] == "SUCCES":
+        return None
+    lancer_suite = "`python scripts/tests-complets.py` (Bash avec run_in_background: true ; ne la rejoue pas dans un sous-agent)"
+    if e and e["statut"] == "ECHEC":
+        noms = ", ".join((e.get("echecs_noms") or []) + (e.get("non_termines") or []))[:300] or "voir .claude/resultats-tests"
+        return bloquer(phases, f"La suite complète de {p.id} a échoué ({e.get('echecs')} échec(s) : {noms}). Corrige, commite, "
+                               f"puis relance {lancer_suite} avec --force.")
+    if e and e["statut"] == "INTERROMPUE":
+        return bloquer(phases, f"La suite complète de {p.id} a été interrompue (session ou terminal fermé). Relance {lancer_suite} avec --force.")
+    return bloquer(phases, f"Phase {p.id} terminée : lance maintenant la suite complète (≈ 75 min, aucun jeton consommé pendant l'attente) : "
+                           f"{lancer_suite}. Puis termine ton tour : sa fin te réveille. Ne boucle pas, ne l'attends pas par sondage.")
+
+
 def git(*args: str) -> str | None:
     try:
         r = subprocess.run(["git", *args], cwd=RACINE, capture_output=True, text=True, encoding="utf-8", timeout=15)
@@ -330,6 +393,14 @@ def etat_environnement() -> list[str]:
         if pilotage:
             lignes.append(f"- Fichiers de pilotage modifiés ({len(pilotage)}) : normal, ils changent à chaque transition ; "
                           "ils partent avec le prochain commit de tâche — **ne jamais les stasher ni les restaurer**.")
+    e = etat_suite()
+    if e:
+        detail = {"EN_COURS": f"depuis {e.get('debut')} (`python scripts/tests-complets.py --etat` pour la progression)",
+                  "INTERROMPUE": "processus disparu → relancer avec `python scripts/tests-complets.py --force`",
+                  }.get(e["statut"], f"{e.get('reussis')}/{e.get('total')} réussis, {e.get('echecs')} échec(s), {e.get('duree_min')} min")
+        lignes.append(f"- Suite complète ({e.get('phase')}) : **{e['statut']}** — {detail}")
+    if (n := suites_en_cours()):
+        lignes.append(f"- Une suite de tests tourne (testhost {', '.join(map(str, n))}) : ne lance pas de seconde suite.")
     conf = config_auto()
     lignes.append("- Chaînage automatique : " + (
         "**activé** — validation par l'utilisateur pour " + (", ".join(conf["phases_validation_humaine"]) or "aucune phase")
@@ -533,7 +604,12 @@ def cmd_valider_auto(args) -> str:
         raise ErreurBacklog(f"{p.id} est {p.statut} : seule une phase A_VALIDER peut être validée.")
     if raisons := refus_auto(p, config_auto()):
         raise ErreurBacklog("Validation automatique refusée : " + " ; ".join(raisons) + ". Demande /valider-phase à l'utilisateur.")
-    return valider(p.id, "automatiquement (chaînage)", args.preuve)
+    e = etat_suite(p.id)
+    if not e or e["statut"] != "SUCCES":
+        raise ErreurBacklog(f"Validation automatique refusée : la suite complète de {p.id} n'a pas réussi "
+                            f"(état : {e['statut'] if e else 'jamais lancée'}). Lance `python scripts/tests-complets.py` en arrière-plan.")
+    preuve = f"{args.preuve} | suite complète {e['reussis']}/{e['total']} en {e['duree_min']} min"
+    return valider(p.id, "automatiquement (chaînage)", preuve)
 
 
 def cmd_lancer_auto(_args) -> str:
@@ -619,6 +695,8 @@ def cmd_stop_check(_args) -> str:
     if not restantes:
         ETAT_STOP.unlink(missing_ok=True)
         return ""
+    if suites_en_cours():
+        return ""  # une suite de tests tourne : Claude attend sa fin (la notification le réveille) au lieu d'être relancé en boucle
     t = restantes[0]
     return bloquer(phases, f"Phase {p.id} non terminée. Prochaine tâche : {t.id} « {t.titre} » (modèle {t.modele}, statut {t.statut}). "
                            "Continue de façon autonome avec le skill `executer-tache`. Si une précision manque, crée une "
@@ -638,7 +716,11 @@ def bloquer(phases: list[Phase], raison: str) -> str:
 
 
 def relance_chainage(phases: list[Phase], p: Phase | None) -> str:
-    """Phase terminée ou aucune phase active : avec le chaînage automatique, Claude valide et/ou lance la suite."""
+    """Phase terminée ou aucune phase active : suite complète exigée, puis (si chaînage) validation et phase suivante."""
+    if p is not None:  # phase A_VALIDER : la suite complète d'abord, quel que soit le mode
+        attente = gate_suite(phases, p)
+        if attente is not None:
+            return attente
     conf = config_auto()
     if not conf["chainage_auto"]:
         ETAT_STOP.unlink(missing_ok=True)
@@ -647,8 +729,8 @@ def relance_chainage(phases: list[Phase], p: Phase | None) -> str:
         if refus_auto(p, conf):
             ETAT_STOP.unlink(missing_ok=True)
             return ""  # validation humaine requise : présenter le bilan et attendre /valider-phase
-        return bloquer(phases, f"Phase {p.id} terminée et éligible à la validation automatique. Relance toute la suite de tests "
-                               f"de la solution, puis `python scripts/backlog.py valider-auto {p.id} --preuve \"<résultats>\"`, "
+        return bloquer(phases, f"Phase {p.id} terminée, suite complète réussie, éligible à la validation automatique : "
+                               f"`python scripts/backlog.py valider-auto {p.id} --preuve \"<résultats>\"`, "
                                "puis `python scripts/backlog.py lancer-auto`, et exécute la phase lancée.")
     suivante = next((x for x in phases if x.statut == "NON_DEMARREE"), None)
     plafond = conf["max_phases_par_session"]

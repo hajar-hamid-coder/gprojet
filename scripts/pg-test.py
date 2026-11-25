@@ -10,6 +10,7 @@
   python scripts/pg-test.py fichier chemin.sql  exécute un fichier SQL sur gp_test
   python scripts/pg-test.py arreter [--force]   stoppe et supprime l'instance (laissée en marche si une
                                                 autre suite de tests l'utilise, sauf --force)
+  python scripts/pg-test.py suites              dit si une suite de tests tourne (fiable sous Git Bash)
   python scripts/pg-test.py chaine              affiche la chaîne de connexion Npgsql
 
 Binaires : variable PG_BIN, sinon C:\\Program Files\\PostgreSQL\\18\\bin, sinon le PATH.
@@ -112,6 +113,10 @@ def main() -> int:
             demarrer("--vide" in reste, "--demo" in reste)
         elif cmd == "arreter":
             arreter("--force" in reste)
+        elif cmd == "suites":
+            pids = autres_suites_de_tests()
+            print(f"SUITE EN COURS : testhost {', '.join(map(str, pids))}. N'en lance pas une seconde." if pids
+                  else "AUCUNE suite de tests en cours.")
         elif cmd == "chaine":
             print(CHAINE)
         elif cmd == "sql":

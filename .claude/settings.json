@@ -9,6 +9,7 @@
     "allow": [
       "Bash(python scripts/backlog.py *)",
       "Bash(python scripts/pg-test.py *)",
+      "Bash(python scripts/tests-complets.py*)",
       "Bash(dotnet *)",
       "Bash(git status*)",
       "Bash(git diff*)",
@@ -30,6 +31,7 @@
       "PowerShell(dotnet *)",
       "PowerShell(python scripts/backlog.py *)",
       "PowerShell(python scripts/pg-test.py *)",
+      "PowerShell(python scripts/tests-complets.py*)",
       "Read(../Documentation/**)",
       "Edit(../Documentation/**)"
     ],
