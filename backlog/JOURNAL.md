@@ -1124,3 +1124,10 @@
 - **2026-11-26 09:41** — Hypothèse H-287 créée pour P15-T06 (bloquante : non).
 - **2026-11-26 09:41** — Hypothèse H-288 créée pour P15-T06 (bloquante : non).
 - **2026-11-26 09:44** — NOTE P15-T06 — vérificateur OK (essai 1) : 32/32, Dogfooding 4/4
+- **2026-11-26 09:44** — NOTE P15-T06 — commit c91f387
+- **2026-11-26 09:44** — Phase P15 terminée par Claude : en attente de validation utilisateur (`/valider-phase P15`).
+- **2026-11-26 09:44** — P15-T06 EN_COURS → A_VALIDER — preuve : dotnet test filtre Recette|Qualite|Architecture → 32/32 ; Dogfooding → 4/4 ; vérificateur OK ; commit c91f387
+- **2026-11-26 09:44** — NOTE P15-T06 — Phase P15 A_VALIDER ; suite complète de phase lancée (scripts/tests-complets.py, arrière-plan)
+- **2026-11-26 09:45** — NOTE P15-T06 — Suite complète de phase arrêtée par le système (mémoire insuffisante) avant la fin, aucun résultat ; non relancée : à relancer à la demande de l'utilisateur (python scripts/tests-complets.py)
+- **2026-11-26 15:49** — Phase P15 VALIDÉE par l'utilisateur.
+- **2026-11-26 15:49** — Phase P16 lancée automatiquement (chaînage).

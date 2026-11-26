@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-26 09:34 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-26 15:49 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -38,8 +38,8 @@ _Mis à jour le 2026-11-26 09:34 par scripts/backlog.py — ne pas modifier à l
 | P12 | Intégration GitLab | ✅ VALIDEE | sonnet | 6/6 |
 | P13 | Déploiement Docker | ✅ VALIDEE | sonnet | 5/5 |
 | P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
-| P15 | Qualité, recette et DevSecOps | 🔄 EN_COURS | sonnet | 5/6 |
-| P16 | Documentation, méthodes agiles, automatisation et API | ⬜ NON_DEMARREE | sonnet | 0/6 |
+| P15 | Qualité, recette et DevSecOps | ✅ VALIDEE | sonnet | 6/6 |
+| P16 | Documentation, méthodes agiles, automatisation et API | 🔄 EN_COURS | sonnet | 0/7 |
 | P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
 | P19 | Performance, recette finale et mise en production | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -846,42 +846,42 @@ _Mis à jour le 2026-11-26 09:34 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P15 · Qualité, recette et DevSecOps
-> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
+> **Statut phase** : VALIDEE · **Modèle conseillé** : sonnet
 
 **Objectif** : recette outillée et sécurité intégrée au cycle. **Livrable** : modules Qualité et Sécurité.
 
 ### P15-T01 · Modèle de données qualité et sécurité
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : plan de test, cas de test, campagne, exécution, détail de vulnérabilité (CVSS, CWE, CVE, actif, SLA), checklist de sécurité, menace STRIDE ; migration, MLD.
 **Test de validation** : `comparer-schema.py` à 0 écart ; contrôle de cohérence à 0 défaut.
 
 ### P15-T02 · Plans, cas, campagnes et exécutions
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P15-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P15-T01
 
 **Explication** : cahier de recette généré depuis les critères d'acceptation, campagnes par version et environnement, exécution pas à pas, création d'une anomalie depuis un test en échec (liée à l'exigence).
 **Test de validation** : tests : une exécution en échec crée un ticket ANOMALIE_RECETTE lié ; couverture des exigences calculée exacte.
 
 ### P15-T03 · Résultats automatisés et qualité de code
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P15-T02
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P15-T02
 
 **Explication** : import des rapports JUnit des pipelines GitLab ; intégration SonarQube (si disponible, hypothèse) : dette, couverture, problèmes.
 **Test de validation** : test : un rapport JUnit d'exemple → exécutions créées avec les bons statuts.
 
 ### P15-T04 · Gestion des vulnérabilités
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P15-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P15-T01
 
 **Explication** : calcul CVSS 3.1, SLA de correction selon la criticité, import des rapports GitLab SAST / DAST / dépendances / conteneurs → tickets VULNERABILITE (dédoublonnés).
 **Test de validation** : tests : vecteur CVSS de référence → score exact ; import du même rapport deux fois → aucun doublon.
 
 ### P15-T05 · Checklists de sécurité et menaces
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P15-T01
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P15-T01
 
 **Explication** : checklists OWASP Top 10 / ASVS par phase, modélisation STRIDE liée aux diagrammes d'architecture, analyse de risques simplifiée.
 **Test de validation** : tests : une checklist incomplète empêche la validation de la phase si le paramètre l'exige.
 
 ### P15-T06 · PV de recette
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P15-T02
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P15-T02
 
 **Explication** : génération du PV (VABF / VSR) depuis une campagne, signature / validation métier tracée.
 **Test de validation** : test : le PV liste les cas passés / échoués et les réserves ; la validation est enregistrée dans l'historique.
@@ -889,7 +889,7 @@ _Mis à jour le 2026-11-26 09:34 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P16 · Documentation, méthodes agiles, automatisation et API
-> **Statut phase** : NON_DEMARREE · **Modèle conseillé** : sonnet
+> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
 
 **Objectif** : wiki et livrables générés, Scrum, automatisations, API publique, imports. **Livrable** : modules 11, 21, 23, 24.
 
@@ -928,6 +928,12 @@ _Mis à jour le 2026-11-26 09:34 par scripts/backlog.py — ne pas modifier à l
 
 **Explication** : assistants d'import avec correspondance des champs et des statuts, simulation avant import, rapport.
 **Test de validation** : tests : un export Jira d'exemple → tâches et tickets créés avec les bons statuts ; la simulation n'écrit rien.
+
+### P16-T07 · Réduire la durée de la suite de tests complète
+> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : —
+
+**Explication** : mesure du 25/11/2026 (`python scripts/analyser-trx.py`) sur 1065 tests backend : 64 min au total ; 679 tests unitaires = 0,4 min (1 %) ; 386 tests d'intégration = 60 min (99 %). Trois classes (39 tests) pèsent 26 min (43 %) : `AntiFuiteProjetsTests` (14 tests, 10 min : balayage de tous les endpoints avec plusieurs profils, à conserver), `ModelisationApiTests` (22 tests, 9 min) et `RapportsPlanifiesTests` (3 tests de 135 s : e-mails .eml et ordonnanceur Quartz). Les 347 autres tests d'intégration ont une médiane de 3,2 s, dominée par le démarrage d'un `WebApplicationFactory<Program>` **par test** (51 classes, méthode `Fabrique()` appelée à chaque test). À faire dans cet ordre, en mesurant après chaque étape : (1) partager une seule fabrique par classe (`IClassFixture`) quand les tests ne modifient pas la configuration de l'application, en gardant l'isolation des données par suffixe ; (2) alléger les 3 classes lourdes sans réduire la couverture (application partagée, requêtes groupées, attente active remplacée par un déclenchement direct) ; (3) rendre le lancement de la suite complète indépendant de la session : option `--detache` de `scripts/tests-complets.py` (processus autonome qui survit à la fermeture de la session ou du terminal) et option `--attendre` (attend sa fin sans consommer de jetons). Contexte : le 26/11/2026 la suite lancée en arrière-plan par la session est morte avec elle, sans résultat. **Contraintes** : aucun test supprimé ni affaibli ; la suite complète ne se rejoue jamais dans le vérificateur. Exception assumée à la règle « pas de suite complète par tâche » : cette tâche se valide par une suite complète, lancée en arrière-plan par l'orchestrateur lui-même.
+**Test de validation** : `python scripts/tests-complets.py` → statut SUCCES avec au moins 1065 tests (aucun test retiré) et une durée ≤ 35 min (objectif visé : 25 à 30 min) ; `python scripts/analyser-trx.py` montre `AntiFuiteProjetsTests`, `ModelisationApiTests` et `RapportsPlanifiesTests` chacune sous 5 min ; `python scripts/tests-complets.py --detache` rend la main immédiatement et la suite continue après fermeture du terminal qui l'a lancée ; comparaison avant / après consignée dans `docs/TESTS.md`. Si l'objectif n'est pas atteignable, créer une hypothèse non bloquante avec les mesures.
 
 ---
 
