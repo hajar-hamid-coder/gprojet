@@ -316,7 +316,8 @@ def suites_en_cours(age_max_h: int = 3) -> list[int]:
                    f"{{ $_.StartTime -gt (Get-Date).AddHours(-{age_max_h}) }} | ForEach-Object {{ $_.Id }}"]
         else:
             cmd = ["pgrep", "-f", "testhost"]
-        return [int(x) for x in subprocess.run(cmd, capture_output=True, text=True, timeout=20).stdout.split() if x.isdigit()]
+        sortie = (subprocess.run(cmd, capture_output=True, timeout=20).stdout or b"").decode("utf-8", "replace")
+        return [int(x) for x in sortie.split() if x.isdigit()]
     except (OSError, subprocess.TimeoutExpired):
         return []
 
@@ -326,9 +327,10 @@ def pid_vivant(pid: int | None) -> bool:
         return False
     try:
         if os.name == "nt":
+            # octets bruts : tasklist répond en français dans l'encodage de la console (OEM), illisible en UTF-8
             sortie = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
-                                    capture_output=True, text=True, timeout=20).stdout
-            return f'"{pid}"' in sortie
+                                    capture_output=True, timeout=20).stdout or b""
+            return f'"{pid}"'.encode() in sortie
         os.kill(pid, 0)
         return True
     except (OSError, subprocess.TimeoutExpired):
@@ -371,7 +373,7 @@ def gate_suite(phases: list["Phase"], p: "Phase") -> str | None:
 
 def git(*args: str) -> str | None:
     try:
-        r = subprocess.run(["git", *args], cwd=RACINE, capture_output=True, text=True, encoding="utf-8", timeout=15)
+        r = subprocess.run(["git", *args], cwd=RACINE, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15)
     except (OSError, subprocess.TimeoutExpired):
         return None
     return r.stdout.rstrip() if r.returncode == 0 else None  # rstrip : garder les colonnes de « status --porcelain »
