@@ -2006,3 +2006,17 @@
 **Hypothèse retenue par défaut** : Soumission et approbation du dernier niveau de validation (pas au démarrage) ; modèles OWASP Top 10 2021 et ASVS 4.0 en catalogue statique, NATIONAL/AUTRE refusés ; seuils de risque Faible ≤4, Moyen ≤9, Élevé ≤16, Critique au-delà
 **Impact si l'hypothèse est fausse** : Catalogue à passer en base si des modèles personnalisés sont voulus
 **Réponse utilisateur** : _en attente_
+
+### H-287 · P15-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-26 09:41
+**Question** : Faut-il une table PV dédiée et un export HTML/PDF du PV ?
+**Hypothèse retenue par défaut** : Le PV est une vue de qualite.campagne_test (reserves, valide_par_id, valide_le, statut VALIDEE) ; commentaire de validation stocké dans reserves ; livré en JSON seulement ; couverture non figée dans le PV
+**Impact si l'hypothèse est fausse** : Plusieurs signataires, versions du PV, export imprimable ou couverture figée demanderaient migration et export
+**Réponse utilisateur** : _en attente_
+
+### H-288 · P15-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-26 09:41
+**Question** : Qui peut valider un PV de recette ?
+**Hypothèse retenue par défaut** : Chef de projet actif, ou chef de l'entité détentrice / délégataire du droit Affecter, avec l'écriture sur le projet ; membre simple et observateur : 403
+**Impact si l'hypothèse est fausse** : Règle de validation métier à ajuster
+**Réponse utilisateur** : _en attente_

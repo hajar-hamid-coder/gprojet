@@ -1116,3 +1116,11 @@
 - **2026-11-26 09:29** — Hypothèse H-285 créée pour P15-T05 (bloquante : non).
 - **2026-11-26 09:29** — Hypothèse H-286 créée pour P15-T05 (bloquante : non).
 - **2026-11-26 09:34** — NOTE P15-T05 — vérificateur OK (essai 1) : 84/84, 19/19, Dogfooding 4/4, build 0 avert.
+- **2026-11-26 09:34** — NOTE P15-T05 — commit 3f99e50
+- **2026-11-26 09:34** — P15-T05 EN_COURS → A_VALIDER — preuve : dotnet test filtre Securite|ChecklistSecurite|ValidationPhase|Planification|Architecture → 84/84 ; SchemaSql|Parametre|Reference → 19/19 ; Dogfooding → 4/4 ; vérificateur OK ; commit 3f99e50
+- **2026-11-26 09:34** — P15-T06 NON_FAIT → EN_COURS
+- **2026-11-26 09:34** — NOTE P15-T06 — délégué à sonnet (essai 1)
+- **2026-11-26 09:41** — NOTE P15-T06 — exécuteur OK (essai 1) : Recette|Qualite|Architecture 32/32, Dogfooding 4/4 ; API seulement, JSON
+- **2026-11-26 09:41** — Hypothèse H-287 créée pour P15-T06 (bloquante : non).
+- **2026-11-26 09:41** — Hypothèse H-288 créée pour P15-T06 (bloquante : non).
+- **2026-11-26 09:44** — NOTE P15-T06 — vérificateur OK (essai 1) : 32/32, Dogfooding 4/4

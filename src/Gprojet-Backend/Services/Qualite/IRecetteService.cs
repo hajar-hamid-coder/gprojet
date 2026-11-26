@@ -51,5 +51,14 @@ public interface IRecetteService
     /// </summary>
     Task<(int Importes, IReadOnlyList<string> NonRapproches)> ImporterJunitAsync(Projet projet, CampagneTest campagne, string rapport, string? pipelineId, Guid acteurId, DateOnly jour, DateTimeOffset maintenant, CancellationToken ct = default);
 
+    /// <summary>Remplace les réserves du PV (campagne validée : 409).</summary>
+    Task ModifierReservesAsync(Projet projet, CampagneTest campagne, string? reserves, Guid acteurId, DateOnly jour, CancellationToken ct = default);
+
+    /// <summary>
+    /// Validation métier (signature) du PV : par le chef de projet ou un chef habilité à affecter dans l'entité détentrice (403 sinon) ; campagne non terminée ou déjà
+    /// validée : 409. Enregistre validateur, date et réserves éventuelles ; le changement est tracé par l'historique d'audit. Le PV validé est immuable.
+    /// </summary>
+    Task ValiderPvAsync(Projet projet, CampagneTest campagne, string? reserves, Guid acteurId, DateOnly jour, DateTimeOffset maintenant, CancellationToken ct = default);
+
     Task<ResultatCouverture> CalculerCouvertureAsync(Guid projetId, CancellationToken ct = default);
 }

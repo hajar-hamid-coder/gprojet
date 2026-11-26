@@ -105,6 +105,21 @@ public sealed class RecetteController(RecetteOrchestrator orchestrateur) : Contr
     public async Task<ActionResult<ResultatImportJunitDto>> ImporterJunit(Guid projetId, Guid campagneId, ImporterRapportJunitDto dto, CancellationToken ct) =>
         Ok(await orchestrateur.ImporterJunitAsync(projetId, campagneId, dto, ct));
 
+    /// <summary>PV de recette (VABF / VSR) généré depuis la campagne : cas passés, échoués, non exécutés, réserves, couverture ; brouillon ou validé.</summary>
+    [HttpGet("campagnes/{campagneId:guid}/pv")]
+    public async Task<ActionResult<PvRecetteDto>> ObtenirPv(Guid projetId, Guid campagneId, CancellationToken ct) =>
+        Ok(await orchestrateur.ObtenirPvAsync(projetId, campagneId, ct));
+
+    /// <summary>Remplace les réserves du PV ; PV validé : 409.</summary>
+    [HttpPut("campagnes/{campagneId:guid}/pv/reserves")]
+    public async Task<ActionResult<PvRecetteDto>> ModifierReservesPv(Guid projetId, Guid campagneId, ReservesPvDto dto, CancellationToken ct) =>
+        Ok(await orchestrateur.ModifierReservesPvAsync(projetId, campagneId, dto, ct));
+
+    /// <summary>Validation métier du PV (chef de projet ou chef habilité : 403 sinon) ; campagne non terminée ou PV déjà validé : 409. Tracée dans l'historique.</summary>
+    [HttpPost("campagnes/{campagneId:guid}/pv/valider")]
+    public async Task<ActionResult<PvRecetteDto>> ValiderPv(Guid projetId, Guid campagneId, ReservesPvDto dto, CancellationToken ct) =>
+        Ok(await orchestrateur.ValiderPvAsync(projetId, campagneId, dto, ct));
+
     /// <summary>Dette, couverture et problèmes SonarQube (optionnel, H-012) ; non configuré : <c>disponible</c> faux, indicateurs absents.</summary>
     [HttpGet("qualite-code")]
     public async Task<ActionResult<QualiteCodeDto>> QualiteCode(Guid projetId, [FromQuery] string? cle, CancellationToken ct) =>

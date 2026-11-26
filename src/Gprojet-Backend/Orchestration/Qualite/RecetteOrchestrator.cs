@@ -30,6 +30,7 @@ public sealed class RecetteOrchestrator(
     IValidator<ExecuterTestDto> validateurExecution,
     IValidator<CreerAnomalieDto> validateurAnomalie,
     IValidator<ImporterRapportJunitDto> validateurJunit,
+    IValidator<ReservesPvDto> validateurReserves,
     IClientSonarQube sonar,
     IProjetRepository projets,
     IPerimetreCourant perimetre)
@@ -243,6 +244,50 @@ public sealed class RecetteOrchestrator(
     {
         await acces.LireAsync(projetId, ct);
         return RecetteMapper.VersDto(await service.CalculerCouvertureAsync(projetId, ct));
+    }
+
+    /// <summary>PV généré à la demande depuis la campagne : dernier résultat de chaque cas (une fois validé, il ne change plus : la campagne est close).</summary>
+    public async Task<PvRecetteDto> ObtenirPvAsync(Guid projetId, Guid campagneId, CancellationToken ct = default)
+    {
+        var projet = await projets.ObtenirAsync(projetId, await perimetre.ObtenirAsync(ct), ct) ?? throw new IntrouvableException("Projet introuvable.");
+        var campagne = await recette.ObtenirCampagneAsync(projetId, campagneId, ct) ?? throw CampagneIntrouvable();
+        var plan = await recette.ObtenirPlanAsync(projetId, campagne.PlanTestId, ct) ?? throw PlanIntrouvable();
+        var cas = (await recette.ListerCasAsync(projetId, campagne.PlanTestId, ct)).ToDictionary(c => c.Id);
+        var lignes = CalculPv.DernieresExecutions(await recette.ListerExecutionsAsync(campagneId, ct))
+            .Where(e => cas.ContainsKey(e.CasTestId))
+            .OrderBy(e => cas[e.CasTestId].Numero)
+            .Select(e => new LignePvDto(e.CasTestId, $"CT-{cas[e.CasTestId].Numero:D3}", cas[e.CasTestId].Titre, RecetteMapper.VersDto(e).Statut, e.ExecuteLe, e.EtapeEnEchec, e.Commentaire, e.TicketId))
+            .ToList();
+        List<LignePvDto> De(params StatutDExecutionTest[] statuts) => [.. lignes.Where(l => statuts.Contains(l.Resultat))];
+        return new PvRecetteDto(
+            campagne.Id, $"CAM-{campagne.Numero:D3}", campagne.Titre, RecetteMapper.VersDto(campagne).TypeCampagne, campagne.Version,
+            projet.Id, projet.Code, projet.Intitule, $"PT-{plan.Numero:D3}", plan.Titre, campagne.Environnement?.Nom,
+            campagne.DebutLe, campagne.FinLe, horloge.Maintenant,
+            campagne.Statut == StatutCampagne.Validee ? StatutDePv.Valide : StatutDePv.Brouillon, campagne.ValideParId, campagne.ValideLe, campagne.Reserves,
+            De(StatutDExecutionTest.Passe), De(StatutDExecutionTest.Echec, StatutDExecutionTest.Bloque), De(StatutDExecutionTest.NonExecute), De(StatutDExecutionTest.NonApplicable),
+            RecetteMapper.VersDto(await service.CalculerCouvertureAsync(projetId, ct)));
+    }
+
+    public async Task<PvRecetteDto> ModifierReservesPvAsync(Guid projetId, Guid campagneId, ReservesPvDto dto, CancellationToken ct = default)
+    {
+        await validateurReserves.ValidateAndThrowAsync(dto, ct);
+        await acces.EcrireAsync(projetId, async (projet, p, c) =>
+        {
+            var campagne = await recette.ObtenirCampagneAsync(projetId, campagneId, c) ?? throw CampagneIntrouvable();
+            await service.ModifierReservesAsync(projet, campagne, Nettoye(dto.Reserves), p.AgentId, horloge.Aujourdhui, c);
+        }, ct);
+        return await ObtenirPvAsync(projetId, campagneId, ct);
+    }
+
+    public async Task<PvRecetteDto> ValiderPvAsync(Guid projetId, Guid campagneId, ReservesPvDto dto, CancellationToken ct = default)
+    {
+        await validateurReserves.ValidateAndThrowAsync(dto, ct);
+        await acces.EcrireAsync(projetId, async (projet, p, c) =>
+        {
+            var campagne = await recette.ObtenirCampagneAsync(projetId, campagneId, c) ?? throw CampagneIntrouvable();
+            await service.ValiderPvAsync(projet, campagne, Nettoye(dto.Reserves), p.AgentId, horloge.Aujourdhui, horloge.Maintenant, c);
+        }, ct);
+        return await ObtenirPvAsync(projetId, campagneId, ct);
     }
 
     private async Task<CampagneTestDto> TransiterCampagneAsync(Guid projetId, Guid campagneId, Func<Entities.Projets.Projet, CampagneTest, Perimetre, CancellationToken, Task> operation, CancellationToken ct)

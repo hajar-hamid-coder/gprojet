@@ -6,6 +6,7 @@ using Gprojet.Backend.Entities.Qualite;
 using Gprojet.Backend.Repositories.Exigences;
 using Gprojet.Backend.Repositories.Planification;
 using Gprojet.Backend.Repositories.Qualite;
+using Gprojet.Backend.Services.Organisation;
 using Gprojet.Backend.Services.Planification;
 using Gprojet.Backend.Services.Projets;
 
@@ -17,7 +18,8 @@ public sealed class RecetteService(
     IUserStoryRepository stories,
     ITicketRepository tickets,
     ITicketService ticketService,
-    ISuiviProjetService suivi) : IRecetteService
+    ISuiviProjetService suivi,
+    IDroitsService droits) : IRecetteService
 {
     private const string CodeTypeAnomalie = "ANOMALIE_RECETTE";
     private const int TitreCasMax = 250;
@@ -338,6 +340,48 @@ public sealed class RecetteService(
         cas.NomAutomatise = saisie.NomAutomatise;
         cas.Statut = saisie.Statut;
         cas.ExigenceId = saisie.ExigenceId;
+    }
+
+    public async Task ModifierReservesAsync(Projet projet, CampagneTest campagne, string? reserves, Guid acteurId, DateOnly jour, CancellationToken ct = default)
+    {
+        await suivi.ExigerEcritureAsync(projet, acteurId, jour, ct);
+        ExigerPvNonValide(campagne);
+        campagne.Reserves = reserves;
+    }
+
+    public async Task ValiderPvAsync(Projet projet, CampagneTest campagne, string? reserves, Guid acteurId, DateOnly jour, DateTimeOffset maintenant, CancellationToken ct = default)
+    {
+        await suivi.ExigerEcritureAsync(projet, acteurId, jour, ct);
+        var detentrice = projet.EntitePorteuseId ?? projet.EntiteCreatriceId;
+        var habilite = projet.MembreProjets.Any(m => m.AgentId == acteurId && m.RoleProjet == RoleProjet.ChefProjet && m.EstActifLe(jour))
+                       || (await droits.EntitesAutoriseesAsync(acteurId, DroitDelegable.Affecter, jour, ct)).Any(e => e.Id == detentrice);
+        if (!habilite)
+        {
+            throw new AccesRefuseException("Seuls le chef de projet et le chef de l'entité détentrice (ou ses délégataires) valident un PV de recette.");
+        }
+
+        ExigerPvNonValide(campagne);
+        if (campagne.Statut != StatutCampagne.Terminee)
+        {
+            throw new ConflitException("Seule une campagne terminée peut être validée.");
+        }
+
+        if (reserves is not null)
+        {
+            campagne.Reserves = reserves;
+        }
+
+        campagne.Statut = StatutCampagne.Validee;
+        campagne.ValideParId = acteurId;
+        campagne.ValideLe = maintenant;
+    }
+
+    private static void ExigerPvNonValide(CampagneTest campagne)
+    {
+        if (campagne.Statut == StatutCampagne.Validee)
+        {
+            throw new ConflitException("Le PV de recette est validé : il est immuable.");
+        }
     }
 
     private static void Demarrer(CampagneTest campagne, DateTimeOffset maintenant)

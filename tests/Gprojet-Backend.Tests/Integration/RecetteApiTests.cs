@@ -257,4 +257,55 @@ public sealed class RecetteApiTests(PgTestFixture pg)
         (r.Disponible, r.CleProjet, r.DetteMinutes, r.Couverture).Should().Be((false, $"PR-{m.Sfx}", null, null));
         (await Client(f, "hors" + m.Sfx).GetAsync(Url(m.Projet, "qualite-code"))).StatusCode.Should().Be(HttpStatusCode.NotFound);
     }
+
+    [Fact]
+    public async Task Pv_liste_passes_echoues_reserves_et_la_validation_est_tracee_et_immuable()
+    {
+        var m = await SemerAsync();
+        await using var f = Fabrique();
+        var chef = Client(f, "dir" + m.Sfx);
+        var plan = await Lire<PlanTestDto>(await chef.PostAsJsonAsync(Url(m.Projet, "plans"), new SaisiePlanTestDto("Recette")), HttpStatusCode.Created);
+        await chef.PostAsync(Url(m.Projet, $"plans/{plan.Id}/generer"), null);
+        await chef.PostAsJsonAsync(Url(m.Projet, $"plans/{plan.Id}/cas"), new SaisieCasTestDto("Cas non exécuté", ExigenceId: m.Exg2));
+        var cas = await Lire<List<CasTestDto>>(await chef.GetAsync(Url(m.Projet, $"plans/{plan.Id}/cas")));
+        await chef.PutAsJsonAsync(Url(m.Projet, $"plans/{plan.Id}/statut"), new ChangerStatutPlanTestDto(StatutDePlanTest.Valide));
+        var campagne = await Lire<CampagneTestDto>(await chef.PostAsJsonAsync(Url(m.Projet, "campagnes"), new SaisieCampagneTestDto(plan.Id, "Recette VSR", "2.0.0", TypeDeCampagne.Vsr)), HttpStatusCode.Created);
+        var detail = await Lire<DetailCampagneTestDto>(await chef.GetAsync(Url(m.Projet, $"campagnes/{campagne.Id}")));
+        var exec = detail.Executions.ToDictionary(e => e.CasTestId);
+        string Exe(Guid id) => Url(m.Projet, $"campagnes/{campagne.Id}/executions/{exec[id].Id}");
+        await chef.PutAsJsonAsync(Exe(cas[0].Id), new ExecuterTestDto(StatutDExecutionTest.Passe));
+        await chef.PutAsJsonAsync(Exe(cas[1].Id), new ExecuterTestDto(StatutDExecutionTest.Echec, "boom"));
+
+        var pvUrl = Url(m.Projet, $"campagnes/{campagne.Id}/pv");
+        var brouillon = await Lire<PvRecetteDto>(await chef.GetAsync(pvUrl));
+        (brouillon.Type, brouillon.Statut, brouillon.CodeCampagne, brouillon.CodePlan, brouillon.Version).Should().Be((TypeDeCampagne.Vsr, StatutDePv.Brouillon, "CAM-001", "PT-001", "2.0.0"));
+        brouillon.Passes.Select(l => l.Code).Should().Equal("CT-001");
+        brouillon.Echoues.Select(l => (l.Code, l.Commentaire)).Should().Equal(("CT-002", "boom"));
+        brouillon.NonExecutes.Select(l => l.Code).Should().Equal("CT-003");
+        brouillon.Couverture.Total.Should().Be(3);
+
+        // Validation : campagne non terminée, observateur et hors périmètre refusés.
+        var valider = pvUrl + "/valider";
+        (await chef.PostAsJsonAsync(valider, new ReservesPvDto(null))).StatusCode.Should().Be(HttpStatusCode.Conflict);
+        (await Lire<PvRecetteDto>(await chef.PutAsJsonAsync(pvUrl + "/reserves", new ReservesPvDto("  Lenteur à corriger  ")))).Reserves.Should().Be("Lenteur à corriger");
+        await chef.PostAsync(Url(m.Projet, $"campagnes/{campagne.Id}/terminer"), null);
+        (await Client(f, "obs" + m.Sfx).PostAsJsonAsync(valider, new ReservesPvDto(null))).StatusCode.Should().Be(HttpStatusCode.Forbidden);
+        (await Client(f, "hors" + m.Sfx).PostAsJsonAsync(valider, new ReservesPvDto(null))).StatusCode.Should().Be(HttpStatusCode.NotFound);
+
+        var signe = await Lire<PvRecetteDto>(await chef.PostAsJsonAsync(valider, new ReservesPvDto("Validé avec réserve : lenteur")));
+        (signe.Statut, signe.ValideParId is not null, signe.ValideLe is not null, signe.Reserves).Should().Be((StatutDePv.Valide, true, true, "Validé avec réserve : lenteur"));
+
+        // Historique d'audit : statut, validateur, date et réserves tracés.
+        foreach (var champ in new[] { "statut", "valide_par_id", "valide_le", "reserves" })
+        {
+            (await Scalaire<long>($"SELECT count(*) FROM commun.historique WHERE type_cible = 'campagne_test' AND cible_id = '{campagne.Id}' AND champ = '{champ}'")).Should().BeGreaterThan(0, champ);
+        }
+        (await Scalaire<string>($"SELECT nouvelle_valeur FROM commun.historique WHERE type_cible = 'campagne_test' AND cible_id = '{campagne.Id}' AND champ = 'statut' ORDER BY id DESC LIMIT 1")).Should().Be("VALIDEE");
+
+        // PV signé immuable.
+        (await chef.PostAsJsonAsync(valider, new ReservesPvDto(null))).StatusCode.Should().Be(HttpStatusCode.Conflict);
+        (await chef.PutAsJsonAsync(pvUrl + "/reserves", new ReservesPvDto("autre"))).StatusCode.Should().Be(HttpStatusCode.Conflict);
+        (await chef.PostAsync(Exe(cas[0].Id) + "/retest", null)).StatusCode.Should().Be(HttpStatusCode.Conflict);
+        (await Lire<PvRecetteDto>(await chef.GetAsync(pvUrl))).Reserves.Should().Be("Validé avec réserve : lenteur");
+    }
 }
