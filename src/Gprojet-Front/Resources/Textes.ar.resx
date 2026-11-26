@@ -1729,4 +1729,54 @@
   <data name="TrcCouvertureCouverte" xml:space="preserve"><value>مغطى</value></data>
   <data name="TrcCouvertureIncomplete" xml:space="preserve"><value>غير مكتمل</value></data>
   <data name="TrcCouvertureNonConcernee" xml:space="preserve"><value>غير معني</value></data>
+  <data name="FpRecette" xml:space="preserve"><value>القبول</value></data>
+  <data name="RecTitrePage" xml:space="preserve"><value>دفتر اختبارات القبول</value></data>
+  <data name="RecErreur" xml:space="preserve"><value>تعذر تحميل دفتر اختبارات القبول</value></data>
+  <data name="RecCouverture" xml:space="preserve"><value>تغطية المتطلبات</value></data>
+  <data name="RecStatutPassee" xml:space="preserve"><value>متطلبات ناجحة</value></data>
+  <data name="RecStatutEnEchec" xml:space="preserve"><value>متطلبات فاشلة</value></data>
+  <data name="RecStatutNonCouverte" xml:space="preserve"><value>غير مغطاة</value></data>
+  <data name="RecStatutNonExecutee" xml:space="preserve"><value>غير منفذة</value></data>
+  <data name="RecPlans" xml:space="preserve"><value>خطط الاختبار</value></data>
+  <data name="RecPlanTitre" xml:space="preserve"><value>عنوان الخطة</value></data>
+  <data name="RecAjouterPlan" xml:space="preserve"><value>إضافة خطة</value></data>
+  <data name="RecAucunPlan" xml:space="preserve"><value>لا توجد خطة اختبار</value></data>
+  <data name="RecAucunPlanDesc" xml:space="preserve"><value>أنشئ خطة ثم ولّد حالاتها انطلاقا من معايير القبول.</value></data>
+  <data name="RecColCode" xml:space="preserve"><value>الرمز</value></data>
+  <data name="RecColTitre" xml:space="preserve"><value>العنوان</value></data>
+  <data name="RecColStatut" xml:space="preserve"><value>الحالة</value></data>
+  <data name="RecColCas" xml:space="preserve"><value>الحالات</value></data>
+  <data name="RecColActions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="RecColEtapes" xml:space="preserve"><value>الخطوات</value></data>
+  <data name="RecPlanBrouillon" xml:space="preserve"><value>مسودة</value></data>
+  <data name="RecPlanValide" xml:space="preserve"><value>مصادق عليها</value></data>
+  <data name="RecPlanArchive" xml:space="preserve"><value>مؤرشفة</value></data>
+  <data name="RecGenerer" xml:space="preserve"><value>توليد الحالات</value></data>
+  <data name="RecValider" xml:space="preserve"><value>مصادقة</value></data>
+  <data name="RecLancerCampagne" xml:space="preserve"><value>إطلاق حملة</value></data>
+  <data name="RecCampagnes" xml:space="preserve"><value>الحملات</value></data>
+  <data name="RecAucuneCampagne" xml:space="preserve"><value>لا توجد حملة اختبار.</value></data>
+  <data name="RecCampagnePlanifiee" xml:space="preserve"><value>مبرمجة</value></data>
+  <data name="RecCampagneEnCours" xml:space="preserve"><value>جارية</value></data>
+  <data name="RecCampagneTerminee" xml:space="preserve"><value>منتهية</value></data>
+  <data name="RecCampagneValidee" xml:space="preserve"><value>مصادق عليها</value></data>
+  <data name="RecExigences" xml:space="preserve"><value>المتطلبات والاختبارات</value></data>
+  <data name="RecPlanCree" xml:space="preserve"><value>تم إنشاء خطة الاختبار.</value></data>
+  <data name="RecCahierGenere" xml:space="preserve"><value>تم توليد الدفتر: {0} حالة منشأة، {1} معايير مغطاة سابقا.</value></data>
+  <data name="RecCampagneCreee" xml:space="preserve"><value>تم إنشاء الحملة {0}.</value></data>
+  <data name="RecExecTitrePage" xml:space="preserve"><value>تنفيذ الحملة</value></data>
+  <data name="RecRetour" xml:space="preserve"><value>العودة إلى دفتر اختبارات القبول</value></data>
+  <data name="RecTerminer" xml:space="preserve"><value>إنهاء الحملة</value></data>
+  <data name="RecTacheAnomalie" xml:space="preserve"><value>المهمة المستقبِلة للأعطال</value></data>
+  <data name="RecChoisirTache" xml:space="preserve"><value>اختر مهمة</value></data>
+  <data name="RecExecutions" xml:space="preserve"><value>التنفيذات</value></data>
+  <data name="RecExecNonExecute" xml:space="preserve"><value>غير منفذ</value></data>
+  <data name="RecExecPasse" xml:space="preserve"><value>ناجح</value></data>
+  <data name="RecExecEchec" xml:space="preserve"><value>فاشل</value></data>
+  <data name="RecExecBloque" xml:space="preserve"><value>محجوب</value></data>
+  <data name="RecExecNonApplicable" xml:space="preserve"><value>غير قابل للتطبيق</value></data>
+  <data name="RecRetest" xml:space="preserve"><value>إعادة الاختبار</value></data>
+  <data name="RecCreerAnomalie" xml:space="preserve"><value>إنشاء العطل</value></data>
+  <data name="RecAnomalieOuverte" xml:space="preserve"><value>عطل مفتوح</value></data>
+  <data name="RecAnomalieCreee" xml:space="preserve"><value>تم إنشاء العطل {0}.</value></data>
 </root>

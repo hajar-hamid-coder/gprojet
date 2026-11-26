@@ -1729,4 +1729,54 @@
   <data name="TrcCouvertureCouverte" xml:space="preserve"><value>Covered</value></data>
   <data name="TrcCouvertureIncomplete" xml:space="preserve"><value>Incomplete</value></data>
   <data name="TrcCouvertureNonConcernee" xml:space="preserve"><value>Not applicable</value></data>
+  <data name="FpRecette" xml:space="preserve"><value>Acceptance testing</value></data>
+  <data name="RecTitrePage" xml:space="preserve"><value>Acceptance test book</value></data>
+  <data name="RecErreur" xml:space="preserve"><value>Unable to load the acceptance test book</value></data>
+  <data name="RecCouverture" xml:space="preserve"><value>Requirements coverage</value></data>
+  <data name="RecStatutPassee" xml:space="preserve"><value>Passed requirements</value></data>
+  <data name="RecStatutEnEchec" xml:space="preserve"><value>Failing requirements</value></data>
+  <data name="RecStatutNonCouverte" xml:space="preserve"><value>Not covered</value></data>
+  <data name="RecStatutNonExecutee" xml:space="preserve"><value>Not run</value></data>
+  <data name="RecPlans" xml:space="preserve"><value>Test plans</value></data>
+  <data name="RecPlanTitre" xml:space="preserve"><value>Plan title</value></data>
+  <data name="RecAjouterPlan" xml:space="preserve"><value>Add a plan</value></data>
+  <data name="RecAucunPlan" xml:space="preserve"><value>No test plan</value></data>
+  <data name="RecAucunPlanDesc" xml:space="preserve"><value>Create a plan, then generate its cases from the acceptance criteria.</value></data>
+  <data name="RecColCode" xml:space="preserve"><value>Code</value></data>
+  <data name="RecColTitre" xml:space="preserve"><value>Title</value></data>
+  <data name="RecColStatut" xml:space="preserve"><value>Status</value></data>
+  <data name="RecColCas" xml:space="preserve"><value>Cases</value></data>
+  <data name="RecColActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="RecColEtapes" xml:space="preserve"><value>Steps</value></data>
+  <data name="RecPlanBrouillon" xml:space="preserve"><value>Draft</value></data>
+  <data name="RecPlanValide" xml:space="preserve"><value>Validated</value></data>
+  <data name="RecPlanArchive" xml:space="preserve"><value>Archived</value></data>
+  <data name="RecGenerer" xml:space="preserve"><value>Generate cases</value></data>
+  <data name="RecValider" xml:space="preserve"><value>Validate</value></data>
+  <data name="RecLancerCampagne" xml:space="preserve"><value>Start a campaign</value></data>
+  <data name="RecCampagnes" xml:space="preserve"><value>Campaigns</value></data>
+  <data name="RecAucuneCampagne" xml:space="preserve"><value>No test campaign.</value></data>
+  <data name="RecCampagnePlanifiee" xml:space="preserve"><value>Planned</value></data>
+  <data name="RecCampagneEnCours" xml:space="preserve"><value>In progress</value></data>
+  <data name="RecCampagneTerminee" xml:space="preserve"><value>Finished</value></data>
+  <data name="RecCampagneValidee" xml:space="preserve"><value>Validated</value></data>
+  <data name="RecExigences" xml:space="preserve"><value>Requirements and tests</value></data>
+  <data name="RecPlanCree" xml:space="preserve"><value>Test plan created.</value></data>
+  <data name="RecCahierGenere" xml:space="preserve"><value>Book generated: {0} cases created, {1} criteria already covered.</value></data>
+  <data name="RecCampagneCreee" xml:space="preserve"><value>Campaign {0} created.</value></data>
+  <data name="RecExecTitrePage" xml:space="preserve"><value>Campaign execution</value></data>
+  <data name="RecRetour" xml:space="preserve"><value>Back to the acceptance test book</value></data>
+  <data name="RecTerminer" xml:space="preserve"><value>Finish the campaign</value></data>
+  <data name="RecTacheAnomalie" xml:space="preserve"><value>Task that receives the defects</value></data>
+  <data name="RecChoisirTache" xml:space="preserve"><value>Choose a task</value></data>
+  <data name="RecExecutions" xml:space="preserve"><value>Executions</value></data>
+  <data name="RecExecNonExecute" xml:space="preserve"><value>Not run</value></data>
+  <data name="RecExecPasse" xml:space="preserve"><value>Passed</value></data>
+  <data name="RecExecEchec" xml:space="preserve"><value>Failed</value></data>
+  <data name="RecExecBloque" xml:space="preserve"><value>Blocked</value></data>
+  <data name="RecExecNonApplicable" xml:space="preserve"><value>Not applicable</value></data>
+  <data name="RecRetest" xml:space="preserve"><value>Re-test</value></data>
+  <data name="RecCreerAnomalie" xml:space="preserve"><value>Create the defect</value></data>
+  <data name="RecAnomalieOuverte" xml:space="preserve"><value>Defect opened</value></data>
+  <data name="RecAnomalieCreee" xml:space="preserve"><value>Defect {0} created.</value></data>
 </root>

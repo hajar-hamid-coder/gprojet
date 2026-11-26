@@ -60,6 +60,8 @@ internal sealed class ExigenceRepository(GpDbContext db) : RepositoryBase<Exigen
         }
     }
 
+    public void AjouterLien(LienTracabilite lien) => Db.Set<LienTracabilite>().Add(lien);
+
     public Task<bool> ExisteParPostItAsync(Guid postItId, CancellationToken ct = default) =>
         Db.Set<Exigence>().AnyAsync(e => e.PostItId == postItId, ct);
 

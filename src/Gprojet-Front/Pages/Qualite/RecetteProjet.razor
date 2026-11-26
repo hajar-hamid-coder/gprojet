@@ -1,0 +1,223 @@
+@page "/projets/{ProjetId:guid}/recette"
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Backend.Contracts.Qualite
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Qualite
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject RecetteService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["RecTitrePage"]</PageTitle>
+<p><a href="projets/@ProjetId"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["DepRetourProjet"]</a></p>
+
+@if (_etat == Etat.Chargement && _couverture is null)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _projet is null || _couverture is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["RecErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@T["RecTitrePage"]</h1>
+        <span class="subtitle">@_projet.Code @_projet.Intitule</span>
+    </div>
+
+    <section class="stats-grid reporting-stats animate-in" aria-label="@T["RecCouverture"]">
+        <div class="stat-card" id="rec-couverture">
+            <div class="stat-top"><span class="stat-label">@T["RecCouverture"]</span></div>
+            <div class="stat-value">@_couverture.Couvertes / @_couverture.Total (@_couverture.Pourcentage.ToString("0.#")%)</div>
+            <div class="stat-bar" role="img" aria-label="@T["RecCouverture"] @_couverture.Pourcentage.ToString("0.#")%">
+                <div class="stat-bar-fill @(_couverture.Couvertes == _couverture.Total ? "success" : "warning")" style="width: @(_couverture.Pourcentage.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))%"></div>
+            </div>
+        </div>
+        <div class="stat-card"><div class="stat-top"><span class="stat-label">@T["RecStatutPassee"]</span></div><div class="stat-value">@_couverture.Passees</div></div>
+        <div class="stat-card"><div class="stat-top"><span class="stat-label">@T["RecStatutEnEchec"]</span></div><div class="stat-value">@_couverture.EnEchec</div></div>
+    </section>
+
+    <section class="card-container animate-in exg-page" aria-labelledby="rec-plans-titre">
+        <div class="ecr-entete">
+            <h2 id="rec-plans-titre">@T["RecPlans"]</h2>
+        </div>
+        @if (_projet.PeutEcrireSuivi)
+        {
+            <form class="exg-filtre" @onsubmit="CreerPlanAsync" @onsubmit:preventDefault>
+                <label for="rec-plan-titre">@T["RecPlanTitre"]</label>
+                <input id="rec-plan-titre" class="form-input" maxlength="@LimitesQualite.PlanTitreMax" @bind="_titrePlan" />
+                <button type="submit" id="rec-plan-ajouter" class="toolbar-btn primary" disabled="@(string.IsNullOrWhiteSpace(_titrePlan))"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["RecAjouterPlan"]</button>
+            </form>
+        }
+        @if (_plans.Count == 0)
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-flask" aria-hidden="true"></i>
+                <p class="title">@T["RecAucunPlan"]</p>
+                <p class="desc">@T["RecAucunPlanDesc"]</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-wrapper">
+                <table class="data-table md-table" id="rec-plans">
+                    <caption>@T["RecPlans"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["RecColCode"]</th>
+                            <th scope="col">@T["RecColTitre"]</th>
+                            <th scope="col">@T["RecColStatut"]</th>
+                            <th scope="col">@T["RecColCas"]</th>
+                            <th scope="col">@T["RecColActions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in _plans)
+                        {
+                            <tr>
+                                <td>@p.Code</td>
+                                <td>@p.Titre</td>
+                                <td>@T["RecPlan" + p.Statut]</td>
+                                <td>@p.NombreCas</td>
+                                <td>
+                                    @if (_projet.PeutEcrireSuivi && p.Statut != StatutDePlanTest.Archive)
+                                    {
+                                        <button type="button" class="toolbar-btn" @onclick="() => GenererAsync(p)"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> @T["RecGenerer"]</button>
+                                        @if (p.Statut == StatutDePlanTest.Brouillon && p.NombreCas > 0)
+                                        {
+                                            <button type="button" class="toolbar-btn" @onclick="() => ChangerStatutAsync(p, StatutDePlanTest.Valide)">@T["RecValider"]</button>
+                                        }
+                                        <button type="button" class="toolbar-btn" @onclick="() => LancerCampagneAsync(p)"><i class="fa-solid fa-play" aria-hidden="true"></i> @T["RecLancerCampagne"]</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
+    <section class="card-container animate-in exg-page" aria-labelledby="rec-campagnes-titre">
+        <div class="ecr-entete"><h2 id="rec-campagnes-titre">@T["RecCampagnes"]</h2></div>
+        @if (_campagnes.Count == 0)
+        {
+            <p class="texte-secondaire" role="status">@T["RecAucuneCampagne"]</p>
+        }
+        else
+        {
+            <ul class="trc-trous" id="rec-campagnes">
+                @foreach (var c in _campagnes)
+                {
+                    <li>
+                        <a href="projets/@ProjetId/recette/campagnes/@c.Id">@c.Code</a>
+                        <span class="exg-texte">@c.Titre (@c.Version)</span>
+                        <span class="status-badge info">@T["RecCampagne" + c.Statut]</span>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="card-container animate-in exg-page" aria-labelledby="rec-exigences-titre">
+        <div class="ecr-entete"><h2 id="rec-exigences-titre">@T["RecExigences"]</h2></div>
+        <div class="table-wrapper">
+            <table class="data-table md-table" id="rec-exigences">
+                <caption>@T["RecExigences"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["RecColCode"]</th>
+                        <th scope="col">@T["RecColTitre"]</th>
+                        <th scope="col">@T["RecColCas"]</th>
+                        <th scope="col">@T["RecColStatut"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var l in _couverture.Lignes)
+                    {
+                        <tr>
+                            <td><a href="projets/@ProjetId/exigences/@l.ExigenceId">@l.Code</a></td>
+                            <td>@l.Titre</td>
+                            <td>@l.NombreCas</td>
+                            <td><span class="status-badge @ApparenceRecette.Classe(l.Statut)">@T["RecStatut" + l.Statut]</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private ProjetDto? _projet;
+    private IReadOnlyList<PlanTestDto> _plans = [];
+    private IReadOnlyList<CampagneTestDto> _campagnes = [];
+    private CouvertureExigencesDto? _couverture;
+    private string _titrePlan = string.Empty;
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            (_plans, _campagnes, _couverture) = await Service.ChargerAsync(ProjetId);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private Task CreerPlanAsync() => AgirAsync(async () =>
+    {
+        await Service.CreerPlanAsync(ProjetId, new SaisiePlanTestDto(_titrePlan.Trim()));
+        _titrePlan = string.Empty;
+        Notifications.Succes(T["RecPlanCree"].Value);
+    });
+
+    private Task GenererAsync(PlanTestDto plan) => AgirAsync(async () =>
+    {
+        var r = await Service.GenererCahierAsync(ProjetId, plan.Id);
+        Notifications.Succes(T["RecCahierGenere", r.Crees, r.DejaPresents].Value);
+    });
+
+    private Task ChangerStatutAsync(PlanTestDto plan, StatutDePlanTest statut) => AgirAsync(() => Service.ChangerStatutPlanAsync(ProjetId, plan.Id, statut));
+
+    private Task LancerCampagneAsync(PlanTestDto plan) => AgirAsync(async () =>
+    {
+        var c = await Service.CreerCampagneAsync(ProjetId, new SaisieCampagneTestDto(plan.Id, $"{plan.Titre}", plan.VersionCible ?? "1.0"));
+        Notifications.Succes(T["RecCampagneCreee", c.Code].Value);
+    });
+
+    private async Task AgirAsync(Func<Task> action)
+    {
+        try
+        {
+            await action();
+            await ChargerAsync();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+}

@@ -1,6 +1,8 @@
 using Gprojet.Backend.Contracts.Conception;
 using Gprojet.Backend.Orchestration.Conception;
 using Gprojet.Backend.Orchestration.Exigences;
+using Gprojet.Backend.Orchestration.Qualite;
+using Gprojet.Backend.Contracts.Qualite;
 using Gprojet.Backend.Orchestration.Cadrage;
 using Gprojet.Backend.Contracts.Exigences;
 using Gprojet.Backend.Contracts.Cadrage;
@@ -114,6 +116,13 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<EcranOrchestrator>();
         services.AddScoped<AccesProjet>();
         services.AddScoped<ExigenceOrchestrator>();
+        services.AddScoped<RecetteOrchestrator>();
+        services.AddSingleton<IValidator<SaisiePlanTestDto>, SaisiePlanTestDtoValidator>();
+        services.AddSingleton<IValidator<ChangerStatutPlanTestDto>, ChangerStatutPlanTestDtoValidator>();
+        services.AddSingleton<IValidator<SaisieCasTestDto>, SaisieCasTestDtoValidator>();
+        services.AddSingleton<IValidator<SaisieCampagneTestDto>, SaisieCampagneTestDtoValidator>();
+        services.AddSingleton<IValidator<ExecuterTestDto>, ExecuterTestDtoValidator>();
+        services.AddSingleton<IValidator<CreerAnomalieDto>, CreerAnomalieDtoValidator>();
         services.AddScoped<TracabiliteOrchestrator>();
         services.AddScoped<UserStoryOrchestrator>();
         services.AddScoped<ReferentielExigencesOrchestrator>();

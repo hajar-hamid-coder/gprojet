@@ -31,6 +31,9 @@ public interface ITicketRepository
 
     Task<TypeTicket?> ObtenirTypeAsync(Guid typeTicketId, CancellationToken ct = default);
 
+    /// <summary>Type de ticket actif de ce code (ANOMALIE_RECETTE…) ; null s'il est absent ou inactif.</summary>
+    Task<TypeTicket?> ObtenirTypeParCodeAsync(string code, CancellationToken ct = default);
+
     /// <summary>Statut initial du workflow, ou null s'il n'en a pas.</summary>
     Task<Guid?> StatutInitialIdAsync(Guid workflowId, CancellationToken ct = default);
 

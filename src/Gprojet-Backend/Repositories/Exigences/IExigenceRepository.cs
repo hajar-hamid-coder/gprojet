@@ -44,6 +44,9 @@ public interface IExigenceRepository
     /// <summary>Prochain numéro EXG du projet, sous verrou transactionnel (supprimées comprises).</summary>
     Task<int> ProchainNumeroAsync(Guid projetId, CancellationToken ct = default);
 
+    /// <summary>Lien de traçabilité exigence vers une cible (ici : un ticket d'anomalie de recette).</summary>
+    void AjouterLien(LienTracabilite lien);
+
     void Ajouter(Exigence exigence);
 
     void Supprimer(Exigence exigence);

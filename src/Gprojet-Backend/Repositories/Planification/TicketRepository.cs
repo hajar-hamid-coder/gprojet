@@ -45,6 +45,9 @@ internal sealed class TicketRepository(GpDbContext db) : RepositoryBase<Ticket>(
             .Where(s => s.Code == code && s.WorkflowId == Db.Set<StatutWorkflow>().Where(x => x.Id == statutId).Select(x => x.WorkflowId).FirstOrDefault())
             .Select(s => (Guid?)s.Id).FirstOrDefaultAsync(ct);
 
+    public Task<TypeTicket?> ObtenirTypeParCodeAsync(string code, CancellationToken ct = default) =>
+        Db.Set<TypeTicket>().AsNoTracking().FirstOrDefaultAsync(t => t.Code == code && t.Actif, ct);
+
     public Task<TypeTicket?> ObtenirTypeAsync(Guid typeTicketId, CancellationToken ct = default) =>
         Db.Set<TypeTicket>().AsNoTracking().FirstOrDefaultAsync(t => t.Id == typeTicketId, ct);
 

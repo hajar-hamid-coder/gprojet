@@ -1075,3 +1075,22 @@
 - **2026-11-12 08:38** — NOTE P15-T01 — délégué à executeur-opus (essai 1)
 - **2026-11-12 09:52** — NOTE P15-T01 — Reprise de session : exécuteur opus terminé sans rapport, 22 fichiers non commités cohérents (Qualite/Securite, migration, schéma) → verificateur sur l'état actuel
 - **2026-11-12 10:02** — NOTE P15-T01 — vérificateur OK (essai 1) : comparer-schema 0 écart, tester-schema 29/29, tests 325/325
+- **2026-11-12 10:02** — NOTE P15-T01 — commit 1363948
+- **2026-11-12 10:02** — P15-T01 EN_COURS → A_VALIDER — preuve : comparer-schema.py → 0 écart (13 schémas, 90 relations); tester-schema.py → 29/29; dotnet test filtré → 325/325; vérificateur OK; commit 1363948
+- **2026-11-12 10:02** — P15-T02 NON_FAIT → EN_COURS
+- **2026-11-12 10:02** — NOTE P15-T02 — délégué à executeur-sonnet (essai 1)
+- **2026-11-12 13:09** — NOTE P15-T02 — Reprise de session : executeur-sonnet toujours actif, 18 fichiers non commités cohérents (Contracts/Mapping/Orchestration/Repositories/Services/Controllers Qualite) → attente de son rapport avant verificateur
+- **2026-11-12 13:42** — Hypothèse H-277 créée pour P15-T02 (bloquante : non).
+- **2026-11-12 13:42** — Hypothèse H-278 créée pour P15-T02 (bloquante : non).
+- **2026-11-12 13:42** — Hypothèse H-279 créée pour P15-T02 (bloquante : non).
+- **2026-11-12 13:43** — Hypothèse H-280 créée pour P15-T02 (bloquante : non).
+- **2026-11-12 13:43** — Hypothèse H-281 créée pour P15-T02 (bloquante : non).
+- **2026-11-12 13:43** — NOTE P15-T02 — exécuteur sonnet OK (essai 1) : RecetteApiTests 2/2, filtre Architecture+Recette+Tracabilite+Exigence+Tickets 43/43, front 341/341, build 0 avert. ; suite backend complète non rejouée ; testhost pid 27304 résiduel verrouille la DLL Debug
+- **2026-11-12 14:09** — NOTE P15-T02 — Reprise de session : 29 fichiers non commités cohérents, verificateur (a5dbbbb) sans rapport final, .pgtest conservé (suite en cours) → relance du verdict via SendMessage
+- **2026-11-12 14:20** — NOTE P15-T02 — Limite d'usage atteinte : code non commité (29 fichiers), verificateur a5dbbbb sans verdict final (suite backend complète en cours), .pgtest conservé → /reprendre à la prochaine session
+- **2026-11-13 08:46** — NOTE P15-T02 — Reprise de session : 29 fichiers non commités cohérents, verificateur sans verdict → nouveau verificateur sur l'état actuel
+- **2026-11-13 11:47** — NOTE P15-T02 — Suite backend complète interrompue à la demande de l'utilisateur (app de démo et tests arrêtés, .pgtest supprimé) ; verdict vérificateur partiel : 0 échec fonctionnel, RecetteApiTests 2/2, front 341/341, archi OK ; code non commité (29 fichiers) → relancer la suite complète puis commit
+- **2026-11-13 12:14** — NOTE P15-T02 — Reprise de session : 29 fichiers non commités cohérents, suite backend complète à rejouer → relance directe (une seule suite)
+- **2026-11-13 15:09** — NOTE P15-T02 — Reprise de session : verificateur ae59979 interrompu par limite d'usage (reset 13h40), 29 fichiers non commités cohérents, .pgtest arrêté → nouveau verificateur (suite complète, premier plan)
+- **2026-11-25 13:00** — NOTE P15-T02 — Reprise de session : verificateur ae59979 coupé à nouveau par limite d'usage (aucun verdict), 29 fichiers non commités cohérents → relance verificateur, suite complète au premier plan
+- **2026-11-25 16:25** — NOTE P15-T02 — verificateur KO (1/1069) : docs/modules/generation.ecarts.txt à régénérer (GP_REGENERER_DOGFOODING=1) ; reste OK : 1065 backend, 341 front

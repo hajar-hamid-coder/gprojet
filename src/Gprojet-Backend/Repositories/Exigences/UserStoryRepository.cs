@@ -14,6 +14,10 @@ internal sealed class UserStoryRepository(GpDbContext db) : RepositoryBase<UserS
     public async Task<IReadOnlyList<CritereAcceptation>> ListerCriteresAsync(IReadOnlyCollection<Guid> storyIds, CancellationToken ct = default) =>
         await Db.Set<CritereAcceptation>().AsNoTracking().Where(c => storyIds.Contains(c.UserStoryId)).OrderBy(c => c.Ordre).ThenBy(c => c.Id).ToListAsync(ct);
 
+    public async Task<IReadOnlyList<CritereAcceptation>> ListerCriteresDuProjetAsync(Guid projetId, CancellationToken ct = default) =>
+        await Db.Set<CritereAcceptation>().AsNoTracking().Include(c => c.UserStory).Where(c => c.UserStory.ProjetId == projetId)
+            .OrderBy(c => c.UserStory.Numero).ThenBy(c => c.Ordre).ThenBy(c => c.Id).ToListAsync(ct);
+
     public Task<CritereAcceptation?> ObtenirCritereAsync(Guid storyId, Guid critereId, CancellationToken ct = default) =>
         Db.Set<CritereAcceptation>().FirstOrDefaultAsync(c => c.Id == critereId && c.UserStoryId == storyId, ct);
 

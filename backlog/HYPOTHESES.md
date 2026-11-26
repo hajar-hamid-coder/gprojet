@@ -1936,3 +1936,38 @@
 **Hypothèse retenue par défaut** : Au-delà de 5000 exigences ou écrans : 400 plutôt qu'une troncature ; export CSV seul, séparateur point-virgule, UTF-8 avec BOM, libellés en français côté serveur ; formules neutralisées
 **Impact si l'hypothèse est fausse** : Pagination et traduction de l'export à ajouter si besoin
 **Réponse utilisateur** : _en attente_
+
+### H-277 · P15-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-12 13:42
+**Question** : Dans quelle tâche créer le ticket d'anomalie (ticket.tache_id obligatoire) ?
+**Hypothèse retenue par défaut** : TacheId obligatoire dans CreerAnomalieDto ; la page propose un sélecteur de tâches du projet
+**Impact si l'hypothèse est fausse** : Si fausse : résolution automatique d'une tâche Recette, sans changement de schéma
+**Réponse utilisateur** : _en attente_
+
+### H-278 · P15-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-12 13:42
+**Question** : Quel plan permet de lancer une campagne ?
+**Hypothèse retenue par défaut** : Plan non archivé avec au moins un cas actif (pas nécessairement Valide), sinon 409
+**Impact si l'hypothèse est fausse** : À durcir si la recette exige un plan validé
+**Réponse utilisateur** : _en attente_
+
+### H-279 · P15-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-12 13:42
+**Question** : Comment calculer la couverture des exigences ?
+**Hypothèse retenue par défaut** : Exigences courantes hors Rejetee/Obsolete ; un cas actif d'un plan non archivé couvre l'exigence de même numéro ; EnEchec si dernier résultat Echec/Bloque, Passee si tous Passe/NonApplicable, sinon NonExecutee ; pourcentage couvertes/total arrondi à 0,1
+**Impact si l'hypothèse est fausse** : Changer la règle modifie CalculCouverture uniquement
+**Réponse utilisateur** : _en attente_
+
+### H-280 · P15-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-12 13:42
+**Question** : Cycle de vie des exécutions et campagnes ?
+**Hypothèse retenue par défaut** : Exécution exécutée non modifiable (409), re-test pour recommencer ; campagne démarrée à la première exécution, fermée par Terminer ; validation du PV hors périmètre (P15-T06)
+**Impact si l'hypothèse est fausse** : Faible
+**Réponse utilisateur** : _en attente_
+
+### H-281 · P15-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-12 13:43
+**Question** : Qui peut écrire dans la recette ?
+**Hypothèse retenue par défaut** : ExigerEcritureAsync comme le module exigences (observateur : 403), sans restriction aux chefs
+**Impact si l'hypothèse est fausse** : Ajouter une restriction de rôle si nécessaire
+**Réponse utilisateur** : _en attente_

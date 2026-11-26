@@ -9,9 +9,7 @@
 [DTO-ABSENT] AssociationListeDto : absent du réel
 [DTO-ABSENT] AttributListeDto : absent du réel
 [DTO-ABSENT] BaselineListeDto : absent du réel
-[DTO-ABSENT] CampagneTestDto : absent du réel
 [DTO-ABSENT] CampagneTestListeDto : absent du réel
-[DTO-ABSENT] CasTestDto : absent du réel
 [DTO-ABSENT] CasTestListeDto : absent du réel
 [DTO-ABSENT] CategorieActiviteListeDto : absent du réel
 [DTO-ABSENT] ChampEcranListeDto : absent du réel
@@ -120,7 +118,6 @@
 [DTO-ABSENT] ExecutionDeploiementDto : absent du réel
 [DTO-ABSENT] ExecutionDeploiementListeDto : absent du réel
 [DTO-ABSENT] ExecutionGenerationListeDto : absent du réel
-[DTO-ABSENT] ExecutionTestDto : absent du réel
 [DTO-ABSENT] ExecutionTestListeDto : absent du réel
 [DTO-ABSENT] ExigenceListeDto : absent du réel
 [DTO-ABSENT] FeuilleTempsListeDto : absent du réel
@@ -228,7 +225,6 @@
 [DTO-ABSENT] PatteListeDto : absent du réel
 [DTO-ABSENT] PhaseListeDto : absent du réel
 [DTO-ABSENT] PieceJointeListeDto : absent du réel
-[DTO-ABSENT] PlanTestDto : absent du réel
 [DTO-ABSENT] PlanTestListeDto : absent du réel
 [DTO-ABSENT] PointControleDto : absent du réel
 [DTO-ABSENT] PointControleListeDto : absent du réel
@@ -300,6 +296,29 @@
 [DTO-PROPRIETE] BaselineDto : CreePar:Guid? absent du généré
 [DTO-PROPRIETE] BaselineDto : ProjetLibelle:String absent du réel
 [DTO-PROPRIETE] BaselineDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] CampagneTestDto : Code:String absent du généré
+[DTO-PROPRIETE] CampagneTestDto : EnvironnementLibelle:String absent du réel
+[DTO-PROPRIETE] CampagneTestDto : PlanTestLibelle:String absent du réel
+[DTO-PROPRIETE] CampagneTestDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] CampagneTestDto : Statut:CampagneTestStatut absent du réel
+[DTO-PROPRIETE] CampagneTestDto : Statut:StatutDeCampagne absent du généré
+[DTO-PROPRIETE] CampagneTestDto : TypeCampagne:CampagneTestTypeCampagne absent du réel
+[DTO-PROPRIETE] CampagneTestDto : TypeCampagne:TypeDeCampagne absent du généré
+[DTO-PROPRIETE] CampagneTestDto : ValideLe:DateTimeOffset? absent du réel
+[DTO-PROPRIETE] CampagneTestDto : ValideParId:Guid? absent du réel
+[DTO-PROPRIETE] CampagneTestDto : ValideParLibelle:String absent du réel
+[DTO-PROPRIETE] CampagneTestDto : VersionLigne:UInt32 absent du réel
+[DTO-PROPRIETE] CasTestDto : Code:String absent du généré
+[DTO-PROPRIETE] CasTestDto : ExigenceLibelle:String absent du réel
+[DTO-PROPRIETE] CasTestDto : PlanTestLibelle:String absent du réel
+[DTO-PROPRIETE] CasTestDto : Priorite:CasTestPriorite absent du réel
+[DTO-PROPRIETE] CasTestDto : Priorite:PrioriteProjet absent du généré
+[DTO-PROPRIETE] CasTestDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] CasTestDto : Statut:CasTestStatut absent du réel
+[DTO-PROPRIETE] CasTestDto : Statut:StatutDeCasTest absent du généré
+[DTO-PROPRIETE] CasTestDto : TypeCas:CasTestTypeCas absent du réel
+[DTO-PROPRIETE] CasTestDto : TypeCas:TypeDeCasTest absent du généré
+[DTO-PROPRIETE] CasTestDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] ChampEcranDto : AttributLibelle:String absent du réel
 [DTO-PROPRIETE] ChampEcranDto : Contraintes:ContraintesChampDto absent du généré
 [DTO-PROPRIETE] ChampEcranDto : EcranLibelle:String absent du réel
@@ -487,6 +506,18 @@
 [DTO-PROPRIETE] ExecutionGenerationDto : Statut:ExecutionGenerationStatut absent du réel
 [DTO-PROPRIETE] ExecutionGenerationDto : Statut:StatutExecutionDto absent du généré
 [DTO-PROPRIETE] ExecutionGenerationDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] ExecutionTestDto : CampagneLibelle:String absent du réel
+[DTO-PROPRIETE] ExecutionTestDto : CasTestLibelle:String absent du réel
+[DTO-PROPRIETE] ExecutionTestDto : EtapeEnEchec:Int16? absent du généré
+[DTO-PROPRIETE] ExecutionTestDto : EtapeEnEchec:Int32? absent du réel
+[DTO-PROPRIETE] ExecutionTestDto : ExecuteurLibelle:String absent du réel
+[DTO-PROPRIETE] ExecutionTestDto : PipelineId:String absent du réel
+[DTO-PROPRIETE] ExecutionTestDto : Source:ExecutionTestSource absent du réel
+[DTO-PROPRIETE] ExecutionTestDto : Source:SourceDExecutionTest absent du généré
+[DTO-PROPRIETE] ExecutionTestDto : Statut:ExecutionTestStatut absent du réel
+[DTO-PROPRIETE] ExecutionTestDto : Statut:StatutDExecutionTest absent du généré
+[DTO-PROPRIETE] ExecutionTestDto : TicketLibelle:String absent du réel
+[DTO-PROPRIETE] ExecutionTestDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] ExigenceDto : Code:String absent du généré
 [DTO-PROPRIETE] ExigenceDto : IdeeLibelle:String absent du réel
 [DTO-PROPRIETE] ExigenceDto : PostItLibelle:String absent du réel
@@ -643,6 +674,12 @@
 [DTO-PROPRIETE] PieceJointeDto : TailleOctets:Int32 absent du réel
 [DTO-PROPRIETE] PieceJointeDto : TailleOctets:Int64 absent du généré
 [DTO-PROPRIETE] PieceJointeDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] PlanTestDto : Code:String absent du généré
+[DTO-PROPRIETE] PlanTestDto : NombreCas:Int32 absent du généré
+[DTO-PROPRIETE] PlanTestDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] PlanTestDto : Statut:PlanTestStatut absent du réel
+[DTO-PROPRIETE] PlanTestDto : Statut:StatutDePlanTest absent du généré
+[DTO-PROPRIETE] PlanTestDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] PostItDto : AVote:Boolean absent du généré
 [DTO-PROPRIETE] PostItDto : Auteur:String absent du généré
 [DTO-PROPRIETE] PostItDto : AuteurId:Guid? absent du réel
@@ -1705,7 +1742,6 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Gitlab absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Contracts : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Authentification absent du généré
@@ -1719,23 +1755,19 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Stockage absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Gitlab absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Mapping : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Gitlab absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Audit absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Migrations absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Repositories : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Gitlab absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Services : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Web : Hubs absent du généré
@@ -1755,12 +1787,10 @@
 [STRUCT-MODULE] src/Gprojet-Front/Models : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Gitlab absent du généré
-[STRUCT-MODULE] src/Gprojet-Front/Models : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Generation absent du généré
-[STRUCT-MODULE] src/Gprojet-Front/Pages : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Cadrage absent du réel

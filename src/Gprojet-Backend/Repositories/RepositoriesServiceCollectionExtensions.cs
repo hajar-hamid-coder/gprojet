@@ -1,5 +1,6 @@
 using Gprojet.Backend.Repositories.Conception;
 using Gprojet.Backend.Repositories.Exigences;
+using Gprojet.Backend.Repositories.Qualite;
 using Gprojet.Backend.Repositories.Cadrage;
 using Gprojet.Backend.Repositories.Deploiement;
 using Gprojet.Backend.Repositories.Generation;
@@ -55,6 +56,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IAtelierRepository, AtelierRepository>();
         services.AddScoped<IIdeeRepository, IdeeRepository>();
         services.AddScoped<IExigenceRepository, ExigenceRepository>();
+        services.AddScoped<IRecetteRepository, RecetteRepository>();
         services.AddScoped<ITracabiliteRepository, TracabiliteRepository>();
         services.AddScoped<IEcranRepository, EcranRepository>();
         services.AddScoped<IUserStoryRepository, UserStoryRepository>();

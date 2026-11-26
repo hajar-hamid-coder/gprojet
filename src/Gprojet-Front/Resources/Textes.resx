@@ -1729,4 +1729,54 @@
   <data name="TrcCouvertureCouverte" xml:space="preserve"><value>Couverte</value></data>
   <data name="TrcCouvertureIncomplete" xml:space="preserve"><value>Incomplète</value></data>
   <data name="TrcCouvertureNonConcernee" xml:space="preserve"><value>Non concernée</value></data>
+  <data name="FpRecette" xml:space="preserve"><value>Recette</value></data>
+  <data name="RecTitrePage" xml:space="preserve"><value>Cahier de recette</value></data>
+  <data name="RecErreur" xml:space="preserve"><value>Impossible de charger le cahier de recette</value></data>
+  <data name="RecCouverture" xml:space="preserve"><value>Couverture des exigences</value></data>
+  <data name="RecStatutPassee" xml:space="preserve"><value>Exigences passées</value></data>
+  <data name="RecStatutEnEchec" xml:space="preserve"><value>Exigences en échec</value></data>
+  <data name="RecStatutNonCouverte" xml:space="preserve"><value>Non couverte</value></data>
+  <data name="RecStatutNonExecutee" xml:space="preserve"><value>Non exécutée</value></data>
+  <data name="RecPlans" xml:space="preserve"><value>Plans de test</value></data>
+  <data name="RecPlanTitre" xml:space="preserve"><value>Titre du plan</value></data>
+  <data name="RecAjouterPlan" xml:space="preserve"><value>Ajouter un plan</value></data>
+  <data name="RecAucunPlan" xml:space="preserve"><value>Aucun plan de test</value></data>
+  <data name="RecAucunPlanDesc" xml:space="preserve"><value>Créez un plan puis générez ses cas depuis les critères d'acceptation.</value></data>
+  <data name="RecColCode" xml:space="preserve"><value>Code</value></data>
+  <data name="RecColTitre" xml:space="preserve"><value>Titre</value></data>
+  <data name="RecColStatut" xml:space="preserve"><value>Statut</value></data>
+  <data name="RecColCas" xml:space="preserve"><value>Cas</value></data>
+  <data name="RecColActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="RecColEtapes" xml:space="preserve"><value>Étapes</value></data>
+  <data name="RecPlanBrouillon" xml:space="preserve"><value>Brouillon</value></data>
+  <data name="RecPlanValide" xml:space="preserve"><value>Validé</value></data>
+  <data name="RecPlanArchive" xml:space="preserve"><value>Archivé</value></data>
+  <data name="RecGenerer" xml:space="preserve"><value>Générer les cas</value></data>
+  <data name="RecValider" xml:space="preserve"><value>Valider</value></data>
+  <data name="RecLancerCampagne" xml:space="preserve"><value>Lancer une campagne</value></data>
+  <data name="RecCampagnes" xml:space="preserve"><value>Campagnes</value></data>
+  <data name="RecAucuneCampagne" xml:space="preserve"><value>Aucune campagne de recette.</value></data>
+  <data name="RecCampagnePlanifiee" xml:space="preserve"><value>Planifiée</value></data>
+  <data name="RecCampagneEnCours" xml:space="preserve"><value>En cours</value></data>
+  <data name="RecCampagneTerminee" xml:space="preserve"><value>Terminée</value></data>
+  <data name="RecCampagneValidee" xml:space="preserve"><value>Validée</value></data>
+  <data name="RecExigences" xml:space="preserve"><value>Exigences et tests</value></data>
+  <data name="RecPlanCree" xml:space="preserve"><value>Plan de test créé.</value></data>
+  <data name="RecCahierGenere" xml:space="preserve"><value>Cahier généré : {0} cas créés, {1} critères déjà couverts.</value></data>
+  <data name="RecCampagneCreee" xml:space="preserve"><value>Campagne {0} créée.</value></data>
+  <data name="RecExecTitrePage" xml:space="preserve"><value>Exécution de la campagne</value></data>
+  <data name="RecRetour" xml:space="preserve"><value>Retour au cahier de recette</value></data>
+  <data name="RecTerminer" xml:space="preserve"><value>Terminer la campagne</value></data>
+  <data name="RecTacheAnomalie" xml:space="preserve"><value>Tâche d'accueil des anomalies</value></data>
+  <data name="RecChoisirTache" xml:space="preserve"><value>Choisir une tâche</value></data>
+  <data name="RecExecutions" xml:space="preserve"><value>Exécutions</value></data>
+  <data name="RecExecNonExecute" xml:space="preserve"><value>Non exécuté</value></data>
+  <data name="RecExecPasse" xml:space="preserve"><value>Passé</value></data>
+  <data name="RecExecEchec" xml:space="preserve"><value>Échec</value></data>
+  <data name="RecExecBloque" xml:space="preserve"><value>Bloqué</value></data>
+  <data name="RecExecNonApplicable" xml:space="preserve"><value>Non applicable</value></data>
+  <data name="RecRetest" xml:space="preserve"><value>Re-tester</value></data>
+  <data name="RecCreerAnomalie" xml:space="preserve"><value>Créer l'anomalie</value></data>
+  <data name="RecAnomalieOuverte" xml:space="preserve"><value>Anomalie ouverte</value></data>
+  <data name="RecAnomalieCreee" xml:space="preserve"><value>Anomalie {0} créée.</value></data>
 </root>

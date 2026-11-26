@@ -1,0 +1,173 @@
+@page "/projets/{ProjetId:guid}/recette/campagnes/{CampagneId:guid}"
+@using Gprojet.Backend.Contracts.Planification
+@using Gprojet.Backend.Contracts.Projets
+@using Gprojet.Backend.Contracts.Qualite
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Qualite
+@using Gprojet.Front.Services
+@inject ProjetsService Projets
+@inject RecetteService Service
+@inject GestionnaireErreursUi Erreurs
+@inject NotificationUiService Notifications
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["RecExecTitrePage"]</PageTitle>
+<p><a href="projets/@ProjetId/recette"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> @T["RecRetour"]</a></p>
+
+@if (_etat == Etat.Chargement && _detail is null)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _projet is null || _detail is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["RecErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <div class="page-header">
+        <h1>@_detail.Campagne.Code @_detail.Campagne.Titre</h1>
+        <span class="subtitle">@_detail.Campagne.Version</span>
+        <span class="status-badge info">@T["RecCampagne" + _detail.Campagne.Statut]</span>
+        @if (_ecriture && _detail.Campagne.Statut == StatutDeCampagne.EnCours)
+        {
+            <button type="button" id="rec-terminer" class="toolbar-btn" @onclick="TerminerAsync"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> @T["RecTerminer"]</button>
+        }
+    </div>
+
+    @if (_ecriture && _ouverte)
+    {
+        <p>
+            <label for="rec-tache">@T["RecTacheAnomalie"]</label>
+            <select id="rec-tache" class="form-input" @onchange="e => _tacheId = Guid.TryParse(e.Value?.ToString(), out var g) ? g : null">
+                <option value="">@T["RecChoisirTache"]</option>
+                @foreach (var t in _taches)
+                {
+                    <option value="@t.Id" selected="@(t.Id == _tacheId)">@t.CodeWbs @t.Titre</option>
+                }
+            </select>
+        </p>
+    }
+
+    <section class="card-container animate-in exg-page">
+        <div class="table-wrapper">
+            <table class="data-table md-table" id="rec-executions">
+                <caption>@T["RecExecutions"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["RecColCode"]</th>
+                        <th scope="col">@T["RecColTitre"]</th>
+                        <th scope="col">@T["RecColEtapes"]</th>
+                        <th scope="col">@T["RecColStatut"]</th>
+                        <th scope="col">@T["RecColActions"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var e in _detail.Executions)
+                    {
+                        <tr>
+                            <td>@Cas(e)?.Code</td>
+                            <td>@Cas(e)?.Titre</td>
+                            <td>@if (Cas(e)?.Etapes is { } etapes) { <ol class="rec-etapes">@foreach (var l in Lignes(etapes)) { <li>@l</li> }</ol> }</td>
+                            <td>
+                                <span class="status-badge @ApparenceRecette.Classe(e.Statut)">@T["RecExec" + e.Statut]</span>
+                                @if (e.TicketId is not null) { <span class="status-badge info"><i class="fa-solid fa-bug" aria-hidden="true"></i> @T["RecAnomalieOuverte"]</span> }
+                            </td>
+                            <td>
+                                @if (_ecriture && _ouverte)
+                                {
+                                    @if (e.Statut == StatutDExecutionTest.NonExecute)
+                                    {
+                                        <button type="button" class="toolbar-btn" @onclick="() => ExecuterAsync(e, StatutDExecutionTest.Passe)">@T["RecExecPasse"]</button>
+                                        <button type="button" class="toolbar-btn" @onclick="() => ExecuterAsync(e, StatutDExecutionTest.Echec)">@T["RecExecEchec"]</button>
+                                        <button type="button" class="toolbar-btn" @onclick="() => ExecuterAsync(e, StatutDExecutionTest.Bloque)">@T["RecExecBloque"]</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" class="toolbar-btn" @onclick="() => RetesterAsync(e)">@T["RecRetest"]</button>
+                                    }
+                                }
+                                @if (_ecriture && e.Statut == StatutDExecutionTest.Echec && e.TicketId is null)
+                                {
+                                    <button type="button" class="toolbar-btn primary" disabled="@(_tacheId is null)" @onclick="() => AnomalieAsync(e)"><i class="fa-solid fa-bug" aria-hidden="true"></i> @T["RecCreerAnomalie"]</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private ProjetDto? _projet;
+    private DetailCampagneTestDto? _detail;
+    private IReadOnlyList<TacheDto> _taches = [];
+    private Dictionary<Guid, CasTestDto> _cas = [];
+    private Guid? _tacheId;
+
+    [Parameter] public Guid ProjetId { get; set; }
+
+    [Parameter] public Guid CampagneId { get; set; }
+
+    private bool _ecriture => _projet?.PeutEcrireSuivi == true;
+
+    private bool _ouverte => _detail?.Campagne.Statut is StatutDeCampagne.Planifiee or StatutDeCampagne.EnCours;
+
+    protected override Task OnParametersSetAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _projet = await Projets.ObtenirAsync(ProjetId);
+            (_detail, _taches) = await Service.ChargerCampagneAsync(ProjetId, CampagneId);
+            _cas = _detail.Cas.ToDictionary(c => c.Id);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private CasTestDto? Cas(ExecutionTestDto e) => _cas.GetValueOrDefault(e.CasTestId);
+
+    private static string[] Lignes(string texte) => texte.Split((char)10, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+    private Task ExecuterAsync(ExecutionTestDto e, StatutDExecutionTest statut) => AgirAsync(() => Service.ExecuterAsync(ProjetId, CampagneId, e.Id, new ExecuterTestDto(statut)));
+
+    private Task RetesterAsync(ExecutionTestDto e) => AgirAsync(() => Service.RetesterAsync(ProjetId, CampagneId, e.Id));
+
+    private Task TerminerAsync() => AgirAsync(() => Service.TerminerCampagneAsync(ProjetId, CampagneId));
+
+    private Task AnomalieAsync(ExecutionTestDto e) => AgirAsync(async () =>
+    {
+        var a = await Service.CreerAnomalieAsync(ProjetId, CampagneId, e.Id, _tacheId!.Value);
+        Notifications.Succes(T["RecAnomalieCreee", a.NumeroTicket].Value);
+    });
+
+    private async Task AgirAsync(Func<Task> action)
+    {
+        try
+        {
+            await action();
+            await ChargerAsync();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+}
