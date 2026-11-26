@@ -250,7 +250,6 @@
 [DTO-ABSENT] ValidationPhaseListeDto : absent du réel
 [DTO-ABSENT] VoteDto : absent du réel
 [DTO-ABSENT] VoteListeDto : absent du réel
-[DTO-ABSENT] VulnerabiliteDto : absent du réel
 [DTO-ABSENT] VulnerabiliteListeDto : absent du réel
 [DTO-ABSENT] WorkflowListeDto : absent du réel
 [DTO-PROPRIETE] AbonnementDto : AgentId:Guid absent du réel
@@ -826,6 +825,15 @@
 [DTO-PROPRIETE] ValidationPhaseDto : Tour:Int32 absent du réel
 [DTO-PROPRIETE] ValidationPhaseDto : ValideurLibelle:String absent du réel
 [DTO-PROPRIETE] ValidationPhaseDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] VulnerabiliteDto : Criticite:CriticiteDeVulnerabilite absent du généré
+[DTO-PROPRIETE] VulnerabiliteDto : Criticite:VulnerabiliteCriticite absent du réel
+[DTO-PROPRIETE] VulnerabiliteDto : Empreinte:String absent du réel
+[DTO-PROPRIETE] VulnerabiliteDto : Id:Guid absent du réel
+[DTO-PROPRIETE] VulnerabiliteDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] VulnerabiliteDto : Source:SourceDeVulnerabilite absent du généré
+[DTO-PROPRIETE] VulnerabiliteDto : Source:VulnerabiliteSource absent du réel
+[DTO-PROPRIETE] VulnerabiliteDto : TicketLibelle:String absent du réel
+[DTO-PROPRIETE] VulnerabiliteDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] WorkflowDto : Anomalies:IReadOnlyList<String> absent du généré
 [DTO-PROPRIETE] WorkflowDto : Statuts:IReadOnlyList<StatutWorkflowDto> absent du généré
 [DTO-PROPRIETE] WorkflowDto : Transitions:IReadOnlyList<TransitionDto> absent du généré
@@ -1744,7 +1752,6 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Reporting absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Contracts : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Authentification absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Courriel absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Deploiement absent du généré
@@ -1758,20 +1765,16 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Reporting absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Mapping : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Reporting absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Orchestration : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Audit absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Migrations absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Repositories : Reporting absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Repositories : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Services : Reporting absent du généré
-[STRUCT-MODULE] src/Gprojet-Backend/Services : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Backend/Web : Hubs absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Web : Jobs absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Api : Cadrage absent du réel

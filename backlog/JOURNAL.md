@@ -1099,3 +1099,12 @@
 - **2026-11-26 08:47** — NOTE P15-T03 — délégué à executeur-sonnet (essai 1)
 - **2026-11-26 08:56** — NOTE P15-T03 — exécuteur OK (essai 1) : filtre Recette+Qualite+Architecture 31/31, Dogfooding 4/4 après régénération ; API seulement (import JUnit + Sonar optionnel) ; hypothèse : clé Sonar = code projet, surchargeable
 - **2026-11-26 08:59** — NOTE P15-T03 — vérificateur OK (essai 1) : filtre 31/31, Dogfooding 4/4, XXE/secrets/périmètre contrôlés
+- **2026-11-26 08:59** — NOTE P15-T03 — commit 8254b2f
+- **2026-11-26 09:00** — P15-T03 EN_COURS → A_VALIDER — preuve : dotnet test filtre Recette|Qualite|Architecture → 31/31 ; Dogfooding → 4/4 ; vérificateur OK ; commit 8254b2f
+- **2026-11-26 09:00** — P15-T04 NON_FAIT → EN_COURS
+- **2026-11-26 09:00** — NOTE P15-T04 — délégué à sonnet (essai 1)
+- **2026-11-26 09:09** — NOTE P15-T04 — exécuteur OK (essai 1) : filtre Securite|Vulnerabilite|Architecture 48/48, Dogfooding 4/4 ; API seulement
+- **2026-11-26 09:09** — Hypothèse H-282 créée pour P15-T04 (bloquante : non).
+- **2026-11-26 09:09** — Hypothèse H-283 créée pour P15-T04 (bloquante : non).
+- **2026-11-26 09:09** — Hypothèse H-284 créée pour P15-T04 (bloquante : non).
+- **2026-11-26 09:11** — NOTE P15-T04 — vérificateur OK (essai 1) : 48/48, Dogfooding 4/4, build 0 avert.

@@ -1971,3 +1971,24 @@
 **Hypothèse retenue par défaut** : ExigerEcritureAsync comme le module exigences (observateur : 403), sans restriction aux chefs
 **Impact si l'hypothèse est fausse** : Ajouter une restriction de rôle si nécessaire
 **Réponse utilisateur** : _en attente_
+
+### H-282 · P15-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-26 09:09
+**Question** : SLA de correction des vulnérabilités par criticité ?
+**Hypothèse retenue par défaut** : Critique 7 j, élevée 30 j, moyenne 90 j, faible 180 j (constantes dans DelaiCorrection.cs)
+**Impact si l'hypothèse est fausse** : Changer 4 constantes ou passer en référentiel
+**Réponse utilisateur** : _en attente_
+
+### H-283 · P15-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-26 09:09
+**Question** : Comment dériver criticité et sévérité de ticket d'un constat GitLab ?
+**Hypothèse retenue par défaut** : Criticité = sévérité GitLab (Info/Unknown = aucune, absente = moyenne) ; CVSS 3.1 base seulement, score issu de cvss_vectors si présent ; ticket Critique→Critique, Élevée→Majeure, autres→Mineure
+**Impact si l'hypothèse est fausse** : Score souvent nul si GitLab ne fournit pas le vecteur ; mapping à ajuster
+**Réponse utilisateur** : _en attente_
+
+### H-284 · P15-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-26 09:09
+**Question** : Cible et dédoublonnage de l'import de rapport ?
+**Hypothèse retenue par défaut** : TacheId choisie par l'appelant (un ticket exige une tâche) ; empreinte SHA-256 source|CVE-ou-nom|emplacement ; constat corrigé puis réapparu non rouvert ; pas de calcul de dépassement de SLA
+**Impact si l'hypothèse est fausse** : Doublons possibles si la ligne SAST décale ; pas de réouverture automatique
+**Réponse utilisateur** : _en attente_

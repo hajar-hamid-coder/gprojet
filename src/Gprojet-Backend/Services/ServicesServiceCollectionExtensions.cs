@@ -1,6 +1,7 @@
 using Gprojet.Backend.Services.Conception;
 using Gprojet.Backend.Services.Exigences;
 using Gprojet.Backend.Services.Qualite;
+using Gprojet.Backend.Services.Securite;
 using Gprojet.Backend.Services.Cadrage;
 using Gprojet.Backend.Services.Deploiement;
 using Gprojet.Backend.Services.Generation;
@@ -60,6 +61,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IIdeeService, IdeeService>();
         services.AddScoped<IExigenceService, ExigenceService>();
         services.AddScoped<IRecetteService, RecetteService>();
+        services.AddScoped<IVulnerabiliteService, VulnerabiliteService>();
         services.AddScoped<IEcranService, EcranService>();
         services.AddScoped<IUserStoryService, UserStoryService>();
         services.AddScoped<IReferentielExigencesService, ReferentielExigencesService>();
