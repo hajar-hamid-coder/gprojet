@@ -194,4 +194,67 @@ public sealed class RecetteApiTests(PgTestFixture pg)
         (await chef.PutAsJsonAsync(Url(m.Projet, $"plans/{plan.Id}"), new SaisiePlanTestDto("Modif"))).StatusCode.Should().Be(HttpStatusCode.Conflict);
         (await chef.PostAsJsonAsync(Url(m.Projet, $"plans/{plan.Id}/generer"), new object())).StatusCode.Should().Be(HttpStatusCode.Conflict);
     }
+
+    private const string RapportExemple = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <testsuites>
+          <testsuite name="Suite" tests="4">
+            <testcase classname="App.Tests.Login" name="ok" time="0.250"/>
+            <testcase classname="App.Tests.Login" name="ko" time="1.5"><failure message="attendu 1, obtenu 2">trace</failure></testcase>
+            <testcase classname="App.Tests.Login" name="ignore"><skipped/></testcase>
+            <testcase classname="App.Tests.Inconnu" name="x" time="0.1"/>
+          </testsuite>
+        </testsuites>
+        """;
+
+    [Fact]
+    public async Task Import_junit_cree_les_executions_automatiques_avec_les_bons_statuts()
+    {
+        var m = await SemerAsync();
+        await using var f = Fabrique();
+        var chef = Client(f, "dir" + m.Sfx);
+        var plan = await Lire<PlanTestDto>(await chef.PostAsJsonAsync(Url(m.Projet, "plans"), new SaisiePlanTestDto("Auto")), HttpStatusCode.Created);
+        async Task<CasTestDto> Auto(string nom) => await Lire<CasTestDto>(await chef.PostAsJsonAsync(Url(m.Projet, $"plans/{plan.Id}/cas"),
+            new SaisieCasTestDto(nom, TypeCas: TypeDeCasTest.Automatise, NomAutomatise: $"App.Tests.Login.{nom}")), HttpStatusCode.Created);
+        var (ok, ko, ignore, absent) = (await Auto("ok"), await Auto("ko"), await Auto("ignore"), await Auto("absent"));
+        (await chef.PutAsJsonAsync(Url(m.Projet, $"plans/{plan.Id}/statut"), new ChangerStatutPlanTestDto(StatutDePlanTest.Valide))).StatusCode.Should().Be(HttpStatusCode.OK);
+        var campagne = await Lire<CampagneTestDto>(await chef.PostAsJsonAsync(Url(m.Projet, "campagnes"), new SaisieCampagneTestDto(plan.Id, "Pipeline", "1.0.0")), HttpStatusCode.Created);
+        var import = Url(m.Projet, $"campagnes/{campagne.Id}/import-junit");
+
+        (await chef.PostAsJsonAsync(import, new ImporterRapportJunitDto("pas du xml"))).StatusCode.Should().Be(HttpStatusCode.BadRequest);
+
+        var resultat = await Lire<ResultatImportJunitDto>(await chef.PostAsJsonAsync(import, new ImporterRapportJunitDto(RapportExemple, "4242")));
+        resultat.Importes.Should().Be(3);
+        resultat.NonRapproches.Should().Equal("App.Tests.Inconnu.x");
+
+        var detail = await Lire<DetailCampagneTestDto>(await chef.GetAsync(Url(m.Projet, $"campagnes/{campagne.Id}")));
+        detail.Campagne.Statut.Should().Be(StatutDeCampagne.EnCours);
+        detail.Executions.Should().HaveCount(4);
+        var parCas = detail.Executions.ToDictionary(e => e.CasTestId);
+        (parCas[ok.Id].Statut, parCas[ok.Id].DureeMs).Should().Be((StatutDExecutionTest.Passe, 250));
+        (parCas[ko.Id].Statut, parCas[ko.Id].Commentaire).Should().Be((StatutDExecutionTest.Echec, "attendu 1, obtenu 2"));
+        parCas[ignore.Id].Statut.Should().Be(StatutDExecutionTest.NonApplicable);
+        parCas[absent.Id].Statut.Should().Be(StatutDExecutionTest.NonExecute);
+        detail.Executions.Where(e => e.CasTestId != absent.Id).Should().OnlyContain(e => e.Source == SourceDExecutionTest.Automatique && e.ExecuteLe != null);
+        (await Scalaire<long>($"SELECT count(*) FROM qualite.execution_test WHERE campagne_id = '{campagne.Id}' AND pipeline_id = '4242'")).Should().Be(3);
+
+        // Second import : nouveaux passages (re-test) sans écraser l'historique.
+        (await Lire<ResultatImportJunitDto>(await chef.PostAsJsonAsync(import, new ImporterRapportJunitDto(RapportExemple)))).Importes.Should().Be(3);
+        (await Scalaire<long>($"SELECT count(*) FROM qualite.execution_test WHERE campagne_id = '{campagne.Id}'")).Should().Be(7);
+
+        (await chef.PostAsync(Url(m.Projet, $"campagnes/{campagne.Id}/terminer"), null)).StatusCode.Should().Be(HttpStatusCode.OK);
+        (await chef.PostAsJsonAsync(import, new ImporterRapportJunitDto(RapportExemple))).StatusCode.Should().Be(HttpStatusCode.Conflict);
+        (await Client(f, "obs" + m.Sfx).PostAsJsonAsync(import, new ImporterRapportJunitDto(RapportExemple))).StatusCode.Should().Be(HttpStatusCode.Forbidden);
+        (await Client(f, "hors" + m.Sfx).PostAsJsonAsync(import, new ImporterRapportJunitDto(RapportExemple))).StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    public async Task Qualite_code_sans_sonar_configure_renvoie_des_indicateurs_absents()
+    {
+        var m = await SemerAsync();
+        await using var f = Fabrique();
+        var r = await Lire<QualiteCodeDto>(await Client(f, "dir" + m.Sfx).GetAsync(Url(m.Projet, "qualite-code")));
+        (r.Disponible, r.CleProjet, r.DetteMinutes, r.Couverture).Should().Be((false, $"PR-{m.Sfx}", null, null));
+        (await Client(f, "hors" + m.Sfx).GetAsync(Url(m.Projet, "qualite-code"))).StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
 }

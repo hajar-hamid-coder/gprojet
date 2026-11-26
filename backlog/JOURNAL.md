@@ -1094,3 +1094,8 @@
 - **2026-11-13 15:09** — NOTE P15-T02 — Reprise de session : verificateur ae59979 interrompu par limite d'usage (reset 13h40), 29 fichiers non commités cohérents, .pgtest arrêté → nouveau verificateur (suite complète, premier plan)
 - **2026-11-25 13:00** — NOTE P15-T02 — Reprise de session : verificateur ae59979 coupé à nouveau par limite d'usage (aucun verdict), 29 fichiers non commités cohérents → relance verificateur, suite complète au premier plan
 - **2026-11-25 16:25** — NOTE P15-T02 — verificateur KO (1/1069) : docs/modules/generation.ecarts.txt à régénérer (GP_REGENERER_DOGFOODING=1) ; reste OK : 1065 backend, 341 front
+- **2026-11-26 08:47** — P15-T02 EN_COURS → A_VALIDER — preuve : vérificateur : backend 1065/1065 hors Dogfooding, front 341/341, build 0 avert. ; Dogfooding 4/4 après régénération de generation.ecarts.txt et mise à jour de generation.md ; filtre Recette+Architecture OK ; commit be23042
+- **2026-11-26 08:47** — P15-T03 NON_FAIT → EN_COURS
+- **2026-11-26 08:47** — NOTE P15-T03 — délégué à executeur-sonnet (essai 1)
+- **2026-11-26 08:56** — NOTE P15-T03 — exécuteur OK (essai 1) : filtre Recette+Qualite+Architecture 31/31, Dogfooding 4/4 après régénération ; API seulement (import JUnit + Sonar optionnel) ; hypothèse : clé Sonar = code projet, surchargeable
+- **2026-11-26 08:59** — NOTE P15-T03 — vérificateur OK (essai 1) : filtre 31/31, Dogfooding 4/4, XXE/secrets/périmètre contrôlés

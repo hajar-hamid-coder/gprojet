@@ -34,6 +34,9 @@ internal sealed class RecetteRepository(GpDbContext db) : IRecetteRepository
     public async Task<IReadOnlyList<ExecutionTest>> ListerExecutionsAsync(Guid campagneId, CancellationToken ct = default) =>
         await db.Set<ExecutionTest>().AsNoTracking().Where(e => e.CampagneId == campagneId).OrderBy(e => e.CasTest.Numero).ThenBy(e => e.Id).ToListAsync(ct);
 
+    public async Task<IReadOnlyList<ExecutionTest>> ListerExecutionsEnAttenteAsync(Guid campagneId, CancellationToken ct = default) =>
+        await db.Set<ExecutionTest>().Where(e => e.CampagneId == campagneId && e.Statut == StatutExecutionTest.NonExecute).ToListAsync(ct);
+
     public Task<ExecutionTest?> ObtenirExecutionAsync(Guid campagneId, Guid executionId, CancellationToken ct = default) =>
         db.Set<ExecutionTest>().Include(e => e.CasTest).FirstOrDefaultAsync(e => e.Id == executionId && e.CampagneId == campagneId, ct);
 

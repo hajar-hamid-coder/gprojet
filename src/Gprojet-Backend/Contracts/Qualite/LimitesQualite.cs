@@ -10,4 +10,6 @@ public static class LimitesQualite
     public const int NomAutomatiseMax = 300;
     public const int TexteMax = 4000;
     public const int TicketTitreMax = 200;
+    public const int RapportMax = 5_000_000;
+    public const int PipelineIdMax = 30;
 }

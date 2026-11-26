@@ -26,6 +26,9 @@ public interface IRecetteRepository
 
     Task<IReadOnlyList<ExecutionTest>> ListerExecutionsAsync(Guid campagneId, CancellationToken ct = default);
 
+    /// <summary>Exécutions « non exécutées » de la campagne, suivies par le contexte (modifiables).</summary>
+    Task<IReadOnlyList<ExecutionTest>> ListerExecutionsEnAttenteAsync(Guid campagneId, CancellationToken ct = default);
+
     /// <summary>Exécution de la campagne avec son cas.</summary>
     Task<ExecutionTest?> ObtenirExecutionAsync(Guid campagneId, Guid executionId, CancellationToken ct = default);
 

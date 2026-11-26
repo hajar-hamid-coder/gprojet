@@ -45,5 +45,11 @@ public interface IRecetteService
     /// </summary>
     Task<Ticket> CreerAnomalieAsync(Projet projet, CampagneTest campagne, ExecutionTest execution, Tache tache, string? titre, string? description, Guid acteurId, DateOnly jour, CancellationToken ct = default);
 
+    /// <summary>
+    /// Importe un rapport JUnit : chaque test rapproché (par <c>classname.name</c>) d'un cas automatisé actif du plan donne une exécution automatique (l'exécution en attente du cas,
+    /// sinon un re-test). Tests sans cas : renvoyés en second. XML invalide : 400 ; campagne terminée : 409 ; la campagne démarre seule si besoin.
+    /// </summary>
+    Task<(int Importes, IReadOnlyList<string> NonRapproches)> ImporterJunitAsync(Projet projet, CampagneTest campagne, string rapport, string? pipelineId, Guid acteurId, DateOnly jour, DateTimeOffset maintenant, CancellationToken ct = default);
+
     Task<ResultatCouverture> CalculerCouvertureAsync(Guid projetId, CancellationToken ct = default);
 }

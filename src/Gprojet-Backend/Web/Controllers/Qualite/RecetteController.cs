@@ -100,6 +100,16 @@ public sealed class RecetteController(RecetteOrchestrator orchestrateur) : Contr
         return Created($"/api/projets/{projetId}/tickets/{anomalie.TicketId}", anomalie);
     }
 
+    /// <summary>Import d'un rapport JUnit de pipeline GitLab : exécutions automatiques des cas automatisés (rapprochés par classname.name) ; XML invalide : 400 ; campagne terminée : 409.</summary>
+    [HttpPost("campagnes/{campagneId:guid}/import-junit")]
+    public async Task<ActionResult<ResultatImportJunitDto>> ImporterJunit(Guid projetId, Guid campagneId, ImporterRapportJunitDto dto, CancellationToken ct) =>
+        Ok(await orchestrateur.ImporterJunitAsync(projetId, campagneId, dto, ct));
+
+    /// <summary>Dette, couverture et problèmes SonarQube (optionnel, H-012) ; non configuré : <c>disponible</c> faux, indicateurs absents.</summary>
+    [HttpGet("qualite-code")]
+    public async Task<ActionResult<QualiteCodeDto>> QualiteCode(Guid projetId, [FromQuery] string? cle, CancellationToken ct) =>
+        Ok(await orchestrateur.QualiteCodeAsync(projetId, cle, ct));
+
     [HttpGet("couverture")]
     public async Task<ActionResult<CouvertureExigencesDto>> Couverture(Guid projetId, CancellationToken ct) =>
         Ok(await orchestrateur.CouvertureAsync(projetId, ct));

@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-12 10:02 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-26 08:47 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ _Mis à jour le 2026-11-12 10:02 par scripts/backlog.py — ne pas modifier à l
 | P12 | Intégration GitLab | ✅ VALIDEE | sonnet | 6/6 |
 | P13 | Déploiement Docker | ✅ VALIDEE | sonnet | 5/5 |
 | P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
-| P15 | Qualité, recette et DevSecOps | 🔄 EN_COURS | sonnet | 1/6 |
+| P15 | Qualité, recette et DevSecOps | 🔄 EN_COURS | sonnet | 2/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
@@ -857,13 +857,13 @@ _Mis à jour le 2026-11-12 10:02 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : `comparer-schema.py` à 0 écart ; contrôle de cohérence à 0 défaut.
 
 ### P15-T02 · Plans, cas, campagnes et exécutions
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P15-T01
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : P15-T01
 
 **Explication** : cahier de recette généré depuis les critères d'acceptation, campagnes par version et environnement, exécution pas à pas, création d'une anomalie depuis un test en échec (liée à l'exigence).
 **Test de validation** : tests : une exécution en échec crée un ticket ANOMALIE_RECETTE lié ; couverture des exigences calculée exacte.
 
 ### P15-T03 · Résultats automatisés et qualité de code
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P15-T02
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : P15-T02
 
 **Explication** : import des rapports JUnit des pipelines GitLab ; intégration SonarQube (si disponible, hypothèse) : dette, couverture, problèmes.
 **Test de validation** : test : un rapport JUnit d'exemple → exécutions créées avec les bons statuts.

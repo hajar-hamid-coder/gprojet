@@ -1,11 +1,13 @@
 using FluentValidation;
 using Gprojet.Backend.Common;
+using Gprojet.Backend.Common.Qualite;
 using Gprojet.Backend.Contracts.Qualite;
 using Gprojet.Backend.Entities.Qualite;
 using Gprojet.Backend.Mapping.Qualite;
 using Gprojet.Backend.Orchestration.Exigences;
 using Gprojet.Backend.Repositories;
 using Gprojet.Backend.Repositories.Planification;
+using Gprojet.Backend.Repositories.Projets;
 using Gprojet.Backend.Repositories.Qualite;
 using Gprojet.Backend.Services.Planification;
 using Gprojet.Backend.Services.Qualite;
@@ -26,7 +28,11 @@ public sealed class RecetteOrchestrator(
     IValidator<SaisieCasTestDto> validateurCas,
     IValidator<SaisieCampagneTestDto> validateurCampagne,
     IValidator<ExecuterTestDto> validateurExecution,
-    IValidator<CreerAnomalieDto> validateurAnomalie)
+    IValidator<CreerAnomalieDto> validateurAnomalie,
+    IValidator<ImporterRapportJunitDto> validateurJunit,
+    IClientSonarQube sonar,
+    IProjetRepository projets,
+    IPerimetreCourant perimetre)
 {
     public async Task<IReadOnlyList<PlanTestDto>> ListerPlansAsync(Guid projetId, CancellationToken ct = default)
     {
@@ -204,6 +210,33 @@ public sealed class RecetteOrchestrator(
             await avancement.RecalculerAsync(projet, c); // le nouveau ticket entre dans l'avancement de sa tâche
         }, ct, verrou: true);
         return new AnomalieRecetteDto(RecetteMapper.VersDto(execution!), ticket!.Id, ticket.Numero);
+    }
+
+    /// <summary>Import d'un rapport JUnit de pipeline dans la campagne : exécutions automatiques, tests sans cas automatisé listés à part.</summary>
+    public async Task<ResultatImportJunitDto> ImporterJunitAsync(Guid projetId, Guid campagneId, ImporterRapportJunitDto dto, CancellationToken ct = default)
+    {
+        await validateurJunit.ValidateAndThrowAsync(dto, ct);
+        (int Importes, IReadOnlyList<string> NonRapproches) resultat = (0, []);
+        await acces.EcrireAsync(projetId, async (projet, p, c) =>
+        {
+            var campagne = await recette.ObtenirCampagneAsync(projetId, campagneId, c) ?? throw CampagneIntrouvable();
+            resultat = await service.ImporterJunitAsync(projet, campagne, dto.Rapport, Nettoye(dto.PipelineId), p.AgentId, horloge.Aujourdhui, horloge.Maintenant, c);
+        }, ct, verrou: true);
+        return new ResultatImportJunitDto(resultat.Importes, resultat.NonRapproches);
+    }
+
+    /// <summary>
+    /// Dette, couverture et problèmes SonarQube (H-012). Clé Sonar = <paramref name="cle"/> ou, à défaut, le code du projet. Intégration non configurée ou composant
+    /// inconnu : indicateurs absents (<c>Disponible</c> faux), jamais une erreur.
+    /// </summary>
+    public async Task<QualiteCodeDto> QualiteCodeAsync(Guid projetId, string? cle, CancellationToken ct = default)
+    {
+        var projet = await projets.ObtenirAsync(projetId, await perimetre.ObtenirAsync(ct), ct) ?? throw new IntrouvableException("Projet introuvable.");
+        var cleSonar = Nettoye(cle) ?? projet.Code;
+        var mesures = sonar.EstConfigure ? await sonar.LireMesuresAsync(cleSonar, ct) : null;
+        return mesures is null
+            ? new QualiteCodeDto(false, cleSonar, null, null, null, null, null, null)
+            : new QualiteCodeDto(true, cleSonar, mesures.Couverture, mesures.DetteMinutes, mesures.Bugs, mesures.Vulnerabilites, mesures.CodeSmells, mesures.PorteQualite);
     }
 
     public async Task<CouvertureExigencesDto> CouvertureAsync(Guid projetId, CancellationToken ct = default)

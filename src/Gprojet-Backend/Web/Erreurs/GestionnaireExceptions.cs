@@ -1,6 +1,7 @@
 using FluentValidation;
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Common.Gitlab;
+using Gprojet.Backend.Common.Qualite;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -27,6 +28,7 @@ public sealed class GestionnaireExceptions(IProblemDetailsService problemes, IHo
             // Filet des index uniques (course entre deux requêtes) : le contrôle métier amont donne le message précis.
             DbUpdateException { InnerException: PostgresException { SqlState: PostgresErrorCodes.UniqueViolation } } => (409, "Conflit.", "Une valeur unique est déjà utilisée par un autre enregistrement."),
             GitlabException e => (502, "GitLab indisponible.", e.Message), // message sans jeton
+            SonarException e => (502, "SonarQube indisponible.", e.Message),
             RegleMetierException e => (422, "Règle métier non respectée.", e.Message),
             _ => (500, "Erreur interne.", env.IsDevelopment() ? exception.ToString() : null),
         };

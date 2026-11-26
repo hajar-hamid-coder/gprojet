@@ -122,6 +122,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisieCasTestDto>, SaisieCasTestDtoValidator>();
         services.AddSingleton<IValidator<SaisieCampagneTestDto>, SaisieCampagneTestDtoValidator>();
         services.AddSingleton<IValidator<ExecuterTestDto>, ExecuterTestDtoValidator>();
+        services.AddSingleton<IValidator<ImporterRapportJunitDto>, ImporterRapportJunitDtoValidator>();
         services.AddSingleton<IValidator<CreerAnomalieDto>, CreerAnomalieDtoValidator>();
         services.AddScoped<TracabiliteOrchestrator>();
         services.AddScoped<UserStoryOrchestrator>();

@@ -1739,6 +1739,7 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Evenements absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Modelisation absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Common : Qualite absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Gitlab absent du généré
@@ -1752,6 +1753,7 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Jobs absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Modelisation absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Qualite absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Stockage absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Gitlab absent du généré

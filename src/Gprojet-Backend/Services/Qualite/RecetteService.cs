@@ -22,6 +22,7 @@ public sealed class RecetteService(
     private const string CodeTypeAnomalie = "ANOMALIE_RECETTE";
     private const int TitreCasMax = 250;
     private const int TitreTicketMax = 200;
+    private const int TexteMax = 4000;
 
     public async Task<PlanTest> CreerPlanAsync(Projet projet, PlanTest saisie, Guid acteurId, DateOnly jour, CancellationToken ct = default)
     {
@@ -205,6 +206,49 @@ public sealed class RecetteService(
         execution.ExecuteurId = acteurId;
         execution.ExecuteLe = maintenant;
         execution.Source = SourceExecutionTest.Manuelle;
+    }
+
+    public async Task<(int Importes, IReadOnlyList<string> NonRapproches)> ImporterJunitAsync(Projet projet, CampagneTest campagne, string rapport, string? pipelineId, Guid acteurId, DateOnly jour, DateTimeOffset maintenant, CancellationToken ct = default)
+    {
+        await suivi.ExigerEcritureAsync(projet, acteurId, jour, ct);
+        ExigerOuverte(campagne);
+        var resultats = RapportJunit.Lire(rapport);
+        var cas = (await recette.ListerCasAsync(projet.Id, campagne.PlanTestId, ct))
+            .Where(c => c.TypeCas == TypeCasTest.Automatise && c.Statut == StatutCasTest.Actif && c.NomAutomatise is not null)
+            .ToDictionary(c => c.NomAutomatise!, c => c.Id);
+        var enAttente = (await recette.ListerExecutionsEnAttenteAsync(campagne.Id, ct)).ToDictionary(e => e.CasTestId, e => e);
+
+        var importes = 0;
+        var nonRapproches = new List<string>();
+        foreach (var r in resultats)
+        {
+            if (!cas.TryGetValue(r.Nom, out var casId))
+            {
+                nonRapproches.Add(r.Nom);
+                continue;
+            }
+
+            if (campagne.Statut == StatutCampagne.Planifiee)
+            {
+                Demarrer(campagne, maintenant);
+            }
+
+            if (!enAttente.Remove(casId, out var execution))
+            {
+                execution = new ExecutionTest { CampagneId = campagne.Id, CasTestId = casId };
+                recette.AjouterExecution(execution);
+            }
+
+            execution.Statut = r.Statut;
+            execution.Source = SourceExecutionTest.Automatique;
+            execution.ExecuteLe = maintenant;
+            execution.DureeMs = r.DureeMs;
+            execution.Commentaire = r.Message is { Length: > TexteMax } m ? m[..TexteMax] : r.Message;
+            execution.PipelineId = pipelineId;
+            importes++;
+        }
+
+        return (importes, nonRapproches);
     }
 
     public async Task<ExecutionTest> RetesterAsync(Projet projet, CampagneTest campagne, ExecutionTest execution, Guid acteurId, DateOnly jour, CancellationToken ct = default)
