@@ -15,7 +15,8 @@ INSERT INTO commun.parametre (cle, valeur, type_valeur, description) VALUES
  ('alerte.seuil_charge_consommee_pct',  '80',        'ENTIER',  'Alerte quand la charge consommée dépasse ce % de l''estimé'),
  ('alerte.delai_affectation_jours',     '5',         'ENTIER',  'Alerte si un projet reste non affecté au-delà de ce délai'),
  ('alerte.delai_ticket_bloque_jours',   '3',         'ENTIER',  'Escalade d''un ticket bloqué depuis ce nombre de jours'),
- ('projet.prefixe_code',                'PRJ',       'TEXTE',   'Préfixe des codes projet (PRJ-AAAA-NNNN)');
+ ('projet.prefixe_code',                'PRJ',       'TEXTE',   'Préfixe des codes projet (PRJ-AAAA-NNNN)'),
+ ('securite.checklist_obligatoire_phase', 'false',     'BOOLEEN', 'Une phase ne peut être soumise ni validée sans checklist de sécurité terminée');
 
 -- ----- Types de projet -----
 INSERT INTO projet.type_projet (code, libelle, description) VALUES

@@ -62,6 +62,8 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IExigenceService, ExigenceService>();
         services.AddScoped<IRecetteService, RecetteService>();
         services.AddScoped<IVulnerabiliteService, VulnerabiliteService>();
+        services.AddScoped<IChecklistSecuriteService, ChecklistSecuriteService>();
+        services.AddScoped<IMenaceService, MenaceService>();
         services.AddScoped<IEcranService, EcranService>();
         services.AddScoped<IUserStoryService, UserStoryService>();
         services.AddScoped<IReferentielExigencesService, ReferentielExigencesService>();

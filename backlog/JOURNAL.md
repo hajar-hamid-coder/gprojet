@@ -1108,3 +1108,11 @@
 - **2026-11-26 09:09** — Hypothèse H-283 créée pour P15-T04 (bloquante : non).
 - **2026-11-26 09:09** — Hypothèse H-284 créée pour P15-T04 (bloquante : non).
 - **2026-11-26 09:11** — NOTE P15-T04 — vérificateur OK (essai 1) : 48/48, Dogfooding 4/4, build 0 avert.
+- **2026-11-26 09:11** — NOTE P15-T04 — commit 0847ea1
+- **2026-11-26 09:11** — P15-T04 EN_COURS → A_VALIDER — preuve : dotnet test filtre Securite|Vulnerabilite|Architecture → 48/48 ; Dogfooding → 4/4 ; vérificateur OK ; commit 0847ea1
+- **2026-11-26 09:11** — P15-T05 NON_FAIT → EN_COURS
+- **2026-11-26 09:11** — NOTE P15-T05 — délégué à sonnet (essai 1)
+- **2026-11-26 09:29** — NOTE P15-T05 — exécuteur OK (essai 1) : Securite|ChecklistSecurite|ValidationPhase|Architecture 63/63, SchemaSql|Parametre|Reference 19/19, Dogfooding 4/4 ; API seulement
+- **2026-11-26 09:29** — Hypothèse H-285 créée pour P15-T05 (bloquante : non).
+- **2026-11-26 09:29** — Hypothèse H-286 créée pour P15-T05 (bloquante : non).
+- **2026-11-26 09:34** — NOTE P15-T05 — vérificateur OK (essai 1) : 84/84, 19/19, Dogfooding 4/4, build 0 avert.

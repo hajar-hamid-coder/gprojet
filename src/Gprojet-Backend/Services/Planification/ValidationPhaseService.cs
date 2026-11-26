@@ -6,6 +6,7 @@ using Gprojet.Backend.Repositories.Organisation;
 using Gprojet.Backend.Repositories.Planification;
 using Gprojet.Backend.Services.Organisation;
 using Gprojet.Backend.Services.Projets;
+using Gprojet.Backend.Services.Securite;
 
 namespace Gprojet.Backend.Services.Planification;
 
@@ -13,7 +14,8 @@ public sealed class ValidationPhaseService(
     IPhaseRepository phases,
     IEntiteOrganisationnelleRepository entites,
     ISuiviProjetService suivi,
-    IDroitsService droits) : IValidationPhaseService
+    IDroitsService droits,
+    IChecklistSecuriteService securite) : IValidationPhaseService
 {
     public async Task DemarrerAsync(Projet projet, Phase phase, Guid acteurId, DateOnly jour, CancellationToken ct = default)
     {
@@ -48,6 +50,7 @@ public sealed class ValidationPhaseService(
             throw new RegleMetierException("Seule une phase en cours peut être soumise à validation.");
         }
 
+        await securite.ExigerCompletesAsync(phase, ct);
         var historique = await phases.ListerValidationsAsync(phase.Id, ct);
         var tour = (short)(historique.Count == 0 ? 1 : historique.Max(v => v.Tour) + 1);
         var niveau = OuvrirNiveau(phase, tour, 1, await NiveauxAsync(projet, ct));
@@ -88,6 +91,11 @@ public sealed class ValidationPhaseService(
         if (!approuver && string.IsNullOrWhiteSpace(commentaire))
         {
             throw new RequeteInvalideException("Un rejet doit être motivé.");
+        }
+
+        if (approuver && enAttente.OrdreNiveau >= niveaux.Count)
+        {
+            await securite.ExigerCompletesAsync(phase, ct);
         }
 
         enAttente.Decision = approuver ? DecisionValidation.Approuvee : DecisionValidation.Rejetee;

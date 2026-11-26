@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-26 09:00 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-26 09:11 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ _Mis à jour le 2026-11-26 09:00 par scripts/backlog.py — ne pas modifier à l
 | P12 | Intégration GitLab | ✅ VALIDEE | sonnet | 6/6 |
 | P13 | Déploiement Docker | ✅ VALIDEE | sonnet | 5/5 |
 | P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
-| P15 | Qualité, recette et DevSecOps | 🔄 EN_COURS | sonnet | 3/6 |
+| P15 | Qualité, recette et DevSecOps | 🔄 EN_COURS | sonnet | 4/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ⬜ NON_DEMARREE | sonnet | 0/6 |
 | P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
@@ -869,13 +869,13 @@ _Mis à jour le 2026-11-26 09:00 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : test : un rapport JUnit d'exemple → exécutions créées avec les bons statuts.
 
 ### P15-T04 · Gestion des vulnérabilités
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P15-T01
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : P15-T01
 
 **Explication** : calcul CVSS 3.1, SLA de correction selon la criticité, import des rapports GitLab SAST / DAST / dépendances / conteneurs → tickets VULNERABILITE (dédoublonnés).
 **Test de validation** : tests : vecteur CVSS de référence → score exact ; import du même rapport deux fois → aucun doublon.
 
 ### P15-T05 · Checklists de sécurité et menaces
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P15-T01
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : P15-T01
 
 **Explication** : checklists OWASP Top 10 / ASVS par phase, modélisation STRIDE liée aux diagrammes d'architecture, analyse de risques simplifiée.
 **Test de validation** : tests : une checklist incomplète empêche la validation de la phase si le paramètre l'exige.

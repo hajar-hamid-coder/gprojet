@@ -1992,3 +1992,17 @@
 **Hypothèse retenue par défaut** : TacheId choisie par l'appelant (un ticket exige une tâche) ; empreinte SHA-256 source|CVE-ou-nom|emplacement ; constat corrigé puis réapparu non rouvert ; pas de calcul de dépassement de SLA
 **Impact si l'hypothèse est fausse** : Doublons possibles si la ligne SAST décale ; pas de réouverture automatique
 **Réponse utilisateur** : _en attente_
+
+### H-285 · P15-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-26 09:29
+**Question** : Quel paramètre impose la checklist de sécurité avant validation de phase ?
+**Hypothèse retenue par défaut** : securite.checklist_obligatoire_phase (BOOLEEN, défaut false) ; vrai : phase sans checklist ou incomplète refusée (409) ; tous les points doivent être jugés, pas forcément conformes
+**Impact si l'hypothèse est fausse** : Garde-fou inactif par défaut
+**Réponse utilisateur** : _en attente_
+
+### H-286 · P15-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-26 09:29
+**Question** : Où s'applique le garde-fou et quels modèles de checklist ?
+**Hypothèse retenue par défaut** : Soumission et approbation du dernier niveau de validation (pas au démarrage) ; modèles OWASP Top 10 2021 et ASVS 4.0 en catalogue statique, NATIONAL/AUTRE refusés ; seuils de risque Faible ≤4, Moyen ≤9, Élevé ≤16, Critique au-delà
+**Impact si l'hypothèse est fausse** : Catalogue à passer en base si des modèles personnalisés sont voulus
+**Réponse utilisateur** : _en attente_

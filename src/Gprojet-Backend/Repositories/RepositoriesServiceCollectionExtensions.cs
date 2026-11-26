@@ -59,6 +59,8 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IExigenceRepository, ExigenceRepository>();
         services.AddScoped<IRecetteRepository, RecetteRepository>();
         services.AddScoped<IVulnerabiliteRepository, VulnerabiliteRepository>();
+        services.AddScoped<IChecklistSecuriteRepository, ChecklistSecuriteRepository>();
+        services.AddScoped<IMenaceRepository, MenaceRepository>();
         services.AddScoped<ITracabiliteRepository, TracabiliteRepository>();
         services.AddScoped<IEcranRepository, EcranRepository>();
         services.AddScoped<IUserStoryRepository, UserStoryRepository>();

@@ -120,6 +120,8 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<ExigenceOrchestrator>();
         services.AddScoped<RecetteOrchestrator>();
         services.AddScoped<VulnerabiliteOrchestrator>();
+        services.AddScoped<ChecklistSecuriteOrchestrator>();
+        services.AddScoped<MenaceOrchestrator>();
         services.AddSingleton<IValidator<SaisiePlanTestDto>, SaisiePlanTestDtoValidator>();
         services.AddSingleton<IValidator<ChangerStatutPlanTestDto>, ChangerStatutPlanTestDtoValidator>();
         services.AddSingleton<IValidator<SaisieCasTestDto>, SaisieCasTestDtoValidator>();
@@ -127,6 +129,9 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<ExecuterTestDto>, ExecuterTestDtoValidator>();
         services.AddSingleton<IValidator<ImporterRapportJunitDto>, ImporterRapportJunitDtoValidator>();
         services.AddSingleton<IValidator<ImporterRapportSecuriteDto>, ImporterRapportSecuriteDtoValidator>();
+        services.AddSingleton<IValidator<SaisieChecklistSecuriteDto>, SaisieChecklistSecuriteDtoValidator>();
+        services.AddSingleton<IValidator<DeciderPointControleDto>, DeciderPointControleDtoValidator>();
+        services.AddSingleton<IValidator<SaisieMenaceDto>, SaisieMenaceDtoValidator>();
         services.AddSingleton<IValidator<CreerAnomalieDto>, CreerAnomalieDtoValidator>();
         services.AddScoped<TracabiliteOrchestrator>();
         services.AddScoped<UserStoryOrchestrator>();

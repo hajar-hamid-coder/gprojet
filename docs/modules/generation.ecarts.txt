@@ -13,7 +13,6 @@
 [DTO-ABSENT] CasTestListeDto : absent du réel
 [DTO-ABSENT] CategorieActiviteListeDto : absent du réel
 [DTO-ABSENT] ChampEcranListeDto : absent du réel
-[DTO-ABSENT] ChecklistSecuriteDto : absent du réel
 [DTO-ABSENT] ChecklistSecuriteListeDto : absent du réel
 [DTO-ABSENT] ChronometreListeDto : absent du réel
 [DTO-ABSENT] CleEtrangereListeDto : absent du réel
@@ -134,7 +133,6 @@
 [DTO-ABSENT] LienTracabiliteListeDto : absent du réel
 [DTO-ABSENT] LivrableListeDto : absent du réel
 [DTO-ABSENT] MembreProjetListeDto : absent du réel
-[DTO-ABSENT] MenaceDto : absent du réel
 [DTO-ABSENT] MenaceListeDto : absent du réel
 [DTO-ABSENT] MethodeListeDto : absent du réel
 [DTO-ABSENT] ModeleDomaineDto : absent du réel
@@ -226,7 +224,6 @@
 [DTO-ABSENT] PhaseListeDto : absent du réel
 [DTO-ABSENT] PieceJointeListeDto : absent du réel
 [DTO-ABSENT] PlanTestListeDto : absent du réel
-[DTO-ABSENT] PointControleDto : absent du réel
 [DTO-ABSENT] PointControleListeDto : absent du réel
 [DTO-ABSENT] PostItListeDto : absent du réel
 [DTO-ABSENT] PreferenceNotificationListeDto : absent du réel
@@ -324,6 +321,14 @@
 [DTO-PROPRIETE] ChampEcranDto : TypeChamp:ChampEcranTypeChamp absent du réel
 [DTO-PROPRIETE] ChampEcranDto : TypeChamp:TypeDeChamp absent du généré
 [DTO-PROPRIETE] ChampEcranDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] ChecklistSecuriteDto : PhaseLibelle:String absent du réel
+[DTO-PROPRIETE] ChecklistSecuriteDto : Points:IReadOnlyList<PointControleDto> absent du généré
+[DTO-PROPRIETE] ChecklistSecuriteDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] ChecklistSecuriteDto : Referentiel:ChecklistSecuriteReferentiel absent du réel
+[DTO-PROPRIETE] ChecklistSecuriteDto : Referentiel:ReferentielDeSecurite absent du généré
+[DTO-PROPRIETE] ChecklistSecuriteDto : Statut:ChecklistSecuriteStatut absent du réel
+[DTO-PROPRIETE] ChecklistSecuriteDto : Statut:StatutDeChecklistSecurite absent du généré
+[DTO-PROPRIETE] ChecklistSecuriteDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] ChronometreDto : AgentId:Guid absent du réel
 [DTO-PROPRIETE] ChronometreDto : AgentLibelle:String absent du réel
 [DTO-PROPRIETE] ChronometreDto : CategorieLibelle:String absent du réel
@@ -585,6 +590,21 @@
 [DTO-PROPRIETE] MembreProjetDto : ProjetLibelle:String absent du réel
 [DTO-PROPRIETE] MembreProjetDto : RoleProjet:MembreProjetRoleProjet absent du réel
 [DTO-PROPRIETE] MembreProjetDto : RoleProjet:RoleDeProjet absent du généré
+[DTO-PROPRIETE] MenaceDto : CategorieStride:CategorieDeStride absent du généré
+[DTO-PROPRIETE] MenaceDto : CategorieStride:MenaceCategorieStride absent du réel
+[DTO-PROPRIETE] MenaceDto : DiagrammeLibelle:String absent du réel
+[DTO-PROPRIETE] MenaceDto : Impact:Int16? absent du généré
+[DTO-PROPRIETE] MenaceDto : Impact:Int32? absent du réel
+[DTO-PROPRIETE] MenaceDto : Niveau:NiveauDeRisque? absent du généré
+[DTO-PROPRIETE] MenaceDto : Probabilite:Int16? absent du généré
+[DTO-PROPRIETE] MenaceDto : Probabilite:Int32? absent du réel
+[DTO-PROPRIETE] MenaceDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] MenaceDto : Score:Int32? absent du généré
+[DTO-PROPRIETE] MenaceDto : Statut:MenaceStatut absent du réel
+[DTO-PROPRIETE] MenaceDto : Statut:StatutDeMenace absent du généré
+[DTO-PROPRIETE] MenaceDto : TicketId:Guid? absent du réel
+[DTO-PROPRIETE] MenaceDto : TicketLibelle:String absent du réel
+[DTO-PROPRIETE] MenaceDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] MethodeDto : CoucheCible:CoucheCibleDto absent du généré
 [DTO-PROPRIETE] MethodeDto : CoucheCible:MethodeCoucheCible absent du réel
 [DTO-PROPRIETE] MethodeDto : EntiteLibelle:String absent du réel
@@ -679,6 +699,14 @@
 [DTO-PROPRIETE] PlanTestDto : Statut:PlanTestStatut absent du réel
 [DTO-PROPRIETE] PlanTestDto : Statut:StatutDePlanTest absent du généré
 [DTO-PROPRIETE] PlanTestDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] PointControleDto : ChecklistId:Guid absent du réel
+[DTO-PROPRIETE] PointControleDto : ChecklistLibelle:String absent du réel
+[DTO-PROPRIETE] PointControleDto : Ordre:Int16 absent du généré
+[DTO-PROPRIETE] PointControleDto : Ordre:Int32 absent du réel
+[DTO-PROPRIETE] PointControleDto : Statut:PointControleStatut absent du réel
+[DTO-PROPRIETE] PointControleDto : Statut:StatutDePointControle absent du généré
+[DTO-PROPRIETE] PointControleDto : VerifieParLibelle:String absent du réel
+[DTO-PROPRIETE] PointControleDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] PostItDto : AVote:Boolean absent du généré
 [DTO-PROPRIETE] PostItDto : Auteur:String absent du généré
 [DTO-PROPRIETE] PostItDto : AuteurId:Guid? absent du réel
