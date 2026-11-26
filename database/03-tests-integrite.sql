@@ -147,3 +147,14 @@ INSERT INTO securite.vulnerabilite (ticket_id, projet_id) SELECT id, projet_id F
 INSERT INTO qualite.cas_test (plan_test_id, projet_id, numero, titre, type_cas) VALUES ('00000000-0000-7000-8000-000000000201','00000000-0000-7000-8000-0000000000b1',2,'Import JUnit','AUTOMATISE');
 \echo '--- T29 attendu ERREUR : campagne validee sans date de validation'
 UPDATE qualite.campagne_test SET statut = 'VALIDEE';
+
+-- Wiki (P16-T01)
+\echo '--- T30 attendu OK : page de wiki, sous-page et version'
+INSERT INTO wiki.page_wiki (id, projet_id, titre, contenu) VALUES ('00000000-0000-7000-8000-000000000301','00000000-0000-7000-8000-0000000000b1','Accueil','# Accueil');
+INSERT INTO wiki.page_wiki (id, projet_id, parent_id, titre) VALUES ('00000000-0000-7000-8000-000000000302','00000000-0000-7000-8000-0000000000b1','00000000-0000-7000-8000-000000000301','Procedures');
+INSERT INTO wiki.version_page_wiki (page_id, numero, titre, contenu) VALUES ('00000000-0000-7000-8000-000000000301',1,'Accueil','# Accueil');
+\echo '--- T31 attendu ERREUR : deux versions de meme numero pour une page'
+INSERT INTO wiki.version_page_wiki (page_id, numero, titre, contenu) VALUES ('00000000-0000-7000-8000-000000000301',1,'Accueil','bis');
+\echo '--- T32 attendu ERREUR : suppression physique d une page qui a une sous-page'
+DELETE FROM wiki.page_wiki WHERE id = '00000000-0000-7000-8000-000000000301';
+

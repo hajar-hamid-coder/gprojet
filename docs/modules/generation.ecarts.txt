@@ -73,6 +73,7 @@
 [DTO-ABSENT] CreerModelePhaseDto : absent du réel
 [DTO-ABSENT] CreerModuleDto : absent du réel
 [DTO-ABSENT] CreerNotificationDto : absent du réel
+[DTO-ABSENT] CreerPageWikiDto : absent du réel
 [DTO-ABSENT] CreerParametreDto : absent du réel
 [DTO-ABSENT] CreerParametreMethodeDto : absent du réel
 [DTO-ABSENT] CreerPatteDto : absent du réel
@@ -97,6 +98,7 @@
 [DTO-ABSENT] CreerUserStoryDto : absent du réel
 [DTO-ABSENT] CreerValeurEnumerationDto : absent du réel
 [DTO-ABSENT] CreerValidationPhaseDto : absent du réel
+[DTO-ABSENT] CreerVersionPageWikiDto : absent du réel
 [DTO-ABSENT] CreerVoteDto : absent du réel
 [DTO-ABSENT] CreerVulnerabiliteDto : absent du réel
 [DTO-ABSENT] CritereAcceptationListeDto : absent du réel
@@ -189,6 +191,7 @@
 [DTO-ABSENT] ModifierModelePhaseDto : absent du réel
 [DTO-ABSENT] ModifierModuleDto : absent du réel
 [DTO-ABSENT] ModifierNotificationDto : absent du réel
+[DTO-ABSENT] ModifierPageWikiDto : absent du réel
 [DTO-ABSENT] ModifierParametreDto : absent du réel
 [DTO-ABSENT] ModifierParametreMethodeDto : absent du réel
 [DTO-ABSENT] ModifierPatteDto : absent du réel
@@ -213,10 +216,12 @@
 [DTO-ABSENT] ModifierUserStoryDto : absent du réel
 [DTO-ABSENT] ModifierValeurEnumerationDto : absent du réel
 [DTO-ABSENT] ModifierValidationPhaseDto : absent du réel
+[DTO-ABSENT] ModifierVersionPageWikiDto : absent du réel
 [DTO-ABSENT] ModifierVoteDto : absent du réel
 [DTO-ABSENT] ModifierVulnerabiliteDto : absent du réel
 [DTO-ABSENT] ModuleListeDto : absent du réel
 [DTO-ABSENT] NotificationListeDto : absent du réel
+[DTO-ABSENT] PageWikiListeDto : absent du réel
 [DTO-ABSENT] ParametreDto : absent du réel
 [DTO-ABSENT] ParametreListeDto : absent du réel
 [DTO-ABSENT] ParametreMethodeListeDto : absent du réel
@@ -245,6 +250,7 @@
 [DTO-ABSENT] UserStoryListeDto : absent du réel
 [DTO-ABSENT] ValeurEnumerationListeDto : absent du réel
 [DTO-ABSENT] ValidationPhaseListeDto : absent du réel
+[DTO-ABSENT] VersionPageWikiListeDto : absent du réel
 [DTO-ABSENT] VoteDto : absent du réel
 [DTO-ABSENT] VoteListeDto : absent du réel
 [DTO-ABSENT] VulnerabiliteListeDto : absent du réel
@@ -665,6 +671,10 @@
 [DTO-PROPRIETE] NotificationDto : DestinataireId:Guid absent du réel
 [DTO-PROPRIETE] NotificationDto : DestinataireLibelle:String absent du réel
 [DTO-PROPRIETE] NotificationDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] PageWikiDto : Liens:IReadOnlyList<LienWikiDto> absent du généré
+[DTO-PROPRIETE] PageWikiDto : ParentLibelle:String absent du réel
+[DTO-PROPRIETE] PageWikiDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] PageWikiDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] ParametreMethodeDto : MethodeLibelle:String absent du réel
 [DTO-PROPRIETE] ParametreMethodeDto : Ordre:Int16 absent du généré
 [DTO-PROPRIETE] ParametreMethodeDto : Ordre:Int32 absent du réel
@@ -853,6 +863,12 @@
 [DTO-PROPRIETE] ValidationPhaseDto : Tour:Int32 absent du réel
 [DTO-PROPRIETE] ValidationPhaseDto : ValideurLibelle:String absent du réel
 [DTO-PROPRIETE] ValidationPhaseDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] VersionPageWikiDto : AuteurLibelle:String absent du réel
+[DTO-PROPRIETE] VersionPageWikiDto : CreeLe:DateTimeOffset absent du généré
+[DTO-PROPRIETE] VersionPageWikiDto : Id:Guid absent du réel
+[DTO-PROPRIETE] VersionPageWikiDto : PageId:Guid absent du réel
+[DTO-PROPRIETE] VersionPageWikiDto : PageLibelle:String absent du réel
+[DTO-PROPRIETE] VersionPageWikiDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] VulnerabiliteDto : Criticite:CriticiteDeVulnerabilite absent du généré
 [DTO-PROPRIETE] VulnerabiliteDto : Criticite:VulnerabiliteCriticite absent du réel
 [DTO-PROPRIETE] VulnerabiliteDto : Empreinte:String absent du réel
@@ -1115,6 +1131,8 @@
 [EF-CHECK] temps.saisie_temps : ck_saisie_ticket_tache absent du généré
 [EF-CHECK] temps.saisie_temps : saisie_temps_duree_h_check absent du généré
 [EF-CHECK] temps.saisie_temps : saisie_temps_source_check absent du généré
+[EF-CHECK] wiki.page_wiki : page_wiki_numero_version_check absent du généré
+[EF-CHECK] wiki.version_page_wiki : version_page_wiki_numero_check absent du généré
 [EF-FK-NOM] cadrage.idee.auteur_id : idee_auteur_id_fkey (réel) / fk_idee_auteur_id (généré)
 [EF-FK-NOM] cadrage.idee.projet_id : idee_projet_id_fkey (réel) / fk_idee_projet_id (généré)
 [EF-FK-NOM] cadrage.post_it.auteur_id : post_it_auteur_id_fkey (réel) / fk_post_it_auteur_id (généré)
@@ -1284,6 +1302,10 @@
 [EF-FK-NOM] temps.saisie_temps.projet_id : saisie_temps_projet_id_fkey (réel) / fk_saisie_temps_projet_id (généré)
 [EF-FK-NOM] temps.saisie_temps.tache_id : saisie_temps_tache_id_fkey (réel) / fk_saisie_temps_tache_id (généré)
 [EF-FK-NOM] temps.saisie_temps.ticket_id : saisie_temps_ticket_id_fkey (réel) / fk_saisie_temps_ticket_id (généré)
+[EF-FK-NOM] wiki.page_wiki.parent_id : page_wiki_parent_id_fkey (réel) / fk_page_wiki_parent_id (généré)
+[EF-FK-NOM] wiki.page_wiki.projet_id : page_wiki_projet_id_fkey (réel) / fk_page_wiki_projet_id (généré)
+[EF-FK-NOM] wiki.version_page_wiki.auteur_id : version_page_wiki_auteur_id_fkey (réel) / fk_version_page_wiki_auteur_id (généré)
+[EF-FK-NOM] wiki.version_page_wiki.page_id : version_page_wiki_page_id_fkey (réel) / fk_version_page_wiki_page_id (généré)
 [EF-INDEX-DEFINITION] commun.parametre.ux_parametre_cle : (cle) unique filtre (réel) / (cle) unique (généré)
 [EF-INDEX-DEFINITION] modelisation.correspondance_type.ux_correspondance_type : (type_logique,cible) unique filtre (réel) / (type_logique,cible) unique (généré)
 [EF-INDEX-DEFINITION] org.agent.ux_agent_matricule : (matricule) unique filtre (réel) / (matricule) unique (généré)
@@ -1492,6 +1514,10 @@
 [EF-INDEX] temps.saisie_temps : ix_saisie_projet absent du généré
 [EF-INDEX] temps.saisie_temps : ix_saisie_tache absent du généré
 [EF-INDEX] temps.saisie_temps : ix_saisie_ticket absent du généré
+[EF-INDEX] wiki.page_wiki : ix_page_wiki_parent absent du généré
+[EF-INDEX] wiki.page_wiki : ix_page_wiki_projet absent du généré
+[EF-INDEX] wiki.version_page_wiki : ix_version_page_wiki_auteur absent du généré
+[EF-INDEX] wiki.version_page_wiki : ux_version_page_wiki_numero absent du généré
 [ENT-CLASSE] modelisation.entite_interface : EntiteInterface (réel) / (table d'association sans classe) (généré)
 [ENT-COLONNE] projet.element_raid : criticite absent du généré
 [ENT-NAVIGATION] cadrage.idee : Exigences absent du réel
@@ -1574,6 +1600,7 @@
 [ENT-NAVIGATION] org.agent : TicketsAssigne absent du réel
 [ENT-NAVIGATION] org.agent : TicketsRapporteur absent du réel
 [ENT-NAVIGATION] org.agent : ValidationPhases absent du réel
+[ENT-NAVIGATION] org.agent : VersionPageWikis absent du réel
 [ENT-NAVIGATION] org.agent : Votes absent du réel
 [ENT-NAVIGATION] org.competence : AgentCompetences absent du généré
 [ENT-NAVIGATION] org.entite_organisationnelle : AffectationProjetsEntiteCible absent du réel
@@ -1623,6 +1650,7 @@
 [ENT-NAVIGATION] projet.projet : Exigences absent du réel
 [ENT-NAVIGATION] projet.projet : Idees absent du réel
 [ENT-NAVIGATION] projet.projet : Menaces absent du réel
+[ENT-NAVIGATION] projet.projet : PageWikis absent du réel
 [ENT-NAVIGATION] projet.projet : PlanTests absent du réel
 [ENT-NAVIGATION] projet.projet : RegleGestions absent du réel
 [ENT-NAVIGATION] projet.projet : SaisieTemps absent du réel
@@ -1641,6 +1669,8 @@
 [ENT-NAVIGATION] securite.checklist_securite : Points absent du généré
 [ENT-NAVIGATION] temps.categorie_activite : Chronometres absent du réel
 [ENT-NAVIGATION] temps.categorie_activite : SaisieTemps absent du réel
+[ENT-NAVIGATION] wiki.page_wiki : PageWikis absent du réel
+[ENT-NAVIGATION] wiki.page_wiki : VersionPageWikis absent du réel
 [ENT-PROPRIETE-TYPE] cadrage.idee.effort : Int16? (réel) / Int32? (généré)
 [ENT-PROPRIETE-TYPE] cadrage.idee.statut : StatutIdee (réel) / IdeeStatut (généré)
 [ENT-PROPRIETE-TYPE] cadrage.idee.valeur : Int16? (réel) / Int32? (généré)
@@ -1817,15 +1847,18 @@
 [STRUCT-MODULE] src/Gprojet-Front/Api : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Temps absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Api : Wiki absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Securite absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Models : Wiki absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Securite absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Pages : Wiki absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Cadrage absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Conception absent du réel
@@ -1838,3 +1871,4 @@
 [STRUCT-MODULE] src/Gprojet-Front/Services : Qualite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Temps absent du réel
+[STRUCT-MODULE] src/Gprojet-Front/Services : Wiki absent du réel

@@ -13069,6 +13069,198 @@
           "methodes": []
         }
       ]
+    },
+    {
+      "code": "WIKI",
+      "nom": "Wiki",
+      "schemaBd": "wiki",
+      "namespace": "Wiki",
+      "ordre": 13,
+      "enumerations": [],
+      "entites": [
+        {
+          "nom": "page_wiki",
+          "nomTechnique": "page_wiki",
+          "nomPluriel": "page_wikis",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "titre",
+              "nomTechnique": "titre",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "longueur": 200
+            },
+            {
+              "nom": "contenu",
+              "nomTechnique": "contenu",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "valeurDefaut": "\u0027\u0027"
+            },
+            {
+              "nom": "ordre",
+              "nomTechnique": "ordre",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "valeurDefaut": "0"
+            },
+            {
+              "nom": "numero_version",
+              "nomTechnique": "numero_version",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "valeurDefaut": "1"
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "titre"
+        },
+        {
+          "nom": "version_page_wiki",
+          "nomTechnique": "version_page_wiki",
+          "nomPluriel": "version_page_wikis",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "numero",
+              "nomTechnique": "numero",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "titre",
+              "nomTechnique": "titre",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 200
+            },
+            {
+              "nom": "contenu",
+              "nomTechnique": "contenu",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            },
+            {
+              "nom": "commentaire",
+              "nomTechnique": "commentaire",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "longueur": 300
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "titre"
+        }
+      ]
     }
   ],
   "associations": [
@@ -16560,6 +16752,66 @@
       "attributs": []
     },
     {
+      "nom": "fk_page_wiki_parent",
+      "nomTechnique": "fk_page_wiki_parent",
+      "nature": "Association",
+      "regleSuppression": "Restrict",
+      "pattes": [
+        {
+          "entite": {
+            "module": "WIKI",
+            "nomTechnique": "page_wiki"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "parent"
+        },
+        {
+          "entite": {
+            "module": "WIKI",
+            "nomTechnique": "page_wiki"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2,
+          "role": "page_wiki"
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_page_wiki_projet",
+      "nomTechnique": "fk_page_wiki_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "WIKI",
+            "nomTechnique": "page_wiki"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_parametre_methode_methode",
       "nomTechnique": "fk_parametre_methode_methode",
       "nature": "Composition",
@@ -18112,6 +18364,66 @@
           "entite": {
             "module": "PLANIF",
             "nomTechnique": "validation_phase"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_version_page_wiki_auteur",
+      "nomTechnique": "fk_version_page_wiki_auteur",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "auteur"
+        },
+        {
+          "entite": {
+            "module": "WIKI",
+            "nomTechnique": "version_page_wiki"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_version_page_wiki_page",
+      "nomTechnique": "fk_version_page_wiki_page",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "WIKI",
+            "nomTechnique": "page_wiki"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "page"
+        },
+        {
+          "entite": {
+            "module": "WIKI",
+            "nomTechnique": "version_page_wiki"
           },
           "cardMin": 1,
           "cardMax": "Un",

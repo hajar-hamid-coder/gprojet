@@ -2,6 +2,7 @@ using Gprojet.Backend.Repositories.Conception;
 using Gprojet.Backend.Repositories.Exigences;
 using Gprojet.Backend.Repositories.Qualite;
 using Gprojet.Backend.Repositories.Securite;
+using Gprojet.Backend.Repositories.Wiki;
 using Gprojet.Backend.Repositories.Cadrage;
 using Gprojet.Backend.Repositories.Deploiement;
 using Gprojet.Backend.Repositories.Generation;
@@ -61,6 +62,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IVulnerabiliteRepository, VulnerabiliteRepository>();
         services.AddScoped<IChecklistSecuriteRepository, ChecklistSecuriteRepository>();
         services.AddScoped<IMenaceRepository, MenaceRepository>();
+        services.AddScoped<IWikiRepository, WikiRepository>();
         services.AddScoped<ITracabiliteRepository, TracabiliteRepository>();
         services.AddScoped<IEcranRepository, EcranRepository>();
         services.AddScoped<IUserStoryRepository, UserStoryRepository>();

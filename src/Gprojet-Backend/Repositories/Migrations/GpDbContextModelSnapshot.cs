@@ -9157,6 +9157,185 @@ namespace Gprojet.Backend.Repositories.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Wiki.PageWiki", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<string>("Contenu")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("contenu")
+                        .HasDefaultValueSql("''");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<int>("NumeroVersion")
+                        .HasColumnType("integer")
+                        .HasColumnName("numero_version")
+                        .HasDefaultValueSql("1");
+
+                    b.Property<int>("Ordre")
+                        .HasColumnType("integer")
+                        .HasColumnName("ordre")
+                        .HasDefaultValueSql("0");
+
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("parent_id");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("titre");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("page_wiki_pkey");
+
+                    b.HasIndex(new[] { "ParentId" }, "ix_page_wiki_parent")
+                        .HasDatabaseName("ix_page_wiki_parent");
+
+                    b.HasIndex(new[] { "ProjetId", "ParentId", "Ordre" }, "ix_page_wiki_projet")
+                        .HasDatabaseName("ix_page_wiki_projet");
+
+                    b.ToTable("page_wiki", "wiki", t =>
+                        {
+                            t.HasCheckConstraint("page_wiki_numero_version_check", "numero_version >= 1");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Wiki.VersionPageWiki", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<Guid?>("AuteurId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("auteur_id");
+
+                    b.Property<string>("Commentaire")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("commentaire");
+
+                    b.Property<string>("Contenu")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("contenu");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("integer")
+                        .HasColumnName("numero");
+
+                    b.Property<Guid>("PageId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("page_id");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("titre");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("version_page_wiki_pkey");
+
+                    b.HasIndex(new[] { "AuteurId" }, "ix_version_page_wiki_auteur")
+                        .HasDatabaseName("ix_version_page_wiki_auteur");
+
+                    b.HasIndex(new[] { "PageId", "Numero" }, "ux_version_page_wiki_numero")
+                        .IsUnique()
+                        .HasDatabaseName("ux_version_page_wiki_numero");
+
+                    b.ToTable("version_page_wiki", "wiki", t =>
+                        {
+                            t.HasCheckConstraint("version_page_wiki_numero_check", "numero >= 1");
+                        });
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Cadrage.Idee", b =>
                 {
                     b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Auteur")
@@ -10944,6 +11123,46 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Navigation("Tache");
 
                     b.Navigation("Ticket");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Wiki.PageWiki", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Wiki.PageWiki", "Parent")
+                        .WithMany()
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("page_wiki_parent_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("page_wiki_projet_id_fkey");
+
+                    b.Navigation("Parent");
+
+                    b.Navigation("Projet");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Wiki.VersionPageWiki", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Auteur")
+                        .WithMany()
+                        .HasForeignKey("AuteurId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("version_page_wiki_auteur_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Wiki.PageWiki", "Page")
+                        .WithMany()
+                        .HasForeignKey("PageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("version_page_wiki_page_id_fkey");
+
+                    b.Navigation("Auteur");
+
+                    b.Navigation("Page");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Commun.Commentaire", b =>

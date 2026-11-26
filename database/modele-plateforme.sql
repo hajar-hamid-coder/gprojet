@@ -4,7 +4,7 @@
 --   * Unicité : index uniques, partiels WHERE NOT est_supprime (suppression logique)
 --   * Clés étrangères en fin de script (références circulaires et réflexives)
 --   * Réexécutable : IF NOT EXISTS, une table existante n'est pas modifiée
--- Tables : 89 ; clés étrangères : 179
+-- Tables : 91 ; clés étrangères : 183
 -- =============================================================================
 
 CREATE SCHEMA IF NOT EXISTS cadrage;
@@ -19,6 +19,7 @@ CREATE SCHEMA IF NOT EXISTS projet;
 CREATE SCHEMA IF NOT EXISTS qualite;
 CREATE SCHEMA IF NOT EXISTS securite;
 CREATE SCHEMA IF NOT EXISTS temps;
+CREATE SCHEMA IF NOT EXISTS wiki;
 
 CREATE TABLE IF NOT EXISTS cadrage.idee (
     id uuid NOT NULL DEFAULT uuidv7(),
@@ -1889,6 +1890,42 @@ CREATE TABLE IF NOT EXISTS temps.saisie_temps (
     CONSTRAINT ck_saisie_temps_source CHECK (source IN ('MANUEL', 'CHRONO', 'GITLAB'))
 );
 
+CREATE TABLE IF NOT EXISTS wiki.page_wiki (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    titre varchar(200) NOT NULL,
+    contenu text NOT NULL DEFAULT '',
+    ordre integer NOT NULL DEFAULT 0,
+    numero_version integer NOT NULL DEFAULT 1,
+    parent_id uuid,
+    projet_id uuid NOT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS wiki.version_page_wiki (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    numero integer NOT NULL,
+    titre varchar(200) NOT NULL,
+    contenu text NOT NULL,
+    commentaire varchar(300),
+    auteur_id uuid,
+    page_id uuid NOT NULL,
+    PRIMARY KEY (id)
+);
+
 -- Clés étrangères
 ALTER TABLE cadrage.idee DROP CONSTRAINT IF EXISTS fk_idee_auteur_id, ADD CONSTRAINT fk_idee_auteur_id FOREIGN KEY (auteur_id) REFERENCES org.agent (id) ON DELETE SET NULL;
 ALTER TABLE cadrage.idee DROP CONSTRAINT IF EXISTS fk_idee_projet_id, ADD CONSTRAINT fk_idee_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
@@ -2069,3 +2106,7 @@ ALTER TABLE temps.saisie_temps DROP CONSTRAINT IF EXISTS fk_saisie_temps_feuille
 ALTER TABLE temps.saisie_temps DROP CONSTRAINT IF EXISTS fk_saisie_temps_projet_id, ADD CONSTRAINT fk_saisie_temps_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE RESTRICT;
 ALTER TABLE temps.saisie_temps DROP CONSTRAINT IF EXISTS fk_saisie_temps_tache_id, ADD CONSTRAINT fk_saisie_temps_tache_id FOREIGN KEY (tache_id) REFERENCES planif.tache (id) ON DELETE RESTRICT;
 ALTER TABLE temps.saisie_temps DROP CONSTRAINT IF EXISTS fk_saisie_temps_ticket_id, ADD CONSTRAINT fk_saisie_temps_ticket_id FOREIGN KEY (ticket_id) REFERENCES planif.ticket (id) ON DELETE RESTRICT;
+ALTER TABLE wiki.page_wiki DROP CONSTRAINT IF EXISTS fk_page_wiki_parent_id, ADD CONSTRAINT fk_page_wiki_parent_id FOREIGN KEY (parent_id) REFERENCES wiki.page_wiki (id) ON DELETE RESTRICT;
+ALTER TABLE wiki.page_wiki DROP CONSTRAINT IF EXISTS fk_page_wiki_projet_id, ADD CONSTRAINT fk_page_wiki_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE wiki.version_page_wiki DROP CONSTRAINT IF EXISTS fk_version_page_wiki_auteur_id, ADD CONSTRAINT fk_version_page_wiki_auteur_id FOREIGN KEY (auteur_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE wiki.version_page_wiki DROP CONSTRAINT IF EXISTS fk_version_page_wiki_page_id, ADD CONSTRAINT fk_version_page_wiki_page_id FOREIGN KEY (page_id) REFERENCES wiki.page_wiki (id) ON DELETE CASCADE;

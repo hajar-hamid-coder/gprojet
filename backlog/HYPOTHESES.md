@@ -2020,3 +2020,31 @@
 **Hypothèse retenue par défaut** : Chef de projet actif, ou chef de l'entité détentrice / délégataire du droit Affecter, avec l'écriture sur le projet ; membre simple et observateur : 403
 **Impact si l'hypothèse est fausse** : Règle de validation métier à ajuster
 **Réponse utilisateur** : _en attente_
+
+### H-289 · P16-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-26 16:06
+**Question** : Quels types d'éléments le wiki peut-il lier ?
+**Hypothèse retenue par défaut** : Seuls [[ticket:NUMERO]] ; titre masqué hors périmètre
+**Impact si l'hypothèse est fausse** : Ajouter exigence/tâche = une alternative dans LiensWiki + requête de titres
+**Réponse utilisateur** : _en attente_
+
+### H-290 · P16-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-26 16:06
+**Question** : Faut-il des pages front pour le wiki dans cette tâche ?
+**Hypothèse retenue par défaut** : Non : migration, MLD, API et tests seulement (comme P15-T04/T05)
+**Impact si l'hypothèse est fausse** : 4 dossiers front restent comptés en STRUCT-MODULE
+**Réponse utilisateur** : _en attente_
+
+### H-291 · P16-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-26 16:06
+**Question** : Les modèles de pages sont-ils propres à chaque projet ?
+**Hypothèse retenue par défaut** : Non : catalogue fixe en code (compte rendu, décision, procédure, spécification)
+**Impact si l'hypothèse est fausse** : Modèles par projet = nouvelle table
+**Réponse utilisateur** : _en attente_
+
+### H-292 · P16-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-26 16:06
+**Question** : Limite de la comparaison de versions ?
+**Hypothèse retenue par défaut** : Refus (422) au-delà de 4 millions de produits de lignes
+**Impact si l'hypothèse est fausse** : Seuil à ajuster si pages très longues
+**Réponse utilisateur** : _en attente_

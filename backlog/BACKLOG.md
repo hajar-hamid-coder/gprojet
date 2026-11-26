@@ -894,7 +894,7 @@ _Mis à jour le 2026-11-26 15:49 par scripts/backlog.py — ne pas modifier à l
 **Objectif** : wiki et livrables générés, Scrum, automatisations, API publique, imports. **Livrable** : modules 11, 21, 23, 24.
 
 ### P16-T01 · Wiki de projet
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : pages Markdown par projet (arborescence, versions, comparaison, liens vers éléments), modèles de pages ; migration + MLD.
 **Test de validation** : tests : restaurer une version antérieure ; un lien vers un ticket hors périmètre n'en révèle pas le titre.

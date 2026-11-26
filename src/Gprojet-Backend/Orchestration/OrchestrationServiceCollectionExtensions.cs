@@ -3,6 +3,8 @@ using Gprojet.Backend.Orchestration.Conception;
 using Gprojet.Backend.Orchestration.Exigences;
 using Gprojet.Backend.Orchestration.Qualite;
 using Gprojet.Backend.Orchestration.Securite;
+using Gprojet.Backend.Orchestration.Wiki;
+using Gprojet.Backend.Contracts.Wiki;
 using Gprojet.Backend.Contracts.Securite;
 using Gprojet.Backend.Contracts.Qualite;
 using Gprojet.Backend.Orchestration.Cadrage;
@@ -122,6 +124,8 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<VulnerabiliteOrchestrator>();
         services.AddScoped<ChecklistSecuriteOrchestrator>();
         services.AddScoped<MenaceOrchestrator>();
+        services.AddScoped<WikiOrchestrator>();
+        services.AddSingleton<IValidator<SaisiePageWikiDto>, SaisiePageWikiDtoValidator>();
         services.AddSingleton<IValidator<SaisiePlanTestDto>, SaisiePlanTestDtoValidator>();
         services.AddSingleton<IValidator<ChangerStatutPlanTestDto>, ChangerStatutPlanTestDtoValidator>();
         services.AddSingleton<IValidator<SaisieCasTestDto>, SaisieCasTestDtoValidator>();

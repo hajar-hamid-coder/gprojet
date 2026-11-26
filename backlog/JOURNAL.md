@@ -1131,3 +1131,11 @@
 - **2026-11-26 09:45** — NOTE P15-T06 — Suite complète de phase arrêtée par le système (mémoire insuffisante) avant la fin, aucun résultat ; non relancée : à relancer à la demande de l'utilisateur (python scripts/tests-complets.py)
 - **2026-11-26 15:49** — Phase P15 VALIDÉE par l'utilisateur.
 - **2026-11-26 15:49** — Phase P16 lancée automatiquement (chaînage).
+- **2026-11-26 15:49** — P16-T01 NON_FAIT → EN_COURS
+- **2026-11-26 15:49** — NOTE P16-T01 — délégué à executeur-sonnet (essai 1)
+- **2026-11-26 16:06** — Hypothèse H-289 créée pour P16-T01 (bloquante : non).
+- **2026-11-26 16:06** — Hypothèse H-290 créée pour P16-T01 (bloquante : non).
+- **2026-11-26 16:06** — Hypothèse H-291 créée pour P16-T01 (bloquante : non).
+- **2026-11-26 16:06** — Hypothèse H-292 créée pour P16-T01 (bloquante : non).
+- **2026-11-26 16:06** — NOTE P16-T01 — exécuteur sonnet OK (essai 1) : WikiApiTests+WikiTests 5/5, lot ciblé 134/134, dogfooding 4/4, tester-schema 32/32 ; non commité → verificateur
+- **2026-11-26 16:09** — NOTE P16-T01 — vérificateur OK (essai 1) : Wiki 5/5, Architecture 27/27, Dogfooding/Schema/ModelePlateforme 12/12

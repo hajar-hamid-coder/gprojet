@@ -30,6 +30,7 @@ CREATE SCHEMA IF NOT EXISTS exigences;
 CREATE SCHEMA IF NOT EXISTS conception;
 CREATE SCHEMA IF NOT EXISTS qualite;
 CREATE SCHEMA IF NOT EXISTS securite;
+CREATE SCHEMA IF NOT EXISTS wiki;
 
 -- =============================================================================
 -- SCHÉMA org — Organisation hiérarchique
@@ -2035,3 +2036,45 @@ CREATE TABLE securite.menace (
 CREATE UNIQUE INDEX ux_menace_numero ON securite.menace (projet_id, numero);
 CREATE INDEX ix_menace_diagramme ON securite.menace (diagramme_id);
 CREATE INDEX ix_menace_ticket ON securite.menace (ticket_id);
+
+-- =============================================================================
+-- SCHÉMA wiki — Wiki de projet : pages Markdown en arborescence, versions
+-- =============================================================================
+
+CREATE TABLE wiki.page_wiki (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    parent_id            uuid REFERENCES wiki.page_wiki(id) ON DELETE RESTRICT,   -- arborescence ; NULL = racine
+    titre                varchar(200) NOT NULL,
+    contenu              text NOT NULL DEFAULT '',   -- Markdown de la version courante
+    ordre                integer NOT NULL DEFAULT 0, -- rang parmi les pages sœurs
+    numero_version       integer NOT NULL DEFAULT 1 CHECK (numero_version >= 1),   -- version courante (ligne de version_page_wiki)
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE INDEX ix_page_wiki_projet ON wiki.page_wiki (projet_id, parent_id, ordre);
+CREATE INDEX ix_page_wiki_parent ON wiki.page_wiki (parent_id);
+
+CREATE TABLE wiki.version_page_wiki (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    page_id              uuid NOT NULL REFERENCES wiki.page_wiki(id) ON DELETE CASCADE,
+    numero               integer NOT NULL CHECK (numero >= 1),
+    titre                varchar(200) NOT NULL,      -- état de la page à cette version
+    contenu              text NOT NULL,
+    commentaire          varchar(300),               -- message de modification, « Restauration de la version N »
+    auteur_id            uuid REFERENCES org.agent(id) ON DELETE SET NULL,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_version_page_wiki_numero ON wiki.version_page_wiki (page_id, numero);
+CREATE INDEX ix_version_page_wiki_auteur ON wiki.version_page_wiki (auteur_id);
