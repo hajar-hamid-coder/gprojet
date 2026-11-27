@@ -1179,3 +1179,13 @@
 - **2026-11-27 10:51** — Hypothèse H-308 créée pour P16-T05 (bloquante : non).
 - **2026-11-27 10:51** — NOTE P16-T05 — exécuteur sonnet OK (essai 1) : tâche 32/32, lot 208/208, lot 56/56, tester-schema 41/41 ; non commité → verificateur
 - **2026-11-27 10:53** — NOTE P16-T05 — vérificateur OK (essai 1) : ApiPublique 32/32, Architecture/AuthDev/Bff/SocleApi/ModelePlateforme 66/66, tester-schema 41/41
+- **2026-11-27 10:53** — NOTE P16-T05 — commit 58f4ba2
+- **2026-11-27 10:53** — P16-T05 EN_COURS → A_VALIDER — preuve : ApiPublique 32/32, Architecture/AuthDev/Bff/SocleApi/ModelePlateforme 66/66, tester-schema 41/41 (vérificateur rejoué); vérificateur OK; commit 58f4ba2
+- **2026-11-27 10:54** — P16-T06 NON_FAIT → EN_COURS
+- **2026-11-27 10:54** — NOTE P16-T06 — délégué à general-purpose (modèle sonnet) (essai 1)
+- **2026-11-27 11:12** — Hypothèse H-309 créée pour P16-T06 (bloquante : non).
+- **2026-11-27 11:12** — Hypothèse H-310 créée pour P16-T06 (bloquante : non).
+- **2026-11-27 11:12** — Hypothèse H-311 créée pour P16-T06 (bloquante : non).
+- **2026-11-27 11:12** — Hypothèse H-312 créée pour P16-T06 (bloquante : non).
+- **2026-11-27 11:12** — NOTE P16-T06 — exécuteur sonnet OK (essai 1) : architecture+tâche+module 42/42, documentation/dogfooding/Tickets 9/9 ; aucune table ; non commité → verificateur
+- **2026-11-27 11:14** — NOTE P16-T06 — vérificateur OK (essai 1) : Imports+LecteursImport+Architecture 42/42, Dogfooding+Documentation 5/5

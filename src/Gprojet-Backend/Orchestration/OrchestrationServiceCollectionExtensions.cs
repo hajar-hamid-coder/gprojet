@@ -222,6 +222,8 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<TransiterTicketDto>, TransiterTicketDtoValidator>();
         services.AddSingleton<IValidator<SaisieLienTicketDto>, SaisieLienTicketDtoValidator>();
         services.AddScoped<TicketOrchestrator>();
+        services.AddSingleton<IValidator<ImporterProjetDto>, ImporterProjetDtoValidator>();
+        services.AddScoped<ImportOrchestrator>();
         services.AddScoped<WebhookGitlabOrchestrator>();
         services.AddScoped<CodeTicketOrchestrator>();
         services.AddScoped<ReleaseGitlabOrchestrator>();

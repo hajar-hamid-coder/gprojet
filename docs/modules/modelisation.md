@@ -41,7 +41,7 @@ python scripts/comparer-schema.py --gauche database/01-schema.sql --droite datab
 reste inchangé (`0 écart` pour la migration EF, `--auto-test` toujours vert). Aucune exclusion n'a été ajoutée pour P10-T06.
 
 Résultat (2026-11-27, P16-T05) : objets comparés côté référence : schéma=14, extension=2, relation=102, colonne=1574, contrainte=1293, index=340, trigger=1,
-fonction=1, lignes=101 ; **1082 écarts**, code de sortie 1. La sortie est identique, ligne pour ligne, à `database/modele-plateforme.ecarts.txt`.
+fonction=1, lignes=101 ; **1082 écarts**, code de sortie 1 (P16-T06 : imports sans table, schéma inchangé). La sortie est identique, ligne pour ligne, à `database/modele-plateforme.ecarts.txt`.
 
 En lecture sémantique (appariement par table + définition, nom ignoré), ces 1082 lignes se ramènent à :
 

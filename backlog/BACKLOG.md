@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-27 10:17 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-27 10:54 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ _Mis à jour le 2026-11-27 10:17 par scripts/backlog.py — ne pas modifier à l
 | P13 | Déploiement Docker | ✅ VALIDEE | sonnet | 5/5 |
 | P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
 | P15 | Qualité, recette et DevSecOps | ✅ VALIDEE | sonnet | 6/6 |
-| P16 | Documentation, méthodes agiles, automatisation et API | 🔄 EN_COURS | sonnet | 4/7 |
+| P16 | Documentation, méthodes agiles, automatisation et API | 🔄 EN_COURS | sonnet | 5/7 |
 | P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
 | P19 | Performance, recette finale et mise en production | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -918,13 +918,13 @@ _Mis à jour le 2026-11-27 10:17 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : règle « ticket bloqué > 3 jours → notifier le chef » déclenchée au bon moment ; deux règles qui se déclenchent mutuellement → arrêt après la limite et alerte.
 
 ### P16-T05 · API publique et webhooks sortants
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : —
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : —
 
 **Explication** : API versionnée (`/api/v1`), jetons d'accès personnels (portée, expiration, révocation), limitation de débit, webhooks sortants signés (HMAC).
 **Test de validation** : tests : jeton révoqué → 401 ; dépassement du débit → 429 ; signature HMAC vérifiable par le destinataire.
 
 ### P16-T06 · Imports Jira, Redmine, Trello, CSV, Excel
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P16-T05
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P16-T05
 
 **Explication** : assistants d'import avec correspondance des champs et des statuts, simulation avant import, rapport.
 **Test de validation** : tests : un export Jira d'exemple → tâches et tickets créés avec les bons statuts ; la simulation n'écrit rien.

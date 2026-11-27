@@ -2160,3 +2160,31 @@
 **Hypothèse retenue par défaut** : 120 requêtes/min par jeton (réglable ApiPublique:LimiteParMinute), 20 jetons actifs/agent, 10 webhooks/projet, validité 1 à 365 jours ; pas de dernier_usage ; un jeton ne peut pas gérer les jetons
 **Impact si l'hypothèse est fausse** : Limite non paramétrable par jeton
 **Réponse utilisateur** : _en attente_
+
+### H-309 · P16-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 11:12
+**Question** : Front et transport du fichier d'import ?
+**Hypothèse retenue par défaut** : Pas de front (API seule) ; contenu en JSON base64, 5 Mo et 1000 éléments max
+**Impact si l'hypothèse est fausse** : Assistant de correspondance à construire sur la simulation
+**Réponse utilisateur** : _en attente_
+
+### H-310 · P16-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 11:12
+**Question** : Que devient la structure source (responsables, hiérarchie) ?
+**Hypothèse retenue par défaut** : Responsables/assignés non importés ; hiérarchies aplaties (epic Jira = tâche) ; parents rapprochés par clé ; dates de fin → DateFinPrevue
+**Impact si l'hypothèse est fausse** : Affectations à refaire après import
+**Réponse utilisateur** : _en attente_
+
+### H-311 · P16-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 11:12
+**Question** : Règle tâche/ticket et statuts à l'import ?
+**Hypothèse retenue par défaut** : Types bug/incident/sous-tâche/question = tickets (modifiable), le reste = tâches ; statut résolu par correspondance explicite, nom, catégorie, sinon initial ; statut posé sans suivre les transitions du workflow
+**Impact si l'hypothèse est fausse** : Lignes rejetées si le type de ticket par défaut est absent
+**Réponse utilisateur** : _en attente_
+
+### H-312 · P16-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 11:12
+**Question** : Événements publiés à l'import ?
+**Hypothèse retenue par défaut** : Aucun événement (webhooks/automatisation) par élément importé, seul le glissement de planning
+**Impact si l'hypothèse est fausse** : Pas de rafale de notifications ; règles non déclenchées
+**Réponse utilisateur** : _en attente_
