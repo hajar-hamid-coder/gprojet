@@ -12,6 +12,8 @@ using Gprojet.Backend.Infrastructure.Gitlab;
 using Gprojet.Backend.Infrastructure.Qualite;
 using Gprojet.Backend.Common.Qualite;
 using Gprojet.Backend.Infrastructure.Stockage;
+using Gprojet.Backend.Infrastructure.Webhooks;
+using Gprojet.Backend.Common.Webhooks;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 
@@ -45,12 +47,18 @@ public static class InfrastructureServiceCollectionExtensions
 
         // shortcut: authentification de développement seule ; Keycloak (OIDC) la remplace en P18. Ailleurs : « Refus » = 401 systématique.
         // Dev/Test : schéma « Gp » = en-tête X-Dev-Matricule s'il est présent (tests, outils), sinon cookie de session (login BFF).
-        if (AuthentificationDevAutorisee(env))
+        // Partout : « Authorization: Bearer gpt_… » = jeton d'accès personnel (API publique /api/v1, voir JetonAuthHandler).
+        // IChargeurIdentite et IAuthentificateurJeton : implémentés et enregistrés par AddGpWeb (Web/Auth), l'Infrastructure ne dépend ni des Services ni de l'Orchestration.
+        var dev = AuthentificationDevAutorisee(env);
+        var authentification = services.AddAuthentication(CookieSession.SchemaCombine)
+            .AddPolicyScheme(CookieSession.SchemaCombine, null, o => o.ForwardDefaultSelector = ctx =>
+                JetonAuthHandler.PresenteUnJeton(ctx.Request) ? JetonAuthHandler.Schema
+                : !dev ? SchemaRefus.Schema
+                : ctx.Request.Headers.ContainsKey(DevAuthHandler.EnTete) ? DevAuthHandler.Schema : CookieAuthenticationDefaults.AuthenticationScheme)
+            .AddScheme<AuthenticationSchemeOptions, JetonAuthHandler>(JetonAuthHandler.Schema, null);
+        if (dev)
         {
-            // IChargeurIdentite : implémenté et enregistré par AddGpWeb (Web/Auth), l'Infrastructure ne dépend ni des Services ni de l'Orchestration.
-            services.AddAuthentication(CookieSession.SchemaCombine)
-                .AddPolicyScheme(CookieSession.SchemaCombine, null, o => o.ForwardDefaultSelector =
-                    ctx => ctx.Request.Headers.ContainsKey(DevAuthHandler.EnTete) ? DevAuthHandler.Schema : CookieAuthenticationDefaults.AuthenticationScheme)
+            authentification
                 .AddScheme<AuthenticationSchemeOptions, DevAuthHandler>(DevAuthHandler.Schema, null)
                 .AddCookie(o =>
                 {
@@ -67,8 +75,14 @@ public static class InfrastructureServiceCollectionExtensions
         }
         else
         {
-            services.AddAuthentication(SchemaRefus.Schema).AddScheme<AuthenticationSchemeOptions, SchemaRefus>(SchemaRefus.Schema, null);
+            authentification.AddScheme<AuthenticationSchemeOptions, SchemaRefus>(SchemaRefus.Schema, null);
         }
+
+        services.AddSingleton<FileWebhooks>();
+        services.AddSingleton<IFileWebhooks>(sp => sp.GetRequiredService<FileWebhooks>());
+        services.AddHostedService<DiffuseurWebhooks>();
+        services.AddHttpClient<IEnvoiWebhook, EnvoiWebhook>(c => c.Timeout = EnvoiWebhook.Delai)
+            .ConfigurePrimaryHttpMessageHandler(EnvoiWebhook.CreerHandler);
 
         // Rôles hiérarchiques lus au login (claims, H-032) ; la visibilité des données passe toujours par IPerimetreCourant.
         services.AddAuthorization(o =>
@@ -81,6 +95,7 @@ public static class InfrastructureServiceCollectionExtensions
             o.AddPolicy(RolesApplication.PolitiqueTableauDivision, p => p.RequireRole(RolesApplication.ChefDivision));
             o.AddPolicy(RolesApplication.PolitiqueTableauService, p => p.RequireRole(RolesApplication.ChefService));
             o.AddPolicy(RolesApplication.PolitiqueTableauAgent, p => p.RequireRole(RolesApplication.Agent));
+            o.AddPolicy(RolesApplication.PolitiqueSansJeton, p => p.RequireAssertion(c => !c.User.HasClaim(x => x.Type == JetonAuthHandler.ClaimJeton)));
             o.AddPolicy(RolesApplication.PolitiqueAdministration, p => p.RequireRole(RolesApplication.Directeur, RolesApplication.ResponsableEntite));
 
             // Gardes grossières des projets (P5-T06, H-079) : le contrôle fin (quelle entité, quel projet) reste dans les services.

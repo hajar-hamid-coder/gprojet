@@ -1169,3 +1169,13 @@
 - **2026-11-27 10:14** — Hypothèse H-304 créée pour P16-T04 (bloquante : non).
 - **2026-11-27 10:14** — NOTE P16-T04 — exécuteur opus OK (essai 1) : AutomatisationApiTests 3/3, Architecture+Automatisation 30/30, classes module 153/153, modèle/dogfooding 9/9, front 19/19, tester-schema 38/38 ; non commité → verificateur
 - **2026-11-27 10:17** — NOTE P16-T04 — vérificateur OK (essai 1) : Automatisation+Architecture 30/30, ModelePlateforme+Dogfooding 5/5, tester-schema 38/38
+- **2026-11-27 10:17** — NOTE P16-T04 — commit 8712559
+- **2026-11-27 10:17** — P16-T04 EN_COURS → A_VALIDER — preuve : Automatisation+Architecture 30/30, ModelePlateforme+Dogfooding 5/5, tester-schema 38/38 (vérificateur rejoué); classes module 153/153 (exécuteur); vérificateur OK; commit 8712559
+- **2026-11-27 10:17** — P16-T05 NON_FAIT → EN_COURS
+- **2026-11-27 10:17** — NOTE P16-T05 — délégué à general-purpose (modèle sonnet) (essai 1)
+- **2026-11-27 10:51** — Hypothèse H-305 créée pour P16-T05 (bloquante : non).
+- **2026-11-27 10:51** — Hypothèse H-306 créée pour P16-T05 (bloquante : non).
+- **2026-11-27 10:51** — Hypothèse H-307 créée pour P16-T05 (bloquante : non).
+- **2026-11-27 10:51** — Hypothèse H-308 créée pour P16-T05 (bloquante : non).
+- **2026-11-27 10:51** — NOTE P16-T05 — exécuteur sonnet OK (essai 1) : tâche 32/32, lot 208/208, lot 56/56, tester-schema 41/41 ; non commité → verificateur
+- **2026-11-27 10:53** — NOTE P16-T05 — vérificateur OK (essai 1) : ApiPublique 32/32, Architecture/AuthDev/Bff/SocleApi/ModelePlateforme 66/66, tester-schema 41/41

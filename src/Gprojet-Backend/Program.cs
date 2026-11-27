@@ -35,8 +35,12 @@ app.UseBlazorFrameworkFiles();
 app.UseStaticFiles();
 app.UseSerilogRequestLogging();
 
+app.UseApiV1(); // /api/v1/x -> /api/x, avant le routage : UseRouting est donc explicite
+app.UseRouting();
 app.UseProtectionCsrf();
 app.UseAuthentication();
+app.UsePorteeJeton();
+app.UseRateLimiter();
 app.UseAuthorization();
 
 // Tout contrôleur exige un utilisateur authentifié (/health*, /openapi, /scalar restent anonymes).

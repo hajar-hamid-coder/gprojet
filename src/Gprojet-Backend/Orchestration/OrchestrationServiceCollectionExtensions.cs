@@ -134,6 +134,11 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<AutomatisationOrchestrator>();
         services.AddScoped<IGestionnaireEvenement, AutomatisationEvenementsHandler>();
         services.AddSingleton<IValidator<SaisieRegleAutomatisationDto>, SaisieRegleAutomatisationDtoValidator>();
+        services.AddSingleton<IValidator<SaisieJetonDto>, SaisieJetonDtoValidator>();
+        services.AddSingleton<IValidator<SaisieWebhookDto>, SaisieWebhookDtoValidator>();
+        services.AddScoped<JetonOrchestrator>();
+        services.AddScoped<WebhookOrchestrator>();
+        services.AddScoped<IGestionnaireEvenement, WebhooksEvenementsHandler>();
         services.AddScoped<WikiOrchestrator>();
         services.AddSingleton<IValidator<SaisiePageWikiDto>, SaisiePageWikiDtoValidator>();
         services.AddSingleton<IValidator<SaisiePlanTestDto>, SaisiePlanTestDtoValidator>();

@@ -18,10 +18,10 @@ public static class WebServiceCollectionExtensions
     /// </summary>
     public static IServiceCollection AddGpWeb(this IServiceCollection services, IHostEnvironment env)
     {
-        if (InfrastructureServiceCollectionExtensions.AuthentificationDevAutorisee(env))
-        {
-            services.AddScoped<IChargeurIdentite, ChargeurIdentiteDev>();
-        }
+        // Claims d'un agent à partir de son matricule : schéma « Dev », login BFF de développement et jetons d'accès personnels (tous environnements).
+        services.AddScoped<IChargeurIdentite, ChargeurIdentiteDev>();
+        services.AddScoped<IAuthentificateurJeton, AuthentificateurJeton>();
+        services.AddGpApiPublique();
 
         services.AddScoped<IAuthorizationHandler, ProjetVisibleHandler>();
         services.AddSingleton<IAuthorizationMiddlewareResultHandler, ResultatAutorisationProjet>();

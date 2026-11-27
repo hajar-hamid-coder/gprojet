@@ -80,4 +80,7 @@ public static class RolesApplication
 
     /// <summary>Politique : administration de l'organisation (les chefs).</summary>
     public const string PolitiqueAdministration = "Administration";
+
+    /// <summary>Politique : requête faite avec la session de l'agent, pas avec un jeton d'accès (un jeton ne crée ni ne révoque de jeton).</summary>
+    public const string PolitiqueSansJeton = "SansJeton";
 }

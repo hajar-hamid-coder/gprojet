@@ -658,6 +658,23 @@
           ]
         },
         {
+          "nom": "jeton_acces_portee",
+          "nomTechnique": "jeton_acces_portee",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "LECTURE",
+              "libelle": "LECTURE",
+              "ordre": 1
+            },
+            {
+              "code": "ECRITURE",
+              "libelle": "ECRITURE",
+              "ordre": 2
+            }
+          ]
+        },
+        {
           "nom": "parametre_type_valeur",
           "nomTechnique": "parametre_type_valeur",
           "stockage": "Texte",
@@ -1047,6 +1064,129 @@
           ],
           "index": [],
           "methodes": []
+        },
+        {
+          "nom": "jeton_acces",
+          "nomTechnique": "jeton_acces",
+          "nomPluriel": "jeton_access",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "nom",
+              "nomTechnique": "nom",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "longueur": 100
+            },
+            {
+              "nom": "prefixe",
+              "nomTechnique": "prefixe",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 12
+            },
+            {
+              "nom": "empreinte",
+              "nomTechnique": "empreinte",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": true,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "longueur": 64
+            },
+            {
+              "nom": "portee",
+              "nomTechnique": "portee",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "enumeration": {
+                "module": "COMMUN",
+                "nomTechnique": "jeton_acces_portee"
+              }
+            },
+            {
+              "nom": "expire_le",
+              "nomTechnique": "expire_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6
+            },
+            {
+              "nom": "revoque_le",
+              "nomTechnique": "revoque_le",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "nom"
         },
         {
           "nom": "notification",
@@ -1455,6 +1595,112 @@
           ],
           "index": [],
           "methodes": []
+        },
+        {
+          "nom": "webhook_sortant",
+          "nomTechnique": "webhook_sortant",
+          "nomPluriel": "webhook_sortants",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "nom",
+              "nomTechnique": "nom",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "longueur": 100
+            },
+            {
+              "nom": "url",
+              "nomTechnique": "url",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 500
+            },
+            {
+              "nom": "secret",
+              "nomTechnique": "secret",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "longueur": 80
+            },
+            {
+              "nom": "evenements",
+              "nomTechnique": "evenements",
+              "typeLogique": "Json",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5
+            },
+            {
+              "nom": "est_actif",
+              "nomTechnique": "est_actif",
+              "typeLogique": "Booleen",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6,
+              "valeurDefaut": "true"
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "nom"
         }
       ]
     },
@@ -17130,6 +17376,35 @@
       "attributs": []
     },
     {
+      "nom": "fk_jeton_acces_agent",
+      "nomTechnique": "fk_jeton_acces_agent",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "COMMUN",
+            "nomTechnique": "jeton_acces"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_lien_ticket_cible",
       "nomTechnique": "fk_lien_ticket_cible",
       "nature": "Composition",
@@ -19796,6 +20071,35 @@
           "entite": {
             "module": "SECURITE",
             "nomTechnique": "vulnerabilite"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_webhook_sortant_projet",
+      "nomTechnique": "fk_webhook_sortant_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "COMMUN",
+            "nomTechnique": "webhook_sortant"
           },
           "cardMin": 1,
           "cardMax": "Un",

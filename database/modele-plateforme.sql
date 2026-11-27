@@ -4,7 +4,7 @@
 --   * Unicité : index uniques, partiels WHERE NOT est_supprime (suppression logique)
 --   * Clés étrangères en fin de script (références circulaires et réflexives)
 --   * Réexécutable : IF NOT EXISTS, une table existante n'est pas modifiée
--- Tables : 99 ; clés étrangères : 203
+-- Tables : 101 ; clés étrangères : 205
 -- =============================================================================
 
 CREATE SCHEMA IF NOT EXISTS cadrage;
@@ -157,6 +157,27 @@ CREATE TABLE IF NOT EXISTS commun.historique (
     CONSTRAINT ck_historique_action CHECK (action IN ('CREATION', 'MODIFICATION', 'SUPPRESSION', 'RESTAURATION', 'CONSULTATION'))
 );
 
+CREATE TABLE IF NOT EXISTS commun.jeton_acces (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    nom varchar(100) NOT NULL,
+    prefixe varchar(12) NOT NULL,
+    empreinte varchar(64) NOT NULL,
+    portee varchar(30) NOT NULL,
+    expire_le timestamptz NOT NULL,
+    revoque_le timestamptz,
+    agent_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_jeton_acces_portee CHECK (portee IN ('LECTURE', 'ECRITURE'))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS ux_jeton_acces_empreinte ON commun.jeton_acces (empreinte) WHERE NOT est_supprime;
+
 CREATE TABLE IF NOT EXISTS commun.notification (
     id uuid NOT NULL DEFAULT uuidv7(),
     cree_le timestamptz NOT NULL DEFAULT now(),
@@ -226,6 +247,24 @@ CREATE TABLE IF NOT EXISTS commun.preference_notification (
     type varchar(50) NOT NULL,
     est_active boolean NOT NULL DEFAULT true,
     agent_id uuid NOT NULL,
+    PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS commun.webhook_sortant (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    nom varchar(100) NOT NULL,
+    url varchar(500) NOT NULL,
+    secret varchar(80) NOT NULL,
+    evenements jsonb NOT NULL,
+    est_actif boolean NOT NULL DEFAULT true,
+    projet_id uuid NOT NULL,
     PRIMARY KEY (id)
 );
 
@@ -2092,9 +2131,11 @@ ALTER TABLE cadrage.vote DROP CONSTRAINT IF EXISTS fk_vote_post_it_id, ADD CONST
 ALTER TABLE commun.abonnement DROP CONSTRAINT IF EXISTS fk_abonnement_agent_id, ADD CONSTRAINT fk_abonnement_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE CASCADE;
 ALTER TABLE commun.commentaire DROP CONSTRAINT IF EXISTS fk_commentaire_auteur_id, ADD CONSTRAINT fk_commentaire_auteur_id FOREIGN KEY (auteur_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
 ALTER TABLE commun.commentaire DROP CONSTRAINT IF EXISTS fk_commentaire_parent_id, ADD CONSTRAINT fk_commentaire_parent_id FOREIGN KEY (parent_id) REFERENCES commun.commentaire (id) ON DELETE CASCADE;
+ALTER TABLE commun.jeton_acces DROP CONSTRAINT IF EXISTS fk_jeton_acces_agent_id, ADD CONSTRAINT fk_jeton_acces_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE CASCADE;
 ALTER TABLE commun.notification DROP CONSTRAINT IF EXISTS fk_notification_destinataire_id, ADD CONSTRAINT fk_notification_destinataire_id FOREIGN KEY (destinataire_id) REFERENCES org.agent (id) ON DELETE CASCADE;
 ALTER TABLE commun.piece_jointe DROP CONSTRAINT IF EXISTS fk_piece_jointe_televerse_par_id, ADD CONSTRAINT fk_piece_jointe_televerse_par_id FOREIGN KEY (televerse_par_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
 ALTER TABLE commun.preference_notification DROP CONSTRAINT IF EXISTS fk_preference_notification_agent_id, ADD CONSTRAINT fk_preference_notification_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE CASCADE;
+ALTER TABLE commun.webhook_sortant DROP CONSTRAINT IF EXISTS fk_webhook_sortant_projet_id, ADD CONSTRAINT fk_webhook_sortant_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
 ALTER TABLE conception.action_ecran DROP CONSTRAINT IF EXISTS fk_action_ecran_ecran_cible_id, ADD CONSTRAINT fk_action_ecran_ecran_cible_id FOREIGN KEY (ecran_cible_id) REFERENCES conception.ecran (id) ON DELETE SET NULL;
 ALTER TABLE conception.action_ecran DROP CONSTRAINT IF EXISTS fk_action_ecran_ecran_id, ADD CONSTRAINT fk_action_ecran_ecran_id FOREIGN KEY (ecran_id) REFERENCES conception.ecran (id) ON DELETE CASCADE;
 ALTER TABLE conception.champ_ecran DROP CONSTRAINT IF EXISTS fk_champ_ecran_attribut_id, ADD CONSTRAINT fk_champ_ecran_attribut_id FOREIGN KEY (attribut_id) REFERENCES modelisation.attribut (id) ON DELETE SET NULL;

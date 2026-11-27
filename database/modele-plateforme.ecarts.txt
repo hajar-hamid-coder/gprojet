@@ -36,6 +36,9 @@
 [colonne] commun.historique.id :
     01-schema.sql         : bigint | NOT NULL | <sans defaut> | a |  | 
     modele-plateforme.sql : uuid | NOT NULL | uuidv7() |  |  | 
+[colonne] commun.jeton_acces.portee :
+    01-schema.sql         : character varying(10) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
 [colonne] commun.parametre.type_valeur :
     01-schema.sql         : character varying(10) | NOT NULL | <sans defaut> |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
@@ -45,6 +48,9 @@
 [colonne] commun.piece_jointe.taille_octets :
     01-schema.sql         : bigint | NOT NULL | <sans defaut> |  |  | 
     modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] commun.webhook_sortant.evenements :
+    01-schema.sql         : text[] | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : jsonb | NOT NULL | <sans defaut> |  |  | 
 [colonne] conception.action_ecran.ordre :
     01-schema.sql         : smallint | NOT NULL | 0 |  |  | 
     modele-plateforme.sql : integer | NOT NULL | 0 |  |  | 
@@ -456,6 +462,10 @@
 [contrainte] commun.commentaire fk_commentaire_parent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (parent_id) REFERENCES commun.commentaire(id) ON DELETE CASCADE | f | f)
 [contrainte] commun.historique ck_historique_action : seulement dans modele-plateforme.sql (c | CHECK (((action)::text = ANY ((ARRAY['CREATION'::character varying, 'MODIFICATION'::character varying, 'SUPPRESSION'::character varying, 'RESTAURATION'::character varying, 'CONSULTATION'::character varying])::text[]))) | f | f)
 [contrainte] commun.historique historique_action_check : seulement dans 01-schema.sql (c | CHECK (((action)::text = ANY ((ARRAY['CREATION'::character varying, 'MODIFICATION'::character varying, 'SUPPRESSION'::character varying, 'RESTAURATION'::character varying, 'CONSULTATION'::character varying])::text[]))) | f | f)
+[contrainte] commun.jeton_acces ck_jeton_acces_portee : seulement dans modele-plateforme.sql (c | CHECK (((portee)::text = ANY ((ARRAY['LECTURE'::character varying, 'ECRITURE'::character varying])::text[]))) | f | f)
+[contrainte] commun.jeton_acces fk_jeton_acces_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.jeton_acces jeton_acces_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.jeton_acces jeton_acces_portee_check : seulement dans 01-schema.sql (c | CHECK (((portee)::text = ANY ((ARRAY['LECTURE'::character varying, 'ECRITURE'::character varying])::text[]))) | f | f)
 [contrainte] commun.notification fk_notification_destinataire_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (destinataire_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
 [contrainte] commun.notification notification_destinataire_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (destinataire_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
 [contrainte] commun.parametre ck_parametre_type_valeur : seulement dans modele-plateforme.sql (c | CHECK (((type_valeur)::text = ANY ((ARRAY['TEXTE'::character varying, 'ENTIER'::character varying, 'DECIMAL'::character varying, 'BOOLEEN'::character varying, 'JSON'::character varying])::text[]))) | f | f)
@@ -465,6 +475,9 @@
 [contrainte] commun.piece_jointe piece_jointe_televerse_par_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (televerse_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
 [contrainte] commun.preference_notification fk_preference_notification_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
 [contrainte] commun.preference_notification preference_notification_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.webhook_sortant ck_webhook_sortant_evenements : seulement dans 01-schema.sql (c | CHECK (((cardinality(evenements) >= 1) AND (evenements <@ ARRAY['TICKET_CREE'::text, 'TICKET_STATUT_MODIFIE'::text, 'PHASE_VALIDEE'::text, 'PHASE_REJETEE'::text]))) | f | f)
+[contrainte] commun.webhook_sortant fk_webhook_sortant_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.webhook_sortant webhook_sortant_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
 [contrainte] conception.action_ecran action_ecran_ecran_cible_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ecran_cible_id) REFERENCES conception.ecran(id) ON DELETE SET NULL | f | f)
 [contrainte] conception.action_ecran action_ecran_ecran_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ecran_id) REFERENCES conception.ecran(id) ON DELETE CASCADE | f | f)
 [contrainte] conception.action_ecran action_ecran_type_action_check : seulement dans 01-schema.sql (c | CHECK (((type_action)::text = ANY ((ARRAY['CREER'::character varying, 'MODIFIER'::character varying, 'SUPPRIMER'::character varying, 'VALIDER'::character varying, 'EXPORTER'::character varying, 'NAVIGUER'::character varying, 'AUTRE'::character varying])::text[]))) | f | f)
@@ -1117,10 +1130,15 @@
 [index] commun.ix_commentaire_parent : seulement dans 01-schema.sql (CREATE INDEX ix_commentaire_parent ON commun.commentaire USING btree (parent_id))
 [index] commun.ix_historique_agent : seulement dans 01-schema.sql (CREATE INDEX ix_historique_agent ON commun.historique USING btree (agent_id, date_action))
 [index] commun.ix_historique_cible : seulement dans 01-schema.sql (CREATE INDEX ix_historique_cible ON commun.historique USING btree (type_cible, cible_id, date_action))
+[index] commun.ix_jeton_acces_agent : seulement dans 01-schema.sql (CREATE INDEX ix_jeton_acces_agent ON commun.jeton_acces USING btree (agent_id) WHERE (NOT est_supprime))
 [index] commun.ix_notification_non_lues : seulement dans 01-schema.sql (CREATE INDEX ix_notification_non_lues ON commun.notification USING btree (destinataire_id, cree_le DESC) WHERE ((NOT est_lue) AND (NOT est_supprime)))
 [index] commun.ix_piece_jointe_auteur : seulement dans 01-schema.sql (CREATE INDEX ix_piece_jointe_auteur ON commun.piece_jointe USING btree (televerse_par_id))
 [index] commun.ix_piece_jointe_cible : seulement dans 01-schema.sql (CREATE INDEX ix_piece_jointe_cible ON commun.piece_jointe USING btree (type_cible, cible_id))
+[index] commun.ix_webhook_sortant_projet : seulement dans 01-schema.sql (CREATE INDEX ix_webhook_sortant_projet ON commun.webhook_sortant USING btree (projet_id) WHERE (NOT est_supprime))
 [index] commun.ux_abonnement : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_abonnement ON commun.abonnement USING btree (agent_id, type_cible, cible_id) WHERE (NOT est_supprime))
+[index] commun.ux_jeton_acces_empreinte :
+    01-schema.sql         : CREATE UNIQUE INDEX ux_jeton_acces_empreinte ON commun.jeton_acces USING btree (empreinte)
+    modele-plateforme.sql : CREATE UNIQUE INDEX ux_jeton_acces_empreinte ON commun.jeton_acces USING btree (empreinte) WHERE (NOT est_supprime)
 [index] commun.ux_preference_notification : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_preference_notification ON commun.preference_notification USING btree (agent_id, type) WHERE (NOT est_supprime))
 [index] conception.ix_action_ecran_cible : seulement dans 01-schema.sql (CREATE INDEX ix_action_ecran_cible ON conception.action_ecran USING btree (ecran_cible_id))
 [index] conception.ix_action_ecran_ecran : seulement dans 01-schema.sql (CREATE INDEX ix_action_ecran_ecran ON conception.action_ecran USING btree (ecran_id, ordre))

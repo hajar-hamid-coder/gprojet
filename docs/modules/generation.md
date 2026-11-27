@@ -56,30 +56,30 @@ on relit le diff, puis on met à jour les deux tableaux ci-dessous (le test éch
 |---|---|
 | Fichiers générés : Backend (racine du projet) | 3 |
 | Fichiers générés : Backend Common | 4 |
-| Fichiers générés : Backend Contracts | 646 |
-| Fichiers générés : Backend Entities | 188 |
+| Fichiers générés : Backend Contracts | 659 |
+| Fichiers générés : Backend Entities | 191 |
 | Fichiers générés : Backend Infrastructure | 2 |
-| Fichiers générés : Backend Mapping | 92 |
-| Fichiers générés : Backend Orchestration | 93 |
-| Fichiers générés : Backend Repositories | 373 |
-| Fichiers générés : Backend Services | 185 |
-| Fichiers générés : Backend Web | 95 |
-| Fichiers générés : Front | 570 |
+| Fichiers générés : Backend Mapping | 94 |
+| Fichiers générés : Backend Orchestration | 95 |
+| Fichiers générés : Backend Repositories | 380 |
+| Fichiers générés : Backend Services | 189 |
+| Fichiers générés : Backend Web | 97 |
+| Fichiers générés : Front | 582 |
 | Fichiers générés : Socle (racine, database, deploy) | 12 |
-| Fichiers générés : Tests | 96 |
-| Fichiers générés (total) | 2359 |
+| Fichiers générés : Tests | 98 |
+| Fichiers générés (total) | 2406 |
 | Compilation -warnaserror (erreurs / avertissements) | 0 / 0 |
 | Règles de couches du dépôt sur la DLL générée | 13 / 13 |
 | Tests d'architecture générés réussis | 13 |
-| Tests bUnit générés réussis | 368 |
-| Listes GET de l'API générée en 200 (base vierge) | 92 / 92 |
-| Écarts avec le code réel | 2028 |
+| Tests bUnit générés réussis | 376 |
+| Listes GET de l'API générée en 200 (base vierge) | 94 / 94 |
+| Écarts avec le code réel | 2049 |
 
-Lecture : 92 entités (une par table d'entité du modèle) produisent chacune entité, configuration EF, 4 DTO et 2 validateurs, mapper, repository
+Lecture : 94 entités (une par table d'entité du modèle) produisent chacune entité, configuration EF, 4 DTO et 2 validateurs, mapper, repository
 (interface et implémentation), service (interface et implémentation), orchestrateur, contrôleur, et côté front client d'API, service, modèle de
-formulaire, pages liste / détail / édition, textes et test bUnit ; 93 énumérations produisent leur type entité, leur homologue de contrat et leur
+formulaire, pages liste / détail / édition, textes et test bUnit ; 94 énumérations produisent leur type entité, leur homologue de contrat et leur
 conversion EF. Ce qui concorde **exactement** avec le code réel : les 4 projets de la solution, les 9 dossiers de couches du backend, les 7 modules métier de chaque couche du backend (13 dans `Entities` : `Wiki`, P16-T01, a son API mais pas encore de front, comme `Qualite` et `Securite` ; `Conception`, P14-T01, n'a encore ni API ni front, de même que `Qualite` et `Securite`, P15-T01 (leurs API : P15-T02 à T04) ; `Cadrage` et `Exigences` (P14-T02 à T04) ont leur API et leurs pages, le front rangeant clients d'API et services à plat, cf. `STRUCT-MODULE`),
-les noms des 92 classes d'entité, le nom de propriété, la nullabilité et la présence de chacune des colonnes (une seule exception, la colonne
+les noms des 94 classes d'entité, le nom de propriété, la nullabilité et la présence de chacune des colonnes (une seule exception, la colonne
 générée `criticite`), toutes les FK (mêmes colonnes, même table cible, même `ON DELETE`).
 
 ### Corrections apportées
@@ -99,22 +99,22 @@ Aucune correction n'est un contournement dans le test : le squelette compile par
 
 ### Écarts restants
 
-Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 2028), toutes **assumées** :
+Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 2049), toutes **assumées** :
 
 | Code | Nombre | Décision | Justification |
 |---|---|---|---|
 | `STRUCT-COUCHE` | 2 | assumé | Front : `Auth` (BFF Keycloak / OIDC, H-198 : le front généré n'a pas d'authentification) et `State` (état applicatif propre aux pages spécifiques) n'existent que dans le code réel. |
-| `STRUCT-MODULE` | 70 | assumé | 38 dossiers du réel absents du généré : modules sans table propre (`Generation`, `Reporting`) et technique manuelle (`Infrastructure/Authentification`, `Courriel`, `Jobs` Quartz, `Gitlab` (client, webhooks, P12), `Qualite` de `Common` et d'`Infrastructure` (client SonarQube optionnel, P15-T03), `Stockage`, `Deploiement` (sonde de santé), `Evenements`, `Web/Hubs` SignalR, `Repositories/Migrations`, `Audit`…). 26 dossiers générés absents du réel : le front réel range ses clients d'API et services à plat (pas de sous-dossier par module) et n'a pas de pages ni de modèles `Commun` ; le générateur range tout par module, de façon uniforme (16 `Api`, `Services`, `Models`, `Pages` de `Commun`, `Deploiement`, `Modelisation`, `Organisation`, `Planification`, `Projets`, `Temps`, plus `Api` et `Services` de `Cadrage`, de `Exigences` et de `Conception`, et les 4 dossiers front `Api`, `Models`, `Pages`, `Services` de `Wiki` (P16-T01 : API seule, pages au P16-T02 ou plus tard) : 26 ; la conception des écrans, P14-T05, range elle aussi ses clients d'API et services à plat) ; le module `Conception` (P14-T01 : modèle et migration seulement) n'a pas encore de dossier `Contracts`, `Mapping`, `Orchestration`, `Repositories`, `Services` ni, côté front, `Api`, `Models`, `Pages`, `Services` (9 ; ses configurations EF sont sous `Repositories/Configurations`) ; `Securite` a désormais son API (P15-T04 : vulnérabilités ; P15-T05 : checklists et menaces) : seuls ses dossiers front `Api`, `Models`, `Pages`, `Services` restent absents du réel (4) ; `Qualite` a désormais son API et ses pages (P15-T02) : seuls ses clients d'API et services front, rangés à plat, restent absents du réel (2). |
+| `STRUCT-MODULE` | 72 | assumé | 40 dossiers du réel absents du généré : modules sans table propre (`Generation`, `Reporting`) et technique manuelle (`Common/Webhooks` et `Infrastructure/Webhooks` : signature, garde SSRF, file et envoi des webhooks sortants, P16-T05 ; `Infrastructure/Authentification`, `Courriel`, `Jobs` Quartz, `Gitlab` (client, webhooks, P12), `Qualite` de `Common` et d'`Infrastructure` (client SonarQube optionnel, P15-T03), `Stockage`, `Deploiement` (sonde de santé), `Evenements`, `Web/Hubs` SignalR, `Repositories/Migrations`, `Audit`…). 26 dossiers générés absents du réel : le front réel range ses clients d'API et services à plat (pas de sous-dossier par module) et n'a pas de pages ni de modèles `Commun` ; le générateur range tout par module, de façon uniforme (16 `Api`, `Services`, `Models`, `Pages` de `Commun`, `Deploiement`, `Modelisation`, `Organisation`, `Planification`, `Projets`, `Temps`, plus `Api` et `Services` de `Cadrage`, de `Exigences` et de `Conception`, et les 4 dossiers front `Api`, `Models`, `Pages`, `Services` de `Wiki` (P16-T01 : API seule, pages au P16-T02 ou plus tard) : 26 ; la conception des écrans, P14-T05, range elle aussi ses clients d'API et services à plat) ; le module `Conception` (P14-T01 : modèle et migration seulement) n'a pas encore de dossier `Contracts`, `Mapping`, `Orchestration`, `Repositories`, `Services` ni, côté front, `Api`, `Models`, `Pages`, `Services` (9 ; ses configurations EF sont sous `Repositories/Configurations`) ; `Securite` a désormais son API (P15-T04 : vulnérabilités ; P15-T05 : checklists et menaces) : seuls ses dossiers front `Api`, `Models`, `Pages`, `Services` restent absents du réel (4) ; `Qualite` a désormais son API et ses pages (P15-T02) : seuls ses clients d'API et services front, rangés à plat, restent absents du réel (2). |
 | `ENT-TABLE` | 6 | assumé | `org.agent_competence`, `planif.baseline_tache`, `planif.dependance_tache`, `modelisation.index_attribut`, `planif.sprint_membre` (disponibilité d'un agent sur un sprint, P16-T03), `planif.vote_poker` (vote de planning poker, P16-T03) : associations N:N **porteuses** (attributs sur l'association), non mappées par le générateur (H-194) ; leur table est bien dans le SQL généré. Le code réel en fait des classes. |
 | `ENT-CLASSE` | 1 | assumé | `modelisation.entite_interface` : N:N pure, mappée par le générateur en navigations « skip » (`UsingEntity`, sans classe) ; le code réel en fait une classe `EntiteInterface`. Les deux sont valides. |
 | `ENT-COLONNE` | 1 | assumé | `projet.element_raid.criticite` : colonne générée (`GENERATED ALWAYS AS … STORED`). Le métamodèle marque l'attribut calculé mais ne porte pas l'expression : le générateur ne le mappe pas (pas de `HasComputedColumnSql` possible). |
-| `ENT-PROPRIETE-TYPE` | 135 | assumé | 92 énumérations nommées par la rétro-ingénierie `{table}_{colonne}` (`ProjetStatut`) au lieu du nom du domaine choisi à la main (`StatutProjet`) : le schéma ne porte pas ce nom. 31 `smallint` et 4 `bigint` (dont `historique.id`, les 2 identifiants GitLab de `depot_gitlab`, identité 64 bits contre la convention PK `uuid` du générateur) et 1 `inet` : le métamodèle n'a qu'`ENTIER` et pas de type adresse. 4 `jsonb` lus en `string` ou `List<string>` par le code réel contre `JsonDocument` généré. 2 `type_cible` : énumération du code réel sans `CHECK` en base, donc texte dans le modèle. 1 `patte.card_min` : énumération `ZERO` / `UN` déclarée au P10-T06 (même CHECK), entier dans le code réel. |
-| `ENT-NAVIGATION` | 170 | assumé | 156 navigations générées absentes du réel : le générateur déclare les deux sens de chaque association navigable ; le code manuel ne déclare que celles qu'il utilise. 14 du réel absentes du généré : 6 vers les N:N porteuses non mappées (H-194), et 8 nommées ou déclarées à la main (`RegleAutomatisation.Actions`, P16-T04, `Commentaire.Enfants`, `Projet.ConfigGenerations`, `Ecran.Champs`, `Ecran.Actions`, `PlanTest.Cas`, `CampagneTest.Executions`, `ChecklistSecurite.Points`). |
-| `EF-FK-NOM` | 189 | assumé | Convention de nommage du MLD (`fk_{table}_{colonne}`) contre les noms par défaut de PostgreSQL (`{table}_{colonne}_fkey`) du schéma de référence : déjà justifié au P10-T06 (docs/modules/modelisation.md). Mêmes colonnes, même cible, même `ON DELETE` partout. |
-| `EF-INDEX` | 217 | assumé | 210 index du réel absents du généré : index sur FK, partiels (`WHERE NOT est_supprime`, prédicats métier), d'expression ou de recherche ; le métamodèle n'exprime un index que sur des attributs, sans prédicat (le modèle de la plateforme n'en porte que 2), écarts déjà listés au P10-T06. 7 index uniques générés absents du réel : unicités d'attribut nommées `ux_{table}_{colonne}` par le MLD là où le réel les nomme autrement (`ux_agent_keycloak`, filtré ; `ux_vulnerabilite_ticket`, P15-T01). |
+| `ENT-PROPRIETE-TYPE` | 137 | assumé | 93 énumérations nommées par la rétro-ingénierie `{table}_{colonne}` (`ProjetStatut`) au lieu du nom du domaine choisi à la main (`StatutProjet`) : le schéma ne porte pas ce nom. 31 `smallint` et 4 `bigint` (dont `historique.id`, les 2 identifiants GitLab de `depot_gitlab`, identité 64 bits contre la convention PK `uuid` du générateur) et 1 `inet` : le métamodèle n'a qu'`ENTIER` et pas de type adresse. 4 `jsonb` lus en `string` ou `List<string>` par le code réel contre `JsonDocument` généré, et 1 `text[]` (`webhook_sortant.evenements`, P16-T05) lu en `List<string>` contre `JsonDocument` généré. 2 `type_cible` : énumération du code réel sans `CHECK` en base, donc texte dans le modèle. 1 `patte.card_min` : énumération `ZERO` / `UN` déclarée au P10-T06 (même CHECK), entier dans le code réel. |
+| `ENT-NAVIGATION` | 172 | assumé | 158 navigations générées absentes du réel : le générateur déclare les deux sens de chaque association navigable ; le code manuel ne déclare que celles qu'il utilise. 14 du réel absentes du généré : 6 vers les N:N porteuses non mappées (H-194), et 8 nommées ou déclarées à la main (`RegleAutomatisation.Actions`, P16-T04, `Commentaire.Enfants`, `Projet.ConfigGenerations`, `Ecran.Champs`, `Ecran.Actions`, `PlanTest.Cas`, `CampagneTest.Executions`, `ChecklistSecurite.Points`). |
+| `EF-FK-NOM` | 191 | assumé | Convention de nommage du MLD (`fk_{table}_{colonne}`) contre les noms par défaut de PostgreSQL (`{table}_{colonne}_fkey`) du schéma de référence : déjà justifié au P10-T06 (docs/modules/modelisation.md). Mêmes colonnes, même cible, même `ON DELETE` partout. |
+| `EF-INDEX` | 219 | assumé | 212 index du réel absents du généré : index sur FK, partiels (`WHERE NOT est_supprime`, prédicats métier), d'expression ou de recherche ; le métamodèle n'exprime un index que sur des attributs, sans prédicat (le modèle de la plateforme n'en porte que 2), écarts déjà listés au P10-T06. 7 index uniques générés absents du réel : unicités d'attribut nommées `ux_{table}_{colonne}` par le MLD là où le réel les nomme autrement (`ux_agent_keycloak`, filtré ; `ux_vulnerabilite_ticket`, P15-T01). |
 | `EF-INDEX-DEFINITION` | 11 | assumé | Index uniques du réel filtrés `WHERE NOT est_supprime`, générés sans filtre (H-193 ; H-179 pour les prédicats métier retirés). |
-| `EF-CHECK` | 273 | assumé | Noms : `ck_{table}_{colonne}` du MLD (93) contre les noms par défaut de PostgreSQL (180), et CHECK métier du réel que le métamodèle n'exprime pas (bornes croisées, dates ordonnées…) : écarts du P10-T06. |
-| `DTO-ABSENT` | 275 | assumé | Les DTO du réel sont des DTO de cas d'usage (`Saisie{X}Dto` commun à la création et à la modification, DTO de projection), pas le quatuor CRUD générique : 85 `Creer{X}Dto`, 85 `Modifier{X}Dto`, 92 `{X}ListeDto` et 13 `{X}Dto` n'existent pas sous ce nom. |
+| `EF-CHECK` | 276 | assumé | Noms : `ck_{table}_{colonne}` du MLD (94) contre les noms par défaut de PostgreSQL (182), et CHECK métier du réel que le métamodèle n'exprime pas (bornes croisées, dates ordonnées…) : écarts du P10-T06. |
+| `DTO-ABSENT` | 283 | assumé | Les DTO du réel sont des DTO de cas d'usage (`Saisie{X}Dto` commun à la création et à la modification, DTO de projection), pas le quatuor CRUD générique : 87 `Creer{X}Dto`, 87 `Modifier{X}Dto`, 94 `{X}ListeDto` et 15 `{X}Dto` n'existent pas sous ce nom. |
 | `DTO-PROPRIETE` | 678 | assumé | Sur les DTO de même nom : 473 propriétés générées absentes du réel (audit, FK, libellés de liste déroulante, `Version`, exposés uniformément) et 205 du réel absentes du généré (collections imbriquées `Statuts`, `Phases`, `Etat`…, champs calculés, énumérations renommées, cf. `ENT-PROPRIETE-TYPE`). |
 
 ### Fiche écran dans le modèle de rendu (P14-T05)

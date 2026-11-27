@@ -65,6 +65,7 @@
 [DTO-ABSENT] CreerIdeeDto : absent du réel
 [DTO-ABSENT] CreerIndexEntiteDto : absent du réel
 [DTO-ABSENT] CreerJalonDto : absent du réel
+[DTO-ABSENT] CreerJetonAccesDto : absent du réel
 [DTO-ABSENT] CreerJourFerieDto : absent du réel
 [DTO-ABSENT] CreerLienTicketDto : absent du réel
 [DTO-ABSENT] CreerLienTracabiliteDto : absent du réel
@@ -108,6 +109,7 @@
 [DTO-ABSENT] CreerVersionPageWikiDto : absent du réel
 [DTO-ABSENT] CreerVoteDto : absent du réel
 [DTO-ABSENT] CreerVulnerabiliteDto : absent du réel
+[DTO-ABSENT] CreerWebhookSortantDto : absent du réel
 [DTO-ABSENT] CritereAcceptationListeDto : absent du réel
 [DTO-ABSENT] DelegationListeDto : absent du réel
 [DTO-ABSENT] DemandeChangementListeDto : absent du réel
@@ -137,6 +139,8 @@
 [DTO-ABSENT] IndexEntiteDto : absent du réel
 [DTO-ABSENT] IndexEntiteListeDto : absent du réel
 [DTO-ABSENT] JalonListeDto : absent du réel
+[DTO-ABSENT] JetonAccesDto : absent du réel
+[DTO-ABSENT] JetonAccesListeDto : absent du réel
 [DTO-ABSENT] JourFerieListeDto : absent du réel
 [DTO-ABSENT] LienTicketListeDto : absent du réel
 [DTO-ABSENT] LienTracabiliteDto : absent du réel
@@ -190,6 +194,7 @@
 [DTO-ABSENT] ModifierIdeeDto : absent du réel
 [DTO-ABSENT] ModifierIndexEntiteDto : absent du réel
 [DTO-ABSENT] ModifierJalonDto : absent du réel
+[DTO-ABSENT] ModifierJetonAccesDto : absent du réel
 [DTO-ABSENT] ModifierJourFerieDto : absent du réel
 [DTO-ABSENT] ModifierLienTicketDto : absent du réel
 [DTO-ABSENT] ModifierLienTracabiliteDto : absent du réel
@@ -233,6 +238,7 @@
 [DTO-ABSENT] ModifierVersionPageWikiDto : absent du réel
 [DTO-ABSENT] ModifierVoteDto : absent du réel
 [DTO-ABSENT] ModifierVulnerabiliteDto : absent du réel
+[DTO-ABSENT] ModifierWebhookSortantDto : absent du réel
 [DTO-ABSENT] ModuleListeDto : absent du réel
 [DTO-ABSENT] NotificationListeDto : absent du réel
 [DTO-ABSENT] PageWikiListeDto : absent du réel
@@ -272,6 +278,8 @@
 [DTO-ABSENT] VoteDto : absent du réel
 [DTO-ABSENT] VoteListeDto : absent du réel
 [DTO-ABSENT] VulnerabiliteListeDto : absent du réel
+[DTO-ABSENT] WebhookSortantDto : absent du réel
+[DTO-ABSENT] WebhookSortantListeDto : absent du réel
 [DTO-ABSENT] WorkflowListeDto : absent du réel
 [DTO-PROPRIETE] AbonnementDto : AgentId:Guid absent du réel
 [DTO-PROPRIETE] AbonnementDto : AgentLibelle:String absent du réel
@@ -968,9 +976,12 @@
 [EF-CHECK] cadrage.vote : vote_poids_check absent du généré
 [EF-CHECK] commun.historique : ck_historique_action absent du réel
 [EF-CHECK] commun.historique : historique_action_check absent du généré
+[EF-CHECK] commun.jeton_acces : ck_jeton_acces_portee absent du réel
+[EF-CHECK] commun.jeton_acces : jeton_acces_portee_check absent du généré
 [EF-CHECK] commun.parametre : ck_parametre_type_valeur absent du réel
 [EF-CHECK] commun.parametre : parametre_type_valeur_check absent du généré
 [EF-CHECK] commun.piece_jointe : piece_jointe_taille_octets_check absent du généré
+[EF-CHECK] commun.webhook_sortant : ck_webhook_sortant_evenements absent du généré
 [EF-CHECK] conception.action_ecran : action_ecran_type_action_check absent du généré
 [EF-CHECK] conception.action_ecran : ck_action_ecran_type_action absent du réel
 [EF-CHECK] conception.champ_ecran : champ_ecran_type_champ_check absent du généré
@@ -1236,9 +1247,11 @@
 [EF-FK-NOM] commun.abonnement.agent_id : abonnement_agent_id_fkey (réel) / fk_abonnement_agent_id (généré)
 [EF-FK-NOM] commun.commentaire.auteur_id : commentaire_auteur_id_fkey (réel) / fk_commentaire_auteur_id (généré)
 [EF-FK-NOM] commun.commentaire.parent_id : commentaire_parent_id_fkey (réel) / fk_commentaire_parent_id (généré)
+[EF-FK-NOM] commun.jeton_acces.agent_id : jeton_acces_agent_id_fkey (réel) / fk_jeton_acces_agent_id (généré)
 [EF-FK-NOM] commun.notification.destinataire_id : notification_destinataire_id_fkey (réel) / fk_notification_destinataire_id (généré)
 [EF-FK-NOM] commun.piece_jointe.televerse_par_id : piece_jointe_televerse_par_id_fkey (réel) / fk_piece_jointe_televerse_par_id (généré)
 [EF-FK-NOM] commun.preference_notification.agent_id : preference_notification_agent_id_fkey (réel) / fk_preference_notification_agent_id (généré)
+[EF-FK-NOM] commun.webhook_sortant.projet_id : webhook_sortant_projet_id_fkey (réel) / fk_webhook_sortant_projet_id (généré)
 [EF-FK-NOM] conception.action_ecran.ecran_cible_id : action_ecran_ecran_cible_id_fkey (réel) / fk_action_ecran_ecran_cible_id (généré)
 [EF-FK-NOM] conception.action_ecran.ecran_id : action_ecran_ecran_id_fkey (réel) / fk_action_ecran_ecran_id (généré)
 [EF-FK-NOM] conception.champ_ecran.attribut_id : champ_ecran_attribut_id_fkey (réel) / fk_champ_ecran_attribut_id (généré)
@@ -1441,10 +1454,12 @@
 [EF-INDEX] commun.commentaire : ix_commentaire_parent absent du généré
 [EF-INDEX] commun.historique : ix_historique_agent absent du généré
 [EF-INDEX] commun.historique : ix_historique_cible absent du généré
+[EF-INDEX] commun.jeton_acces : ix_jeton_acces_agent absent du généré
 [EF-INDEX] commun.notification : ix_notification_non_lues absent du généré
 [EF-INDEX] commun.piece_jointe : ix_piece_jointe_auteur absent du généré
 [EF-INDEX] commun.piece_jointe : ix_piece_jointe_cible absent du généré
 [EF-INDEX] commun.preference_notification : ux_preference_notification absent du généré
+[EF-INDEX] commun.webhook_sortant : ix_webhook_sortant_projet absent du généré
 [EF-INDEX] conception.action_ecran : ix_action_ecran_cible absent du généré
 [EF-INDEX] conception.action_ecran : ix_action_ecran_ecran absent du généré
 [EF-INDEX] conception.champ_ecran : ix_champ_ecran_attribut absent du généré
@@ -1710,6 +1725,7 @@
 [ENT-NAVIGATION] org.agent : FeuilleTempsFkFeuilleTempsAgent absent du réel
 [ENT-NAVIGATION] org.agent : FeuilleTempsValideur absent du réel
 [ENT-NAVIGATION] org.agent : Idees absent du réel
+[ENT-NAVIGATION] org.agent : JetonAcces absent du réel
 [ENT-NAVIGATION] org.agent : MembreProjetsAffectePar absent du réel
 [ENT-NAVIGATION] org.agent : MembreProjetsFkMembreProjetAgent absent du réel
 [ENT-NAVIGATION] org.agent : PieceJointes absent du réel
@@ -1800,6 +1816,7 @@
 [ENT-NAVIGATION] projet.projet : TermeGlossaires absent du réel
 [ENT-NAVIGATION] projet.projet : UserStorys absent du réel
 [ENT-NAVIGATION] projet.projet : Vulnerabilites absent du réel
+[ENT-NAVIGATION] projet.projet : WebhookSortants absent du réel
 [ENT-NAVIGATION] projet.type_projet : Projets absent du réel
 [ENT-NAVIGATION] qualite.campagne_test : ExecutionTests absent du réel
 [ENT-NAVIGATION] qualite.campagne_test : Executions absent du généré
@@ -1825,8 +1842,10 @@
 [ENT-PROPRIETE-TYPE] commun.historique.action : ActionHistorique (réel) / HistoriqueAction (généré)
 [ENT-PROPRIETE-TYPE] commun.historique.adresse_ip : IPAddress (réel) / String (généré)
 [ENT-PROPRIETE-TYPE] commun.historique.id : Int64 (réel) / Guid (généré)
+[ENT-PROPRIETE-TYPE] commun.jeton_acces.portee : PorteeJetonAcces (réel) / JetonAccesPortee (généré)
 [ENT-PROPRIETE-TYPE] commun.parametre.type_valeur : TypeValeurParametre (réel) / ParametreTypeValeur (généré)
 [ENT-PROPRIETE-TYPE] commun.piece_jointe.taille_octets : Int64 (réel) / Int32 (généré)
+[ENT-PROPRIETE-TYPE] commun.webhook_sortant.evenements : List<String> (réel) / JsonDocument (généré)
 [ENT-PROPRIETE-TYPE] conception.action_ecran.ordre : Int16 (réel) / Int32 (généré)
 [ENT-PROPRIETE-TYPE] conception.action_ecran.type_action : TypeAction (réel) / ActionEcranTypeAction (généré)
 [ENT-PROPRIETE-TYPE] conception.champ_ecran.ordre : Int16 (réel) / Int32 (généré)
@@ -1961,6 +1980,7 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Modelisation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Qualite absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Reporting absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Common : Webhooks absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Contracts : Reporting absent du généré
@@ -1974,6 +1994,7 @@
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Modelisation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Qualite absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Stockage absent du généré
+[STRUCT-MODULE] src/Gprojet-Backend/Infrastructure : Webhooks absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Mapping : Reporting absent du généré

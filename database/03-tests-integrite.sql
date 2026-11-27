@@ -178,3 +178,12 @@ INSERT INTO planif.execution_automatisation (regle_id, projet_id, ticket_id, dat
 INSERT INTO planif.regle_automatisation (projet_id, nom, declencheur) VALUES ('00000000-0000-7000-8000-0000000000b1','Sans duree','TICKET_INACTIF');
 \echo '--- T38 attendu ERREUR : action ASSIGNER sans agent'
 INSERT INTO planif.action_automatisation (regle_id, ordre, type_action) VALUES ('00000000-0000-7000-8000-000000000501',2,'ASSIGNER');
+
+-- API publique (P16-T05)
+\echo '--- T39 attendu OK : jeton d acces personnel (empreinte) et webhook sortant d un projet'
+INSERT INTO commun.jeton_acces (agent_id, nom, prefixe, empreinte, portee, expire_le) VALUES ('00000000-0000-7000-8000-0000000000a1','Integration','gpt_AbCdEfGh',repeat('a',64),'LECTURE',now() + interval '30 days');
+INSERT INTO commun.webhook_sortant (projet_id, nom, url, secret, evenements) VALUES ('00000000-0000-7000-8000-0000000000b1','Chat','https://hooks.exemple.ma/gp','whsec_x',ARRAY['TICKET_CREE','PHASE_VALIDEE']);
+\echo '--- T40 attendu ERREUR : deux jetons de meme empreinte'
+INSERT INTO commun.jeton_acces (agent_id, nom, prefixe, empreinte, portee, expire_le) VALUES ('00000000-0000-7000-8000-0000000000a1','Doublon','gpt_AbCdEfGh',repeat('a',64),'ECRITURE',now() + interval '1 day');
+\echo '--- T41 attendu ERREUR : webhook sur un evenement inconnu'
+INSERT INTO commun.webhook_sortant (projet_id, nom, url, secret, evenements) VALUES ('00000000-0000-7000-8000-0000000000b1','Inconnu','https://hooks.exemple.ma/x','whsec_y',ARRAY['TICKET_SUPPRIME']);

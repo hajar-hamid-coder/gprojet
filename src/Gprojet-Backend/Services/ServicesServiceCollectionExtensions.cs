@@ -48,6 +48,8 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<ITicketService, TicketService>();
         services.AddScoped<ISprintService, SprintService>();
         services.AddScoped<IAutomatisationService, AutomatisationService>();
+        services.AddScoped<IJetonService, JetonService>();
+        services.AddScoped<IWebhookService, WebhookService>();
         services.AddScoped<IOrdonnancementService, OrdonnancementService>();
         services.AddScoped<IProchaineTacheService, ProchaineTacheService>();
         services.AddScoped<IPlanningService, PlanningService>();

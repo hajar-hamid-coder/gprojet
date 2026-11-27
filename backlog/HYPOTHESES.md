@@ -2132,3 +2132,31 @@
 **Hypothèse retenue par défaut** : Pas de front (API seule) ; alerte.delai_ticket_bloque_jours non utilisé (durée par règle) ; job quotidien 06:30 Africa/Casablanca
 **Impact si l'hypothèse est fausse** : Pages de gestion des règles à prévoir
 **Réponse utilisateur** : _en attente_
+
+### H-305 · P16-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 10:51
+**Question** : Front et versionnement de l'API publique ?
+**Hypothèse retenue par défaut** : Pas de front (API seule) ; /api/v1 = alias de /api réécrit avant routage, jeton accepté uniquement sur /api/v1, pas de document OpenAPI séparé
+**Impact si l'hypothèse est fausse** : Pages jetons/webhooks et OpenAPI v1 à prévoir
+**Réponse utilisateur** : _en attente_
+
+### H-306 · P16-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 10:51
+**Question** : Portée des webhooks et stockage du secret ?
+**Hypothèse retenue par défaut** : Webhook rattaché à un projet, géré par chef de projet/chef d'entité ; secret stocké en clair en base (nécessaire pour signer), jamais renvoyé ni journalisé ; pas de rotation (supprimer/recréer)
+**Impact si l'hypothèse est fausse** : Chiffrement au repos à prévoir avec la gestion des secrets (P18)
+**Réponse utilisateur** : _en attente_
+
+### H-307 · P16-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 10:51
+**Question** : Fiabilité de la livraison des webhooks ?
+**Hypothèse retenue par défaut** : File en mémoire sans outbox, 3 essais (1 s, 5 s), envois séquentiels, pas de journal de livraison ; redémarrage = livraisons perdues ; URL https publiques uniquement (SSRF), même en développement
+**Impact si l'hypothèse est fausse** : Outbox et journal à prévoir si besoin de garanties
+**Réponse utilisateur** : _en attente_
+
+### H-308 · P16-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 10:51
+**Question** : Limites des jetons ?
+**Hypothèse retenue par défaut** : 120 requêtes/min par jeton (réglable ApiPublique:LimiteParMinute), 20 jetons actifs/agent, 10 webhooks/projet, validité 1 à 365 jours ; pas de dernier_usage ; un jeton ne peut pas gérer les jetons
+**Impact si l'hypothèse est fausse** : Limite non paramétrable par jeton
+**Réponse utilisateur** : _en attente_

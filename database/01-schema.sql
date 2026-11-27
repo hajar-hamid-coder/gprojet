@@ -2251,3 +2251,48 @@ CREATE TABLE planif.execution_automatisation (
 CREATE INDEX ix_execution_automatisation_regle ON planif.execution_automatisation (regle_id, ticket_id);
 CREATE INDEX ix_execution_automatisation_projet ON planif.execution_automatisation (projet_id, date_execution);
 CREATE INDEX ix_execution_automatisation_ticket ON planif.execution_automatisation (ticket_id);
+
+-- =============================================================================
+-- API publique (P16-T05) — jetons d'accès personnels et webhooks sortants
+-- Le jeton n'est jamais stocké en clair (empreinte SHA-256, valeur affichée une seule fois) et ne donne jamais plus que les droits de son propriétaire.
+-- =============================================================================
+
+CREATE TABLE commun.jeton_acces (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    agent_id             uuid NOT NULL REFERENCES org.agent(id) ON DELETE CASCADE,
+    nom                  varchar(100) NOT NULL,
+    prefixe              varchar(12) NOT NULL,                                          -- début de la valeur (non secret), pour reconnaître le jeton
+    empreinte            varchar(64) NOT NULL,                                          -- SHA-256 hexadécimal de la valeur
+    portee               varchar(10) NOT NULL CHECK (portee IN ('LECTURE','ECRITURE')),
+    expire_le            timestamptz NOT NULL,                                          -- un jeton expire toujours
+    revoque_le           timestamptz,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_jeton_acces_empreinte ON commun.jeton_acces (empreinte);
+CREATE INDEX ix_jeton_acces_agent ON commun.jeton_acces (agent_id) WHERE NOT est_supprime;
+
+CREATE TABLE commun.webhook_sortant (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,  -- ne diffuse que les événements de son projet
+    nom                  varchar(100) NOT NULL,
+    url                  varchar(500) NOT NULL,
+    secret               varchar(80) NOT NULL,                                          -- clé HMAC-SHA256 de la signature ; jamais renvoyée après la création
+    evenements           text[] NOT NULL,
+    est_actif            boolean NOT NULL DEFAULT true,
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid,
+    CONSTRAINT ck_webhook_sortant_evenements CHECK (cardinality(evenements) >= 1
+        AND evenements <@ ARRAY['TICKET_CREE','TICKET_STATUT_MODIFIE','PHASE_VALIDEE','PHASE_REJETEE']::text[])
+);
+CREATE INDEX ix_webhook_sortant_projet ON commun.webhook_sortant (projet_id) WHERE NOT est_supprime;

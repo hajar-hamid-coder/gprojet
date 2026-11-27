@@ -697,6 +697,104 @@ namespace Gprojet.Backend.Repositories.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Commun.JetonAcces", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("agent_id");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<string>("Empreinte")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("empreinte");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset>("ExpireLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expire_le");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nom");
+
+                    b.Property<string>("Portee")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("portee");
+
+                    b.Property<string>("Prefixe")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("character varying(12)")
+                        .HasColumnName("prefixe");
+
+                    b.Property<DateTimeOffset?>("RevoqueLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("revoque_le");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("jeton_acces_pkey");
+
+                    b.HasIndex(new[] { "AgentId" }, "ix_jeton_acces_agent")
+                        .HasDatabaseName("ix_jeton_acces_agent")
+                        .HasFilter("NOT est_supprime");
+
+                    b.HasIndex(new[] { "Empreinte" }, "ux_jeton_acces_empreinte")
+                        .IsUnique()
+                        .HasDatabaseName("ux_jeton_acces_empreinte");
+
+                    b.ToTable("jeton_acces", "commun", t =>
+                        {
+                            t.HasCheckConstraint("jeton_acces_portee_check", "portee IN ('LECTURE','ECRITURE')");
+                        });
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Commun.Notification", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1040,6 +1138,96 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasFilter("NOT est_supprime");
 
                     b.ToTable("preference_notification", "commun");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Commun.WebhookSortant", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<bool>("EstActif")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_actif")
+                        .HasDefaultValueSql("true");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.PrimitiveCollection<List<string>>("Evenements")
+                        .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("evenements");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nom");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<string>("Secret")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("secret");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("url");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("webhook_sortant_pkey");
+
+                    b.HasIndex(new[] { "ProjetId" }, "ix_webhook_sortant_projet")
+                        .HasDatabaseName("ix_webhook_sortant_projet")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("webhook_sortant", "commun", t =>
+                        {
+                            t.HasCheckConstraint("ck_webhook_sortant_evenements", "cardinality(evenements) >= 1 AND evenements <@ ARRAY['TICKET_CREE','TICKET_STATUT_MODIFIE','PHASE_VALIDEE','PHASE_REJETEE']::text[]");
+                        });
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Conception.ActionEcran", b =>
@@ -10198,6 +10386,18 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Navigation("Parent");
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Commun.JetonAcces", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("jeton_acces_agent_id_fkey");
+
+                    b.Navigation("Agent");
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Commun.Notification", b =>
                 {
                     b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Destinataire")
@@ -10232,6 +10432,18 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasConstraintName("preference_notification_agent_id_fkey");
 
                     b.Navigation("Agent");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Commun.WebhookSortant", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("webhook_sortant_projet_id_fkey");
+
+                    b.Navigation("Projet");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Conception.ActionEcran", b =>
