@@ -74,11 +74,7 @@ public sealed class DiagrammesApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -142,7 +138,7 @@ public sealed class DiagrammesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Lien_cree_dans_l_editeur_cree_l_association_et_ses_deux_pattes_en_base()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var d = await NouveauDiagrammeAsync(c, TypeDiagrammeDto.Mcd, "Ventes");
         await PlacerAsync(c, d, c.Client, 10, 20);
@@ -179,7 +175,7 @@ public sealed class DiagrammesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Deplacer_un_element_ne_modifie_que_sa_position()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var d = await NouveauDiagrammeAsync(c, TypeDiagrammeDto.Mcd, "Ventes");
         var element = await PlacerAsync(c, d, c.Client, 10, 20);
@@ -212,7 +208,7 @@ public sealed class DiagrammesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Une_entite_figure_dans_un_diagramme_MCD_et_un_diagramme_de_classes()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var mcd = await NouveauDiagrammeAsync(c, TypeDiagrammeDto.Mcd, "Vue MCD");
         var classes = await NouveauDiagrammeAsync(c, TypeDiagrammeDto.Classes, "Vue classes");
@@ -252,7 +248,7 @@ public sealed class DiagrammesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Droits_observateur_et_statut_du_modele()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var d = await NouveauDiagrammeAsync(c, TypeDiagrammeDto.Mcd, "Ventes");
         var element = await PlacerAsync(c, d, c.Client, 10, 20);
@@ -280,7 +276,7 @@ public sealed class DiagrammesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Perimetre_diagramme_d_un_autre_perimetre_est_introuvable()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var d = await NouveauDiagrammeAsync(c, TypeDiagrammeDto.Mcd, "Ventes");
         var element = await PlacerAsync(c, d, c.Client, 10, 20);
@@ -322,7 +318,7 @@ public sealed class DiagrammesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Diagramme_documentaire_crud_texte_borne_et_liens_de_tickets()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var ticket = await TicketAsync(c);
         var lien = new CibleLienDiagrammeDto(TypeCibleLienDiagrammeDto.Ticket, ticket);
@@ -364,7 +360,7 @@ public sealed class DiagrammesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Diagramme_documentaire_liens_hors_perimetre_observateur_et_hors_perimetre_de_projet()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var dehors = Client(f, "dir2");
         var q = (await CreerAsync<ProjetDto>(dehors, "/api/projets", new CreerProjetDto("Projet Q", _dev))).Id;

@@ -85,11 +85,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -161,7 +157,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Modeles_versions_creer_lire_modifier_supprimer()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var v1 = await NouveauModeleAsync(c, "Premier");
         var v2 = await NouveauModeleAsync(c, "Second");
@@ -190,7 +186,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Modules_creer_lire_modifier_supprimer_et_regles()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var m = await NouveauModeleAsync(c);
         var url = $"{c.Racine}/{m.Id}/modules";
@@ -220,7 +216,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Enumerations_et_valeurs_creer_lire_modifier_supprimer_et_regles()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var m = await NouveauModeleAsync(c);
         var autre = await NouveauModeleAsync(c, "Autre");
@@ -270,7 +266,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Entites_creer_lire_modifier_supprimer_heritage_et_regles()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var m = await NouveauModeleAsync(c);
         var autre = await NouveauModeleAsync(c, "Autre");
@@ -320,7 +316,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Attributs_entite_et_association_types_proprietaire_et_regles()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var m = await NouveauModeleAsync(c);
         var autre = await NouveauModeleAsync(c, "Autre");
@@ -393,7 +389,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Associations_et_pattes_reflexive_role_obligatoire_et_regles()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var m = await NouveauModeleAsync(c);
         var autre = await NouveauModeleAsync(c, "Autre");
@@ -444,7 +440,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Index_et_leurs_attributs_creer_modifier_supprimer_et_regles()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var m = await NouveauModeleAsync(c);
         var mod = await NouveauModuleAsync(c, m);
@@ -482,7 +478,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Methodes_et_parametres_creer_modifier_supprimer_et_regles()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var m = await NouveauModeleAsync(c);
         var mod = await NouveauModuleAsync(c, m);
@@ -520,7 +516,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Droits_observateur_lit_sans_ecrire_et_modele_fige_est_en_lecture_seule()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var m = await NouveauModeleAsync(c);
         var mod = await NouveauModuleAsync(c, m);
@@ -552,7 +548,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Perimetre_modele_d_un_autre_perimetre_et_ressources_croisees_sont_introuvables()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var m = await NouveauModeleAsync(c);
         var mod = await NouveauModuleAsync(c, m);
@@ -656,7 +652,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Coherence_modele_a_sept_defauts_rapport_exact()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var m = await NouveauModeleAsync(c);
         var mod = await NouveauModuleAsync(c, m, "ref");
@@ -714,7 +710,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Coherence_modele_representatif_de_la_plateforme_zero_defaut()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var (m, _) = await ModeleRepresentatifAsync(c);
         (await ListerAsync<DefautCoherenceDto>(c.Chef, $"{c.Racine}/{m.Id}/coherence")).Should().BeEmpty();
@@ -782,7 +778,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Mld_cycle_generer_lire_regenerer_idempotent_puis_modifier_le_mcd_et_suppression_logique()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var (m, client, commande, passe) = await ModeleMldAsync(c);
         var racine = $"{c.Racine}/{m.Id}";
@@ -842,7 +838,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Mld_regeneration_apres_surcharge_conserve_la_surcharge_et_signale_le_conflit()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var (m, client, _, _) = await ModeleMldAsync(c);
         var racine = $"{c.Racine}/{m.Id}";
@@ -883,7 +879,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Mld_generation_refusee_si_erreur_de_coherence_droits_et_perimetre()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var (m, _, _, _) = await ModeleMldAsync(c);
         var racine = $"{c.Racine}/{m.Id}";
@@ -975,7 +971,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Mpd_script_sql_s_execute_sur_base_vierge_deux_fois_et_produit_le_schema_attendu()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var (m, planif) = await ModeleRepresentatifAsync(c);
         var racine = $"{c.Racine}/{m.Id}";
@@ -1067,7 +1063,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Mpd_surcharge_reprise_refus_si_erreur_de_coherence_et_perimetre()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var (m, _, _, _) = await ModeleMldAsync(c);
         var racine = $"{c.Racine}/{m.Id}";
@@ -1144,7 +1140,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Echange_export_import_export_identique_octet_par_octet()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var (m, planif) = await ModeleRepresentatifAsync(c);
         var racine = $"{c.Racine}/{m.Id}";
@@ -1195,7 +1191,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Echange_import_invalide_422_sans_rien_creer_et_version_inconnue_refusee()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         await NouveauModeleAsync(c);
         async Task<int> NombreAsync() => (await ListerAsync<ModeleDto>(c.Chef, c.Racine)).Count;
@@ -1257,7 +1253,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Echange_perimetre_404_hors_perimetre()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var m = await NouveauModeleAsync(c);
         var export = await ExportAsync(c.Chef, $"{c.Racine}/{m.Id}");
@@ -1287,7 +1283,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Retro_ingenierie_du_schema_de_reference_64_tables_et_associations_N_N()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         IReadOnlyList<TableCatalogue> catalogue = [];
         await SurBaseViergeAsync(async b =>
@@ -1335,7 +1331,7 @@ public sealed class ModelisationApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Modele_de_la_plateforme_du_depot_importe_sans_erreur_redonne_le_MPD_du_depot()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var dossier = Path.GetDirectoryName(SchemaSql.Chemin())!;
         var r = await ImportAsync(c.Chef, c.Racine, await File.ReadAllBytesAsync(Path.Combine(dossier, "modele-plateforme.json")));

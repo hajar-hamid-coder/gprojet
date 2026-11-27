@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-27 10:54 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-27 11:14 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ _Mis à jour le 2026-11-27 10:54 par scripts/backlog.py — ne pas modifier à l
 | P13 | Déploiement Docker | ✅ VALIDEE | sonnet | 5/5 |
 | P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
 | P15 | Qualité, recette et DevSecOps | ✅ VALIDEE | sonnet | 6/6 |
-| P16 | Documentation, méthodes agiles, automatisation et API | 🔄 EN_COURS | sonnet | 5/7 |
+| P16 | Documentation, méthodes agiles, automatisation et API | 🔄 EN_COURS | sonnet | 6/7 |
 | P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
 | P19 | Performance, recette finale et mise en production | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -924,13 +924,13 @@ _Mis à jour le 2026-11-27 10:54 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : jeton révoqué → 401 ; dépassement du débit → 429 ; signature HMAC vérifiable par le destinataire.
 
 ### P16-T06 · Imports Jira, Redmine, Trello, CSV, Excel
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P16-T05
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P16-T05
 
 **Explication** : assistants d'import avec correspondance des champs et des statuts, simulation avant import, rapport.
 **Test de validation** : tests : un export Jira d'exemple → tâches et tickets créés avec les bons statuts ; la simulation n'écrit rien.
 
 ### P16-T07 · Réduire la durée de la suite de tests complète
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : —
 
 **Explication** : mesure du 25/11/2026 (`python scripts/analyser-trx.py`) sur 1065 tests backend : 64 min au total ; 679 tests unitaires = 0,4 min (1 %) ; 386 tests d'intégration = 60 min (99 %). Trois classes (39 tests) pèsent 26 min (43 %) : `AntiFuiteProjetsTests` (14 tests, 10 min : balayage de tous les endpoints avec plusieurs profils, à conserver), `ModelisationApiTests` (22 tests, 9 min) et `RapportsPlanifiesTests` (3 tests de 135 s : e-mails .eml et ordonnanceur Quartz). Les 347 autres tests d'intégration ont une médiane de 3,2 s, dominée par le démarrage d'un `WebApplicationFactory<Program>` **par test** (51 classes, méthode `Fabrique()` appelée à chaque test). À faire dans cet ordre, en mesurant après chaque étape : (1) partager une seule fabrique par classe (`IClassFixture`) quand les tests ne modifient pas la configuration de l'application, en gardant l'isolation des données par suffixe ; (2) alléger les 3 classes lourdes sans réduire la couverture (application partagée, requêtes groupées, attente active remplacée par un déclenchement direct) ; (3) rendre le lancement de la suite complète indépendant de la session : option `--detache` de `scripts/tests-complets.py` (processus autonome qui survit à la fermeture de la session ou du terminal) et option `--attendre` (attend sa fin sans consommer de jetons). Contexte : le 26/11/2026 la suite lancée en arrière-plan par la session est morte avec elle, sans résultat. **Contraintes** : aucun test supprimé ni affaibli ; la suite complète ne se rejoue jamais dans le vérificateur. Exception assumée à la règle « pas de suite complète par tâche » : cette tâche se valide par une suite complète, lancée en arrière-plan par l'orchestrateur lui-même.
 **Test de validation** : `python scripts/tests-complets.py` → statut SUCCES avec au moins 1065 tests (aucun test retiré) et une durée ≤ 35 min (objectif visé : 25 à 30 min) ; `python scripts/analyser-trx.py` montre `AntiFuiteProjetsTests`, `ModelisationApiTests` et `RapportsPlanifiesTests` chacune sous 5 min ; `python scripts/tests-complets.py --detache` rend la main immédiatement et la suite continue après fermeture du terminal qui l'a lancée ; comparaison avant / après consignée dans `docs/TESTS.md`. Si l'objectif n'est pas atteignable, créer une hypothèse non bloquante avec les mesures.

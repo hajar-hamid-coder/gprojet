@@ -323,7 +323,7 @@ def suites_en_cours(age_max_h: int = 3) -> list[int]:
 
 
 def pid_vivant(pid: int | None) -> bool:
-    if not pid:
+    if not isinstance(pid, int) or pid <= 0:  # état écrit à la main, ou pid absent (None) : processus considéré mort
         return False
     try:
         if os.name == "nt":
@@ -342,7 +342,7 @@ def etat_suite(phase_id: str | None = None) -> dict | None:
     if not SUITE_ETAT.exists():
         return None
     try:
-        e = json.loads(SUITE_ETAT.read_text(encoding="utf-8"))
+        e = json.loads(SUITE_ETAT.read_text(encoding="utf-8", errors="replace"))
     except json.JSONDecodeError:
         return None
     if phase_id and e.get("phase") != phase_id:

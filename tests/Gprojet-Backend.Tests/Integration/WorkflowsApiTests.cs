@@ -53,12 +53,7 @@ public sealed class WorkflowsApiTests(PgTestFixture pg) : IAsyncLifetime
         await new NpgsqlCommand(sql, c).ExecuteNonQueryAsync();
     }
 
-    private WebApplicationFactory<Program> Fabrique() =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -78,7 +73,7 @@ public sealed class WorkflowsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Workflow_sans_statut_termine_est_invalide_et_ne_peut_pas_etre_defaut()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var admin = Client(f, "dir");
         var wf = await CreerAsync(admin);
         wf = await StatutAsync(admin, wf.Id, "A", CategorieDeStatut.AFaire, initial: true);
@@ -98,7 +93,7 @@ public sealed class WorkflowsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Seuls_les_chefs_administrent_les_workflows()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var reponse = await Client(f, "mb").PostAsJsonAsync(Base, new CreerWorkflowDto("X" + _sfx.ToUpperInvariant(), "Non", TypeDElement.Ticket));
         reponse.StatusCode.Should().Be(HttpStatusCode.Forbidden);
         (await Client(f, "mb").GetAsync(Base)).StatusCode.Should().Be(HttpStatusCode.OK);
@@ -107,7 +102,7 @@ public sealed class WorkflowsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task PeutTransiter_refuse_transition_non_declaree_et_transition_reservee_au_chef_de_projet()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var admin = Client(f, "dir");
         var wf = await CreerAsync(admin);
         wf = await StatutAsync(admin, wf.Id, "A", CategorieDeStatut.AFaire, initial: true, ordre: 1);

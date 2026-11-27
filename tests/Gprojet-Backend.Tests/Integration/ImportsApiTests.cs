@@ -38,7 +38,7 @@ public sealed class ImportsApiTests(PgTestFixture pg)
     public async Task Export_Jira_cree_taches_et_tickets_avec_les_bons_statuts_et_la_simulation_n_ecrit_rien()
     {
         var x = await SemerAsync();
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + x.S);
         var url = $"/api/projets/{x.Projet}/imports";
         var dto = Dto(FormatImport.Jira, JiraJson, x.Phase);
@@ -79,7 +79,7 @@ public sealed class ImportsApiTests(PgTestFixture pg)
     public async Task Export_Jira_CSV_estimation_en_secondes_description_multiligne_et_statuts_explicites()
     {
         var x = await SemerAsync();
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + x.S);
         var csv = "Summary,Issue key,Issue Type,Status,Priority,Parent,Original Estimate,Due Date,Description\r\n"
             + "\"Lot, A\",PRJ-1,Epic,\"To Do\",High,,14400,27/Dec/32 10:00 AM,\"Ligne 1\r\nLigne \"\"2\"\"\"\r\n"
@@ -99,7 +99,7 @@ public sealed class ImportsApiTests(PgTestFixture pg)
     public async Task Redmine_CSV_point_virgule_et_Trello_JSON_cartes_et_checklists()
     {
         var x = await SemerAsync();
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + x.S);
         var url = $"/api/projets/{x.Projet}/imports";
         var redmine = "#;Projet;Tracker;Statut;Priorité;Sujet;Tâche parente;Temps estimé\n"
@@ -135,7 +135,7 @@ public sealed class ImportsApiTests(PgTestFixture pg)
     public async Task Csv_generique_et_Excel_avec_correspondance_de_colonnes_les_formules_ne_sont_pas_executees()
     {
         var x = await SemerAsync();
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + x.S);
         var url = $"/api/projets/{x.Projet}/imports";
         var colonnes = new Dictionary<string, string> { ["titre"] = "Libellé", ["statut"] = "Avancement", ["type"] = "Nature", ["parent"] = "Rattaché à", ["cle"] = "Réf" };
@@ -169,7 +169,7 @@ public sealed class ImportsApiTests(PgTestFixture pg)
     public async Task Fichiers_invalides_ou_hors_perimetre_sont_refuses_sans_rien_ecrire()
     {
         var x = await SemerAsync();
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + x.S);
         var hors = Client(f, "hors" + x.S);
         var url = $"/api/projets/{x.Projet}/imports";
@@ -275,12 +275,7 @@ public sealed class ImportsApiTests(PgTestFixture pg)
         return (long)(await new NpgsqlCommand(sql, c).ExecuteScalarAsync())!;
     }
 
-    private WebApplicationFactory<Program> Fabrique() =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private static HttpClient Client(WebApplicationFactory<Program> f, string matricule)
     {

@@ -80,11 +80,7 @@ public sealed class ExigencesApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -147,7 +143,7 @@ public sealed class ExigencesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Numerotation_continue_par_projet_et_sans_doublon_en_concurrence()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p1 = await ProjetAsync(f);
         var p2 = await ProjetAsync(f);
 
@@ -172,7 +168,7 @@ public sealed class ExigencesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Demande_de_changement_acceptee_cree_la_version_2_et_conserve_la_version_1()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var v1 = await ExigenceAsync(f, p, titre: "Titre initial", description: "Description <b>initiale</b>");
         var story = await (await Client(f, "chefS").PostAsJsonAsync($"/api/projets/{p}/user-stories", new SaisieUserStoryDto("agent", "exporter", ExigenceId: v1.Id)))
@@ -216,7 +212,7 @@ public sealed class ExigencesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Decision_reservee_a_un_chef_autre_que_le_demandeur_et_motif_de_rejet_obligatoire()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var e = await ExigenceAsync(f, p);
 
@@ -246,7 +242,7 @@ public sealed class ExigencesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Critere_gherkin_invalide_refuse_et_user_story_limitee_au_meme_projet()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var autre = await ProjetAsync(f);
         var exigenceAutre = await ExigenceAsync(f, autre);
@@ -279,7 +275,7 @@ public sealed class ExigencesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Glossaire_terme_unique_par_projet_insensible_a_la_casse()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var autre = await ProjetAsync(f);
         var url = $"/api/projets/{p}/glossaire";
@@ -299,7 +295,7 @@ public sealed class ExigencesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Perimetre_observateur_et_statuts_des_exigences()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var e = await ExigenceAsync(f, p, "a1");
 
@@ -335,7 +331,7 @@ public sealed class ExigencesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Liste_filtrable_et_paginee_des_exigences_courantes()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         for (var i = 1; i <= 5; i++)
         {

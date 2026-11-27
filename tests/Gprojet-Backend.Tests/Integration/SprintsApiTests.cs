@@ -56,7 +56,7 @@ public sealed class SprintsApiTests(PgTestFixture pg)
               ('{tAutre}', '{tacheAutre}', '{autre}', 'PA-{s}-T1', {TypeTicket}, {StatutTicketInitial}, 'Autre', '{dir}');
             """);
 
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + s);
         var membre1 = Client(f, "m1" + s);
         var observateur = Client(f, "obs" + s);
@@ -204,12 +204,7 @@ public sealed class SprintsApiTests(PgTestFixture pg)
         return (string)(await new NpgsqlCommand(sql, c).ExecuteScalarAsync())!;
     }
 
-    private WebApplicationFactory<Program> Fabrique() =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private static HttpClient Client(WebApplicationFactory<Program> f, string matricule)
     {

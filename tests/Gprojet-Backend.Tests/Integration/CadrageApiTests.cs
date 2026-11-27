@@ -84,11 +84,7 @@ public sealed class CadrageApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -175,7 +171,7 @@ public sealed class CadrageApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Un_post_it_ajoute_par_un_client_apparait_chez_l_autre_de_la_meme_session_et_nulle_part_ailleurs()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var s = await SessionAsync(f, p);
         var autre = await SessionAsync(f, p);
@@ -226,7 +222,7 @@ public sealed class CadrageApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Mode_anonyme_l_auteur_est_absent_des_DTO_des_evenements_et_des_votes()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var s = await SessionAsync(f, p, anonyme: true);
         var (cxB, recusB) = await ConnecterAsync(f, "chefS", p, s.Id);
@@ -269,7 +265,7 @@ public sealed class CadrageApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Vote_unique_par_agent_et_par_post_it_limite_par_session_et_retrait()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var s = await SessionAsync(f, p);
         var c = Client(f, "a1");
@@ -298,7 +294,7 @@ public sealed class CadrageApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Conversion_d_un_post_it_cree_l_exigence_liee_une_seule_fois_et_reservee_a_l_animateur_ou_au_chef()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var s = await SessionAsync(f, p);
         var postIt = await PostItAsync(f, p, s.Id, "a1", "Exporter en PDF");
@@ -338,7 +334,7 @@ public sealed class CadrageApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Modeles_d_atelier_classement_RICE_et_note_de_cadrage_telechargeable()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var chef = Client(f, "chefS");
 
@@ -387,7 +383,7 @@ public sealed class CadrageApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Le_minuteur_est_calcule_par_le_serveur_et_reserve_a_l_animateur()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var s = await SessionAsync(f, p);
         var (cx, recus) = await ConnecterAsync(f, "a1", p, s.Id);
@@ -423,7 +419,7 @@ public sealed class CadrageApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Perimetre_observateur_session_close_et_limites()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var s = await SessionAsync(f, p);
 
@@ -456,7 +452,7 @@ public sealed class CadrageApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Conversions_et_votes_concurrents_du_meme_objet_donnent_un_seul_succes_et_un_409()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var s = await SessionAsync(f, p);
         var postIt = await PostItAsync(f, p, s.Id, "a1", "Concurrent");

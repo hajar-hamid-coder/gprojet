@@ -202,11 +202,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         _ids["DEV"] = Guid.Parse((await ScalarAsync("SELECT id FROM projet.type_projet WHERE code = 'DEV' AND NOT est_supprime"))!);
         _ids["modele"] = Guid.Parse((await ScalarAsync($"SELECT id FROM projet.modele_phase WHERE type_projet_id = '{Id("DEV")}' AND NOT est_supprime LIMIT 1"))!);
 
-        _f = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+        _f = pg.FabriqueStandard(); // application partagée : jamais disposée ici
 
         // P : D1 → V1 → S1, équipe (a1 actif ; agt ancien membre), jalon, RAID.
         _ids["P"] = await CreerAsync("dir", "Projet P");
@@ -238,7 +234,7 @@ public sealed class AntiFuiteProjetsTests(PgTestFixture pg) : IAsyncLifetime
         await PosterAsync<MembreProjetDto>("chefS", $"/api/projets/{Id("R")}/membres", new AjouterMembreDto(Id("agt")), m => m.Id);
     }
 
-    public async Task DisposeAsync() => await _f.DisposeAsync();
+    public Task DisposeAsync() => Task.CompletedTask;
 
     private static string Jour(int decalage) => Aujourdhui.AddDays(decalage).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 

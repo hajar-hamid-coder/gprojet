@@ -71,11 +71,7 @@ public sealed class DependancesApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -146,7 +142,7 @@ public sealed class DependancesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task A_B_C_puis_C_vers_A_refuse_cycle_422_et_controles_de_saisie()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, t) = await ProjetAsync(f, "A", "B", "C");
         var chef = Client(f, "chefS");
         var ab = await LierAsync(chef, p, t["A"], t["B"]);
@@ -186,7 +182,7 @@ public sealed class DependancesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Mode_bloquant_refuse_de_demarrer_B_avant_A()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, t) = await ProjetAsync(f, "A", "B", "C", "D");
         var a1 = Client(f, "a1");
         await LierAsync(a1, p, t["A"], t["B"]);
@@ -224,7 +220,7 @@ public sealed class DependancesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Mode_souple_exige_une_justification_et_enregistre_la_derogation()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, t) = await ProjetAsync(f, "A", "B");
         await Executer($"UPDATE projet.projet SET mode_ordonnancement = 'SOUPLE' WHERE id = '{p}'");
         var a1 = Client(f, "a1");

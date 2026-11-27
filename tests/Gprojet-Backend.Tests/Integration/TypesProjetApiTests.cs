@@ -50,12 +50,7 @@ public sealed class TypesProjetApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -73,7 +68,7 @@ public sealed class TypesProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Reordonner_et_supprimer_un_modele_gardent_des_ordres_1_a_n_sans_trou_ni_doublon()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var admin = Client(f, "dir");
         var type = await LireAsync<TypeProjetDto>(await admin.PostAsJsonAsync(Base, new CreerTypeProjetDto("T" + _sfx.ToUpperInvariant(), "Type test", null)));
 
@@ -106,7 +101,7 @@ public sealed class TypesProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Suppression_d_un_type_utilise_donne_409_sinon_suppression_logique_avec_ses_modeles()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var admin = Client(f, "dir");
         var utilise = await LireAsync<TypeProjetDto>(await admin.PostAsJsonAsync(Base, new CreerTypeProjetDto("U" + _sfx.ToUpperInvariant(), "Utilisé", null)));
         var libre = await LireAsync<TypeProjetDto>(await admin.PostAsJsonAsync(Base, new CreerTypeProjetDto("L" + _sfx.ToUpperInvariant(), "Libre", null)));
@@ -133,7 +128,7 @@ public sealed class TypesProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Regles_de_saisie_droits_et_concurrence()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var admin = Client(f, "dir");
         var simple = Client(f, "simple");
         var code = "R" + _sfx.ToUpperInvariant();

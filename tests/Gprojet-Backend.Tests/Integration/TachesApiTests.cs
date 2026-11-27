@@ -85,11 +85,7 @@ public sealed class TachesApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -146,7 +142,7 @@ public sealed class TachesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Wbs_2_3_apres_deplacement_et_recalcul_quand_les_phases_bougent()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var chef = Client(f, "chefS");
         var a = await PhaseAsync(chef, p, "A");
@@ -178,7 +174,7 @@ public sealed class TachesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Estimation_pert_4_6_14_donne_7_heures_et_validations()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var chef = Client(f, "chefS");
         var ph = await PhaseAsync(chef, p, "A");
@@ -217,7 +213,7 @@ public sealed class TachesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Responsable_non_membre_ou_observateur_400_membre_201()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var chef = Client(f, "chefS");
         var ph = await PhaseAsync(chef, p, "A");
@@ -236,7 +232,7 @@ public sealed class TachesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Suppression_refusee_409_si_dependance_droits_et_creations_paralleles()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var chef = Client(f, "chefS");
         var ph = await PhaseAsync(chef, p, "A");

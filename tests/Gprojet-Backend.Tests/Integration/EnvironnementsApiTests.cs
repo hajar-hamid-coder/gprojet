@@ -87,11 +87,7 @@ public sealed class EnvironnementsApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private sealed class SondeFactice(bool ok) : ISondeSante
     {
@@ -153,7 +149,7 @@ public sealed class EnvironnementsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Cycle_complet_creation_liste_modification_suppression_puis_recreation_du_meme_type()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
 
         var r = await PostAsync(f, p, "chefS", Dev(Id("a1")));
@@ -176,7 +172,7 @@ public sealed class EnvironnementsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Un_seul_environnement_par_type_et_projet_409_et_modification_vers_un_type_pris_409()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         (await PostAsync(f, p, "chefS", Dev())).StatusCode.Should().Be(HttpStatusCode.Created);
         (await PostAsync(f, p, "chefS", Dev())).StatusCode.Should().Be(HttpStatusCode.Conflict);
@@ -194,7 +190,7 @@ public sealed class EnvironnementsApiTests(PgTestFixture pg) : IAsyncLifetime
     [InlineData("https://admin:secret@dev.exemple.ma")]
     public async Task Url_non_http_ou_avec_identifiants_400(string url)
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         (await PostAsync(f, p, "chefS", Dev(null, url))).StatusCode.Should().Be(HttpStatusCode.BadRequest);
     }
@@ -202,7 +198,7 @@ public sealed class EnvironnementsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Longueurs_bornees_nom_vide_et_type_inconnu_400()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         (await PostAsync(f, p, "chefS", new(TypeDeEnvironnement.Dev, ""))).StatusCode.Should().Be(HttpStatusCode.BadRequest);
         (await PostAsync(f, p, "chefS", new(TypeDeEnvironnement.Dev, new string('n', 101)))).StatusCode.Should().Be(HttpStatusCode.BadRequest);
@@ -214,7 +210,7 @@ public sealed class EnvironnementsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Observateur_lit_mais_ecrit_403_et_chef_hors_perimetre_404()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var cree = (await (await PostAsync(f, p, "chefS", Dev())).Content.ReadFromJsonAsync<EnvironnementDto>())!;
 
@@ -233,7 +229,7 @@ public sealed class EnvironnementsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Responsable_hors_equipe_ou_inactif_422_et_environnement_d_un_autre_projet_404()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         foreach (var agent in new[] { "a3", "b1", "inactif" })
         {

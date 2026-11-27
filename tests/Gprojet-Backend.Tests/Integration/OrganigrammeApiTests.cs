@@ -73,12 +73,7 @@ public sealed class OrganigrammeApiTests(PgTestFixture pg) : IAsyncLifetime
 
     public Task DisposeAsync() => Task.CompletedTask;
 
-    private WebApplicationFactory<Program> Fabrique() =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -106,7 +101,7 @@ public sealed class OrganigrammeApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Deplacer_une_division_met_a_jour_ses_services_et_les_projets_portes()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
         var v1 = await LireAsync(await http.GetAsync($"/api/organisation/entites/{Id("V1")}"));
 
@@ -127,7 +122,7 @@ public sealed class OrganigrammeApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Rattacher_un_service_a_une_direction_donne_400()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
         var s2 = await LireAsync(await http.GetAsync($"/api/organisation/entites/{Id("S2")}"));
 
@@ -143,7 +138,7 @@ public sealed class OrganigrammeApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Un_agent_ne_dirige_qu_une_entite_409()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
         var s2 = await LireAsync(await http.GetAsync($"/api/organisation/entites/{Id("S2")}"));
 
@@ -159,7 +154,7 @@ public sealed class OrganigrammeApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Un_agent_simple_et_un_chef_hors_perimetre_sont_refuses_403()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var s1 = await LireAsync(await Client(f, "chefS1").GetAsync($"/api/organisation/entites/{Id("S1")}"));
         var modification = new ModifierEntiteDto("Libellé", null, s1.Version);
 
@@ -177,7 +172,7 @@ public sealed class OrganigrammeApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Une_modification_concurrente_donne_409()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
         var s2 = await LireAsync(await http.GetAsync($"/api/organisation/entites/{Id("S2")}"));
 
@@ -192,7 +187,7 @@ public sealed class OrganigrammeApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Un_deplacement_perime_annule_aussi_la_mise_a_jour_du_sous_arbre()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
         var v1 = await LireAsync(await http.GetAsync($"/api/organisation/entites/{Id("V1")}"));
         await http.PutAsJsonAsync($"/api/organisation/entites/{Id("V1")}", new ModifierEntiteDto("Modifié", null, v1.Version));
@@ -207,7 +202,7 @@ public sealed class OrganigrammeApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Creer_puis_desactiver_et_refus_si_sous_entites_actives()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
 
         var creation = await http.PostAsJsonAsync("/api/organisation/entites", new CreerEntiteDto("N" + _sfx, "Nouveau", "NV", NiveauOrganigramme.Service, Id("V2")));
@@ -233,7 +228,7 @@ public sealed class OrganigrammeApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task La_lecture_est_limitee_au_perimetre()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
 
         var arbre = await Client(f, "chef1").GetFromJsonAsync<EntiteOrganisationnelleDto[]>("/api/organisation/entites");
         var horsPerimetre = await Client(f, "chef1").GetAsync($"/api/organisation/entites/{Id("S3")}");
@@ -249,7 +244,7 @@ public sealed class OrganigrammeApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task La_liste_porte_le_responsable_et_l_effectif_direct()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
 
         var arbre = await Client(f, "chef1").GetFromJsonAsync<EntiteOrganisationnelleDto[]>("/api/organisation/entites");
         var v1 = arbre!.Single(e => e.Id == Id("V1"));

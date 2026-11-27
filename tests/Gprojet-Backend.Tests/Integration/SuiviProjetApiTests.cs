@@ -84,11 +84,7 @@ public sealed class SuiviProjetApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -139,7 +135,7 @@ public sealed class SuiviProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Risque_sans_probabilite_400_complet_criticite_calculee_action_sans_probabilite_201()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var chef = Client(f, "chefS");
 
@@ -182,7 +178,7 @@ public sealed class SuiviProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Responsable_membre_du_projet_ou_chef_de_l_entite_sinon_422()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
 
         (await StatutRaidAsync(f, p, "chefS", Risque(Id("a1")))).Should().Be(HttpStatusCode.Created); // membre
@@ -198,7 +194,7 @@ public sealed class SuiviProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Jalon_depasse_non_atteint_est_en_retard_calcule_meme_sans_reecriture()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var chef = Client(f, "chefS");
         var hier = Aujourdhui.AddDays(-1);
@@ -238,7 +234,7 @@ public sealed class SuiviProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Phase_du_projet_acceptee_phase_d_un_autre_projet_422()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var autre = await ProjetEnCoursAsync(f);
         var phase = Guid.Parse((await ScalarAsync($"SELECT id FROM planif.phase WHERE projet_id = '{p}' AND NOT est_supprime ORDER BY ordre LIMIT 1"))!);
@@ -254,7 +250,7 @@ public sealed class SuiviProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Lecture_dans_le_perimetre_ecriture_reservee_aux_acteurs_du_projet()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var jalon = await CreerJalonAsync(f, p, new("Recette", Aujourdhui.AddDays(20)));
         var saisie = new SaisieJalonDto("Jalon", Aujourdhui.AddDays(2));
@@ -300,7 +296,7 @@ public sealed class SuiviProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Projet_cloture_en_lecture_seule_422()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var jalon = await CreerJalonAsync(f, p, new("Recette", Aujourdhui.AddDays(20)));
         await Executer($"UPDATE projet.projet SET statut = 'CLOTURE' WHERE id = '{p}'");
@@ -318,7 +314,7 @@ public sealed class SuiviProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task La_lecture_du_projet_expose_les_indicateurs_PeutEcrireSuivi_et_PeutGererEquipe()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f); // a1 membre, a2 observateur, chefS non membre
 
         async Task<(bool Suivi, bool Equipe)> LireAsync(string agent)

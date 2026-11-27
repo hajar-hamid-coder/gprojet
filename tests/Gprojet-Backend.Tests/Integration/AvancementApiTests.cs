@@ -70,11 +70,7 @@ public sealed class AvancementApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -184,7 +180,7 @@ public sealed class AvancementApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Ticket_termine_remonte_avancement_tache_phase_et_projet_puis_second_ticket()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, _) = await ProjetAsync(f);
         await Executer($"UPDATE planif.phase SET est_supprime = true WHERE projet_id = '{p}'"); // phase par défaut de l'aide : écartée
         var chef = Client(f, "chefS");
@@ -222,7 +218,7 @@ public sealed class AvancementApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Avancement_de_la_phase_precedente_debloque_le_demarrage_en_chevauchement()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, _) = await ProjetAsync(f);
         await Executer($"UPDATE planif.phase SET est_supprime = true WHERE projet_id = '{p}'"); // phase par défaut de l'aide : écartée
         var chef = Client(f, "chefS");

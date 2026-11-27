@@ -83,11 +83,7 @@ public sealed class EcransApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -158,7 +154,7 @@ public sealed class EcransApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Numerotation_ECR_continue_crud_filtre_droits_et_perimetre()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p1 = await ProjetAsync(f);
         var p2 = await ProjetAsync(f);
         var chef = Client(f, "chefS");
@@ -206,7 +202,7 @@ public sealed class EcransApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Champ_lie_a_un_attribut_obligatoire_herite_la_contrainte_et_ne_peut_pas_la_relacher()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var chef = Client(f, "chefS");
         var m = await ModeleAsync(chef, p);
@@ -242,7 +238,7 @@ public sealed class EcransApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Champ_lie_a_un_attribut_d_un_autre_projet_est_refuse()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p1 = await ProjetAsync(f);
         var p2 = await ProjetAsync(f);
         var chef = Client(f, "chefS");
@@ -260,7 +256,7 @@ public sealed class EcransApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Ordre_des_champs_dense_apres_reordonnancement_suppression_et_concurrence()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var chef = Client(f, "chefS");
         var ecran = (await EcranAsync(chef, p)).Ecran;
@@ -298,7 +294,7 @@ public sealed class EcransApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Creation_des_champs_depuis_l_entite_suit_l_ordre_du_modele_et_est_idempotente()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var chef = Client(f, "chefS");
         var m = await ModeleAsync(chef, p);
@@ -319,7 +315,7 @@ public sealed class EcransApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Parcours_arborescence_et_cible_dans_le_meme_projet()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var p2 = await ProjetAsync(f);
         var chef = Client(f, "chefS");
@@ -362,7 +358,7 @@ public sealed class EcransApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Le_generateur_lit_les_fiches_dans_l_ordre_avec_l_attribut_lie()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetAsync(f);
         var chef = Client(f, "chefS");
         var m = await ModeleAsync(chef, p);

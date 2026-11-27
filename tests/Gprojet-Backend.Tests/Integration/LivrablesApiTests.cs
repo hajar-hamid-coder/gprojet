@@ -43,7 +43,7 @@ public sealed class LivrablesApiTests(PgTestFixture pg)
               ('{mod1}', 'Dossier', 'dossier', 'Dossiers'), ('{mod1}', 'Pièce', 'piece', 'Pièces'), ('{mod2}', 'Nature', 'nature', 'Natures');
             """);
 
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + s);
         var url = $"/api/projets/{projet}/livrables";
 
@@ -97,12 +97,7 @@ public sealed class LivrablesApiTests(PgTestFixture pg)
         await new NpgsqlCommand(sql, c).ExecuteNonQueryAsync();
     }
 
-    private WebApplicationFactory<Program> Fabrique() =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private static HttpClient Client(WebApplicationFactory<Program> f, string matricule)
     {

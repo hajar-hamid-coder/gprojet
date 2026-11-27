@@ -2,6 +2,8 @@ using System.Diagnostics;
 using Gprojet.Backend.Common;
 using Gprojet.Backend.Repositories;
 using Gprojet.Backend.Repositories.Audit;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
@@ -26,12 +28,14 @@ public sealed class PgTestFixture : IAsyncLifetime
     private readonly NpgsqlConnectionStringBuilder _admin;
     private readonly bool _fournie;
     private readonly Lazy<Task<string>> _demo;
+    private readonly Lazy<Task<string>> _isolee;
     private bool _demarreeParNous;
     private string _script = null!;
 
     public PgTestFixture()
     {
         _demo = new(CreerBaseDemoAsync);
+        _isolee = new(CreerBaseIsoleeAsync);
         var fournie = Environment.GetEnvironmentVariable("GP_TEST_CONNECTION");
         _fournie = !string.IsNullOrWhiteSpace(fournie);
         // GP_TEST_CONNECTION = serveur fourni par la CI : seule la base jetable gp_it_* est migrée, jamais la base désignée ; Database=gprojet refusée (base de dev).
@@ -53,6 +57,25 @@ public sealed class PgTestFixture : IAsyncLifetime
         new(new DbContextOptionsBuilder<GpDbContext>().UseNpgsql(Chaine)
             .AddInterceptors(new AuditInterceptor(utilisateur ?? new UtilisateurFactice(), horloge ?? new HorlogeFactice(), new ContexteRequete()))
             .Options);
+
+    private WebApplicationFactory<Program>? _standard;
+    private readonly object _verrou = new();
+
+    /// <summary>
+    /// Application unique partagée par toutes les classes dont la configuration est la configuration standard (Development + base de test) :
+    /// le démarrage d'un hôte (≈ 3 s) n'est payé qu'une fois. Ne jamais la disposer ; l'isolation des données reste le suffixe aléatoire de chaque test.
+    /// </summary>
+    public WebApplicationFactory<Program> FabriqueStandard()
+    {
+        lock (_verrou)
+        {
+            return _standard ??= new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
+            {
+                b.UseEnvironment("Development");
+                b.UseSetting("ConnectionStrings:Gp", Chaine);
+            });
+        }
+    }
 
     public async Task InitializeAsync()
     {
@@ -76,6 +99,18 @@ public sealed class PgTestFixture : IAsyncLifetime
     /// </summary>
     public Task<string> ChaineDemoAsync() => _demo.Value;
 
+    /// <summary>
+    /// Troisième base jetable, migrée et vide, pour les tests qui parcourent TOUTES les données (rapports planifiés : un courriel par chef de la base) :
+    /// sur la base partagée, leur durée croît avec le volume laissé par les autres classes. Créée au premier appel.
+    /// </summary>
+    public Task<string> ChaineIsoleeAsync() => _isolee.Value;
+
+    private async Task<string> CreerBaseIsoleeAsync()
+    {
+        await CreerEtMigrerAsync(_base + "_iso");
+        return ChainePour(_base + "_iso");
+    }
+
     private async Task<string> CreerBaseDemoAsync()
     {
         var chaine = ChainePour(_base + "_demo");
@@ -87,7 +122,9 @@ public sealed class PgTestFixture : IAsyncLifetime
         return chaine;
     }
 
-    private string ChainePour(string nom) => new NpgsqlConnectionStringBuilder(_admin.ConnectionString) { Database = nom }.ConnectionString;
+    // Pooling actif sur les bases de test (la chaîne d'administration l'a désactivé) : sans lui, chaque commande EF ouvre une connexion PostgreSQL neuve
+    // (processus serveur + authentification, 30 à 100 ms sous Windows), soit l'essentiel des 0,3 à 0,6 s mesurées par requête HTTP.
+    private string ChainePour(string nom) => new NpgsqlConnectionStringBuilder(_admin.ConnectionString) { Database = nom, Pooling = true }.ConnectionString;
 
     private static string RacineDepot()
     {
@@ -115,6 +152,7 @@ public sealed class PgTestFixture : IAsyncLifetime
 
     public Task DisposeAsync()
     {
+        _standard?.Dispose();
         if (_demarreeParNous)
         {
             Python("arreter");
@@ -123,7 +161,7 @@ public sealed class PgTestFixture : IAsyncLifetime
         {
             using var admin = new NpgsqlConnection(_admin.ConnectionString);
             admin.Open();
-            foreach (var nom in new[] { _base, _base + "_demo" })
+            foreach (var nom in new[] { _base, _base + "_demo", _base + "_iso" })
             {
                 using var cmd = new NpgsqlCommand($"DROP DATABASE IF EXISTS {nom} WITH (FORCE)", admin);
                 cmd.ExecuteNonQuery();

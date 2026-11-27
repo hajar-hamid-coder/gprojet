@@ -111,11 +111,7 @@ public sealed class PlanChargeApiTests(PgTestFixture pg) : IAsyncLifetime
 
     public Task DisposeAsync() => Task.CompletedTask;
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -134,7 +130,7 @@ public sealed class PlanChargeApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Agents_capacite_charge_hors_projet_taux_et_statuts_chiffres()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
 
         var lignes = (await LireAsync(Client(f, "chefS"), "agent")).ToDictionary(l => l.Id);
 
@@ -151,7 +147,7 @@ public sealed class PlanChargeApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Taux_du_service_de_la_division_et_de_la_direction_sont_ponderes_et_non_une_moyenne_de_taux()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var dir = Client(f, "dir");
 
         // Service S1 : capacité 64 + 36 + 68 + 72 = 240 h = 30 j ; charge 56 + 4 + 100 = 160 h = 20 j ; hors projet 8 + 2 + 4 = 14 h = 1,75 j ;
@@ -170,7 +166,7 @@ public sealed class PlanChargeApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Perimetre_hierarchique_entite_hors_perimetre_404_et_agent_sans_entite_403()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chefS = Client(f, "chefS");
 
         (await LireAsync(chefS, "service")).Should().ContainSingle().Which.Id.Should().Be(Id("S1"));
@@ -192,7 +188,7 @@ public sealed class PlanChargeApiTests(PgTestFixture pg) : IAsyncLifetime
     [InlineData("niveau=agent")]
     public async Task Periode_invalide_donne_400(string requete)
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
 
         (await Client(f, "dir").GetAsync($"/api/temps/plan-de-charge?{requete}")).StatusCode.Should().Be(HttpStatusCode.BadRequest);
     }

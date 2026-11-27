@@ -91,12 +91,7 @@ public sealed partial class ProjetsApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -121,7 +116,7 @@ public sealed partial class ProjetsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Les_entites_de_creation_sont_celles_dirigees_ou_deleguees_et_un_agent_recoit_403()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var deux = await Client(f, "chefS2").GetFromJsonAsync<List<EntiteCreationDto>>($"{Base}/entites-creation");
         deux!.Select(e => e.Id).Should().BeEquivalentTo([Id("S1"), Id("S2")]);
         (await Client(f, "chefS").GetFromJsonAsync<List<EntiteCreationDto>>($"{Base}/entites-creation"))!.Select(e => e.Id).Should().Equal(Id("S1"));
@@ -131,7 +126,7 @@ public sealed partial class ProjetsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Un_agent_simple_ou_un_delegataire_sans_droit_de_creation_recoit_403()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         (await Client(f, "simple").PostAsJsonAsync(Base, Saisie())).StatusCode.Should().Be(HttpStatusCode.Forbidden);
         (await Client(f, "sansDroit").PostAsJsonAsync(Base, Saisie())).StatusCode.Should().Be(HttpStatusCode.Forbidden);
         (await ScalarAsync($"SELECT count(*) FROM projet.projet WHERE createur_id IN ('{Id("simple")}', '{Id("sansDroit")}')")).Should().Be("0");
@@ -140,7 +135,7 @@ public sealed partial class ProjetsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Un_chef_de_service_cree_un_projet_EN_COURS_porte_par_son_service_avec_les_7_phases_DEV()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chefS = Client(f, "chefS");
         var r = await chefS.PostAsJsonAsync(Base, Saisie("Portail citoyen"));
         var projet = await CreeAsync(r);
@@ -169,7 +164,7 @@ public sealed partial class ProjetsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Un_directeur_ou_un_chef_de_division_cree_un_projet_EN_AFFECTATION_sans_entite_porteuse()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         foreach (var (agent, entite, chemin) in new[] { ("dir", "D1", Chemin("D1")), ("chefV", "V1", Chemin("D1", "V1")) })
         {
             var projet = await CreeAsync(await Client(f, agent).PostAsJsonAsync(Base, Saisie()));
@@ -184,7 +179,7 @@ public sealed partial class ProjetsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Un_delegataire_cree_au_nom_de_l_entite_deleguee_et_doit_la_preciser_s_il_en_a_plusieurs()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var parDelegation = await CreeAsync(await Client(f, "deleg").PostAsJsonAsync(Base, Saisie()));
         parDelegation.CreateurId.Should().Be(Id("deleg"));
         parDelegation.EntiteCreatriceId.Should().Be(Id("S1"));
@@ -202,7 +197,7 @@ public sealed partial class ProjetsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Saisie_invalide_type_inconnu_ou_inactif_sont_refuses()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chefS = Client(f, "chefS");
         var inactif = Guid.CreateVersion7();
         await Executer($"INSERT INTO projet.type_projet (id, code, libelle, actif) VALUES ('{inactif}', 'I{_sfx.ToUpperInvariant()}', 'Inactif', false);");
@@ -216,7 +211,7 @@ public sealed partial class ProjetsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Vingt_creations_paralleles_donnent_vingt_codes_distincts_et_consecutifs()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var clients = Enumerable.Range(0, 20).Select(_ => Client(f, "chefS")).ToList();
         var reponses = await Task.WhenAll(clients.Select((c, i) => c.PostAsJsonAsync(Base, Saisie($"Parallèle {i}"))));
         var projets = await Task.WhenAll(reponses.Select(CreeAsync));

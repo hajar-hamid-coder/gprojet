@@ -36,7 +36,7 @@ public sealed class WikiApiTests(PgTestFixture pg)
             INSERT INTO projet.membre_projet (projet_id, agent_id, role_projet) VALUES ('{projet}', '{obs}', 'OBSERVATEUR');
             """);
 
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + s);
         var url = $"/api/projets/{projet}/wiki";
 
@@ -129,7 +129,7 @@ public sealed class WikiApiTests(PgTestFixture pg)
               ('{tacheS}', '{secret}', 'PS-{s}-T1', {TypeTicket}, {StatutTicket}, 'Titre confidentiel', '{hors}');
             """);
 
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + s);
         var contenu = $"Voir [[ticket:PR-{s}-T1]], [[ticket:PS-{s}-T1]], [[ticket:INCONNU-1]] et encore [[ticket:PR-{s}-T1]].";
         var page = await Creer(chef, $"/api/projets/{projet}/wiki", new SaisiePageWikiDto(null, "Liens", contenu, 0, null, null));
@@ -154,12 +154,7 @@ public sealed class WikiApiTests(PgTestFixture pg)
         await new NpgsqlCommand(sql, c).ExecuteNonQueryAsync();
     }
 
-    private WebApplicationFactory<Program> Fabrique() =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private static HttpClient Client(WebApplicationFactory<Program> f, string matricule)
     {

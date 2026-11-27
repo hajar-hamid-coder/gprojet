@@ -1189,3 +1189,10 @@
 - **2026-11-27 11:12** — Hypothèse H-312 créée pour P16-T06 (bloquante : non).
 - **2026-11-27 11:12** — NOTE P16-T06 — exécuteur sonnet OK (essai 1) : architecture+tâche+module 42/42, documentation/dogfooding/Tickets 9/9 ; aucune table ; non commité → verificateur
 - **2026-11-27 11:14** — NOTE P16-T06 — vérificateur OK (essai 1) : Imports+LecteursImport+Architecture 42/42, Dogfooding+Documentation 5/5
+- **2026-11-27 11:14** — NOTE P16-T06 — commit cada055
+- **2026-11-27 11:14** — P16-T06 EN_COURS → A_VALIDER — preuve : Imports+LecteursImport+Architecture 42/42, Dogfooding+Documentation 5/5 (vérificateur rejoué); vérificateur OK; commit cada055
+- **2026-11-27 11:14** — P16-T07 NON_FAIT → EN_COURS
+- **2026-11-27 11:14** — NOTE P16-T07 — délégué à general-purpose (modèle sonnet) (essai 1)
+- **2026-11-27 12:42** — NOTE P16-T07 — exécuteur sonnet OK (essai 1) : lots ciblés 425/425, pooling Npgsql activé, FabriqueStandard partagée, --detache/--attendre, correctif pid_vivant ; non commité ; suite complète lancée détachée (pid 17508) pour la preuve
+- **2026-11-27 12:46** — Suite complète P16 : SUCCES — 1524/1524 réussis, 0 échec(s), 0 ignoré(s), 4.1 min
+- **2026-11-27 12:47** — NOTE P16-T07 — vérificateur OK (essai 1) : tests/assertions inchangés (AntiFuite 14, Modelisation 22, Rapports 3), Architecture 27/27 ; suite complète 1524/1524 en 4.1 min

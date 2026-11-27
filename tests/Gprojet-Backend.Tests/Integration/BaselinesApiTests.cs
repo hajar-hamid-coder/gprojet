@@ -75,11 +75,7 @@ public sealed class BaselinesApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -157,7 +153,7 @@ public sealed class BaselinesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Deux_baselines_coexistent_et_la_comparaison_donne_l_ecart_exact_par_tache_apres_glissement()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var (p, t) = await ProjetAsync(f);
         var chef = Client(f, "chefS");
 

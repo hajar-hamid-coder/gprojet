@@ -80,11 +80,7 @@ public sealed class VersionsModelesApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -181,7 +177,7 @@ public sealed class VersionsModelesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Copie_profonde_puis_comparaison_liste_exactement_les_changements()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var v2 = await CreerAsync<ModeleDto>(c.Chef, $"{c.Url()}/versions", new { });
         v2.NumeroVersion.Should().Be(2);
@@ -247,7 +243,7 @@ public sealed class VersionsModelesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Copie_en_echec_ne_cree_aucune_version()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         // Une donnée héritée que le CHECK ne retiendrait plus : la copie échoue à mi-parcours et la transaction annule tout.
         var definition = (await ScalarAsync("SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conname = 'module_schema_bd_check'"))!;
@@ -268,7 +264,7 @@ public sealed class VersionsModelesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Circuit_de_validation_roles_coherence_trace_et_notifications()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var url = c.Url();
         var chemin = $"/api/projets/{c.Projet}/modeles";
@@ -335,7 +331,7 @@ public sealed class VersionsModelesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Modele_fige_refuse_toute_ecriture_sur_chaque_famille_de_routes()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var u = c.Url();
         var attrAssoc = await CreerAsync<AttributDto>(c.Chef, $"{u}/associations/{c.Lien.Association.Id}/attributs", new SaisieAttributDto("Date", "date_passe", TypeLogiqueDto.Date));
@@ -425,7 +421,7 @@ public sealed class VersionsModelesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Exports_svg_et_pdf_lisibles_et_refus_des_cas_non_pris_en_charge()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         var u = $"{c.Url()}/diagrammes";
 
@@ -453,7 +449,7 @@ public sealed class VersionsModelesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Exports_avec_des_noms_hostiles_restent_du_xml_bien_forme_sans_balise_injectee()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var c = await ContexteAsync(f);
         // Les noms libres (entité, association, diagramme) ne sont pas filtrés par un CHECK : on y injecte du balisage.
         const string Hostile = "<script>alert(1)</script> & \"q\" 'a'";

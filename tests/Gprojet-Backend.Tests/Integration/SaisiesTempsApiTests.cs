@@ -76,11 +76,7 @@ public sealed class SaisiesTempsApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -158,7 +154,7 @@ public sealed class SaisiesTempsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Saisie_projet_nominale_deduit_le_projet_cree_la_feuille_a_la_demande_et_la_lecture_ne_cree_rien()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, taches) = await ProjetAsync(f, "T1");
         var a1 = Client(f, "a1");
         var projet = await CategorieAsync(true);
@@ -190,7 +186,7 @@ public sealed class SaisiesTempsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Hors_projet_accepte_sans_tache_et_refuse_avec_tache_projet_exige_la_tache_categorie_inactive_refusee()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (_, taches) = await ProjetAsync(f, "T1");
         var a1 = Client(f, "a1");
         var horsProjet = await CategorieAsync(false);
@@ -209,7 +205,7 @@ public sealed class SaisiesTempsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Ticket_d_une_autre_tache_refuse_non_membre_refuse_projet_clos_refuse()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, taches) = await ProjetAsync(f, "T1", "T2");
         var a1 = Client(f, "a1");
         var projet = await CategorieAsync(true);
@@ -230,7 +226,7 @@ public sealed class SaisiesTempsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Plafond_de_24_heures_par_jour_a_la_creation_et_a_la_modification()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         await ProjetAsync(f);
         var a1 = Client(f, "a1");
         var c = await CategorieAsync(false);
@@ -246,7 +242,7 @@ public sealed class SaisiesTempsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Saisies_paralleles_ne_depassent_jamais_24_heures()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         await ProjetAsync(f);
         var c = await CategorieAsync(false);
         var clients = Enumerable.Range(0, 10).Select(_ => Client(f, "a2")).ToArray();
@@ -267,7 +263,7 @@ public sealed class SaisiesTempsApiTests(PgTestFixture pg) : IAsyncLifetime
     [InlineData("BROUILLON", true)]
     public async Task Feuille_en_lecture_seule_selon_le_statut(string statut, bool modifiable)
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         await ProjetAsync(f);
         var a1 = Client(f, "a1");
         var c = await CategorieAsync(false);
@@ -282,7 +278,7 @@ public sealed class SaisiesTempsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Un_agent_ne_voit_ni_ne_modifie_la_feuille_d_un_autre()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         await ProjetAsync(f);
         var c = await CategorieAsync(false);
         var saisie = await CreerOkAsync(Client(f, "a1"), Dto(c, 2m));

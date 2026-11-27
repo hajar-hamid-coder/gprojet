@@ -58,14 +58,10 @@ public sealed class ValidationPhaseApiTests(PgTestFixture pg) : IAsyncLifetime
         sql += $"INSERT INTO org.delegation (delegant_id, delegataire_id, entite_id, date_debut, date_fin, peut_valider) VALUES ('{Id("chefS")}', '{Id("delegVal")}', '{Id("S1")}', '{Jour(-2)}', '{Jour(10)}', true);";
         await Executer(sql);
         _dev = Guid.Parse((await ScalarAsync("SELECT id FROM projet.type_projet WHERE code = 'DEV' AND NOT est_supprime"))!);
-        _f = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+        _f = pg.FabriqueStandard(); // application partagée : jamais disposée ici
     }
 
-    public async Task DisposeAsync() => await _f.DisposeAsync();
+    public Task DisposeAsync() => Task.CompletedTask;
 
     private static string Jour(int decalage) => Aujourdhui.AddDays(decalage).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 

@@ -71,12 +71,7 @@ public sealed class DelegationsAbsencesApiTests(PgTestFixture pg) : IAsyncLifeti
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -97,7 +92,7 @@ public sealed class DelegationsAbsencesApiTests(PgTestFixture pg) : IAsyncLifeti
     [Fact]
     public async Task Une_delegation_active_donne_le_droit_de_creer_un_projet_mais_pas_les_autres()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var cheminS1 = Chemin("D1", "V1", "S1");
         (await PeutAsync(f, Id("agS1"), DroitDelegable.CreerProjet, cheminS1, Aujourdhui)).Should().BeFalse();
 
@@ -115,7 +110,7 @@ public sealed class DelegationsAbsencesApiTests(PgTestFixture pg) : IAsyncLifeti
     [Fact]
     public async Task Une_delegation_hors_dates_ne_donne_aucun_droit()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var reponse = await Client(f, "chef1").PostAsJsonAsync("/api/organisation/delegations", Delegation("V1", "agS1", 10, 20));
 
         reponse.StatusCode.Should().Be(HttpStatusCode.Created);
@@ -128,7 +123,7 @@ public sealed class DelegationsAbsencesApiTests(PgTestFixture pg) : IAsyncLifeti
     [Fact]
     public async Task Seul_le_responsable_de_l_entite_delegue_et_les_donnees_sont_controlees()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
 
         var autreChef = await Client(f, "chef2").PostAsJsonAsync("/api/organisation/delegations", Delegation("V1", "agS1", -1, 5));
         var simple = await Client(f, "simple").PostAsJsonAsync("/api/organisation/delegations", Delegation("S1", "agS1", -1, 5));
@@ -148,7 +143,7 @@ public sealed class DelegationsAbsencesApiTests(PgTestFixture pg) : IAsyncLifeti
     [Fact]
     public async Task La_revocation_est_logique_et_reservee_au_delegant()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var creee = (await (await Client(f, "chef1").PostAsJsonAsync("/api/organisation/delegations", Delegation("V1", "agS1", -1, 5)))
             .Content.ReadFromJsonAsync<DelegationDto>())!;
 
@@ -172,7 +167,7 @@ public sealed class DelegationsAbsencesApiTests(PgTestFixture pg) : IAsyncLifeti
     [Fact]
     public async Task Les_absences_respectent_le_perimetre_et_refusent_les_chevauchements()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var debut = Aujourdhui.AddDays(40);
         DeclarerAbsenceDto Absence(Guid? agent, int d, int fin, bool demi = false) => new(agent, debut.AddDays(d), debut.AddDays(fin), TypeAbsenceDto.Conge, demi, null);
 
@@ -201,7 +196,7 @@ public sealed class DelegationsAbsencesApiTests(PgTestFixture pg) : IAsyncLifeti
     [Fact]
     public async Task Les_jours_ouvres_excluent_week_ends_feries_et_absences()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var lundi = new DateOnly(2031, 3, 3);
         lundi.DayOfWeek.Should().Be(DayOfWeek.Monday);
 

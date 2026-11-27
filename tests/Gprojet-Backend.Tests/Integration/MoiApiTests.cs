@@ -71,11 +71,7 @@ public sealed class MoiApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -168,7 +164,7 @@ public sealed class MoiApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task La_prochaine_tache_est_la_plus_prioritaire_des_taches_pretes_puis_la_plus_proche_dans_le_temps()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, _) = await ProjetAsync(f);
         var chef = Client(f, "chefS");
         var phase = await PhaseDeAsync(p);
@@ -197,7 +193,7 @@ public sealed class MoiApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Mes_tickets_ne_contiennent_que_les_tickets_ouverts_assignes_a_l_utilisateur()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, t) = await ProjetAsync(f, "A");
         var chef = Client(f, "chefS");
         var type = await TypeAsync();
@@ -222,7 +218,7 @@ public sealed class MoiApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Hors_perimetre_apres_la_fin_de_l_appartenance_a_l_equipe_rien_n_est_renvoye()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, t) = await ProjetAsync(f, "A");
         var chef = Client(f, "chefS");
         var tache = await TacheAsync(chef, p, await PhaseDeAsync(p), "Mienne", PrioriteProjet.Haute);
@@ -241,7 +237,7 @@ public sealed class MoiApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Les_transitions_autorisees_dependent_du_role_de_projet()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, _) = await ProjetAsync(f);
         static string Cle(TransitionAutoriseeDto x) => x.Libelle ?? "";
 

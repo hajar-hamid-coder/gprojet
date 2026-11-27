@@ -73,11 +73,7 @@ public sealed class HistoriqueApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -167,7 +163,7 @@ public sealed class HistoriqueApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task La_frise_d_un_ticket_modifie_3_fois_contient_3_modifications_dans_l_ordre_et_respecte_le_perimetre()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (_, ticket, frise) = await TicketModifie3FoisAsync(f);
 
         frise.Select(h => h.Action).Should().Equal("Creation", "Modification", "Modification", "Modification");
@@ -184,7 +180,7 @@ public sealed class HistoriqueApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Alteration_directe_detectee_a_la_bonne_ligne_et_verification_reservee_a_l_administration()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (_, _, frise) = await TicketModifie3FoisAsync(f);
         var cible = frise.Where(h => h.Action == "Modification").ElementAt(1).Id;
         var admin = Client(f, "dir");
@@ -218,7 +214,7 @@ public sealed class HistoriqueApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Suppression_directe_d_une_ligne_est_detectee_sur_la_ligne_suivante()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (_, _, frise) = await TicketModifie3FoisAsync(f);
         var supprimee = frise[1].Id; // une modification suivie d'autres lignes
         var admin = Client(f, "dir");

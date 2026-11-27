@@ -5,6 +5,10 @@ Pourquoi : la suite complète dure plus d'une heure. La rejouer par tâche, dans
 limite d'usage et fait boucler le hook Stop. Ici : un seul lancement par phase, aucun jeton consommé pendant l'attente.
 
   python scripts/tests-complets.py                       lance backend puis front (à lancer en arrière-plan)
+  python scripts/tests-complets.py --detache             lance la suite dans un processus autonome (survit à la fermeture du terminal
+                                                         ou de la session) et rend la main tout de suite
+  python scripts/tests-complets.py --attendre            attend la fin de la suite en cours (sondage toutes les 30 s, aucun jeton) ;
+                                                         code de sortie 0 = SUCCES, 1 = échec, 2 = aucune suite
   python scripts/tests-complets.py --etat                état et progression, sans rien lancer
   python scripts/tests-complets.py --force               relance même si une suite semble en cours ou interrompue
   python scripts/tests-complets.py --exclure Dogfooding  filtre FullyQualifiedName!~<motif> (répétable)
@@ -100,6 +104,55 @@ def afficher_etat() -> int:
     return 0
 
 
+def lancer_detache(argv: list[str]) -> int:
+    """Relance ce script sans --detache dans un processus indépendant du terminal ; rend la main dès que la suite est démarrée ou refusée."""
+    RESULTATS.mkdir(parents=True, exist_ok=True)
+    journal = RESULTATS / f"detache-{datetime.now():%Y%m%d-%H%M%S}.log"
+    cmd = [sys.executable, str(Path(__file__).resolve()), *[a for a in argv if a != "--detache"]]
+    if os.name == "nt":  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP, avec sortie du job de la session si elle l'autorise
+        base = 0x00000008 | 0x00000200
+        drapeaux = [base | 0x01000000, base]  # CREATE_BREAKAWAY_FROM_JOB refusé si le job l'interdit : repli sans lui
+        options = {"stdin": subprocess.DEVNULL}
+    else:
+        drapeaux = [0]
+        options = {"stdin": subprocess.DEVNULL, "start_new_session": True}
+    proc = None
+    with journal.open("wb") as sortie:
+        for d in drapeaux:
+            try:
+                proc = subprocess.Popen(cmd, cwd=bl.RACINE, stdout=sortie, stderr=subprocess.STDOUT,
+                                        **({"creationflags": d} if os.name == "nt" else {}), **options)
+                break
+            except OSError:
+                continue
+    if proc is None:
+        print("REFUS : impossible de démarrer le processus détaché.")
+        return 2
+    for _ in range(30):  # le processus écrit l'état dès son démarrage ; un refus (code 2) se voit à sa sortie immédiate
+        time.sleep(0.5)
+        if proc.poll() is not None:
+            print(journal.read_text(encoding="utf-8", errors="replace").strip())
+            return proc.returncode
+        e = bl.etat_suite()
+        if e and e.get("pid") == proc.pid and e["statut"] == "EN_COURS":
+            break
+    print(f"Suite complète lancée en arrière-plan (pid {proc.pid}). Suivi : python scripts/tests-complets.py --etat ; "
+          f"attente sans jeton : python scripts/tests-complets.py --attendre")
+    return 0
+
+
+def attendre(intervalle: int = 30) -> int:
+    e = bl.etat_suite()
+    if not e:
+        print("Aucune suite complète n'a été lancée.")
+        return 2
+    while e["statut"] == "EN_COURS":
+        time.sleep(intervalle)
+        e = bl.etat_suite()
+    afficher_etat()
+    return 0 if e["statut"] == "SUCCES" else 1
+
+
 def main() -> int:
     for flux in (sys.stdout, sys.stderr):
         flux.reconfigure(encoding="utf-8")
@@ -109,9 +162,15 @@ def main() -> int:
     ap.add_argument("--exclure", action="append", default=[], metavar="MOTIF")
     ap.add_argument("--avec-e2e", action="store_true")
     ap.add_argument("--phase")
+    ap.add_argument("--detache", action="store_true")
+    ap.add_argument("--attendre", action="store_true")
     args = ap.parse_args()
     if args.etat:
         return afficher_etat()
+    if args.attendre:
+        return attendre()
+    if args.detache:
+        return lancer_detache(sys.argv[1:])
 
     precedent = bl.etat_suite()
     if not args.force:

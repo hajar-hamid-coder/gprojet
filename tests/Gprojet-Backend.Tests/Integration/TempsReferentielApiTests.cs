@@ -51,12 +51,7 @@ public sealed class TempsReferentielApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -71,7 +66,7 @@ public sealed class TempsReferentielApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Categorie_desactivee_disparait_de_la_saisie_sans_toucher_a_l_historique()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var admin = Client(f, "dir");
         var code = "C" + _sfx.ToUpperInvariant();
         var creee = await LireAsync<CategorieActiviteDto>(await admin.PostAsJsonAsync(Base, new CreerCategorieActiviteDto(code, "Catégorie test", true)));
@@ -100,7 +95,7 @@ public sealed class TempsReferentielApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Creation_et_administration_reservees_aux_administrateurs_code_unique()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var admin = Client(f, "dir");
         var simple = Client(f, "simple");
         var code = "U" + _sfx.ToUpperInvariant();
@@ -115,7 +110,7 @@ public sealed class TempsReferentielApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Parametres_temps_lisibles_par_tous_modifiables_par_l_administrateur_et_bornes()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var admin = Client(f, "dir");
         var simple = Client(f, "simple");
         try

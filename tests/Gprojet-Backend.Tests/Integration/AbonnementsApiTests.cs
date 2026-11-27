@@ -50,12 +50,7 @@ public sealed class AbonnementsApiTests(PgTestFixture pg)
         await new NpgsqlCommand(sql, c).ExecuteNonQueryAsync();
     }
 
-    private WebApplicationFactory<Program> Fabrique() =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -94,7 +89,7 @@ public sealed class AbonnementsApiTests(PgTestFixture pg)
     public async Task S_abonner_est_idempotent_limite_au_perimetre_et_se_defait_sans_erreur()
     {
         await SemerAsync();
-        using var f = Fabrique();
+        var f = Fabrique();
         var (projet, _) = await ProjetAccepteAsync(f);
         var dir = Client(f, "dir");
         var chefV2 = Client(f, "chefV2");
@@ -117,7 +112,7 @@ public sealed class AbonnementsApiTests(PgTestFixture pg)
     public async Task Un_changement_de_statut_notifie_les_abonnes_sauf_l_acteur_et_respecte_les_preferences()
     {
         await SemerAsync();
-        using var f = Fabrique();
+        var f = Fabrique();
         var (projet, _) = await ProjetAccepteAsync(f);
         var dir = Client(f, "dir");
         var chefV = Client(f, "chefV");
@@ -148,7 +143,7 @@ public sealed class AbonnementsApiTests(PgTestFixture pg)
     public async Task Un_abonne_deja_destinataire_direct_ne_recoit_qu_une_notification()
     {
         await SemerAsync();
-        using var f = Fabrique();
+        var f = Fabrique();
         var (projet, affectation) = await ProjetAccepteAsync(f);
         var dir = Client(f, "dir");
         (await dir.PutAsync($"/api/abonnements/Projet/{projet}", null)).StatusCode.Should().Be(HttpStatusCode.NoContent);

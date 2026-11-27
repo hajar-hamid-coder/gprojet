@@ -85,11 +85,7 @@ public sealed class PhasesApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -138,7 +134,7 @@ public sealed class PhasesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Deplacer_phase_4_en_position_2_ordres_1_a_n_continus()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var chef = Client(f, "chefS");
         var phases = new List<PhaseDto>();
@@ -168,7 +164,7 @@ public sealed class PhasesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Creations_et_deplacements_paralleles_ordres_1_a_n_sans_doublon()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var chef = Client(f, "chefS");
         var depart = new List<PhaseDto>();
@@ -190,7 +186,7 @@ public sealed class PhasesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Chevauchement_sans_pourcentage_400_avec_pourcentage_201_et_modification()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var chef = Client(f, "chefS");
 
@@ -219,7 +215,7 @@ public sealed class PhasesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Suppression_renumerote_refusee_409_si_taches_et_droits()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var chef = Client(f, "chefS");
         var a = await CreerAsync(chef, p, "A");
@@ -252,7 +248,7 @@ public sealed class PhasesApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Livrables_crud_dans_la_phase()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var chef = Client(f, "chefS");
         var phase = await CreerAsync(chef, p, "A");

@@ -71,11 +71,7 @@ public sealed class TicketsApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -150,7 +146,7 @@ public sealed class TicketsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Cinquante_creations_paralleles_donnent_les_numeros_1_a_50_sans_trou_ni_doublon()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, t) = await ProjetAsync(f, "A");
         var chef = Client(f, "chefS");
         var type = await TypeAsync();
@@ -176,7 +172,7 @@ public sealed class TicketsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Cloture_refusee_409_tant_qu_un_ticket_bloquant_est_ouvert_puis_acceptee()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, t) = await ProjetAsync(f, "A", "B");
         var chef = Client(f, "chefS");
         var bloquant = await CreerTicketAsync(chef, p, t["A"], "Bug bloquant", bloquant: true);
@@ -210,7 +206,7 @@ public sealed class TicketsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Crud_rang_transition_liens_et_droits()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var (p, t) = await ProjetAsync(f, "A", "B");
         var chef = Client(f, "chefS");
         var t1 = await CreerTicketAsync(chef, p, t["A"], "Un");

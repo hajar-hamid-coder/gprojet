@@ -84,11 +84,7 @@ public sealed class EquipeProjetApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -137,7 +133,7 @@ public sealed class EquipeProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Le_chef_du_service_ajoute_un_membre_de_son_service_et_un_observateur_d_un_autre()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
 
         var membre = await AjouterAsync(f, "chefS", p, "a1", quota: 50m);
@@ -159,7 +155,7 @@ public sealed class EquipeProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Agent_d_un_autre_service_refuse_comme_membre_ou_chef_inactif_et_inconnu_aussi()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
 
         (await StatutAjoutAsync(f, "chefS", p, "b1")).Should().Be(HttpStatusCode.UnprocessableEntity);
@@ -174,7 +170,7 @@ public sealed class EquipeProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Quotas_cumules_au_dela_de_100_pour_cent_renvoient_un_avertissement_sans_bloquer()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p1 = await ProjetEnCoursAsync(f);
         var p2 = await ProjetEnCoursAsync(f);
         var p3 = await ProjetEnCoursAsync(f);
@@ -209,7 +205,7 @@ public sealed class EquipeProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Chef_de_projet_membre_obligatoire_changement_et_retrait()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var chef = Client(f, "chefS");
 
@@ -246,7 +242,7 @@ public sealed class EquipeProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Doublon_409_et_modification_du_role_quota_et_dates()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var m = await AjouterAsync(f, "chefS", p, "a1");
         await AjouterAsync(f, "chefS", p, "a1", attendu: HttpStatusCode.Conflict);
@@ -262,7 +258,7 @@ public sealed class EquipeProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Droits_perimetre_et_projet_non_porte()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
 
         (await StatutAjoutAsync(f, "chefS2", p, "a1")).Should().Be(HttpStatusCode.NotFound); // hors périmètre
@@ -284,7 +280,7 @@ public sealed class EquipeProjetApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Ajouts_concurrents_du_meme_agent_un_seul_gagne()
     {
-        await using var f = Fabrique();
+        var f = Fabrique();
         var p = await ProjetEnCoursAsync(f);
         var statuts = await Task.WhenAll(Enumerable.Range(0, 4).Select(_ => StatutAjoutAsync(f, "chefS", p, "a3")));
 

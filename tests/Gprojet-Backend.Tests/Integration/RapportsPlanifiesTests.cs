@@ -26,6 +26,7 @@ public sealed class RapportsPlanifiesTests(PgTestFixture pg)
 {
     private static readonly string[] Tous = ["PS1", "PV1", "PV2", "PD2"];
 
+    private string _chaine = null!;
     private readonly string _sfx = Guid.NewGuid().ToString("N")[..8];
     private readonly Dictionary<string, Guid> _ids = [];
 
@@ -37,6 +38,7 @@ public sealed class RapportsPlanifiesTests(PgTestFixture pg)
 
     private async Task SemerAsync()
     {
+        _chaine = await pg.ChaineIsoleeAsync();
         string N(string k) => Id(k).ToString("N");
         var entites = new (string Cle, string Niveau, string? Parent, string Chemin, string Chef)[]
         {
@@ -55,7 +57,7 @@ public sealed class RapportsPlanifiesTests(PgTestFixture pg)
         sql += string.Concat(new[] { ("PS1", "S1"), ("PV1", "V1"), ("PV2", "V2"), ("PD2", "D2") }.Select(p =>
             $"INSERT INTO projet.projet (id, code, intitule, type_projet_id, createur_id, entite_creatrice_id, entite_porteuse_id, chemin_entite, statut, priorite, meteo, date_fin_prevue, avancement_pct) " +
             $"VALUES ('{Id(p.Item1)}', '{CodeProjet(p.Item1)}', 'Projet {p.Item1}', '{Id("T")}', '{Id("dir")}', '{Id(p.Item2)}', '{Id(p.Item2)}', '{entites.First(e => e.Cle == p.Item2).Chemin}', 'EN_COURS', 'HAUTE', 'ROUGE', '2020-01-01', 10);\n"));
-        await using var c = pg.Ouvrir();
+        await using var c = new NpgsqlConnection(_chaine);
         await c.OpenAsync();
         await new NpgsqlCommand(sql, c).ExecuteNonQueryAsync();
     }
@@ -64,7 +66,7 @@ public sealed class RapportsPlanifiesTests(PgTestFixture pg)
         new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
         {
             b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
+            b.UseSetting("ConnectionStrings:Gp", _chaine);
             b.UseSetting(JobsServiceCollectionExtensions.CleActif, jobs ? "true" : "false");
             if (dossier is not null)
             {
@@ -109,6 +111,7 @@ public sealed class RapportsPlanifiesTests(PgTestFixture pg)
     [Fact]
     public async Task Sans_envoi_configure_l_echec_est_isole_et_aucun_courriel_ne_part()
     {
+        _chaine = await pg.ChaineIsoleeAsync();
         using var f = Fabrique(null);
         using var scope = f.Services.CreateScope();
 
@@ -118,6 +121,7 @@ public sealed class RapportsPlanifiesTests(PgTestFixture pg)
     [Fact]
     public async Task Quartz_enregistre_les_rapports_hebdomadaire_lundi_8h_et_mensuel_le_1er_8h_Casablanca()
     {
+        _chaine = await pg.ChaineIsoleeAsync();
         using var f = Fabrique(null, jobs: true);
         var planificateur = await f.Services.GetRequiredService<ISchedulerFactory>().GetScheduler();
 

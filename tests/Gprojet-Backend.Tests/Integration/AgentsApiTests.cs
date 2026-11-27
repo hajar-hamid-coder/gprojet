@@ -87,12 +87,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
         return (await new NpgsqlCommand(sql, c).ExecuteScalarAsync())?.ToString();
     }
 
-    private WebApplicationFactory<Program> Fabrique() =>
-        new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-        {
-            b.UseEnvironment("Development");
-            b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-        });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private HttpClient Client(WebApplicationFactory<Program> f, string agent)
     {
@@ -112,7 +107,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Le_referentiel_des_competences_est_lisible_par_tout_agent_authentifie_et_trie_par_libelle()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "simple");
 
         var competences = await http.GetFromJsonAsync<CompetenceDto[]>("/api/organisation/competences");
@@ -127,7 +122,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task La_fiche_et_la_liste_portent_le_libelle_de_la_fonction_et_l_historique_celui_de_l_entite()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
 
         (await ObtenirAsync(http, "agS1")).FonctionLibelle.Should().Be("Analyste " + _sfx);
@@ -141,7 +136,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Une_mutation_donne_deux_rattachements_dont_un_seul_ouvert()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
         var agent = await ObtenirAsync(http, "agS1");
 
@@ -170,7 +165,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Muter_un_responsable_en_poste_ou_vers_une_entite_inconnue_est_refuse()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
         var chef = await ObtenirAsync(http, "chef1");
 
@@ -185,7 +180,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task La_recherche_par_competence_renvoie_les_bons_agents_dans_le_perimetre()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
 
         var tous = await RechercherAsync(Client(f, "dir1"), $"competenceId={Id("C1")}");
         var experts = await RechercherAsync(Client(f, "dir1"), $"competenceId={Id("C1")}&niveauMin=4");
@@ -201,7 +196,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task La_recherche_filtre_par_nom_matricule_et_entite()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
 
         var parNom = await RechercherAsync(http, $"nom={("nomagS3" + _sfx).ToUpperInvariant()}");
@@ -218,7 +213,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task La_recherche_est_paginee_stable_et_protegee_contre_le_debordement()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
 
         var p1 = await RechercherAsync(http, $"entiteId={Id("S1")}&taille=2&page=1");
@@ -238,7 +233,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Hors_perimetre_ecriture_403_lecture_404_et_chacun_voit_sa_fiche()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var agS3 = await ObtenirAsync(Client(f, "dir1"), "agS3");
         var modification = new ModifierAgentDto("Nouveau", "Prenom", $"nouveau{_sfx}@x.ma", null, null, 40m, agS3.Version);
         var chef1 = Client(f, "chef1");
@@ -265,7 +260,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Une_modification_concurrente_donne_409()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
         var agent = await ObtenirAsync(http, "agS1c");
 
@@ -280,7 +275,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Creer_un_agent_ouvre_son_rattachement_et_refuse_les_doublons()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
         var dto = new CreerAgentDto("N" + _sfx, "Alami", "Sara", $"Sara{_sfx}@x.ma", null, Id("S1"), null);
 
@@ -302,7 +297,7 @@ public sealed class AgentsApiTests(PgTestFixture pg) : IAsyncLifetime
     [Fact]
     public async Task Definir_puis_retirer_une_competence()
     {
-        using var f = Fabrique();
+        var f = Fabrique();
         var http = Client(f, "dir1");
         var url = $"/api/organisation/agents/{Id("agS1b")}/competences/{Id("C2")}";
 

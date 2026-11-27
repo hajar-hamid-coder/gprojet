@@ -68,11 +68,7 @@ public sealed class RecetteApiTests(PgTestFixture pg)
         return new Monde(s, projet, tache, tacheB, x1, x2, x3);
     }
 
-    private WebApplicationFactory<Program> Fabrique() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
-    {
-        b.UseEnvironment("Development");
-        b.UseSetting("ConnectionStrings:Gp", pg.Chaine);
-    });
+    private WebApplicationFactory<Program> Fabrique() => pg.FabriqueStandard();
 
     private static HttpClient Client(WebApplicationFactory<Program> f, string matricule)
     {
@@ -93,7 +89,7 @@ public sealed class RecetteApiTests(PgTestFixture pg)
     public async Task Echec_cree_une_anomalie_de_recette_liee_et_la_couverture_est_exacte()
     {
         var m = await SemerAsync();
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + m.Sfx);
 
         var plan = await Lire<PlanTestDto>(await chef.PostAsJsonAsync(Url(m.Projet, "plans"), new SaisiePlanTestDto("Recette V1", null, "1.0")), HttpStatusCode.Created);
@@ -170,7 +166,7 @@ public sealed class RecetteApiTests(PgTestFixture pg)
     public async Task Droits_perimetre_et_statuts()
     {
         var m = await SemerAsync();
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + m.Sfx);
         var plan = await Lire<PlanTestDto>(await chef.PostAsJsonAsync(Url(m.Projet, "plans"), new SaisiePlanTestDto("Plan")), HttpStatusCode.Created);
 
@@ -211,7 +207,7 @@ public sealed class RecetteApiTests(PgTestFixture pg)
     public async Task Import_junit_cree_les_executions_automatiques_avec_les_bons_statuts()
     {
         var m = await SemerAsync();
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + m.Sfx);
         var plan = await Lire<PlanTestDto>(await chef.PostAsJsonAsync(Url(m.Projet, "plans"), new SaisiePlanTestDto("Auto")), HttpStatusCode.Created);
         async Task<CasTestDto> Auto(string nom) => await Lire<CasTestDto>(await chef.PostAsJsonAsync(Url(m.Projet, $"plans/{plan.Id}/cas"),
@@ -252,7 +248,7 @@ public sealed class RecetteApiTests(PgTestFixture pg)
     public async Task Qualite_code_sans_sonar_configure_renvoie_des_indicateurs_absents()
     {
         var m = await SemerAsync();
-        await using var f = Fabrique();
+        var f = Fabrique();
         var r = await Lire<QualiteCodeDto>(await Client(f, "dir" + m.Sfx).GetAsync(Url(m.Projet, "qualite-code")));
         (r.Disponible, r.CleProjet, r.DetteMinutes, r.Couverture).Should().Be((false, $"PR-{m.Sfx}", null, null));
         (await Client(f, "hors" + m.Sfx).GetAsync(Url(m.Projet, "qualite-code"))).StatusCode.Should().Be(HttpStatusCode.NotFound);
@@ -262,7 +258,7 @@ public sealed class RecetteApiTests(PgTestFixture pg)
     public async Task Pv_liste_passes_echoues_reserves_et_la_validation_est_tracee_et_immuable()
     {
         var m = await SemerAsync();
-        await using var f = Fabrique();
+        var f = Fabrique();
         var chef = Client(f, "dir" + m.Sfx);
         var plan = await Lire<PlanTestDto>(await chef.PostAsJsonAsync(Url(m.Projet, "plans"), new SaisiePlanTestDto("Recette")), HttpStatusCode.Created);
         await chef.PostAsync(Url(m.Projet, $"plans/{plan.Id}/generer"), null);
