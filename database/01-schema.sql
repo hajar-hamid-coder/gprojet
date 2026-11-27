@@ -2078,3 +2078,101 @@ CREATE TABLE wiki.version_page_wiki (
 );
 CREATE UNIQUE INDEX ux_version_page_wiki_numero ON wiki.version_page_wiki (page_id, numero);
 CREATE INDEX ix_version_page_wiki_auteur ON wiki.version_page_wiki (auteur_id);
+
+-- =============================================================================
+-- Mode Scrum (P16-T03) — sprints d'une phase (mode hybride), capacité, planning poker, rétrospective
+-- =============================================================================
+
+CREATE TABLE planif.sprint (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    phase_id             uuid NOT NULL REFERENCES planif.phase(id) ON DELETE RESTRICT,   -- le sprint vit dans une phase
+    numero               integer NOT NULL CHECK (numero >= 1),                           -- numérotation par projet, attribuée par le service
+    nom                  varchar(150) NOT NULL,
+    objectif             text,
+    date_debut           date NOT NULL,
+    date_fin             date NOT NULL,
+    statut               varchar(15) NOT NULL DEFAULT 'PLANIFIE' CHECK (statut IN ('PLANIFIE','EN_COURS','TERMINE')),
+    points_engages       numeric(8,1),    -- figés à la clôture (vélocité)
+    points_termines      numeric(8,1),
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid,
+    CONSTRAINT ck_sprint_dates CHECK (date_fin >= date_debut),
+    CONSTRAINT ck_sprint_cloture CHECK (statut <> 'TERMINE' OR (points_engages IS NOT NULL AND points_termines IS NOT NULL))
+);
+CREATE UNIQUE INDEX ux_sprint_numero ON planif.sprint (projet_id, numero) WHERE NOT est_supprime;
+CREATE INDEX ix_sprint_phase ON planif.sprint (phase_id);
+
+CREATE TABLE planif.sprint_membre (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    sprint_id            uuid NOT NULL REFERENCES planif.sprint(id) ON DELETE CASCADE,
+    agent_id             uuid NOT NULL REFERENCES org.agent(id) ON DELETE RESTRICT,
+    disponibilite_jh     numeric(5,2) NOT NULL CHECK (disponibilite_jh >= 0),   -- jours-homme disponibles sur le sprint ; capacité = somme
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_sprint_membre ON planif.sprint_membre (sprint_id, agent_id) WHERE NOT est_supprime;
+CREATE INDEX ix_sprint_membre_agent ON planif.sprint_membre (agent_id);
+
+CREATE TABLE planif.sprint_ticket (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    sprint_id            uuid NOT NULL REFERENCES planif.sprint(id) ON DELETE CASCADE,
+    ticket_id            uuid NOT NULL REFERENCES planif.ticket(id) ON DELETE CASCADE,
+    points               numeric(5,1) CHECK (points >= 0),   -- estimation retenue (planning poker) ; NULL = non estimé
+    poker_revele         boolean NOT NULL DEFAULT false,     -- votes visibles de tous
+    ajoute_le            date NOT NULL,                      -- date d'entrée dans le sprint (périmètre du burndown)
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_sprint_ticket ON planif.sprint_ticket (sprint_id, ticket_id) WHERE NOT est_supprime;
+CREATE INDEX ix_sprint_ticket_ticket ON planif.sprint_ticket (ticket_id);
+
+CREATE TABLE planif.vote_poker (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    sprint_ticket_id     uuid NOT NULL REFERENCES planif.sprint_ticket(id) ON DELETE CASCADE,
+    agent_id             uuid NOT NULL REFERENCES org.agent(id) ON DELETE RESTRICT,
+    valeur               numeric(5,1) NOT NULL CHECK (valeur >= 0),
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_vote_poker ON planif.vote_poker (sprint_ticket_id, agent_id) WHERE NOT est_supprime;
+CREATE INDEX ix_vote_poker_agent ON planif.vote_poker (agent_id);
+
+CREATE TABLE planif.point_retrospective (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    sprint_id            uuid NOT NULL REFERENCES planif.sprint(id) ON DELETE CASCADE,
+    type_point           varchar(15) NOT NULL CHECK (type_point IN ('BIEN','A_AMELIORER','ACTION')),
+    texte                varchar(500) NOT NULL,
+    auteur_id            uuid REFERENCES org.agent(id) ON DELETE SET NULL,
+    ticket_id            uuid REFERENCES planif.ticket(id) ON DELETE SET NULL,   -- ticket créé pour une ACTION
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE INDEX ix_point_retrospective_sprint ON planif.point_retrospective (sprint_id);
+CREATE INDEX ix_point_retrospective_auteur ON planif.point_retrospective (auteur_id);
+CREATE INDEX ix_point_retrospective_ticket ON planif.point_retrospective (ticket_id);

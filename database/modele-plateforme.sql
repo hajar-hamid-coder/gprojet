@@ -4,7 +4,7 @@
 --   * Unicité : index uniques, partiels WHERE NOT est_supprime (suppression logique)
 --   * Clés étrangères en fin de script (références circulaires et réflexives)
 --   * Réexécutable : IF NOT EXISTS, une table existante n'est pas modifiée
--- Tables : 91 ; clés étrangères : 183
+-- Tables : 96 ; clés étrangères : 194
 -- =============================================================================
 
 CREATE SCHEMA IF NOT EXISTS cadrage;
@@ -1241,6 +1241,80 @@ CREATE TABLE IF NOT EXISTS planif.phase (
     CONSTRAINT ck_phase_statut CHECK (statut IN ('A_VENIR', 'EN_COURS', 'EN_VALIDATION', 'VALIDEE', 'GELEE'))
 );
 
+CREATE TABLE IF NOT EXISTS planif.point_retrospective (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    type_point varchar(30) NOT NULL,
+    texte varchar(500) NOT NULL,
+    auteur_id uuid,
+    sprint_id uuid NOT NULL,
+    ticket_id uuid,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_point_retrospective_type_point CHECK (type_point IN ('BIEN', 'A_AMELIORER', 'ACTION'))
+);
+
+CREATE TABLE IF NOT EXISTS planif.sprint (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    numero integer NOT NULL,
+    nom varchar(150) NOT NULL,
+    objectif text,
+    date_debut date NOT NULL,
+    date_fin date NOT NULL,
+    statut varchar(30) NOT NULL DEFAULT 'PLANIFIE',
+    points_engages numeric(8,1),
+    points_termines numeric(8,1),
+    phase_id uuid NOT NULL,
+    projet_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_sprint_statut CHECK (statut IN ('PLANIFIE', 'EN_COURS', 'TERMINE'))
+);
+
+CREATE TABLE IF NOT EXISTS planif.sprint_membre (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    sprint_id uuid NOT NULL,
+    agent_id uuid NOT NULL,
+    disponibilite_jh numeric(5,2) NOT NULL,
+    PRIMARY KEY (id)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS ux_sprint_membre_sprint_id_agent_id ON planif.sprint_membre (sprint_id, agent_id) WHERE NOT est_supprime;
+
+CREATE TABLE IF NOT EXISTS planif.sprint_ticket (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    points numeric(5,1),
+    poker_revele boolean NOT NULL DEFAULT false,
+    ajoute_le date NOT NULL,
+    sprint_id uuid NOT NULL,
+    ticket_id uuid NOT NULL,
+    PRIMARY KEY (id)
+);
+
 CREATE TABLE IF NOT EXISTS planif.statut_workflow (
     id uuid NOT NULL DEFAULT uuidv7(),
     cree_le timestamptz NOT NULL DEFAULT now(),
@@ -1387,6 +1461,22 @@ CREATE TABLE IF NOT EXISTS planif.validation_phase (
     PRIMARY KEY (id),
     CONSTRAINT ck_validation_phase_decision CHECK (decision IN ('EN_ATTENTE', 'APPROUVEE', 'REJETEE'))
 );
+
+CREATE TABLE IF NOT EXISTS planif.vote_poker (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    sprint_ticket_id uuid NOT NULL,
+    agent_id uuid NOT NULL,
+    valeur numeric(5,1) NOT NULL,
+    PRIMARY KEY (id)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS ux_vote_poker_sprint_ticket_id_agent_id ON planif.vote_poker (sprint_ticket_id, agent_id) WHERE NOT est_supprime;
 
 CREATE TABLE IF NOT EXISTS planif.workflow (
     id uuid NOT NULL DEFAULT uuidv7(),
@@ -2033,6 +2123,15 @@ ALTER TABLE planif.lien_ticket DROP CONSTRAINT IF EXISTS fk_lien_ticket_cible_id
 ALTER TABLE planif.lien_ticket DROP CONSTRAINT IF EXISTS fk_lien_ticket_source_id, ADD CONSTRAINT fk_lien_ticket_source_id FOREIGN KEY (source_id) REFERENCES planif.ticket (id) ON DELETE CASCADE;
 ALTER TABLE planif.livrable DROP CONSTRAINT IF EXISTS fk_livrable_phase_id, ADD CONSTRAINT fk_livrable_phase_id FOREIGN KEY (phase_id) REFERENCES planif.phase (id) ON DELETE CASCADE;
 ALTER TABLE planif.phase DROP CONSTRAINT IF EXISTS fk_phase_projet_id, ADD CONSTRAINT fk_phase_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE planif.point_retrospective DROP CONSTRAINT IF EXISTS fk_point_retrospective_auteur_id, ADD CONSTRAINT fk_point_retrospective_auteur_id FOREIGN KEY (auteur_id) REFERENCES org.agent (id) ON DELETE SET NULL;
+ALTER TABLE planif.point_retrospective DROP CONSTRAINT IF EXISTS fk_point_retrospective_sprint_id, ADD CONSTRAINT fk_point_retrospective_sprint_id FOREIGN KEY (sprint_id) REFERENCES planif.sprint (id) ON DELETE CASCADE;
+ALTER TABLE planif.point_retrospective DROP CONSTRAINT IF EXISTS fk_point_retrospective_ticket_id, ADD CONSTRAINT fk_point_retrospective_ticket_id FOREIGN KEY (ticket_id) REFERENCES planif.ticket (id) ON DELETE SET NULL;
+ALTER TABLE planif.sprint DROP CONSTRAINT IF EXISTS fk_sprint_phase_id, ADD CONSTRAINT fk_sprint_phase_id FOREIGN KEY (phase_id) REFERENCES planif.phase (id) ON DELETE RESTRICT;
+ALTER TABLE planif.sprint DROP CONSTRAINT IF EXISTS fk_sprint_projet_id, ADD CONSTRAINT fk_sprint_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE planif.sprint_membre DROP CONSTRAINT IF EXISTS fk_sprint_membre_agent_id, ADD CONSTRAINT fk_sprint_membre_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
+ALTER TABLE planif.sprint_membre DROP CONSTRAINT IF EXISTS fk_sprint_membre_sprint_id, ADD CONSTRAINT fk_sprint_membre_sprint_id FOREIGN KEY (sprint_id) REFERENCES planif.sprint (id) ON DELETE RESTRICT;
+ALTER TABLE planif.sprint_ticket DROP CONSTRAINT IF EXISTS fk_sprint_ticket_sprint_id, ADD CONSTRAINT fk_sprint_ticket_sprint_id FOREIGN KEY (sprint_id) REFERENCES planif.sprint (id) ON DELETE CASCADE;
+ALTER TABLE planif.sprint_ticket DROP CONSTRAINT IF EXISTS fk_sprint_ticket_ticket_id, ADD CONSTRAINT fk_sprint_ticket_ticket_id FOREIGN KEY (ticket_id) REFERENCES planif.ticket (id) ON DELETE CASCADE;
 ALTER TABLE planif.statut_workflow DROP CONSTRAINT IF EXISTS fk_statut_workflow_workflow_id, ADD CONSTRAINT fk_statut_workflow_workflow_id FOREIGN KEY (workflow_id) REFERENCES planif.workflow (id) ON DELETE CASCADE;
 ALTER TABLE planif.tache DROP CONSTRAINT IF EXISTS fk_tache_phase_id, ADD CONSTRAINT fk_tache_phase_id FOREIGN KEY (phase_id) REFERENCES planif.phase (id) ON DELETE CASCADE;
 ALTER TABLE planif.tache DROP CONSTRAINT IF EXISTS fk_tache_projet_id, ADD CONSTRAINT fk_tache_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
@@ -2050,6 +2149,8 @@ ALTER TABLE planif.transition DROP CONSTRAINT IF EXISTS fk_transition_workflow_i
 ALTER TABLE planif.type_ticket DROP CONSTRAINT IF EXISTS fk_type_ticket_workflow_id, ADD CONSTRAINT fk_type_ticket_workflow_id FOREIGN KEY (workflow_id) REFERENCES planif.workflow (id) ON DELETE RESTRICT;
 ALTER TABLE planif.validation_phase DROP CONSTRAINT IF EXISTS fk_validation_phase_phase_id, ADD CONSTRAINT fk_validation_phase_phase_id FOREIGN KEY (phase_id) REFERENCES planif.phase (id) ON DELETE CASCADE;
 ALTER TABLE planif.validation_phase DROP CONSTRAINT IF EXISTS fk_validation_phase_valideur_id, ADD CONSTRAINT fk_validation_phase_valideur_id FOREIGN KEY (valideur_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
+ALTER TABLE planif.vote_poker DROP CONSTRAINT IF EXISTS fk_vote_poker_agent_id, ADD CONSTRAINT fk_vote_poker_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
+ALTER TABLE planif.vote_poker DROP CONSTRAINT IF EXISTS fk_vote_poker_sprint_ticket_id, ADD CONSTRAINT fk_vote_poker_sprint_ticket_id FOREIGN KEY (sprint_ticket_id) REFERENCES planif.sprint_ticket (id) ON DELETE RESTRICT;
 ALTER TABLE projet.affectation_projet DROP CONSTRAINT IF EXISTS fk_affectation_projet_affecte_par_id, ADD CONSTRAINT fk_affectation_projet_affecte_par_id FOREIGN KEY (affecte_par_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
 ALTER TABLE projet.affectation_projet DROP CONSTRAINT IF EXISTS fk_affectation_projet_entite_cible_id, ADD CONSTRAINT fk_affectation_projet_entite_cible_id FOREIGN KEY (entite_cible_id) REFERENCES org.entite_organisationnelle (id) ON DELETE RESTRICT;
 ALTER TABLE projet.affectation_projet DROP CONSTRAINT IF EXISTS fk_affectation_projet_entite_source_id, ADD CONSTRAINT fk_affectation_projet_entite_source_id FOREIGN KEY (entite_source_id) REFERENCES org.entite_organisationnelle (id) ON DELETE RESTRICT;

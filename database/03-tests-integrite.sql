@@ -158,3 +158,13 @@ INSERT INTO wiki.version_page_wiki (page_id, numero, titre, contenu) VALUES ('00
 \echo '--- T32 attendu ERREUR : suppression physique d une page qui a une sous-page'
 DELETE FROM wiki.page_wiki WHERE id = '00000000-0000-7000-8000-000000000301';
 
+
+-- Mode Scrum (P16-T03)
+\echo '--- T33 attendu OK : sprint, membre et retrospective'
+INSERT INTO planif.sprint (id, projet_id, phase_id, numero, nom, date_debut, date_fin) VALUES ('00000000-0000-7000-8000-000000000401','00000000-0000-7000-8000-0000000000b1','00000000-0000-7000-8000-0000000000c1',1,'Sprint 1','2026-03-02','2026-03-13');
+INSERT INTO planif.sprint_membre (sprint_id, agent_id, disponibilite_jh) SELECT '00000000-0000-7000-8000-000000000401', id, 8.5 FROM org.agent LIMIT 1;
+INSERT INTO planif.point_retrospective (sprint_id, type_point, texte) VALUES ('00000000-0000-7000-8000-000000000401','BIEN','Daily efficaces');
+\echo '--- T34 attendu ERREUR : sprint qui finit avant de commencer'
+INSERT INTO planif.sprint (projet_id, phase_id, numero, nom, date_debut, date_fin) VALUES ('00000000-0000-7000-8000-0000000000b1','00000000-0000-7000-8000-0000000000c1',2,'Sprint 2','2026-03-16','2026-03-13');
+\echo '--- T35 attendu ERREUR : sprint termine sans points figes'
+UPDATE planif.sprint SET statut = 'TERMINE';

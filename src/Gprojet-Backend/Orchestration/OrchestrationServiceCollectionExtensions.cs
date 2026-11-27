@@ -124,6 +124,13 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<VulnerabiliteOrchestrator>();
         services.AddScoped<ChecklistSecuriteOrchestrator>();
         services.AddScoped<MenaceOrchestrator>();
+        services.AddScoped<SprintOrchestrator>();
+        services.AddSingleton<IValidator<SaisieSprintDto>, SaisieSprintDtoValidator>();
+        services.AddSingleton<IValidator<SaisieMembresSprintDto>, SaisieMembresSprintDtoValidator>();
+        services.AddSingleton<IValidator<SaisieSprintTicketDto>, SaisieSprintTicketDtoValidator>();
+        services.AddSingleton<IValidator<SaisieVotePokerDto>, SaisieVotePokerDtoValidator>();
+        services.AddSingleton<IValidator<SaisiePointRetrospectiveDto>, SaisiePointRetrospectiveDtoValidator>();
+        services.AddSingleton<IValidator<ActionVersTicketDto>, ActionVersTicketDtoValidator>();
         services.AddScoped<WikiOrchestrator>();
         services.AddSingleton<IValidator<SaisiePageWikiDto>, SaisiePageWikiDtoValidator>();
         services.AddSingleton<IValidator<SaisiePlanTestDto>, SaisiePlanTestDtoValidator>();

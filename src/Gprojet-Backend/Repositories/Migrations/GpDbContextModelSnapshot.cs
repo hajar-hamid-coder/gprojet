@@ -5941,6 +5941,367 @@ namespace Gprojet.Backend.Repositories.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.PointRetrospective", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<Guid?>("AuteurId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("auteur_id");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<Guid>("SprintId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("sprint_id");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("Texte")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("texte");
+
+                    b.Property<Guid?>("TicketId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ticket_id");
+
+                    b.Property<string>("TypePoint")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("type_point");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("point_retrospective_pkey");
+
+                    b.HasIndex(new[] { "AuteurId" }, "ix_point_retrospective_auteur")
+                        .HasDatabaseName("ix_point_retrospective_auteur");
+
+                    b.HasIndex(new[] { "SprintId" }, "ix_point_retrospective_sprint")
+                        .HasDatabaseName("ix_point_retrospective_sprint");
+
+                    b.HasIndex(new[] { "TicketId" }, "ix_point_retrospective_ticket")
+                        .HasDatabaseName("ix_point_retrospective_ticket");
+
+                    b.ToTable("point_retrospective", "planif", t =>
+                        {
+                            t.HasCheckConstraint("point_retrospective_type_point_check", "type_point IN ('BIEN','A_AMELIORER','ACTION')");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.Sprint", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<DateOnly>("DateDebut")
+                        .HasColumnType("date")
+                        .HasColumnName("date_debut");
+
+                    b.Property<DateOnly>("DateFin")
+                        .HasColumnType("date")
+                        .HasColumnName("date_fin");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("nom");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("integer")
+                        .HasColumnName("numero");
+
+                    b.Property<string>("Objectif")
+                        .HasColumnType("text")
+                        .HasColumnName("objectif");
+
+                    b.Property<Guid>("PhaseId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("phase_id");
+
+                    b.Property<decimal?>("PointsEngages")
+                        .HasPrecision(8, 1)
+                        .HasColumnType("numeric(8,1)")
+                        .HasColumnName("points_engages");
+
+                    b.Property<decimal?>("PointsTermines")
+                        .HasPrecision(8, 1)
+                        .HasColumnType("numeric(8,1)")
+                        .HasColumnName("points_termines");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("statut")
+                        .HasDefaultValueSql("'PLANIFIE'");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("sprint_pkey");
+
+                    b.HasIndex(new[] { "PhaseId" }, "ix_sprint_phase")
+                        .HasDatabaseName("ix_sprint_phase");
+
+                    b.HasIndex(new[] { "ProjetId", "Numero" }, "ux_sprint_numero")
+                        .IsUnique()
+                        .HasDatabaseName("ux_sprint_numero")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("sprint", "planif", t =>
+                        {
+                            t.HasCheckConstraint("ck_sprint_cloture", "statut <> 'TERMINE' OR (points_engages IS NOT NULL AND points_termines IS NOT NULL)");
+
+                            t.HasCheckConstraint("ck_sprint_dates", "date_fin >= date_debut");
+
+                            t.HasCheckConstraint("sprint_numero_check", "numero >= 1");
+
+                            t.HasCheckConstraint("sprint_statut_check", "statut IN ('PLANIFIE','EN_COURS','TERMINE')");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.SprintMembre", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("agent_id");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<decimal>("DisponibiliteJh")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("disponibilite_jh");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<Guid>("SprintId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("sprint_id");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("sprint_membre_pkey");
+
+                    b.HasIndex(new[] { "AgentId" }, "ix_sprint_membre_agent")
+                        .HasDatabaseName("ix_sprint_membre_agent");
+
+                    b.HasIndex(new[] { "SprintId", "AgentId" }, "ux_sprint_membre")
+                        .IsUnique()
+                        .HasDatabaseName("ux_sprint_membre")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("sprint_membre", "planif", t =>
+                        {
+                            t.HasCheckConstraint("sprint_membre_disponibilite_jh_check", "disponibilite_jh >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.SprintTicket", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<DateOnly>("AjouteLe")
+                        .HasColumnType("date")
+                        .HasColumnName("ajoute_le");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<decimal?>("Points")
+                        .HasPrecision(5, 1)
+                        .HasColumnType("numeric(5,1)")
+                        .HasColumnName("points");
+
+                    b.Property<bool>("PokerRevele")
+                        .HasColumnType("boolean")
+                        .HasColumnName("poker_revele")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<Guid>("SprintId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("sprint_id");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<Guid>("TicketId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ticket_id");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("sprint_ticket_pkey");
+
+                    b.HasIndex(new[] { "TicketId" }, "ix_sprint_ticket_ticket")
+                        .HasDatabaseName("ix_sprint_ticket_ticket");
+
+                    b.HasIndex(new[] { "SprintId", "TicketId" }, "ux_sprint_ticket")
+                        .IsUnique()
+                        .HasDatabaseName("ux_sprint_ticket")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("sprint_ticket", "planif", t =>
+                        {
+                            t.HasCheckConstraint("sprint_ticket_points_check", "points >= 0");
+                        });
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Planification.StatutWorkflow", b =>
                 {
                     b.Property<Guid>("Id")
@@ -6675,6 +7036,81 @@ namespace Gprojet.Backend.Repositories.Migrations
                             t.HasCheckConstraint("ck_validation_rejet", "decision <> 'REJETEE' OR commentaire IS NOT NULL");
 
                             t.HasCheckConstraint("validation_phase_decision_check", "decision IN ('EN_ATTENTE','APPROUVEE','REJETEE')");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.VotePoker", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("agent_id");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<Guid>("SprintTicketId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("sprint_ticket_id");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<decimal>("Valeur")
+                        .HasPrecision(5, 1)
+                        .HasColumnType("numeric(5,1)")
+                        .HasColumnName("valeur");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("vote_poker_pkey");
+
+                    b.HasIndex(new[] { "AgentId" }, "ix_vote_poker_agent")
+                        .HasDatabaseName("ix_vote_poker_agent");
+
+                    b.HasIndex(new[] { "SprintTicketId", "AgentId" }, "ux_vote_poker")
+                        .IsUnique()
+                        .HasDatabaseName("ux_vote_poker")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("vote_poker", "planif", t =>
+                        {
+                            t.HasCheckConstraint("vote_poker_valeur_check", "valeur >= 0");
                         });
                 });
 
@@ -10416,6 +10852,97 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Navigation("Projet");
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.PointRetrospective", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Auteur")
+                        .WithMany()
+                        .HasForeignKey("AuteurId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("point_retrospective_auteur_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Sprint", "Sprint")
+                        .WithMany()
+                        .HasForeignKey("SprintId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("point_retrospective_sprint_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Ticket", "Ticket")
+                        .WithMany()
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("point_retrospective_ticket_id_fkey");
+
+                    b.Navigation("Auteur");
+
+                    b.Navigation("Sprint");
+
+                    b.Navigation("Ticket");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.Sprint", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Phase", "Phase")
+                        .WithMany()
+                        .HasForeignKey("PhaseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("sprint_phase_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("sprint_projet_id_fkey");
+
+                    b.Navigation("Phase");
+
+                    b.Navigation("Projet");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.SprintMembre", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("sprint_membre_agent_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Sprint", "Sprint")
+                        .WithMany()
+                        .HasForeignKey("SprintId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("sprint_membre_sprint_id_fkey");
+
+                    b.Navigation("Agent");
+
+                    b.Navigation("Sprint");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.SprintTicket", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Sprint", "Sprint")
+                        .WithMany()
+                        .HasForeignKey("SprintId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("sprint_ticket_sprint_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Ticket", "Ticket")
+                        .WithMany()
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("sprint_ticket_ticket_id_fkey");
+
+                    b.Navigation("Sprint");
+
+                    b.Navigation("Ticket");
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Planification.StatutWorkflow", b =>
                 {
                     b.HasOne("Gprojet.Backend.Entities.Planification.Workflow", "Workflow")
@@ -10583,6 +11110,27 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Navigation("Phase");
 
                     b.Navigation("Valideur");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.VotePoker", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("vote_poker_agent_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.SprintTicket", "SprintTicket")
+                        .WithMany()
+                        .HasForeignKey("SprintTicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("vote_poker_sprint_ticket_id_fkey");
+
+                    b.Navigation("Agent");
+
+                    b.Navigation("SprintTicket");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Projets.AffectationProjet", b =>

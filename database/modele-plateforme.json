@@ -7617,6 +7617,50 @@
           ]
         },
         {
+          "nom": "point_retrospective_type_point",
+          "nomTechnique": "point_retrospective_type_point",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "BIEN",
+              "libelle": "BIEN",
+              "ordre": 1
+            },
+            {
+              "code": "A_AMELIORER",
+              "libelle": "A_AMELIORER",
+              "ordre": 2
+            },
+            {
+              "code": "ACTION",
+              "libelle": "ACTION",
+              "ordre": 3
+            }
+          ]
+        },
+        {
+          "nom": "sprint_statut",
+          "nomTechnique": "sprint_statut",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "PLANIFIE",
+              "libelle": "PLANIFIE",
+              "ordre": 1
+            },
+            {
+              "code": "EN_COURS",
+              "libelle": "EN_COURS",
+              "ordre": 2
+            },
+            {
+              "code": "TERMINE",
+              "libelle": "TERMINE",
+              "ordre": 3
+            }
+          ]
+        },
+        {
           "nom": "statut_workflow_categorie",
           "nomTechnique": "statut_workflow_categorie",
           "stockage": "Texte",
@@ -8317,6 +8361,300 @@
           "index": [],
           "methodes": [],
           "attributLibelle": "nom"
+        },
+        {
+          "nom": "point_retrospective",
+          "nomTechnique": "point_retrospective",
+          "nomPluriel": "point_retrospectives",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "type_point",
+              "nomTechnique": "type_point",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "enumeration": {
+                "module": "PLANIF",
+                "nomTechnique": "point_retrospective_type_point"
+              }
+            },
+            {
+              "nom": "texte",
+              "nomTechnique": "texte",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 500
+            }
+          ],
+          "index": [],
+          "methodes": []
+        },
+        {
+          "nom": "sprint",
+          "nomTechnique": "sprint",
+          "nomPluriel": "sprints",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "numero",
+              "nomTechnique": "numero",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "nom",
+              "nomTechnique": "nom",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "longueur": 150
+            },
+            {
+              "nom": "objectif",
+              "nomTechnique": "objectif",
+              "typeLogique": "TexteLong",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            },
+            {
+              "nom": "date_debut",
+              "nomTechnique": "date_debut",
+              "typeLogique": "Date",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5
+            },
+            {
+              "nom": "date_fin",
+              "nomTechnique": "date_fin",
+              "typeLogique": "Date",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6
+            },
+            {
+              "nom": "statut",
+              "nomTechnique": "statut",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7,
+              "enumeration": {
+                "module": "PLANIF",
+                "nomTechnique": "sprint_statut"
+              },
+              "valeurDefaut": "\u0027PLANIFIE\u0027"
+            },
+            {
+              "nom": "points_engages",
+              "nomTechnique": "points_engages",
+              "typeLogique": "Decimal",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 8,
+              "precisionNum": 8,
+              "echelle": 1
+            },
+            {
+              "nom": "points_termines",
+              "nomTechnique": "points_termines",
+              "typeLogique": "Decimal",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 9,
+              "precisionNum": 8,
+              "echelle": 1
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "nom"
+        },
+        {
+          "nom": "sprint_ticket",
+          "nomTechnique": "sprint_ticket",
+          "nomPluriel": "sprint_tickets",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "points",
+              "nomTechnique": "points",
+              "typeLogique": "Decimal",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "precisionNum": 5,
+              "echelle": 1
+            },
+            {
+              "nom": "poker_revele",
+              "nomTechnique": "poker_revele",
+              "typeLogique": "Booleen",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "valeurDefaut": "false"
+            },
+            {
+              "nom": "ajoute_le",
+              "nomTechnique": "ajoute_le",
+              "typeLogique": "Date",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4
+            }
+          ],
+          "index": [],
+          "methodes": []
         },
         {
           "nom": "statut_workflow",
@@ -17047,6 +17385,94 @@
       "attributs": []
     },
     {
+      "nom": "fk_point_retrospective_auteur",
+      "nomTechnique": "fk_point_retrospective_auteur",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "auteur"
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "point_retrospective"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_point_retrospective_sprint",
+      "nomTechnique": "fk_point_retrospective_sprint",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "sprint"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "point_retrospective"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_point_retrospective_ticket",
+      "nomTechnique": "fk_point_retrospective_ticket",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "ticket"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "point_retrospective"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_post_it_auteur",
       "nomTechnique": "fk_post_it_auteur",
       "nature": "Agregation",
@@ -17598,6 +18024,122 @@
           "entite": {
             "module": "CADRAGE",
             "nomTechnique": "session_atelier"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_sprint_phase",
+      "nomTechnique": "fk_sprint_phase",
+      "nature": "Association",
+      "regleSuppression": "Restrict",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "phase"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "sprint"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_sprint_projet",
+      "nomTechnique": "fk_sprint_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "sprint"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_sprint_ticket_sprint",
+      "nomTechnique": "fk_sprint_ticket_sprint",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "sprint"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "sprint_ticket"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_sprint_ticket_ticket",
+      "nomTechnique": "fk_sprint_ticket_ticket",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "ticket"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "sprint_ticket"
           },
           "cardMin": 1,
           "cardMax": "Un",
@@ -18621,6 +19163,98 @@
           "estTriable": true,
           "ordre": 1,
           "valeurDefaut": "1"
+        }
+      ]
+    },
+    {
+      "nom": "sprint_membre",
+      "nomTechnique": "sprint_membre",
+      "nature": "Association",
+      "regleSuppression": "Restrict",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "sprint"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": [
+        {
+          "nom": "disponibilite_jh",
+          "nomTechnique": "disponibilite_jh",
+          "typeLogique": "Decimal",
+          "estIdentifiant": false,
+          "estObligatoire": true,
+          "estUnique": false,
+          "estCalcule": false,
+          "visibilite": "Public",
+          "afficherDansListe": true,
+          "estFiltrable": false,
+          "estTriable": true,
+          "ordre": 1,
+          "precisionNum": 5,
+          "echelle": 2
+        }
+      ]
+    },
+    {
+      "nom": "vote_poker",
+      "nomTechnique": "vote_poker",
+      "nature": "Association",
+      "regleSuppression": "Restrict",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "sprint_ticket"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": [
+        {
+          "nom": "valeur",
+          "nomTechnique": "valeur",
+          "typeLogique": "Decimal",
+          "estIdentifiant": false,
+          "estObligatoire": true,
+          "estUnique": false,
+          "estCalcule": false,
+          "visibilite": "Public",
+          "afficherDansListe": true,
+          "estFiltrable": false,
+          "estTriable": true,
+          "ordre": 1,
+          "precisionNum": 5,
+          "echelle": 1
         }
       ]
     }

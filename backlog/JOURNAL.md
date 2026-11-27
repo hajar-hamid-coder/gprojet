@@ -1149,3 +1149,13 @@
 - **2026-11-27 08:58** — Hypothèse H-296 créée pour P16-T02 (bloquante : non).
 - **2026-11-27 08:58** — NOTE P16-T02 — exécuteur opus OK (essai 1) : Livrables+Architecture+Reporting 46/46, transverses 37/37 ; non commité → verificateur
 - **2026-11-27 08:59** — NOTE P16-T02 — vérificateur OK (essai 1) : Livrables+Architecture+Unitaires.Reporting 46/46
+- **2026-11-27 08:59** — NOTE P16-T02 — commit be600f4
+- **2026-11-27 08:59** — P16-T02 EN_COURS → A_VALIDER — preuve : Livrables+Architecture+Unitaires.Reporting 46/46 (vérificateur rejoué); transverses 37/37 (exécuteur); vérificateur OK; commit be600f4
+- **2026-11-27 08:59** — P16-T03 NON_FAIT → EN_COURS
+- **2026-11-27 08:59** — NOTE P16-T03 — délégué à general-purpose (modèle sonnet) (essai 1)
+- **2026-11-27 09:28** — Hypothèse H-297 créée pour P16-T03 (bloquante : non).
+- **2026-11-27 09:28** — Hypothèse H-298 créée pour P16-T03 (bloquante : non).
+- **2026-11-27 09:28** — Hypothèse H-299 créée pour P16-T03 (bloquante : non).
+- **2026-11-27 09:28** — Hypothèse H-300 créée pour P16-T03 (bloquante : non).
+- **2026-11-27 09:28** — NOTE P16-T03 — exécuteur sonnet OK (essai 1) : lot 164/164, tester-schema 35/35 ; non commité → verificateur
+- **2026-11-27 09:30** — NOTE P16-T03 — vérificateur OK (essai 1) : filtre Sprint/Architecture/ModelePlateforme/Dogfooding 39/39, tester-schema 35/35

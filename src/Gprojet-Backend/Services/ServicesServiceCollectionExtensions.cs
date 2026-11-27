@@ -46,6 +46,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IPhaseService, PhaseService>();
         services.AddScoped<ITacheService, TacheService>();
         services.AddScoped<ITicketService, TicketService>();
+        services.AddScoped<ISprintService, SprintService>();
         services.AddScoped<IOrdonnancementService, OrdonnancementService>();
         services.AddScoped<IProchaineTacheService, ProchaineTacheService>();
         services.AddScoped<IPlanningService, PlanningService>();

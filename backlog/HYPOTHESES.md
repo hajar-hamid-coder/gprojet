@@ -2076,3 +2076,31 @@
 **Hypothèse retenue par défaut** : Non : API seule dans cette tâche ; valeurs de listes affichées sous leur code
 **Impact si l'hypothèse est fausse** : Page front et libellés traduits à prévoir
 **Réponse utilisateur** : _en attente_
+
+### H-297 · P16-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 09:28
+**Question** : Faut-il un front Scrum dans cette tâche ?
+**Hypothèse retenue par défaut** : Non : API seule (comme P15-T04/T05)
+**Impact si l'hypothèse est fausse** : Pages sprint, poker, rétrospective à prévoir
+**Réponse utilisateur** : _en attente_
+
+### H-298 · P16-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 09:28
+**Question** : Unité de planification et cartes de poker ?
+**Hypothèse retenue par défaut** : Points d'histoire portés par sprint_ticket.points ; cartes 0,0.5,1,2,3,5,8,13,21,34,55,89 ; ticket sans points = 0
+**Impact si l'hypothèse est fausse** : Estimation en heures du ticket non utilisée
+**Réponse utilisateur** : _en attente_
+
+### H-299 · P16-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 09:28
+**Question** : Comment sont calculés burndown, burnup et CFD ?
+**Hypothèse retenue par défaut** : Reconstruits depuis commun.historique (statut initial supposé À faire) ; ligne idéale linéaire du périmètre initial à 0 ; changement hors application non vu
+**Impact si l'hypothèse est fausse** : Pas de table de snapshots
+**Réponse utilisateur** : _en attente_
+
+### H-300 · P16-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 09:28
+**Question** : Règles de sprint, capacité, poker, rétrospective ?
+**Hypothèse retenue par défaut** : Un sprint EN_COURS par projet, sans chevauchement ; ticket dans un seul sprint non clôturé ; capacité = somme des disponibilités (défaut jours ouvrés moins absences, non pondérée par quota) ; une rétrospective par sprint (BIEN/A_AMELIORER/ACTION) ; poker : votes cachés jusqu'à révélation
+**Impact si l'hypothèse est fausse** : Règles à ajuster selon retour utilisateur
+**Réponse utilisateur** : _en attente_

@@ -81,12 +81,15 @@
 [DTO-ABSENT] CreerPieceJointeDto : absent du réel
 [DTO-ABSENT] CreerPlanTestDto : absent du réel
 [DTO-ABSENT] CreerPointControleDto : absent du réel
+[DTO-ABSENT] CreerPointRetrospectiveDto : absent du réel
 [DTO-ABSENT] CreerPostItDto : absent du réel
 [DTO-ABSENT] CreerPreferenceNotificationDto : absent du réel
 [DTO-ABSENT] CreerRattachementDto : absent du réel
 [DTO-ABSENT] CreerRegleGestionDto : absent du réel
 [DTO-ABSENT] CreerSaisieTempsDto : absent du réel
 [DTO-ABSENT] CreerSessionAtelierDto : absent du réel
+[DTO-ABSENT] CreerSprintDto : absent du réel
+[DTO-ABSENT] CreerSprintTicketDto : absent du réel
 [DTO-ABSENT] CreerStatutWorkflowDto : absent du réel
 [DTO-ABSENT] CreerTableBdDto : absent du réel
 [DTO-ABSENT] CreerTacheDto : absent du réel
@@ -199,12 +202,15 @@
 [DTO-ABSENT] ModifierPieceJointeDto : absent du réel
 [DTO-ABSENT] ModifierPlanTestDto : absent du réel
 [DTO-ABSENT] ModifierPointControleDto : absent du réel
+[DTO-ABSENT] ModifierPointRetrospectiveDto : absent du réel
 [DTO-ABSENT] ModifierPostItDto : absent du réel
 [DTO-ABSENT] ModifierProjetDto : absent du réel
 [DTO-ABSENT] ModifierRattachementDto : absent du réel
 [DTO-ABSENT] ModifierRegleGestionDto : absent du réel
 [DTO-ABSENT] ModifierSaisieTempsDto : absent du réel
 [DTO-ABSENT] ModifierSessionAtelierDto : absent du réel
+[DTO-ABSENT] ModifierSprintDto : absent du réel
+[DTO-ABSENT] ModifierSprintTicketDto : absent du réel
 [DTO-ABSENT] ModifierStatutWorkflowDto : absent du réel
 [DTO-ABSENT] ModifierTableBdDto : absent du réel
 [DTO-ABSENT] ModifierTacheDto : absent du réel
@@ -230,6 +236,7 @@
 [DTO-ABSENT] PieceJointeListeDto : absent du réel
 [DTO-ABSENT] PlanTestListeDto : absent du réel
 [DTO-ABSENT] PointControleListeDto : absent du réel
+[DTO-ABSENT] PointRetrospectiveListeDto : absent du réel
 [DTO-ABSENT] PostItListeDto : absent du réel
 [DTO-ABSENT] PreferenceNotificationListeDto : absent du réel
 [DTO-ABSENT] ProjetListeDto : absent du réel
@@ -237,6 +244,8 @@
 [DTO-ABSENT] RegleGestionListeDto : absent du réel
 [DTO-ABSENT] SaisieTempsListeDto : absent du réel
 [DTO-ABSENT] SessionAtelierListeDto : absent du réel
+[DTO-ABSENT] SprintListeDto : absent du réel
+[DTO-ABSENT] SprintTicketListeDto : absent du réel
 [DTO-ABSENT] StatutWorkflowListeDto : absent du réel
 [DTO-ABSENT] TableBdListeDto : absent du réel
 [DTO-ABSENT] TacheListeDto : absent du réel
@@ -717,6 +726,13 @@
 [DTO-PROPRIETE] PointControleDto : Statut:StatutDePointControle absent du généré
 [DTO-PROPRIETE] PointControleDto : VerifieParLibelle:String absent du réel
 [DTO-PROPRIETE] PointControleDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] PointRetrospectiveDto : AuteurLibelle:String absent du réel
+[DTO-PROPRIETE] PointRetrospectiveDto : SprintId:Guid absent du réel
+[DTO-PROPRIETE] PointRetrospectiveDto : SprintLibelle:String absent du réel
+[DTO-PROPRIETE] PointRetrospectiveDto : TicketLibelle:String absent du réel
+[DTO-PROPRIETE] PointRetrospectiveDto : TypePoint:PointRetrospectiveTypePoint absent du réel
+[DTO-PROPRIETE] PointRetrospectiveDto : TypePoint:TypeDePointRetrospective absent du généré
+[DTO-PROPRIETE] PointRetrospectiveDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] PostItDto : AVote:Boolean absent du généré
 [DTO-PROPRIETE] PostItDto : Auteur:String absent du généré
 [DTO-PROPRIETE] PostItDto : AuteurId:Guid? absent du réel
@@ -783,6 +799,22 @@
 [DTO-PROPRIETE] SessionAtelierDto : TypeAtelier:SessionAtelierTypeAtelier absent du réel
 [DTO-PROPRIETE] SessionAtelierDto : TypeAtelier:TypeDAtelier absent du généré
 [DTO-PROPRIETE] SessionAtelierDto : Version:UInt32 absent du réel
+[DTO-PROPRIETE] SprintDto : CapaciteJh:Decimal absent du généré
+[DTO-PROPRIETE] SprintDto : PhaseLibelle:String absent du réel
+[DTO-PROPRIETE] SprintDto : PointsEngages:Decimal absent du généré
+[DTO-PROPRIETE] SprintDto : PointsEngages:Decimal? absent du réel
+[DTO-PROPRIETE] SprintDto : ProjetLibelle:String absent du réel
+[DTO-PROPRIETE] SprintDto : Statut:SprintStatut absent du réel
+[DTO-PROPRIETE] SprintDto : Statut:StatutDeSprint absent du généré
+[DTO-PROPRIETE] SprintTicketDto : Categorie:CategorieDeStatut absent du généré
+[DTO-PROPRIETE] SprintTicketDto : Id:Guid absent du réel
+[DTO-PROPRIETE] SprintTicketDto : Numero:String absent du généré
+[DTO-PROPRIETE] SprintTicketDto : PokerRevele:Boolean absent du réel
+[DTO-PROPRIETE] SprintTicketDto : SprintId:Guid absent du réel
+[DTO-PROPRIETE] SprintTicketDto : SprintLibelle:String absent du réel
+[DTO-PROPRIETE] SprintTicketDto : TicketLibelle:String absent du réel
+[DTO-PROPRIETE] SprintTicketDto : Titre:String absent du généré
+[DTO-PROPRIETE] SprintTicketDto : Version:UInt32 absent du réel
 [DTO-PROPRIETE] StatutWorkflowDto : Categorie:CategorieDeStatut absent du généré
 [DTO-PROPRIETE] StatutWorkflowDto : Categorie:StatutWorkflowCategorie absent du réel
 [DTO-PROPRIETE] StatutWorkflowDto : Ordre:Int16 absent du généré
@@ -1018,6 +1050,14 @@
 [EF-CHECK] planif.phase : phase_ordre_check absent du généré
 [EF-CHECK] planif.phase : phase_pct_min_chevauchement_check absent du généré
 [EF-CHECK] planif.phase : phase_statut_check absent du généré
+[EF-CHECK] planif.point_retrospective : ck_point_retrospective_type_point absent du réel
+[EF-CHECK] planif.point_retrospective : point_retrospective_type_point_check absent du généré
+[EF-CHECK] planif.sprint : ck_sprint_cloture absent du généré
+[EF-CHECK] planif.sprint : ck_sprint_dates absent du généré
+[EF-CHECK] planif.sprint : ck_sprint_statut absent du réel
+[EF-CHECK] planif.sprint : sprint_numero_check absent du généré
+[EF-CHECK] planif.sprint : sprint_statut_check absent du généré
+[EF-CHECK] planif.sprint_ticket : sprint_ticket_points_check absent du généré
 [EF-CHECK] planif.statut_workflow : ck_statut_workflow_categorie absent du réel
 [EF-CHECK] planif.statut_workflow : statut_workflow_categorie_check absent du généré
 [EF-CHECK] planif.statut_workflow : statut_workflow_couleur_check absent du généré
@@ -1229,6 +1269,13 @@
 [EF-FK-NOM] planif.lien_ticket.source_id : lien_ticket_source_id_fkey (réel) / fk_lien_ticket_source_id (généré)
 [EF-FK-NOM] planif.livrable.phase_id : livrable_phase_id_fkey (réel) / fk_livrable_phase_id (généré)
 [EF-FK-NOM] planif.phase.projet_id : phase_projet_id_fkey (réel) / fk_phase_projet_id (généré)
+[EF-FK-NOM] planif.point_retrospective.auteur_id : point_retrospective_auteur_id_fkey (réel) / fk_point_retrospective_auteur_id (généré)
+[EF-FK-NOM] planif.point_retrospective.sprint_id : point_retrospective_sprint_id_fkey (réel) / fk_point_retrospective_sprint_id (généré)
+[EF-FK-NOM] planif.point_retrospective.ticket_id : point_retrospective_ticket_id_fkey (réel) / fk_point_retrospective_ticket_id (généré)
+[EF-FK-NOM] planif.sprint.phase_id : sprint_phase_id_fkey (réel) / fk_sprint_phase_id (généré)
+[EF-FK-NOM] planif.sprint.projet_id : sprint_projet_id_fkey (réel) / fk_sprint_projet_id (généré)
+[EF-FK-NOM] planif.sprint_ticket.sprint_id : sprint_ticket_sprint_id_fkey (réel) / fk_sprint_ticket_sprint_id (généré)
+[EF-FK-NOM] planif.sprint_ticket.ticket_id : sprint_ticket_ticket_id_fkey (réel) / fk_sprint_ticket_ticket_id (généré)
 [EF-FK-NOM] planif.statut_workflow.workflow_id : statut_workflow_workflow_id_fkey (réel) / fk_statut_workflow_workflow_id (généré)
 [EF-FK-NOM] planif.tache.phase_id : tache_phase_id_fkey (réel) / fk_tache_phase_id (généré)
 [EF-FK-NOM] planif.tache.projet_id : tache_projet_id_fkey (réel) / fk_tache_projet_id (généré)
@@ -1432,6 +1479,13 @@
 [EF-INDEX] planif.lien_ticket : ux_lien_ticket absent du généré
 [EF-INDEX] planif.livrable : ix_livrable_phase absent du généré
 [EF-INDEX] planif.phase : ix_phase_projet_ordre absent du généré
+[EF-INDEX] planif.point_retrospective : ix_point_retrospective_auteur absent du généré
+[EF-INDEX] planif.point_retrospective : ix_point_retrospective_sprint absent du généré
+[EF-INDEX] planif.point_retrospective : ix_point_retrospective_ticket absent du généré
+[EF-INDEX] planif.sprint : ix_sprint_phase absent du généré
+[EF-INDEX] planif.sprint : ux_sprint_numero absent du généré
+[EF-INDEX] planif.sprint_ticket : ix_sprint_ticket_ticket absent du généré
+[EF-INDEX] planif.sprint_ticket : ux_sprint_ticket absent du généré
 [EF-INDEX] planif.statut_workflow : ux_statut_workflow_code absent du généré
 [EF-INDEX] planif.statut_workflow : ux_statut_workflow_initial absent du généré
 [EF-INDEX] planif.tache : ix_tache_phase_ordre absent du généré
@@ -1590,6 +1644,7 @@
 [ENT-NAVIGATION] org.agent : MembreProjetsFkMembreProjetAgent absent du réel
 [ENT-NAVIGATION] org.agent : PieceJointes absent du réel
 [ENT-NAVIGATION] org.agent : PointControles absent du réel
+[ENT-NAVIGATION] org.agent : PointRetrospectives absent du réel
 [ENT-NAVIGATION] org.agent : PostIts absent du réel
 [ENT-NAVIGATION] org.agent : PreferenceNotifications absent du réel
 [ENT-NAVIGATION] org.agent : ProjetsChefProjet absent du réel
@@ -1615,6 +1670,9 @@
 [ENT-NAVIGATION] planif.baseline : BaselineTaches absent du généré
 [ENT-NAVIGATION] planif.phase : ChecklistSecurites absent du réel
 [ENT-NAVIGATION] planif.phase : Jalons absent du réel
+[ENT-NAVIGATION] planif.phase : Sprints absent du réel
+[ENT-NAVIGATION] planif.sprint : PointRetrospectives absent du réel
+[ENT-NAVIGATION] planif.sprint : SprintTickets absent du réel
 [ENT-NAVIGATION] planif.statut_workflow : Taches absent du réel
 [ENT-NAVIGATION] planif.statut_workflow : Tickets absent du réel
 [ENT-NAVIGATION] planif.statut_workflow : TransitionsStatutDepuis absent du réel
@@ -1630,7 +1688,9 @@
 [ENT-NAVIGATION] planif.ticket : LienTicketsSource absent du réel
 [ENT-NAVIGATION] planif.ticket : LienTracabilites absent du réel
 [ENT-NAVIGATION] planif.ticket : Menaces absent du réel
+[ENT-NAVIGATION] planif.ticket : PointRetrospectives absent du réel
 [ENT-NAVIGATION] planif.ticket : SaisieTemps absent du réel
+[ENT-NAVIGATION] planif.ticket : SprintTickets absent du réel
 [ENT-NAVIGATION] planif.ticket : UserStorys absent du réel
 [ENT-NAVIGATION] planif.ticket : Vulnerabilite absent du réel
 [ENT-NAVIGATION] planif.type_ticket : Tickets absent du réel
@@ -1655,6 +1715,7 @@
 [ENT-NAVIGATION] projet.projet : RegleGestions absent du réel
 [ENT-NAVIGATION] projet.projet : SaisieTemps absent du réel
 [ENT-NAVIGATION] projet.projet : SessionAteliers absent du réel
+[ENT-NAVIGATION] projet.projet : Sprints absent du réel
 [ENT-NAVIGATION] projet.projet : TermeGlossaires absent du réel
 [ENT-NAVIGATION] projet.projet : UserStorys absent du réel
 [ENT-NAVIGATION] projet.projet : Vulnerabilites absent du réel
@@ -1744,6 +1805,8 @@
 [ENT-PROPRIETE-TYPE] planif.phase.mode_enchainement : ModeEnchainement (réel) / PhaseModeEnchainement (généré)
 [ENT-PROPRIETE-TYPE] planif.phase.ordre : Int16 (réel) / Int32 (généré)
 [ENT-PROPRIETE-TYPE] planif.phase.statut : StatutPhase (réel) / PhaseStatut (généré)
+[ENT-PROPRIETE-TYPE] planif.point_retrospective.type_point : TypePointRetrospective (réel) / PointRetrospectiveTypePoint (généré)
+[ENT-PROPRIETE-TYPE] planif.sprint.statut : StatutSprint (réel) / SprintStatut (généré)
 [ENT-PROPRIETE-TYPE] planif.statut_workflow.categorie : CategorieStatut (réel) / StatutWorkflowCategorie (généré)
 [ENT-PROPRIETE-TYPE] planif.statut_workflow.ordre : Int16 (réel) / Int32 (généré)
 [ENT-PROPRIETE-TYPE] planif.tache.mode_execution : ModeExecution (réel) / TacheModeExecution (généré)
@@ -1800,6 +1863,8 @@
 [ENT-TABLE] modèle EF : org.agent_competence absent du généré
 [ENT-TABLE] modèle EF : planif.baseline_tache absent du généré
 [ENT-TABLE] modèle EF : planif.dependance_tache absent du généré
+[ENT-TABLE] modèle EF : planif.sprint_membre absent du généré
+[ENT-TABLE] modèle EF : planif.vote_poker absent du généré
 [STRUCT-COUCHE] src/Gprojet-Front : Auth absent du généré
 [STRUCT-COUCHE] src/Gprojet-Front : State absent du généré
 [STRUCT-MODULE] src/Gprojet-Backend/Common : Evenements absent du généré
