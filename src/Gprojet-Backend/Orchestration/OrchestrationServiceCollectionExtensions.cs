@@ -131,6 +131,9 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<SaisieVotePokerDto>, SaisieVotePokerDtoValidator>();
         services.AddSingleton<IValidator<SaisiePointRetrospectiveDto>, SaisiePointRetrospectiveDtoValidator>();
         services.AddSingleton<IValidator<ActionVersTicketDto>, ActionVersTicketDtoValidator>();
+        services.AddScoped<AutomatisationOrchestrator>();
+        services.AddScoped<IGestionnaireEvenement, AutomatisationEvenementsHandler>();
+        services.AddSingleton<IValidator<SaisieRegleAutomatisationDto>, SaisieRegleAutomatisationDtoValidator>();
         services.AddScoped<WikiOrchestrator>();
         services.AddSingleton<IValidator<SaisiePageWikiDto>, SaisiePageWikiDtoValidator>();
         services.AddSingleton<IValidator<SaisiePlanTestDto>, SaisiePlanTestDtoValidator>();

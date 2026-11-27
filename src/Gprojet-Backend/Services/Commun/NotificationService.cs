@@ -90,6 +90,12 @@ public sealed class NotificationService(
             case FinProjetGlissee e:
                 return [new(e.ChefProjetId, e.ActeurId, TypesNotification.FinProjetGlissee, "La fin prévue d'un projet a glissé",
                     $"Décalage de {e.GlissementJ} jour(s) ouvré(s) : fin prévue le {e.NouvelleFin:dd/MM/yyyy}.", $"/projets/{e.ProjetId}/planification")];
+            case NotificationAutomatisation e:
+                return [new(e.DestinataireId, null, TypesNotification.Automatisation,
+                    e.Escalade ? "Un ticket a été escaladé par une règle d'automatisation" : "Une règle d'automatisation vous signale un ticket", null, $"/projets/{e.ProjetId}")];
+            case BoucleAutomatisation e:
+                return [new(e.ChefProjetId, null, TypesNotification.Automatisation, "Des règles d'automatisation se déclenchent en boucle",
+                    "La chaîne a été arrêtée à la limite de profondeur : consultez le journal d'exécution des règles.", $"/projets/{e.ProjetId}")];
             default:
                 return [];
         }

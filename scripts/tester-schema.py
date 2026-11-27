@@ -47,7 +47,7 @@ def verifier() -> int:
         if not conforme:
             print(corps)
     print(f"{ok}/{total} vérifications conformes")
-    return 0 if ok == total and total == 35 else 1
+    return 0 if ok == total and total == 38 else 1
 
 
 if __name__ == "__main__":

@@ -168,3 +168,13 @@ INSERT INTO planif.point_retrospective (sprint_id, type_point, texte) VALUES ('0
 INSERT INTO planif.sprint (projet_id, phase_id, numero, nom, date_debut, date_fin) VALUES ('00000000-0000-7000-8000-0000000000b1','00000000-0000-7000-8000-0000000000c1',2,'Sprint 2','2026-03-16','2026-03-13');
 \echo '--- T35 attendu ERREUR : sprint termine sans points figes'
 UPDATE planif.sprint SET statut = 'TERMINE';
+
+-- Moteur d'automatisation (P16-T04)
+\echo '--- T36 attendu OK : regle ticket bloque depuis plus de 3 jours, action et journal'
+INSERT INTO planif.regle_automatisation (id, projet_id, nom, declencheur, si_bloquant, si_jours_inactif) VALUES ('00000000-0000-7000-8000-000000000501','00000000-0000-7000-8000-0000000000b1','Escalade bloque','TICKET_INACTIF',true,3);
+INSERT INTO planif.action_automatisation (regle_id, ordre, type_action, destinataire) VALUES ('00000000-0000-7000-8000-000000000501',1,'NOTIFIER','CHEF_PROJET');
+INSERT INTO planif.execution_automatisation (regle_id, projet_id, ticket_id, date_execution, profondeur, resultat) SELECT '00000000-0000-7000-8000-000000000501', projet_id, id, now(), 0, 'SUCCES' FROM planif.ticket LIMIT 1;
+\echo '--- T37 attendu ERREUR : regle TICKET_INACTIF sans duree d inactivite'
+INSERT INTO planif.regle_automatisation (projet_id, nom, declencheur) VALUES ('00000000-0000-7000-8000-0000000000b1','Sans duree','TICKET_INACTIF');
+\echo '--- T38 attendu ERREUR : action ASSIGNER sans agent'
+INSERT INTO planif.action_automatisation (regle_id, ordre, type_action) VALUES ('00000000-0000-7000-8000-000000000501',2,'ASSIGNER');

@@ -2176,3 +2176,78 @@ CREATE TABLE planif.point_retrospective (
 CREATE INDEX ix_point_retrospective_sprint ON planif.point_retrospective (sprint_id);
 CREATE INDEX ix_point_retrospective_auteur ON planif.point_retrospective (auteur_id);
 CREATE INDEX ix_point_retrospective_ticket ON planif.point_retrospective (ticket_id);
+
+-- =============================================================================
+-- Moteur d'automatisation (P16-T04) — règles « Quand / Si / Alors » d'un projet sur ses tickets
+-- Jeu fermé : déclencheurs, conditions (colonnes si_*, combinées par ET) et actions sont des valeurs contrôlées, jamais une expression exécutée.
+-- =============================================================================
+
+CREATE TABLE planif.regle_automatisation (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,   -- une règle n'agit que dans son projet
+    nom                  varchar(150) NOT NULL,
+    est_active           boolean NOT NULL DEFAULT true,
+    declencheur          varchar(25) NOT NULL CHECK (declencheur IN ('TICKET_CREE','TICKET_STATUT_MODIFIE','TICKET_INACTIF')),
+    si_statut_id         uuid REFERENCES planif.statut_workflow(id) ON DELETE RESTRICT,   -- le ticket est dans ce statut
+    si_priorite          varchar(20) CHECK (si_priorite IN ('BASSE','NORMALE','HAUTE','CRITIQUE')),
+    si_type_ticket_id    uuid REFERENCES planif.type_ticket(id) ON DELETE RESTRICT,
+    si_bloquant          boolean,                                                         -- ticket marqué bloquant et non terminé
+    si_jours_inactif     smallint CHECK (si_jours_inactif BETWEEN 1 AND 365),             -- TICKET_INACTIF : plus de N jours dans son statut
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid,
+    CONSTRAINT ck_regle_automatisation_inactif CHECK ((declencheur = 'TICKET_INACTIF') = (si_jours_inactif IS NOT NULL))
+);
+CREATE INDEX ix_regle_automatisation_projet ON planif.regle_automatisation (projet_id) WHERE NOT est_supprime;
+CREATE INDEX ix_regle_automatisation_statut ON planif.regle_automatisation (si_statut_id);
+CREATE INDEX ix_regle_automatisation_type ON planif.regle_automatisation (si_type_ticket_id);
+
+CREATE TABLE planif.action_automatisation (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    regle_id             uuid NOT NULL REFERENCES planif.regle_automatisation(id) ON DELETE CASCADE,
+    ordre                smallint NOT NULL CHECK (ordre >= 1),
+    type_action          varchar(15) NOT NULL CHECK (type_action IN ('ASSIGNER','NOTIFIER','CHANGER_STATUT','ESCALADER')),
+    agent_id             uuid REFERENCES org.agent(id) ON DELETE RESTRICT,                -- ASSIGNER : membre de l'équipe
+    statut_id            uuid REFERENCES planif.statut_workflow(id) ON DELETE RESTRICT,   -- CHANGER_STATUT
+    destinataire         varchar(15) CHECK (destinataire IN ('CHEF_PROJET','ASSIGNE','RAPPORTEUR')),   -- NOTIFIER
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid,
+    CONSTRAINT ck_action_automatisation_parametres CHECK (
+        (type_action = 'ASSIGNER') = (agent_id IS NOT NULL) AND
+        (type_action = 'CHANGER_STATUT') = (statut_id IS NOT NULL) AND
+        (type_action = 'NOTIFIER') = (destinataire IS NOT NULL))
+);
+CREATE UNIQUE INDEX ux_action_automatisation_ordre ON planif.action_automatisation (regle_id, ordre) WHERE NOT est_supprime;
+CREATE INDEX ix_action_automatisation_agent ON planif.action_automatisation (agent_id);
+CREATE INDEX ix_action_automatisation_statut ON planif.action_automatisation (statut_id);
+
+-- Journal d'exécution : une ligne par règle appliquée (SUCCES), refusée à l'exécution (ECHEC) ou arrêtée par la limite de chaînage (BOUCLE).
+CREATE TABLE planif.execution_automatisation (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    regle_id             uuid NOT NULL REFERENCES planif.regle_automatisation(id) ON DELETE CASCADE,
+    projet_id            uuid NOT NULL REFERENCES projet.projet(id) ON DELETE CASCADE,
+    ticket_id            uuid NOT NULL REFERENCES planif.ticket(id) ON DELETE CASCADE,
+    date_execution       timestamptz NOT NULL,
+    profondeur           smallint NOT NULL CHECK (profondeur >= 0),                       -- rang dans la chaîne de règles déclenchées en cascade
+    resultat             varchar(10) NOT NULL CHECK (resultat IN ('SUCCES','ECHEC','BOUCLE')),
+    detail               varchar(1000),
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE INDEX ix_execution_automatisation_regle ON planif.execution_automatisation (regle_id, ticket_id);
+CREATE INDEX ix_execution_automatisation_projet ON planif.execution_automatisation (projet_id, date_execution);
+CREATE INDEX ix_execution_automatisation_ticket ON planif.execution_automatisation (ticket_id);

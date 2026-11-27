@@ -11,6 +11,7 @@ using Gprojet.Backend.Repositories.Planification;
 using Gprojet.Backend.Repositories.Projets;
 using Gprojet.Backend.Services.Commun.Evenements;
 using Gprojet.Backend.Services.Planification;
+using Gprojet.Backend.Services.Planification.Evenements;
 
 namespace Gprojet.Backend.Orchestration.Planification;
 
@@ -57,6 +58,7 @@ public sealed class TicketOrchestrator(
         ticket.TypeTicketId = typeId;
         await EcrireAsync(projetId, async (projet, c) =>
             await service.CreerAsync(projet, await ObtenirTacheAsync(projetId, tacheId, c), ticket, dto.Rang, utilisateur.Id, horloge.Aujourdhui, c), ct);
+        await evenements.PublierAsync(new TicketCree(ticket.Id, projetId, utilisateur.Id), ct);
         return TicketMapper.VersDto(ticket);
     }
 

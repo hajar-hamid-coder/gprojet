@@ -210,9 +210,24 @@
 [colonne] org.entite_organisationnelle.niveau :
     01-schema.sql         : character varying(20) | NOT NULL | <sans defaut> |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.action_automatisation.destinataire :
+    01-schema.sql         : character varying(15) | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NULL | <sans defaut> |  |  | 
+[colonne] planif.action_automatisation.ordre :
+    01-schema.sql         : smallint | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.action_automatisation.type_action :
+    01-schema.sql         : character varying(15) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
 [colonne] planif.dependance_tache.type_lien :
     01-schema.sql         : character varying(15) | NOT NULL | 'FIN_DEBUT'::character varying |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | 'FIN_DEBUT'::character varying |  |  | 
+[colonne] planif.execution_automatisation.profondeur :
+    01-schema.sql         : smallint | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.execution_automatisation.resultat :
+    01-schema.sql         : character varying(10) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
 [colonne] planif.lien_ticket.type_lien :
     01-schema.sql         : character varying(15) | NOT NULL | <sans defaut> |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
@@ -231,6 +246,15 @@
 [colonne] planif.point_retrospective.type_point :
     01-schema.sql         : character varying(15) | NOT NULL | <sans defaut> |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.regle_automatisation.declencheur :
+    01-schema.sql         : character varying(25) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
+[colonne] planif.regle_automatisation.si_jours_inactif :
+    01-schema.sql         : smallint | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : integer | NULL | <sans defaut> |  |  | 
+[colonne] planif.regle_automatisation.si_priorite :
+    01-schema.sql         : character varying(20) | NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NULL | <sans defaut> |  |  | 
 [colonne] planif.sprint.statut :
     01-schema.sql         : character varying(15) | NOT NULL | 'PLANIFIE'::character varying |  |  | 
     modele-plateforme.sql : character varying(30) | NOT NULL | 'PLANIFIE'::character varying |  |  | 
@@ -702,6 +726,18 @@
 [contrainte] org.rattachement fk_rattachement_entite_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (entite_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
 [contrainte] org.rattachement rattachement_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
 [contrainte] org.rattachement rattachement_entite_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (entite_id) REFERENCES org.entite_organisationnelle(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.action_automatisation action_automatisation_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.action_automatisation action_automatisation_destinataire_check : seulement dans 01-schema.sql (c | CHECK (((destinataire)::text = ANY ((ARRAY['CHEF_PROJET'::character varying, 'ASSIGNE'::character varying, 'RAPPORTEUR'::character varying])::text[]))) | f | f)
+[contrainte] planif.action_automatisation action_automatisation_ordre_check : seulement dans 01-schema.sql (c | CHECK ((ordre >= 1)) | f | f)
+[contrainte] planif.action_automatisation action_automatisation_regle_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (regle_id) REFERENCES planif.regle_automatisation(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.action_automatisation action_automatisation_statut_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (statut_id) REFERENCES planif.statut_workflow(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.action_automatisation action_automatisation_type_action_check : seulement dans 01-schema.sql (c | CHECK (((type_action)::text = ANY ((ARRAY['ASSIGNER'::character varying, 'NOTIFIER'::character varying, 'CHANGER_STATUT'::character varying, 'ESCALADER'::character varying])::text[]))) | f | f)
+[contrainte] planif.action_automatisation ck_action_automatisation_destinataire : seulement dans modele-plateforme.sql (c | CHECK (((destinataire)::text = ANY ((ARRAY['CHEF_PROJET'::character varying, 'ASSIGNE'::character varying, 'RAPPORTEUR'::character varying])::text[]))) | f | f)
+[contrainte] planif.action_automatisation ck_action_automatisation_parametres : seulement dans 01-schema.sql (c | CHECK (((((type_action)::text = 'ASSIGNER'::text) = (agent_id IS NOT NULL)) AND (((type_action)::text = 'CHANGER_STATUT'::text) = (statut_id IS NOT NULL)) AND (((type_action)::text = 'NOTIFIER'::text) = (destinataire IS NOT NULL)))) | f | f)
+[contrainte] planif.action_automatisation ck_action_automatisation_type_action : seulement dans modele-plateforme.sql (c | CHECK (((type_action)::text = ANY ((ARRAY['ASSIGNER'::character varying, 'NOTIFIER'::character varying, 'CHANGER_STATUT'::character varying, 'ESCALADER'::character varying])::text[]))) | f | f)
+[contrainte] planif.action_automatisation fk_action_automatisation_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.action_automatisation fk_action_automatisation_regle_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (regle_id) REFERENCES planif.regle_automatisation(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.action_automatisation fk_action_automatisation_statut_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (statut_id) REFERENCES planif.statut_workflow(id) ON DELETE RESTRICT | f | f)
 [contrainte] planif.baseline baseline_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
 [contrainte] planif.baseline fk_baseline_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
 [contrainte] planif.baseline_tache baseline_tache_baseline_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (baseline_id) REFERENCES planif.baseline(id) ON DELETE CASCADE | f | f)
@@ -721,6 +757,15 @@
 [contrainte] planif.derogation_ordre fk_derogation_ordre_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
 [contrainte] planif.derogation_ordre fk_derogation_ordre_predecesseur_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (predecesseur_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
 [contrainte] planif.derogation_ordre fk_derogation_ordre_tache_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (tache_id) REFERENCES planif.tache(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.execution_automatisation ck_execution_automatisation_resultat : seulement dans modele-plateforme.sql (c | CHECK (((resultat)::text = ANY ((ARRAY['SUCCES'::character varying, 'ECHEC'::character varying, 'BOUCLE'::character varying])::text[]))) | f | f)
+[contrainte] planif.execution_automatisation execution_automatisation_profondeur_check : seulement dans 01-schema.sql (c | CHECK ((profondeur >= 0)) | f | f)
+[contrainte] planif.execution_automatisation execution_automatisation_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.execution_automatisation execution_automatisation_regle_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (regle_id) REFERENCES planif.regle_automatisation(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.execution_automatisation execution_automatisation_resultat_check : seulement dans 01-schema.sql (c | CHECK (((resultat)::text = ANY ((ARRAY['SUCCES'::character varying, 'ECHEC'::character varying, 'BOUCLE'::character varying])::text[]))) | f | f)
+[contrainte] planif.execution_automatisation execution_automatisation_ticket_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.execution_automatisation fk_execution_automatisation_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.execution_automatisation fk_execution_automatisation_regle_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (regle_id) REFERENCES planif.regle_automatisation(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.execution_automatisation fk_execution_automatisation_ticket_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE CASCADE | f | f)
 [contrainte] planif.lien_ticket ck_lien_ticket_different : seulement dans 01-schema.sql (c | CHECK ((source_id <> cible_id)) | f | f)
 [contrainte] planif.lien_ticket ck_lien_ticket_type_lien : seulement dans modele-plateforme.sql (c | CHECK (((type_lien)::text = ANY ((ARRAY['BLOQUE'::character varying, 'DUPLIQUE'::character varying, 'LIE_A'::character varying, 'CAUSE'::character varying])::text[]))) | f | f)
 [contrainte] planif.lien_ticket fk_lien_ticket_cible_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (cible_id) REFERENCES planif.ticket(id) ON DELETE CASCADE | f | f)
@@ -751,6 +796,18 @@
 [contrainte] planif.point_retrospective point_retrospective_sprint_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (sprint_id) REFERENCES planif.sprint(id) ON DELETE CASCADE | f | f)
 [contrainte] planif.point_retrospective point_retrospective_ticket_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (ticket_id) REFERENCES planif.ticket(id) ON DELETE SET NULL | f | f)
 [contrainte] planif.point_retrospective point_retrospective_type_point_check : seulement dans 01-schema.sql (c | CHECK (((type_point)::text = ANY ((ARRAY['BIEN'::character varying, 'A_AMELIORER'::character varying, 'ACTION'::character varying])::text[]))) | f | f)
+[contrainte] planif.regle_automatisation ck_regle_automatisation_declencheur : seulement dans modele-plateforme.sql (c | CHECK (((declencheur)::text = ANY ((ARRAY['TICKET_CREE'::character varying, 'TICKET_STATUT_MODIFIE'::character varying, 'TICKET_INACTIF'::character varying])::text[]))) | f | f)
+[contrainte] planif.regle_automatisation ck_regle_automatisation_inactif : seulement dans 01-schema.sql (c | CHECK ((((declencheur)::text = 'TICKET_INACTIF'::text) = (si_jours_inactif IS NOT NULL))) | f | f)
+[contrainte] planif.regle_automatisation ck_regle_automatisation_si_priorite : seulement dans modele-plateforme.sql (c | CHECK (((si_priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'NORMALE'::character varying, 'HAUTE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
+[contrainte] planif.regle_automatisation fk_regle_automatisation_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.regle_automatisation fk_regle_automatisation_si_statut_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (si_statut_id) REFERENCES planif.statut_workflow(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.regle_automatisation fk_regle_automatisation_si_type_ticket_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (si_type_ticket_id) REFERENCES planif.type_ticket(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.regle_automatisation regle_automatisation_declencheur_check : seulement dans 01-schema.sql (c | CHECK (((declencheur)::text = ANY ((ARRAY['TICKET_CREE'::character varying, 'TICKET_STATUT_MODIFIE'::character varying, 'TICKET_INACTIF'::character varying])::text[]))) | f | f)
+[contrainte] planif.regle_automatisation regle_automatisation_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
+[contrainte] planif.regle_automatisation regle_automatisation_si_jours_inactif_check : seulement dans 01-schema.sql (c | CHECK (((si_jours_inactif >= 1) AND (si_jours_inactif <= 365))) | f | f)
+[contrainte] planif.regle_automatisation regle_automatisation_si_priorite_check : seulement dans 01-schema.sql (c | CHECK (((si_priorite)::text = ANY ((ARRAY['BASSE'::character varying, 'NORMALE'::character varying, 'HAUTE'::character varying, 'CRITIQUE'::character varying])::text[]))) | f | f)
+[contrainte] planif.regle_automatisation regle_automatisation_si_statut_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (si_statut_id) REFERENCES planif.statut_workflow(id) ON DELETE RESTRICT | f | f)
+[contrainte] planif.regle_automatisation regle_automatisation_si_type_ticket_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (si_type_ticket_id) REFERENCES planif.type_ticket(id) ON DELETE RESTRICT | f | f)
 [contrainte] planif.sprint ck_sprint_cloture : seulement dans 01-schema.sql (c | CHECK ((((statut)::text <> 'TERMINE'::text) OR ((points_engages IS NOT NULL) AND (points_termines IS NOT NULL)))) | f | f)
 [contrainte] planif.sprint ck_sprint_dates : seulement dans 01-schema.sql (c | CHECK ((date_fin >= date_debut)) | f | f)
 [contrainte] planif.sprint ck_sprint_statut : seulement dans modele-plateforme.sql (c | CHECK (((statut)::text = ANY ((ARRAY['PLANIFIE'::character varying, 'EN_COURS'::character varying, 'TERMINE'::character varying])::text[]))) | f | f)
@@ -1161,18 +1218,26 @@
 [index] org.ux_jour_ferie_date : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_jour_ferie_date ON org.jour_ferie USING btree (date_ferie) WHERE (NOT est_supprime))
 [index] org.ux_jour_ferie_date_ferie : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_jour_ferie_date_ferie ON org.jour_ferie USING btree (date_ferie) WHERE (NOT est_supprime))
 [index] org.ux_rattachement_en_cours : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_rattachement_en_cours ON org.rattachement USING btree (agent_id) WHERE ((date_fin IS NULL) AND (NOT est_supprime)))
+[index] planif.ix_action_automatisation_agent : seulement dans 01-schema.sql (CREATE INDEX ix_action_automatisation_agent ON planif.action_automatisation USING btree (agent_id))
+[index] planif.ix_action_automatisation_statut : seulement dans 01-schema.sql (CREATE INDEX ix_action_automatisation_statut ON planif.action_automatisation USING btree (statut_id))
 [index] planif.ix_baseline_projet : seulement dans 01-schema.sql (CREATE INDEX ix_baseline_projet ON planif.baseline USING btree (projet_id))
 [index] planif.ix_baseline_tache_tache : seulement dans 01-schema.sql (CREATE INDEX ix_baseline_tache_tache ON planif.baseline_tache USING btree (tache_id))
 [index] planif.ix_dependance_successeur : seulement dans 01-schema.sql (CREATE INDEX ix_dependance_successeur ON planif.dependance_tache USING btree (successeur_id))
 [index] planif.ix_derogation_agent : seulement dans 01-schema.sql (CREATE INDEX ix_derogation_agent ON planif.derogation_ordre USING btree (agent_id))
 [index] planif.ix_derogation_predecesseur : seulement dans 01-schema.sql (CREATE INDEX ix_derogation_predecesseur ON planif.derogation_ordre USING btree (predecesseur_id))
 [index] planif.ix_derogation_tache : seulement dans 01-schema.sql (CREATE INDEX ix_derogation_tache ON planif.derogation_ordre USING btree (tache_id))
+[index] planif.ix_execution_automatisation_projet : seulement dans 01-schema.sql (CREATE INDEX ix_execution_automatisation_projet ON planif.execution_automatisation USING btree (projet_id, date_execution))
+[index] planif.ix_execution_automatisation_regle : seulement dans 01-schema.sql (CREATE INDEX ix_execution_automatisation_regle ON planif.execution_automatisation USING btree (regle_id, ticket_id))
+[index] planif.ix_execution_automatisation_ticket : seulement dans 01-schema.sql (CREATE INDEX ix_execution_automatisation_ticket ON planif.execution_automatisation USING btree (ticket_id))
 [index] planif.ix_lien_ticket_cible : seulement dans 01-schema.sql (CREATE INDEX ix_lien_ticket_cible ON planif.lien_ticket USING btree (cible_id))
 [index] planif.ix_livrable_phase : seulement dans 01-schema.sql (CREATE INDEX ix_livrable_phase ON planif.livrable USING btree (phase_id))
 [index] planif.ix_phase_projet_ordre : seulement dans 01-schema.sql (CREATE INDEX ix_phase_projet_ordre ON planif.phase USING btree (projet_id, ordre) WHERE (NOT est_supprime))
 [index] planif.ix_point_retrospective_auteur : seulement dans 01-schema.sql (CREATE INDEX ix_point_retrospective_auteur ON planif.point_retrospective USING btree (auteur_id))
 [index] planif.ix_point_retrospective_sprint : seulement dans 01-schema.sql (CREATE INDEX ix_point_retrospective_sprint ON planif.point_retrospective USING btree (sprint_id))
 [index] planif.ix_point_retrospective_ticket : seulement dans 01-schema.sql (CREATE INDEX ix_point_retrospective_ticket ON planif.point_retrospective USING btree (ticket_id))
+[index] planif.ix_regle_automatisation_projet : seulement dans 01-schema.sql (CREATE INDEX ix_regle_automatisation_projet ON planif.regle_automatisation USING btree (projet_id) WHERE (NOT est_supprime))
+[index] planif.ix_regle_automatisation_statut : seulement dans 01-schema.sql (CREATE INDEX ix_regle_automatisation_statut ON planif.regle_automatisation USING btree (si_statut_id))
+[index] planif.ix_regle_automatisation_type : seulement dans 01-schema.sql (CREATE INDEX ix_regle_automatisation_type ON planif.regle_automatisation USING btree (si_type_ticket_id))
 [index] planif.ix_sprint_membre_agent : seulement dans 01-schema.sql (CREATE INDEX ix_sprint_membre_agent ON planif.sprint_membre USING btree (agent_id))
 [index] planif.ix_sprint_phase : seulement dans 01-schema.sql (CREATE INDEX ix_sprint_phase ON planif.sprint USING btree (phase_id))
 [index] planif.ix_sprint_ticket_ticket : seulement dans 01-schema.sql (CREATE INDEX ix_sprint_ticket_ticket ON planif.sprint_ticket USING btree (ticket_id))
@@ -1191,6 +1256,7 @@
 [index] planif.ix_type_ticket_workflow : seulement dans 01-schema.sql (CREATE INDEX ix_type_ticket_workflow ON planif.type_ticket USING btree (workflow_id))
 [index] planif.ix_validation_valideur : seulement dans 01-schema.sql (CREATE INDEX ix_validation_valideur ON planif.validation_phase USING btree (valideur_id, decision))
 [index] planif.ix_vote_poker_agent : seulement dans 01-schema.sql (CREATE INDEX ix_vote_poker_agent ON planif.vote_poker USING btree (agent_id))
+[index] planif.ux_action_automatisation_ordre : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_action_automatisation_ordre ON planif.action_automatisation USING btree (regle_id, ordre) WHERE (NOT est_supprime))
 [index] planif.ux_baseline_tache : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_baseline_tache ON planif.baseline_tache USING btree (baseline_id, tache_id) WHERE (NOT est_supprime))
 [index] planif.ux_baseline_tache_baseline_id_tache_id : seulement dans modele-plateforme.sql (CREATE UNIQUE INDEX ux_baseline_tache_baseline_id_tache_id ON planif.baseline_tache USING btree (baseline_id, tache_id) WHERE (NOT est_supprime))
 [index] planif.ux_dependance : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_dependance ON planif.dependance_tache USING btree (predecesseur_id, successeur_id) WHERE (NOT est_supprime))

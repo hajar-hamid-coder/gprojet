@@ -77,6 +77,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<ITacheRepository, TacheRepository>();
         services.AddScoped<ITicketRepository, TicketRepository>();
         services.AddScoped<ISprintRepository, SprintRepository>();
+        services.AddScoped<IAutomatisationRepository, AutomatisationRepository>();
         services.AddScoped<IBaselineRepository, BaselineRepository>();
         services.AddScoped<IDependanceTacheRepository, DependanceTacheRepository>();
         services.AddScoped<IHistoriqueRepository, HistoriqueRepository>();

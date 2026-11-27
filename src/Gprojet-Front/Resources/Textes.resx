@@ -827,6 +827,7 @@
   <data name="NotifType_ALERTE_CHARGE" xml:space="preserve"><value>Seuil de charge consommée atteint</value></data>
   <data name="NotifType_FIN_PROJET_GLISSEE" xml:space="preserve"><value>Fin de projet repoussée</value></data>
   <data name="NotifType_STATUT_ELEMENT_SUIVI" xml:space="preserve"><value>Changement de statut d'un élément suivi</value></data>
+  <data name="NotifType_AUTOMATISATION" xml:space="preserve"><value>Règle d'automatisation</value></data>
   <data name="FpModelisation" xml:space="preserve"><value>Modélisation</value></data>
   <data name="MdTitre" xml:space="preserve"><value>Modélisation</value></data>
   <data name="MdRetourProjet" xml:space="preserve"><value>Retour au projet</value></data>

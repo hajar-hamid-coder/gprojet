@@ -1159,3 +1159,13 @@
 - **2026-11-27 09:28** — Hypothèse H-300 créée pour P16-T03 (bloquante : non).
 - **2026-11-27 09:28** — NOTE P16-T03 — exécuteur sonnet OK (essai 1) : lot 164/164, tester-schema 35/35 ; non commité → verificateur
 - **2026-11-27 09:30** — NOTE P16-T03 — vérificateur OK (essai 1) : filtre Sprint/Architecture/ModelePlateforme/Dogfooding 39/39, tester-schema 35/35
+- **2026-11-27 09:30** — NOTE P16-T03 — commit 9f39d3c
+- **2026-11-27 09:30** — P16-T03 EN_COURS → A_VALIDER — preuve : Sprint/CalculSprint/Architecture/ModelePlateforme/Dogfooding 39/39 + tester-schema 35/35 (vérificateur rejoué); lot 164/164 (exécuteur); vérificateur OK; commit 9f39d3c
+- **2026-11-27 09:30** — P16-T04 NON_FAIT → EN_COURS
+- **2026-11-27 09:30** — NOTE P16-T04 — délégué à general-purpose (modèle opus) (essai 1)
+- **2026-11-27 10:14** — Hypothèse H-301 créée pour P16-T04 (bloquante : non).
+- **2026-11-27 10:14** — Hypothèse H-302 créée pour P16-T04 (bloquante : non).
+- **2026-11-27 10:14** — Hypothèse H-303 créée pour P16-T04 (bloquante : non).
+- **2026-11-27 10:14** — Hypothèse H-304 créée pour P16-T04 (bloquante : non).
+- **2026-11-27 10:14** — NOTE P16-T04 — exécuteur opus OK (essai 1) : AutomatisationApiTests 3/3, Architecture+Automatisation 30/30, classes module 153/153, modèle/dogfooding 9/9, front 19/19, tester-schema 38/38 ; non commité → verificateur
+- **2026-11-27 10:17** — NOTE P16-T04 — vérificateur OK (essai 1) : Automatisation+Architecture 30/30, ModelePlateforme+Dogfooding 5/5, tester-schema 38/38

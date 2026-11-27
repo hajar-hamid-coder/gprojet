@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-27 08:59 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-27 09:30 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ _Mis à jour le 2026-11-27 08:59 par scripts/backlog.py — ne pas modifier à l
 | P13 | Déploiement Docker | ✅ VALIDEE | sonnet | 5/5 |
 | P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
 | P15 | Qualité, recette et DevSecOps | ✅ VALIDEE | sonnet | 6/6 |
-| P16 | Documentation, méthodes agiles, automatisation et API | 🔄 EN_COURS | sonnet | 2/7 |
+| P16 | Documentation, méthodes agiles, automatisation et API | 🔄 EN_COURS | sonnet | 3/7 |
 | P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
 | P19 | Performance, recette finale et mise en production | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -906,13 +906,13 @@ _Mis à jour le 2026-11-27 08:59 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests : le dictionnaire de données contient toutes les entités du modèle ; le document Word s'ouvre (validation OpenXML) et contient les titres attendus.
 
 ### P16-T03 · Mode Scrum
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : —
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : —
 
 **Explication** : sprints dans une phase (mode hybride), planification selon la capacité, planning poker, rétrospectives (actions → tickets), burndown, burnup, vélocité, CFD.
 **Test de validation** : tests chiffrés : burndown d'un sprint simulé ; capacité du sprint = somme des disponibilités.
 
 ### P16-T04 · Moteur d'automatisation
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : —
 
 **Explication** : règles « Quand (événement) / Si (conditions) / Alors (actions) » : assignation, notification, changement de statut, escalade ; protection contre les boucles ; journal d'exécution.
 **Test de validation** : tests : règle « ticket bloqué > 3 jours → notifier le chef » déclenchée au bon moment ; deux règles qui se déclenchent mutuellement → arrêt après la limite et alerte.

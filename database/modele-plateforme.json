@@ -7477,6 +7477,55 @@
       "ordre": 8,
       "enumerations": [
         {
+          "nom": "action_automatisation_destinataire",
+          "nomTechnique": "action_automatisation_destinataire",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "CHEF_PROJET",
+              "libelle": "CHEF_PROJET",
+              "ordre": 1
+            },
+            {
+              "code": "ASSIGNE",
+              "libelle": "ASSIGNE",
+              "ordre": 2
+            },
+            {
+              "code": "RAPPORTEUR",
+              "libelle": "RAPPORTEUR",
+              "ordre": 3
+            }
+          ]
+        },
+        {
+          "nom": "action_automatisation_type_action",
+          "nomTechnique": "action_automatisation_type_action",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "ASSIGNER",
+              "libelle": "ASSIGNER",
+              "ordre": 1
+            },
+            {
+              "code": "NOTIFIER",
+              "libelle": "NOTIFIER",
+              "ordre": 2
+            },
+            {
+              "code": "CHANGER_STATUT",
+              "libelle": "CHANGER_STATUT",
+              "ordre": 3
+            },
+            {
+              "code": "ESCALADER",
+              "libelle": "ESCALADER",
+              "ordre": 4
+            }
+          ]
+        },
+        {
           "nom": "dependance_tache_type_lien",
           "nomTechnique": "dependance_tache_type_lien",
           "stockage": "Texte",
@@ -7500,6 +7549,28 @@
               "code": "DEBUT_FIN",
               "libelle": "DEBUT_FIN",
               "ordre": 4
+            }
+          ]
+        },
+        {
+          "nom": "execution_automatisation_resultat",
+          "nomTechnique": "execution_automatisation_resultat",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "SUCCES",
+              "libelle": "SUCCES",
+              "ordre": 1
+            },
+            {
+              "code": "ECHEC",
+              "libelle": "ECHEC",
+              "ordre": 2
+            },
+            {
+              "code": "BOUCLE",
+              "libelle": "BOUCLE",
+              "ordre": 3
             }
           ]
         },
@@ -7635,6 +7706,55 @@
               "code": "ACTION",
               "libelle": "ACTION",
               "ordre": 3
+            }
+          ]
+        },
+        {
+          "nom": "regle_automatisation_declencheur",
+          "nomTechnique": "regle_automatisation_declencheur",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "TICKET_CREE",
+              "libelle": "TICKET_CREE",
+              "ordre": 1
+            },
+            {
+              "code": "TICKET_STATUT_MODIFIE",
+              "libelle": "TICKET_STATUT_MODIFIE",
+              "ordre": 2
+            },
+            {
+              "code": "TICKET_INACTIF",
+              "libelle": "TICKET_INACTIF",
+              "ordre": 3
+            }
+          ]
+        },
+        {
+          "nom": "regle_automatisation_si_priorite",
+          "nomTechnique": "regle_automatisation_si_priorite",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "BASSE",
+              "libelle": "BASSE",
+              "ordre": 1
+            },
+            {
+              "code": "NORMALE",
+              "libelle": "NORMALE",
+              "ordre": 2
+            },
+            {
+              "code": "HAUTE",
+              "libelle": "HAUTE",
+              "ordre": 3
+            },
+            {
+              "code": "CRITIQUE",
+              "libelle": "CRITIQUE",
+              "ordre": 4
             }
           ]
         },
@@ -7822,6 +7942,87 @@
       ],
       "entites": [
         {
+          "nom": "action_automatisation",
+          "nomTechnique": "action_automatisation",
+          "nomPluriel": "action_automatisations",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "ordre",
+              "nomTechnique": "ordre",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "type_action",
+              "nomTechnique": "type_action",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "enumeration": {
+                "module": "PLANIF",
+                "nomTechnique": "action_automatisation_type_action"
+              }
+            },
+            {
+              "nom": "destinataire",
+              "nomTechnique": "destinataire",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "enumeration": {
+                "module": "PLANIF",
+                "nomTechnique": "action_automatisation_destinataire"
+              }
+            }
+          ],
+          "index": [],
+          "methodes": []
+        },
+        {
           "nom": "baseline",
           "nomTechnique": "baseline",
           "nomPluriel": "baselines",
@@ -7938,6 +8139,98 @@
               "estTriable": true,
               "ordre": 3,
               "valeurDefaut": "now()"
+            }
+          ],
+          "index": [],
+          "methodes": []
+        },
+        {
+          "nom": "execution_automatisation",
+          "nomTechnique": "execution_automatisation",
+          "nomPluriel": "execution_automatisations",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "date_execution",
+              "nomTechnique": "date_execution",
+              "typeLogique": "DateHeure",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2
+            },
+            {
+              "nom": "profondeur",
+              "nomTechnique": "profondeur",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3
+            },
+            {
+              "nom": "resultat",
+              "nomTechnique": "resultat",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "enumeration": {
+                "module": "PLANIF",
+                "nomTechnique": "execution_automatisation_resultat"
+              }
+            },
+            {
+              "nom": "detail",
+              "nomTechnique": "detail",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "longueur": 1000
             }
           ],
           "index": [],
@@ -8425,6 +8718,132 @@
           ],
           "index": [],
           "methodes": []
+        },
+        {
+          "nom": "regle_automatisation",
+          "nomTechnique": "regle_automatisation",
+          "nomPluriel": "regle_automatisations",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "nom",
+              "nomTechnique": "nom",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "longueur": 150
+            },
+            {
+              "nom": "est_active",
+              "nomTechnique": "est_active",
+              "typeLogique": "Booleen",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "valeurDefaut": "true"
+            },
+            {
+              "nom": "declencheur",
+              "nomTechnique": "declencheur",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "enumeration": {
+                "module": "PLANIF",
+                "nomTechnique": "regle_automatisation_declencheur"
+              }
+            },
+            {
+              "nom": "si_priorite",
+              "nomTechnique": "si_priorite",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 5,
+              "enumeration": {
+                "module": "PLANIF",
+                "nomTechnique": "regle_automatisation_si_priorite"
+              }
+            },
+            {
+              "nom": "si_bloquant",
+              "nomTechnique": "si_bloquant",
+              "typeLogique": "Booleen",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 6
+            },
+            {
+              "nom": "si_jours_inactif",
+              "nomTechnique": "si_jours_inactif",
+              "typeLogique": "Entier",
+              "estIdentifiant": false,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 7
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "nom"
         },
         {
           "nom": "sprint",
@@ -13878,6 +14297,95 @@
       "attributs": []
     },
     {
+      "nom": "fk_action_automatisation_agent",
+      "nomTechnique": "fk_action_automatisation_agent",
+      "nature": "Association",
+      "regleSuppression": "Restrict",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "action_automatisation"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_action_automatisation_regle",
+      "nomTechnique": "fk_action_automatisation_regle",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "regle_automatisation"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "regle"
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "action_automatisation"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_action_automatisation_statut",
+      "nomTechnique": "fk_action_automatisation_statut",
+      "nature": "Association",
+      "regleSuppression": "Restrict",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "statut_workflow"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "statut"
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "action_automatisation"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_action_ecran_ecran",
       "nomTechnique": "fk_action_ecran_ecran",
       "nature": "Composition",
@@ -15914,6 +16422,94 @@
       "attributs": []
     },
     {
+      "nom": "fk_execution_automatisation_projet",
+      "nomTechnique": "fk_execution_automatisation_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "execution_automatisation"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_execution_automatisation_regle",
+      "nomTechnique": "fk_execution_automatisation_regle",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "regle_automatisation"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "regle"
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "execution_automatisation"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_execution_automatisation_ticket",
+      "nomTechnique": "fk_execution_automatisation_ticket",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "ticket"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "execution_automatisation"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
       "nom": "fk_execution_deploiement_approuve_par",
       "nomTechnique": "fk_execution_deploiement_approuve_par",
       "nature": "Agregation",
@@ -17762,6 +18358,95 @@
             "nomTechnique": "rattachement"
           },
           "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_regle_automatisation_projet",
+      "nomTechnique": "fk_regle_automatisation_projet",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PROJET",
+            "nomTechnique": "projet"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "regle_automatisation"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_regle_automatisation_si_statut",
+      "nomTechnique": "fk_regle_automatisation_si_statut",
+      "nature": "Association",
+      "regleSuppression": "Restrict",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "statut_workflow"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "si_statut"
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "regle_automatisation"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_regle_automatisation_si_type_ticket",
+      "nomTechnique": "fk_regle_automatisation_si_type_ticket",
+      "nature": "Association",
+      "regleSuppression": "Restrict",
+      "pattes": [
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "type_ticket"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "si_type_ticket"
+        },
+        {
+          "entite": {
+            "module": "PLANIF",
+            "nomTechnique": "regle_automatisation"
+          },
+          "cardMin": 0,
           "cardMax": "Un",
           "estNavigable": true,
           "ordre": 2

@@ -827,6 +827,7 @@
   <data name="NotifType_ALERTE_CHARGE" xml:space="preserve"><value>بلوغ عتبة الحمل المستهلك</value></data>
   <data name="NotifType_FIN_PROJET_GLISSEE" xml:space="preserve"><value>تأخر نهاية المشروع</value></data>
   <data name="NotifType_STATUT_ELEMENT_SUIVI" xml:space="preserve"><value>تغيير حالة عنصر متابَع</value></data>
+  <data name="NotifType_AUTOMATISATION" xml:space="preserve"><value>قاعدة أتمتة</value></data>
   <data name="FpModelisation" xml:space="preserve"><value>النمذجة</value></data>
   <data name="MdTitre" xml:space="preserve"><value>النمذجة</value></data>
   <data name="MdRetourProjet" xml:space="preserve"><value>العودة إلى المشروع</value></data>

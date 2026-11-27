@@ -7,6 +7,7 @@ public static class PlanificationJobs
     public const string CleHeure = "Jobs:HeureAlerteAffectation";
     public const string CleHeureCharge = "Jobs:HeureAlerteCharge";
     public const string CleHeureResumeNotifications = "Jobs:HeureResumeNotifications";
+    public const string CleHeureAutomatisation = "Jobs:HeureAutomatisation";
 
     /// <summary>Cron Quartz du rapport hebdomadaire aux chefs (défaut : lundi 08:00, Africa/Casablanca).</summary>
     public const string CleCronRapportHebdo = "Jobs:CronRapportHebdomadaire";
@@ -14,7 +15,7 @@ public static class PlanificationJobs
     /// <summary>Cron Quartz du rapport mensuel aux chefs (défaut : le 1er du mois à 08:00, Africa/Casablanca).</summary>
     public const string CleCronRapportMensuel = "Jobs:CronRapportMensuel";
 
-    /// <summary>Planification quotidienne (défaut 07:00 pour les affectations, 07:30 pour la charge consommée, fuseau Africa/Casablanca). Heure invalide : démarrage refusé.</summary>
+    /// <summary>Planification quotidienne (défaut 06:30 pour les règles d'automatisation temporelles, 07:00 pour les affectations, 07:30 pour la charge consommée, fuseau Africa/Casablanca). Heure invalide : démarrage refusé.</summary>
     public static void PlanifierJobsGp(this IQuartzBuilder q, IConfiguration configuration)
     {
         var heure = TimeOnly.Parse(configuration[CleHeure] ?? "07:00", System.Globalization.CultureInfo.InvariantCulture);
@@ -39,6 +40,14 @@ public static class PlanificationJobs
         q.AddTrigger(t => t.WithIdentity("resume-notifications-quotidien", "gprojet").ForJob(cleResume)
             .WithCronSchedule(
                 $"0 {heureResume.Minute} {heureResume.Hour} * * ?",
+                c => c.InTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Africa/Casablanca"))));
+
+        var heureAutomatisation = TimeOnly.Parse(configuration[CleHeureAutomatisation] ?? "06:30", System.Globalization.CultureInfo.InvariantCulture);
+        var cleAutomatisation = new JobKey("automatisation-temporelle", "gprojet");
+        q.AddJob<AutomatisationTemporelleJob>(j => j.WithIdentity(cleAutomatisation).StoreDurably());
+        q.AddTrigger(t => t.WithIdentity("automatisation-temporelle-quotidien", "gprojet").ForJob(cleAutomatisation)
+            .WithCronSchedule(
+                $"0 {heureAutomatisation.Minute} {heureAutomatisation.Hour} * * ?",
                 c => c.InTimeZone(TimeZoneInfo.FindSystemTimeZoneById("Africa/Casablanca"))));
 
         var intervalle = configuration.GetValue("Deploiement:IntervalleSondeSecondes", 60);

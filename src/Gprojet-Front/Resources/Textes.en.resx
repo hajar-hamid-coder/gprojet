@@ -827,6 +827,7 @@
   <data name="NotifType_ALERTE_CHARGE" xml:space="preserve"><value>Consumed workload threshold reached</value></data>
   <data name="NotifType_FIN_PROJET_GLISSEE" xml:space="preserve"><value>Project end date slipped</value></data>
   <data name="NotifType_STATUT_ELEMENT_SUIVI" xml:space="preserve"><value>Status change on a followed item</value></data>
+  <data name="NotifType_AUTOMATISATION" xml:space="preserve"><value>Automation rule</value></data>
   <data name="FpModelisation" xml:space="preserve"><value>Modelling</value></data>
   <data name="MdTitre" xml:space="preserve"><value>Modelling</value></data>
   <data name="MdRetourProjet" xml:space="preserve"><value>Back to project</value></data>

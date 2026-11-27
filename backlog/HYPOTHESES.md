@@ -2104,3 +2104,31 @@
 **Hypothèse retenue par défaut** : Un sprint EN_COURS par projet, sans chevauchement ; ticket dans un seul sprint non clôturé ; capacité = somme des disponibilités (défaut jours ouvrés moins absences, non pondérée par quota) ; une rétrospective par sprint (BIEN/A_AMELIORER/ACTION) ; poker : votes cachés jusqu'à révélation
 **Impact si l'hypothèse est fausse** : Règles à ajuster selon retour utilisateur
 **Réponse utilisateur** : _en attente_
+
+### H-301 · P16-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 10:14
+**Question** : Que signifie « ticket bloqué > N jours » ?
+**Hypothèse retenue par défaut** : est_bloquant et statut hors catégorie TERMINE ; jours civils depuis le dernier changement de statut (sinon création) ; strict ; règle temporelle exécutée une fois par séjour dans un statut
+**Impact si l'hypothèse est fausse** : Pas de relance quotidienne
+**Réponse utilisateur** : _en attente_
+
+### H-302 · P16-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 10:14
+**Question** : Profondeur de chaînage maximale et alerte ?
+**Hypothèse retenue par défaut** : 5 ; au-delà BOUCLE au journal et notification AUTOMATISATION au chef de projet
+**Impact si l'hypothèse est fausse** : Publication en mémoire sans outbox : crash après commit = règles non exécutées
+**Réponse utilisateur** : _en attente_
+
+### H-303 · P16-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 10:14
+**Question** : Droits et portée des actions ?
+**Hypothèse retenue par défaut** : Actions en tant que système (CHANGER_STATUT vérifie seulement l'appartenance au workflow) ; gestion des règles réservée au chef de projet/chef d'entité et délégataires ; ESCALADER = priorité +1 et notification du chef de projet ; tickets seulement ; 5 actions max
+**Impact si l'hypothèse est fausse** : Transitions et rôles non contrôlés par les règles
+**Réponse utilisateur** : _en attente_
+
+### H-304 · P16-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 10:14
+**Question** : Front, paramètre d'alerte existant et horaire du job ?
+**Hypothèse retenue par défaut** : Pas de front (API seule) ; alerte.delai_ticket_bloque_jours non utilisé (durée par règle) ; job quotidien 06:30 Africa/Casablanca
+**Impact si l'hypothèse est fausse** : Pages de gestion des règles à prévoir
+**Réponse utilisateur** : _en attente_

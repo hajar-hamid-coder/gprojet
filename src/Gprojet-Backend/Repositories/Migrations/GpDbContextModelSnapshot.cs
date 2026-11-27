@@ -5311,6 +5311,104 @@ namespace Gprojet.Backend.Repositories.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.ActionAutomatisation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<Guid?>("AgentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("agent_id");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<string>("Destinataire")
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("destinataire");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<short>("Ordre")
+                        .HasColumnType("smallint")
+                        .HasColumnName("ordre");
+
+                    b.Property<Guid>("RegleId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("regle_id");
+
+                    b.Property<Guid?>("StatutId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("statut_id");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<string>("TypeAction")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("type_action");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("action_automatisation_pkey");
+
+                    b.HasIndex(new[] { "AgentId" }, "ix_action_automatisation_agent")
+                        .HasDatabaseName("ix_action_automatisation_agent");
+
+                    b.HasIndex(new[] { "StatutId" }, "ix_action_automatisation_statut")
+                        .HasDatabaseName("ix_action_automatisation_statut");
+
+                    b.HasIndex(new[] { "RegleId", "Ordre" }, "ux_action_automatisation_ordre")
+                        .IsUnique()
+                        .HasDatabaseName("ux_action_automatisation_ordre")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("action_automatisation", "planif", t =>
+                        {
+                            t.HasCheckConstraint("action_automatisation_destinataire_check", "destinataire IN ('CHEF_PROJET','ASSIGNE','RAPPORTEUR')");
+
+                            t.HasCheckConstraint("action_automatisation_ordre_check", "ordre >= 1");
+
+                            t.HasCheckConstraint("action_automatisation_type_action_check", "type_action IN ('ASSIGNER','NOTIFIER','CHANGER_STATUT','ESCALADER')");
+
+                            t.HasCheckConstraint("ck_action_automatisation_parametres", "(type_action = 'ASSIGNER') = (agent_id IS NOT NULL) AND (type_action = 'CHANGER_STATUT') = (statut_id IS NOT NULL) AND (type_action = 'NOTIFIER') = (destinataire IS NOT NULL)");
+                        });
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Planification.Baseline", b =>
                 {
                     b.Property<Guid>("Id")
@@ -5627,6 +5725,102 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasDatabaseName("ix_derogation_tache");
 
                     b.ToTable("derogation_ordre", "planif");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.ExecutionAutomatisation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<DateTimeOffset>("DateExecution")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_execution");
+
+                    b.Property<string>("Detail")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("detail");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<short>("Profondeur")
+                        .HasColumnType("smallint")
+                        .HasColumnName("profondeur");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<Guid>("RegleId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("regle_id");
+
+                    b.Property<string>("Resultat")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("resultat");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<Guid>("TicketId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("ticket_id");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("execution_automatisation_pkey");
+
+                    b.HasIndex(new[] { "ProjetId", "DateExecution" }, "ix_execution_automatisation_projet")
+                        .HasDatabaseName("ix_execution_automatisation_projet");
+
+                    b.HasIndex(new[] { "RegleId", "TicketId" }, "ix_execution_automatisation_regle")
+                        .HasDatabaseName("ix_execution_automatisation_regle");
+
+                    b.HasIndex(new[] { "TicketId" }, "ix_execution_automatisation_ticket")
+                        .HasDatabaseName("ix_execution_automatisation_ticket");
+
+                    b.ToTable("execution_automatisation", "planif", t =>
+                        {
+                            t.HasCheckConstraint("execution_automatisation_profondeur_check", "profondeur >= 0");
+
+                            t.HasCheckConstraint("execution_automatisation_resultat_check", "resultat IN ('SUCCES','ECHEC','BOUCLE')");
+                        });
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Planification.LienTicket", b =>
@@ -6025,6 +6219,118 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.ToTable("point_retrospective", "planif", t =>
                         {
                             t.HasCheckConstraint("point_retrospective_type_point_check", "type_point IN ('BIEN','A_AMELIORER','ACTION')");
+                        });
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.RegleAutomatisation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<string>("Declencheur")
+                        .IsRequired()
+                        .HasMaxLength(25)
+                        .HasColumnType("character varying(25)")
+                        .HasColumnName("declencheur");
+
+                    b.Property<bool>("EstActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_active")
+                        .HasDefaultValueSql("true");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("nom");
+
+                    b.Property<Guid>("ProjetId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("projet_id");
+
+                    b.Property<bool?>("SiBloquant")
+                        .HasColumnType("boolean")
+                        .HasColumnName("si_bloquant");
+
+                    b.Property<short?>("SiJoursInactif")
+                        .HasColumnType("smallint")
+                        .HasColumnName("si_jours_inactif");
+
+                    b.Property<string>("SiPriorite")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("si_priorite");
+
+                    b.Property<Guid?>("SiStatutId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("si_statut_id");
+
+                    b.Property<Guid?>("SiTypeTicketId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("si_type_ticket_id");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("regle_automatisation_pkey");
+
+                    b.HasIndex(new[] { "ProjetId" }, "ix_regle_automatisation_projet")
+                        .HasDatabaseName("ix_regle_automatisation_projet")
+                        .HasFilter("NOT est_supprime");
+
+                    b.HasIndex(new[] { "SiStatutId" }, "ix_regle_automatisation_statut")
+                        .HasDatabaseName("ix_regle_automatisation_statut");
+
+                    b.HasIndex(new[] { "SiTypeTicketId" }, "ix_regle_automatisation_type")
+                        .HasDatabaseName("ix_regle_automatisation_type");
+
+                    b.ToTable("regle_automatisation", "planif", t =>
+                        {
+                            t.HasCheckConstraint("ck_regle_automatisation_inactif", "(declencheur = 'TICKET_INACTIF') = (si_jours_inactif IS NOT NULL)");
+
+                            t.HasCheckConstraint("regle_automatisation_declencheur_check", "declencheur IN ('TICKET_CREE','TICKET_STATUT_MODIFIE','TICKET_INACTIF')");
+
+                            t.HasCheckConstraint("regle_automatisation_si_jours_inactif_check", "si_jours_inactif BETWEEN 1 AND 365");
+
+                            t.HasCheckConstraint("regle_automatisation_si_priorite_check", "si_priorite IN ('BASSE','NORMALE','HAUTE','CRITIQUE')");
                         });
                 });
 
@@ -10723,6 +11029,34 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Navigation("Entite");
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.ActionAutomatisation", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("action_automatisation_agent_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.RegleAutomatisation", "Regle")
+                        .WithMany("Actions")
+                        .HasForeignKey("RegleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("action_automatisation_regle_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.StatutWorkflow", "Statut")
+                        .WithMany()
+                        .HasForeignKey("StatutId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("action_automatisation_statut_id_fkey");
+
+                    b.Navigation("Agent");
+
+                    b.Navigation("Regle");
+
+                    b.Navigation("Statut");
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Planification.Baseline", b =>
                 {
                     b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
@@ -10807,6 +11141,32 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Navigation("Tache");
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.ExecutionAutomatisation", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", null)
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("execution_automatisation_projet_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.RegleAutomatisation", "Regle")
+                        .WithMany()
+                        .HasForeignKey("RegleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("execution_automatisation_regle_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.Ticket", null)
+                        .WithMany()
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("execution_automatisation_ticket_id_fkey");
+
+                    b.Navigation("Regle");
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Planification.LienTicket", b =>
                 {
                     b.HasOne("Gprojet.Backend.Entities.Planification.Ticket", "Cible")
@@ -10878,6 +11238,34 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Navigation("Sprint");
 
                     b.Navigation("Ticket");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.RegleAutomatisation", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Projets.Projet", "Projet")
+                        .WithMany()
+                        .HasForeignKey("ProjetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("regle_automatisation_projet_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.StatutWorkflow", "SiStatut")
+                        .WithMany()
+                        .HasForeignKey("SiStatutId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("regle_automatisation_si_statut_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Planification.TypeTicket", "SiTypeTicket")
+                        .WithMany()
+                        .HasForeignKey("SiTypeTicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("regle_automatisation_si_type_ticket_id_fkey");
+
+                    b.Navigation("Projet");
+
+                    b.Navigation("SiStatut");
+
+                    b.Navigation("SiTypeTicket");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Planification.Sprint", b =>
@@ -11826,6 +12214,11 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.Navigation("Taches");
 
                     b.Navigation("ValidationPhases");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Planification.RegleAutomatisation", b =>
+                {
+                    b.Navigation("Actions");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Planification.Tache", b =>

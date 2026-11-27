@@ -4,7 +4,7 @@
 --   * Unicité : index uniques, partiels WHERE NOT est_supprime (suppression logique)
 --   * Clés étrangères en fin de script (références circulaires et réflexives)
 --   * Réexécutable : IF NOT EXISTS, une table existante n'est pas modifiée
--- Tables : 96 ; clés étrangères : 194
+-- Tables : 99 ; clés étrangères : 203
 -- =============================================================================
 
 CREATE SCHEMA IF NOT EXISTS cadrage;
@@ -1108,6 +1108,26 @@ CREATE TABLE IF NOT EXISTS org.rattachement (
     PRIMARY KEY (id)
 );
 
+CREATE TABLE IF NOT EXISTS planif.action_automatisation (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    ordre integer NOT NULL,
+    type_action varchar(30) NOT NULL,
+    destinataire varchar(30),
+    agent_id uuid,
+    regle_id uuid NOT NULL,
+    statut_id uuid,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_action_automatisation_destinataire CHECK (destinataire IN ('CHEF_PROJET', 'ASSIGNE', 'RAPPORTEUR')),
+    CONSTRAINT ck_action_automatisation_type_action CHECK (type_action IN ('ASSIGNER', 'NOTIFIER', 'CHANGER_STATUT', 'ESCALADER'))
+);
+
 CREATE TABLE IF NOT EXISTS planif.baseline (
     id uuid NOT NULL DEFAULT uuidv7(),
     cree_le timestamptz NOT NULL DEFAULT now(),
@@ -1174,6 +1194,26 @@ CREATE TABLE IF NOT EXISTS planif.derogation_ordre (
     predecesseur_id uuid NOT NULL,
     tache_id uuid NOT NULL,
     PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS planif.execution_automatisation (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    date_execution timestamptz NOT NULL,
+    profondeur integer NOT NULL,
+    resultat varchar(30) NOT NULL,
+    detail varchar(1000),
+    projet_id uuid NOT NULL,
+    regle_id uuid NOT NULL,
+    ticket_id uuid NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_execution_automatisation_resultat CHECK (resultat IN ('SUCCES', 'ECHEC', 'BOUCLE'))
 );
 
 CREATE TABLE IF NOT EXISTS planif.lien_ticket (
@@ -1257,6 +1297,29 @@ CREATE TABLE IF NOT EXISTS planif.point_retrospective (
     ticket_id uuid,
     PRIMARY KEY (id),
     CONSTRAINT ck_point_retrospective_type_point CHECK (type_point IN ('BIEN', 'A_AMELIORER', 'ACTION'))
+);
+
+CREATE TABLE IF NOT EXISTS planif.regle_automatisation (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    nom varchar(150) NOT NULL,
+    est_active boolean NOT NULL DEFAULT true,
+    declencheur varchar(30) NOT NULL,
+    si_priorite varchar(30),
+    si_bloquant boolean,
+    si_jours_inactif integer,
+    projet_id uuid NOT NULL,
+    si_statut_id uuid,
+    si_type_ticket_id uuid,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_regle_automatisation_declencheur CHECK (declencheur IN ('TICKET_CREE', 'TICKET_STATUT_MODIFIE', 'TICKET_INACTIF')),
+    CONSTRAINT ck_regle_automatisation_si_priorite CHECK (si_priorite IN ('BASSE', 'NORMALE', 'HAUTE', 'CRITIQUE'))
 );
 
 CREATE TABLE IF NOT EXISTS planif.sprint (
@@ -2111,6 +2174,9 @@ ALTER TABLE org.entite_organisationnelle DROP CONSTRAINT IF EXISTS fk_entite_org
 ALTER TABLE org.entite_organisationnelle DROP CONSTRAINT IF EXISTS fk_entite_organisationnelle_responsable_id, ADD CONSTRAINT fk_entite_organisationnelle_responsable_id FOREIGN KEY (responsable_id) REFERENCES org.agent (id) ON DELETE SET NULL;
 ALTER TABLE org.rattachement DROP CONSTRAINT IF EXISTS fk_rattachement_agent_id, ADD CONSTRAINT fk_rattachement_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE CASCADE;
 ALTER TABLE org.rattachement DROP CONSTRAINT IF EXISTS fk_rattachement_entite_id, ADD CONSTRAINT fk_rattachement_entite_id FOREIGN KEY (entite_id) REFERENCES org.entite_organisationnelle (id) ON DELETE RESTRICT;
+ALTER TABLE planif.action_automatisation DROP CONSTRAINT IF EXISTS fk_action_automatisation_agent_id, ADD CONSTRAINT fk_action_automatisation_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
+ALTER TABLE planif.action_automatisation DROP CONSTRAINT IF EXISTS fk_action_automatisation_regle_id, ADD CONSTRAINT fk_action_automatisation_regle_id FOREIGN KEY (regle_id) REFERENCES planif.regle_automatisation (id) ON DELETE CASCADE;
+ALTER TABLE planif.action_automatisation DROP CONSTRAINT IF EXISTS fk_action_automatisation_statut_id, ADD CONSTRAINT fk_action_automatisation_statut_id FOREIGN KEY (statut_id) REFERENCES planif.statut_workflow (id) ON DELETE RESTRICT;
 ALTER TABLE planif.baseline DROP CONSTRAINT IF EXISTS fk_baseline_projet_id, ADD CONSTRAINT fk_baseline_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
 ALTER TABLE planif.baseline_tache DROP CONSTRAINT IF EXISTS fk_baseline_tache_baseline_id, ADD CONSTRAINT fk_baseline_tache_baseline_id FOREIGN KEY (baseline_id) REFERENCES planif.baseline (id) ON DELETE CASCADE;
 ALTER TABLE planif.baseline_tache DROP CONSTRAINT IF EXISTS fk_baseline_tache_tache_id, ADD CONSTRAINT fk_baseline_tache_tache_id FOREIGN KEY (tache_id) REFERENCES planif.tache (id) ON DELETE CASCADE;
@@ -2119,6 +2185,9 @@ ALTER TABLE planif.dependance_tache DROP CONSTRAINT IF EXISTS fk_dependance_tach
 ALTER TABLE planif.derogation_ordre DROP CONSTRAINT IF EXISTS fk_derogation_ordre_agent_id, ADD CONSTRAINT fk_derogation_ordre_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
 ALTER TABLE planif.derogation_ordre DROP CONSTRAINT IF EXISTS fk_derogation_ordre_predecesseur_id, ADD CONSTRAINT fk_derogation_ordre_predecesseur_id FOREIGN KEY (predecesseur_id) REFERENCES planif.tache (id) ON DELETE CASCADE;
 ALTER TABLE planif.derogation_ordre DROP CONSTRAINT IF EXISTS fk_derogation_ordre_tache_id, ADD CONSTRAINT fk_derogation_ordre_tache_id FOREIGN KEY (tache_id) REFERENCES planif.tache (id) ON DELETE CASCADE;
+ALTER TABLE planif.execution_automatisation DROP CONSTRAINT IF EXISTS fk_execution_automatisation_projet_id, ADD CONSTRAINT fk_execution_automatisation_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE planif.execution_automatisation DROP CONSTRAINT IF EXISTS fk_execution_automatisation_regle_id, ADD CONSTRAINT fk_execution_automatisation_regle_id FOREIGN KEY (regle_id) REFERENCES planif.regle_automatisation (id) ON DELETE CASCADE;
+ALTER TABLE planif.execution_automatisation DROP CONSTRAINT IF EXISTS fk_execution_automatisation_ticket_id, ADD CONSTRAINT fk_execution_automatisation_ticket_id FOREIGN KEY (ticket_id) REFERENCES planif.ticket (id) ON DELETE CASCADE;
 ALTER TABLE planif.lien_ticket DROP CONSTRAINT IF EXISTS fk_lien_ticket_cible_id, ADD CONSTRAINT fk_lien_ticket_cible_id FOREIGN KEY (cible_id) REFERENCES planif.ticket (id) ON DELETE CASCADE;
 ALTER TABLE planif.lien_ticket DROP CONSTRAINT IF EXISTS fk_lien_ticket_source_id, ADD CONSTRAINT fk_lien_ticket_source_id FOREIGN KEY (source_id) REFERENCES planif.ticket (id) ON DELETE CASCADE;
 ALTER TABLE planif.livrable DROP CONSTRAINT IF EXISTS fk_livrable_phase_id, ADD CONSTRAINT fk_livrable_phase_id FOREIGN KEY (phase_id) REFERENCES planif.phase (id) ON DELETE CASCADE;
@@ -2126,6 +2195,9 @@ ALTER TABLE planif.phase DROP CONSTRAINT IF EXISTS fk_phase_projet_id, ADD CONST
 ALTER TABLE planif.point_retrospective DROP CONSTRAINT IF EXISTS fk_point_retrospective_auteur_id, ADD CONSTRAINT fk_point_retrospective_auteur_id FOREIGN KEY (auteur_id) REFERENCES org.agent (id) ON DELETE SET NULL;
 ALTER TABLE planif.point_retrospective DROP CONSTRAINT IF EXISTS fk_point_retrospective_sprint_id, ADD CONSTRAINT fk_point_retrospective_sprint_id FOREIGN KEY (sprint_id) REFERENCES planif.sprint (id) ON DELETE CASCADE;
 ALTER TABLE planif.point_retrospective DROP CONSTRAINT IF EXISTS fk_point_retrospective_ticket_id, ADD CONSTRAINT fk_point_retrospective_ticket_id FOREIGN KEY (ticket_id) REFERENCES planif.ticket (id) ON DELETE SET NULL;
+ALTER TABLE planif.regle_automatisation DROP CONSTRAINT IF EXISTS fk_regle_automatisation_projet_id, ADD CONSTRAINT fk_regle_automatisation_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
+ALTER TABLE planif.regle_automatisation DROP CONSTRAINT IF EXISTS fk_regle_automatisation_si_statut_id, ADD CONSTRAINT fk_regle_automatisation_si_statut_id FOREIGN KEY (si_statut_id) REFERENCES planif.statut_workflow (id) ON DELETE RESTRICT;
+ALTER TABLE planif.regle_automatisation DROP CONSTRAINT IF EXISTS fk_regle_automatisation_si_type_ticket_id, ADD CONSTRAINT fk_regle_automatisation_si_type_ticket_id FOREIGN KEY (si_type_ticket_id) REFERENCES planif.type_ticket (id) ON DELETE RESTRICT;
 ALTER TABLE planif.sprint DROP CONSTRAINT IF EXISTS fk_sprint_phase_id, ADD CONSTRAINT fk_sprint_phase_id FOREIGN KEY (phase_id) REFERENCES planif.phase (id) ON DELETE RESTRICT;
 ALTER TABLE planif.sprint DROP CONSTRAINT IF EXISTS fk_sprint_projet_id, ADD CONSTRAINT fk_sprint_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
 ALTER TABLE planif.sprint_membre DROP CONSTRAINT IF EXISTS fk_sprint_membre_agent_id, ADD CONSTRAINT fk_sprint_membre_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
