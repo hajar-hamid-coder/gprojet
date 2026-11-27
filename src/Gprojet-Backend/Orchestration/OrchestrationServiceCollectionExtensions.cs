@@ -219,6 +219,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddSingleton<IValidator<DeciderValidationPhaseDto>, DeciderValidationPhaseDtoValidator>();
         services.AddScoped<ValidationPhaseOrchestrator>();
         services.AddScoped<ReportingOrchestrator>();
+        services.AddScoped<LivrablesOrchestrator>();
         services.AddScoped<RapportsPlanifiesOrchestrator>();
         services.AddSingleton<IValidator<SaisieCommentaireDto>, SaisieCommentaireDtoValidator>();
         services.AddSingleton<IValidator<ModifierCommentaireDto>, ModifierCommentaireDtoValidator>();

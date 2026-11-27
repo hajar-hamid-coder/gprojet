@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-26 15:49 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-26 16:10 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ _Mis à jour le 2026-11-26 15:49 par scripts/backlog.py — ne pas modifier à l
 | P13 | Déploiement Docker | ✅ VALIDEE | sonnet | 5/5 |
 | P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
 | P15 | Qualité, recette et DevSecOps | ✅ VALIDEE | sonnet | 6/6 |
-| P16 | Documentation, méthodes agiles, automatisation et API | 🔄 EN_COURS | sonnet | 0/7 |
+| P16 | Documentation, méthodes agiles, automatisation et API | 🔄 EN_COURS | sonnet | 1/7 |
 | P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
 | P19 | Performance, recette finale et mise en production | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -894,13 +894,13 @@ _Mis à jour le 2026-11-26 15:49 par scripts/backlog.py — ne pas modifier à l
 **Objectif** : wiki et livrables générés, Scrum, automatisations, API publique, imports. **Livrable** : modules 11, 21, 23, 24.
 
 ### P16-T01 · Wiki de projet
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : pages Markdown par projet (arborescence, versions, comparaison, liens vers éléments), modèles de pages ; migration + MLD.
 **Test de validation** : tests : restaurer une version antérieure ; un lien vers un ticket hors périmètre n'en révèle pas le titre.
 
 ### P16-T02 · Génération des livrables documentaires
-> **Statut** : NON_FAIT · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P16-T01
+> **Statut** : EN_COURS · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P16-T01
 
 **Explication** : SFG / SFD, dossier de conception (diagrammes inclus), DAT, dictionnaire de données, cahier de recette, en Word et PDF au format officiel, depuis les données saisies.
 **Test de validation** : tests : le dictionnaire de données contient toutes les entités du modèle ; le document Word s'ouvre (validation OpenXML) et contient les titres attendus.

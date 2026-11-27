@@ -2048,3 +2048,31 @@
 **Hypothèse retenue par défaut** : Refus (422) au-delà de 4 millions de produits de lignes
 **Impact si l'hypothèse est fausse** : Seuil à ajuster si pages très longues
 **Réponse utilisateur** : _en attente_
+
+### H-293 · P16-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 08:58
+**Question** : Quel est le format officiel des livrables Word/PDF ?
+**Hypothèse retenue par défaut** : A4 portrait, Arial, bleu 004C8C, page de garde avec sigle/entité, sommaire, en-tête/pied de page (prolonge H-007)
+**Impact si l'hypothèse est fausse** : Mise en page à adapter si un modèle officiel est fourni
+**Réponse utilisateur** : _en attente_
+
+### H-294 · P16-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 08:58
+**Question** : Quel modèle de domaine et quels diagrammes documenter ?
+**Hypothèse retenue par défaut** : Dernière version du modèle ; MCD/classes en SVG dans le Word, autres types en texte source, tous en annexe du PDF
+**Impact si l'hypothèse est fausse** : Anciens lecteurs Word affichent un blanc pour le SVG
+**Réponse utilisateur** : _en attente_
+
+### H-295 · P16-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 08:58
+**Question** : Contenu de chaque livrable ?
+**Hypothèse retenue par défaut** : SFG=exigences+glossaire ; SFD=user stories, règles, écrans ; DAT=génération, schémas, environnements, dépôts ; cahier de recette=plans, cas, campagnes sans résultats (PV en P15-T06)
+**Impact si l'hypothèse est fausse** : Sections à enrichir sur demande
+**Réponse utilisateur** : _en attente_
+
+### H-296 · P16-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-27 08:58
+**Question** : Faut-il un bouton de téléchargement front ?
+**Hypothèse retenue par défaut** : Non : API seule dans cette tâche ; valeurs de listes affichées sous leur code
+**Impact si l'hypothèse est fausse** : Page front et libellés traduits à prévoir
+**Réponse utilisateur** : _en attente_

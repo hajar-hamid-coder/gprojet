@@ -132,7 +132,7 @@ public sealed class ExportRapportService : IExportRapportService
         }
     }
 
-    private static string Sigle(string entite)
+    internal static string Sigle(string entite)
     {
         var lettres = entite.Split([' ', '-', '\''], StringSplitOptions.RemoveEmptyEntries).Where(m => m.Length > 2 && char.IsLetter(m[0])).Take(3).Select(m => char.ToUpperInvariant(m[0]));
         var sigle = string.Concat(lettres);

@@ -1139,3 +1139,13 @@
 - **2026-11-26 16:06** — Hypothèse H-292 créée pour P16-T01 (bloquante : non).
 - **2026-11-26 16:06** — NOTE P16-T01 — exécuteur sonnet OK (essai 1) : WikiApiTests+WikiTests 5/5, lot ciblé 134/134, dogfooding 4/4, tester-schema 32/32 ; non commité → verificateur
 - **2026-11-26 16:09** — NOTE P16-T01 — vérificateur OK (essai 1) : Wiki 5/5, Architecture 27/27, Dogfooding/Schema/ModelePlateforme 12/12
+- **2026-11-26 16:09** — NOTE P16-T01 — commit 0b4a09e
+- **2026-11-26 16:10** — P16-T01 EN_COURS → A_VALIDER — preuve : tests Wiki 5/5, Architecture 27/27, Dogfooding/Schema/ModelePlateforme 12/12, lot ciblé 134/134 (exécuteur); vérificateur OK; commit 0b4a09e
+- **2026-11-26 16:10** — P16-T02 NON_FAIT → EN_COURS
+- **2026-11-26 16:10** — NOTE P16-T02 — délégué à general-purpose (modèle opus, executeur-opus absent) (essai 1)
+- **2026-11-27 08:58** — Hypothèse H-293 créée pour P16-T02 (bloquante : non).
+- **2026-11-27 08:58** — Hypothèse H-294 créée pour P16-T02 (bloquante : non).
+- **2026-11-27 08:58** — Hypothèse H-295 créée pour P16-T02 (bloquante : non).
+- **2026-11-27 08:58** — Hypothèse H-296 créée pour P16-T02 (bloquante : non).
+- **2026-11-27 08:58** — NOTE P16-T02 — exécuteur opus OK (essai 1) : Livrables+Architecture+Reporting 46/46, transverses 37/37 ; non commité → verificateur
+- **2026-11-27 08:59** — NOTE P16-T02 — vérificateur OK (essai 1) : Livrables+Architecture+Unitaires.Reporting 46/46

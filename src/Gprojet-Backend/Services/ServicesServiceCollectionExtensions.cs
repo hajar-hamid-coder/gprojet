@@ -98,6 +98,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IMethodeService, MethodeService>();
         services.AddScoped<IAssociationService, AssociationService>();
         services.AddSingleton<IExportRapportService, ExportRapportService>();
+        services.AddSingleton<ILivrableService, LivrableService>();
         return services;
     }
 }
