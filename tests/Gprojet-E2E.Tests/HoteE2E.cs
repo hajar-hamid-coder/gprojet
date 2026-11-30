@@ -91,6 +91,20 @@ public sealed class HoteE2E : IAsyncLifetime
         return ctx;
     }
 
+    /// <summary>Identifiant d'un type de ticket de référence (aucune API ne les liste) : lecture seule via <c>pg-test.py sql</c> sur l'instance jetable.</summary>
+    public Guid TypeTicketId(string code)
+    {
+        var psi = new ProcessStartInfo("python") { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true };
+        psi.ArgumentList.Add(Path.Combine(_racine, "scripts", "pg-test.py"));
+        psi.ArgumentList.Add("sql");
+        psi.ArgumentList.Add($"SELECT id FROM planif.type_ticket WHERE code = '{code}';");
+        using var p = Process.Start(psi)!;
+        var sortie = p.StandardOutput.ReadToEnd();
+        p.WaitForExit();
+        var m = System.Text.RegularExpressions.Regex.Match(sortie, "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}");
+        return m.Success ? Guid.Parse(m.Value) : throw new InvalidOperationException($"Type de ticket {code} introuvable : {sortie}");
+    }
+
     private async Task<Guid> CreerProjetAsync()
     {
         using var http = new HttpClient { BaseAddress = new Uri(Url) };

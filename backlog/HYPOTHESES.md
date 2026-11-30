@@ -2328,3 +2328,24 @@
 **Hypothèse retenue par défaut** : Aucun manuel dans l'application : page /aide très courte (revoir le parcours, raccourcis, lien /accessibilite), aucune URL externe ; info-bulles « ? » sur Portefeuille et Feuille de temps seulement ; arabe rédigé sans relecture native
 **Impact si l'hypothèse est fausse** : Manuel complet et plus d'info-bulles à prévoir
 **Réponse utilisateur** : _en attente_
+
+### H-333 · P17-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 12:45
+**Question** : L'environnement « docker compose » exigé par le test de validation a-t-il été utilisé ?
+**Hypothèse retenue par défaut** : Non : démon Docker non démarré, et l'app compose tourne en Production sans authentification de développement ; validation sur l'hôte local (pg-test --demo + backend Development + Chromium) ; pour rejouer sous compose : Docker Desktop, POSTGRES_PASSWORD dans deploy/.env, données de démo (04-donnees-demo.sql) et authentification de test
+**Impact si l'hypothèse est fausse** : Preuve docker compose à produire par l'utilisateur ou dans une tâche dédiée
+**Réponse utilisateur** : _en attente_
+
+### H-334 · P17-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 12:45
+**Question** : Création de phase, tâche et ticket par l'interface ?
+**Hypothèse retenue par défaut** : Le front n'offre aucune UI de création de phase, tâche ou ticket (lecture, kanban, replanification seulement ; phases issues du modèle de type à la création du projet) : ces objets sont créés par API en préparation de test, l'UI couvre leur affichage et le déplacement kanban
+**Impact si l'hypothèse est fausse** : Écarts fonctionnels du produit à confirmer ; E2E de création à ajouter quand l'UI existera
+**Réponse utilisateur** : _en attente_
+
+### H-335 · P17-T08
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 12:45
+**Question** : Quelle est la couverture des rôles et variantes des parcours E2E ?
+**Hypothèse retenue par défaut** : 6 parcours en français, Chromium, rôles A0001/A0002/A0008/A0009/A0010/A0014 ; validation de temps couverte, pas le rejet ; non couverts : délégation, intérim, observateur, réaffectation, annulation, tableaux de bord division/service/agent, ar/en ; avancement directeur vérifié par hausse, pas par valeur absolue
+**Impact si l'hypothèse est fausse** : Parcours complémentaires à prévoir
+**Réponse utilisateur** : _en attente_

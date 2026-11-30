@@ -1269,3 +1269,12 @@
 - **2026-11-30 12:20** — NOTE P17-T07 — vérificateur KO (essai 1) : le dialogue d'accueil s'ouvre sur contexte Playwright vierge et intercepte les clics, 3 échecs E2E (ArabeRtlTests planification gantt/kanban/pert) → pré-marquer le parcours comme vu dans HoteE2E + test E2E du dialogue ouvert
 - **2026-11-30 12:25** — NOTE P17-T07 — renvoyé à l'exécuteur (essai 2) : HoteE2E pré-marque le parcours vu, AccueilE2ETests ajouté (axe sur dialogue ouvert, Échap, rechargement) ; E2E 37/37, front 388/388 → verificateur
 - **2026-11-30 12:30** — NOTE P17-T07 — vérificateur OK (essai 2) : E2E 37/37, front 388/388, build Release 0 avert.
+- **2026-11-30 12:30** — NOTE P17-T07 — commit d203f53
+- **2026-11-30 12:30** — P17-T07 EN_COURS → A_VALIDER — preuve : front 388/388 (AccueilGuideTests 11), E2E 37/37 dont AccueilE2ETests (rejoué par le vérificateur, essai 2), build Release 0 avert. ; relecture arabe et lecteur d'écran non faits; vérificateur OK; commit d203f53
+- **2026-11-30 12:30** — P17-T08 NON_FAIT → EN_COURS
+- **2026-11-30 12:30** — NOTE P17-T08 — délégué à general-purpose (modèle sonnet) (essai 1)
+- **2026-11-30 12:45** — Hypothèse H-333 créée pour P17-T08 (bloquante : non).
+- **2026-11-30 12:45** — Hypothèse H-334 créée pour P17-T08 (bloquante : non).
+- **2026-11-30 12:45** — Hypothèse H-335 créée pour P17-T08 (bloquante : non).
+- **2026-11-30 12:45** — NOTE P17-T08 — exécuteur sonnet OK (essai 1) : E2E 43/43 (37+6 ParcoursCritiquesTests), 4 min 14 s ; docker compose NON utilisé (démon arrêté) ; pas d'UI de création phase/tâche/ticket ; non commité → verificateur
+- **2026-11-30 12:50** — NOTE P17-T08 — vérificateur OK (essai 1) : E2E 43/43 rejoué (4 min 11 s) ; critère docker compose non satisfait à la lettre (démon arrêté, hôte local acceptable comme substitut)
