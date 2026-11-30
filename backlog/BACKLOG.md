@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-27 11:14 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-30 09:37 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ _Mis à jour le 2026-11-27 11:14 par scripts/backlog.py — ne pas modifier à l
 | P13 | Déploiement Docker | ✅ VALIDEE | sonnet | 5/5 |
 | P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
 | P15 | Qualité, recette et DevSecOps | ✅ VALIDEE | sonnet | 6/6 |
-| P16 | Documentation, méthodes agiles, automatisation et API | 🔄 EN_COURS | sonnet | 6/7 |
+| P16 | Documentation, méthodes agiles, automatisation et API | ✅ VALIDEE | sonnet | 7/7 |
 | P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
 | P19 | Performance, recette finale et mise en production | ⬜ NON_DEMARREE | sonnet | 0/6 |
@@ -889,48 +889,48 @@ _Mis à jour le 2026-11-27 11:14 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P16 · Documentation, méthodes agiles, automatisation et API
-> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
+> **Statut phase** : VALIDEE · **Modèle conseillé** : sonnet
 
 **Objectif** : wiki et livrables générés, Scrum, automatisations, API publique, imports. **Livrable** : modules 11, 21, 23, 24.
 
 ### P16-T01 · Wiki de projet
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : pages Markdown par projet (arborescence, versions, comparaison, liens vers éléments), modèles de pages ; migration + MLD.
 **Test de validation** : tests : restaurer une version antérieure ; un lien vers un ticket hors périmètre n'en révèle pas le titre.
 
 ### P16-T02 · Génération des livrables documentaires
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P16-T01
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 2 · **Dépend de** : P16-T01
 
 **Explication** : SFG / SFD, dossier de conception (diagrammes inclus), DAT, dictionnaire de données, cahier de recette, en Word et PDF au format officiel, depuis les données saisies.
 **Test de validation** : tests : le dictionnaire de données contient toutes les entités du modèle ; le document Word s'ouvre (validation OpenXML) et contient les titres attendus.
 
 ### P16-T03 · Mode Scrum
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 3 · **Dépend de** : —
 
 **Explication** : sprints dans une phase (mode hybride), planification selon la capacité, planning poker, rétrospectives (actions → tickets), burndown, burnup, vélocité, CFD.
 **Test de validation** : tests chiffrés : burndown d'un sprint simulé ; capacité du sprint = somme des disponibilités.
 
 ### P16-T04 · Moteur d'automatisation
-> **Statut** : A_VALIDER · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : opus · **Ordre** : 4 · **Dépend de** : —
 
 **Explication** : règles « Quand (événement) / Si (conditions) / Alors (actions) » : assignation, notification, changement de statut, escalade ; protection contre les boucles ; journal d'exécution.
 **Test de validation** : tests : règle « ticket bloqué > 3 jours → notifier le chef » déclenchée au bon moment ; deux règles qui se déclenchent mutuellement → arrêt après la limite et alerte.
 
 ### P16-T05 · API publique et webhooks sortants
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : —
 
 **Explication** : API versionnée (`/api/v1`), jetons d'accès personnels (portée, expiration, révocation), limitation de débit, webhooks sortants signés (HMAC).
 **Test de validation** : tests : jeton révoqué → 401 ; dépassement du débit → 429 ; signature HMAC vérifiable par le destinataire.
 
 ### P16-T06 · Imports Jira, Redmine, Trello, CSV, Excel
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P16-T05
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : P16-T05
 
 **Explication** : assistants d'import avec correspondance des champs et des statuts, simulation avant import, rapport.
 **Test de validation** : tests : un export Jira d'exemple → tâches et tickets créés avec les bons statuts ; la simulation n'écrit rien.
 
 ### P16-T07 · Réduire la durée de la suite de tests complète
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 7 · **Dépend de** : —
 
 **Explication** : mesure du 25/11/2026 (`python scripts/analyser-trx.py`) sur 1065 tests backend : 64 min au total ; 679 tests unitaires = 0,4 min (1 %) ; 386 tests d'intégration = 60 min (99 %). Trois classes (39 tests) pèsent 26 min (43 %) : `AntiFuiteProjetsTests` (14 tests, 10 min : balayage de tous les endpoints avec plusieurs profils, à conserver), `ModelisationApiTests` (22 tests, 9 min) et `RapportsPlanifiesTests` (3 tests de 135 s : e-mails .eml et ordonnanceur Quartz). Les 347 autres tests d'intégration ont une médiane de 3,2 s, dominée par le démarrage d'un `WebApplicationFactory<Program>` **par test** (51 classes, méthode `Fabrique()` appelée à chaque test). À faire dans cet ordre, en mesurant après chaque étape : (1) partager une seule fabrique par classe (`IClassFixture`) quand les tests ne modifient pas la configuration de l'application, en gardant l'isolation des données par suffixe ; (2) alléger les 3 classes lourdes sans réduire la couverture (application partagée, requêtes groupées, attente active remplacée par un déclenchement direct) ; (3) rendre le lancement de la suite complète indépendant de la session : option `--detache` de `scripts/tests-complets.py` (processus autonome qui survit à la fermeture de la session ou du terminal) et option `--attendre` (attend sa fin sans consommer de jetons). Contexte : le 26/11/2026 la suite lancée en arrière-plan par la session est morte avec elle, sans résultat. **Contraintes** : aucun test supprimé ni affaibli ; la suite complète ne se rejoue jamais dans le vérificateur. Exception assumée à la règle « pas de suite complète par tâche » : cette tâche se valide par une suite complète, lancée en arrière-plan par l'orchestrateur lui-même.
 **Test de validation** : `python scripts/tests-complets.py` → statut SUCCES avec au moins 1065 tests (aucun test retiré) et une durée ≤ 35 min (objectif visé : 25 à 30 min) ; `python scripts/analyser-trx.py` montre `AntiFuiteProjetsTests`, `ModelisationApiTests` et `RapportsPlanifiesTests` chacune sous 5 min ; `python scripts/tests-complets.py --detache` rend la main immédiatement et la suite continue après fermeture du terminal qui l'a lancée ; comparaison avant / après consignée dans `docs/TESTS.md`. Si l'objectif n'est pas atteignable, créer une hypothèse non bloquante avec les mesures.

@@ -1196,3 +1196,9 @@
 - **2026-11-27 12:42** — NOTE P16-T07 — exécuteur sonnet OK (essai 1) : lots ciblés 425/425, pooling Npgsql activé, FabriqueStandard partagée, --detache/--attendre, correctif pid_vivant ; non commité ; suite complète lancée détachée (pid 17508) pour la preuve
 - **2026-11-27 12:46** — Suite complète P16 : SUCCES — 1524/1524 réussis, 0 échec(s), 0 ignoré(s), 4.1 min
 - **2026-11-27 12:47** — NOTE P16-T07 — vérificateur OK (essai 1) : tests/assertions inchangés (AntiFuite 14, Modelisation 22, Rapports 3), Architecture 27/27 ; suite complète 1524/1524 en 4.1 min
+- **2026-11-27 12:47** — NOTE P16-T07 — commit 294b43c
+- **2026-11-27 12:47** — Phase P16 terminée par Claude : en attente de validation utilisateur (`/valider-phase P16`).
+- **2026-11-27 12:47** — P16-T07 EN_COURS → A_VALIDER — preuve : python scripts/tests-complets.py --detache → SUCCES 1524/1524, 0 échec, 4.1 min (≥1065 tests, ≤35 min); 3 classes lourdes sous 1 min; Architecture 27/27; vérificateur OK; commit 294b43c
+- **2026-11-27 12:47** — NOTE P16-T01 — Bilan P16 : 7/7 tâches A_VALIDER (T01 0b4a09e, T02 be600f4, T03 9f39d3c, T04 8712559, T05 58f4ba2, T06 cada055, T07 294b43c) ; suite complète 1524/1524 en 4,1 min ; hypothèses ouvertes H-289 à H-312 (non bloquantes) ; validation humaine requise (/valider-phase P16)
+- **2026-11-30 09:33** — NOTE P16-T01 — Reprise de session : phase A_VALIDER, arbre propre, suite complète SUCCES 1524/1524 → bilan re-présenté, attente /valider-phase P16
+- **2026-11-30 09:37** — Phase P16 VALIDÉE par l'utilisateur.
