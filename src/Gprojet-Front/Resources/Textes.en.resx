@@ -1861,4 +1861,17 @@
   <data name="VueCreee" xml:space="preserve"><value>View saved.</value></data>
   <data name="VueMiseAJour" xml:space="preserve"><value>View updated.</value></data>
   <data name="VueSupprimee" xml:space="preserve"><value>View deleted.</value></data>
+  <data name="NavMaJournee" xml:space="preserve"><value>My day</value></data>
+  <data name="SectionFavoris" xml:space="preserve"><value>Favorites</value></data>
+  <data name="SectionRecents" xml:space="preserve"><value>Recent</value></data>
+  <data name="FavBouton" xml:space="preserve"><value>Favorite</value></data>
+  <data name="FavAjouter" xml:space="preserve"><value>Add to favorites</value></data>
+  <data name="FavRetirer" xml:space="preserve"><value>Remove from favorites</value></data>
+  <data name="MjEcheances" xml:space="preserve"><value>Due today</value></data>
+  <data name="MjAucune" xml:space="preserve"><value>Nothing due today.</value></data>
+  <data name="MjTempsTitre" xml:space="preserve"><value>Time to log</value></data>
+  <data name="MjTempsAFaire" xml:space="preserve"><value>No time logged for today.</value></data>
+  <data name="MjTempsOk" xml:space="preserve"><value>Time logged for today.</value></data>
+  <data name="MjTempsNonConcerne" xml:space="preserve"><value>No time entry expected today.</value></data>
+  <data name="MjSaisirTemps" xml:space="preserve"><value>Log my time</value></data>
 </root>

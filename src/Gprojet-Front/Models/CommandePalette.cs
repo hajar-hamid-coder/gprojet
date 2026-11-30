@@ -7,6 +7,7 @@ public sealed record CommandePalette(string CleLibelle, string Icone, string? Hr
     [
         new("NavAccueil", "fa-house", ""),
         new("NavTaches", "fa-list-check", "taches"),
+        new("NavMaJournee", "fa-sun", "ma-journee"),
         new("NavProjets", "fa-diagram-project", "projets"),
         new("NavTemps", "fa-clock", "temps"),
         new("NavOrganigramme", "fa-sitemap", "organisation"),

@@ -39,6 +39,9 @@ public sealed partial class I18nTests : BunitContext
         Services.AddSingleton(new Gprojet.Front.Api.BffApiClient(new HttpClient { BaseAddress = new Uri("http://localhost/") }));
         Services.AddSingleton<Gprojet.Front.Services.NotificationUiService>();
         Services.AddSingleton<Gprojet.Front.Services.ChargementService>();
+        Services.AddSingleton<Gprojet.Front.State.UtilisateurCourantState>();
+        Services.AddSingleton<Gprojet.Front.Services.FavorisNavigationService>();
+        JSInterop.Mode = JSRuntimeMode.Loose;
         Services.AddCascadingAuthenticationState();
         Services.AddSingleton<AuthenticationStateProvider>(new Fournisseur());
         return Render<MainLayout>(p => p.Add(l => l.Body, "<p>contenu</p>"));

@@ -1,0 +1,107 @@
+@page "/ma-journee"
+@using Gprojet.Front.Api
+@using Gprojet.Front.Models.Planification
+@using Gprojet.Front.Services
+@inject MaJourneeService Journee
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["NavMaJournee"]</PageTitle>
+
+<div class="page-header">
+    <h1>@T["NavMaJournee"]</h1>
+    @if (_journee is not null)
+    {
+        <p class="subtitle">@_journee.Jour.ToString("D")</p>
+    }
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur || _journee is null)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["MtErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <section class="card-container animate-in" aria-labelledby="mj-echeances">
+        <div class="card-header"><h2 id="mj-echeances">@T["MjEcheances"]</h2></div>
+        @if (_journee.Tache is null && _journee.Tickets.Count == 0)
+        {
+            <div class="empty-state"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><p class="title">@T["MjAucune"]</p></div>
+        }
+        else
+        {
+            <ul class="liste-journee">
+                @if (_journee.Tache is { } p)
+                {
+                    <li class="ligne-journee">
+                        <span class="code-wbs">@p.ProjetCode @p.Tache.CodeWbs</span>
+                        <span class="ligne-titre">@p.Tache.Titre</span>
+                        <a class="toolbar-btn" href="projets/@p.Tache.ProjetId/planification">@T["MtOuvrirPlan"]</a>
+                    </li>
+                }
+                @foreach (var k in _journee.Tickets)
+                {
+                    <li class="ligne-journee" @key="k.Id">
+                        <span class="code-wbs">@k.Numero</span>
+                        <span class="ligne-titre">@k.Titre</span>
+                        @if (_journee.Statuts.GetValueOrDefault(k.StatutId) is { } s)
+                        {
+                            <span class="status-badge @PlanProjet.ClasseBadge(s.Categorie)">@s.Libelle</span>
+                        }
+                        <a class="toolbar-btn" href="projets/@k.ProjetId/planification" aria-label="@T["MtOuvrirTicketAria", k.Numero]">@T["MtOuvrir"]</a>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="card-container animate-in" aria-labelledby="mj-temps">
+        <div class="card-header"><h2 id="mj-temps">@T["MjTempsTitre"]</h2></div>
+        @if (_journee.Temps == EtatTempsJour.ASaisir)
+        {
+            <p>@T["MjTempsAFaire"]</p>
+            <a class="toolbar-btn primary" href="temps"><i class="fa-solid fa-clock" aria-hidden="true"></i> @T["MjSaisirTemps"]</a>
+        }
+        else if (_journee.Temps == EtatTempsJour.Saisi)
+        {
+            <p>@T["MjTempsOk"]</p>
+        }
+        else
+        {
+            <p class="desc">@T["MjTempsNonConcerne"]</p>
+        }
+    </section>
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private JourneeDuJour? _journee;
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _journee = await Journee.ChargerAsync();
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+}

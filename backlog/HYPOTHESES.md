@@ -2230,3 +2230,17 @@
 **Hypothèse retenue par défaut** : Codes stockés insensibles à la casse (priorite >= HAUTE = OU d'égalités selon l'ordre de l'énumération) ; statut = code du workflow, categorie = A_FAIRE/EN_COURS/TERMINE ; texte insensible à la casse ; messages d'erreur en français seulement ; != et comparaisons sur énumération nullable excluent les NULL
 **Impact si l'hypothèse est fausse** : Messages à traduire en/ar
 **Réponse utilisateur** : _en attente_
+
+### H-319 · P17-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 10:50
+**Question** : Où stocker favoris et récents, et quels éléments ?
+**Hypothèse retenue par défaut** : localStorage par utilisateur (pas de table de préférences, pas de synchro entre navigateurs) ; favoris limités aux pages du catalogue de la palette, 5 récents max ; pas de favori d'entité (ticket/projet)
+**Impact si l'hypothèse est fausse** : Favoris d'entités = endpoint périmètré à prévoir
+**Réponse utilisateur** : _en attente_
+
+### H-320 · P17-T03
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 10:50
+**Question** : Contenu de « Ma journée » (réunions, temps à saisir) ?
+**Hypothèse retenue par défaut** : Réunions omises (aucune entité réunion dans le modèle) ; échéances du jour = api/moi/tickets à DateEcheance = aujourd'hui + tâche prochaine à DateFinPrevue = aujourd'hui, date du navigateur ; temps à saisir = jour ouvré lundi-vendredi sans saisie, jours fériés ignorés
+**Impact si l'hypothèse est fausse** : Réunions à ajouter si un module réunion apparaît
+**Réponse utilisateur** : _en attente_

@@ -1861,4 +1861,17 @@
   <data name="VueCreee" xml:space="preserve"><value>تم حفظ العرض.</value></data>
   <data name="VueMiseAJour" xml:space="preserve"><value>تم تحديث العرض.</value></data>
   <data name="VueSupprimee" xml:space="preserve"><value>تم حذف العرض.</value></data>
+  <data name="NavMaJournee" xml:space="preserve"><value>يومي</value></data>
+  <data name="SectionFavoris" xml:space="preserve"><value>المفضلة</value></data>
+  <data name="SectionRecents" xml:space="preserve"><value>الأخيرة</value></data>
+  <data name="FavBouton" xml:space="preserve"><value>مفضلة</value></data>
+  <data name="FavAjouter" xml:space="preserve"><value>إضافة إلى المفضلة</value></data>
+  <data name="FavRetirer" xml:space="preserve"><value>إزالة من المفضلة</value></data>
+  <data name="MjEcheances" xml:space="preserve"><value>المواعيد النهائية لليوم</value></data>
+  <data name="MjAucune" xml:space="preserve"><value>لا يوجد ما يستحق اليوم.</value></data>
+  <data name="MjTempsTitre" xml:space="preserve"><value>الوقت المستحق تسجيله</value></data>
+  <data name="MjTempsAFaire" xml:space="preserve"><value>لم يُسجَّل أي وقت لهذا اليوم.</value></data>
+  <data name="MjTempsOk" xml:space="preserve"><value>تم تسجيل وقت هذا اليوم.</value></data>
+  <data name="MjTempsNonConcerne" xml:space="preserve"><value>لا يُنتظر تسجيل وقت اليوم.</value></data>
+  <data name="MjSaisirTemps" xml:space="preserve"><value>تسجيل وقتي</value></data>
 </root>

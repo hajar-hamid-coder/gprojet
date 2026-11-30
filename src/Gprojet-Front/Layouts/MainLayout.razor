@@ -1,10 +1,13 @@
 @using Gprojet.Backend.Contracts.Commun
 @using Gprojet.Front.Components
+@using Gprojet.Front.Models
 @using Microsoft.AspNetCore.Components.Authorization
 @inherits LayoutComponentBase
 @inject NavigationManager Navigation
 @inject Gprojet.Front.Api.BffApiClient Bff
 @inject IStringLocalizer<Textes> T
+@inject Gprojet.Front.Services.FavorisNavigationService Favoris
+@implements IDisposable
 
 <a class="skip-link" href="#contenu">@T["Evitement"]</a>
 <div dir="@Dir" class="page @(_replie ? "sidebar-collapsed" : null) @(_mobileOuvert ? "mobile-open" : null)">
@@ -15,7 +18,28 @@
         </div>
         <nav class="sidebar-nav" aria-label="@T["NavPrincipale"]" @onclick="FermerMobile">
             <NavigationItem Href="" Icone="fa-house" Libelle="@T["NavAccueil"]" Match="NavLinkMatch.All" />
+            @if (Favoris.Favoris.Count > 0)
+            {
+                <div class="nav-section-label" id="nav-favoris">@T["SectionFavoris"]</div>
+                <ul class="nav-liste" aria-labelledby="nav-favoris">
+                    @foreach (var c in Favoris.Favoris)
+                    {
+                        <li><NavigationItem Href="@(c.Href ?? "")" Icone="@c.Icone" Libelle="@T[c.CleLibelle]" Match="NavLinkMatch.All" /></li>
+                    }
+                </ul>
+            }
+            @if (Favoris.Recents.Count > 0)
+            {
+                <div class="nav-section-label" id="nav-recents">@T["SectionRecents"]</div>
+                <ul class="nav-liste" aria-labelledby="nav-recents">
+                    @foreach (var c in Favoris.Recents)
+                    {
+                        <li><NavigationItem Href="@(c.Href ?? "")" Icone="@c.Icone" Libelle="@T[c.CleLibelle]" Match="NavLinkMatch.All" /></li>
+                    }
+                </ul>
+            }
             <div class="nav-section-label">@T["SectionTravail"]</div>
+            <NavigationItem Href="ma-journee" Icone="fa-sun" Libelle="@T["NavMaJournee"]" />
             <NavigationItem Href="taches" Icone="fa-list-check" Libelle="@T["NavTaches"]" />
             <NavigationItem Href="vues" Icone="fa-filter" Libelle="@T["NavVues"]" />
             <NavigationItem Href="projets" Icone="fa-diagram-project" Libelle="@T["NavProjets"]" />
@@ -89,7 +113,16 @@
                 <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
             </button>
             <AuthorizeView>
-                <Authorized><CentreNotifications /><BarreChronometre /></Authorized>
+                <Authorized>
+                    @if (PageCourante is not null)
+                    {
+                        <button type="button" id="bouton-favori" class="topbar-btn" aria-label="@T["FavBouton"]"
+                                aria-pressed="@(EstFavori ? "true" : "false")" title="@(EstFavori ? T["FavRetirer"] : T["FavAjouter"])" @onclick="BasculerFavoriAsync">
+                            <i class="@(EstFavori ? "fa-solid" : "fa-regular") fa-star" aria-hidden="true"></i>
+                        </button>
+                    }
+                    <CentreNotifications /><BarreChronometre />
+                </Authorized>
             </AuthorizeView>
             <SelecteurLangue />
         </header>
@@ -127,6 +160,46 @@
     private bool _mobileOuvert;
     private bool _paletteOuverte;
     private bool _raccourcisOuverts;
+
+    // Page du catalogue affichée (favorable) ; null pour les autres écrans.
+    private CommandePalette? PageCourante => CommandePalette.Catalogue.FirstOrDefault(c => c.Href is not null && c.Href == CleRoute);
+
+    private bool EstFavori => PageCourante?.Href is { } h && Favoris.EstFavori(h);
+
+    protected override async Task OnInitializedAsync()
+    {
+        Navigation.LocationChanged += SurNavigation;
+        await Favoris.ChargerAsync();
+        await Favoris.EnregistrerVisiteAsync(CleRoute);
+    }
+
+    // async void : aucune exception ne doit remonter (le rappel de navigation est un confort).
+    private async void SurNavigation(object? sender, LocationChangedEventArgs e)
+    {
+        try
+        {
+            await InvokeAsync(async () =>
+            {
+                await Favoris.EnregistrerVisiteAsync(CleRoute);
+                StateHasChanged();
+            });
+        }
+        catch (Exception)
+        {
+            // Historique des pages récentes indisponible : la navigation continue sans elle.
+        }
+    }
+
+    private async Task BasculerFavoriAsync()
+    {
+        if (PageCourante?.Href is { } h)
+        {
+            await Favoris.BasculerFavoriAsync(h);
+        }
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= SurNavigation;
+
 
     // Palette et aide ne sont montées que lorsqu'elles sont ouvertes (focus et dialogue neufs à chaque ouverture) ; un seul dialogue à la fois.
     private void OuvrirPalette() { _raccourcisOuverts = false; _paletteOuverte = true; }

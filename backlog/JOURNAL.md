@@ -1221,3 +1221,13 @@
 - **2026-11-30 10:37** — NOTE P17-T02 — vérificateur KO (essai 1) : DogfoodingGenerationTests échoue, generation.ecarts.txt périmé (module Commun absent) → régénérer GP_REGENERER_DOGFOODING=1 et relancer
 - **2026-11-30 10:41** — NOTE P17-T02 — délégué à nouveau à l'exécuteur (essai 2) : generation.ecarts.txt régénéré (2064), Dogfooding 1/1, ModelePlateforme+Architecture 28/28 → verificateur
 - **2026-11-30 10:44** — NOTE P17-T02 — vérificateur OK (essai 2) : back 182/182, front 360/360, tester-schema 44/44
+- **2026-11-30 10:44** — NOTE P17-T02 — commit bcd53c1
+- **2026-11-30 10:44** — P17-T02 EN_COURS → A_VALIDER — preuve : Analyseur+VuesApi+Architecture+Dogfooding+ModelePlateforme+Documentation+Modele 182/182, front 360/360, tester-schema 44/44 (vérificateur rejoué, essai 2); commit bcd53c1
+- **2026-11-30 10:44** — P17-T03 NON_FAIT → EN_COURS
+- **2026-11-30 10:44** — NOTE P17-T03 — délégué à general-purpose (modèle haiku) (essai 1)
+- **2026-11-30 10:50** — Hypothèse H-319 créée pour P17-T03 (bloquante : non).
+- **2026-11-30 10:50** — Hypothèse H-320 créée pour P17-T03 (bloquante : non).
+- **2026-11-30 10:50** — NOTE P17-T03 — exécuteur haiku OK (essai 1) : MaJournee 3/3, front 363/363 ; front seul, non commité → verificateur
+- **2026-11-30 10:52** — NOTE P17-T03 — vérificateur KO (essai 1) : FavorisNavigationService et MaJourneeService non enregistrés dans Program.cs (l'application réelle planterait au démarrage), les tests bUnit les enregistrent à la main → renvoi à l'exécuteur
+- **2026-11-30 10:53** — NOTE P17-T03 — renvoyé à l'exécuteur (essai 2) : AddScoped ajoutés dans Program.cs, try/catch SurNavigation, test de garde ; front 364/364 → verificateur
+- **2026-11-30 10:54** — NOTE P17-T03 — vérificateur OK (essai 2) : front 364/364, Architecture 27/27, build Release 0 avert.

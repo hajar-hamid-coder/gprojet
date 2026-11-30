@@ -1861,4 +1861,17 @@
   <data name="VueCreee" xml:space="preserve"><value>Vue enregistrée.</value></data>
   <data name="VueMiseAJour" xml:space="preserve"><value>Vue mise à jour.</value></data>
   <data name="VueSupprimee" xml:space="preserve"><value>Vue supprimée.</value></data>
+  <data name="NavMaJournee" xml:space="preserve"><value>Ma journée</value></data>
+  <data name="SectionFavoris" xml:space="preserve"><value>Favoris</value></data>
+  <data name="SectionRecents" xml:space="preserve"><value>Récents</value></data>
+  <data name="FavBouton" xml:space="preserve"><value>Favori</value></data>
+  <data name="FavAjouter" xml:space="preserve"><value>Ajouter aux favoris</value></data>
+  <data name="FavRetirer" xml:space="preserve"><value>Retirer des favoris</value></data>
+  <data name="MjEcheances" xml:space="preserve"><value>Échéances du jour</value></data>
+  <data name="MjAucune" xml:space="preserve"><value>Rien d'échéant aujourd'hui.</value></data>
+  <data name="MjTempsTitre" xml:space="preserve"><value>Temps à saisir</value></data>
+  <data name="MjTempsAFaire" xml:space="preserve"><value>Aucun temps saisi pour aujourd'hui.</value></data>
+  <data name="MjTempsOk" xml:space="preserve"><value>Temps saisi pour aujourd'hui.</value></data>
+  <data name="MjTempsNonConcerne" xml:space="preserve"><value>Pas de saisie attendue aujourd'hui.</value></data>
+  <data name="MjSaisirTemps" xml:space="preserve"><value>Saisir mon temps</value></data>
 </root>
