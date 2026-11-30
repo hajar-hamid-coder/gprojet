@@ -73,7 +73,7 @@ on relit le diff, puis on met à jour les deux tableaux ci-dessous (le test éch
 | Tests d'architecture générés réussis | 13 |
 | Tests bUnit générés réussis | 380 |
 | Listes GET de l'API générée en 200 (base vierge) | 95 / 95 |
-| Écarts avec le code réel | 2064 |
+| Écarts avec le code réel | 2065 |
 
 Lecture : 95 entités (une par table d'entité du modèle) produisent chacune entité, configuration EF, 4 DTO et 2 validateurs, mapper, repository
 (interface et implémentation), service (interface et implémentation), orchestrateur, contrôleur, et côté front client d'API, service, modèle de
@@ -99,12 +99,13 @@ Aucune correction n'est un contournement dans le test : le squelette compile par
 
 ### Écarts restants
 
-Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 2064), toutes **assumées** :
+Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 2065), toutes **assumées** :
 
 | Code | Nombre | Décision | Justification |
 |---|---|---|---|
 | `STRUCT-COUCHE` | 2 | assumé | Front : `Auth` (BFF Keycloak / OIDC, H-198 : le front généré n'a pas d'authentification) et `State` (état applicatif propre aux pages spécifiques) n'existent que dans le code réel. |
 | `STRUCT-MODULE` | 70 | assumé | 40 dossiers du réel absents du généré : modules sans table propre (`Generation`, `Reporting`) et technique manuelle (`Common/Webhooks` et `Infrastructure/Webhooks` : signature, garde SSRF, file et envoi des webhooks sortants, P16-T05 ; `Infrastructure/Authentification`, `Courriel`, `Jobs` Quartz, `Gitlab` (client, webhooks, P12), `Qualite` de `Common` et d'`Infrastructure` (client SonarQube optionnel, P15-T03), `Stockage`, `Deploiement` (sonde de santé), `Evenements`, `Web/Hubs` SignalR, `Repositories/Migrations`, `Audit`…). 24 dossiers générés absents du réel : le front réel range ses clients d'API et services à plat (pas de sous-dossier par module) et n'a pas de pages ni de modèles `Commun` ; le générateur range tout par module, de façon uniforme (16 `Api`, `Services`, `Models`, `Pages` de `Commun`, `Deploiement`, `Modelisation`, `Organisation`, `Planification`, `Projets`, `Temps`, plus `Api` et `Services` de `Cadrage`, de `Exigences` et de `Conception`, et les 4 dossiers front `Api`, `Models`, `Pages`, `Services` de `Wiki` (P16-T01 : API seule, pages au P16-T02 ou plus tard) : 26 ; la conception des écrans, P14-T05, range elle aussi ses clients d'API et services à plat) ; le module `Conception` (P14-T01 : modèle et migration seulement) n'a pas encore de dossier `Contracts`, `Mapping`, `Orchestration`, `Repositories`, `Services` ni, côté front, `Api`, `Models`, `Pages`, `Services` (9 ; ses configurations EF sont sous `Repositories/Configurations`) ; `Securite` a désormais son API (P15-T04 : vulnérabilités ; P15-T05 : checklists et menaces) : seuls ses dossiers front `Api`, `Models`, `Pages`, `Services` restent absents du réel (4) ; `Qualite` a désormais son API et ses pages (P15-T02) : seuls ses clients d'API et services front, rangés à plat, restent absents du réel (2). |
+| `STRUCT-PROJET` | 1 | assumé | Solution : `tests/Gprojet-E2E.Tests` (parcours critiques de bout en bout dans un navigateur, P17-T08) n'existe que dans le code réel. Le générateur produit les deux projets de tests (backend, front) ; un projet E2E dépend de l'outillage navigateur et du déploiement de l'application, hors du métamodèle. |
 | `ENT-TABLE` | 6 | assumé | `org.agent_competence`, `planif.baseline_tache`, `planif.dependance_tache`, `modelisation.index_attribut`, `planif.sprint_membre` (disponibilité d'un agent sur un sprint, P16-T03), `planif.vote_poker` (vote de planning poker, P16-T03) : associations N:N **porteuses** (attributs sur l'association), non mappées par le générateur (H-194) ; leur table est bien dans le SQL généré. Le code réel en fait des classes. |
 | `ENT-CLASSE` | 1 | assumé | `modelisation.entite_interface` : N:N pure, mappée par le générateur en navigations « skip » (`UsingEntity`, sans classe) ; le code réel en fait une classe `EntiteInterface`. Les deux sont valides. |
 | `ENT-COLONNE` | 1 | assumé | `projet.element_raid.criticite` : colonne générée (`GENERATED ALWAYS AS … STORED`). Le métamodèle marque l'attribut calculé mais ne porte pas l'expression : le générateur ne le mappe pas (pas de `HasComputedColumnSql` possible). |

@@ -2062,3 +2062,4 @@
 [STRUCT-MODULE] src/Gprojet-Front/Services : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Temps absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Services : Wiki absent du réel
+[STRUCT-PROJET] solution : tests/Gprojet-E2E.Tests absent du généré
