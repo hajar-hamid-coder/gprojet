@@ -1807,4 +1807,58 @@
   <data name="RacTab" xml:space="preserve"><value>Move through the page elements</value></data>
   <data name="RacToucheEchap" xml:space="preserve"><value>Esc</value></data>
   <data name="RacToucheEntree" xml:space="preserve"><value>Enter</value></data>
+  <data name="NavVues" xml:space="preserve"><value>My views</value></data>
+  <data name="VueTitre" xml:space="preserve"><value>Views and filters</value></data>
+  <data name="VueSousTitre" xml:space="preserve"><value>Filter projects, tasks and tickets with a query, and save the filter</value></data>
+  <data name="VueErreur" xml:space="preserve"><value>Unable to load the views.</value></data>
+  <data name="VueFiltre" xml:space="preserve"><value>Filter</value></data>
+  <data name="VueModification" xml:space="preserve"><value>Edit view "{0}"</value></data>
+  <data name="VueCible" xml:space="preserve"><value>Filtered items</value></data>
+  <data name="VueCibleProjet" xml:space="preserve"><value>Projects</value></data>
+  <data name="VueCibleTache" xml:space="preserve"><value>Tasks</value></data>
+  <data name="VueCibleTicket" xml:space="preserve"><value>Tickets</value></data>
+  <data name="VueRequete" xml:space="preserve"><value>Query</value></data>
+  <data name="VueRequeteAide" xml:space="preserve"><value>Example: statut = EN_COURS ET priorite &gt;= HAUTE. Operators: =, !=, &lt;, &lt;=, &gt;, &gt;=, CONTIENT, DANS (a, b). Combine with ET, OU, NON and parentheses.</value></data>
+  <data name="VueErreurPosition" xml:space="preserve"><value>{0} (position {1})</value></data>
+  <data name="VueRequeteVide" xml:space="preserve"><value>The query is empty.</value></data>
+  <data name="VueChamps" xml:space="preserve"><value>Available fields</value></data>
+  <data name="VueColChamp" xml:space="preserve"><value>Field</value></data>
+  <data name="VueColType" xml:space="preserve"><value>Type</value></data>
+  <data name="VueColValeurs" xml:space="preserve"><value>Allowed values</value></data>
+  <data name="VueTypeTEXTE" xml:space="preserve"><value>Text</value></data>
+  <data name="VueTypeNOMBRE" xml:space="preserve"><value>Number</value></data>
+  <data name="VueTypeDATE" xml:space="preserve"><value>Date</value></data>
+  <data name="VueTypeBOOLEEN" xml:space="preserve"><value>Yes / no</value></data>
+  <data name="VueTypeENUM" xml:space="preserve"><value>Value list</value></data>
+  <data name="VueTypeAGENT" xml:space="preserve"><value>Agent</value></data>
+  <data name="VueExecuter" xml:space="preserve"><value>Run the filter</value></data>
+  <data name="VueNouvelle" xml:space="preserve"><value>New filter</value></data>
+  <data name="VueEnregistrer" xml:space="preserve"><value>Save the view</value></data>
+  <data name="VueMettreAJour" xml:space="preserve"><value>Update the view</value></data>
+  <data name="VueNom" xml:space="preserve"><value>View name</value></data>
+  <data name="VuePartage" xml:space="preserve"><value>Sharing</value></data>
+  <data name="VuePersonnelle" xml:space="preserve"><value>Personal (only me)</value></data>
+  <data name="VuePartageAide" xml:space="preserve"><value>A shared view gives every reader the same filter, applied to what only they are allowed to see.</value></data>
+  <data name="VueResultats" xml:space="preserve"><value>Results</value></data>
+  <data name="VueAucunFiltre" xml:space="preserve"><value>Enter a query, then run it.</value></data>
+  <data name="VueAucunResultat" xml:space="preserve"><value>No item matches this filter in your scope.</value></data>
+  <data name="VueNombre" xml:space="preserve"><value>{0} result(s).</value></data>
+  <data name="VueTronque" xml:space="preserve"><value>Showing the first {0} only: refine the filter.</value></data>
+  <data name="VueColReference" xml:space="preserve"><value>Reference</value></data>
+  <data name="VueColTitre" xml:space="preserve"><value>Title</value></data>
+  <data name="VueColStatut" xml:space="preserve"><value>Status</value></data>
+  <data name="VueColPriorite" xml:space="preserve"><value>Priority</value></data>
+  <data name="VueColEcheance" xml:space="preserve"><value>Due date</value></data>
+  <data name="VueMesVues" xml:space="preserve"><value>My views and shared views</value></data>
+  <data name="VueAucuneVue" xml:space="preserve"><value>No saved view.</value></data>
+  <data name="VuePartageePar" xml:space="preserve"><value>Shared by {0}</value></data>
+  <data name="VueAppliquer" xml:space="preserve"><value>Apply</value></data>
+  <data name="VueAppliquerAria" xml:space="preserve"><value>Apply view {0}</value></data>
+  <data name="VueModifierAria" xml:space="preserve"><value>Edit view {0}</value></data>
+  <data name="VueSupprimerAria" xml:space="preserve"><value>Delete view {0}</value></data>
+  <data name="VueSupprimerTitre" xml:space="preserve"><value>Delete the view</value></data>
+  <data name="VueSupprimerMessage" xml:space="preserve"><value>Delete view "{0}"? Agents it is shared with will no longer see it.</value></data>
+  <data name="VueCreee" xml:space="preserve"><value>View saved.</value></data>
+  <data name="VueMiseAJour" xml:space="preserve"><value>View updated.</value></data>
+  <data name="VueSupprimee" xml:space="preserve"><value>View deleted.</value></data>
 </root>

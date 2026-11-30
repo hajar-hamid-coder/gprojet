@@ -705,6 +705,28 @@
               "ordre": 5
             }
           ]
+        },
+        {
+          "nom": "vue_enregistree_cible",
+          "nomTechnique": "vue_enregistree_cible",
+          "stockage": "Texte",
+          "valeurs": [
+            {
+              "code": "PROJET",
+              "libelle": "PROJET",
+              "ordre": 1
+            },
+            {
+              "code": "TACHE",
+              "libelle": "TACHE",
+              "ordre": 2
+            },
+            {
+              "code": "TICKET",
+              "libelle": "TICKET",
+              "ordre": 3
+            }
+          ]
         }
       ],
       "entites": [
@@ -1595,6 +1617,86 @@
           ],
           "index": [],
           "methodes": []
+        },
+        {
+          "nom": "vue_enregistree",
+          "nomTechnique": "vue_enregistree",
+          "nomPluriel": "vue_enregistrees",
+          "stereotype": "Entite",
+          "estAbstraite": false,
+          "estRacineAgregat": true,
+          "avecAudit": true,
+          "avecSuppressionLogique": true,
+          "avecConcurrence": true,
+          "genererApi": true,
+          "genererPages": true,
+          "attributs": [
+            {
+              "nom": "id",
+              "nomTechnique": "id",
+              "typeLogique": "Uuid",
+              "estIdentifiant": true,
+              "estObligatoire": false,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 1
+            },
+            {
+              "nom": "nom",
+              "nomTechnique": "nom",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 2,
+              "longueur": 100
+            },
+            {
+              "nom": "cible",
+              "nomTechnique": "cible",
+              "typeLogique": "Enum",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 3,
+              "enumeration": {
+                "module": "COMMUN",
+                "nomTechnique": "vue_enregistree_cible"
+              }
+            },
+            {
+              "nom": "requete",
+              "nomTechnique": "requete",
+              "typeLogique": "Texte",
+              "estIdentifiant": false,
+              "estObligatoire": true,
+              "estUnique": false,
+              "estCalcule": false,
+              "visibilite": "Public",
+              "afficherDansListe": true,
+              "estFiltrable": false,
+              "estTriable": true,
+              "ordre": 4,
+              "longueur": 500
+            }
+          ],
+          "index": [],
+          "methodes": [],
+          "attributLibelle": "nom"
         },
         {
           "nom": "webhook_sortant",
@@ -20013,6 +20115,65 @@
           "entite": {
             "module": "CADRAGE",
             "nomTechnique": "vote"
+          },
+          "cardMin": 0,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_vue_enregistree_agent",
+      "nomTechnique": "fk_vue_enregistree_agent",
+      "nature": "Composition",
+      "regleSuppression": "Cascade",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "agent"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1
+        },
+        {
+          "entite": {
+            "module": "COMMUN",
+            "nomTechnique": "vue_enregistree"
+          },
+          "cardMin": 1,
+          "cardMax": "Un",
+          "estNavigable": true,
+          "ordre": 2
+        }
+      ],
+      "attributs": []
+    },
+    {
+      "nom": "fk_vue_enregistree_partage_entite",
+      "nomTechnique": "fk_vue_enregistree_partage_entite",
+      "nature": "Agregation",
+      "regleSuppression": "SetNull",
+      "pattes": [
+        {
+          "entite": {
+            "module": "ORG",
+            "nomTechnique": "entite_organisationnelle"
+          },
+          "cardMin": 0,
+          "cardMax": "N",
+          "estNavigable": true,
+          "ordre": 1,
+          "role": "partage_entite"
+        },
+        {
+          "entite": {
+            "module": "COMMUN",
+            "nomTechnique": "vue_enregistree"
           },
           "cardMin": 0,
           "cardMax": "Un",

@@ -31,7 +31,7 @@ public class ModeleEfTests
     [Fact]
     public void Quatre_vingt_onze_tables_dans_les_treize_schemas_identiques_au_sql()
     {
-        Entites.Should().HaveCount(101);
+        Entites.Should().HaveCount(102);
         Entites.Select(e => e.GetSchema()).Distinct().Should().BeEquivalentTo(SchemaSql.Modules.Keys);
         Entites.Select(Nom).Should().BeEquivalentTo(SchemaSql.Tables().Select(t => $"{t.Schema}.{t.Table}"));
     }

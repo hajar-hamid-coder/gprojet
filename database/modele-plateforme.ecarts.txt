@@ -48,6 +48,9 @@
 [colonne] commun.piece_jointe.taille_octets :
     01-schema.sql         : bigint | NOT NULL | <sans defaut> |  |  | 
     modele-plateforme.sql : integer | NOT NULL | <sans defaut> |  |  | 
+[colonne] commun.vue_enregistree.cible :
+    01-schema.sql         : character varying(10) | NOT NULL | <sans defaut> |  |  | 
+    modele-plateforme.sql : character varying(30) | NOT NULL | <sans defaut> |  |  | 
 [colonne] commun.webhook_sortant.evenements :
     01-schema.sql         : text[] | NOT NULL | <sans defaut> |  |  | 
     modele-plateforme.sql : jsonb | NOT NULL | <sans defaut> |  |  | 
@@ -475,6 +478,12 @@
 [contrainte] commun.piece_jointe piece_jointe_televerse_par_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (televerse_par_id) REFERENCES org.agent(id) ON DELETE RESTRICT | f | f)
 [contrainte] commun.preference_notification fk_preference_notification_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
 [contrainte] commun.preference_notification preference_notification_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.vue_enregistree ck_vue_enregistree_cible : seulement dans modele-plateforme.sql (c | CHECK (((cible)::text = ANY ((ARRAY['PROJET'::character varying, 'TACHE'::character varying, 'TICKET'::character varying])::text[]))) | f | f)
+[contrainte] commun.vue_enregistree fk_vue_enregistree_agent_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.vue_enregistree fk_vue_enregistree_partage_entite_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (partage_entite_id) REFERENCES org.entite_organisationnelle(id) ON DELETE SET NULL | f | f)
+[contrainte] commun.vue_enregistree vue_enregistree_agent_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (agent_id) REFERENCES org.agent(id) ON DELETE CASCADE | f | f)
+[contrainte] commun.vue_enregistree vue_enregistree_cible_check : seulement dans 01-schema.sql (c | CHECK (((cible)::text = ANY ((ARRAY['PROJET'::character varying, 'TACHE'::character varying, 'TICKET'::character varying])::text[]))) | f | f)
+[contrainte] commun.vue_enregistree vue_enregistree_partage_entite_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (partage_entite_id) REFERENCES org.entite_organisationnelle(id) ON DELETE SET NULL | f | f)
 [contrainte] commun.webhook_sortant ck_webhook_sortant_evenements : seulement dans 01-schema.sql (c | CHECK (((cardinality(evenements) >= 1) AND (evenements <@ ARRAY['TICKET_CREE'::text, 'TICKET_STATUT_MODIFIE'::text, 'PHASE_VALIDEE'::text, 'PHASE_REJETEE'::text]))) | f | f)
 [contrainte] commun.webhook_sortant fk_webhook_sortant_projet_id : seulement dans modele-plateforme.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
 [contrainte] commun.webhook_sortant webhook_sortant_projet_id_fkey : seulement dans 01-schema.sql (f | FOREIGN KEY (projet_id) REFERENCES projet.projet(id) ON DELETE CASCADE | f | f)
@@ -1134,12 +1143,14 @@
 [index] commun.ix_notification_non_lues : seulement dans 01-schema.sql (CREATE INDEX ix_notification_non_lues ON commun.notification USING btree (destinataire_id, cree_le DESC) WHERE ((NOT est_lue) AND (NOT est_supprime)))
 [index] commun.ix_piece_jointe_auteur : seulement dans 01-schema.sql (CREATE INDEX ix_piece_jointe_auteur ON commun.piece_jointe USING btree (televerse_par_id))
 [index] commun.ix_piece_jointe_cible : seulement dans 01-schema.sql (CREATE INDEX ix_piece_jointe_cible ON commun.piece_jointe USING btree (type_cible, cible_id))
+[index] commun.ix_vue_enregistree_partage : seulement dans 01-schema.sql (CREATE INDEX ix_vue_enregistree_partage ON commun.vue_enregistree USING btree (partage_entite_id) WHERE ((NOT est_supprime) AND (partage_entite_id IS NOT NULL)))
 [index] commun.ix_webhook_sortant_projet : seulement dans 01-schema.sql (CREATE INDEX ix_webhook_sortant_projet ON commun.webhook_sortant USING btree (projet_id) WHERE (NOT est_supprime))
 [index] commun.ux_abonnement : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_abonnement ON commun.abonnement USING btree (agent_id, type_cible, cible_id) WHERE (NOT est_supprime))
 [index] commun.ux_jeton_acces_empreinte :
     01-schema.sql         : CREATE UNIQUE INDEX ux_jeton_acces_empreinte ON commun.jeton_acces USING btree (empreinte)
     modele-plateforme.sql : CREATE UNIQUE INDEX ux_jeton_acces_empreinte ON commun.jeton_acces USING btree (empreinte) WHERE (NOT est_supprime)
 [index] commun.ux_preference_notification : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_preference_notification ON commun.preference_notification USING btree (agent_id, type) WHERE (NOT est_supprime))
+[index] commun.ux_vue_enregistree_nom : seulement dans 01-schema.sql (CREATE UNIQUE INDEX ux_vue_enregistree_nom ON commun.vue_enregistree USING btree (agent_id, cible, nom) WHERE (NOT est_supprime))
 [index] conception.ix_action_ecran_cible : seulement dans 01-schema.sql (CREATE INDEX ix_action_ecran_cible ON conception.action_ecran USING btree (ecran_cible_id))
 [index] conception.ix_action_ecran_ecran : seulement dans 01-schema.sql (CREATE INDEX ix_action_ecran_ecran ON conception.action_ecran USING btree (ecran_id, ordre))
 [index] conception.ix_champ_ecran_attribut : seulement dans 01-schema.sql (CREATE INDEX ix_champ_ecran_attribut ON conception.champ_ecran USING btree (attribut_id))

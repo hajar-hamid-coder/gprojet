@@ -108,6 +108,7 @@
 [DTO-ABSENT] CreerValidationPhaseDto : absent du réel
 [DTO-ABSENT] CreerVersionPageWikiDto : absent du réel
 [DTO-ABSENT] CreerVoteDto : absent du réel
+[DTO-ABSENT] CreerVueEnregistreeDto : absent du réel
 [DTO-ABSENT] CreerVulnerabiliteDto : absent du réel
 [DTO-ABSENT] CreerWebhookSortantDto : absent du réel
 [DTO-ABSENT] CritereAcceptationListeDto : absent du réel
@@ -237,6 +238,7 @@
 [DTO-ABSENT] ModifierValidationPhaseDto : absent du réel
 [DTO-ABSENT] ModifierVersionPageWikiDto : absent du réel
 [DTO-ABSENT] ModifierVoteDto : absent du réel
+[DTO-ABSENT] ModifierVueEnregistreeDto : absent du réel
 [DTO-ABSENT] ModifierVulnerabiliteDto : absent du réel
 [DTO-ABSENT] ModifierWebhookSortantDto : absent du réel
 [DTO-ABSENT] ModuleListeDto : absent du réel
@@ -277,6 +279,8 @@
 [DTO-ABSENT] VersionPageWikiListeDto : absent du réel
 [DTO-ABSENT] VoteDto : absent du réel
 [DTO-ABSENT] VoteListeDto : absent du réel
+[DTO-ABSENT] VueEnregistreeDto : absent du réel
+[DTO-ABSENT] VueEnregistreeListeDto : absent du réel
 [DTO-ABSENT] VulnerabiliteListeDto : absent du réel
 [DTO-ABSENT] WebhookSortantDto : absent du réel
 [DTO-ABSENT] WebhookSortantListeDto : absent du réel
@@ -981,6 +985,8 @@
 [EF-CHECK] commun.parametre : ck_parametre_type_valeur absent du réel
 [EF-CHECK] commun.parametre : parametre_type_valeur_check absent du généré
 [EF-CHECK] commun.piece_jointe : piece_jointe_taille_octets_check absent du généré
+[EF-CHECK] commun.vue_enregistree : ck_vue_enregistree_cible absent du réel
+[EF-CHECK] commun.vue_enregistree : vue_enregistree_cible_check absent du généré
 [EF-CHECK] commun.webhook_sortant : ck_webhook_sortant_evenements absent du généré
 [EF-CHECK] conception.action_ecran : action_ecran_type_action_check absent du généré
 [EF-CHECK] conception.action_ecran : ck_action_ecran_type_action absent du réel
@@ -1251,6 +1257,8 @@
 [EF-FK-NOM] commun.notification.destinataire_id : notification_destinataire_id_fkey (réel) / fk_notification_destinataire_id (généré)
 [EF-FK-NOM] commun.piece_jointe.televerse_par_id : piece_jointe_televerse_par_id_fkey (réel) / fk_piece_jointe_televerse_par_id (généré)
 [EF-FK-NOM] commun.preference_notification.agent_id : preference_notification_agent_id_fkey (réel) / fk_preference_notification_agent_id (généré)
+[EF-FK-NOM] commun.vue_enregistree.agent_id : vue_enregistree_agent_id_fkey (réel) / fk_vue_enregistree_agent_id (généré)
+[EF-FK-NOM] commun.vue_enregistree.partage_entite_id : vue_enregistree_partage_entite_id_fkey (réel) / fk_vue_enregistree_partage_entite_id (généré)
 [EF-FK-NOM] commun.webhook_sortant.projet_id : webhook_sortant_projet_id_fkey (réel) / fk_webhook_sortant_projet_id (généré)
 [EF-FK-NOM] conception.action_ecran.ecran_cible_id : action_ecran_ecran_cible_id_fkey (réel) / fk_action_ecran_ecran_cible_id (généré)
 [EF-FK-NOM] conception.action_ecran.ecran_id : action_ecran_ecran_id_fkey (réel) / fk_action_ecran_ecran_id (généré)
@@ -1459,6 +1467,8 @@
 [EF-INDEX] commun.piece_jointe : ix_piece_jointe_auteur absent du généré
 [EF-INDEX] commun.piece_jointe : ix_piece_jointe_cible absent du généré
 [EF-INDEX] commun.preference_notification : ux_preference_notification absent du généré
+[EF-INDEX] commun.vue_enregistree : ix_vue_enregistree_partage absent du généré
+[EF-INDEX] commun.vue_enregistree : ux_vue_enregistree_nom absent du généré
 [EF-INDEX] commun.webhook_sortant : ix_webhook_sortant_projet absent du généré
 [EF-INDEX] conception.action_ecran : ix_action_ecran_cible absent du généré
 [EF-INDEX] conception.action_ecran : ix_action_ecran_ecran absent du généré
@@ -1747,6 +1757,7 @@
 [ENT-NAVIGATION] org.agent : ValidationPhases absent du réel
 [ENT-NAVIGATION] org.agent : VersionPageWikis absent du réel
 [ENT-NAVIGATION] org.agent : Votes absent du réel
+[ENT-NAVIGATION] org.agent : VueEnregistrees absent du réel
 [ENT-NAVIGATION] org.competence : AgentCompetences absent du généré
 [ENT-NAVIGATION] org.entite_organisationnelle : AffectationProjetsEntiteCible absent du réel
 [ENT-NAVIGATION] org.entite_organisationnelle : AffectationProjetsEntiteSource absent du réel
@@ -1756,6 +1767,7 @@
 [ENT-NAVIGATION] org.entite_organisationnelle : ProjetsEntiteCreatrice absent du réel
 [ENT-NAVIGATION] org.entite_organisationnelle : ProjetsEntitePorteuse absent du réel
 [ENT-NAVIGATION] org.entite_organisationnelle : Rattachements absent du réel
+[ENT-NAVIGATION] org.entite_organisationnelle : VueEnregistrees absent du réel
 [ENT-NAVIGATION] org.fonction : Agents absent du réel
 [ENT-NAVIGATION] planif.baseline : BaselineTaches absent du généré
 [ENT-NAVIGATION] planif.execution_automatisation : Projet absent du réel
@@ -1849,6 +1861,7 @@
 [ENT-PROPRIETE-TYPE] commun.jeton_acces.portee : PorteeJetonAcces (réel) / JetonAccesPortee (généré)
 [ENT-PROPRIETE-TYPE] commun.parametre.type_valeur : TypeValeurParametre (réel) / ParametreTypeValeur (généré)
 [ENT-PROPRIETE-TYPE] commun.piece_jointe.taille_octets : Int64 (réel) / Int32 (généré)
+[ENT-PROPRIETE-TYPE] commun.vue_enregistree.cible : CibleVue (réel) / VueEnregistreeCible (généré)
 [ENT-PROPRIETE-TYPE] commun.webhook_sortant.evenements : List<String> (réel) / JsonDocument (généré)
 [ENT-PROPRIETE-TYPE] conception.action_ecran.ordre : Int16 (réel) / Int32 (généré)
 [ENT-PROPRIETE-TYPE] conception.action_ecran.type_action : TypeAction (réel) / ActionEcranTypeAction (généré)
@@ -2027,13 +2040,11 @@
 [STRUCT-MODULE] src/Gprojet-Front/Api : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Temps absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Api : Wiki absent du réel
-[STRUCT-MODULE] src/Gprojet-Front/Models : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Gitlab absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Models : Securite absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Models : Wiki absent du réel
-[STRUCT-MODULE] src/Gprojet-Front/Pages : Commun absent du réel
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Generation absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Reporting absent du généré
 [STRUCT-MODULE] src/Gprojet-Front/Pages : Securite absent du réel

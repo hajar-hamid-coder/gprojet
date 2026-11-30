@@ -79,6 +79,7 @@ public static class ServicesServiceCollectionExtensions
         services.AddScoped<IHistoriqueService, HistoriqueService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<IRechercheService, RechercheService>();
+        services.AddScoped<IVueService, VueService>();
         services.AddScoped<IAbonnementService, AbonnementService>();
         services.AddScoped<IPieceJointeService, PieceJointeService>();
         services.AddScoped<IModeleService, ModeleService>();

@@ -1,0 +1,411 @@
+@page "/vues"
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Backend.Contracts.Organisation
+@using Gprojet.Front.Api
+@using Gprojet.Front.Components
+@using Gprojet.Front.Models.Commun
+@using Gprojet.Front.Services
+@inject VuesService Filtres
+@inject OrganisationService Organisation
+@inject NotificationUiService Notifications
+@inject GestionnaireErreursUi Erreurs
+@inject IStringLocalizer<Textes> T
+
+<PageTitle>@T["VueTitre"]</PageTitle>
+
+<div class="page-header">
+    <h1>@T["VueTitre"]</h1>
+    <span class="subtitle">@T["VueSousTitre"]</span>
+</div>
+
+@if (_etat == Etat.Chargement)
+{
+    <p class="fiche-attente" role="status">@T["ChargementEnCours"]</p>
+}
+else if (_etat == Etat.Erreur)
+{
+    <div class="empty-state" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <p class="title">@T["VueErreur"]</p>
+        <p class="desc">@_messageErreur</p>
+        <button type="button" class="toolbar-btn primary" @onclick="ChargerAsync">@T["Reessayer"]</button>
+    </div>
+}
+else
+{
+    <section class="card-container animate-in" aria-labelledby="vu-filtre">
+        <div class="card-header">
+            <h2 id="vu-filtre">@(_f.VueId is null ? T["VueFiltre"] : T["VueModification", _f.Nom])</h2>
+        </div>
+        <div class="formulaire-corps">
+            <div class="form-group">
+                <label for="vu-cible">@T["VueCible"]</label>
+                <select id="vu-cible" class="form-input" value="@_f.Cible" @onchange="ChangerCibleAsync">
+                    @foreach (var c in Enum.GetValues<CibleDeVue>())
+                    {
+                        <option value="@c">@T["VueCible" + c]</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="vu-requete">@T["VueRequete"]</label>
+                <textarea id="vu-requete" class="form-input" rows="3" maxlength="@LimitesVue.RequeteMax" spellcheck="false" @ref="_champRequete"
+                          aria-describedby="@(_analyse is { Valide: false } ? "vu-requete-aide vu-requete-erreur" : "vu-requete-aide")"
+                          aria-invalid="@(_analyse is { Valide: false } ? "true" : null)"
+                          @bind="_f.Requete" @bind:event="oninput"></textarea>
+                <p id="vu-requete-aide" class="desc">@T["VueRequeteAide"]</p>
+                @if (_analyse is { Valide: false } a)
+                {
+                    <p id="vu-requete-erreur" class="message-erreur" role="alert">@T["VueErreurPosition", a.Message ?? "", a.Position ?? 1]</p>
+                }
+            </div>
+            <details class="vue-champs">
+                <summary>@T["VueChamps"]</summary>
+                <table class="table-gp">
+                    <caption class="sr-only">@T["VueChamps"]</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T["VueColChamp"]</th>
+                            <th scope="col">@T["VueColType"]</th>
+                            <th scope="col">@T["VueColValeurs"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in _champs)
+                        {
+                            <tr @key="c.Nom">
+                                <th scope="row"><code>@c.Nom</code></th>
+                                <td>@T["VueType" + c.Type]</td>
+                                <td>@ValeursAdmises(c)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </details>
+            <div class="formulaire-actions">
+                <button type="button" class="toolbar-btn primary" @onclick="ExecuterAsync">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i> @T["VueExecuter"]
+                </button>
+                <button type="button" class="toolbar-btn" @onclick="NouvelleAsync">@T["VueNouvelle"]</button>
+            </div>
+
+            <fieldset class="vue-enregistrement">
+                <legend>@T["VueEnregistrer"]</legend>
+                <div class="form-group">
+                    <label for="vu-nom">@T["VueNom"]</label>
+                    <input id="vu-nom" class="form-input" maxlength="@LimitesVue.NomMax" @bind="_f.Nom" @bind:event="oninput"
+                           aria-describedby="@(_erreurNom is null ? null : "vu-nom-erreur")" aria-invalid="@(_erreurNom is null ? null : "true")" />
+                    @if (_erreurNom is not null)
+                    {
+                        <p id="vu-nom-erreur" class="message-erreur" role="alert">@_erreurNom</p>
+                    }
+                </div>
+                <div class="form-group">
+                    <label for="vu-partage">@T["VuePartage"]</label>
+                    <select id="vu-partage" class="form-input" aria-describedby="vu-partage-aide"
+                            value="@(_f.PartageEntiteId?.ToString() ?? "")" @onchange="e => _f.PartageEntiteId = Guid.TryParse(e.Value?.ToString(), out var g) ? g : null">
+                        <option value="">@T["VuePersonnelle"]</option>
+                        @foreach (var e in _entites)
+                        {
+                            <option value="@e.Id">@e.Libelle</option>
+                        }
+                    </select>
+                    <p id="vu-partage-aide" class="desc">@T["VuePartageAide"]</p>
+                </div>
+                @if (_erreurEnregistrement is not null)
+                {
+                    <div class="message-erreur" role="alert">@_erreurEnregistrement</div>
+                }
+                <div class="formulaire-actions">
+                    <button type="button" class="toolbar-btn primary" @onclick="EnregistrerAsync">
+                        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> @(_f.VueId is null ? T["VueEnregistrer"] : T["VueMettreAJour"])
+                    </button>
+                </div>
+            </fieldset>
+        </div>
+    </section>
+
+    <section class="card-container animate-in" aria-labelledby="vu-resultats">
+        <div class="card-header">
+            <h2 id="vu-resultats">@T["VueResultats"]</h2>
+        </div>
+        @if (_lignes is null)
+        {
+            <div class="empty-state">
+                <i class="fa-solid fa-filter" aria-hidden="true"></i>
+                <p class="title">@T["VueAucunFiltre"]</p>
+            </div>
+        }
+        else if (_lignes.Count == 0)
+        {
+            <div class="empty-state" role="status">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                <p class="title">@T["VueAucunResultat"]</p>
+            </div>
+        }
+        else
+        {
+            <p class="desc" role="status">@T["VueNombre", _lignes.Count]</p>
+            @if (Tronque)
+            {
+                <p class="desc" role="status">@T["VueTronque", LimitesVue.ResultatsMax]</p>
+            }
+            <table class="table-gp">
+                <caption class="sr-only">@T["VueResultats"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["VueColReference"]</th>
+                        <th scope="col">@T["VueColTitre"]</th>
+                        <th scope="col">@T["VueColStatut"]</th>
+                        <th scope="col">@T["VueColPriorite"]</th>
+                        <th scope="col">@T["VueColEcheance"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var l in _lignes)
+                    {
+                        <tr @key="l.Id">
+                            <th scope="row"><a href="@VuesService.Lien(_cibleResultats, l)">@l.Reference</a></th>
+                            <td>@l.Titre</td>
+                            <td>@l.Statut</td>
+                            <td>@Priorite(l.Priorite)</td>
+                            <td>@(l.Echeance?.ToString("d"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+
+    <section class="card-container animate-in" aria-labelledby="vu-liste">
+        <div class="card-header">
+            <h2 id="vu-liste">@T["VueMesVues"]</h2>
+        </div>
+        @if (_vues.Count == 0)
+        {
+            <div class="empty-state">
+                <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+                <p class="title">@T["VueAucuneVue"]</p>
+            </div>
+        }
+        else
+        {
+            <table class="table-gp">
+                <caption class="sr-only">@T["VueMesVues"]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T["VueNom"]</th>
+                        <th scope="col">@T["VueCible"]</th>
+                        <th scope="col">@T["VueRequete"]</th>
+                        <th scope="col">@T["VuePartage"]</th>
+                        <th scope="col"><span class="sr-only">@T["ColActions"]</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var v in _vues)
+                    {
+                        <tr @key="v.Id">
+                            <th scope="row">@v.Nom</th>
+                            <td>@T["VueCible" + v.Cible]</td>
+                            <td><code>@v.Requete</code></td>
+                            <td>@(v.EstProprietaire ? (v.PartageEntiteLibelle ?? T["VuePersonnelle"].Value) : T["VuePartageePar", v.ProprietaireNom].Value)</td>
+                            <td>
+                                <button type="button" class="toolbar-btn" aria-label="@T["VueAppliquerAria", v.Nom]" @onclick="() => AppliquerAsync(v)">
+                                    <i class="fa-solid fa-play" aria-hidden="true"></i> @T["VueAppliquer"]
+                                </button>
+                                @if (v.EstProprietaire)
+                                {
+                                    <button type="button" class="toolbar-btn" aria-label="@T["VueModifierAria", v.Nom]" @onclick="() => Modifier(v)">
+                                        <i class="fa-solid fa-pen" aria-hidden="true"></i> @T["ActionModifier"]
+                                    </button>
+                                    <button type="button" class="toolbar-btn" aria-label="@T["VueSupprimerAria", v.Nom]" @onclick="() => _aSupprimer = v">
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i> @T["ActionSupprimer"]
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+}
+
+@if (_aSupprimer is not null)
+{
+    <DialogueConfirmation Titre="@T["VueSupprimerTitre"]" Message="@T["VueSupprimerMessage", _aSupprimer.Nom]" Confirmer="@T["ActionSupprimer"]"
+                          OnConfirme="SupprimerAsync" OnAnnule="() => _aSupprimer = null" />
+}
+
+@code {
+    private enum Etat { Chargement, Erreur, Pret }
+
+    private Etat _etat = Etat.Chargement;
+    private string? _messageErreur;
+    private FormulaireVue _f = new();
+    private CibleDeVue _cibleResultats = CibleDeVue.Ticket;
+    private IReadOnlyList<VueDto> _vues = [];
+    private IReadOnlyList<ChampVueDto> _champs = [];
+    private IReadOnlyList<EntiteOrganisationnelleDto> _entites = [];
+    private IReadOnlyList<LigneVueDto>? _lignes;
+    private AnalyseRequeteDto? _analyse;
+    private string? _erreurNom;
+    private string? _erreurEnregistrement;
+    private VueDto? _aSupprimer;
+    private ElementReference _champRequete;
+
+    protected override Task OnInitializedAsync() => ChargerAsync();
+
+    private async Task ChargerAsync()
+    {
+        _etat = Etat.Chargement;
+        try
+        {
+            _vues = await Filtres.ListerAsync();
+            _entites = await Organisation.ListerAsync();
+            _champs = await Filtres.ChampsAsync(_f.Cible);
+            _etat = Etat.Pret;
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            _messageErreur = e is ApiException ? Erreurs.Message(e) : T["ErrGenerique"].Value;
+            _etat = Etat.Erreur;
+        }
+    }
+
+    private async Task ChangerCibleAsync(ChangeEventArgs e)
+    {
+        if (Enum.TryParse<CibleDeVue>(e.Value?.ToString(), out var cible))
+        {
+            _f.Cible = cible;
+            _analyse = null;
+            await Proteger(async () => _champs = await Filtres.ChampsAsync(cible));
+        }
+    }
+
+    private async Task ExecuterAsync()
+    {
+        _erreurEnregistrement = null;
+        if (!_f.ValiderRequete().IsValid)
+        {
+            _analyse = new AnalyseRequeteDto(false, T["VueRequeteVide"].Value, 1);
+            await _champRequete.FocusAsync();
+            return;
+        }
+
+        await Proteger(async () =>
+        {
+            var (analyse, lignes) = await Filtres.ExecuterAsync(_f);
+            _analyse = analyse;
+            _cibleResultats = _f.Cible;
+            _lignes = analyse.Valide ? lignes : _lignes;
+            if (!analyse.Valide)
+            {
+                await _champRequete.FocusAsync();
+            }
+        });
+    }
+
+    private async Task AppliquerAsync(VueDto v)
+    {
+        _f.Cible = v.Cible;
+        _f.Requete = v.Requete;
+        _analyse = null;
+        await Proteger(async () =>
+        {
+            _champs = await Filtres.ChampsAsync(v.Cible);
+            _lignes = await Filtres.ResultatsAsync(v.Id);
+            _cibleResultats = v.Cible;
+        });
+    }
+
+    private void Modifier(VueDto v)
+    {
+        _f = FormulaireVue.Depuis(v);
+        _analyse = null;
+        _erreurNom = _erreurEnregistrement = null;
+    }
+
+    private Task NouvelleAsync()
+    {
+        _f = new FormulaireVue { Cible = _f.Cible };
+        _analyse = null;
+        _erreurNom = _erreurEnregistrement = null;
+        return Task.CompletedTask;
+    }
+
+    private async Task EnregistrerAsync()
+    {
+        _erreurNom = _erreurEnregistrement = null;
+        var validation = _f.ValiderVue();
+        if (!validation.IsValid)
+        {
+            _erreurNom = validation.Errors.FirstOrDefault(e => e.PropertyName == nameof(_f.Nom))?.ErrorMessage;
+            _erreurEnregistrement = validation.Errors.FirstOrDefault(e => e.PropertyName != nameof(_f.Nom))?.ErrorMessage;
+            return;
+        }
+
+        try
+        {
+            var estCreation = _f.VueId is null;
+            await Filtres.EnregistrerAsync(_f);
+            _vues = await Filtres.ListerAsync();
+            Notifications.Succes(T[estCreation ? "VueCreee" : "VueMiseAJour"]);
+            _f = new FormulaireVue { Cible = _f.Cible, Requete = _f.Requete };
+        }
+        catch (ApiException e)
+        {
+            _erreurEnregistrement = Erreurs.Detail(e);
+        }
+        catch (HttpRequestException e)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private async Task SupprimerAsync()
+    {
+        var vue = _aSupprimer;
+        _aSupprimer = null;
+        if (vue is null)
+        {
+            return;
+        }
+
+        await Proteger(async () =>
+        {
+            await Filtres.SupprimerAsync(vue.Id);
+            _vues = await Filtres.ListerAsync();
+            Notifications.Succes(T["VueSupprimee"]);
+            if (_f.VueId == vue.Id)
+            {
+                _f = new FormulaireVue { Cible = _f.Cible };
+            }
+        });
+    }
+
+    private async Task Proteger(Func<Task> action)
+    {
+        try
+        {
+            await action();
+        }
+        catch (Exception e) when (e is ApiException or HttpRequestException)
+        {
+            Erreurs.Gerer(e);
+        }
+    }
+
+    private bool Tronque => _lignes is { Count: >= LimitesVue.ResultatsMax };
+
+    // Mots du langage de requête (jetons du langage, identiques dans toutes les langues).
+    private static string ValeursAdmises(ChampVueDto c) => c.Type switch
+    {
+        "AGENT" => "MOI, VIDE",
+        "DATE" => "AAAA-MM-JJ, AUJOURDHUI",
+        "BOOLEEN" => "VRAI, FAUX",
+        _ => string.Join(", ", c.Valeurs),
+    };
+
+    private string Priorite(string? code) => code is null ? "" : T["PjPriorite" + char.ToUpperInvariant(code[0]) + code[1..].ToLowerInvariant()].Value;
+}

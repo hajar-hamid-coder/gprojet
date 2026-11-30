@@ -47,6 +47,7 @@ public static class RepositoriesServiceCollectionExtensions
         services.AddScoped<IReportingRepository, ReportingRepository>();
         services.AddScoped<IParametreRepository, ParametreRepository>();
         services.AddScoped<IRechercheRepository, RechercheRepository>();
+        services.AddScoped<IVueRepository, VueRepository>();
         services.AddScoped<ICommentaireRepository, CommentaireRepository>();
         services.AddScoped<IPieceJointeRepository, PieceJointeRepository>();
         services.AddScoped<INotificationRepository, NotificationRepository>();

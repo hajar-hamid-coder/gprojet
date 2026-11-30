@@ -187,3 +187,13 @@ INSERT INTO commun.webhook_sortant (projet_id, nom, url, secret, evenements) VAL
 INSERT INTO commun.jeton_acces (agent_id, nom, prefixe, empreinte, portee, expire_le) VALUES ('00000000-0000-7000-8000-0000000000a1','Doublon','gpt_AbCdEfGh',repeat('a',64),'ECRITURE',now() + interval '1 day');
 \echo '--- T41 attendu ERREUR : webhook sur un evenement inconnu'
 INSERT INTO commun.webhook_sortant (projet_id, nom, url, secret, evenements) VALUES ('00000000-0000-7000-8000-0000000000b1','Inconnu','https://hooks.exemple.ma/x','whsec_y',ARRAY['TICKET_SUPPRIME']);
+
+-- Vues enregistrées (P17-T02)
+\echo '--- T42 attendu OK : vue personnelle puis vue partagee avec une entite'
+INSERT INTO commun.vue_enregistree (agent_id, nom, cible, requete) VALUES ('00000000-0000-7000-8000-0000000000a1','Mes critiques','TICKET','priorite >= HAUTE');
+INSERT INTO commun.vue_enregistree (agent_id, nom, cible, requete, partage_entite_id) SELECT '00000000-0000-7000-8000-0000000000a1','Projets en cours','PROJET','statut = EN_COURS', id FROM org.entite_organisationnelle LIMIT 1;
+\echo '--- T43 attendu ERREUR : cible de vue inconnue'
+INSERT INTO commun.vue_enregistree (agent_id, nom, cible, requete) VALUES ('00000000-0000-7000-8000-0000000000a1','Cible inconnue','AGENT','x = 1');
+\echo '--- T44 attendu ERREUR : deux vues de meme nom pour un agent et une cible'
+INSERT INTO commun.vue_enregistree (agent_id, nom, cible, requete) VALUES ('00000000-0000-7000-8000-0000000000a1','Mes critiques','TICKET','priorite = BASSE');
+

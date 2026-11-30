@@ -46,6 +46,9 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<IGestionnaireEvenement, NotificationEvenementsHandler>();
         services.AddScoped<NotificationOrchestrator>();
         services.AddScoped<RechercheOrchestrator>();
+        services.AddSingleton<IValidator<SaisieVueDto>, SaisieVueDtoValidator>();
+        services.AddSingleton<IValidator<SaisieRequeteDto>, SaisieRequeteDtoValidator>();
+        services.AddScoped<VueOrchestrator>();
         services.AddScoped<AbonnementOrchestrator>();
         services.AddScoped<HistoriqueOrchestrator>();
         services.AddScoped<ResumeNotificationsOrchestrator>();

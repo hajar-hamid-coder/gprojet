@@ -1210,3 +1210,14 @@
 - **2026-11-30 10:04** — Hypothèse H-315 créée pour P17-T01 (bloquante : non).
 - **2026-11-30 10:04** — NOTE P17-T01 — exécuteur sonnet OK (essai 1) : RechercheApiTests 3/3, lot back 74/74, front 352/352, tester-schema 41/41 ; non commité → verificateur
 - **2026-11-30 10:06** — NOTE P17-T01 — vérificateur OK (essai 1) : back 52/52, front 352/352, tester-schema 41/41
+- **2026-11-30 10:06** — NOTE P17-T01 — commit cff707e
+- **2026-11-30 10:06** — P17-T01 EN_COURS → A_VALIDER — preuve : Recherche+Architecture+AntiFuite+Dogfooding+ModelePlateforme 52/52, front 352/352, tester-schema 41/41 (vérificateur rejoué); vérificateur OK; commit cff707e
+- **2026-11-30 10:06** — P17-T02 NON_FAIT → EN_COURS
+- **2026-11-30 10:06** — NOTE P17-T02 — délégué à general-purpose (modèle sonnet) (essai 1)
+- **2026-11-30 10:32** — Hypothèse H-316 créée pour P17-T02 (bloquante : non).
+- **2026-11-30 10:32** — Hypothèse H-317 créée pour P17-T02 (bloquante : non).
+- **2026-11-30 10:32** — Hypothèse H-318 créée pour P17-T02 (bloquante : non).
+- **2026-11-30 10:32** — NOTE P17-T02 — exécuteur sonnet OK (essai 1) : analyseur 40/40, VuesApiTests 6/6, lot 202/202, front 360/360, tester-schema 44/44 ; non commité → verificateur
+- **2026-11-30 10:37** — NOTE P17-T02 — vérificateur KO (essai 1) : DogfoodingGenerationTests échoue, generation.ecarts.txt périmé (module Commun absent) → régénérer GP_REGENERER_DOGFOODING=1 et relancer
+- **2026-11-30 10:41** — NOTE P17-T02 — délégué à nouveau à l'exécuteur (essai 2) : generation.ecarts.txt régénéré (2064), Dogfooding 1/1, ModelePlateforme+Architecture 28/28 → verificateur
+- **2026-11-30 10:44** — NOTE P17-T02 — vérificateur OK (essai 2) : back 182/182, front 360/360, tester-schema 44/44

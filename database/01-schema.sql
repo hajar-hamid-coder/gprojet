@@ -2300,3 +2300,26 @@ CREATE TABLE commun.webhook_sortant (
         AND evenements <@ ARRAY['TICKET_CREE','TICKET_STATUT_MODIFIE','PHASE_VALIDEE','PHASE_REJETEE']::text[])
 );
 CREATE INDEX ix_webhook_sortant_projet ON commun.webhook_sortant (projet_id) WHERE NOT est_supprime;
+
+-- =============================================================================
+-- Vues enregistrées (P17-T02) — filtres personnels ou partagés
+-- On stocke la requête (langage fermé), jamais de résultat : chaque lecteur la rejoue dans son propre périmètre.
+-- =============================================================================
+
+CREATE TABLE commun.vue_enregistree (
+    id                   uuid PRIMARY KEY DEFAULT uuidv7(),
+    agent_id             uuid NOT NULL REFERENCES org.agent(id) ON DELETE CASCADE,        -- propriétaire : seul à modifier ou supprimer
+    nom                  varchar(100) NOT NULL,
+    cible                varchar(10) NOT NULL CHECK (cible IN ('PROJET','TACHE','TICKET')),
+    requete              varchar(500) NOT NULL,
+    partage_entite_id    uuid REFERENCES org.entite_organisationnelle(id) ON DELETE SET NULL,  -- lisible par les agents de cette entité et de ses sous-entités ; NULL = personnelle
+    cree_le              timestamptz NOT NULL DEFAULT now(),
+    cree_par             uuid,
+    modifie_le           timestamptz,
+    modifie_par          uuid,
+    est_supprime         boolean NOT NULL DEFAULT false,
+    supprime_le          timestamptz,
+    supprime_par         uuid
+);
+CREATE UNIQUE INDEX ux_vue_enregistree_nom ON commun.vue_enregistree (agent_id, cible, nom) WHERE NOT est_supprime;
+CREATE INDEX ix_vue_enregistree_partage ON commun.vue_enregistree (partage_entite_id) WHERE NOT est_supprime AND partage_entite_id IS NOT NULL;

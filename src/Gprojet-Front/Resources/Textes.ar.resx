@@ -1807,4 +1807,58 @@
   <data name="RacTab" xml:space="preserve"><value>التنقل بين عناصر الصفحة</value></data>
   <data name="RacToucheEchap" xml:space="preserve"><value>Esc</value></data>
   <data name="RacToucheEntree" xml:space="preserve"><value>Enter</value></data>
+  <data name="NavVues" xml:space="preserve"><value>عروضي</value></data>
+  <data name="VueTitre" xml:space="preserve"><value>العروض والمرشحات</value></data>
+  <data name="VueSousTitre" xml:space="preserve"><value>تصفية المشاريع والمهام والتذاكر باستعلام وحفظ المرشح</value></data>
+  <data name="VueErreur" xml:space="preserve"><value>تعذر تحميل العروض.</value></data>
+  <data name="VueFiltre" xml:space="preserve"><value>المرشح</value></data>
+  <data name="VueModification" xml:space="preserve"><value>تعديل العرض «{0}»</value></data>
+  <data name="VueCible" xml:space="preserve"><value>العناصر المصفاة</value></data>
+  <data name="VueCibleProjet" xml:space="preserve"><value>المشاريع</value></data>
+  <data name="VueCibleTache" xml:space="preserve"><value>المهام</value></data>
+  <data name="VueCibleTicket" xml:space="preserve"><value>التذاكر</value></data>
+  <data name="VueRequete" xml:space="preserve"><value>الاستعلام</value></data>
+  <data name="VueRequeteAide" xml:space="preserve"><value>مثال: statut = EN_COURS ET priorite &gt;= HAUTE. العوامل: =، !=، &lt;، &lt;=، &gt;، &gt;=، CONTIENT، DANS (a, b). اجمع باستخدام ET وOU وNON والأقواس.</value></data>
+  <data name="VueErreurPosition" xml:space="preserve"><value>{0} (الموضع {1})</value></data>
+  <data name="VueRequeteVide" xml:space="preserve"><value>الاستعلام فارغ.</value></data>
+  <data name="VueChamps" xml:space="preserve"><value>الحقول المتاحة</value></data>
+  <data name="VueColChamp" xml:space="preserve"><value>الحقل</value></data>
+  <data name="VueColType" xml:space="preserve"><value>النوع</value></data>
+  <data name="VueColValeurs" xml:space="preserve"><value>القيم المسموحة</value></data>
+  <data name="VueTypeTEXTE" xml:space="preserve"><value>نص</value></data>
+  <data name="VueTypeNOMBRE" xml:space="preserve"><value>رقم</value></data>
+  <data name="VueTypeDATE" xml:space="preserve"><value>تاريخ</value></data>
+  <data name="VueTypeBOOLEEN" xml:space="preserve"><value>نعم / لا</value></data>
+  <data name="VueTypeENUM" xml:space="preserve"><value>قائمة قيم</value></data>
+  <data name="VueTypeAGENT" xml:space="preserve"><value>عون</value></data>
+  <data name="VueExecuter" xml:space="preserve"><value>تنفيذ المرشح</value></data>
+  <data name="VueNouvelle" xml:space="preserve"><value>مرشح جديد</value></data>
+  <data name="VueEnregistrer" xml:space="preserve"><value>حفظ العرض</value></data>
+  <data name="VueMettreAJour" xml:space="preserve"><value>تحديث العرض</value></data>
+  <data name="VueNom" xml:space="preserve"><value>اسم العرض</value></data>
+  <data name="VuePartage" xml:space="preserve"><value>المشاركة</value></data>
+  <data name="VuePersonnelle" xml:space="preserve"><value>شخصي (أنا فقط)</value></data>
+  <data name="VuePartageAide" xml:space="preserve"><value>العرض المشترك يمنح كل قارئ المرشح نفسه، مطبقاً على ما يحق له وحده رؤيته.</value></data>
+  <data name="VueResultats" xml:space="preserve"><value>النتائج</value></data>
+  <data name="VueAucunFiltre" xml:space="preserve"><value>أدخل استعلاماً ثم نفذه.</value></data>
+  <data name="VueAucunResultat" xml:space="preserve"><value>لا يوجد عنصر مطابق لهذا المرشح ضمن نطاقك.</value></data>
+  <data name="VueNombre" xml:space="preserve"><value>{0} نتيجة.</value></data>
+  <data name="VueTronque" xml:space="preserve"><value>العرض مقتصر على أول {0}: دقّق المرشح.</value></data>
+  <data name="VueColReference" xml:space="preserve"><value>المرجع</value></data>
+  <data name="VueColTitre" xml:space="preserve"><value>العنوان</value></data>
+  <data name="VueColStatut" xml:space="preserve"><value>الحالة</value></data>
+  <data name="VueColPriorite" xml:space="preserve"><value>الأولوية</value></data>
+  <data name="VueColEcheance" xml:space="preserve"><value>الأجل</value></data>
+  <data name="VueMesVues" xml:space="preserve"><value>عروضي والعروض المشتركة</value></data>
+  <data name="VueAucuneVue" xml:space="preserve"><value>لا يوجد عرض محفوظ.</value></data>
+  <data name="VuePartageePar" xml:space="preserve"><value>مشتركة من {0}</value></data>
+  <data name="VueAppliquer" xml:space="preserve"><value>تطبيق</value></data>
+  <data name="VueAppliquerAria" xml:space="preserve"><value>تطبيق العرض {0}</value></data>
+  <data name="VueModifierAria" xml:space="preserve"><value>تعديل العرض {0}</value></data>
+  <data name="VueSupprimerAria" xml:space="preserve"><value>حذف العرض {0}</value></data>
+  <data name="VueSupprimerTitre" xml:space="preserve"><value>حذف العرض</value></data>
+  <data name="VueSupprimerMessage" xml:space="preserve"><value>حذف العرض «{0}»؟ لن يراه الأعوان المشارَك معهم.</value></data>
+  <data name="VueCreee" xml:space="preserve"><value>تم حفظ العرض.</value></data>
+  <data name="VueMiseAJour" xml:space="preserve"><value>تم تحديث العرض.</value></data>
+  <data name="VueSupprimee" xml:space="preserve"><value>تم حذف العرض.</value></data>
 </root>

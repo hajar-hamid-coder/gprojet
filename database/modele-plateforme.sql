@@ -4,7 +4,7 @@
 --   * Unicité : index uniques, partiels WHERE NOT est_supprime (suppression logique)
 --   * Clés étrangères en fin de script (références circulaires et réflexives)
 --   * Réexécutable : IF NOT EXISTS, une table existante n'est pas modifiée
--- Tables : 101 ; clés étrangères : 205
+-- Tables : 102 ; clés étrangères : 207
 -- =============================================================================
 
 CREATE SCHEMA IF NOT EXISTS cadrage;
@@ -248,6 +248,24 @@ CREATE TABLE IF NOT EXISTS commun.preference_notification (
     est_active boolean NOT NULL DEFAULT true,
     agent_id uuid NOT NULL,
     PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS commun.vue_enregistree (
+    id uuid NOT NULL DEFAULT uuidv7(),
+    cree_le timestamptz NOT NULL DEFAULT now(),
+    cree_par uuid,
+    modifie_le timestamptz,
+    modifie_par uuid,
+    est_supprime boolean NOT NULL DEFAULT false,
+    supprime_le timestamptz,
+    supprime_par uuid,
+    nom varchar(100) NOT NULL,
+    cible varchar(30) NOT NULL,
+    requete varchar(500) NOT NULL,
+    agent_id uuid NOT NULL,
+    partage_entite_id uuid,
+    PRIMARY KEY (id),
+    CONSTRAINT ck_vue_enregistree_cible CHECK (cible IN ('PROJET', 'TACHE', 'TICKET'))
 );
 
 CREATE TABLE IF NOT EXISTS commun.webhook_sortant (
@@ -2135,6 +2153,8 @@ ALTER TABLE commun.jeton_acces DROP CONSTRAINT IF EXISTS fk_jeton_acces_agent_id
 ALTER TABLE commun.notification DROP CONSTRAINT IF EXISTS fk_notification_destinataire_id, ADD CONSTRAINT fk_notification_destinataire_id FOREIGN KEY (destinataire_id) REFERENCES org.agent (id) ON DELETE CASCADE;
 ALTER TABLE commun.piece_jointe DROP CONSTRAINT IF EXISTS fk_piece_jointe_televerse_par_id, ADD CONSTRAINT fk_piece_jointe_televerse_par_id FOREIGN KEY (televerse_par_id) REFERENCES org.agent (id) ON DELETE RESTRICT;
 ALTER TABLE commun.preference_notification DROP CONSTRAINT IF EXISTS fk_preference_notification_agent_id, ADD CONSTRAINT fk_preference_notification_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE CASCADE;
+ALTER TABLE commun.vue_enregistree DROP CONSTRAINT IF EXISTS fk_vue_enregistree_agent_id, ADD CONSTRAINT fk_vue_enregistree_agent_id FOREIGN KEY (agent_id) REFERENCES org.agent (id) ON DELETE CASCADE;
+ALTER TABLE commun.vue_enregistree DROP CONSTRAINT IF EXISTS fk_vue_enregistree_partage_entite_id, ADD CONSTRAINT fk_vue_enregistree_partage_entite_id FOREIGN KEY (partage_entite_id) REFERENCES org.entite_organisationnelle (id) ON DELETE SET NULL;
 ALTER TABLE commun.webhook_sortant DROP CONSTRAINT IF EXISTS fk_webhook_sortant_projet_id, ADD CONSTRAINT fk_webhook_sortant_projet_id FOREIGN KEY (projet_id) REFERENCES projet.projet (id) ON DELETE CASCADE;
 ALTER TABLE conception.action_ecran DROP CONSTRAINT IF EXISTS fk_action_ecran_ecran_cible_id, ADD CONSTRAINT fk_action_ecran_ecran_cible_id FOREIGN KEY (ecran_cible_id) REFERENCES conception.ecran (id) ON DELETE SET NULL;
 ALTER TABLE conception.action_ecran DROP CONSTRAINT IF EXISTS fk_action_ecran_ecran_id, ADD CONSTRAINT fk_action_ecran_ecran_id FOREIGN KEY (ecran_id) REFERENCES conception.ecran (id) ON DELETE CASCADE;

@@ -40,8 +40,8 @@ public class EntitesTests
                         && t.Namespace?.StartsWith("Gprojet.Backend.Entities", StringComparison.Ordinal) == true)
             .ToList();
 
-        entites.Should().HaveCount(101);
-        SchemaSql.Tables().Should().HaveCount(101);
+        entites.Should().HaveCount(102);
+        SchemaSql.Tables().Should().HaveCount(102);
         SchemaSql.Tables().Select(t => Entite(t.Schema, t.Table)).Should().BeEquivalentTo(entites);
     }
 

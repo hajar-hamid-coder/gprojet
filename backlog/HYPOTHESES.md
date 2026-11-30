@@ -2209,3 +2209,24 @@
 **Hypothèse retenue par défaut** : 9 pages ouvertes à tout agent + aide des raccourcis, pour ne jamais mener à une page interdite ; palette pilotée au clavier, JS (palette.js) non testé en navigateur
 **Impact si l'hypothèse est fausse** : Commandes d'action métier à ajouter plus tard
 **Réponse utilisateur** : _en attente_
+
+### H-316 · P17-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 10:32
+**Question** : Que signifie « filtres combinables » ?
+**Hypothèse retenue par défaut** : Réalisé par le langage de requête (ET/OU/NON, parenthèses) saisi dans un champ, avec la liste des champs à l'écran ; pas de constructeur visuel de filtres
+**Impact si l'hypothèse est fausse** : Constructeur visuel à ajouter si besoin
+**Réponse utilisateur** : _en attente_
+
+### H-317 · P17-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 10:32
+**Question** : Cibles et partage des vues ?
+**Hypothèse retenue par défaut** : Cibles projets, tâches, tickets (agents exclus) ; vue partagée = lisible par les agents de l'entité choisie et de ses sous-entités, un chef au-dessus ne la voit pas sauf entité englobante ; propriétaire seul modifie/supprime ; dernier écrit gagne
+**Impact si l'hypothèse est fausse** : Règle de visibilité à confirmer
+**Réponse utilisateur** : _en attente_
+
+### H-318 · P17-T02
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 10:32
+**Question** : Syntaxe des valeurs et messages ?
+**Hypothèse retenue par défaut** : Codes stockés insensibles à la casse (priorite >= HAUTE = OU d'égalités selon l'ordre de l'énumération) ; statut = code du workflow, categorie = A_FAIRE/EN_COURS/TERMINE ; texte insensible à la casse ; messages d'erreur en français seulement ; != et comparaisons sur énumération nullable excluent les NULL
+**Impact si l'hypothèse est fausse** : Messages à traduire en/ar
+**Réponse utilisateur** : _en attente_

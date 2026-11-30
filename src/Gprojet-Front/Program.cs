@@ -24,6 +24,7 @@ builder.Services.AddHttpClient<TempsApiClient>(c => c.BaseAddress = new Uri(buil
 builder.Services.AddHttpClient<ReportingApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<NotificationsApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<RechercheApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
+builder.Services.AddHttpClient<VuesApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<ModelisationApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<DiagrammesApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
 builder.Services.AddHttpClient<GenerationApiClient>(c => c.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
@@ -57,6 +58,7 @@ builder.Services.AddScoped<ChronometreService>();
 builder.Services.AddScoped<IFluxNotifications, FluxNotificationsSignalR>();
 builder.Services.AddScoped<NotificationsService>();
 builder.Services.AddScoped<RechercheService>();
+builder.Services.AddScoped<VuesService>();
 builder.Services.AddScoped<EditeurDiagrammeService>();
 builder.Services.AddScoped<DiagrammeTexteService>();
 builder.Services.AddScoped<VersionsModeleService>();

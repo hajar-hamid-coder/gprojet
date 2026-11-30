@@ -1140,6 +1140,95 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.ToTable("preference_notification", "commun");
                 });
 
+            modelBuilder.Entity("Gprojet.Backend.Entities.Commun.VueEnregistree", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id")
+                        .HasDefaultValueSql("uuidv7()");
+
+                    b.Property<Guid>("AgentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("agent_id");
+
+                    b.Property<string>("Cible")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("cible");
+
+                    b.Property<DateTimeOffset>("CreeLe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<Guid?>("CreePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cree_par");
+
+                    b.Property<bool>("EstSupprime")
+                        .HasColumnType("boolean")
+                        .HasColumnName("est_supprime")
+                        .HasDefaultValueSql("false");
+
+                    b.Property<DateTimeOffset?>("ModifieLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le");
+
+                    b.Property<Guid?>("ModifiePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("modifie_par");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nom");
+
+                    b.Property<Guid?>("PartageEntiteId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("partage_entite_id");
+
+                    b.Property<string>("Requete")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("requete");
+
+                    b.Property<DateTimeOffset?>("SupprimeLe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("supprime_le");
+
+                    b.Property<Guid?>("SupprimePar")
+                        .HasColumnType("uuid")
+                        .HasColumnName("supprime_par");
+
+                    b.Property<uint>("VersionLigne")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("vue_enregistree_pkey");
+
+                    b.HasIndex(new[] { "PartageEntiteId" }, "ix_vue_enregistree_partage")
+                        .HasDatabaseName("ix_vue_enregistree_partage")
+                        .HasFilter("NOT est_supprime AND partage_entite_id IS NOT NULL");
+
+                    b.HasIndex(new[] { "AgentId", "Cible", "Nom" }, "ux_vue_enregistree_nom")
+                        .IsUnique()
+                        .HasDatabaseName("ux_vue_enregistree_nom")
+                        .HasFilter("NOT est_supprime");
+
+                    b.ToTable("vue_enregistree", "commun", t =>
+                        {
+                            t.HasCheckConstraint("vue_enregistree_cible_check", "cible IN ('PROJET','TACHE','TICKET')");
+                        });
+                });
+
             modelBuilder.Entity("Gprojet.Backend.Entities.Commun.WebhookSortant", b =>
                 {
                     b.Property<Guid>("Id")
@@ -10456,6 +10545,26 @@ namespace Gprojet.Backend.Repositories.Migrations
                         .HasConstraintName("preference_notification_agent_id_fkey");
 
                     b.Navigation("Agent");
+                });
+
+            modelBuilder.Entity("Gprojet.Backend.Entities.Commun.VueEnregistree", b =>
+                {
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.Agent", "Agent")
+                        .WithMany()
+                        .HasForeignKey("AgentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("vue_enregistree_agent_id_fkey");
+
+                    b.HasOne("Gprojet.Backend.Entities.Organisation.EntiteOrganisationnelle", "PartageEntite")
+                        .WithMany()
+                        .HasForeignKey("PartageEntiteId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("vue_enregistree_partage_entite_id_fkey");
+
+                    b.Navigation("Agent");
+
+                    b.Navigation("PartageEntite");
                 });
 
             modelBuilder.Entity("Gprojet.Backend.Entities.Commun.WebhookSortant", b =>
