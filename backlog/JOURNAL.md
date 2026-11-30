@@ -1202,3 +1202,11 @@
 - **2026-11-27 12:47** — NOTE P16-T01 — Bilan P16 : 7/7 tâches A_VALIDER (T01 0b4a09e, T02 be600f4, T03 9f39d3c, T04 8712559, T05 58f4ba2, T06 cada055, T07 294b43c) ; suite complète 1524/1524 en 4,1 min ; hypothèses ouvertes H-289 à H-312 (non bloquantes) ; validation humaine requise (/valider-phase P16)
 - **2026-11-30 09:33** — NOTE P16-T01 — Reprise de session : phase A_VALIDER, arbre propre, suite complète SUCCES 1524/1524 → bilan re-présenté, attente /valider-phase P16
 - **2026-11-30 09:37** — Phase P16 VALIDÉE par l'utilisateur.
+- **2026-11-30 09:38** — Phase P17 lancée par l'utilisateur.
+- **2026-11-30 09:38** — P17-T01 NON_FAIT → EN_COURS
+- **2026-11-30 09:38** — NOTE P17-T01 — délégué à general-purpose (modèle sonnet) (essai 1)
+- **2026-11-30 10:03** — Hypothèse H-313 créée pour P17-T01 (bloquante : non).
+- **2026-11-30 10:04** — Hypothèse H-314 créée pour P17-T01 (bloquante : non).
+- **2026-11-30 10:04** — Hypothèse H-315 créée pour P17-T01 (bloquante : non).
+- **2026-11-30 10:04** — NOTE P17-T01 — exécuteur sonnet OK (essai 1) : RechercheApiTests 3/3, lot back 74/74, front 352/352, tester-schema 41/41 ; non commité → verificateur
+- **2026-11-30 10:06** — NOTE P17-T01 — vérificateur OK (essai 1) : back 52/52, front 352/352, tester-schema 41/41

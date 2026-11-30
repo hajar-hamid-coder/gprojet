@@ -40,14 +40,14 @@ python scripts/comparer-schema.py --gauche database/01-schema.sql --droite datab
 `cmp_droite`), puis appliquent **les mêmes requêtes, la même exclusion** (`__EFMigrationsHistory`, schéma `quartz`) que le mode par défaut, qui
 reste inchangé (`0 écart` pour la migration EF, `--auto-test` toujours vert). Aucune exclusion n'a été ajoutée pour P10-T06.
 
-Résultat (2026-11-27, P16-T05) : objets comparés côté référence : schéma=14, extension=2, relation=102, colonne=1574, contrainte=1293, index=340, trigger=1,
-fonction=1, lignes=101 ; **1082 écarts**, code de sortie 1 (P16-T06 : imports sans table, schéma inchangé). La sortie est identique, ligne pour ligne, à `database/modele-plateforme.ecarts.txt`.
+Résultat (2026-11-30, P17-T01) : objets comparés côté référence : schéma=14, extension=2, relation=102, colonne=1574, contrainte=1293, index=344, trigger=1,
+fonction=1, lignes=101 ; **1086 écarts**, code de sortie 1 (P17-T01 : 4 index GIN de recherche plein texte, aucune table ni colonne). La sortie est identique, ligne pour ligne, à `database/modele-plateforme.ecarts.txt`.
 
-En lecture sémantique (appariement par table + définition, nom ignoré), ces 1082 lignes se ramènent à :
+En lecture sémantique (appariement par table + définition, nom ignoré), ces 1086 lignes se ramènent à :
 
 - **311 objets identiques au nom près** (205 clés étrangères, 95 CHECK d'énumération, 11 index uniques), soit 622 lignes : toutes les clés étrangères
   (colonnes, cible, `ON DELETE`) et tous les CHECK d'énumération sont restitués ;
-- **460 lignes d'écarts de fond**, tous dus à ce que le métamodèle ou le générateur ne savent pas exprimer (détail ci-dessous) ;
+- **464 lignes d'écarts de fond**, tous dus à ce que le métamodèle ou le générateur ne savent pas exprimer (détail ci-dessous) ;
 - aucun écart où le schéma régénéré serait **plus strict** que la référence (c'est l'objet de l'ajustement « unicités conditionnelles »).
 
 ### Ajustements apportés au modèle rétro-ingéniéré
@@ -68,7 +68,7 @@ nullabilité, les 101 tables et leurs 1574 colonnes au type près.
 
 ### Écarts irréductibles
 
-Nombre de lignes de `database/modele-plateforme.ecarts.txt` par cause (total 1082) :
+Nombre de lignes de `database/modele-plateforme.ecarts.txt` par cause (total 1086) :
 
 | Catégorie | Lignes | Écart | Justification | Conséquence pour le générateur |
 |---|---:|---|---|---|
@@ -82,6 +82,7 @@ Nombre de lignes de `database/modele-plateforme.ecarts.txt` par cause (total 108
 | index | 4 | `ux_agent_keycloak` (`WHERE keycloak_sub IS NOT NULL`) et `ux_entite_responsable` (`… IS NOT NULL AND NOT est_supprime`) : régénérés `WHERE NOT est_supprime` sous un autre nom | le générateur ne produit que le filtre `WHERE NOT est_supprime` ; pour `responsable_id` c'est équivalent (NULL jamais en collision) ; pour `keycloak_sub`, la référence compte aussi les lignes supprimées | aucune (écart de forme) |
 | index | 4 | `ux_ticket_numero` : régénéré `WHERE NOT est_supprime`, la référence est totale ; de même `ux_jeton_acces_empreinte` (empreinte SHA-256 d'un jeton, P16-T05) ; de même `ux_vulnerabilite_ticket` (1:1 avec le ticket, P15-T01), régénéré sous le nom `ux_vulnerabilite_ticket_id` (2 lignes) | le générateur rend partielle toute unicité d'une table à suppression logique | à envisager : option « unicité totale » |
 | index | 1 | `ux_agent_email` sur `lower(email)` absent | pas d'index sur expression | à envisager avec la traduction de `INDEX_ENTITE` |
+| index | 4 | index GIN plein texte `ix_projet_recherche`, `ix_tache_recherche`, `ix_ticket_recherche`, `ix_agent_recherche` (`to_tsvector('french', …)`, recherche globale P17-T01) absents | pas d'index sur expression ni de méthode GIN dans le métamodèle | à envisager avec la traduction de `INDEX_ENTITE` (méthode d'index + expression) |
 | colonne | 93 | énumérations en `varchar(30)` au lieu de `varchar(n)` (n de 1 à 20) | la correspondance ENUM → `varchar(30)` est fixe ; la longueur d'un attribut ENUM est ignorée | à envisager : longueur d'énumération = plus long code, ou longueur de l'attribut |
 | colonne | 37 | `integer` au lieu de `smallint` (34) ou `bigint` (`piece_jointe.taille_octets`, `depot_gitlab.groupe_gitlab_id` et `depot_gitlab_id`) | type logique ENTIER unique → `integer` | à envisager : taille d'entier (court / long) |
 | colonne | 4 | `varchar(n)` au lieu de `char(n)` (empreintes SHA, `commit_sha`) | pas de texte à longueur fixe | aucune (équivalent fonctionnel) |

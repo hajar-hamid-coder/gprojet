@@ -44,5 +44,6 @@ public sealed class TacheConfiguration : ConfigurationEntiteAuditable<Tache>
         builder.HasIndex(e => e.ProjetId, "ix_tache_projet");
         builder.HasIndex(e => e.ResponsableId, "ix_tache_responsable").HasFilter("NOT est_supprime");
         builder.HasIndex(e => e.StatutId, "ix_tache_statut");
+        builder.HasIndex(e => new { e.CodeWbs, e.Titre, e.Description }, "ix_tache_recherche").HasMethod("gin").IsTsVectorExpressionIndex("french");
     }
 }

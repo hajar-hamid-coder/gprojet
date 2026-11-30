@@ -73,7 +73,7 @@ on relit le diff, puis on met à jour les deux tableaux ci-dessous (le test éch
 | Tests d'architecture générés réussis | 13 |
 | Tests bUnit générés réussis | 376 |
 | Listes GET de l'API générée en 200 (base vierge) | 94 / 94 |
-| Écarts avec le code réel | 2049 |
+| Écarts avec le code réel | 2053 |
 
 Lecture : 94 entités (une par table d'entité du modèle) produisent chacune entité, configuration EF, 4 DTO et 2 validateurs, mapper, repository
 (interface et implémentation), service (interface et implémentation), orchestrateur, contrôleur, et côté front client d'API, service, modèle de
@@ -99,7 +99,7 @@ Aucune correction n'est un contournement dans le test : le squelette compile par
 
 ### Écarts restants
 
-Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 2049), toutes **assumées** :
+Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 2053), toutes **assumées** :
 
 | Code | Nombre | Décision | Justification |
 |---|---|---|---|
@@ -111,7 +111,7 @@ Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 2049), 
 | `ENT-PROPRIETE-TYPE` | 137 | assumé | 93 énumérations nommées par la rétro-ingénierie `{table}_{colonne}` (`ProjetStatut`) au lieu du nom du domaine choisi à la main (`StatutProjet`) : le schéma ne porte pas ce nom. 31 `smallint` et 4 `bigint` (dont `historique.id`, les 2 identifiants GitLab de `depot_gitlab`, identité 64 bits contre la convention PK `uuid` du générateur) et 1 `inet` : le métamodèle n'a qu'`ENTIER` et pas de type adresse. 4 `jsonb` lus en `string` ou `List<string>` par le code réel contre `JsonDocument` généré, et 1 `text[]` (`webhook_sortant.evenements`, P16-T05) lu en `List<string>` contre `JsonDocument` généré. 2 `type_cible` : énumération du code réel sans `CHECK` en base, donc texte dans le modèle. 1 `patte.card_min` : énumération `ZERO` / `UN` déclarée au P10-T06 (même CHECK), entier dans le code réel. |
 | `ENT-NAVIGATION` | 172 | assumé | 158 navigations générées absentes du réel : le générateur déclare les deux sens de chaque association navigable ; le code manuel ne déclare que celles qu'il utilise. 14 du réel absentes du généré : 6 vers les N:N porteuses non mappées (H-194), et 8 nommées ou déclarées à la main (`RegleAutomatisation.Actions`, P16-T04, `Commentaire.Enfants`, `Projet.ConfigGenerations`, `Ecran.Champs`, `Ecran.Actions`, `PlanTest.Cas`, `CampagneTest.Executions`, `ChecklistSecurite.Points`). |
 | `EF-FK-NOM` | 191 | assumé | Convention de nommage du MLD (`fk_{table}_{colonne}`) contre les noms par défaut de PostgreSQL (`{table}_{colonne}_fkey`) du schéma de référence : déjà justifié au P10-T06 (docs/modules/modelisation.md). Mêmes colonnes, même cible, même `ON DELETE` partout. |
-| `EF-INDEX` | 219 | assumé | 212 index du réel absents du généré : index sur FK, partiels (`WHERE NOT est_supprime`, prédicats métier), d'expression ou de recherche ; le métamodèle n'exprime un index que sur des attributs, sans prédicat (le modèle de la plateforme n'en porte que 2), écarts déjà listés au P10-T06. 7 index uniques générés absents du réel : unicités d'attribut nommées `ux_{table}_{colonne}` par le MLD là où le réel les nomme autrement (`ux_agent_keycloak`, filtré ; `ux_vulnerabilite_ticket`, P15-T01). |
+| `EF-INDEX` | 223 | assumé | 216 index du réel absents du généré : index sur FK, partiels (`WHERE NOT est_supprime`, prédicats métier), d'expression ou de recherche ; le métamodèle n'exprime un index que sur des attributs, sans prédicat (le modèle de la plateforme n'en porte que 2), écarts déjà listés au P10-T06. 7 index uniques générés absents du réel : unicités d'attribut nommées `ux_{table}_{colonne}` par le MLD là où le réel les nomme autrement (`ux_agent_keycloak`, filtré ; `ux_vulnerabilite_ticket`, P15-T01). |
 | `EF-INDEX-DEFINITION` | 11 | assumé | Index uniques du réel filtrés `WHERE NOT est_supprime`, générés sans filtre (H-193 ; H-179 pour les prédicats métier retirés). |
 | `EF-CHECK` | 276 | assumé | Noms : `ck_{table}_{colonne}` du MLD (94) contre les noms par défaut de PostgreSQL (182), et CHECK métier du réel que le métamodèle n'exprime pas (bornes croisées, dates ordonnées…) : écarts du P10-T06. |
 | `DTO-ABSENT` | 283 | assumé | Les DTO du réel sont des DTO de cas d'usage (`Saisie{X}Dto` commun à la création et à la modification, DTO de projection), pas le quatuor CRUD générique : 87 `Creer{X}Dto`, 87 `Modifier{X}Dto`, 94 `{X}ListeDto` et 15 `{X}Dto` n'existent pas sous ce nom. |
@@ -120,6 +120,10 @@ Nombre de lignes de `docs/modules/generation.ecarts.txt` par code (total 2049), 
 ### Imports Jira, Redmine, Trello, CSV et Excel (P16-T06)
 
 Aucune table ni entité : les 7 DTO de `Contracts/Planification` (`ImporterProjetDto`, `RapportImportDto`, `ElementImporteDto`, `CorrespondanceStatutDto`, `FormatImport`, `LimitesImport`, validateur), `ImportOrchestrator`, `ImportsController`, `ImportMapper` et le sous-dossier `Services/Planification/Importation` (lecteurs de fichiers, plan, correspondance des statuts) sont écrits à la main, sans homologue généré : ils ne créent aucun écart (`generation.ecarts.txt` régénéré avec `GP_REGENERER_DOGFOODING=1`, aucun changement) et les chiffres ci-dessus sont inchangés.
+
+### Recherche globale et palette de commandes (P17-T01)
+
+Aucune table ni colonne : 4 index GIN d'expression (`ix_projet_recherche`, `ix_tache_recherche`, `ix_ticket_recherche`, `ix_agent_recherche`, `to_tsvector('french', …)`) sont déclarés par `HasIndex(...).HasMethod("gin").IsTsVectorExpressionIndex("french")` et créés par la migration `RechercheGlobale` ; ils s'ajoutent aux écarts `EF-INDEX` (+4, 2053 lignes, `generation.ecarts.txt` régénéré avec `GP_REGENERER_DOGFOODING=1`). Le DTO `ResultatRechercheDto`, `RechercheOrchestrator`, `RechercheController`, `RechercheMapper`, `RechercheService` et `RechercheRepository` (lecture seule, projections) sont écrits à la main, sans homologue généré : ils ne créent aucun autre écart.
 
 ### Fiche écran dans le modèle de rendu (P14-T05)
 

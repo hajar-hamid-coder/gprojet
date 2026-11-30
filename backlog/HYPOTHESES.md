@@ -2188,3 +2188,24 @@
 **Hypothèse retenue par défaut** : Aucun événement (webhooks/automatisation) par élément importé, seul le glissement de planning
 **Impact si l'hypothèse est fausse** : Pas de rafale de notifications ; règles non déclenchées
 **Réponse utilisateur** : _en attente_
+
+### H-313 · P17-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 10:03
+**Question** : Quel est le périmètre de la recherche globale ?
+**Hypothèse retenue par défaut** : Projets, tâches, tickets, agents, filtrés par périmètre ; exigences, wiki et commentaires non inclus ; accessible à tout agent authentifié
+**Impact si l'hypothèse est fausse** : Extension = nouvelles projections + index GIN
+**Réponse utilisateur** : _en attente_
+
+### H-314 · P17-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 10:03
+**Question** : Racinisation et extraits ?
+**Hypothèse retenue par défaut** : websearch_to_tsquery en configuration française sans recherche par préfixe (« affect » ne trouve pas forcément « affectation ») ; extraits tronqués à 160 caractères sans ts_headline
+**Impact si l'hypothèse est fausse** : Recherche par préfixe à ajouter si besoin
+**Réponse utilisateur** : _en attente_
+
+### H-315 · P17-T01
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 10:04
+**Question** : Quelles commandes dans la palette Ctrl+K ?
+**Hypothèse retenue par défaut** : 9 pages ouvertes à tout agent + aide des raccourcis, pour ne jamais mener à une page interdite ; palette pilotée au clavier, JS (palette.js) non testé en navigateur
+**Impact si l'hypothèse est fausse** : Commandes d'action métier à ajouter plus tard
+**Réponse utilisateur** : _en attente_

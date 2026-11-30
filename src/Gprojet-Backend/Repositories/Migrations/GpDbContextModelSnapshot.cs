@@ -4894,6 +4894,12 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.HasIndex(new[] { "FonctionId" }, "ix_agent_fonction")
                         .HasDatabaseName("ix_agent_fonction");
 
+                    b.HasIndex(new[] { "Matricule", "Nom", "Prenom" }, "ix_agent_recherche")
+                        .HasDatabaseName("ix_agent_recherche")
+                        .HasAnnotation("Npgsql:TsVectorConfig", "french");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex(new[] { "Matricule", "Nom", "Prenom" }, "ix_agent_recherche"), "gin");
+
                     b.HasIndex(new[] { "Email" }, "ux_agent_email")
                         .IsUnique()
                         .HasDatabaseName("ux_agent_email")
@@ -7070,6 +7076,12 @@ namespace Gprojet.Backend.Repositories.Migrations
                     b.HasIndex(new[] { "ProjetId" }, "ix_tache_projet")
                         .HasDatabaseName("ix_tache_projet");
 
+                    b.HasIndex(new[] { "CodeWbs", "Titre", "Description" }, "ix_tache_recherche")
+                        .HasDatabaseName("ix_tache_recherche")
+                        .HasAnnotation("Npgsql:TsVectorConfig", "french");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex(new[] { "CodeWbs", "Titre", "Description" }, "ix_tache_recherche"), "gin");
+
                     b.HasIndex(new[] { "ResponsableId" }, "ix_tache_responsable")
                         .HasDatabaseName("ix_tache_responsable")
                         .HasFilter("NOT est_supprime");
@@ -7241,6 +7253,12 @@ namespace Gprojet.Backend.Repositories.Migrations
 
                     b.HasIndex(new[] { "RapporteurId" }, "ix_ticket_rapporteur")
                         .HasDatabaseName("ix_ticket_rapporteur");
+
+                    b.HasIndex(new[] { "Numero", "Titre", "Description" }, "ix_ticket_recherche")
+                        .HasDatabaseName("ix_ticket_recherche")
+                        .HasAnnotation("Npgsql:TsVectorConfig", "french");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex(new[] { "Numero", "Titre", "Description" }, "ix_ticket_recherche"), "gin");
 
                     b.HasIndex(new[] { "StatutId" }, "ix_ticket_statut")
                         .HasDatabaseName("ix_ticket_statut");
@@ -8533,6 +8551,12 @@ namespace Gprojet.Backend.Repositories.Migrations
 
                     b.HasIndex(new[] { "EntitePorteuseId" }, "ix_projet_entite_porteuse")
                         .HasDatabaseName("ix_projet_entite_porteuse");
+
+                    b.HasIndex(new[] { "Code", "Intitule", "Description" }, "ix_projet_recherche")
+                        .HasDatabaseName("ix_projet_recherche")
+                        .HasAnnotation("Npgsql:TsVectorConfig", "french");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex(new[] { "Code", "Intitule", "Description" }, "ix_projet_recherche"), "gin");
 
                     b.HasIndex(new[] { "Statut" }, "ix_projet_statut")
                         .HasDatabaseName("ix_projet_statut")

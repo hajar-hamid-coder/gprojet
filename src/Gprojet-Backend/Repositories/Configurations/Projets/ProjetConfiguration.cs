@@ -48,5 +48,6 @@ public sealed class ProjetConfiguration : ConfigurationEntiteAuditable<Projet>
         builder.HasIndex(e => e.EntiteCreatriceId, "ix_projet_entite_creatrice");
         builder.HasIndex(e => e.EntitePorteuseId, "ix_projet_entite_porteuse");
         builder.HasIndex(e => e.ChefProjetId, "ix_projet_chef");
+        builder.HasIndex(e => new { e.Code, e.Intitule, e.Description }, "ix_projet_recherche").HasMethod("gin").IsTsVectorExpressionIndex("french");
     }
 }

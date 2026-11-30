@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-30 09:37 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-30 09:38 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ _Mis à jour le 2026-11-30 09:37 par scripts/backlog.py — ne pas modifier à l
 | P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
 | P15 | Qualité, recette et DevSecOps | ✅ VALIDEE | sonnet | 6/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ✅ VALIDEE | sonnet | 7/7 |
-| P17 | Expérience utilisateur transverse et accessibilité | ⬜ NON_DEMARREE | sonnet | 0/8 |
+| P17 | Expérience utilisateur transverse et accessibilité | 🔄 EN_COURS | sonnet | 0/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
 | P19 | Performance, recette finale et mise en production | ⬜ NON_DEMARREE | sonnet | 0/6 |
 
@@ -938,12 +938,12 @@ _Mis à jour le 2026-11-30 09:37 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P17 · Expérience utilisateur transverse et accessibilité
-> **Statut phase** : NON_DEMARREE · **Modèle conseillé** : sonnet
+> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
 
 **Objectif** : recherche, productivité, PWA, accessibilité RGAA, tests E2E. **Livrable** : application fluide et accessible.
 
 ### P17-T01 · Recherche globale et palette de commandes
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : recherche plein texte PostgreSQL (configuration française, `tsvector` + index GIN) filtrée par périmètre ; palette Ctrl+K (navigation, actions) ; raccourcis clavier documentés.
 **Test de validation** : tests : la recherche « affectation » trouve « affecter » (racinisation) ; aucun résultat hors périmètre ; test bUnit de la palette au clavier.

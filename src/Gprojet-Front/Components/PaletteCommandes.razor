@@ -1,0 +1,202 @@
+@using Gprojet.Front.Services
+@using Gprojet.Backend.Contracts.Commun
+@using Gprojet.Front.Models
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject RechercheService Recherche
+@inject NavigationManager Navigation
+@inject IJSRuntime Js
+@inject IStringLocalizer<Textes> T
+
+<div class="dialogue-fond palette-fond" @onclick="() => OnFermer.InvokeAsync()">
+    <div class="dialogue card-container palette" role="dialog" aria-modal="true" aria-label="@T["PalTitre"]" tabindex="-1"
+         @ref="_element" @onclick:stopPropagation="true" @onkeydown="SurTouche">
+        <div class="palette-saisie">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="text" class="palette-champ" role="combobox" aria-expanded="true" aria-controls="palette-liste"
+                   aria-autocomplete="list" aria-haspopup="listbox" aria-activedescendant="@IdActif"
+                   aria-label="@T["PalSaisieAria"]" placeholder="@T["PalPlaceholder"]" autocomplete="off" spellcheck="false"
+                   value="@_requete" @oninput="SurSaisieAsync" />
+        </div>
+        <ul id="palette-liste" class="palette-liste" role="listbox" aria-label="@T["PalListeAria"]">
+            @for (var i = 0; i < _entrees.Count; i++)
+            {
+                var index = i;
+                var e = _entrees[i];
+                <li id="@IdOption(i)" role="option" aria-selected="@(i == _actif ? "true" : "false")"
+                    class="palette-option @(i == _actif ? "actif" : null)" @onclick="() => ChoisirAsync(index)">
+                    <i class="fa-solid @e.Icone palette-icone" aria-hidden="true"></i>
+                    <span class="palette-contenu">
+                        <span class="palette-titre">@e.Titre</span>
+                        @if (e.Extrait is not null)
+                        {
+                            <span class="palette-extrait">@e.Extrait</span>
+                        }
+                    </span>
+                    <span class="palette-type">@e.Type</span>
+                </li>
+            }
+        </ul>
+        <div class="palette-etat" role="status" aria-live="polite">@Etat</div>
+    </div>
+</div>
+
+@code {
+    private sealed record Entree(string Type, string Titre, string? Extrait, string Icone, string? Href);
+
+    private const int DelaiSaisieMs = 250;
+
+    private ElementReference _element;
+    private bool _ouvert;
+    private bool _defiler;
+    private string _requete = "";
+    private int _actif;
+    private bool _enCours;
+    private bool _erreur;
+    private IReadOnlyList<ResultatRechercheDto> _resultats = [];
+    private List<Entree> _entrees = [];
+    private CancellationTokenSource? _cts;
+
+    [Parameter] public EventCallback OnFermer { get; set; }
+
+    /// <summary>La commande « raccourcis » n'a pas de page : l'hôte ouvre le dialogue d'aide.</summary>
+    [Parameter] public EventCallback OnRaccourcis { get; set; }
+
+    private string? IdActif => _entrees.Count == 0 ? null : IdOption(_actif);
+
+    private static string IdOption(int i) => $"palette-opt-{i}";
+
+    private string Etat => _enCours ? T["PalChargement"] : _erreur ? T["PalErreur"]
+        : _entrees.Count == 0 ? T["PalAucun"] : string.Format(System.Globalization.CultureInfo.CurrentCulture, T["PalNombre"], _entrees.Count);
+
+    protected override void OnInitialized() => Reconstruire();
+
+    protected override async Task OnAfterRenderAsync(bool premier)
+    {
+        if (premier)
+        {
+            _ouvert = true;
+            await Js.InvokeVoidAsync("gpDialogue.ouvrir", _element);
+            await Js.InvokeVoidAsync("gpPalette.garder", _element);
+        }
+
+        if (_defiler)
+        {
+            _defiler = false;
+            await Js.InvokeVoidAsync("gpPalette.defiler", IdOption(_actif));
+        }
+    }
+
+    private async Task SurSaisieAsync(ChangeEventArgs e)
+    {
+        _requete = e.Value?.ToString() ?? "";
+        _erreur = false;
+        _resultats = [];
+        Reconstruire();
+        _cts?.Cancel();
+        _cts?.Dispose();
+        _cts = new CancellationTokenSource();
+        var ct = _cts.Token;
+        if (_requete.Trim().Length < RechercheService.LongueurMin)
+        {
+            _enCours = false;
+            return;
+        }
+
+        _enCours = true;
+        try
+        {
+            await Task.Delay(DelaiSaisieMs, ct);
+            _resultats = await Recherche.RechercherAsync(_requete, ct);
+            _enCours = false;
+            Reconstruire();
+        }
+        catch (OperationCanceledException)
+        {
+            // Une saisie plus récente a pris le relais : elle gère l'état.
+        }
+        catch (Exception ex) when (ex is HttpRequestException or Gprojet.Front.Api.ApiException)
+        {
+            _enCours = false;
+            _erreur = true;
+        }
+    }
+
+    // Commandes qui correspondent à la saisie (sans accents ni casse), puis résultats serveur déjà bornés par le périmètre.
+    private void Reconstruire()
+    {
+        var q = _requete.Trim();
+        var info = System.Globalization.CultureInfo.CurrentCulture.CompareInfo;
+        var options = System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.IgnoreNonSpace;
+        _entrees =
+        [
+            .. CommandePalette.Catalogue
+                .Where(c => q.Length == 0 || info.IndexOf(T[c.CleLibelle], q, options) >= 0)
+                .Select(c => new Entree(T["PalTypeCommande"], T[c.CleLibelle], null, c.Icone, c.Href)),
+            .. _resultats.Select(r => new Entree(TypeLibelle(r.Type), r.Titre, r.Extrait, IconeType(r.Type), RechercheService.Lien(r))),
+        ];
+        _actif = 0;
+        _defiler = true;
+    }
+
+    private string TypeLibelle(string type) => type switch
+    {
+        "PROJET" => T["PalTypeProjet"],
+        "TACHE" => T["PalTypeTache"],
+        "TICKET" => T["PalTypeTicket"],
+        _ => T["PalTypeAgent"],
+    };
+
+    private static string IconeType(string type) => type switch
+    {
+        "PROJET" => "fa-diagram-project",
+        "TACHE" => "fa-list-check",
+        "TICKET" => "fa-ticket",
+        _ => "fa-user",
+    };
+
+    private async Task SurTouche(KeyboardEventArgs e)
+    {
+        switch (e.Key)
+        {
+            case "Escape":
+                await OnFermer.InvokeAsync();
+                break;
+            case "ArrowDown" when _entrees.Count > 0:
+                _actif = (_actif + 1) % _entrees.Count;
+                _defiler = true;
+                break;
+            case "ArrowUp" when _entrees.Count > 0:
+                _actif = (_actif - 1 + _entrees.Count) % _entrees.Count;
+                _defiler = true;
+                break;
+            case "Enter" when _entrees.Count > 0:
+                await ChoisirAsync(_actif);
+                break;
+        }
+    }
+
+    private async Task ChoisirAsync(int index)
+    {
+        var entree = _entrees[index];
+        if (entree.Href is null)
+        {
+            await OnRaccourcis.InvokeAsync();
+            return;
+        }
+
+        Navigation.NavigateTo(entree.Href);
+        await OnFermer.InvokeAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _cts?.Cancel();
+        _cts?.Dispose();
+        if (_ouvert)
+        {
+            try { await Js.InvokeVoidAsync("gpDialogue.fermer", _element); }
+            catch (JSDisconnectedException) { }
+        }
+    }
+}

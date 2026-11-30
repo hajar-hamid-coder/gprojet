@@ -79,9 +79,14 @@
             <nav class="breadcrumb-nav" aria-label="@T["FilAriane"]"><span class="current">@T["Marque"]</span></nav>
             <div class="search-box" role="search">
                 <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-                <input id="recherche-globale" type="search" placeholder="@T["Rechercher"]" aria-label="@T["RechercherAria"]" aria-keyshortcuts="Control+K" />
+                <input id="recherche-globale" type="search" readonly placeholder="@T["Rechercher"]" aria-label="@T["RechercherAria"]" aria-keyshortcuts="Control+K"
+                       aria-haspopup="dialog" @onclick="OuvrirPalette" @onkeydown="SurToucheRecherche" />
                 <span class="search-shortcut" aria-hidden="true">Ctrl+K</span>
             </div>
+            <button type="button" id="bouton-raccourcis" class="topbar-btn" aria-label="@T["RacBouton"]" title="@T["RacBouton"]"
+                    aria-haspopup="dialog" @onclick="OuvrirRaccourcis">
+                <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
+            </button>
             <AuthorizeView>
                 <Authorized><CentreNotifications /><BarreChronometre /></Authorized>
             </AuthorizeView>
@@ -95,6 +100,14 @@
         </main>
         <IndicateurChargement />
         <Snackbar />
+        @if (_paletteOuverte)
+        {
+            <PaletteCommandes OnFermer="FermerPalette" OnRaccourcis="OuvrirRaccourcis" />
+        }
+        @if (_raccourcisOuverts)
+        {
+            <DialogueRaccourcis OnFermer="FermerRaccourcis" />
+        }
     </div>
 </div>
 
@@ -111,6 +124,25 @@
 
     private bool _replie;
     private bool _mobileOuvert;
+    private bool _paletteOuverte;
+    private bool _raccourcisOuverts;
+
+    // Palette et aide ne sont montées que lorsqu'elles sont ouvertes (focus et dialogue neufs à chaque ouverture) ; un seul dialogue à la fois.
+    private void OuvrirPalette() { _raccourcisOuverts = false; _paletteOuverte = true; }
+
+    private void FermerPalette() => _paletteOuverte = false;
+
+    private void OuvrirRaccourcis() { _paletteOuverte = false; _raccourcisOuverts = true; }
+
+    private void FermerRaccourcis() => _raccourcisOuverts = false;
+
+    private void SurToucheRecherche(KeyboardEventArgs e)
+    {
+        if (e.Key is "Enter" or " ")
+        {
+            OuvrirPalette();
+        }
+    }
 
     // shortcut: un seul bouton pilote deux états (replié en bureau, ouvert en mobile) ; aria-expanded suit le mode bureau. Passer à matchMedia si besoin d'exactitude.
     private void Basculer()

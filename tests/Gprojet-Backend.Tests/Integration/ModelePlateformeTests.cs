@@ -52,8 +52,8 @@ public sealed class ModelePlateformeTests(PgTestFixture pg)
             Fichier("modele-plateforme.ecarts.txt", string.Concat(ecarts.Select(e => e + "\n")));
             // Répartition justifiée dans docs/modules/modelisation.md (§ Écarts irréductibles) : la changer, c'est revoir le document.
             ecarts.GroupBy(e => e[1..e.IndexOf(']', StringComparison.Ordinal)]).ToDictionary(g => g.Key, g => g.Count()).Should().BeEquivalentTo(
-                new Dictionary<string, int> { ["extension"] = 1, ["relation"] = 1, ["colonne"] = 141, ["contrainte"] = 693, ["index"] = 244, ["trigger"] = 1, ["fonction"] = 1 });
-            ecarts.Should().HaveCount(1082);
+                new Dictionary<string, int> { ["extension"] = 1, ["relation"] = 1, ["colonne"] = 141, ["contrainte"] = 693, ["index"] = 248, ["trigger"] = 1, ["fonction"] = 1 });
+            ecarts.Should().HaveCount(1086);
         });
     }
 

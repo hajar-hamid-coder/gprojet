@@ -36,6 +36,8 @@ public sealed class MainLayoutTests : BunitContext
         Services.AddSingleton<Gprojet.Front.Services.NotificationUiService>();
         Services.AddSingleton<Gprojet.Front.Services.ChargementService>();
         Services.AjouterChronometreVide();
+        Services.AddSingleton(new Gprojet.Front.Services.RechercheService(new Gprojet.Front.Api.RechercheApiClient(new HttpClient { BaseAddress = new Uri("http://localhost/") })));
+        JSInterop.Mode = JSRuntimeMode.Loose;
         Services.AddCascadingAuthenticationState();
         Services.AddSingleton<AuthenticationStateProvider>(new Fournisseur(new ClaimsPrincipal(identite)));
         return Render<MainLayout>(p => p.Add(l => l.Body, "<p>contenu</p>"));
@@ -51,6 +53,20 @@ public sealed class MainLayoutTests : BunitContext
         cut.FindAll(".main-area .content-area").Should().HaveCount(1);
         cut.Find(".content-area").TextContent.Should().Contain("contenu");
         cut.Find(".search-shortcut").TextContent.Should().Be("Ctrl+K");
+    }
+
+    [Fact]
+    public void Le_champ_de_recherche_ouvre_la_palette_et_le_bouton_ouvre_l_aide_des_raccourcis()
+    {
+        var cut = Rendre();
+        cut.FindAll(".palette").Should().BeEmpty();
+
+        cut.Find("#recherche-globale").Click();
+        cut.FindAll(".palette[role=dialog]").Should().HaveCount(1);
+
+        cut.Find("#bouton-raccourcis").Click();
+        cut.FindAll(".palette").Should().BeEmpty("un seul dialogue à la fois");
+        cut.FindAll("kbd").Should().NotBeEmpty();
     }
 
     [Fact]

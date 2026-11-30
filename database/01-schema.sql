@@ -114,6 +114,7 @@ CREATE UNIQUE INDEX ux_agent_email     ON org.agent (lower(email))  WHERE NOT es
 CREATE UNIQUE INDEX ux_agent_keycloak  ON org.agent (keycloak_sub)  WHERE keycloak_sub IS NOT NULL;
 CREATE INDEX ix_agent_entite           ON org.agent (entite_id);
 CREATE INDEX ix_agent_fonction         ON org.agent (fonction_id);
+CREATE INDEX ix_agent_recherche            ON org.agent USING gin (to_tsvector('french', matricule || ' ' || nom || ' ' || prenom));  -- recherche globale (P17-T01)
 
 ALTER TABLE org.entite_organisationnelle
     ADD CONSTRAINT fk_entite_responsable FOREIGN KEY (responsable_id) REFERENCES org.agent(id) ON DELETE SET NULL;
@@ -295,6 +296,7 @@ CREATE INDEX ix_projet_createur            ON projet.projet (createur_id);
 CREATE INDEX ix_projet_entite_creatrice    ON projet.projet (entite_creatrice_id);
 CREATE INDEX ix_projet_entite_porteuse     ON projet.projet (entite_porteuse_id);
 CREATE INDEX ix_projet_chef                ON projet.projet (chef_projet_id);
+CREATE INDEX ix_projet_recherche            ON projet.projet USING gin (to_tsvector('french', code || ' ' || intitule || ' ' || coalesce(description, '')));  -- recherche globale (P17-T01)
 
 CREATE TABLE projet.affectation_projet (
     id                  uuid PRIMARY KEY DEFAULT uuidv7(),
@@ -608,6 +610,7 @@ CREATE INDEX ix_tache_phase_ordre  ON planif.tache (phase_id, ordre) WHERE NOT e
 CREATE INDEX ix_tache_projet       ON planif.tache (projet_id);
 CREATE INDEX ix_tache_responsable  ON planif.tache (responsable_id) WHERE NOT est_supprime;
 CREATE INDEX ix_tache_statut       ON planif.tache (statut_id);
+CREATE INDEX ix_tache_recherche           ON planif.tache USING gin (to_tsvector('french', code_wbs || ' ' || titre || ' ' || coalesce(description, '')));  -- recherche globale (P17-T01)
 
 CREATE TABLE planif.dependance_tache (
     id              uuid PRIMARY KEY DEFAULT uuidv7(),
@@ -683,6 +686,7 @@ CREATE INDEX ix_ticket_assigne       ON planif.ticket (assigne_id) WHERE NOT est
 CREATE INDEX ix_ticket_rapporteur    ON planif.ticket (rapporteur_id);
 CREATE INDEX ix_ticket_statut        ON planif.ticket (statut_id);
 CREATE INDEX ix_ticket_type          ON planif.ticket (type_ticket_id);
+CREATE INDEX ix_ticket_recherche          ON planif.ticket USING gin (to_tsvector('french', numero || ' ' || titre || ' ' || coalesce(description, '')));  -- recherche globale (P17-T01)
 
 CREATE TABLE planif.lien_ticket (
     id              uuid PRIMARY KEY DEFAULT uuidv7(),

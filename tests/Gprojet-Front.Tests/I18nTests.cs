@@ -106,7 +106,7 @@ public sealed partial class I18nTests : BunitContext
     [GeneratedRegex(@"\p{L}{2,}")]
     private static partial Regex Lettres();
 
-    private static readonly string[] NonTraduisibles = ["Ctrl+K"];
+    private static readonly string[] NonTraduisibles = ["Ctrl+K", "Ctrl", "Tab"];
     private static readonly string[] Dossiers = ["Layouts", "Components", "Pages"];
 
     internal static IEnumerable<string> TextesEnDur(string razor)

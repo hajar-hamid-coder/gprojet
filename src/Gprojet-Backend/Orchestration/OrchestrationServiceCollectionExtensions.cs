@@ -45,6 +45,7 @@ public static class OrchestrationServiceCollectionExtensions
         services.AddScoped<OrganigrammeOrchestrator>();
         services.AddScoped<IGestionnaireEvenement, NotificationEvenementsHandler>();
         services.AddScoped<NotificationOrchestrator>();
+        services.AddScoped<RechercheOrchestrator>();
         services.AddScoped<AbonnementOrchestrator>();
         services.AddScoped<HistoriqueOrchestrator>();
         services.AddScoped<ResumeNotificationsOrchestrator>();

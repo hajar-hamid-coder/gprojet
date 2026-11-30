@@ -1530,6 +1530,7 @@
 [EF-INDEX] org.absence : ix_absence_agent_dates absent du généré
 [EF-INDEX] org.agent : ix_agent_entite absent du généré
 [EF-INDEX] org.agent : ix_agent_fonction absent du généré
+[EF-INDEX] org.agent : ix_agent_recherche absent du généré
 [EF-INDEX] org.agent : ux_agent_email absent du généré
 [EF-INDEX] org.agent : ux_agent_keycloak absent du généré
 [EF-INDEX] org.agent : ux_agent_keycloak_sub absent du réel
@@ -1574,11 +1575,13 @@
 [EF-INDEX] planif.statut_workflow : ux_statut_workflow_initial absent du généré
 [EF-INDEX] planif.tache : ix_tache_phase_ordre absent du généré
 [EF-INDEX] planif.tache : ix_tache_projet absent du généré
+[EF-INDEX] planif.tache : ix_tache_recherche absent du généré
 [EF-INDEX] planif.tache : ix_tache_responsable absent du généré
 [EF-INDEX] planif.tache : ix_tache_statut absent du généré
 [EF-INDEX] planif.ticket : ix_ticket_assigne absent du généré
 [EF-INDEX] planif.ticket : ix_ticket_projet absent du généré
 [EF-INDEX] planif.ticket : ix_ticket_rapporteur absent du généré
+[EF-INDEX] planif.ticket : ix_ticket_recherche absent du généré
 [EF-INDEX] planif.ticket : ix_ticket_statut absent du généré
 [EF-INDEX] planif.ticket : ix_ticket_tache_rang absent du généré
 [EF-INDEX] planif.ticket : ix_ticket_type absent du généré
@@ -1609,6 +1612,7 @@
 [EF-INDEX] projet.projet : ix_projet_createur absent du généré
 [EF-INDEX] projet.projet : ix_projet_entite_creatrice absent du généré
 [EF-INDEX] projet.projet : ix_projet_entite_porteuse absent du généré
+[EF-INDEX] projet.projet : ix_projet_recherche absent du généré
 [EF-INDEX] projet.projet : ix_projet_statut absent du généré
 [EF-INDEX] projet.projet : ix_projet_type absent du généré
 [EF-INDEX] qualite.campagne_test : ix_campagne_test_environnement absent du généré

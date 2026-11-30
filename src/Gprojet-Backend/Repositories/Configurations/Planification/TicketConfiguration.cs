@@ -39,5 +39,6 @@ public sealed class TicketConfiguration : ConfigurationEntiteAuditable<Ticket>
         builder.HasIndex(e => e.RapporteurId, "ix_ticket_rapporteur");
         builder.HasIndex(e => e.StatutId, "ix_ticket_statut");
         builder.HasIndex(e => e.TypeTicketId, "ix_ticket_type");
+        builder.HasIndex(e => new { e.Numero, e.Titre, e.Description }, "ix_ticket_recherche").HasMethod("gin").IsTsVectorExpressionIndex("french");
     }
 }

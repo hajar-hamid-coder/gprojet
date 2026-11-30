@@ -1780,4 +1780,31 @@
   <data name="RecCreerAnomalie" xml:space="preserve"><value>Créer l'anomalie</value></data>
   <data name="RecAnomalieOuverte" xml:space="preserve"><value>Anomalie ouverte</value></data>
   <data name="RecAnomalieCreee" xml:space="preserve"><value>Anomalie {0} créée.</value></data>
+  <data name="PalTitre" xml:space="preserve"><value>Recherche et commandes</value></data>
+  <data name="PalSaisieAria" xml:space="preserve"><value>Rechercher un projet, une tâche, un ticket, un agent ou une commande</value></data>
+  <data name="PalPlaceholder" xml:space="preserve"><value>Rechercher ou saisir une commande…</value></data>
+  <data name="PalListeAria" xml:space="preserve"><value>Résultats et commandes</value></data>
+  <data name="PalAucun" xml:space="preserve"><value>Aucun résultat.</value></data>
+  <data name="PalChargement" xml:space="preserve"><value>Recherche en cours…</value></data>
+  <data name="PalErreur" xml:space="preserve"><value>La recherche est indisponible pour le moment.</value></data>
+  <data name="PalNombre" xml:space="preserve"><value>{0} résultat(s)</value></data>
+  <data name="PalAide" xml:space="preserve"><value>Flèches pour choisir, Entrée pour ouvrir, Échap pour fermer.</value></data>
+  <data name="PalTypeCommande" xml:space="preserve"><value>Commande</value></data>
+  <data name="PalTypeProjet" xml:space="preserve"><value>Projet</value></data>
+  <data name="PalTypeTache" xml:space="preserve"><value>Tâche</value></data>
+  <data name="PalTypeTicket" xml:space="preserve"><value>Ticket</value></data>
+  <data name="PalTypeAgent" xml:space="preserve"><value>Agent</value></data>
+  <data name="PalCmdRaccourcis" xml:space="preserve"><value>Afficher les raccourcis clavier</value></data>
+  <data name="RacTitre" xml:space="preserve"><value>Raccourcis clavier</value></data>
+  <data name="RacBouton" xml:space="preserve"><value>Raccourcis clavier (?)</value></data>
+  <data name="RacColTouches" xml:space="preserve"><value>Touches</value></data>
+  <data name="RacColAction" xml:space="preserve"><value>Action</value></data>
+  <data name="RacPalette" xml:space="preserve"><value>Ouvrir la recherche et les commandes</value></data>
+  <data name="RacAide" xml:space="preserve"><value>Afficher cette aide</value></data>
+  <data name="RacFermer" xml:space="preserve"><value>Fermer la fenêtre ouverte</value></data>
+  <data name="RacNaviguer" xml:space="preserve"><value>Choisir un résultat dans la palette</value></data>
+  <data name="RacValider" xml:space="preserve"><value>Ouvrir le résultat choisi</value></data>
+  <data name="RacTab" xml:space="preserve"><value>Parcourir les éléments de la page</value></data>
+  <data name="RacToucheEchap" xml:space="preserve"><value>Échap</value></data>
+  <data name="RacToucheEntree" xml:space="preserve"><value>Entrée</value></data>
 </root>

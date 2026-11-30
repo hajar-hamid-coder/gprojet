@@ -1780,4 +1780,31 @@
   <data name="RecCreerAnomalie" xml:space="preserve"><value>إنشاء العطل</value></data>
   <data name="RecAnomalieOuverte" xml:space="preserve"><value>عطل مفتوح</value></data>
   <data name="RecAnomalieCreee" xml:space="preserve"><value>تم إنشاء العطل {0}.</value></data>
+  <data name="PalTitre" xml:space="preserve"><value>البحث والأوامر</value></data>
+  <data name="PalSaisieAria" xml:space="preserve"><value>ابحث عن مشروع أو مهمة أو تذكرة أو موظف أو أمر</value></data>
+  <data name="PalPlaceholder" xml:space="preserve"><value>ابحث أو اكتب أمرا…</value></data>
+  <data name="PalListeAria" xml:space="preserve"><value>النتائج والأوامر</value></data>
+  <data name="PalAucun" xml:space="preserve"><value>لا توجد نتائج.</value></data>
+  <data name="PalChargement" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="PalErreur" xml:space="preserve"><value>البحث غير متاح حاليا.</value></data>
+  <data name="PalNombre" xml:space="preserve"><value>{0} نتيجة</value></data>
+  <data name="PalAide" xml:space="preserve"><value>استخدم الأسهم للاختيار، وأدخل للفتح، وإلغاء للإغلاق.</value></data>
+  <data name="PalTypeCommande" xml:space="preserve"><value>أمر</value></data>
+  <data name="PalTypeProjet" xml:space="preserve"><value>مشروع</value></data>
+  <data name="PalTypeTache" xml:space="preserve"><value>مهمة</value></data>
+  <data name="PalTypeTicket" xml:space="preserve"><value>تذكرة</value></data>
+  <data name="PalTypeAgent" xml:space="preserve"><value>موظف</value></data>
+  <data name="PalCmdRaccourcis" xml:space="preserve"><value>عرض اختصارات لوحة المفاتيح</value></data>
+  <data name="RacTitre" xml:space="preserve"><value>اختصارات لوحة المفاتيح</value></data>
+  <data name="RacBouton" xml:space="preserve"><value>اختصارات لوحة المفاتيح (?)</value></data>
+  <data name="RacColTouches" xml:space="preserve"><value>المفاتيح</value></data>
+  <data name="RacColAction" xml:space="preserve"><value>الإجراء</value></data>
+  <data name="RacPalette" xml:space="preserve"><value>فتح البحث والأوامر</value></data>
+  <data name="RacAide" xml:space="preserve"><value>عرض هذه المساعدة</value></data>
+  <data name="RacFermer" xml:space="preserve"><value>إغلاق النافذة المفتوحة</value></data>
+  <data name="RacNaviguer" xml:space="preserve"><value>اختيار نتيجة في اللوحة</value></data>
+  <data name="RacValider" xml:space="preserve"><value>فتح النتيجة المختارة</value></data>
+  <data name="RacTab" xml:space="preserve"><value>التنقل بين عناصر الصفحة</value></data>
+  <data name="RacToucheEchap" xml:space="preserve"><value>Esc</value></data>
+  <data name="RacToucheEntree" xml:space="preserve"><value>Enter</value></data>
 </root>

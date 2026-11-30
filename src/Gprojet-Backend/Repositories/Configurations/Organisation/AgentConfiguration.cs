@@ -33,5 +33,6 @@ public sealed class AgentConfiguration : ConfigurationEntiteAuditable<Agent>
         builder.HasIndex(e => e.KeycloakSub, "ux_agent_keycloak").IsUnique().HasFilter("keycloak_sub IS NOT NULL");
         builder.HasIndex(e => e.EntiteId, "ix_agent_entite");
         builder.HasIndex(e => e.FonctionId, "ix_agent_fonction");
+        builder.HasIndex(e => new { e.Matricule, e.Nom, e.Prenom }, "ix_agent_recherche").HasMethod("gin").IsTsVectorExpressionIndex("french");
     }
 }

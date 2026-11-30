@@ -1,0 +1,23 @@
+@inject IStringLocalizer<Textes> T
+
+<Dialogue Titre="@T["RacTitre"]" OnFermer="OnFermer">
+    <div class="formulaire-corps">
+        <table class="table-raccourcis">
+            <thead>
+                <tr><th scope="col">@T["RacColTouches"]</th><th scope="col">@T["RacColAction"]</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>@T["RacPalette"]</td></tr>
+                <tr><td><kbd>?</kbd></td><td>@T["RacAide"]</td></tr>
+                <tr><td><kbd>@T["RacToucheEchap"]</kbd></td><td>@T["RacFermer"]</td></tr>
+                <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>@T["RacNaviguer"]</td></tr>
+                <tr><td><kbd>@T["RacToucheEntree"]</kbd></td><td>@T["RacValider"]</td></tr>
+                <tr><td><kbd>Tab</kbd></td><td>@T["RacTab"]</td></tr>
+            </tbody>
+        </table>
+    </div>
+</Dialogue>
+
+@code {
+    [Parameter] public EventCallback OnFermer { get; set; }
+}
