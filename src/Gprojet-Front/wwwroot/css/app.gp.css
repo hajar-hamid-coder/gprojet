@@ -42,7 +42,7 @@
 /* ── SNACKBAR ET INDICATEUR DE CHARGEMENT (P2-T07) ── */
 .snackbar-zone {
     position: fixed;
-    right: 16px;
+    inset-inline-end: 16px;
     bottom: 16px;
     z-index: 200;
     display: flex;
@@ -52,7 +52,7 @@
 }
 .snackbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background-color: var(--bg); }
 .snackbar-info { color: var(--info-text); border: 1px solid var(--border-strong); border-radius: var(--radius); font-size: 12.5px; padding: 8px 12px; }
-.chargement-global { position: fixed; top: 12px; right: 16px; z-index: 200; }
+.chargement-global { position: fixed; top: 12px; inset-inline-end: 16px; z-index: 200; }
 .chargement-global .spinner { border-color: var(--border-strong); border-top-color: var(--accent); }
 
 /* ── ACCESSIBILITE ── */
@@ -76,7 +76,7 @@
 
 .skip-link {
     position: absolute;
-    left: 8px;
+    inset-inline-start: 8px;
     top: -48px;
     z-index: 100;
     padding: 8px 12px;
@@ -105,9 +105,15 @@
     /* En mobile, seul mobile-open pilote le menu : sidebar-collapsed est neutralise. */
     .page.sidebar-collapsed .sidebar { width: var(--sidebar-width); border-right-width: 1px; }
     .topbar { padding: 0 12px; }
-    .search-box input, .search-box input:focus { width: 140px; }
+    /* La barre du haut tient en 375 px (LTR et RTL) : la recherche prend la place restante, rien n'est rogne. */
+    .topbar { gap: 8px; }
+    .search-box { flex: 1 1 0; min-width: 0; }
+    .search-box input, .search-box input:focus { width: 100%; }
     .search-shortcut { display: none; }
     .content-area { padding: 20px 16px; }
+}
+@media (max-width: 480px) {
+    .breadcrumb-nav, #bouton-raccourcis { display: none; }
 }
 
 /* ── I18N / RTL : dir="rtl" sur le layout (arabe). Le flex row place deja le menu a droite ; on inverse bordures et reperes. ── */
@@ -115,9 +121,17 @@
 
 [dir="rtl"] .sidebar { border-right: 0; border-left: 1px solid var(--sidebar-border); }
 [dir="rtl"].page.sidebar-collapsed .sidebar, [dir="rtl"] .page.sidebar-collapsed .sidebar { border-left-width: 0; }
-[dir="rtl"] .skip-link { left: auto; right: 8px; }
 [dir="rtl"] .search-box { margin-left: 0; margin-right: auto; }
 [dir="rtl"] .search-box .search-icon { left: auto; right: 10px; }
+/* Reperes de la charte ecrits en left/right (app.css reste intact) : miroir en RTL. */
+[dir="rtl"] .search-shortcut { right: auto; left: 8px; }
+/* Icones directionnelles inversees en RTL (chevrons, fleches, sortie) ; les ilots dir="ltr" (Gantt, PERT, diagrammes) restent a l'endroit. */
+[dir="rtl"] .fa-arrow-left, [dir="rtl"] .fa-arrow-right, [dir="rtl"] .fa-chevron-left, [dir="rtl"] .fa-chevron-right,
+[dir="rtl"] .fa-angle-left, [dir="rtl"] .fa-angle-right, [dir="rtl"] .fa-right-from-bracket { transform: scaleX(-1); }
+[dir="ltr"] .fa-arrow-left, [dir="ltr"] .fa-arrow-right, [dir="ltr"] .fa-chevron-left, [dir="ltr"] .fa-chevron-right,
+[dir="ltr"] .fa-angle-left, [dir="ltr"] .fa-angle-right, [dir="ltr"] .fa-right-from-bracket { transform: none; }
+/* Code, URL et touches : toujours de gauche a droite, isoles du texte arabe environnant. */
+code, kbd, samp, pre, .code-ticket { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] .search-box input { padding-inline: 32px 12px; }
 /* Geist n'a pas de glyphes arabes : repli sur la pile systeme de la charte, aucune police telechargee. */
 [dir="rtl"] body, [dir="rtl"] button, [dir="rtl"] input, [dir="rtl"] select { font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif; }
@@ -343,7 +357,8 @@ dialog[open], [role="dialog"] { animation: fadeIn 0.25s ease backwards; }
 
 /* ── TEMPS : grille hebdomadaire et chronomètre (P7-T07) ── */
 .semaine-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-.table-defilement { overflow-x: auto; }
+/* position: relative : un .sr-only (absolu) d'une colonne defilee reste rogne ici au lieu d'elargir le document (RTL : debordement a gauche = defilable). */
+.table-defilement { overflow-x: auto; position: relative; }
 .grille-temps td, .grille-temps tfoot th { white-space: nowrap; }
 .grille-temps small { font-weight: 400; color: var(--text-secondary); }
 .grille-temps tfoot th, .grille-temps tfoot td { border-top: 2px solid var(--border-strong); }

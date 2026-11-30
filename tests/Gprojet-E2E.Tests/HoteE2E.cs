@@ -14,6 +14,9 @@ namespace Gprojet.E2E.Tests;
 /// </summary>
 public sealed class HoteE2E : IAsyncLifetime
 {
+    /// <summary>Collection xUnit : une seule instance de l'hôte (PostgreSQL + backend + Chromium) partagée par toutes les classes E2E, exécutées en série.</summary>
+    public const string Collection = "E2E";
+
     private const string PortPg = "55432";
     private Process? _backend;
     private bool _pgDemarree;
@@ -66,6 +69,12 @@ public sealed class HoteE2E : IAsyncLifetime
     public async Task<IBrowserContext> ContexteConnecteAsync(string matricule, string locale = "fr-FR")
     {
         var ctx = await Navigateur.NewContextAsync(new() { BaseURL = Url, Locale = locale, ViewportSize = new() { Width = 1366, Height = 900 } });
+        // La langue de l'application vient du cookie gp.culture (liste blanche), pas de la locale du navigateur.
+        if (locale is "ar-MA" or "en")
+        {
+            await ctx.AddCookiesAsync([new() { Name = "gp.culture", Value = locale, Url = Url }]);
+        }
+
         var page = await ctx.NewPageAsync();
         await page.GotoAsync("/connexion");
         await page.FillAsync("#matricule", matricule);
@@ -189,3 +198,6 @@ public sealed class HoteE2E : IAsyncLifetime
         return d?.FullName ?? throw new DirectoryNotFoundException("Racine du dépôt introuvable.");
     }
 }
+
+[CollectionDefinition(HoteE2E.Collection)]
+public sealed class CollectionE2E : ICollectionFixture<HoteE2E>;

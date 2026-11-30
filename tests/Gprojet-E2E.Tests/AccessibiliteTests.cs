@@ -9,7 +9,8 @@ namespace Gprojet.E2E.Tests;
 /// Aucune règle désactivée. Chromium requis (voir <see cref="HoteE2E"/>).
 /// </summary>
 [Trait("Category", "E2E")]
-public sealed class AccessibiliteTests(HoteE2E hote) : IClassFixture<HoteE2E>
+[Collection(HoteE2E.Collection)]
+public sealed class AccessibiliteTests(HoteE2E hote)
 {
     private static readonly string[] Etiquettes = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
     private static readonly string Axe = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "axe", "axe.min.js"));

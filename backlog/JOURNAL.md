@@ -1249,3 +1249,12 @@
 - **2026-11-30 11:20** — Hypothèse H-326 créée pour P17-T05 (bloquante : non).
 - **2026-11-30 11:20** — NOTE P17-T05 — exécuteur sonnet OK (essai 1) : audit axe exécuté (Chromium), 19/19 après correction (19 en échec avant, color-contrast), front 374/374 ; non commité → verificateur
 - **2026-11-30 11:23** — NOTE P17-T05 — vérificateur OK (essai 1) : E2E axe 19/19 rejoué, front 374/374, build Release 0 avert., clés Access* alignées (13)
+- **2026-11-30 11:23** — NOTE P17-T05 — commit fdd9285
+- **2026-11-30 11:23** — P17-T05 EN_COURS → A_VALIDER — preuve : E2E axe 19/19 (15 pages principales + connexion + accessibilité + 2 en arabe, rejoué par le vérificateur; 19 en échec avant), front 374/374, build Release 0 avert. ; audit manuel non fait ; vérificateur OK; commit fdd9285
+- **2026-11-30 11:24** — P17-T06 NON_FAIT → EN_COURS
+- **2026-11-30 11:24** — NOTE P17-T06 — délégué à general-purpose (modèle sonnet) (essai 1)
+- **2026-11-30 11:53** — Hypothèse H-327 créée pour P17-T06 (bloquante : non).
+- **2026-11-30 11:53** — Hypothèse H-328 créée pour P17-T06 (bloquante : non).
+- **2026-11-30 11:53** — Hypothèse H-329 créée pour P17-T06 (bloquante : non).
+- **2026-11-30 11:53** — NOTE P17-T06 — exécuteur sonnet OK (essai 1) : front 377/377, E2E 36/36 (axe + 17 ArabeRtlTests), build Release 0 avert. ; constat : les tests axe arabe de T05 tournaient en français (cookie gp.culture) → corrigé ; non commité → verificateur
+- **2026-11-30 11:59** — NOTE P17-T06 — vérificateur OK (essai 1) : front 377/377, E2E 36/36, build Release 0 avert., charte intacte

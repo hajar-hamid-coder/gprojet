@@ -466,8 +466,8 @@
   <data name="EqRetirerAria" xml:space="preserve"><value>إزالة {0} من الفريق</value></data>
   <data name="EqRetirerTitre" xml:space="preserve"><value>إزالة عضو</value></data>
   <data name="EqRetirerMessage" xml:space="preserve"><value>إزالة {0} من فريق المشروع؟</value></data>
-  <data name="EqAucunCandidat" xml:space="preserve"><value>لا يوجد عون نشط في المصلحة الحاملة.</value></data>
-  <data name="EqChoisirAgent" xml:space="preserve"><value>اختر عونا</value></data>
+  <data name="EqAucunCandidat" xml:space="preserve"><value>لا يوجد موظف نشط في المصلحة الحاملة.</value></data>
+  <data name="EqChoisirAgent" xml:space="preserve"><value>اختر موظفا</value></data>
   <data name="EqDebut" xml:space="preserve"><value>البداية</value></data>
   <data name="EqFin" xml:space="preserve"><value>النهاية</value></data>
   <data name="EqEnregistreOk" xml:space="preserve"><value>تم تحديث الفريق.</value></data>
@@ -637,7 +637,7 @@
   <data name="TvErreur" xml:space="preserve"><value>تعذر تحميل قائمة المصادقة</value></data>
   <data name="TvFile" xml:space="preserve"><value>الأوراق المطلوب المصادقة عليها</value></data>
   <data name="TvVide" xml:space="preserve"><value>لا توجد أوراق في انتظار المصادقة</value></data>
-  <data name="TvAgent" xml:space="preserve"><value>العون</value></data>
+  <data name="TvAgent" xml:space="preserve"><value>الموظف</value></data>
   <data name="TvSemaine" xml:space="preserve"><value>أسبوع</value></data>
   <data name="TvSoumiseLe" xml:space="preserve"><value>أرسلت في</value></data>
   <data name="TvExaminer" xml:space="preserve"><value>فحص</value></data>
@@ -746,7 +746,7 @@
   <data name="RpService" xml:space="preserve"><value>المصلحة</value></data>
   <data name="NavTableauDivision" xml:space="preserve"><value>لوحة قيادة القسم</value></data>
   <data name="RpSvTitre" xml:space="preserve"><value>لوحة قيادة المصلحة</value></data>
-  <data name="RpSvSousTitre" xml:space="preserve"><value>المشاريع والفرق وعبء الأعوان ونقاط الانتباه في مصلحتك</value></data>
+  <data name="RpSvSousTitre" xml:space="preserve"><value>المشاريع والفرق وعبء الموظفين ونقاط الانتباه في مصلحتك</value></data>
   <data name="RpSvInterdit" xml:space="preserve"><value>لوحة القيادة هذه مخصصة لرئيس المصلحة.</value></data>
   <data name="NavTableauService" xml:space="preserve"><value>لوحة قيادة المصلحة</value></data>
   <data name="RpSvStatEquipes" xml:space="preserve"><value>فرق قيد التكوين</value></data>
@@ -757,8 +757,8 @@
   <data name="RpSvProjetsVide" xml:space="preserve"><value>لا يوجد مشروع نشط في المصلحة.</value></data>
   <data name="RpSvEquipes" xml:space="preserve"><value>فرق قيد التكوين</value></data>
   <data name="RpSvEquipesVide" xml:space="preserve"><value>جميع المشاريع الجارية لها فريق.</value></data>
-  <data name="RpSvCharges" xml:space="preserve"><value>العبء حسب العون</value></data>
-  <data name="RpSvChargesVide" xml:space="preserve"><value>لا يوجد عون نشط في المصلحة.</value></data>
+  <data name="RpSvCharges" xml:space="preserve"><value>العبء حسب الموظف</value></data>
+  <data name="RpSvChargesVide" xml:space="preserve"><value>لا يوجد موظف نشط في المصلحة.</value></data>
   <data name="RpSvFeuilles" xml:space="preserve"><value>جداول زمنية للمصادقة</value></data>
   <data name="RpSvFeuillesVide" xml:space="preserve"><value>لا يوجد جدول زمني بانتظار المصادقة.</value></data>
   <data name="RpSvTaches" xml:space="preserve"><value>المهام المعطلة والحرجة</value></data>
@@ -767,7 +767,7 @@
   <data name="RpSvTicketsVide" xml:space="preserve"><value>لا توجد تذاكر متأخرة.</value></data>
   <data name="RpSvOui" xml:space="preserve"><value>نعم</value></data>
   <data name="RpSvNon" xml:space="preserve"><value>لا</value></data>
-  <data name="RpColAgent" xml:space="preserve"><value>العون</value></data>
+  <data name="RpColAgent" xml:space="preserve"><value>الموظف</value></data>
   <data name="RpColTaches" xml:space="preserve"><value>المهام</value></data>
   <data name="RpColCapacite" xml:space="preserve"><value>الطاقة الأسبوعية</value></data>
   <data name="RpColSemaine" xml:space="preserve"><value>أسبوع</value></data>
@@ -781,7 +781,7 @@
   <data name="RpColFinPrevue" xml:space="preserve"><value>النهاية المتوقعة</value></data>
   <data name="RpAgTitre" xml:space="preserve"><value>لوحة قيادتي</value></data>
   <data name="RpAgSousTitre" xml:space="preserve"><value>مهمتي القادمة وتذاكري ووقتي هذا الأسبوع وآجالي</value></data>
-  <data name="RpAgInterdit" xml:space="preserve"><value>لوحة القيادة هذه مخصصة للأعوان.</value></data>
+  <data name="RpAgInterdit" xml:space="preserve"><value>لوحة القيادة هذه مخصصة للموظفين.</value></data>
   <data name="NavTableauAgent" xml:space="preserve"><value>لوحة قيادتي</value></data>
   <data name="RpAgStatTaches" xml:space="preserve"><value>مهامي المفتوحة</value></data>
   <data name="RpAgStatTickets" xml:space="preserve"><value>تذاكري المفتوحة</value></data>
@@ -1830,7 +1830,7 @@
   <data name="VueTypeDATE" xml:space="preserve"><value>تاريخ</value></data>
   <data name="VueTypeBOOLEEN" xml:space="preserve"><value>نعم / لا</value></data>
   <data name="VueTypeENUM" xml:space="preserve"><value>قائمة قيم</value></data>
-  <data name="VueTypeAGENT" xml:space="preserve"><value>عون</value></data>
+  <data name="VueTypeAGENT" xml:space="preserve"><value>موظف</value></data>
   <data name="VueExecuter" xml:space="preserve"><value>تنفيذ المرشح</value></data>
   <data name="VueNouvelle" xml:space="preserve"><value>مرشح جديد</value></data>
   <data name="VueEnregistrer" xml:space="preserve"><value>حفظ العرض</value></data>
@@ -1857,7 +1857,7 @@
   <data name="VueModifierAria" xml:space="preserve"><value>تعديل العرض {0}</value></data>
   <data name="VueSupprimerAria" xml:space="preserve"><value>حذف العرض {0}</value></data>
   <data name="VueSupprimerTitre" xml:space="preserve"><value>حذف العرض</value></data>
-  <data name="VueSupprimerMessage" xml:space="preserve"><value>حذف العرض «{0}»؟ لن يراه الأعوان المشارَك معهم.</value></data>
+  <data name="VueSupprimerMessage" xml:space="preserve"><value>حذف العرض «{0}»؟ لن يراه الموظفون المشارَك معهم.</value></data>
   <data name="VueCreee" xml:space="preserve"><value>تم حفظ العرض.</value></data>
   <data name="VueMiseAJour" xml:space="preserve"><value>تم تحديث العرض.</value></data>
   <data name="VueSupprimee" xml:space="preserve"><value>تم حذف العرض.</value></data>

@@ -93,6 +93,19 @@ public sealed partial class I18nTests : BunitContext
         CultureInfo.GetCultureInfo("ar-MA").TextInfo.IsRightToLeft.Should().BeTrue();
     }
 
+    // Choix documenté (H-I18N-AR) : en arabe (ar-MA) l'application affiche le calendrier grégorien et les chiffres latins (0-9),
+    // comme fr-MA : usage courant au Maroc et cohérent avec les dates ISO échangées avec l'API. Les données ICU complètes
+    // sont chargées côté WASM (BlazorWebAssemblyLoadAllGlobalizationData), sinon la culture retombe sur l'invariante.
+    [Fact]
+    public void L_arabe_ar_MA_affiche_le_calendrier_gregorien_et_des_chiffres_latins()
+    {
+        var ar = CultureInfo.GetCultureInfo("ar-MA");
+
+        ar.Calendar.Should().BeOfType<GregorianCalendar>();
+        new DateTime(2026, 3, 9).ToString("d", ar).Should().MatchRegex(@"^[0-9/\-.‎‏]+$").And.Contain("2026");
+        1234.5.ToString("N1", ar).Should().MatchRegex(@"^[0-9.,  ‎‏ ]+$");
+    }
+
     // ---- Garde-fou : aucun texte français en dur dans les .razor (layout, composants, pages, App) ----
 
     [GeneratedRegex(@"@\*.*?\*@", RegexOptions.Singleline)]
@@ -180,5 +193,51 @@ public sealed partial class I18nTests : BunitContext
 
         Cles("Textes.en.resx").Should().Equal(Cles("Textes.resx"));
         Cles("Textes.ar.resx").Should().Equal(Cles("Textes.resx"));
+    }
+
+    // ---- Revue i18n : valeurs vides, placeholders, arabe resté en français ----
+
+    // Noms propres, sigles et termes techniques identiques dans les trois langues (relus à la main).
+    private static readonly string[] IdentiquesAr =
+    [
+        "Marque", "LangueFr", "LangueEn", "LangueAr", "FpOngletRaid", "MdDiagrammeLibelle", "MdTypeMcd", "MdLangageMermaid",
+        "MdLangagePlantUml", "MdLangageXml", "MdTypeC4", "MdVersionLibelle", "MdExportPng", "MdExportSvg", "MdExportPdf",
+        "GenStackBackDotnet10", "GenStackFrontBlazorWasm", "GenCoucheSql", "GenCoucheDocker", "DepDoraPourcent",
+        "CadTypeSwot", "CadTypeLeanCanvas", "CadTypeMoscow",
+    ];
+
+    private static Dictionary<string, string> Valeurs(string fichier) =>
+        Regex.Matches(File.ReadAllText(Path.Combine(Racine(), "src", "Gprojet-Front", "Resources", fichier)),
+                @"<data name=""(\w+)""[^>]*>\s*<value>(.*?)</value>", RegexOptions.Singleline)
+            .ToDictionary(m => m.Groups[1].Value, m => m.Groups[2].Value);
+
+    [GeneratedRegex(@"\{\d+(?::[^}]*)?\}")]
+    private static partial Regex Placeholder();
+
+    [Fact]
+    public void Aucune_valeur_vide_et_memes_placeholders_dans_les_trois_langues()
+    {
+        var fr = Valeurs("Textes.resx");
+        foreach (var f in new[] { "Textes.resx", "Textes.en.resx", "Textes.ar.resx" })
+        {
+            Valeurs(f).Where(kv => string.IsNullOrWhiteSpace(kv.Value)).Select(kv => $"{f}:{kv.Key}").Should().BeEmpty();
+        }
+
+        foreach (var f in new[] { "Textes.en.resx", "Textes.ar.resx" })
+        {
+            var autre = Valeurs(f);
+            fr.Where(kv => !Placeholder().Matches(kv.Value).Select(m => m.Value).Order()
+                    .SequenceEqual(Placeholder().Matches(autre[kv.Key]).Select(m => m.Value).Order()))
+                .Select(kv => $"{f}:{kv.Key}").Should().BeEmpty("les {0} doivent rester cohérents entre langues");
+        }
+    }
+
+    [Fact]
+    public void L_arabe_n_a_pas_de_valeur_restee_en_francais()
+    {
+        var fr = Valeurs("Textes.resx");
+        var ar = Valeurs("Textes.ar.resx");
+        fr.Where(kv => ar[kv.Key] == kv.Value).Select(kv => kv.Key).Order().Should().Equal(IdentiquesAr.Order(),
+            "toute valeur arabe identique au français est soit un nom propre/sigle listé ici, soit une traduction manquante");
     }
 }

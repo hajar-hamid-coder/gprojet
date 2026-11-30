@@ -2286,3 +2286,24 @@
 **Hypothèse retenue par défaut** : Troisième projet de tests tests/Gprojet-E2E.Tests (hors suite par défaut, option --avec-e2e de tests-complets.py) ; Microsoft.Playwright 1.55.0 épinglé, Chromium téléchargé hors dépôt ; axe-core 4.10.3 auto-hébergé (MPL-2.0) ; PaletteTests instable une fois (NavigationManager), passe seul
 **Impact si l'hypothèse est fausse** : Installation de Chromium requise pour rejouer l'audit
 **Réponse utilisateur** : _en attente_
+
+### H-327 · P17-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 11:53
+**Question** : L'arabe a-t-il été relu par un locuteur natif ?
+**Hypothèse retenue par défaut** : Non : traduction non relue ; terminologie unifiée sur « موظف » pour agent ; points douteux : « مصلحة » vs « خدمة », « معلم » (jalon), « تذكرة » (ticket), registre des messages longs
+**Impact si l'hypothèse est fausse** : Relecture native à prévoir avant mise en production
+**Réponse utilisateur** : _en attente_
+
+### H-328 · P17-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 11:53
+**Question** : Calendrier et chiffres en arabe (ar-MA) ?
+**Hypothèse retenue par défaut** : Calendrier grégorien et chiffres latins 0-9, comme fr-MA ; documenté et testé dans I18nTests
+**Impact si l'hypothèse est fausse** : Chiffres arabo-indiens à prévoir si demandé
+**Réponse utilisateur** : _en attente_
+
+### H-329 · P17-T06
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 11:53
+**Question** : Quel est le périmètre du contrôle RTL ?
+**Hypothèse retenue par défaut** : 17 pages/vues × 3 largeurs en arabe, Chromium seul, base de démonstration sans tâche ni ticket (Kanban/Gantt/PERT vides) ; non vérifiés : glisser-déposer RTL, barres du Gantt, graphiques Chart.js, dialogues et palette ouverts, impression, lecteurs d'écran RTL ; code projet PRJ-… coupé sur 3 lignes dans l'en-tête de fiche à 1280 px (non corrigé)
+**Impact si l'hypothèse est fausse** : Contrôle manuel RTL avec données réelles à prévoir
+**Réponse utilisateur** : _en attente_
