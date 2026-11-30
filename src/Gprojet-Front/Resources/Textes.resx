@@ -1879,4 +1879,17 @@
   <data name="PwaInstallerTexte" xml:space="preserve"><value>Installez GestionProjet sur cet appareil pour y accéder plus vite.</value></data>
   <data name="PwaPlusTard" xml:space="preserve"><value>Plus tard</value></data>
   <data name="PwaHorsLigne" xml:space="preserve"><value>Hors connexion : les pages s'ouvrent mais les données ne sont pas disponibles.</value></data>
+  <data name="AccessTitre" xml:space="preserve"><value>Déclaration d'accessibilité</value></data>
+  <data name="AccessLien" xml:space="preserve"><value>Accessibilité : partiellement conforme</value></data>
+  <data name="AccessEtat" xml:space="preserve"><value>État de conformité</value></data>
+  <data name="AccessEtatTexte" xml:space="preserve"><value>GestionProjet est partiellement conforme au RGAA 4 et aux WCAG 2.2 niveau AA. La conformité n'est pas déclarée totale : l'audit automatisé est réalisé, l'audit manuel (lecteurs d'écran, navigation au clavier de bout en bout, critères non automatisables) reste à faire.</value></data>
+  <data name="AccessMethodeTitre" xml:space="preserve"><value>Méthode d'évaluation</value></data>
+  <data name="AccessMethodeTexte" xml:space="preserve"><value>Audit automatisé avec axe-core (règles wcag2a, wcag2aa, wcag21aa, wcag22aa) lancé par un test E2E Playwright sur les pages principales : aucune violation de gravité sérieuse ou critique. Les pages sont aussi vérifiées en arabe (écriture de droite à gauche).</value></data>
+  <data name="AccessLimitesTitre" xml:space="preserve"><value>Limites connues</value></data>
+  <data name="AccessLimite1" xml:space="preserve"><value>Les outils automatisés ne couvrent qu'une partie des critères : les éditeurs de diagrammes, le Gantt et les graphiques peuvent nécessiter une alternative textuelle complémentaire.</value></data>
+  <data name="AccessLimite2" xml:space="preserve"><value>Seules les pages principales ont été auditées ; les pages secondaires et les états d'erreur ne l'ont pas été.</value></data>
+  <data name="AccessLimite3" xml:space="preserve"><value>Aucun test avec des technologies d'assistance (lecteurs d'écran) n'a encore été réalisé.</value></data>
+  <data name="AccessContactTitre" xml:space="preserve"><value>Retour d'information et contact</value></data>
+  <data name="AccessContactTexte" xml:space="preserve"><value>Pour signaler un défaut d'accessibilité ou demander une alternative, contactez l'équipe de la plateforme par le service d'assistance de votre direction.</value></data>
+  <data name="AccessDate" xml:space="preserve"><value>Déclaration établie le 30 novembre 2026.</value></data>
 </root>

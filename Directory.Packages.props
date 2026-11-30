@@ -70,6 +70,8 @@
     <!-- WebUtilities 2.3.0 transitif (WireMock.Net) vulnérable GHSA-6527-9fp8-r4x6 (corrigé en 2.3.14) : version corrigée directe, à retirer quand WireMock aura corrigé. -->
     <PackageVersion Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" />
     <PackageVersion Include="PdfPig" Version="0.1.16" />
+    <!-- Tests E2E / audit d'accessibilité (P17-T05, Apache-2.0) : pilote le navigateur ; Chromium est téléchargé hors dépôt. -->
+    <PackageVersion Include="Microsoft.Playwright" Version="1.55.0" />
   </ItemGroup>
 
 </Project>

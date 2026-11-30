@@ -29,6 +29,9 @@ public sealed partial class CharteTests
     [GeneratedRegex(@"#[0-9A-Fa-f]{3,8}\b")]
     private static partial Regex Hexa();
 
+    [GeneratedRegex(@"--text-tertiary:\s*(#[0-9A-Fa-f]{6})")]
+    private static partial Regex TexteTertiaire();
+
     [GeneratedRegex(@"--(success|warning|danger|info|purple):\s*(#[0-9A-Fa-f]{6})")]
     private static partial Regex CouleurOrigine();
 
@@ -51,6 +54,17 @@ public sealed partial class CharteTests
     }
 
     [Fact]
+    public void Le_gris_tertiaire_a_un_contraste_d_au_moins_4_5_sur_les_fonds_de_la_charte()
+    {
+        var gris = TexteTertiaire().Match(File.ReadAllText(Path.Combine(Css, "app.gp.css"))).Groups[1].Value;
+        gris.Should().NotBeEmpty("P17-T05 : --text-tertiary est ajusté dans app.gp.css (jamais dans app.css)");
+        foreach (var fond in new[] { "#FFFFFF", "#FAFAFA", "#F9FAFB" })
+        {
+            Contraste(Rgb(gris), Rgb(fond)).Should().BeGreaterThanOrEqualTo(4.5, $"--text-tertiary {gris} sur {fond}");
+        }
+    }
+
+    [Fact]
     public void Aucune_couleur_hexadecimale_hors_des_cinq_variables_de_texte()
     {
         var fichiers = Dossiers
@@ -60,7 +74,7 @@ public sealed partial class CharteTests
             .Append(Path.Combine(Css, "app.gp.css"));
 
         var fautes = fichiers.SelectMany(f => File.ReadAllLines(f)
-            .Where(l => Hexa().IsMatch(l) && !VariableTexte().IsMatch(l))
+            .Where(l => Hexa().IsMatch(l) && !VariableTexte().IsMatch(l) && !TexteTertiaire().IsMatch(l))
             .Select(l => $"{Path.GetFileName(f)}: {l.Trim()}"));
         fautes.Should().BeEmpty();
     }

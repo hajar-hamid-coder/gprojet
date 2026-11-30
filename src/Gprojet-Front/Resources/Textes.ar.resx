@@ -1879,4 +1879,17 @@
   <data name="PwaInstallerTexte" xml:space="preserve"><value>ثبّت GestionProjet على هذا الجهاز للوصول إليه بسرعة أكبر.</value></data>
   <data name="PwaPlusTard" xml:space="preserve"><value>لاحقًا</value></data>
   <data name="PwaHorsLigne" xml:space="preserve"><value>لا يوجد اتصال: تُفتح الصفحات لكن البيانات غير متاحة.</value></data>
+  <data name="AccessTitre" xml:space="preserve"><value>بيان إمكانية الوصول</value></data>
+  <data name="AccessLien" xml:space="preserve"><value>إمكانية الوصول: مطابق جزئيا</value></data>
+  <data name="AccessEtat" xml:space="preserve"><value>حالة المطابقة</value></data>
+  <data name="AccessEtatTexte" xml:space="preserve"><value>التطبيق مطابق جزئيا للمرجع الفرنسي RGAA 4 ولمعايير WCAG 2.2 المستوى AA. لا يُعلن عن مطابقة كاملة: أُنجز التدقيق الآلي، أما التدقيق اليدوي (قارئات الشاشة والتنقل الكامل بلوحة المفاتيح والمعايير غير القابلة للأتمتة) فلم يُنجز بعد.</value></data>
+  <data name="AccessMethodeTitre" xml:space="preserve"><value>منهج التقييم</value></data>
+  <data name="AccessMethodeTexte" xml:space="preserve"><value>تدقيق آلي بواسطة axe-core (القواعد wcag2a وwcag2aa وwcag21aa وwcag22aa) عبر اختبار E2E باستخدام Playwright على الصفحات الرئيسية: لا مخالفة جسيمة أو حرجة. كما فُحصت الصفحات بالعربية (من اليمين إلى اليسار).</value></data>
+  <data name="AccessLimitesTitre" xml:space="preserve"><value>القيود المعروفة</value></data>
+  <data name="AccessLimite1" xml:space="preserve"><value>لا تغطي الأدوات الآلية إلا جزءا من المعايير: قد تحتاج محررات المخططات ومخطط غانت والرسوم البيانية إلى بديل نصي مكمل.</value></data>
+  <data name="AccessLimite2" xml:space="preserve"><value>دُققت الصفحات الرئيسية فقط؛ ولم تُدقق الصفحات الثانوية وحالات الخطأ.</value></data>
+  <data name="AccessLimite3" xml:space="preserve"><value>لم يُجرَ بعد أي اختبار بتقنيات المساعدة (قارئات الشاشة).</value></data>
+  <data name="AccessContactTitre" xml:space="preserve"><value>الملاحظات والاتصال</value></data>
+  <data name="AccessContactTexte" xml:space="preserve"><value>للإبلاغ عن مشكلة في إمكانية الوصول أو طلب بديل، يرجى الاتصال بفريق المنصة عبر مكتب الدعم التابع لمديريتكم.</value></data>
+  <data name="AccessDate" xml:space="preserve"><value>أُعد هذا البيان في 30 نوفمبر 2026.</value></data>
 </root>

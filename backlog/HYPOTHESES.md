@@ -2265,3 +2265,24 @@
 **Hypothèse retenue par défaut** : Navigations servies depuis index.html en cache (gabarit Blazor), mise à jour appliquée au rechargement suivant sans écran dédié ; icônes 192/512 dérivées du logo, sans variante maskable
 **Impact si l'hypothèse est fausse** : Écran de mise à jour et icône maskable à prévoir
 **Réponse utilisateur** : _en attente_
+
+### H-324 · P17-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 11:20
+**Question** : Peut-on ajuster le jeton --text-tertiary de la charte pour le contraste ?
+**Hypothèse retenue par défaut** : Oui, une seule valeur : #9CA3AF (2,5:1) → #667085 (≥ 4,5:1) dans app.gp.css, app.css de la charte intact ; la distinction avec --text-secondary (#6B7280) est réduite ; test de contraste ajouté dans CharteTests
+**Impact si l'hypothèse est fausse** : Décision charte à confirmer par l'utilisateur
+**Réponse utilisateur** : _en attente_
+
+### H-325 · P17-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 11:20
+**Question** : Quelle est la portée de l'audit axe et de la déclaration ?
+**Hypothèse retenue par défaut** : 19 tests (15 pages en français, connexion, accessibilité, 2 pages en arabe), Chromium seul, directeur A0001, base de démonstration avec un projet vide ; déclaration « partiellement conforme » RGAA 4 / WCAG 2.2 AA, contact générique ; audit manuel (lecteur d'écran, clavier, états riches Gantt/diagrammes/graphiques) non fait
+**Impact si l'hypothèse est fausse** : Audit manuel et jeu de données riche à prévoir
+**Réponse utilisateur** : _en attente_
+
+### H-326 · P17-T05
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 11:20
+**Question** : Projet de tests E2E et outillage Playwright ?
+**Hypothèse retenue par défaut** : Troisième projet de tests tests/Gprojet-E2E.Tests (hors suite par défaut, option --avec-e2e de tests-complets.py) ; Microsoft.Playwright 1.55.0 épinglé, Chromium téléchargé hors dépôt ; axe-core 4.10.3 auto-hébergé (MPL-2.0) ; PaletteTests instable une fois (NavigationManager), passe seul
+**Impact si l'hypothèse est fausse** : Installation de Chromium requise pour rejouer l'audit
+**Réponse utilisateur** : _en attente_

@@ -1240,3 +1240,12 @@
 - **2026-11-30 11:00** — Hypothèse H-323 créée pour P17-T04 (bloquante : non).
 - **2026-11-30 11:00** — NOTE P17-T04 — exécuteur sonnet OK (essai 1) : PwaTests 11, front 373/373, build Release 0 avert., publish OK ; non vérifié en navigateur réel ; non commité → verificateur
 - **2026-11-30 11:01** — NOTE P17-T04 — vérificateur OK (essai 1) : front 373/373, build Release 0 avert. ; réserve : lecture hors ligne = coquille seule (choix sécurité), E2E navigateur non joué
+- **2026-11-30 11:01** — NOTE P17-T04 — commit 316c93a
+- **2026-11-30 11:01** — P17-T04 EN_COURS → A_VALIDER — preuve : front 373/373 (dont PwaTests 11), build Release 0 avert., publish OK (vérificateur rejoué); E2E navigateur non joué (hypothèse H-322) ; vérificateur OK; commit 316c93a
+- **2026-11-30 11:01** — P17-T05 NON_FAIT → EN_COURS
+- **2026-11-30 11:01** — NOTE P17-T05 — délégué à general-purpose (modèle sonnet) (essai 1)
+- **2026-11-30 11:20** — Hypothèse H-324 créée pour P17-T05 (bloquante : non).
+- **2026-11-30 11:20** — Hypothèse H-325 créée pour P17-T05 (bloquante : non).
+- **2026-11-30 11:20** — Hypothèse H-326 créée pour P17-T05 (bloquante : non).
+- **2026-11-30 11:20** — NOTE P17-T05 — exécuteur sonnet OK (essai 1) : audit axe exécuté (Chromium), 19/19 après correction (19 en échec avant, color-contrast), front 374/374 ; non commité → verificateur
+- **2026-11-30 11:23** — NOTE P17-T05 — vérificateur OK (essai 1) : E2E axe 19/19 rejoué, front 374/374, build Release 0 avert., clés Access* alignées (13)

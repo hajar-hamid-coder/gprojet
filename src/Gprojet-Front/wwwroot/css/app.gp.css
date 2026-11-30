@@ -8,6 +8,8 @@
     --danger-text: #B91C1C;
     --info-text: #1D4ED8;
     --purple-text: #6D28D9;
+    /* P17-T05 (H-014) : le gris tertiaire d'origine (2,5:1) est trop clair pour les libelles de menu et textes d'aide qui l'utilisent dans app.css (WCAG 1.4.3) ; meme famille de gris, 4,5:1 mini sur les fonds de la charte. */
+    --text-tertiary: #667085;
 }
 
 /* ── BADGES DE STATUT ──

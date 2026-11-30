@@ -1879,4 +1879,17 @@
   <data name="PwaInstallerTexte" xml:space="preserve"><value>Install GestionProjet on this device for faster access.</value></data>
   <data name="PwaPlusTard" xml:space="preserve"><value>Not now</value></data>
   <data name="PwaHorsLigne" xml:space="preserve"><value>Offline: pages open but data is not available.</value></data>
+  <data name="AccessTitre" xml:space="preserve"><value>Accessibility statement</value></data>
+  <data name="AccessLien" xml:space="preserve"><value>Accessibility: partially compliant</value></data>
+  <data name="AccessEtat" xml:space="preserve"><value>Compliance status</value></data>
+  <data name="AccessEtatTexte" xml:space="preserve"><value>GestionProjet is partially compliant with RGAA 4 and WCAG 2.2 level AA. Full compliance is not claimed: the automated audit is done, the manual audit (screen readers, end-to-end keyboard navigation, criteria that cannot be automated) is still to be done.</value></data>
+  <data name="AccessMethodeTitre" xml:space="preserve"><value>Evaluation method</value></data>
+  <data name="AccessMethodeTexte" xml:space="preserve"><value>Automated audit with axe-core (rules wcag2a, wcag2aa, wcag21aa, wcag22aa) run by a Playwright E2E test on the main pages: no serious or critical violation. Pages are also checked in Arabic (right-to-left).</value></data>
+  <data name="AccessLimitesTitre" xml:space="preserve"><value>Known limitations</value></data>
+  <data name="AccessLimite1" xml:space="preserve"><value>Automated tools only cover part of the criteria: diagram editors, the Gantt chart and charts may need a complementary text alternative.</value></data>
+  <data name="AccessLimite2" xml:space="preserve"><value>Only the main pages were audited; secondary pages and error states were not.</value></data>
+  <data name="AccessLimite3" xml:space="preserve"><value>No test with assistive technologies (screen readers) has been carried out yet.</value></data>
+  <data name="AccessContactTitre" xml:space="preserve"><value>Feedback and contact</value></data>
+  <data name="AccessContactTexte" xml:space="preserve"><value>To report an accessibility issue or request an alternative, contact the platform team through your directorate's support desk.</value></data>
+  <data name="AccessDate" xml:space="preserve"><value>Statement established on 30 November 2026.</value></data>
 </root>

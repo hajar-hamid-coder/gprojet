@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests E2E navigateur (Playwright .NET). Le nom contient « E2E » : exclu de la suite par défaut, inclus par tests-complets.py avec l option avec-e2e. -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+    <RootNamespace>Gprojet.E2E.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Playwright" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="FluentAssertions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- axe-core 4.10.3 (MPL-2.0), auto-hébergé : injecté dans la page, jamais chargé depuis Internet. -->
+    <Content Include="axe\axe.min.js" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Construit le backend (et le front qu'il sert) sans référencer son assembly : il est lancé en processus séparé. -->
+    <ProjectReference Include="..\..\src\Gprojet-Backend\Gprojet-Backend.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>
