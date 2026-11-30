@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-30 11:23 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-30 12:00 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ _Mis à jour le 2026-11-30 11:23 par scripts/backlog.py — ne pas modifier à l
 | P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
 | P15 | Qualité, recette et DevSecOps | ✅ VALIDEE | sonnet | 6/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ✅ VALIDEE | sonnet | 7/7 |
-| P17 | Expérience utilisateur transverse et accessibilité | 🔄 EN_COURS | sonnet | 5/8 |
+| P17 | Expérience utilisateur transverse et accessibilité | 🔄 EN_COURS | sonnet | 6/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
 | P19 | Performance, recette finale et mise en production | ⬜ NON_DEMARREE | sonnet | 0/6 |
 
@@ -973,13 +973,13 @@ _Mis à jour le 2026-11-30 11:23 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : test E2E : 0 violation axe « serious » ou « critical » sur les 15 pages principales.
 
 ### P17-T06 · Arabe RTL et revue i18n
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : —
+> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : —
 
 **Explication** : revue complète des traductions, mise en miroir correcte des composants (Gantt, Kanban, fil d'Ariane), formats de date.
 **Test de validation** : test qui échoue si une clé de ressource existe en fr mais pas en en / ar ; capture E2E en arabe sans débordement.
 
 ### P17-T07 · Accueil guidé et aide contextuelle
-> **Statut** : NON_FAIT · **Modèle** : haiku · **Ordre** : 7 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : haiku · **Ordre** : 7 · **Dépend de** : —
 
 **Explication** : parcours d'accueil par rôle, info-bulles d'aide, liens vers le manuel.
 **Test de validation** : tests bUnit : le parcours diffère selon le rôle ; il ne s'affiche qu'une fois.

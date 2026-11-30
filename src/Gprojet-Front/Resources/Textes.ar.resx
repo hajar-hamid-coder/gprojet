@@ -1892,4 +1892,41 @@
   <data name="AccessContactTitre" xml:space="preserve"><value>الملاحظات والاتصال</value></data>
   <data name="AccessContactTexte" xml:space="preserve"><value>للإبلاغ عن مشكلة في إمكانية الوصول أو طلب بديل، يرجى الاتصال بفريق المنصة عبر مكتب الدعم التابع لمديريتكم.</value></data>
   <data name="AccessDate" xml:space="preserve"><value>أُعد هذا البيان في 30 نوفمبر 2026.</value></data>
+  <data name="AccTitre" xml:space="preserve"><value>مرحبًا بك في GestionProjet</value></data>
+  <data name="AccIntro" xml:space="preserve"><value>تعرض هذه الجولة الخطوات الأساسية لدورك. تظهر مرة واحدة فقط، ويمكنك إعادة عرضها من صفحة المساعدة.</value></data>
+  <data name="AccProgression" xml:space="preserve"><value>الخطوة {0} من {1}</value></data>
+  <data name="AccPasser" xml:space="preserve"><value>تخطي</value></data>
+  <data name="AccPrecedent" xml:space="preserve"><value>السابق</value></data>
+  <data name="AccSuivant" xml:space="preserve"><value>التالي</value></data>
+  <data name="AccTerminer" xml:space="preserve"><value>إنهاء</value></data>
+  <data name="AccOuvrir" xml:space="preserve"><value>فتح الصفحة</value></data>
+  <data name="AccChef1Titre" xml:space="preserve"><value>مشاريعك</value></data>
+  <data name="AccChef1Texte" xml:space="preserve"><value>تجمع قائمة المشاريع المشاريع ضمن نطاقك وما هو تحت مسؤوليتك.</value></data>
+  <data name="AccChef2Titre" xml:space="preserve"><value>إنشاء مشروع</value></data>
+  <data name="AccChef2Texte" xml:space="preserve"><value>يُنشئ الرؤساء المشروع من قائمة المشاريع.</value></data>
+  <data name="AccChef3Titre" xml:space="preserve"><value>التكليف المتسلسل</value></data>
+  <data name="AccChef3Texte" xml:space="preserve"><value>كلّف مشروعًا لأقسامك أو مصالحك: يردّ كل طرف ضمن نطاقه الخاص.</value></data>
+  <data name="AccChef4Titre" xml:space="preserve"><value>متابعة التقدم</value></data>
+  <data name="AccChef4Texte" xml:space="preserve"><value>يعرض التقرير التقدم وأيام العمل والنقاط التي تستدعي الانتباه ضمن نطاقك.</value></data>
+  <data name="AccAgent1Titre" xml:space="preserve"><value>يومي</value></data>
+  <data name="AccAgent1Texte" xml:space="preserve"><value>مواعيد اليوم، والتذاكر التي يجب معالجتها، والوقت الذي يجب إدخاله.</value></data>
+  <data name="AccAgent2Titre" xml:space="preserve"><value>إدخال وقتي</value></data>
+  <data name="AccAgent2Texte" xml:space="preserve"><value>أدخل الوقت المستغرق، بأيام العمل، في المهام والتذاكر المسندة إليك.</value></data>
+  <data name="AccAgent3Titre" xml:space="preserve"><value>مهامي وتذاكري</value></data>
+  <data name="AccAgent3Texte" xml:space="preserve"><value>اعثر على المهام والتذاكر المسندة إليك وصفِّها في العروض.</value></data>
+  <data name="AccAgent4Titre" xml:space="preserve"><value>المساعدة والاختصارات</value></data>
+  <data name="AccAgent4Texte" xml:space="preserve"><value>الدليل واختصارات لوحة المفاتيح وبيان إمكانية الوصول موجودة في صفحة المساعدة.</value></data>
+  <data name="AideBouton" xml:space="preserve"><value>مساعدة</value></data>
+  <data name="AideLien" xml:space="preserve"><value>الدليل والمساعدة</value></data>
+  <data name="AideTitre" xml:space="preserve"><value>المساعدة والدليل</value></data>
+  <data name="AideParcoursTitre" xml:space="preserve"><value>جولة الترحيب</value></data>
+  <data name="AideParcoursTexte" xml:space="preserve"><value>تعرض الجولة خطوات دورك. يمكنك إعادة تشغيلها في أي وقت.</value></data>
+  <data name="AideRejouer" xml:space="preserve"><value>إعادة عرض جولة الترحيب</value></data>
+  <data name="AideRaccourcisTitre" xml:space="preserve"><value>اختصارات لوحة المفاتيح</value></data>
+  <data name="AideRaccourcisTexte" xml:space="preserve"><value>يفتح Ctrl + K البحث العام، ويعرض الرمز ؟ القائمة الكاملة للاختصارات.</value></data>
+  <data name="AideAccessTitre" xml:space="preserve"><value>إمكانية الوصول</value></data>
+  <data name="AideAccessTexte" xml:space="preserve"><value>يفصّل بيان إمكانية الوصول مستوى المطابقة والقيود المعروفة.</value></data>
+  <data name="AideAccessLien" xml:space="preserve"><value>اقرأ بيان إمكانية الوصول</value></data>
+  <data name="AideInfoTemps" xml:space="preserve"><value>أدخل الوقت المستغرق، بأيام العمل، في المهام والتذاكر المسندة إليك.</value></data>
+  <data name="AideInfoProjets" xml:space="preserve"><value>المشاريع ضمن نطاقك وما هو تحت مسؤوليتك. يُنشئ الرؤساء المشاريع.</value></data>
 </root>

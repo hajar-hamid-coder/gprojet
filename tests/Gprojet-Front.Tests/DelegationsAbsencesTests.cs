@@ -73,6 +73,7 @@ public sealed class DelegationsAbsencesTests : BunitContext
         Services.AddSingleton<UtilisateurCourantState>();
         Services.AddSingleton<Gprojet.Front.Services.FavorisNavigationService>();
         Services.AddSingleton<Gprojet.Front.Services.PwaService>();
+        Services.AddSingleton<Gprojet.Front.Services.ParcoursAccueilService>();
         Services.AddSingleton(new BffApiClient(new HttpClient { BaseAddress = new Uri("http://localhost/") }));
         Services.AddSingleton(new OrganisationApiClient(new HttpClient(new Simule((r, corps) =>
         {

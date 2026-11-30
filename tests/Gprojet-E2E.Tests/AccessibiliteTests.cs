@@ -73,7 +73,7 @@ public sealed class AccessibiliteTests(HoteE2E hote)
         return await ExecuterAxeAsync(page);
     }
 
-    private static async Task<List<string>> ExecuterAxeAsync(IPage page)
+    internal static async Task<List<string>> ExecuterAxeAsync(IPage page)
     {
         await page.EvaluateAsync(Axe);
         var json = await page.EvaluateAsync<JsonElement>(

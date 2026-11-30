@@ -1,0 +1,27 @@
+@inject IStringLocalizer<Textes> T
+
+<span class="info-aide" @onmouseenter="() => Montrer(true)" @onmouseleave="() => Montrer(false)">
+    <button type="button" class="info-aide-bouton" aria-label="@T["AideBouton"]" aria-describedby="@_bulleId"
+            @onfocus="() => Montrer(true)" @onblur="() => Montrer(false)" @onkeydown="SurTouche">
+        <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+    </button>
+    <span role="tooltip" id="@_bulleId" class="info-aide-bulle" hidden="@(!_ouverte)">@Texte</span>
+</span>
+
+@code {
+    private readonly string _bulleId = "aide-" + Guid.NewGuid().ToString("N")[..8];
+    private bool _ouverte;
+
+    [Parameter, EditorRequired] public string Texte { get; set; } = "";
+
+    private void Montrer(bool ouverte) => _ouverte = ouverte;
+
+    // Échap ferme l'info-bulle sans déplacer le focus (WCAG 1.4.13 : contenu au survol fermable).
+    private void SurTouche(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            _ouverte = false;
+        }
+    }
+}

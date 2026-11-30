@@ -66,13 +66,20 @@ public sealed class HoteE2E : IAsyncLifetime
     }
 
     /// <summary>Contexte navigateur déjà connecté (formulaire de connexion de développement) avec le matricule donné.</summary>
-    public async Task<IBrowserContext> ContexteConnecteAsync(string matricule, string locale = "fr-FR")
+    public async Task<IBrowserContext> ContexteConnecteAsync(string matricule, string locale = "fr-FR", bool accueilDejaVu = true)
     {
         var ctx = await Navigateur.NewContextAsync(new() { BaseURL = Url, Locale = locale, ViewportSize = new() { Width = 1366, Height = 900 } });
         // La langue de l'application vient du cookie gp.culture (liste blanche), pas de la locale du navigateur.
         if (locale is "ar-MA" or "en")
         {
             await ctx.AddCookiesAsync([new() { Name = "gp.culture", Value = locale, Url = Url }]);
+        }
+
+        // Parcours d'accueil (une fois par utilisateur) pré-marqué comme vu : sinon il recouvre l'écran et intercepte les clics.
+        // Seul le test du parcours lui-même démarre dans un contexte vierge (accueilDejaVu : false).
+        if (accueilDejaVu)
+        {
+            await ctx.AddInitScriptAsync("(() => { const lire = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return typeof k === 'string' && k.startsWith('gp.accueil.') ? '1' : lire.call(this, k); }; })();");
         }
 
         var page = await ctx.NewPageAsync();

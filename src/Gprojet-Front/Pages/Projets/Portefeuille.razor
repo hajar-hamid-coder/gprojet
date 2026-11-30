@@ -4,6 +4,7 @@
 @using Gprojet.Backend.Contracts.Organisation
 @using Gprojet.Backend.Contracts.Projets
 @using Gprojet.Front.Api
+@using Gprojet.Front.Components
 @using Gprojet.Front.Models.Projets
 @using Gprojet.Front.Services
 @using Microsoft.AspNetCore.Components.Authorization
@@ -17,6 +18,7 @@
 <PageTitle>@T["PfTitre"]</PageTitle>
 <div class="page-header">
     <h1>@T["PfTitre"]</h1>
+    <InfoAide Texte="@T["AideInfoProjets"]" />
     <span class="subtitle">@T["PfSousTitre"]</span>
     <AuthorizeView Policy="@RolesApplication.PolitiquePeutCreerProjet">
         <a class="toolbar-btn primary" href="projets/nouveau"><i class="fa-solid fa-plus" aria-hidden="true"></i> @T["PfNouveau"]</a>

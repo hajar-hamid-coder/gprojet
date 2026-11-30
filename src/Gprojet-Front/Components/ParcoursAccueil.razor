@@ -1,0 +1,54 @@
+@using Gprojet.Front.Models
+@using Gprojet.Front.Services
+@implements IDisposable
+@inject ParcoursAccueilService Accueil
+@inject IStringLocalizer<Textes> T
+@inject NavigationManager Navigation
+
+@if (Accueil.Visible && Accueil.Etapes.Count > 0)
+{
+    <Dialogue Titre="@T["AccTitre"]" OnFermer="Fermer">
+        <div class="accueil-corps">
+            <p>@T["AccIntro"]</p>
+            <p class="accueil-progression">@T["AccProgression", Accueil.Pas + 1, Accueil.Etapes.Count]</p>
+            <h4>@T[EtapeCourante.CleTitre]</h4>
+            <p>@T[EtapeCourante.CleTexte]</p>
+            <div class="accueil-actions">
+                <button type="button" class="toolbar-btn" @onclick="Accueil.Precedent" disabled="@(Accueil.Pas == 0)">@T["AccPrecedent"]</button>
+                <button type="button" class="toolbar-btn" @onclick="() => OuvrirAsync(EtapeCourante.Href)">@T["AccOuvrir"]</button>
+                @if (Accueil.EstDernierePas)
+                {
+                    <button type="button" class="toolbar-btn primary" @onclick="Fermer">@T["AccTerminer"]</button>
+                }
+                else
+                {
+                    <button type="button" class="toolbar-btn primary" @onclick="Accueil.Suivant">@T["AccSuivant"]</button>
+                }
+                <button type="button" class="toolbar-btn" @onclick="Fermer">@T["AccPasser"]</button>
+            </div>
+        </div>
+    </Dialogue>
+}
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        Accueil.Change += SurChangement;
+        await Accueil.ChargerAsync();
+    }
+
+    // Appelé depuis les gestionnaires d'événements ou au chargement : repasse sur le contexte de rendu.
+    private void SurChangement() => _ = InvokeAsync(StateHasChanged);
+
+    private EtapeAccueil EtapeCourante => Accueil.Etapes[Accueil.Pas];
+
+    private Task Fermer() => Accueil.FermerAsync();
+
+    private async Task OuvrirAsync(string href)
+    {
+        await Accueil.FermerAsync();
+        Navigation.NavigateTo(href);
+    }
+
+    public void Dispose() => Accueil.Change -= SurChangement;
+}

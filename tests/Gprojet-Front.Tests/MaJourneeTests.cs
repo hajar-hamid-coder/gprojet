@@ -90,6 +90,7 @@ public sealed class MaJourneeTests : BunitContext
         Services.AddSingleton<UtilisateurCourantState>();
         Services.AddSingleton<FavorisNavigationService>();
         Services.AddSingleton<PwaService>();
+        Services.AddSingleton<ParcoursAccueilService>();
         JSInterop.Mode = JSRuntimeMode.Loose;
     }
 

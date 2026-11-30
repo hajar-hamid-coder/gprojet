@@ -2307,3 +2307,24 @@
 **Hypothèse retenue par défaut** : 17 pages/vues × 3 largeurs en arabe, Chromium seul, base de démonstration sans tâche ni ticket (Kanban/Gantt/PERT vides) ; non vérifiés : glisser-déposer RTL, barres du Gantt, graphiques Chart.js, dialogues et palette ouverts, impression, lecteurs d'écran RTL ; code projet PRJ-… coupé sur 3 lignes dans l'en-tête de fiche à 1280 px (non corrigé)
 **Impact si l'hypothèse est fausse** : Contrôle manuel RTL avec données réelles à prévoir
 **Réponse utilisateur** : _en attente_
+
+### H-330 · P17-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 12:08
+**Question** : Qui voit le parcours d'accueil et quel contenu selon le rôle ?
+**Hypothèse retenue par défaut** : Utilisateurs authentifiés avec identifiant seulement ; « chef » = DIRECTEUR, CHEF_DIVISION, CHEF_SERVICE, RESPONSABLE_ENTITE, sinon parcours agent (Ma journée, Temps, Tâches, Aide) ; étapes « Affecter en cascade » et « Créer un projet » conditionnées aux droits (mêmes gardes que le menu) en supposant que le BFF émet ces claims
+**Impact si l'hypothèse est fausse** : Parcours à ajuster selon les rôles réels
+**Réponse utilisateur** : _en attente_
+
+### H-331 · P17-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 12:08
+**Question** : Quand le parcours est-il marqué comme vu, et sans stockage ?
+**Hypothèse retenue par défaut** : À toute fermeture (Passer, croix, Échap, Terminer, ouverture d'une page) ; stockage local par utilisateur ; stockage indisponible : une fois par chargement de page, sans boucle
+**Impact si l'hypothèse est fausse** : Rejouable depuis /aide
+**Réponse utilisateur** : _en attente_
+
+### H-332 · P17-T07
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 12:08
+**Question** : Où est le manuel utilisateur ?
+**Hypothèse retenue par défaut** : Aucun manuel dans l'application : page /aide très courte (revoir le parcours, raccourcis, lien /accessibilite), aucune URL externe ; info-bulles « ? » sur Portefeuille et Feuille de temps seulement ; arabe rédigé sans relecture native
+**Impact si l'hypothèse est fausse** : Manuel complet et plus d'info-bulles à prévoir
+**Réponse utilisateur** : _en attente_

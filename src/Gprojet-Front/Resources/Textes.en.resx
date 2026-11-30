@@ -1892,4 +1892,41 @@
   <data name="AccessContactTitre" xml:space="preserve"><value>Feedback and contact</value></data>
   <data name="AccessContactTexte" xml:space="preserve"><value>To report an accessibility issue or request an alternative, contact the platform team through your directorate's support desk.</value></data>
   <data name="AccessDate" xml:space="preserve"><value>Statement established on 30 November 2026.</value></data>
+  <data name="AccTitre" xml:space="preserve"><value>Welcome to GestionProjet</value></data>
+  <data name="AccIntro" xml:space="preserve"><value>This tour presents the key steps for your role. It is shown only once: you can see it again from the Help page.</value></data>
+  <data name="AccProgression" xml:space="preserve"><value>Step {0} of {1}</value></data>
+  <data name="AccPasser" xml:space="preserve"><value>Skip</value></data>
+  <data name="AccPrecedent" xml:space="preserve"><value>Previous</value></data>
+  <data name="AccSuivant" xml:space="preserve"><value>Next</value></data>
+  <data name="AccTerminer" xml:space="preserve"><value>Finish</value></data>
+  <data name="AccOuvrir" xml:space="preserve"><value>Open the page</value></data>
+  <data name="AccChef1Titre" xml:space="preserve"><value>Your projects</value></data>
+  <data name="AccChef1Texte" xml:space="preserve"><value>The project list gathers those in your scope and those below you.</value></data>
+  <data name="AccChef2Titre" xml:space="preserve"><value>Create a project</value></data>
+  <data name="AccChef2Texte" xml:space="preserve"><value>Heads create a project from the project list.</value></data>
+  <data name="AccChef3Titre" xml:space="preserve"><value>Assign in cascade</value></data>
+  <data name="AccChef3Texte" xml:space="preserve"><value>Assign a project to your divisions or services: each one answers within its own scope.</value></data>
+  <data name="AccChef4Titre" xml:space="preserve"><value>Track progress</value></data>
+  <data name="AccChef4Texte" xml:space="preserve"><value>Reporting shows progress, man-days and points of attention in your scope.</value></data>
+  <data name="AccAgent1Titre" xml:space="preserve"><value>My day</value></data>
+  <data name="AccAgent1Texte" xml:space="preserve"><value>Today's deadlines, the tickets to handle and the time to enter.</value></data>
+  <data name="AccAgent2Titre" xml:space="preserve"><value>Enter my time</value></data>
+  <data name="AccAgent2Texte" xml:space="preserve"><value>Enter the time spent, in man-days, on the tasks and tickets assigned to you.</value></data>
+  <data name="AccAgent3Titre" xml:space="preserve"><value>My tasks and tickets</value></data>
+  <data name="AccAgent3Texte" xml:space="preserve"><value>Find the tasks and tickets assigned to you and filter them in views.</value></data>
+  <data name="AccAgent4Titre" xml:space="preserve"><value>Help and shortcuts</value></data>
+  <data name="AccAgent4Texte" xml:space="preserve"><value>The manual, keyboard shortcuts and the accessibility statement are on the Help page.</value></data>
+  <data name="AideBouton" xml:space="preserve"><value>Help</value></data>
+  <data name="AideLien" xml:space="preserve"><value>Manual and help</value></data>
+  <data name="AideTitre" xml:space="preserve"><value>Help and manual</value></data>
+  <data name="AideParcoursTitre" xml:space="preserve"><value>Welcome tour</value></data>
+  <data name="AideParcoursTexte" xml:space="preserve"><value>The tour presents the steps for your role. You can replay it at any time.</value></data>
+  <data name="AideRejouer" xml:space="preserve"><value>Show the welcome tour again</value></data>
+  <data name="AideRaccourcisTitre" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="AideRaccourcisTexte" xml:space="preserve"><value>Ctrl + K opens global search; ? shows the full list of shortcuts.</value></data>
+  <data name="AideAccessTitre" xml:space="preserve"><value>Accessibility</value></data>
+  <data name="AideAccessTexte" xml:space="preserve"><value>The accessibility statement details the compliance level and known limits.</value></data>
+  <data name="AideAccessLien" xml:space="preserve"><value>Read the accessibility statement</value></data>
+  <data name="AideInfoTemps" xml:space="preserve"><value>Enter the time spent, in man-days, on the tasks and tickets assigned to you.</value></data>
+  <data name="AideInfoProjets" xml:space="preserve"><value>Projects in your scope and below it. Heads create projects.</value></data>
 </root>

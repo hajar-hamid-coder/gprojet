@@ -1892,4 +1892,41 @@
   <data name="AccessContactTitre" xml:space="preserve"><value>Retour d'information et contact</value></data>
   <data name="AccessContactTexte" xml:space="preserve"><value>Pour signaler un défaut d'accessibilité ou demander une alternative, contactez l'équipe de la plateforme par le service d'assistance de votre direction.</value></data>
   <data name="AccessDate" xml:space="preserve"><value>Déclaration établie le 30 novembre 2026.</value></data>
+  <data name="AccTitre" xml:space="preserve"><value>Bienvenue sur GestionProjet</value></data>
+  <data name="AccIntro" xml:space="preserve"><value>Ce parcours présente les étapes clés de votre rôle. Il ne s'affiche qu'une fois : vous pourrez le revoir depuis la page Aide.</value></data>
+  <data name="AccProgression" xml:space="preserve"><value>Étape {0} sur {1}</value></data>
+  <data name="AccPasser" xml:space="preserve"><value>Passer</value></data>
+  <data name="AccPrecedent" xml:space="preserve"><value>Précédent</value></data>
+  <data name="AccSuivant" xml:space="preserve"><value>Suivant</value></data>
+  <data name="AccTerminer" xml:space="preserve"><value>Terminer</value></data>
+  <data name="AccOuvrir" xml:space="preserve"><value>Ouvrir la page</value></data>
+  <data name="AccChef1Titre" xml:space="preserve"><value>Vos projets</value></data>
+  <data name="AccChef1Texte" xml:space="preserve"><value>La liste des projets réunit ceux de votre périmètre et de ce qui est en dessous de vous.</value></data>
+  <data name="AccChef2Titre" xml:space="preserve"><value>Créer un projet</value></data>
+  <data name="AccChef2Texte" xml:space="preserve"><value>Les chefs créent un projet depuis la liste des projets.</value></data>
+  <data name="AccChef3Titre" xml:space="preserve"><value>Affecter en cascade</value></data>
+  <data name="AccChef3Texte" xml:space="preserve"><value>Affectez un projet à vos divisions ou services : chacun répond dans son propre périmètre.</value></data>
+  <data name="AccChef4Titre" xml:space="preserve"><value>Suivre le pilotage</value></data>
+  <data name="AccChef4Texte" xml:space="preserve"><value>Le reporting présente l'avancement, les jours-homme et les points d'attention de votre périmètre.</value></data>
+  <data name="AccAgent1Titre" xml:space="preserve"><value>Ma journée</value></data>
+  <data name="AccAgent1Texte" xml:space="preserve"><value>Vos échéances du jour, vos tickets à traiter et le temps à saisir.</value></data>
+  <data name="AccAgent2Titre" xml:space="preserve"><value>Saisir mon temps</value></data>
+  <data name="AccAgent2Texte" xml:space="preserve"><value>Saisissez le temps passé, en jours-homme, sur les tâches et tickets qui vous sont affectés.</value></data>
+  <data name="AccAgent3Titre" xml:space="preserve"><value>Mes tâches et tickets</value></data>
+  <data name="AccAgent3Texte" xml:space="preserve"><value>Retrouvez les tâches et tickets qui vous sont affectés et filtrez-les dans les vues.</value></data>
+  <data name="AccAgent4Titre" xml:space="preserve"><value>Aide et raccourcis</value></data>
+  <data name="AccAgent4Texte" xml:space="preserve"><value>Le manuel, les raccourcis clavier et la déclaration d'accessibilité sont dans la page Aide.</value></data>
+  <data name="AideBouton" xml:space="preserve"><value>Aide</value></data>
+  <data name="AideLien" xml:space="preserve"><value>Manuel et aide</value></data>
+  <data name="AideTitre" xml:space="preserve"><value>Aide et manuel</value></data>
+  <data name="AideParcoursTitre" xml:space="preserve"><value>Parcours d'accueil</value></data>
+  <data name="AideParcoursTexte" xml:space="preserve"><value>Le parcours présente les étapes de votre rôle. Vous pouvez le revoir à tout moment.</value></data>
+  <data name="AideRejouer" xml:space="preserve"><value>Revoir le parcours d'accueil</value></data>
+  <data name="AideRaccourcisTitre" xml:space="preserve"><value>Raccourcis clavier</value></data>
+  <data name="AideRaccourcisTexte" xml:space="preserve"><value>Ctrl + K ouvre la recherche globale ; ? affiche la liste complète des raccourcis.</value></data>
+  <data name="AideAccessTitre" xml:space="preserve"><value>Accessibilité</value></data>
+  <data name="AideAccessTexte" xml:space="preserve"><value>La déclaration d'accessibilité détaille le niveau de conformité et les limites connues.</value></data>
+  <data name="AideAccessLien" xml:space="preserve"><value>Lire la déclaration d'accessibilité</value></data>
+  <data name="AideInfoTemps" xml:space="preserve"><value>Saisissez le temps passé, en jours-homme, sur les tâches et tickets qui vous sont affectés.</value></data>
+  <data name="AideInfoProjets" xml:space="preserve"><value>Projets de votre périmètre et de ce qui est en dessous de vous. Les chefs créent les projets.</value></data>
 </root>

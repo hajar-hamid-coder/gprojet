@@ -42,6 +42,7 @@ public sealed partial class I18nTests : BunitContext
         Services.AddSingleton<Gprojet.Front.State.UtilisateurCourantState>();
         Services.AddSingleton<Gprojet.Front.Services.FavorisNavigationService>();
         Services.AddSingleton<Gprojet.Front.Services.PwaService>();
+        Services.AddSingleton<Gprojet.Front.Services.ParcoursAccueilService>();
         JSInterop.Mode = JSRuntimeMode.Loose;
         Services.AddCascadingAuthenticationState();
         Services.AddSingleton<AuthenticationStateProvider>(new Fournisseur());

@@ -1,0 +1,21 @@
+@page "/aide"
+@using Gprojet.Front.Services
+@inject IStringLocalizer<Textes> T
+@inject ParcoursAccueilService Accueil
+
+<PageTitle>@T["AideTitre"]</PageTitle>
+<h1>@T["AideTitre"]</h1>
+<div class="card-container">
+    <h2>@T["AideParcoursTitre"]</h2>
+    <p>@T["AideParcoursTexte"]</p>
+    <button type="button" class="toolbar-btn primary" @onclick="Rejouer">@T["AideRejouer"]</button>
+    <h2>@T["AideRaccourcisTitre"]</h2>
+    <p>@T["AideRaccourcisTexte"]</p>
+    <h2>@T["AideAccessTitre"]</h2>
+    <p>@T["AideAccessTexte"]</p>
+    <p><a href="accessibilite">@T["AideAccessLien"]</a></p>
+</div>
+
+@code {
+    private void Rejouer() => Accueil.Rejouer();
+}

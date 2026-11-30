@@ -1258,3 +1258,14 @@
 - **2026-11-30 11:53** — Hypothèse H-329 créée pour P17-T06 (bloquante : non).
 - **2026-11-30 11:53** — NOTE P17-T06 — exécuteur sonnet OK (essai 1) : front 377/377, E2E 36/36 (axe + 17 ArabeRtlTests), build Release 0 avert. ; constat : les tests axe arabe de T05 tournaient en français (cookie gp.culture) → corrigé ; non commité → verificateur
 - **2026-11-30 11:59** — NOTE P17-T06 — vérificateur OK (essai 1) : front 377/377, E2E 36/36, build Release 0 avert., charte intacte
+- **2026-11-30 11:59** — NOTE P17-T06 — commit 66d9dd7
+- **2026-11-30 11:59** — P17-T06 EN_COURS → A_VALIDER — preuve : front 377/377, E2E 36/36 (17 ArabeRtlTests ar-MA 3 largeurs sans débordement + axe en vrai arabe, rejoué par le vérificateur), build Release 0 avert. ; relecture native et états riches non faits ; vérificateur OK; commit 66d9dd7
+- **2026-11-30 12:00** — P17-T07 NON_FAIT → EN_COURS
+- **2026-11-30 12:00** — NOTE P17-T07 — délégué à general-purpose (modèle haiku) (essai 1)
+- **2026-11-30 12:08** — Hypothèse H-330 créée pour P17-T07 (bloquante : non).
+- **2026-11-30 12:08** — Hypothèse H-331 créée pour P17-T07 (bloquante : non).
+- **2026-11-30 12:08** — Hypothèse H-332 créée pour P17-T07 (bloquante : non).
+- **2026-11-30 12:08** — NOTE P17-T07 — exécuteur haiku OK (essai 1) : AccueilGuideTests 11, front 388/388, build Release 0 avert. ; non commité → verificateur (E2E à rejouer : le dialogue d'accueil peut perturber axe/RTL en contexte vierge)
+- **2026-11-30 12:20** — NOTE P17-T07 — vérificateur KO (essai 1) : le dialogue d'accueil s'ouvre sur contexte Playwright vierge et intercepte les clics, 3 échecs E2E (ArabeRtlTests planification gantt/kanban/pert) → pré-marquer le parcours comme vu dans HoteE2E + test E2E du dialogue ouvert
+- **2026-11-30 12:25** — NOTE P17-T07 — renvoyé à l'exécuteur (essai 2) : HoteE2E pré-marque le parcours vu, AccueilE2ETests ajouté (axe sur dialogue ouvert, Échap, rechargement) ; E2E 37/37, front 388/388 → verificateur
+- **2026-11-30 12:30** — NOTE P17-T07 — vérificateur OK (essai 2) : E2E 37/37, front 388/388, build Release 0 avert.

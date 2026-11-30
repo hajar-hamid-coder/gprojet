@@ -60,6 +60,7 @@ builder.Services.AddScoped<NotificationsService>();
 builder.Services.AddScoped<RechercheService>();
 builder.Services.AddScoped<FavorisNavigationService>();
 builder.Services.AddScoped<PwaService>();
+builder.Services.AddScoped<ParcoursAccueilService>();
 builder.Services.AddScoped<MaJourneeService>();
 builder.Services.AddScoped<VuesService>();
 builder.Services.AddScoped<EditeurDiagrammeService>();
