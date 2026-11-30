@@ -1278,3 +1278,8 @@
 - **2026-11-30 12:45** — Hypothèse H-335 créée pour P17-T08 (bloquante : non).
 - **2026-11-30 12:45** — NOTE P17-T08 — exécuteur sonnet OK (essai 1) : E2E 43/43 (37+6 ParcoursCritiquesTests), 4 min 14 s ; docker compose NON utilisé (démon arrêté) ; pas d'UI de création phase/tâche/ticket ; non commité → verificateur
 - **2026-11-30 12:50** — NOTE P17-T08 — vérificateur OK (essai 1) : E2E 43/43 rejoué (4 min 11 s) ; critère docker compose non satisfait à la lettre (démon arrêté, hôte local acceptable comme substitut)
+- **2026-11-30 12:50** — NOTE P17-T08 — commit d8c9ecc
+- **2026-11-30 12:50** — Phase P17 terminée par Claude : en attente de validation utilisateur (`/valider-phase P17`).
+- **2026-11-30 12:50** — P17-T08 EN_COURS → A_VALIDER — preuve : dotnet test tests/Gprojet-E2E.Tests → 43/43 (37+6 ParcoursCritiquesTests), 4 min 11 s, rejoué par le vérificateur sur l'hôte local pg-test --demo ; docker compose NON utilisé (démon arrêté, H-333) ; vérificateur OK; commit d8c9ecc
+- **2026-11-30 12:59** — Suite complète P17 : ECHEC — 1663/1664 réussis, 1 échec(s), 0 ignoré(s), 8.8 min
+- **2026-11-30 14:03** — Phase P17 VALIDÉE par l'utilisateur.

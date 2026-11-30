@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-30 12:30 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-30 14:03 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ _Mis à jour le 2026-11-30 12:30 par scripts/backlog.py — ne pas modifier à l
 | P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
 | P15 | Qualité, recette et DevSecOps | ✅ VALIDEE | sonnet | 6/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ✅ VALIDEE | sonnet | 7/7 |
-| P17 | Expérience utilisateur transverse et accessibilité | 🔄 EN_COURS | sonnet | 7/8 |
+| P17 | Expérience utilisateur transverse et accessibilité | ✅ VALIDEE | sonnet | 8/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
 | P19 | Performance, recette finale et mise en production | ⬜ NON_DEMARREE | sonnet | 0/6 |
 
@@ -938,54 +938,54 @@ _Mis à jour le 2026-11-30 12:30 par scripts/backlog.py — ne pas modifier à l
 ---
 
 ## Phase P17 · Expérience utilisateur transverse et accessibilité
-> **Statut phase** : EN_COURS · **Modèle conseillé** : sonnet
+> **Statut phase** : VALIDEE · **Modèle conseillé** : sonnet
 
 **Objectif** : recherche, productivité, PWA, accessibilité RGAA, tests E2E. **Livrable** : application fluide et accessible.
 
 ### P17-T01 · Recherche globale et palette de commandes
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 1 · **Dépend de** : —
 
 **Explication** : recherche plein texte PostgreSQL (configuration française, `tsvector` + index GIN) filtrée par périmètre ; palette Ctrl+K (navigation, actions) ; raccourcis clavier documentés.
 **Test de validation** : tests : la recherche « affectation » trouve « affecter » (racinisation) ; aucun résultat hors périmètre ; test bUnit de la palette au clavier.
 
 ### P17-T02 · Vues enregistrées et filtres avancés
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 2 · **Dépend de** : —
 
 **Explication** : filtres combinables, vues personnelles et partagées, langage de requête simple (`statut = EN_COURS ET priorite >= HAUTE`) avec analyseur et messages d'erreur.
 **Test de validation** : tests de l'analyseur (requêtes valides et invalides) ; une vue partagée respecte le périmètre de chaque lecteur.
 
 ### P17-T03 · Favoris, récents, « Ma journée »
-> **Statut** : A_VALIDER · **Modèle** : haiku · **Ordre** : 3 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : haiku · **Ordre** : 3 · **Dépend de** : —
 
 **Explication** : favoris, éléments récents, page « Ma journée » (tickets du jour, réunions, temps à saisir).
 **Test de validation** : tests bUnit : un favori ajouté apparaît dans le menu ; « Ma journée » liste les échéances du jour.
 
 ### P17-T04 · PWA
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : —
 
 **Explication** : manifeste, service worker (cache des ressources statiques, lecture hors ligne des derniers éléments consultés), invitation d'installation.
 **Test de validation** : le manifeste est valide (champs requis) ; test E2E : page consultée accessible hors ligne en lecture.
 
 ### P17-T05 · Audit et corrections d'accessibilité
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 5 · **Dépend de** : —
 
 **Explication** : audit automatisé axe-core via Playwright .NET sur les pages principales, corrections, déclaration d'accessibilité (RGAA / WCAG 2.2 AA).
 **Test de validation** : test E2E : 0 violation axe « serious » ou « critical » sur les 15 pages principales.
 
 ### P17-T06 · Arabe RTL et revue i18n
-> **Statut** : A_VALIDER · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 6 · **Dépend de** : —
 
 **Explication** : revue complète des traductions, mise en miroir correcte des composants (Gantt, Kanban, fil d'Ariane), formats de date.
 **Test de validation** : test qui échoue si une clé de ressource existe en fr mais pas en en / ar ; capture E2E en arabe sans débordement.
 
 ### P17-T07 · Accueil guidé et aide contextuelle
-> **Statut** : A_VALIDER · **Modèle** : haiku · **Ordre** : 7 · **Dépend de** : —
+> **Statut** : VALIDE · **Modèle** : haiku · **Ordre** : 7 · **Dépend de** : —
 
 **Explication** : parcours d'accueil par rôle, info-bulles d'aide, liens vers le manuel.
 **Test de validation** : tests bUnit : le parcours diffère selon le rôle ; il ne s'affiche qu'une fois.
 
 ### P17-T08 · Tests E2E des parcours critiques
-> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P17-T05
+> **Statut** : VALIDE · **Modèle** : sonnet · **Ordre** : 8 · **Dépend de** : P17-T05
 
 **Explication** : Playwright .NET : création projet → affectation en cascade → équipe → phases / tâches / tickets → saisie et validation des temps → tableau de bord directeur.
 **Test de validation** : `dotnet test tests/Gprojet-E2E` vert sur l'environnement docker compose.
