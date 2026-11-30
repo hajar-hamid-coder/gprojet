@@ -19,7 +19,7 @@
 
 <!-- RESUME:DEBUT -->
 
-_Mis à jour le 2026-11-30 10:44 par scripts/backlog.py — ne pas modifier à la main._
+_Mis à jour le 2026-11-30 10:54 par scripts/backlog.py — ne pas modifier à la main._
 
 | Phase | Titre | Statut | Modèle | Avancement |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ _Mis à jour le 2026-11-30 10:44 par scripts/backlog.py — ne pas modifier à l
 | P14 | Cadrage, exigences et conception des écrans | ✅ VALIDEE | sonnet | 6/6 |
 | P15 | Qualité, recette et DevSecOps | ✅ VALIDEE | sonnet | 6/6 |
 | P16 | Documentation, méthodes agiles, automatisation et API | ✅ VALIDEE | sonnet | 7/7 |
-| P17 | Expérience utilisateur transverse et accessibilité | 🔄 EN_COURS | sonnet | 2/8 |
+| P17 | Expérience utilisateur transverse et accessibilité | 🔄 EN_COURS | sonnet | 3/8 |
 | P18 | Sécurité Keycloak et durcissement | ⬜ NON_DEMARREE | opus | 0/7 |
 | P19 | Performance, recette finale et mise en production | ⬜ NON_DEMARREE | sonnet | 0/6 |
 
@@ -955,13 +955,13 @@ _Mis à jour le 2026-11-30 10:44 par scripts/backlog.py — ne pas modifier à l
 **Test de validation** : tests de l'analyseur (requêtes valides et invalides) ; une vue partagée respecte le périmètre de chaque lecteur.
 
 ### P17-T03 · Favoris, récents, « Ma journée »
-> **Statut** : EN_COURS · **Modèle** : haiku · **Ordre** : 3 · **Dépend de** : —
+> **Statut** : A_VALIDER · **Modèle** : haiku · **Ordre** : 3 · **Dépend de** : —
 
 **Explication** : favoris, éléments récents, page « Ma journée » (tickets du jour, réunions, temps à saisir).
 **Test de validation** : tests bUnit : un favori ajouté apparaît dans le menu ; « Ma journée » liste les échéances du jour.
 
 ### P17-T04 · PWA
-> **Statut** : NON_FAIT · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : —
+> **Statut** : EN_COURS · **Modèle** : sonnet · **Ordre** : 4 · **Dépend de** : —
 
 **Explication** : manifeste, service worker (cache des ressources statiques, lecture hors ligne des derniers éléments consultés), invitation d'installation.
 **Test de validation** : le manifeste est valide (champs requis) ; test E2E : page consultée accessible hors ligne en lecture.

@@ -1874,4 +1874,9 @@
   <data name="MjTempsOk" xml:space="preserve"><value>Time logged for today.</value></data>
   <data name="MjTempsNonConcerne" xml:space="preserve"><value>No time entry expected today.</value></data>
   <data name="MjSaisirTemps" xml:space="preserve"><value>Log my time</value></data>
+  <data name="PwaInstaller" xml:space="preserve"><value>Install the app</value></data>
+  <data name="PwaInstallerTitre" xml:space="preserve"><value>Install GestionProjet</value></data>
+  <data name="PwaInstallerTexte" xml:space="preserve"><value>Install GestionProjet on this device for faster access.</value></data>
+  <data name="PwaPlusTard" xml:space="preserve"><value>Not now</value></data>
+  <data name="PwaHorsLigne" xml:space="preserve"><value>Offline: pages open but data is not available.</value></data>
 </root>

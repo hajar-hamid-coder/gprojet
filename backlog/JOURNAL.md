@@ -1231,3 +1231,12 @@
 - **2026-11-30 10:52** — NOTE P17-T03 — vérificateur KO (essai 1) : FavorisNavigationService et MaJourneeService non enregistrés dans Program.cs (l'application réelle planterait au démarrage), les tests bUnit les enregistrent à la main → renvoi à l'exécuteur
 - **2026-11-30 10:53** — NOTE P17-T03 — renvoyé à l'exécuteur (essai 2) : AddScoped ajoutés dans Program.cs, try/catch SurNavigation, test de garde ; front 364/364 → verificateur
 - **2026-11-30 10:54** — NOTE P17-T03 — vérificateur OK (essai 2) : front 364/364, Architecture 27/27, build Release 0 avert.
+- **2026-11-30 10:54** — NOTE P17-T03 — commit 8ec8571
+- **2026-11-30 10:54** — P17-T03 EN_COURS → A_VALIDER — preuve : front 364/364 (dont MaJournee 4), Architecture 27/27, build Release 0 avert. (vérificateur rejoué, essai 2); commit 8ec8571
+- **2026-11-30 10:54** — P17-T04 NON_FAIT → EN_COURS
+- **2026-11-30 10:54** — NOTE P17-T04 — délégué à general-purpose (modèle sonnet) (essai 1)
+- **2026-11-30 11:00** — Hypothèse H-321 créée pour P17-T04 (bloquante : non).
+- **2026-11-30 11:00** — Hypothèse H-322 créée pour P17-T04 (bloquante : non).
+- **2026-11-30 11:00** — Hypothèse H-323 créée pour P17-T04 (bloquante : non).
+- **2026-11-30 11:00** — NOTE P17-T04 — exécuteur sonnet OK (essai 1) : PwaTests 11, front 373/373, build Release 0 avert., publish OK ; non vérifié en navigateur réel ; non commité → verificateur
+- **2026-11-30 11:01** — NOTE P17-T04 — vérificateur OK (essai 1) : front 373/373, build Release 0 avert. ; réserve : lecture hors ligne = coquille seule (choix sécurité), E2E navigateur non joué

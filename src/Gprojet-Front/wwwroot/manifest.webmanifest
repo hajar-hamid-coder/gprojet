@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "GestionProjet",
+  "short_name": "GestionProjet",
+  "description": "Plateforme de gestion des projets IT de l'État",
+  "lang": "fr",
+  "dir": "auto",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#77003a",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "images/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

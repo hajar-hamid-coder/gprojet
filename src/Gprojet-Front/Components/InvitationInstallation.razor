@@ -1,0 +1,35 @@
+@implements IDisposable
+@inject IStringLocalizer<Textes> T
+@inject Gprojet.Front.Services.PwaService Pwa
+
+@if (!Pwa.EnLigne)
+{
+    <div class="bandeau-pwa" role="status" id="bandeau-hors-ligne">
+        <i class="fa-solid fa-plug-circle-xmark" aria-hidden="true"></i>
+        <span>@T["PwaHorsLigne"]</span>
+    </div>
+}
+@if (Pwa.InvitationVisible)
+{
+    <div class="bandeau-pwa" role="region" aria-label="@T["PwaInstallerTitre"]" id="invitation-installation">
+        <i class="fa-solid fa-download" aria-hidden="true"></i>
+        <span>@T["PwaInstallerTexte"]</span>
+        <button type="button" class="toolbar-btn primary" @onclick="Pwa.InstallerAsync">@T["PwaInstaller"]</button>
+        <button type="button" class="topbar-btn" aria-label="@T["PwaPlusTard"]" title="@T["PwaPlusTard"]" @onclick="Pwa.RefuserAsync">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+    </div>
+}
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        Pwa.Change += SurChangement;
+        await Pwa.DemarrerAsync();
+    }
+
+    // Appelé depuis le rappel JS : repasse sur le contexte de rendu.
+    private void SurChangement() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Pwa.Change -= SurChangement;
+}

@@ -4,7 +4,13 @@
     <RootNamespace>Gprojet.Front</RootNamespace>
     <!-- ar-MA et fr-MA : sans les données ICU complètes, WASM formate dates et nombres en culture invariante. -->
     <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
+    <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- PWA : service-worker.js en développement (passe-plat), service-worker.published.js à la publication, avec la liste des ressources. -->
+    <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="FluentValidation" />

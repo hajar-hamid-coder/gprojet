@@ -2244,3 +2244,24 @@
 **Hypothèse retenue par défaut** : Réunions omises (aucune entité réunion dans le modèle) ; échéances du jour = api/moi/tickets à DateEcheance = aujourd'hui + tâche prochaine à DateFinPrevue = aujourd'hui, date du navigateur ; temps à saisir = jour ouvré lundi-vendredi sans saisie, jours fériés ignorés
 **Impact si l'hypothèse est fausse** : Réunions à ajouter si un module réunion apparaît
 **Réponse utilisateur** : _en attente_
+
+### H-321 · P17-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 11:00
+**Question** : Que couvre la lecture hors ligne ?
+**Hypothèse retenue par défaut** : Coquille de l'application et ressources statiques uniquement ; aucune donnée d'API mise en cache (aucune fuite entre utilisateurs, rien à purger à la déconnexion) ; hors ligne, les pages s'ouvrent mais leurs données affichent l'état d'erreur avec un bandeau
+**Impact si l'hypothèse est fausse** : Données hors ligne = stockage par utilisateur purgé à la déconnexion, à prévoir
+**Réponse utilisateur** : _en attente_
+
+### H-322 · P17-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 11:00
+**Question** : Comment tester le mode hors ligne (E2E) ?
+**Hypothèse retenue par défaut** : Playwright absent du dépôt : test automatisé du contenu du service worker (ressources, stratégies, exclusions API/auth) et du composant, sans navigateur réel ; enregistrement, installation et navigation hors ligne réelles non vérifiés
+**Impact si l'hypothèse est fausse** : E2E navigateur à ajouter si Playwright est introduit
+**Réponse utilisateur** : _en attente_
+
+### H-323 · P17-T04
+> **Statut** : OUVERTE · **Bloquante** : non · **Date** : 2026-11-30 11:00
+**Question** : Mises à jour et icônes de la PWA ?
+**Hypothèse retenue par défaut** : Navigations servies depuis index.html en cache (gabarit Blazor), mise à jour appliquée au rechargement suivant sans écran dédié ; icônes 192/512 dérivées du logo, sans variante maskable
+**Impact si l'hypothèse est fausse** : Écran de mise à jour et icône maskable à prévoir
+**Réponse utilisateur** : _en attente_

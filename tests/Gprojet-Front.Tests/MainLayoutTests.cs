@@ -37,6 +37,7 @@ public sealed class MainLayoutTests : BunitContext
         Services.AddSingleton<Gprojet.Front.Services.ChargementService>();
         Services.AddSingleton<Gprojet.Front.State.UtilisateurCourantState>();
         Services.AddSingleton<Gprojet.Front.Services.FavorisNavigationService>();
+        Services.AddSingleton<Gprojet.Front.Services.PwaService>();
         Services.AjouterChronometreVide();
         Services.AddSingleton(new Gprojet.Front.Services.RechercheService(new Gprojet.Front.Api.RechercheApiClient(new HttpClient { BaseAddress = new Uri("http://localhost/") })));
         JSInterop.Mode = JSRuntimeMode.Loose;

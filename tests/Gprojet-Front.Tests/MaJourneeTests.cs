@@ -89,6 +89,7 @@ public sealed class MaJourneeTests : BunitContext
         Services.AddSingleton<AuthenticationStateProvider>(new Fournisseur(Agent()));
         Services.AddSingleton<UtilisateurCourantState>();
         Services.AddSingleton<FavorisNavigationService>();
+        Services.AddSingleton<PwaService>();
         JSInterop.Mode = JSRuntimeMode.Loose;
     }
 
